@@ -2,17 +2,25 @@
 
 NTU URECA research project. **Author:** Vedavit (Dave Vedavit Amit) · **Supervisors:** Anupam Chattopadhyay, Lim Yan Rui.
 
-## Research question
+## Core thesis (primary contribution)
 
-> Can an **explicit process-value estimate** improve learned stopping decisions **beyond confidence-based and trajectory-based stopping policies**?
+A process-reward signal (PRM-style) is a *backward-looking validity check* ("did anything break so far?"), not a *forward-looking stopping signal* ("is another step worth it?"). Any "stop when confidence > τ" rule is a selection process over that signal's false positives → **confident-but-wrong early stopping**.
 
-## Hypothesis
+The **distinctive contribution** of this project is **verifier calibration**: gating termination with an **external verifier whose errors are independent of the agent's**, and calibrating the stop threshold on the subpopulation of trajectories actually stopped on. This is what "verifier-calibrated" means, and it is the part **not covered by prior work** — CaRT learns a stopping policy but has no verifier; AgentPRM supplies only a value signal. The explicit process-value estimate is the *enabling* component; the verifier gate is the *novel* one.
 
-> An explicit estimate of the *expected value of taking one additional reasoning step* leads to better stopping decisions than confidence-based stopping — **reducing unnecessary computation while maintaining or improving final accuracy.**
+## Research questions
 
-## Idea in one line
+*Refined from the project proposal.*
 
-A process-reward signal (PRM-style) is a *backward-looking validity check* ("did anything break so far?"), not a *forward-looking stopping signal* ("is another step worth it?"). Any "stop when confidence > τ" rule is a selection process over the signal's false positives → **confident-but-wrong early stopping**. This project supplies (a) an **explicit continuation-value** estimate (AgentPRM-style promise/progress) as the stopping signal, and (b) an **external verifier** whose errors are independent of the agent's, used to gate termination.
+**RQ1 (value).** Can an **explicit process-value estimate** improve learned stopping decisions **beyond confidence-based and trajectory-based** stopping policies?
+
+**RQ2 (verifier — the primary novelty).** Does **gating termination with an external, independent verifier** reduce confident-but-wrong early stopping beyond what any *internal* signal (value or confidence) achieves alone — especially under distribution shift?
+
+## Hypotheses
+
+**H1.** An explicit estimate of the *expected value of one additional reasoning step* yields better stopping than confidence-based stopping — reducing unnecessary computation while maintaining or improving final accuracy.
+
+**H2.** Calibrating the stop decision against an **independent verifier** further reduces false-confident stops beyond H1, and this gap widens under distribution shift.
 
 ## Where this sits in the literature
 
