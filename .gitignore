@@ -11,6 +11,11 @@ results/*.png
 results/*.csv
 !results/.gitkeep
 
+# reflexion loop(s): generated candidate RTL + compiled sims are regenerable -- not versioned
+# (trajectory.jsonl itself is a sibling file, not inside candidates/, so it stays tracked)
+results/reflexion/*/candidates/
+results/reflexion_full/*/candidates/
+
 # data & model checkpoints (large; not versioned)
 data/*
 !data/.gitkeep
