@@ -163,6 +163,33 @@ class EscalationLoopTestCase(unittest.TestCase):
              "l2_reasoning", "l2_regenerate", "reflect"],
         )
 
+    # a comment-only reformat of a prior candidate is caught as a cycle (normalised hash) --
+    @patch("run_escalation_loop.compile_and_simulate")
+    @patch("run_escalation_loop.ask_model")
+    def test_comment_only_reformat_counts_as_cycle(self, mock_ask, mock_verify):
+        base = "module TopModule();\n  assign y = a;\nendmodule"
+        # trial 2's answer is byte-different (an added inline comment) but the same module
+        variants = {1: base, 2: "module TopModule();\n  assign y = a;  // same logic, fresh comment\nendmodule"}
+        gen_n = {"n": 0}
+
+        def ask_side_effect(prompt, temperature, seed=None, call_type="generate"):
+            if call_type == "reflect":
+                return GOOD_REFLECTION_TEXT, telemetry("reflect")
+            gen_n["n"] += 1
+            return variants.get(gen_n["n"], base), telemetry(call_type)
+
+        mock_ask.side_effect = ask_side_effect
+        mock_verify.return_value = failing_sim_result()
+
+        records = self.run_loop("escalate", max_trials=3)
+        t1, t2, _ = records
+
+        self.assertNotEqual(t1["candidate_hash"], t2["candidate_hash"], "exact hashes differ (comment added)")
+        self.assertEqual(t1["candidate_hash_norm"], t2["candidate_hash_norm"], "normalised hashes match")
+        self.assertFalse(t1["cycle_detected"])
+        self.assertTrue(t2["cycle_detected"], "comment-only reformat is still the same candidate")
+        self.assertEqual(t2["escalation_trigger"], "repeated_candidate_hash")
+
     # two consecutive failures (no hash repeat) also escalates, from trial 1 onward ----
     @patch("run_escalation_loop.compile_and_simulate")
     @patch("run_escalation_loop.ask_model")
@@ -173,7 +200,8 @@ class EscalationLoopTestCase(unittest.TestCase):
             if call_type == "reflect":
                 return GOOD_REFLECTION_TEXT, telemetry("reflect")
             counter["n"] += 1
-            return f"module TopModule(); // v{counter['n']}\nendmodule", telemetry(call_type)
+            # genuinely distinct code each time (a different wire), not a comment change
+            return f"module TopModule();\n  wire v{counter['n']};\nendmodule", telemetry(call_type)
 
         mock_ask.side_effect = ask_side_effect
         mock_verify.return_value = failing_sim_result()
@@ -196,7 +224,7 @@ class EscalationLoopTestCase(unittest.TestCase):
             if call_type == "reflect":
                 return GOOD_REFLECTION_TEXT, telemetry("reflect")
             counter["n"] += 1  # distinct code each call -- escalates via the failure-count
-            return f"module TopModule(); // v{counter['n']}\nendmodule", telemetry(call_type)
+            return f"module TopModule();\n  wire v{counter['n']};\nendmodule", telemetry(call_type)
 
         mock_ask.side_effect = ask_side_effect
         mock_verify.return_value = failing_sim_result()
@@ -223,15 +251,16 @@ class EscalationLoopTestCase(unittest.TestCase):
     @patch("run_escalation_loop.compile_and_simulate")
     @patch("run_escalation_loop.ask_model")
     def test_rung1_selfcheck_exhausts_then_escalates_to_rung2_in_place(self, mock_ask, mock_verify):
+        A = "module TopModule();\n  assign y = 1'b0;\nendmodule"
         code_by_call = {
-            "initial_generation": "module TopModule(); // A\nendmodule",
-            "repair": "module TopModule(); // B\nendmodule",
-            # reset and every self-check retry keep reproducing trial 1's candidate --
+            "initial_generation": A,
+            "repair": "module TopModule();\n  assign y = 1'b1;\nendmodule",
+            # reset and every self-check retry keep reproducing trial 1's candidate (A) --
             # forces the self-check to exhaust and fall through to rung 2.
-            "reset_regenerate": "module TopModule(); // A\nendmodule",
-            "reset_regenerate_retry": "module TopModule(); // A\nendmodule",
+            "reset_regenerate": A,
+            "reset_regenerate_retry": A,
             "l2_reasoning": "Step 1: reconsider from scratch.",
-            "l2_regenerate": "module TopModule(); // C\nendmodule",
+            "l2_regenerate": "module TopModule();\n  assign y = ^z;\nendmodule",
         }
 
         def ask_side_effect(prompt, temperature, seed=None, call_type="generate"):
@@ -252,6 +281,8 @@ class EscalationLoopTestCase(unittest.TestCase):
         self.assertEqual(len(t3["rung1_retries"]), rel.L1_MAX_RETRIES)
         hash_A = rel.candidate_hash(code_by_call["reset_regenerate"])
         self.assertTrue(all(r["candidate_hash"] == hash_A for r in t3["rung1_retries"]))
+        norm_A = rel.candidate_hash_norm(code_by_call["reset_regenerate"])
+        self.assertTrue(all(r["candidate_hash_norm"] == norm_A for r in t3["rung1_retries"]))
         self.assertEqual(
             [r["temperature"] for r in t3["rung1_retries"]],
             [min(rel.L1_TEMPERATURE_BUMP + rel.L1_RETRY_TEMPERATURE_STEP, rel.L1_TEMPERATURE_CAP),
@@ -418,10 +449,33 @@ class CandidateHashTestCase(unittest.TestCase):
         h2 = rel.candidate_hash("module TopModule(); endmodule\n\n  ")
         h3 = rel.candidate_hash("module TopModule();\nendmodule")
         self.assertEqual(h1, h2)
-        self.assertNotEqual(h1, h3)
+        self.assertNotEqual(h1, h3)  # exact hash: internal whitespace still matters
 
     def test_empty_code_hashes_consistently(self):
         self.assertEqual(rel.candidate_hash(""), rel.candidate_hash(None))
+        self.assertEqual(rel.candidate_hash_norm(""), rel.candidate_hash_norm(None))
+
+
+class NormalizeCodeTestCase(unittest.TestCase):
+    def test_strips_comments_and_collapses_whitespace(self):
+        a = "module TopModule();\n  assign x = a & b;  // switch direction\nendmodule"
+        b = "module TopModule(); assign x = a & b; endmodule"  # no comment, reflowed
+        c = "module TopModule();\n\tassign x = a & b; /* block\n comment */ endmodule"
+        self.assertEqual(rel.normalize_code(a), rel.normalize_code(b))
+        self.assertEqual(rel.normalize_code(a), rel.normalize_code(c))
+        self.assertEqual(rel.candidate_hash_norm(a), rel.candidate_hash_norm(b))
+
+    def test_normalisation_does_not_merge_genuinely_different_code(self):
+        a = "assign x = a & b;"
+        b = "assign x = a | b;"
+        self.assertNotEqual(rel.candidate_hash_norm(a), rel.candidate_hash_norm(b))
+
+    def test_exact_hash_kept_distinct_from_normalised(self):
+        # a comment-only reformat: same normalised hash, different exact hash
+        a = "module TopModule(); endmodule"
+        b = "module TopModule(); endmodule  // reformatted"
+        self.assertNotEqual(rel.candidate_hash(a), rel.candidate_hash(b))
+        self.assertEqual(rel.candidate_hash_norm(a), rel.candidate_hash_norm(b))
 
 
 class BuildMemoryRepairPromptTestCase(unittest.TestCase):

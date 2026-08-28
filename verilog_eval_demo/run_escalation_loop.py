@@ -66,12 +66,14 @@ build_reflect_prompt, build_repair_prompt, parse_reflection, verifier_output_tex
 GENERATE_INSTRUCTION, and constants, plus run_reflexion_all.py's discover_problems/is_done.
 
 Layout: results/escalation/<arm>/<problem_id>/trajectory.jsonl (+ candidates/trial_NNN.v).
-Same per-candidate JSONL schema as run_reflexion_loop.py, plus: arm, rung, candidate_hash,
-cycle_detected, escalation_trigger, reasoning_call (non-null only for rung-2 trials, logged
-so rung 2's extra reasoning-call tokens aren't invisible to the cost comparison),
-rung1_retries (list; non-empty only when a rung-1 reset's self-check had to retry -- each
-entry is {attempt, temperature, seed, candidate_hash}), and
-verifier_output_raw_chars/verifier_output_truncated_chars (see _bounded_verifier_output).
+Same per-candidate JSONL schema as run_reflexion_loop.py, plus: arm, rung, candidate_hash
+(exact -- record only), candidate_hash_norm (comment/whitespace-insensitive -- what
+cycle_detected, the rung-1 self-check and the escalation triggers all compare on; see
+normalize_code), cycle_detected, escalation_trigger, reasoning_call (non-null only for rung-2
+trials, logged so rung 2's extra reasoning-call tokens aren't invisible to the cost
+comparison), rung1_retries (list; non-empty only when a rung-1 reset's self-check had to
+retry -- each entry is {attempt, temperature, seed, candidate_hash, candidate_hash_norm}),
+and verifier_output_raw_chars/verifier_output_truncated_chars (see _bounded_verifier_output).
 decoding.{temperature,seed} in each record is the temperature/seed actually used for that
 trial's generation call -- varies for rung 1 (reset, incl. its retries) and rung 2 (L2),
 constant elsewhere. A rung-1 reset whose self-check never clears escalates to rung 2 within
@@ -94,6 +96,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import re
 import time
 import traceback
 from typing import Optional
@@ -192,8 +195,29 @@ Now write ONLY the final SystemVerilog code for module TopModule, informed by th
 """
 
 
+_COMMENT_RE = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
+_WHITESPACE_RE = re.compile(r"\s+")
+
+
+def normalize_code(code: str) -> str:
+    """Canonicalise a candidate for cycle detection: strip comments (// line and /* block */),
+    collapse every run of whitespace to a single space, trim. Two candidates that differ only
+    in comments or formatting normalise to the same string -- for "have we tried this already?"
+    they are the same candidate. (Heuristic: a `//` inside a string literal would be stripped
+    too; those don't occur in these single-module answers.)"""
+    return _WHITESPACE_RE.sub(" ", _COMMENT_RE.sub(" ", code or "")).strip()
+
+
 def candidate_hash(code: str) -> str:
+    """Exact hash (leading/trailing whitespace only). Kept for the record, never for control."""
     return hashlib.sha256((code or "").strip().encode()).hexdigest()
+
+
+def candidate_hash_norm(code: str) -> str:
+    """Normalised hash -- what all control logic (cycle_detected, the rung-1 self-check,
+    escalation triggers) compares on, so a whitespace-only or comment-only reformat counts
+    as the repeat it is. See normalize_code."""
+    return hashlib.sha256(normalize_code(code).encode()).hexdigest()
 
 
 def _truncate(text: Optional[str], n: int) -> str:
@@ -281,20 +305,21 @@ def _merge_generation_telemetry(calls: list[Optional[dict]]) -> Optional[dict]:
 
 
 def _rung1_generate(
-    prompt: str, seed: int, trial_number: int, temperature: float, seen_hashes: list[str],
+    prompt: str, seed: int, trial_number: int, temperature: float, seen_norm_hashes: list[str],
 ) -> tuple[str, Optional[dict], float, int, list[dict], bool]:
     """Rung 1 (RESET) generation with a self-check. Regenerate from the original spec at a
     bumped temperature (L1_TEMPERATURE_BUMP) and a trial-offset seed, then verify the
-    extracted module is genuinely new: if its hash collides with any candidate already seen,
-    retry with a further L1_RETRY_TEMPERATURE_STEP of heat (capped at L1_TEMPERATURE_CAP) and
-    a fresh seed, at most L1_MAX_RETRIES times. Every attempt's Ollama call is merged into the
+    extracted module is genuinely new: if its NORMALISED hash (candidate_hash_norm --
+    whitespace- and comment-insensitive) collides with any candidate already seen, retry with
+    a further L1_RETRY_TEMPERATURE_STEP of heat (capped at L1_TEMPERATURE_CAP) and a fresh
+    seed, at most L1_MAX_RETRIES times. Every attempt's Ollama call is merged into the
     returned telemetry so the trial's token cost stays honest.
 
     Returns (gen_text, merged_telemetry, temp_used, seed_used, retries, still_colliding):
-      retries         -- [{attempt, temperature, seed, candidate_hash}] for each retry, so
-                         the trajectory shows exactly what was tried
-      still_colliding -- True iff even the final attempt repeats a seen hash; the caller then
-                         escalates straight to rung 2 in place.
+      retries         -- [{attempt, temperature, seed, candidate_hash, candidate_hash_norm}]
+                         for each retry, so the trajectory shows exactly what was tried
+      still_colliding -- True iff even the final attempt repeats a seen normalised hash; the
+                         caller then escalates straight to rung 2 in place.
     """
     temp_used = min(temperature + L1_TEMPERATURE_BUMP, L1_TEMPERATURE_CAP)
     seed_used = seed + trial_number
@@ -303,16 +328,20 @@ def _rung1_generate(
     retries: list[dict] = []
 
     for attempt in range(1, L1_MAX_RETRIES + 1):
-        if candidate_hash(extract_verilog(gen_text)) not in seen_hashes:
+        if candidate_hash_norm(extract_verilog(gen_text)) not in seen_norm_hashes:
             break
         temp_used = min(temp_used + L1_RETRY_TEMPERATURE_STEP, L1_TEMPERATURE_CAP)
         seed_used = seed + trial_number + 1000 * attempt
         gen_text, telem = ask_model(prompt, temp_used, seed=seed_used, call_type=ACTION_RESET_RETRY)
         telemetry_calls.append(telem)
-        retry_hash = candidate_hash(extract_verilog(gen_text))
-        retries.append({"attempt": attempt, "temperature": temp_used, "seed": seed_used, "candidate_hash": retry_hash})
+        retry_code = extract_verilog(gen_text)
+        retries.append({
+            "attempt": attempt, "temperature": temp_used, "seed": seed_used,
+            "candidate_hash": candidate_hash(retry_code),
+            "candidate_hash_norm": candidate_hash_norm(retry_code),
+        })
 
-    still_colliding = candidate_hash(extract_verilog(gen_text)) in seen_hashes
+    still_colliding = candidate_hash_norm(extract_verilog(gen_text)) in seen_norm_hashes
     return gen_text, _merge_generation_telemetry(telemetry_calls), temp_used, seed_used, retries, still_colliding
 
 
@@ -347,7 +376,9 @@ def run_problem_arm(
 
     records: list[dict] = []
     history: list[dict] = []
-    seen_hashes: list[str] = []
+    # cycle detection / the rung-1 self-check compare on NORMALISED hashes (comment- and
+    # whitespace-insensitive); the exact hash is logged per record but never used for control.
+    seen_norm_hashes: list[str] = []
     rung = 0
     consecutive_failed_repairs = 0
 
@@ -369,7 +400,7 @@ def run_problem_arm(
                 # hotter, then falls through to rung 2 if it still can't produce anything new.
                 (gen_text, gen_telemetry, gen_temp_used, gen_seed_used,
                  rung1_retries, rung1_selfcheck_exhausted) = _rung1_generate(
-                    next_prompt, seed, trial_number, temperature, seen_hashes)
+                    next_prompt, seed, trial_number, temperature, seen_norm_hashes)
                 reasoning_telemetry = None
                 if rung1_selfcheck_exhausted:
                     # rung 1 cannot escape the collision for this prompt -- escalate straight
@@ -389,8 +420,11 @@ def run_problem_arm(
 
             code = extract_verilog(gen_text)
             code_hash = candidate_hash(code)
-            cycle_detected = code_hash in seen_hashes
-            seen_hashes.append(code_hash)
+            code_hash_norm = candidate_hash_norm(code)
+            # cycle detection is on the NORMALISED hash: a candidate differing only in
+            # whitespace or comments is the same candidate we already tried.
+            cycle_detected = code_hash_norm in seen_norm_hashes
+            seen_norm_hashes.append(code_hash_norm)
 
             cand_path = candidates_dir / f"trial_{trial_number:03d}.v"
             cand_path.write_text(code + "\n")
@@ -427,6 +461,7 @@ def run_problem_arm(
                 "termination_reason": None,
                 "rung": rung,
                 "candidate_hash": code_hash,
+                "candidate_hash_norm": code_hash_norm,
                 "cycle_detected": cycle_detected,
                 "escalation_trigger": "rung1_selfcheck_exhausted" if rung1_selfcheck_exhausted else None,
                 "rung1_retries": rung1_retries,

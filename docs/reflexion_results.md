@@ -27,8 +27,18 @@ Solved-at-trial: `{1: 51, 2: 9, 3: 2, 4: 2, 5: 0}`. Gains concentrate almost ent
 
 ## 2. The loop cycles — the dominant failure mode
 
-**83 of the 104 problems that required >1 trial (80%) regenerated a byte-identical candidate** that
-had already been tried and failed. The loop oscillates A → B → A → B rather than converging.
+**Byte-identical (exact hash): 83 of the 104 problems that required >1 trial — 79.8%.**
+**Normalised hash (comment- and whitespace-insensitive): 84 of 104 — 80.8%.** The loop
+oscillates A → B → A → B rather than converging.
+
+> Exact hashing **undercounts** cycling: it misses a re-tried answer that the model reformatted
+> or re-commented. On this run the gap is one problem (`Prob127_lemmings1`: trials 1 and 4 are
+> the same module, differing only by an added inline comment — `walk_left_reg <= bump_right;`
+> vs `walk_left_reg <= bump_right;  // Switch direction if bumped on either side`). The
+> normalised hash (strip `//` and `/* */` comments, collapse whitespace runs, trim) is the
+> honest denominator and is what the escalation loop now uses for cycle detection; both numbers
+> are reported by `compare_arms.py`. On a larger or more paraphrase-happy model the gap would
+> be wider.
 
 Illustrative case (`Prob030_popcount255`): the compiler reported `line 8: Malformed statement`
 (an `integer i;` declaration illegally placed mid-block). The diagnosis instead blamed **line 11**
@@ -55,7 +65,8 @@ Applying the rule *"stop as soon as the model regenerates a candidate it already
 > **Saves 53% of total compute. Loses 0 solved problems.**
 
 This is **deployable, not an oracle** — the hash is computable the moment the candidate is generated.
-It is now the baseline any learned stopping policy must beat.
+It is now the baseline any learned stopping policy must beat. (The 53% figure counts exact repeats
+only; the normalised hash would stop the same problems slightly earlier, so it is a lower bound.)
 
 ## 4. Diagnosis quality and cost
 
@@ -76,9 +87,9 @@ empirical basis for the bottom rungs of an escalation ladder.
 
 ## Implications
 
-1. **Escalation is justified empirically, not just intuitively.** An 80% cycle rate means the loop is
-   provably stuck, not slowly progressing. Repeated failure at one rung should trigger a *different*
-   technique.
+1. **Escalation is justified empirically, not just intuitively.** A ~81% cycle rate (80.8% normalised,
+   79.8% exact) means the loop is provably stuck, not slowly progressing. Repeated failure at one rung
+   should trigger a *different* technique.
 2. **Train the value model on better data.** On the current trajectories the dominant learnable
    pattern is "about to repeat", which a hash already detects perfectly and for free. Fix the loop
    first; then learn the harder decisions.
