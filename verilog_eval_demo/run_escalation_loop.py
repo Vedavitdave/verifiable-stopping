@@ -197,15 +197,19 @@ Now write ONLY the final SystemVerilog code for module TopModule, informed by th
 
 _COMMENT_RE = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
 _WHITESPACE_RE = re.compile(r"\s+")
+_PUNCT_SPACE_RE = re.compile(r"\s*([()\[\],;])\s*")
 
 
 def normalize_code(code: str) -> str:
     """Canonicalise a candidate for cycle detection: strip comments (// line and /* block */),
-    collapse every run of whitespace to a single space, trim. Two candidates that differ only
-    in comments or formatting normalise to the same string -- for "have we tried this already?"
+    collapse every run of whitespace to a single space, drop whitespace immediately around the
+    punctuation ( ) [ ] , ; (so "module TopModule (" and "module TopModule(" -- or "wire [7:0]"
+    and "wire[7:0]" -- normalise identically), trim. Two candidates that differ only in
+    comments or formatting normalise to the same string -- for "have we tried this already?"
     they are the same candidate. (Heuristic: a `//` inside a string literal would be stripped
     too; those don't occur in these single-module answers.)"""
-    return _WHITESPACE_RE.sub(" ", _COMMENT_RE.sub(" ", code or "")).strip()
+    s = _WHITESPACE_RE.sub(" ", _COMMENT_RE.sub(" ", code or ""))
+    return _PUNCT_SPACE_RE.sub(r"\1", s).strip()
 
 
 def candidate_hash(code: str) -> str:

@@ -12,7 +12,9 @@
 # and is independently resumable (skips problems that already have a trajectory.jsonl) --
 # if this job is killed and resubmitted, already-finished problems in each arm are not
 # re-run. 12h walltime covers all three arms plus rung 2's extra reasoning call in the
-# escalate arm; longer than nscc/run_full.pbs's single-sweep 10h.
+# escalate arm; longer than nscc/run_full.pbs's single-sweep 10h. A per-arm timing summary
+# (wall time + exit code for latest/memory/escalate) is printed at the end; one arm failing
+# does not abort the others, but the job's own exit code is non-zero if any arm failed.
 #
 # Compute nodes on ASPIRE 2A have NO internet access (only the login node does). ollama and
 # the qwen2.5-coder:7b model weights must already be installed/pulled into $HOME on the
@@ -75,18 +77,46 @@ fi
 echo
 
 SECONDS=0
+ARMS=(latest memory escalate)
+ARM_ELAPSED=()   # parallel to ARMS (indexed arrays -- portable, no bash 4 assoc arrays)
+ARM_RC=()
 
-for arm in latest memory escalate; do
-    echo "=== arm: $arm -- full sweep over all VerilogEval problems ==="
+hms() { printf '%02d:%02d:%02d' $(($1/3600)) $((($1%3600)/60)) $(($1%60)); }
+
+# Each arm is an independent, resumable sweep writing to its own results/escalation/<arm>/.
+# Run them one after another (they share the single GPU). A non-zero exit from one arm must
+# not abort the job -- the other arms and the timing summary still need to run -- so the
+# python call is guarded (`set -e` is relaxed just for it) and its exit code recorded.
+for i in "${!ARMS[@]}"; do
+    arm="${ARMS[$i]}"
+    echo "=== arm: $arm -- full sweep over all VerilogEval problems ($(date)) ==="
     t0=$SECONDS
+    set +e
     python3 verilog_eval_demo/run_escalation_loop.py --arm "$arm" --problems all --out-dir "results/escalation/$arm"
-    echo "arm=$arm elapsed: $((SECONDS - t0))s"
+    rc=$?
+    set -e
+    ARM_ELAPSED[$i]=$((SECONDS - t0))
+    ARM_RC[$i]=$rc
+    echo "arm=$arm elapsed: ${ARM_ELAPSED[$i]}s (exit $rc)"
     echo
 done
 
 echo "=== comparison across arms ==="
-python3 verilog_eval_demo/compare_arms.py
+python3 verilog_eval_demo/compare_arms.py || echo "WARNING: compare_arms.py failed"
+echo
+
+echo "=== per-arm timing summary ==="
+printf '%-10s %12s %11s %6s\n' "arm" "elapsed" "hh:mm:ss" "exit"
+overall=0
+for i in "${!ARMS[@]}"; do
+    e=${ARM_ELAPSED[$i]:-0}
+    printf '%-10s %11ds %11s %6s\n' "${ARMS[$i]}" "$e" "$(hms "$e")" "${ARM_RC[$i]:-n/a}"
+    [ "${ARM_RC[$i]:-1}" -eq 0 ] || overall=1
+done
 echo
 
 echo "=== job end: $(date) ==="
-echo "total elapsed: ${SECONDS}s"
+echo "total elapsed: ${SECONDS}s ($(hms "$SECONDS"))"
+
+# Non-zero job exit if any arm failed -- but only after the summary above has printed.
+exit $overall

@@ -35,7 +35,8 @@ oscillates A → B → A → B rather than converging.
 > or re-commented. On this run the gap is one problem (`Prob127_lemmings1`: trials 1 and 4 are
 > the same module, differing only by an added inline comment — `walk_left_reg <= bump_right;`
 > vs `walk_left_reg <= bump_right;  // Switch direction if bumped on either side`). The
-> normalised hash (strip `//` and `/* */` comments, collapse whitespace runs, trim) is the
+> normalised hash (strip `//` and `/* */` comments, collapse whitespace runs, drop whitespace
+> around `( ) [ ] , ;`, trim) is the
 > honest denominator and is what the escalation loop now uses for cycle detection; both numbers
 > are reported by `compare_arms.py`. On a larger or more paraphrase-happy model the gap would
 > be wider.

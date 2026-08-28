@@ -470,6 +470,18 @@ class NormalizeCodeTestCase(unittest.TestCase):
         b = "assign x = a | b;"
         self.assertNotEqual(rel.candidate_hash_norm(a), rel.candidate_hash_norm(b))
 
+    def test_whitespace_around_punctuation_is_dropped(self):
+        pairs = [
+            ("module TopModule ( input a );", "module TopModule(input a);"),
+            ("wire [7:0] x ;", "wire[7:0]x;"),
+            ("f( a , b ) ;", "f(a,b);"),
+        ]
+        for spaced, tight in pairs:
+            with self.subTest(spaced=spaced):
+                self.assertEqual(rel.normalize_code(spaced), rel.normalize_code(tight))
+        # but a token boundary that is NOT punctuation still separates
+        self.assertNotEqual(rel.normalize_code("wire x"), rel.normalize_code("wirex"))
+
     def test_exact_hash_kept_distinct_from_normalised(self):
         # a comment-only reformat: same normalised hash, different exact hash
         a = "module TopModule(); endmodule"
