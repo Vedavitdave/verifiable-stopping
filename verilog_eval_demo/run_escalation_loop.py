@@ -24,17 +24,30 @@ runs the SAME 5-evaluated-candidate budget under three arms to answer which fix 
                   instead of another plain repair:
                     rung 0 -> repair with reflection (identical mechanic to arm A)
                     rung 1 -> RESET: regenerate from the original spec with a fresh context,
-                              discarding all repair/reflection history (the "context rot" fix)
+                              discarding all repair/reflection history (the "context rot"
+                              fix), at a bumped temperature and a seed offset by the trial
+                              number. A pure reset at the run's base temperature/seed
+                              (typically 0/0) is a NO-OP -- same prompt + same params = same
+                              output -- so it would silently reproduce trial 1 and waste the
+                              trial; caught by the Prob030 smoke test (trial 3 == trial 1,
+                              byte-identical). Varying both makes rung 1 actually explore a
+                              different candidate instead.
                     rung 2 -> regenerate with a different strategy: reason step-by-step about
                               the spec first (no code), then write code informed by that
                               reasoning, both calls at a raised temperature
                   Escalation is one-directional and caps at rung 2; once there, further
                   triggers just repeat rung 2's regeneration (each attempt is stochastic due
-                  to the raised temperature, so not deterministically stuck). NOTE: rung 1's
-                  reset uses the run's normal (base) temperature/seed by design -- at
-                  temperature 0 this can legitimately reproduce a previously-seen candidate;
-                  that gets correctly flagged via cycle_detected and will itself trigger the
-                  next escalation to rung 2 within the remaining budget.
+                  to the raised temperature, so not deterministically stuck). GUARD: a
+                  candidate hash already seen at ANY rung (0, 1, or 2) escalates the very
+                  next trial rather than spending one repeating -- this is the backstop that
+                  covers the rare case where even rung 1's or rung 2's varied
+                  temperature/seed still happens to coincide with a previously-seen hash.
+
+  Verifier feedback (compile/sim output) is truncated before it enters any prompt, for all
+  three arms -- raw dumps pasted verbatim were observed inflating repair prompts across
+  trials (821 -> 8296 tokens/trial in the Prob030 "latest" smoke test). See
+  _bounded_verifier_output(); raw and truncated lengths are both logged so what's dropped is
+  measurable.
 
 Reuses verilog_pipeline.py (ask_model / extract_verilog / extract_interface /
 compile_and_simulate) and imports -- never duplicates or modifies -- run_reflexion_loop.py's
@@ -43,8 +56,11 @@ GENERATE_INSTRUCTION, and constants, plus run_reflexion_all.py's discover_proble
 
 Layout: results/escalation/<arm>/<problem_id>/trajectory.jsonl (+ candidates/trial_NNN.v).
 Same per-candidate JSONL schema as run_reflexion_loop.py, plus: arm, rung, candidate_hash,
-cycle_detected, escalation_trigger, and reasoning_call (non-null only for rung-2 trials,
-logged so rung 2's extra reasoning-call tokens aren't invisible to the cost comparison).
+cycle_detected, escalation_trigger, reasoning_call (non-null only for rung-2 trials, logged
+so rung 2's extra reasoning-call tokens aren't invisible to the cost comparison), and
+verifier_output_raw_chars/verifier_output_truncated_chars (see _bounded_verifier_output).
+decoding.{temperature,seed} in each record is the temperature/seed actually used for that
+trial's generation call -- varies for rung 1 (reset) and rung 2 (L2), constant elsewhere.
 Resumable (skips a problem whose trajectory.jsonl already exists and is non-empty -- same
 semantics/caveats as run_reflexion_all.py), append-as-you-go, per-problem exception
 isolation, never writes into problems/, never modifies testbenches, preserves the TopModule
@@ -94,6 +110,16 @@ ACTION_L2 = "l2_regenerate"
 MEMORY_CAP = 4
 MEMORY_CODE_CHARS = 600
 MEMORY_OUTPUT_CHARS = 300
+
+# Rung 1 (RESET): bumped temperature + a seed offset by trial number, so the "fresh
+# context" reset doesn't deterministically reproduce trial 1 at the run's base temp/seed.
+L1_TEMPERATURE_BUMP = 0.7
+L1_TEMPERATURE_CAP = 0.9
+
+# Verifier feedback is truncated before it enters any prompt (all arms) -- see
+# _bounded_verifier_output.
+VERIFIER_OUTPUT_LINE_CAP = 40
+VERIFIER_OUTPUT_CHAR_CAP = 2000
 
 MEMORY_REPAIR_TEMPLATE = """You are repairing a Verilog module that failed verification. You have tried this problem before -- do NOT repeat a previous failed attempt.
 
@@ -150,6 +176,31 @@ def candidate_hash(code: str) -> str:
 def _truncate(text: Optional[str], n: int) -> str:
     text = text or ""
     return text if len(text) <= n else text[:n] + " ...[truncated]"
+
+
+def _bounded_verifier_output(verify_result: dict) -> tuple[str, int, int]:
+    """Bounds run_reflexion_loop.verifier_output_text's result before it goes into any of
+    OUR prompts (reflect/repair, all three arms). Raw compile-error dumps and simulator
+    output can otherwise grow unboundedly trial-to-trial -- a longer verifier dump makes
+    for a longer repair prompt, which tends to make for a longer/more rambling generation,
+    which makes for a longer NEXT verifier dump (observed: 821 -> 8296 tokens/trial in the
+    Prob030 "latest" smoke test). Truncates to the first VERIFIER_OUTPUT_LINE_CAP lines,
+    then to VERIFIER_OUTPUT_CHAR_CAP characters, each with a "...[truncated]" marker.
+    run_reflexion_loop.py's own verifier_output_text is reused unmodified; only its output
+    is bounded here, so run_reflexion_loop.py's own behaviour is untouched.
+
+    Returns (text_to_use_in_prompts, raw_length, truncated_length) -- both lengths are
+    logged per record so what's actually dropped is measurable, not assumed.
+    """
+    raw = verifier_output_text(verify_result)
+    raw_length = len(raw)
+    lines = raw.splitlines()
+    text = raw
+    if len(lines) > VERIFIER_OUTPUT_LINE_CAP:
+        text = "\n".join(lines[:VERIFIER_OUTPUT_LINE_CAP]) + "\n...[truncated]"
+    if len(text) > VERIFIER_OUTPUT_CHAR_CAP:
+        text = text[:VERIFIER_OUTPUT_CHAR_CAP] + " ...[truncated]"
+    return text, raw_length, len(text)
 
 
 def build_memory_repair_prompt(spec: str, interface: str, history: list[dict]) -> str:
@@ -225,10 +276,19 @@ def run_problem_arm(
             if next_action == ACTION_L2:
                 gen_text, gen_telemetry, reasoning_telemetry = _l2_generate(base_prompt, interface, seed, temperature)
                 gen_temp_used = min(temperature + L2_TEMPERATURE_BUMP, L2_TEMPERATURE_CAP)
+                gen_seed_used = seed
+            elif next_action == ACTION_RESET:
+                # See module docstring / L1_TEMPERATURE_BUMP: a reset at the base temp/seed
+                # is a no-op (same prompt + same params = same output), so vary both here.
+                gen_temp_used = min(temperature + L1_TEMPERATURE_BUMP, L1_TEMPERATURE_CAP)
+                gen_seed_used = seed + trial_number
+                gen_text, gen_telemetry = ask_model(next_prompt, gen_temp_used, seed=gen_seed_used, call_type=next_action)
+                reasoning_telemetry = None
             else:
                 gen_text, gen_telemetry = ask_model(next_prompt, temperature, seed=seed, call_type=next_action)
                 reasoning_telemetry = None
                 gen_temp_used = temperature
+                gen_seed_used = seed
 
             code = extract_verilog(gen_text)
             code_hash = candidate_hash(code)
@@ -260,11 +320,13 @@ def run_problem_arm(
                 "reflection": None,
                 "reflection_parse_ok": None,
                 "reflection_raw": None,
+                "verifier_output_raw_chars": None,
+                "verifier_output_truncated_chars": None,
                 "generation_call": gen_telemetry,
                 "reasoning_call": reasoning_telemetry,
                 "reflection_call": None,
                 "model": MODEL,
-                "decoding": {"temperature": gen_temp_used, "seed": seed},
+                "decoding": {"temperature": gen_temp_used, "seed": gen_seed_used},
                 "termination_reason": None,
                 "rung": rung,
                 "candidate_hash": code_hash,
@@ -279,7 +341,9 @@ def run_problem_arm(
                 log_f.flush()
                 break
 
-            verifier_output = verifier_output_text(verify_result)
+            verifier_output, raw_chars, truncated_chars = _bounded_verifier_output(verify_result)
+            record["verifier_output_raw_chars"] = raw_chars
+            record["verifier_output_truncated_chars"] = truncated_chars
             reflect_prompt = build_reflect_prompt(base_prompt, interface, code, verifier_output)
             reflect_text, reflect_telemetry = ask_model(reflect_prompt, temperature, seed=seed, call_type="reflect")
             reflection, parse_ok, raw = parse_reflection(reflect_text)
@@ -314,6 +378,10 @@ def run_problem_arm(
                 # 5-candidate budget, requiring 3 trials before the count-based trigger can
                 # ever fire would leave too little budget for L1/L2 to matter.
                 consecutive_failed_repairs += 1
+                # GUARD: cycle_detected fires this trial the moment a hash we've already
+                # seen (at ANY prior trial, any rung) comes back -- so a repeat at rung 0,
+                # rung 1's reset, or even a rung-2 retry always escalates on the very next
+                # trial rather than spending another one repeating a known-bad candidate.
                 should_escalate = cycle_detected or consecutive_failed_repairs >= 2
                 if should_escalate and rung < 2:
                     rung += 1

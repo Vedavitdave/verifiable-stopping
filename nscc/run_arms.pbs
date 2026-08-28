@@ -1,0 +1,92 @@
+#!/bin/bash
+#PBS -N escalation3arms
+#PBS -P personal-dave0015
+#PBS -q normal
+#PBS -l select=1:ncpus=16:ngpus=1:mem=110gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+
+# Full-benchmark run on NSCC ASPIRE 2A: all three run_escalation_loop.py arms (latest,
+# memory, escalate), each over the complete 156-problem VerilogEval set, run sequentially
+# so they share the one allocated GPU. Each arm writes to its own results/escalation/<arm>/
+# and is independently resumable (skips problems that already have a trajectory.jsonl) --
+# if this job is killed and resubmitted, already-finished problems in each arm are not
+# re-run. 12h walltime covers all three arms plus rung 2's extra reasoning call in the
+# escalate arm; longer than nscc/run_full.pbs's single-sweep 10h.
+#
+# Compute nodes on ASPIRE 2A have NO internet access (only the login node does). ollama and
+# the qwen2.5-coder:7b model weights must already be installed/pulled into $HOME on the
+# login node before this job is submitted -- this script only starts the already-installed
+# server.
+#
+# Submit from the repo root:  qsub nscc/run_arms.pbs
+
+set -euo pipefail
+
+cd "$PBS_O_WORKDIR"
+echo "=== job start: $(date) ==="
+echo "host: $(hostname)"
+echo "workdir: $(pwd)"
+
+module load miniforge3/25.3.1
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate vlsi
+
+export PATH="$HOME/ollama/bin:$PATH"
+
+echo
+echo "=== nvidia-smi ==="
+nvidia-smi || echo "WARNING: nvidia-smi failed (no GPU visible?)"
+echo
+
+if ! command -v ollama >/dev/null 2>&1; then
+    echo "ERROR: ollama not found on PATH (expected under \$HOME/ollama/bin)." >&2
+    echo "Install it on the LOGIN node first (compute nodes have no internet)." >&2
+    exit 1
+fi
+
+echo "=== starting ollama serve ==="
+OLLAMA_LOG="$PBS_O_WORKDIR/ollama_serve_${PBS_JOBID:-local}.log"
+ollama serve > "$OLLAMA_LOG" 2>&1 &
+OLLAMA_PID=$!
+trap 'echo "=== stopping ollama (pid $OLLAMA_PID) ==="; kill "$OLLAMA_PID" 2>/dev/null || true' EXIT
+
+echo "waiting for ollama to become ready (polling http://localhost:11434/api/tags, up to ~2 min)..."
+ready=0
+for i in $(seq 1 24); do
+    code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:11434/api/tags 2>/dev/null || true)
+    if [ "$code" = "200" ]; then
+        ready=1
+        break
+    fi
+    sleep 5
+done
+if [ "$ready" -ne 1 ]; then
+    echo "ERROR: ollama did not answer on :11434 within ~2 minutes -- see $OLLAMA_LOG" >&2
+    exit 1
+fi
+echo "ollama is ready (pid $OLLAMA_PID)"
+
+if ! ollama list | grep -q "qwen2.5-coder:7b"; then
+    echo "ERROR: model qwen2.5-coder:7b not found in \$HOME/.ollama." >&2
+    echo "Pull it on the LOGIN node first (compute nodes have no internet): ollama pull qwen2.5-coder:7b" >&2
+    exit 1
+fi
+echo
+
+SECONDS=0
+
+for arm in latest memory escalate; do
+    echo "=== arm: $arm -- full sweep over all VerilogEval problems ==="
+    t0=$SECONDS
+    python3 verilog_eval_demo/run_escalation_loop.py --arm "$arm" --problems all --out-dir "results/escalation/$arm"
+    echo "arm=$arm elapsed: $((SECONDS - t0))s"
+    echo
+done
+
+echo "=== comparison across arms ==="
+python3 verilog_eval_demo/compare_arms.py
+echo
+
+echo "=== job end: $(date) ==="
+echo "total elapsed: ${SECONDS}s"

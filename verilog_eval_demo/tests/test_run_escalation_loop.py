@@ -178,6 +178,125 @@ class EscalationLoopTestCase(unittest.TestCase):
         self.assertEqual(t2["escalation_trigger"], "two_consecutive_failures")
         self.assertEqual(t3["rung"], 1)
 
+    # RUNG 1 (RESET) must vary temperature/seed, not silently reuse the run's base ones,
+    # or it's a no-op at temperature 0 (same prompt + same params = same output) ----------
+    @patch("run_escalation_loop.compile_and_simulate")
+    @patch("run_escalation_loop.ask_model")
+    def test_rung1_reset_uses_varied_temperature_and_seed(self, mock_ask, mock_verify):
+        counter = {"n": 0}
+
+        def ask_side_effect(prompt, temperature, seed=None, call_type="generate"):
+            if call_type == "reflect":
+                return GOOD_REFLECTION_TEXT, telemetry("reflect")
+            counter["n"] += 1  # distinct code each call -- escalates via the failure-count
+            return f"module TopModule(); // v{counter['n']}\nendmodule", telemetry(call_type)
+
+        mock_ask.side_effect = ask_side_effect
+        mock_verify.return_value = failing_sim_result()
+
+        records = self.run_loop("escalate", max_trials=3, seed=0)
+        t3 = records[2]
+
+        self.assertEqual(t3["rung"], 1)
+        self.assertNotEqual(t3["decoding"]["temperature"], 0.0, "rung 1 must not reuse the base temperature")
+        self.assertEqual(t3["decoding"]["temperature"], rel.L1_TEMPERATURE_BUMP)
+        self.assertNotEqual(t3["decoding"]["seed"], 0, "rung 1 must not reuse the base seed")
+        self.assertEqual(t3["decoding"]["seed"], 0 + t3["trial_number"])  # base seed + trial number
+
+        reset_call = mock_ask.call_args_list[4]  # trial 3's generation call
+        self.assertEqual(reset_call.kwargs["call_type"], "reset_regenerate")
+        self.assertEqual(reset_call.args[1], rel.L1_TEMPERATURE_BUMP)
+        self.assertEqual(reset_call.kwargs["seed"], 3)
+
+    # GUARD: a repeated hash at rung 1 (e.g. the reset coincidentally reproduces a
+    # previously-seen candidate) escalates to rung 2 on the very next trial rather than
+    # retrying rung 1 -- this is what makes rung 1's temp/seed variation safe by
+    # construction even if it doesn't always avoid a repeat -----------------------------
+    @patch("run_escalation_loop.compile_and_simulate")
+    @patch("run_escalation_loop.ask_model")
+    def test_repeat_at_rung1_immediately_escalates_to_rung2(self, mock_ask, mock_verify):
+        code_by_call = {
+            "initial_generation": "module TopModule(); // A\nendmodule",
+            "repair": "module TopModule(); // B\nendmodule",
+            # forced coincidental repeat of trial 1, to exercise the guard directly
+            # (independent of how unlikely that is at rung 1's real bumped temperature)
+            "reset_regenerate": "module TopModule(); // A\nendmodule",
+            "l2_reasoning": "Step 1: reconsider from scratch.",
+            "l2_regenerate": "module TopModule(); // C\nendmodule",
+        }
+
+        def ask_side_effect(prompt, temperature, seed=None, call_type="generate"):
+            if call_type == "reflect":
+                return GOOD_REFLECTION_TEXT, telemetry("reflect")
+            return code_by_call[call_type], telemetry(call_type)
+
+        mock_ask.side_effect = ask_side_effect
+        mock_verify.return_value = failing_sim_result()
+
+        records = self.run_loop("escalate", max_trials=4)
+        t1, t2, t3, t4 = records
+
+        self.assertEqual(t2["escalation_trigger"], "two_consecutive_failures")
+        self.assertEqual(t3["rung"], 1)
+        self.assertTrue(t3["cycle_detected"], "rung 1 reproduced trial 1's exact candidate")
+        self.assertEqual(t3["escalation_trigger"], "repeated_candidate_hash")
+        self.assertEqual(t4["rung"], 2, "must escalate straight to rung 2, not retry rung 1")
+
+        call_types = [c.kwargs["call_type"] for c in mock_ask.call_args_list]
+        self.assertEqual(call_types.count("reset_regenerate"), 1,
+                          "rung 1 must not be retried after a repeat -- no trial spent repeating it")
+
+    # verifier feedback (compile/sim output) is truncated before entering any prompt, and
+    # both the raw and truncated lengths are logged so the drop is measurable -------------
+    @patch("run_escalation_loop.compile_and_simulate")
+    @patch("run_escalation_loop.ask_model")
+    def test_verifier_output_truncated_in_prompt_and_logged(self, mock_ask, mock_verify):
+        # 200 lines, well past both VERIFIER_OUTPUT_LINE_CAP and VERIFIER_OUTPUT_CHAR_CAP --
+        # a raw compile-error dump is exactly what was observed ballooning unbounded.
+        huge_output = "\n".join(f"line {i}: something went wrong here in detail" for i in range(200))
+        self.assertGreater(len(huge_output), rel.VERIFIER_OUTPUT_CHAR_CAP)
+
+        prompts_seen = []
+
+        def ask_side_effect(prompt, temperature, seed=None, call_type="generate"):
+            prompts_seen.append((call_type, prompt))
+            if call_type == "reflect":
+                return GOOD_REFLECTION_TEXT, telemetry("reflect")
+            return "module TopModule(); endmodule", telemetry(call_type)
+
+        mock_ask.side_effect = ask_side_effect
+        mock_verify.return_value = {
+            "compile_ok": False, "compile_output": huge_output, "compile_latency_s": 0.01,
+            "sim_ran": False, "sim_timed_out": False, "sim_output": None, "sim_latency_s": None,
+            "passed": False, "mismatches": None, "mismatch_total": None,
+        }
+
+        records = self.run_loop("latest", max_trials=1)
+        r = records[0]
+
+        self.assertGreater(r["verifier_output_raw_chars"], rel.VERIFIER_OUTPUT_CHAR_CAP)
+        self.assertLessEqual(r["verifier_output_truncated_chars"], rel.VERIFIER_OUTPUT_CHAR_CAP + len(" ...[truncated]"))
+        self.assertLess(r["verifier_output_truncated_chars"], r["verifier_output_raw_chars"])
+
+        reflect_prompt = next(p for ct, p in prompts_seen if ct == "reflect")
+        self.assertIn("...[truncated]", reflect_prompt)
+        self.assertLess(len(reflect_prompt), len(huge_output), "the huge dump must not appear verbatim in the prompt")
+
+    # a normal, short verifier output is passed through untouched (no spurious truncation)
+    @patch("run_escalation_loop.compile_and_simulate")
+    @patch("run_escalation_loop.ask_model")
+    def test_short_verifier_output_not_truncated(self, mock_ask, mock_verify):
+        mock_ask.side_effect = [
+            ("module TopModule(); endmodule", telemetry("initial_generation")),
+            (GOOD_REFLECTION_TEXT, telemetry("reflect")),
+        ]
+        mock_verify.return_value = failing_sim_result(mismatches=3)  # short "Mismatches: 3 in 100 samples"
+
+        records = self.run_loop("latest", max_trials=1)
+        r = records[0]
+
+        self.assertEqual(r["verifier_output_raw_chars"], r["verifier_output_truncated_chars"])
+
     # 3. memory arm includes prior attempts, not just the latest one --------------------
     @patch("run_escalation_loop.compile_and_simulate")
     @patch("run_escalation_loop.ask_model")
