@@ -25,13 +25,24 @@ runs the SAME 5-evaluated-candidate budget under three arms to answer which fix 
                     rung 0 -> repair with reflection (identical mechanic to arm A)
                     rung 1 -> RESET: regenerate from the original spec with a fresh context,
                               discarding all repair/reflection history (the "context rot"
-                              fix), at a bumped temperature and a seed offset by the trial
-                              number. A pure reset at the run's base temperature/seed
-                              (typically 0/0) is a NO-OP -- same prompt + same params = same
-                              output -- so it would silently reproduce trial 1 and waste the
-                              trial; caught by the Prob030 smoke test (trial 3 == trial 1,
-                              byte-identical). Varying both makes rung 1 actually explore a
-                              different candidate instead.
+                              fix), at a bumped temperature (L1_TEMPERATURE_BUMP) and a seed
+                              offset by the trial number. A pure reset at the run's base
+                              temperature/seed (typically 0/0) is a NO-OP -- same prompt +
+                              same params = same output -- and even a fixed bumped
+                              temperature can sit below a given prompt's diversity threshold
+                              (observed on Prob030's real prompt: temp 0.7 still reproduced
+                              the greedy candidate byte-for-byte; 0.9+ diverged). So rung 1
+                              is SELF-CHECKING rather than trusting one temperature: after
+                              generating, if the extracted module's hash collides with any
+                              candidate already seen, it retries with a further +0.2
+                              temperature bump (L1_RETRY_TEMPERATURE_STEP, capped at
+                              L1_TEMPERATURE_CAP) and a fresh seed, at most L1_MAX_RETRIES
+                              times. Every retry is logged (rung1_retries: temperature, seed,
+                              resulting hash) and its Ollama call is folded into
+                              generation_call so the trial's token cost stays honest. If even
+                              the last retry still collides, the trial escalates straight to
+                              rung 2 in place rather than spending the evaluated-candidate
+                              slot on a known duplicate.
                     rung 2 -> regenerate with a different strategy: reason step-by-step about
                               the spec first (no code), then write code informed by that
                               reasoning, both calls at a raised temperature
@@ -57,10 +68,16 @@ GENERATE_INSTRUCTION, and constants, plus run_reflexion_all.py's discover_proble
 Layout: results/escalation/<arm>/<problem_id>/trajectory.jsonl (+ candidates/trial_NNN.v).
 Same per-candidate JSONL schema as run_reflexion_loop.py, plus: arm, rung, candidate_hash,
 cycle_detected, escalation_trigger, reasoning_call (non-null only for rung-2 trials, logged
-so rung 2's extra reasoning-call tokens aren't invisible to the cost comparison), and
+so rung 2's extra reasoning-call tokens aren't invisible to the cost comparison),
+rung1_retries (list; non-empty only when a rung-1 reset's self-check had to retry -- each
+entry is {attempt, temperature, seed, candidate_hash}), and
 verifier_output_raw_chars/verifier_output_truncated_chars (see _bounded_verifier_output).
 decoding.{temperature,seed} in each record is the temperature/seed actually used for that
-trial's generation call -- varies for rung 1 (reset) and rung 2 (L2), constant elsewhere.
+trial's generation call -- varies for rung 1 (reset, incl. its retries) and rung 2 (L2),
+constant elsewhere. A rung-1 reset whose self-check never clears escalates to rung 2 within
+the same trial: its record shows rung=2, escalation_trigger="rung1_selfcheck_exhausted",
+a populated rung1_retries, and both the wasted reset calls and the L2 calls charged to
+generation_call / reasoning_call.
 Resumable (skips a problem whose trajectory.jsonl already exists and is non-empty -- same
 semantics/caveats as run_reflexion_all.py), append-as-you-go, per-problem exception
 isolation, never writes into problems/, never modifies testbenches, preserves the TopModule
@@ -105,6 +122,7 @@ ARMS = ("latest", "memory", "escalate")
 ACTION_INITIAL = "initial_generation"
 ACTION_REPAIR = "repair"
 ACTION_RESET = "reset_regenerate"
+ACTION_RESET_RETRY = "reset_regenerate_retry"
 ACTION_L2 = "l2_regenerate"
 
 MEMORY_CAP = 4
@@ -113,8 +131,13 @@ MEMORY_OUTPUT_CHARS = 300
 
 # Rung 1 (RESET): bumped temperature + a seed offset by trial number, so the "fresh
 # context" reset doesn't deterministically reproduce trial 1 at the run's base temp/seed.
-L1_TEMPERATURE_BUMP = 0.7
-L1_TEMPERATURE_CAP = 0.9
+# The bump alone isn't trusted -- rung 1 self-checks the resulting candidate hash and
+# retries with L1_RETRY_TEMPERATURE_STEP more heat (up to L1_TEMPERATURE_CAP) and a new
+# seed, at most L1_MAX_RETRIES times, before giving up and escalating to rung 2 in place.
+L1_TEMPERATURE_BUMP = 1.0
+L1_TEMPERATURE_CAP = 1.2
+L1_RETRY_TEMPERATURE_STEP = 0.2
+L1_MAX_RETRIES = 2
 
 # Verifier feedback is truncated before it enters any prompt (all arms) -- see
 # _bounded_verifier_output.
@@ -233,6 +256,66 @@ def build_memory_repair_prompt(spec: str, interface: str, history: list[dict]) -
     )
 
 
+_TELEMETRY_SUM_KEYS = ("input_tokens", "output_tokens", "total_duration_ns", "eval_duration_ns", "wall_latency_s")
+
+
+def _merge_generation_telemetry(calls: list[Optional[dict]]) -> Optional[dict]:
+    """Fold several ask_model telemetry dicts into one so a multi-call generation (a rung-1
+    reset plus its self-check retries, or a reset that fell through to rung 2) is charged in
+    full by compare_arms._record_tokens, which only sums generation_call/reflection_call/
+    reasoning_call. Token and duration fields are added; call_type is kept from the first
+    call; retry_calls records how many extra calls were folded in."""
+    calls = [c for c in calls if c]
+    if not calls:
+        return None
+    if len(calls) == 1:
+        return calls[0]
+    merged = dict(calls[0])
+    for c in calls[1:]:
+        for k in _TELEMETRY_SUM_KEYS:
+            a, b = merged.get(k), c.get(k)
+            if a is not None or b is not None:
+                merged[k] = (a or 0) + (b or 0)
+    merged["retry_calls"] = sum((c.get("retry_calls") or 0) for c in calls) + len(calls) - 1
+    return merged
+
+
+def _rung1_generate(
+    prompt: str, seed: int, trial_number: int, temperature: float, seen_hashes: list[str],
+) -> tuple[str, Optional[dict], float, int, list[dict], bool]:
+    """Rung 1 (RESET) generation with a self-check. Regenerate from the original spec at a
+    bumped temperature (L1_TEMPERATURE_BUMP) and a trial-offset seed, then verify the
+    extracted module is genuinely new: if its hash collides with any candidate already seen,
+    retry with a further L1_RETRY_TEMPERATURE_STEP of heat (capped at L1_TEMPERATURE_CAP) and
+    a fresh seed, at most L1_MAX_RETRIES times. Every attempt's Ollama call is merged into the
+    returned telemetry so the trial's token cost stays honest.
+
+    Returns (gen_text, merged_telemetry, temp_used, seed_used, retries, still_colliding):
+      retries         -- [{attempt, temperature, seed, candidate_hash}] for each retry, so
+                         the trajectory shows exactly what was tried
+      still_colliding -- True iff even the final attempt repeats a seen hash; the caller then
+                         escalates straight to rung 2 in place.
+    """
+    temp_used = min(temperature + L1_TEMPERATURE_BUMP, L1_TEMPERATURE_CAP)
+    seed_used = seed + trial_number
+    gen_text, telem = ask_model(prompt, temp_used, seed=seed_used, call_type=ACTION_RESET)
+    telemetry_calls: list[Optional[dict]] = [telem]
+    retries: list[dict] = []
+
+    for attempt in range(1, L1_MAX_RETRIES + 1):
+        if candidate_hash(extract_verilog(gen_text)) not in seen_hashes:
+            break
+        temp_used = min(temp_used + L1_RETRY_TEMPERATURE_STEP, L1_TEMPERATURE_CAP)
+        seed_used = seed + trial_number + 1000 * attempt
+        gen_text, telem = ask_model(prompt, temp_used, seed=seed_used, call_type=ACTION_RESET_RETRY)
+        telemetry_calls.append(telem)
+        retry_hash = candidate_hash(extract_verilog(gen_text))
+        retries.append({"attempt": attempt, "temperature": temp_used, "seed": seed_used, "candidate_hash": retry_hash})
+
+    still_colliding = candidate_hash(extract_verilog(gen_text)) in seen_hashes
+    return gen_text, _merge_generation_telemetry(telemetry_calls), temp_used, seed_used, retries, still_colliding
+
+
 def _l2_generate(base_prompt: str, interface: str, seed: int, temperature: float) -> tuple[str, dict, dict]:
     """Rung 2's strategy: reason step-by-step first (no code), then write code informed by
     that reasoning -- both calls at a raised temperature, so a repeated rung-2 attempt isn't
@@ -273,17 +356,31 @@ def run_problem_arm(
 
     with trajectory_path.open("a") as log_f:
         for trial_number in range(1, max_trials + 1):
+            rung1_retries: list[dict] = []
+            rung1_selfcheck_exhausted = False
             if next_action == ACTION_L2:
                 gen_text, gen_telemetry, reasoning_telemetry = _l2_generate(base_prompt, interface, seed, temperature)
                 gen_temp_used = min(temperature + L2_TEMPERATURE_BUMP, L2_TEMPERATURE_CAP)
                 gen_seed_used = seed
             elif next_action == ACTION_RESET:
                 # See module docstring / L1_TEMPERATURE_BUMP: a reset at the base temp/seed
-                # is a no-op (same prompt + same params = same output), so vary both here.
-                gen_temp_used = min(temperature + L1_TEMPERATURE_BUMP, L1_TEMPERATURE_CAP)
-                gen_seed_used = seed + trial_number
-                gen_text, gen_telemetry = ask_model(next_prompt, gen_temp_used, seed=gen_seed_used, call_type=next_action)
+                # is a no-op, and a fixed bumped temperature can still land below a prompt's
+                # diversity threshold -- so rung 1 self-checks its candidate hash and retries
+                # hotter, then falls through to rung 2 if it still can't produce anything new.
+                (gen_text, gen_telemetry, gen_temp_used, gen_seed_used,
+                 rung1_retries, rung1_selfcheck_exhausted) = _rung1_generate(
+                    next_prompt, seed, trial_number, temperature, seen_hashes)
                 reasoning_telemetry = None
+                if rung1_selfcheck_exhausted:
+                    # rung 1 cannot escape the collision for this prompt -- escalate straight
+                    # to rung 2 in this same trial rather than evaluating a known duplicate.
+                    l2_text, l2_gen_telemetry, reasoning_telemetry = _l2_generate(
+                        base_prompt, interface, seed, temperature)
+                    gen_text = l2_text
+                    gen_telemetry = _merge_generation_telemetry([gen_telemetry, l2_gen_telemetry])
+                    gen_temp_used = min(temperature + L2_TEMPERATURE_BUMP, L2_TEMPERATURE_CAP)
+                    gen_seed_used = seed
+                    rung = 2
             else:
                 gen_text, gen_telemetry = ask_model(next_prompt, temperature, seed=seed, call_type=next_action)
                 reasoning_telemetry = None
@@ -331,7 +428,8 @@ def run_problem_arm(
                 "rung": rung,
                 "candidate_hash": code_hash,
                 "cycle_detected": cycle_detected,
-                "escalation_trigger": None,
+                "escalation_trigger": "rung1_selfcheck_exhausted" if rung1_selfcheck_exhausted else None,
+                "rung1_retries": rung1_retries,
             }
 
             if verify_result["passed"]:

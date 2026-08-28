@@ -147,13 +147,20 @@ class EscalationLoopTestCase(unittest.TestCase):
         self.assertTrue(t2["cycle_detected"], "trial 2 regenerated trial 1's exact candidate")
         self.assertEqual(t2["escalation_trigger"], "repeated_candidate_hash")
 
-        self.assertEqual(t3["rung"], 1)  # escalated to RESET after trial 2
+        # trial 3 escalates to RESET, but the model keeps returning the same code -- rung 1's
+        # self-check retries twice, still collides, and the trial falls through to rung 2 in
+        # place rather than evaluating a known duplicate.
+        self.assertEqual(t3["rung"], 2)
+        self.assertEqual(t3["escalation_trigger"], "rung1_selfcheck_exhausted")
+        self.assertEqual(len(t3["rung1_retries"]), rel.L1_MAX_RETRIES)
         self.assertEqual(t3["termination_reason"], "max_trials_exhausted")
 
         call_types = [c.kwargs["call_type"] for c in mock_ask.call_args_list]
         self.assertEqual(
             call_types,
-            ["initial_generation", "reflect", "repair", "reflect", "reset_regenerate", "reflect"],
+            ["initial_generation", "reflect", "repair", "reflect",
+             "reset_regenerate", "reset_regenerate_retry", "reset_regenerate_retry",
+             "l2_reasoning", "l2_regenerate", "reflect"],
         )
 
     # two consecutive failures (no hash repeat) also escalates, from trial 1 onward ----
@@ -198,6 +205,7 @@ class EscalationLoopTestCase(unittest.TestCase):
         t3 = records[2]
 
         self.assertEqual(t3["rung"], 1)
+        self.assertEqual(t3["rung1_retries"], [], "distinct candidate first try -- no self-check retry")
         self.assertNotEqual(t3["decoding"]["temperature"], 0.0, "rung 1 must not reuse the base temperature")
         self.assertEqual(t3["decoding"]["temperature"], rel.L1_TEMPERATURE_BUMP)
         self.assertNotEqual(t3["decoding"]["seed"], 0, "rung 1 must not reuse the base seed")
@@ -208,19 +216,20 @@ class EscalationLoopTestCase(unittest.TestCase):
         self.assertEqual(reset_call.args[1], rel.L1_TEMPERATURE_BUMP)
         self.assertEqual(reset_call.kwargs["seed"], 3)
 
-    # GUARD: a repeated hash at rung 1 (e.g. the reset coincidentally reproduces a
-    # previously-seen candidate) escalates to rung 2 on the very next trial rather than
-    # retrying rung 1 -- this is what makes rung 1's temp/seed variation safe by
-    # construction even if it doesn't always avoid a repeat -----------------------------
+    # SELF-CHECK: when rung 1's reset keeps reproducing a previously-seen candidate, it
+    # retries up to L1_MAX_RETRIES times with more heat + a new seed, logging each retry,
+    # then escalates straight to rung 2 IN THE SAME TRIAL rather than spending the
+    # evaluated-candidate slot on a known duplicate ------------------------------------
     @patch("run_escalation_loop.compile_and_simulate")
     @patch("run_escalation_loop.ask_model")
-    def test_repeat_at_rung1_immediately_escalates_to_rung2(self, mock_ask, mock_verify):
+    def test_rung1_selfcheck_exhausts_then_escalates_to_rung2_in_place(self, mock_ask, mock_verify):
         code_by_call = {
             "initial_generation": "module TopModule(); // A\nendmodule",
             "repair": "module TopModule(); // B\nendmodule",
-            # forced coincidental repeat of trial 1, to exercise the guard directly
-            # (independent of how unlikely that is at rung 1's real bumped temperature)
+            # reset and every self-check retry keep reproducing trial 1's candidate --
+            # forces the self-check to exhaust and fall through to rung 2.
             "reset_regenerate": "module TopModule(); // A\nendmodule",
+            "reset_regenerate_retry": "module TopModule(); // A\nendmodule",
             "l2_reasoning": "Step 1: reconsider from scratch.",
             "l2_regenerate": "module TopModule(); // C\nendmodule",
         }
@@ -237,14 +246,25 @@ class EscalationLoopTestCase(unittest.TestCase):
         t1, t2, t3, t4 = records
 
         self.assertEqual(t2["escalation_trigger"], "two_consecutive_failures")
-        self.assertEqual(t3["rung"], 1)
-        self.assertTrue(t3["cycle_detected"], "rung 1 reproduced trial 1's exact candidate")
-        self.assertEqual(t3["escalation_trigger"], "repeated_candidate_hash")
-        self.assertEqual(t4["rung"], 2, "must escalate straight to rung 2, not retry rung 1")
+        # trial 3: reset -> 2 self-check retries -> still colliding -> rung 2 in place
+        self.assertEqual(t3["rung"], 2, "self-check exhausted -> escalate straight to rung 2, same trial")
+        self.assertEqual(t3["escalation_trigger"], "rung1_selfcheck_exhausted")
+        self.assertEqual(len(t3["rung1_retries"]), rel.L1_MAX_RETRIES)
+        hash_A = rel.candidate_hash(code_by_call["reset_regenerate"])
+        self.assertTrue(all(r["candidate_hash"] == hash_A for r in t3["rung1_retries"]))
+        self.assertEqual(
+            [r["temperature"] for r in t3["rung1_retries"]],
+            [min(rel.L1_TEMPERATURE_BUMP + rel.L1_RETRY_TEMPERATURE_STEP, rel.L1_TEMPERATURE_CAP),
+             min(rel.L1_TEMPERATURE_BUMP + 2 * rel.L1_RETRY_TEMPERATURE_STEP, rel.L1_TEMPERATURE_CAP)],
+        )
+        self.assertEqual(len({r["seed"] for r in t3["rung1_retries"]}), rel.L1_MAX_RETRIES)
+        self.assertFalse(t3["cycle_detected"], "the evaluated candidate is rung 2's fresh output, not the duplicate")
+        self.assertGreaterEqual(t3["generation_call"]["retry_calls"], rel.L1_MAX_RETRIES)
+        self.assertEqual(t4["rung"], 2, "stays at rung 2 afterwards")
 
         call_types = [c.kwargs["call_type"] for c in mock_ask.call_args_list]
-        self.assertEqual(call_types.count("reset_regenerate"), 1,
-                          "rung 1 must not be retried after a repeat -- no trial spent repeating it")
+        self.assertEqual(call_types.count("reset_regenerate"), 1)
+        self.assertEqual(call_types.count("reset_regenerate_retry"), rel.L1_MAX_RETRIES)
 
     # verifier feedback (compile/sim output) is truncated before entering any prompt, and
     # both the raw and truncated lengths are logged so the drop is measurable -------------
