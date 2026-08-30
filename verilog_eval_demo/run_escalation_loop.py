@@ -65,7 +65,12 @@ compile_and_simulate) and imports -- never duplicates or modifies -- run_reflexi
 build_reflect_prompt, build_repair_prompt, parse_reflection, verifier_output_text,
 GENERATE_INSTRUCTION, and constants, plus run_reflexion_all.py's discover_problems/is_done.
 
-Layout: results/escalation/<arm>/<problem_id>/trajectory.jsonl (+ candidates/trial_NNN.v).
+Layout: results/escalation/seed<N>/<arm>/<problem_id>/trajectory.jsonl (+ candidates/trial_NNN.v),
+where <N> is --seed (default 0). Partitioning by seed lets the same three arms be re-run under
+several seeds for a properly-powered solve-rate comparison (see compare_arms.py); resumability
+is per (seed, arm, problem) -- a problem whose seed<N>/<arm>/<problem>/trajectory.jsonl already
+exists and is non-empty is skipped. --out-dir overrides the whole path (it is used verbatim as
+the <arm> directory, so pass the seed segment yourself if you use it).
 Same per-candidate JSONL schema as run_reflexion_loop.py, plus: arm, rung, candidate_hash
 (exact -- record only), candidate_hash_norm (comment/whitespace-insensitive -- what
 cycle_detected, the rung-1 self-check and the escalation triggers all compare on; see
@@ -119,6 +124,11 @@ from run_reflexion_all import discover_problems, is_done
 HERE = pathlib.Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent
 DEFAULT_OUT_ROOT = REPO_ROOT / "results" / "escalation"
+
+
+def default_out_dir(seed: int, arm: str) -> pathlib.Path:
+    """results/escalation/seed<N>/<arm> -- the per-(seed, arm) trajectory directory."""
+    return DEFAULT_OUT_ROOT / f"seed{seed}" / arm
 
 ARMS = ("latest", "memory", "escalate")
 
@@ -601,7 +611,8 @@ def parse_args():
     p.add_argument("--max-trials", type=int, default=MAX_TRIALS)
     p.add_argument("--temperature", type=float, default=TEMPERATURE)
     p.add_argument("--seed", type=int, default=SEED)
-    p.add_argument("--out-dir", default=None, help="default: results/escalation/<arm>")
+    p.add_argument("--out-dir", default=None,
+                    help="override the <arm> trajectory directory (default: results/escalation/seed<SEED>/<arm>)")
     return p.parse_args()
 
 
@@ -616,10 +627,11 @@ def main():
     if not problem_ids:
         raise SystemExit(f"no problems matched --problems {args.problems!r}")
 
-    out_dir = pathlib.Path(args.out_dir) if args.out_dir else DEFAULT_OUT_ROOT / args.arm
+    out_dir = pathlib.Path(args.out_dir) if args.out_dir else default_out_dir(args.seed, args.arm)
 
     print(f"Escalation loop [{args.arm}]: {len(problem_ids)} problem(s) | up to {args.max_trials} "
-          f"evaluated candidates/problem @ temp {args.temperature} seed {args.seed} | {MODEL}\n")
+          f"evaluated candidates/problem @ temp {args.temperature} seed {args.seed} | {MODEL}")
+    print(f"  -> {out_dir}\n")
 
     run_all(problem_ids, args.arm, args.max_trials, args.temperature, args.seed, out_dir)
 

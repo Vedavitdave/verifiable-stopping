@@ -3,7 +3,7 @@
 ask_model and compile_and_simulate are monkeypatched throughout, so these tests need
 neither Ollama nor iverilog running and never touch the network. The only real file I/O is
 writing candidate .v files into a tempdir standing in for
-results/escalation/<arm>/<problem_id>/candidates/.
+results/escalation/seed<N>/<arm>/<problem_id>/candidates/.
 
 Run:
   cd ~/Documents/URECA/verifiable-stopping/verilog_eval_demo
@@ -441,6 +441,15 @@ class EscalationLoopTestCase(unittest.TestCase):
         after = sorted(p.name for p in rel.PROB_DIR.iterdir())
 
         self.assertEqual(before, after)
+
+
+class DefaultOutDirTestCase(unittest.TestCase):
+    def test_partitions_by_seed_then_arm(self):
+        d0 = rel.default_out_dir(0, "escalate")
+        d3 = rel.default_out_dir(3, "latest")
+        self.assertEqual(d0.parts[-2:], ("seed0", "escalate"))
+        self.assertEqual(d3.parts[-2:], ("seed3", "latest"))
+        self.assertEqual(d0.parent.parent.name, "escalation")
 
 
 class CandidateHashTestCase(unittest.TestCase):
