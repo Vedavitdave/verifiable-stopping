@@ -9,6 +9,8 @@ env/
 # results are regenerated; keep the dir but ignore heavy outputs
 results/*.png
 results/*.csv
+# derived feature table: 11MB, regenerated in ~1s by extract_features.py
+results/features.jsonl
 !results/.gitkeep
 
 # reflexion loop(s): generated candidate RTL + compiled sims are regenerable -- not versioned
