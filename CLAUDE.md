@@ -31,8 +31,9 @@ repair operators.
 > **History:** this began as "when should an agent stop?" over a knowledge-graph task. Anupam
 > redirected it (~2026-08) toward **escalating RTL debugging loops**: different failure levels need
 > different techniques; build an orchestration layer; reset context between levels to avoid "context
-> rot"; a value model is the brain deciding retry vs escalate vs give up. He also said "define a value
-> model and then a coarse model" — **"coarse model" was never clarified; still open.**
+> rot"; a value model is the brain deciding retry vs escalate vs give up. He also said to define a value
+> model and then a **cost model** — this has since been discussed and is settled; it is not an open
+> question. (Earlier notes mis-recorded it as "coarse model".)
 
 ## The pipeline
 
