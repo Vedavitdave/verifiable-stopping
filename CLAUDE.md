@@ -1,71 +1,154 @@
 # CLAUDE.md — project context for Claude Code
 
-Read this first. It's the map of the project so you (Claude Code) can help without re-deriving everything.
+Read this first. It's the map of the project so you can help without re-deriving everything.
+**Last updated 2026-09-02.**
+
+## Who
+
+NTU URECA undergraduate research. Supervisor **Prof. Anupam Chattopadhyay** (hardware/chip design),
+TA **Lim Yan Rui**, AI engineer **Aneesh Bendale** advising.
+
+Vedavit is a 2nd-year CS undergrad. Intermediate Python. **No RL background — never assume it;
+define jargon the moment you use it.** He wants to be taught, not handed answers: if he can derive
+something, ask instead of telling. Be honest about what is toy, heuristic, or scientifically weak —
+don't flatter the work. Concise and direct.
 
 ## What this project is
 
-NTU URECA undergraduate research: **Verifier-Calibrated Process-Value Stopping for LLM Agents.**
-Goal: teach an LLM agent to decide *when to stop* (stop generating / revising / sampling) at the
-right moment — not so early it's wrong, not so late it wastes compute — and crucially, avoid
-**confident-but-wrong early stopping**.
+**A learned reward/value model that, inside an LLM Verilog repair loop, decides (a) which repair
+strategy to escalate to next and (b) when to stop — optimised for tokens per solved problem, not
+solve rate alone.** Published repair techniques are the *action space*; we are not inventing new
+repair operators.
 
-- **RQ1 (value):** can an explicit process-value estimate ("is one more step worth it?") beat
-  confidence-based and trajectory-based stopping?
-- **RQ2 (verifier — the novel contribution):** does gating termination with an external,
-  independent verifier reduce confident-wrong stopping beyond any internal signal, esp. under
-  distribution shift?
-- **Hypothesis:** explicit value beats confidence stopping (less compute, same/better accuracy);
-  the verifier gate helps further.
+- **RQ1 (value):** can an explicit process-value estimate beat confidence- and stability-based stopping?
+- **RQ2 (verifier, the novel bit):** does gating termination on an external independent verifier
+  reduce confident-but-wrong stopping, especially under distribution shift?
+- **Core thesis (hypothesis, ours):** a PRM is a *backward-looking* validity check, not a
+  *forward-looking* stopping signal. "Stop when score > τ" is a selection process over the score's
+  false positives — Goodhart on the time axis. The repair is an exogenous verifier whose errors are
+  independent of the generator's.
 
-## The pipeline (all local, no GPU needed yet)
+> **History:** this began as "when should an agent stop?" over a knowledge-graph task. Anupam
+> redirected it (~2026-08) toward **escalating RTL debugging loops**: different failure levels need
+> different techniques; build an orchestration layer; reset context between levels to avoid "context
+> rot"; a value model is the brain deciding retry vs escalate vs give up. He also said "define a value
+> model and then a coarse model" — **"coarse model" was never clarified; still open.**
 
-`prompt -> local LLM writes Verilog -> iverilog runs the testbench -> PASS/FAIL`
+## The pipeline
 
-- **Agent:** `qwen2.5-coder:7b` via **Ollama** (HTTP API at `http://localhost:11434/api/generate`).
-- **Verifier:** Icarus Verilog (`iverilog` + `vvp`) running **VerilogEval** testbenches.
-- **Task/benchmark:** VerilogEval spec-to-RTL (model must produce a module named `TopModule`;
-  each problem ships `_prompt.txt`, `_ref.sv` (reference = `RefModule`), `_test.sv` (testbench)).
+```
+spec (_prompt.txt)
+  → GENERATE   Qwen2.5-Coder-7B via Ollama (localhost:11434/api/generate)
+  → VERIFY     iverilog + vvp on VerilogEval _test.sv + _ref.sv   → PASS iff "Mismatches: 0"
+  → REFLECT    separate LLM call → structured JSON
+               {root_cause, observed_problem, recommended_change, failure_category, confidence}
+  → CONTROLLER currently RULE-BASED  ← this is what the value model replaces
+  → REPAIR / ESCALATE → loop (budget 5 evaluated candidates)
+```
+
+**Rungs implemented:**
+
+| Rung | Action | Escalation trigger |
+|---|---|---|
+| 0 | repair in place (Reflexion-style) | `two_consecutive_failures`, `repeated_candidate_hash` |
+| 1 | reset + resample (discard context, bumped temp + fresh seed, self-checking) | `rung1_selfcheck_exhausted` |
+| 2 | reason-then-generate | (top rung) |
+
+Constants: `L1_TEMPERATURE_BUMP=1.0`, `L1_TEMPERATURE_CAP=1.2`, `L1_RETRY_TEMPERATURE_STEP=0.2`,
+`L1_MAX_RETRIES=2`, `L2_TEMPERATURE_BUMP=0.5`, `L2_TEMPERATURE_CAP=0.9`, `MEMORY_CAP=4`.
+
+**Three arms:** `latest` (control — repair sees only the most recent reflection) ·
+`memory` (sees up to 4 past failed attempts — Reflexion's actual design) · `escalate` (the ladder).
 
 ## Repo layout
 
-- `src/` — the toy stopping-policy comparison harness (synthetic task; demonstrates the hypothesis).
-- `verilog_verifier_demo/` — minimal "verifier works" demo (full adder + testbench + model->verify loop).
-- `verilog_eval_demo/problems/` — real VerilogEval problems (Prob001..Prob030 trios).
-- `verilog_eval_demo/run_verilogeval.py` — single-shot pass@1 runner.
-- `verilog_eval_demo/run_sampling_baseline.py` — best-of-N sampling baseline (step-type #3).
-- `results/` — generated plots/data (gitignored).
+- `verilog_eval_demo/verilog_pipeline.py` — shared helpers: `ask_model` (real Ollama telemetry),
+  `extract_interface`, `compile_and_simulate`
+- `verilog_eval_demo/run_escalation_loop.py` — the 3 arms + the ladder (main experiment)
+- `verilog_eval_demo/run_reflexion_loop.py`, `run_reflexion_all.py` — single-arm Reflexion loop
+- `verilog_eval_demo/compare_arms.py` — multi-seed arm comparison + McNemar
+- `verilog_eval_demo/problems/` — all 156 VerilogEval trios
+- `verilog_eval_demo/run_{sampling,revision,reasoning}_baseline.py`, `run_verilogeval.py` — early
+  30-problem baselines. **Superseded** (easy subset, unmatched temperatures). Do not change; history.
+- `src/` — the original synthetic stopping-policy harness. Superseded; kept for provenance.
+- `nscc/*.pbs` — PBS jobs for NSCC ASPIRE 2A
+- `results/escalation/seed{0..3}/{latest,memory,escalate}/<problem>/trajectory.jsonl` — **6,313 records**
+- `docs/` — see below
 
-## Current status
+## Key results (measured, not estimated)
 
-Base foundation works end-to-end on an M4/16GB laptop. Got 92% pass@1 on 12 problems; scaled to 30.
-The loop is currently **single-shot / sampling** — a genuine stop/continue decision doesn't exist yet.
+Pooled over 4 seeds, 624 problem-instances per arm:
 
-## The plan (what to build next)
+| Arm | Solved | Rate | Tokens/solved |
+|---|---|---|---|
+| `latest` | 270/624 | 43.3% | 15,301 |
+| `memory` | 272/624 | 43.6% | 18,239 |
+| **`escalate`** | **305/624** | **48.9%** | **14,057** |
 
-Supervisor (Lim) asked to try **all three "step" definitions**, measure a **baseline** for each,
-then build the **value model**:
-1. **Sampling** (a step = one more independent attempt) — `run_sampling_baseline.py`. IN PROGRESS.
-2. **Revision rounds** (write -> see failing tests -> revise -> repeat) — NEXT.
-3. **Reasoning steps** (think in segments before committing code) — LAST.
-For each: build the loop, collect trajectories, measure baseline (accuracy vs steps). Then train a
-process-value model to beat the baselines, then add the verifier-calibrated stopping (RQ2).
+- **Escalation wins on both axes** — better solve rate *and* cheaper per solved problem. Beats the
+  control in every seed (+7, +8, +11, +9).
+- **Reflexion-style memory is a null result that costs 20% more** (p=0.86).
+- **~81% cycling** among problems needing >1 trial. Therefore: **"stop when the model repeats a
+  candidate" saves 53% of compute and loses 0 solved problems.** *This is the bar the learned value
+  model must beat.* If it can't beat a hash, the contribution collapses.
+- **Localization is broken: 0/143** — reflections never cite the compiler's line number.
+- **The localization signal was already there.** Every testbench prints
+  `Hint: Output 'q' has 73 mismatches. First mismatch occurred at time 40.` plus semantic hints
+  ("Your reset should be asynchronous, but doesn't appear to be"). Already in 3,734 stored records,
+  never parsed.
+- **First-divergence time is predictive** (early t≤50: 9.1% vs mid: 28.2% eventual solve).
+  **Failure-location stability is null** (6.0% vs 5.8%) — despite being HDLFORGE's headline feature.
+
+Full detail: `docs/reflexion_results.md`, `docs/review_reconciliation.md`.
+
+## Next task
+
+**Build the `Hint:` line feature extractor** — parse every stored `sim_output` into structured
+features (diverging signal set, first-divergence time per signal, mismatch fraction, semantic hint
+flags), retroactively over all 6,313 records. No GPU needed. Unblocks the value model.
+
+Then: stratified ~30-problem subset → train the value model (AgentPRM promise/progress, TD+GAE,
+**held-out PROBLEM split, not a trial split — that leaks**) → evaluate vs stop-on-repeat, fixed-5,
+fixed ladder, random rung, rung-only ablations, and HDLFORGE's 5-signal logistic score.
 
 ## Conventions & gotchas
 
-- **Model:** always `qwen2.5-coder:7b` via Ollama. Temperature 0 for deterministic, ~0.8 for sampling diversity.
-- **iverilog version:** local install is **v13**, but VerilogEval expects **v12**. v13 rejects the
-  testbenches' waveform-dump lines, so the local `_test.sv` copies have had `$dumpfile`/`$dumpvars`
-  stripped (waveform-only; does NOT affect scoring). For an "official" run use iverilog v12.
-- **Compile:** `iverilog -Wall -Winfloop -Wno-timescale -g2012 -s tb -o sim <cand> <test> <ref>`;
-  run `vvp sim`; PASS iff output has `Mismatches: 0`.
-- **Git:** normal loop — `git add -A && git commit -m "..." && git push` (Keychain stores the token).
+- **Model:** always `qwen2.5-coder:7b` via Ollama.
+- **iverilog:** local install is **v13**, VerilogEval expects **v12**. v13 rejects the testbenches'
+  `$dumpfile`/`$dumpvars` lines, so local `_test.sv` copies have them stripped (waveform-only; does
+  **not** affect scoring).
+- **Compile:** `iverilog -Wall -Winfloop -Wno-timescale -g2012 -s tb -o sim <cand> <test> <ref>`,
+  then `vvp sim`. PASS iff `Mismatches: 0`.
+- **Parse the interface from `_prompt.txt`, never from the candidate code** — parsing it from the
+  candidate reinforces a wrong port list across trials.
+- **Bound verifier output before it enters any prompt** (40 lines / 2000 chars). Without this:
+  long compile dump → long repair prompt → longer rambling generation → longer next dump.
+  Observed blow-up 821 → 8,296 tokens/trial.
+- **Cycle detection uses the normalised hash** (strip comments, collapse whitespace, drop whitespace
+  around `( ) [ ] , ;`). Exact hashing undercounts cycling.
+- **Rung 1 was once a silent no-op:** at temp 0.7 the model produced byte-identical greedy output.
+  The diversity threshold sits between 0.7 and 0.9. Any new stochastic rung must be **self-checking**.
+- **Git:** `git add -A && git commit -m "..." && git push` (Keychain holds the token).
+- **Statistics honesty:** pooling 4 seeds over the same 156 problems inflates McNemar significance —
+  seeds are not independent samples. Report the consistent per-seed margin.
 
-## Research notes (in this repo, docs/)
+## Docs in this repo
 
-- `docs/research_notes.md` — must-know foundations, updated as papers are read
-- `docs/proposal.md` — the original research proposal (Proposal 1 is primary)
-- `docs/roadmap.md` — interleaved reading + build roadmap
-- `docs/project_so_far.md` — plain-language summary of progress
+- `docs/reflexion_results.md` — the Reflexion study results
+- `docs/literature_review.md` — systematic review (~795 lines). **Primary lit document.**
+- `docs/review_reconciliation.md` — reconciles the Claude Code and Gemini reviews; citation audit
+- `docs/research_notes.md` — running "must-know" notes; append as papers are studied
+  (legend: plain = established lit, `[HYP]` = our hypothesis, `[ME]` = project implication)
+- `docs/proposal.md`, `docs/roadmap.md`, `docs/project_so_far.md` — older; partly superseded
 
-Papers: Let's Verify Step by Step (done), CaRT (in progress), AgentPRM (next) — these design the value model.
-Keep `docs/research_notes.md` updated as new papers are studied.
+## Positioning (for write-ups)
+
+Nearest prior work is **HDLFORGE (arXiv:2603.04646)** — a *learned* escalation controller in an RTL
+loop, but it escalates **models** (7B → Claude 3.5) via a 5-feature logistic score and reports
+**latency, not tokens**. A reviewer will raise it; the differentiation must be explicit: heterogeneous
+*technique* actions, a trajectory-trained value model, and cost-per-solved as the headline metric.
+
+**⚠ Verify every citation independently.** A Gemini Deep Research review supplied real papers with
+fabricated arXiv IDs (one ID reused across four papers). Correct IDs for the ones that matter:
+CVDP **2506.14074**, "Why Retrying Fails" **2605.08563**, Veri-Sure **2601.19747**,
+SynthFix **2604.17184**, HyDRA **2605.17106**, AgentPRM **2511.08325**, HDLFORGE **2603.04646**.
