@@ -25,13 +25,18 @@ def _skeleton(required):
     return {k: None for k in required}
 
 
-CTX = {**_skeleton(schema.CONTEXT_REQUIRED), "schema_version": schema.VERSION,
-       "current_rung": 0, "highest_rung_reached": 0, "iteration": 1}
+from ace.seeds import SEED_SCHEME_VERSION  # noqa: E402
+
+CTX = {**_skeleton(schema.CONTEXT_REQUIRED), "schema_version": 1,
+       "current_rung": 0, "highest_rung_reached": 0, "iteration": 1,
+       "base_seed": 0, "seed_scheme_version": SEED_SCHEME_VERSION,
+       "action_invocations": {}}
 
 ITER = {
     **_skeleton(schema.ITERATION_REQUIRED),
     "record_type": "iteration", "problem_id": "P", "run_id": "r", "seed": 0,
     "trajectory_schema_version": schema.VERSION,
+    "base_seed": 0, "seed_scheme_version": SEED_SCHEME_VERSION,
     "iteration": 1, "model": "m", "arm": "escalate", "trial_number": 1,
     "coordinator_action": "initial_generation", "coordinator_reason": "no candidate yet",
     "coordinator_signals": {}, "current_rung": 0, "terminate": False,
@@ -58,6 +63,8 @@ TERM = {
     **_skeleton(schema.TERMINAL_REQUIRED),
     "record_type": "termination", "problem_id": "P", "run_id": "r", "seed": 0,
     "trajectory_schema_version": schema.VERSION,
+    "base_seed": 0, "seed_scheme_version": SEED_SCHEME_VERSION,
+    "action_invocations": {},
     "iteration": 1, "terminate": True, "iterations_run": 1,
     "termination_reason": "saturated(no_improvement_streak=5>=n=5)", "solved": False,
     "best_metric": {"tier_name": "FUNCTIONAL", "mismatch_frac": 0.05},

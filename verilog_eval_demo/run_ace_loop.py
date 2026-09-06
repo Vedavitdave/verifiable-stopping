@@ -55,10 +55,11 @@ from ace.coordinator import (                          # noqa: E402
 )
 from ace.metrics import metric_from_verify          # noqa: E402
 from ace.reflector import reflect                   # noqa: E402
+from ace.seeds import SEED_SCHEME_VERSION, SeedBook  # noqa: E402
 
 PROB_DIR = HERE / "problems"
 DEFAULT_OUT_ROOT = HERE.parent / "results" / "ace"
-TRAJECTORY_SCHEMA_VERSION = 1
+TRAJECTORY_SCHEMA_VERSION = 2
 
 
 def new_run_id() -> str:
@@ -92,9 +93,13 @@ def run_problem(
 
     ctx = AgentContext(
         problem_id=problem_id, run_id=run_id, seed=seed,
-        spec=spec, interface=interface,
+        spec=spec, interface=interface, base_seed=seed,
         role_model_map={"generator": MODEL, "reflector": MODEL},
     )
+    # Seeds derive from per-action invocation counters, never from the iteration
+    # number: two policies reaching the same numbered invocation of the same action
+    # get the same sample, so a difference between them is attributable to the policy.
+    seedbook = SeedBook(base_seed=seed, problem_id=problem_id)
     coord = coordinator_factory(ctx)
 
     termination_reason: Optional[str] = None
@@ -117,6 +122,7 @@ def run_problem(
                 "trajectory_schema_version": TRAJECTORY_SCHEMA_VERSION,
                 "record_type": "iteration",
                 "problem_id": problem_id, "run_id": run_id, "seed": seed,
+                "base_seed": seed, "seed_scheme_version": SEED_SCHEME_VERSION,
                 "iteration": iteration,
                 "model": MODEL,
                 **decision.to_log(),
@@ -139,12 +145,20 @@ def run_problem(
 
             while True:
                 action = A.get(decision.action)
-                att_seed, att_temp = seed + iteration, temperature
+                att_temp = temperature
                 if is_diversity_retry:
-                    att_seed, att_temp = A.diversity_params(att_seed, att_temp)
+                    att_temp = A.diversity_temperature(att_temp)
+                else:
+                    # a fresh invocation of this action; a diversity retry re-uses the
+                    # same invocation index at a higher retry_index
+                    invocation_index = seedbook.next_invocation(decision.action)
+                    retry_index = 0
+                ctx.action_invocations = dict(seedbook.action_invocations)
 
                 try:
-                    result = action.run(ctx, seed=att_seed, temperature=att_temp)
+                    result = action.run(ctx, seeds=seedbook,
+                                        invocation_index=invocation_index,
+                                        retry_index=retry_index, temperature=att_temp)
                 except NotImplementedError as exc:
                     fatal = ("action_not_implemented", f"action_not_implemented: {exc}")
                     break
@@ -161,8 +175,11 @@ def run_problem(
                     "attempt": len(attempts) + 1,
                     "action": decision.action,
                     "rung": ctx.current_rung,
-                    "seed": att_seed,
+                    "seed": result.seed,
                     "temperature": att_temp,
+                    "action_invocation_index": invocation_index,
+                    "retry_index": retry_index,
+                    "seed_provenance": result.provenance,
                     "diversity_retry": is_diversity_retry,
                     "candidate_hash": h_exact,
                     "candidate_hash_norm": h_norm,
@@ -183,6 +200,7 @@ def run_problem(
                 if route.kind == "diversity_retry":
                     retry_used = True
                     is_diversity_retry = True
+                    retry_index += 1      # same invocation, a different retry stream
                     continue
                 # escalate: ask the Coordinator for the higher rung's entry action
                 is_diversity_retry = False
@@ -272,7 +290,7 @@ def run_problem(
 
             # ---------------------------------------------------------- REFLECTOR
             if not verify["passed"]:
-                rr = reflect(ctx, seed=seed + iteration)
+                rr = reflect(ctx, seeds=seedbook)
                 record.update(rr.to_log())
                 delta_ref = coord.observe_reflection(rr.reflection)
                 record["context_delta_reflection"] = delta_ref.to_dict()
@@ -294,6 +312,9 @@ def run_problem(
             "problem_id": problem_id, "run_id": run_id, "seed": seed,
             "iteration": iteration,
             "record_type": "termination",
+            "base_seed": seed,
+            "seed_scheme_version": SEED_SCHEME_VERSION,
+            "action_invocations": dict(seedbook.action_invocations),
             "terminate": True,
             "current_rung": ctx.current_rung,
             "highest_rung_reached": ctx.highest_rung_reached,
@@ -378,7 +399,9 @@ def main(argv=None) -> int:
     run_dir = args.out_root / run_id
     cfg = factory(AgentContext()).config()
     cfg.update({"run_id": run_id, "seed": args.seed, "temperature": args.temperature,
-                "model": MODEL, "problems": ids})
+                "model": MODEL, "problems": ids,
+                "seed_scheme_version": SEED_SCHEME_VERSION,
+                "trajectory_schema_version": TRAJECTORY_SCHEMA_VERSION})
 
     print(f"ACE harness | run {run_id} | {len(ids)} problem(s)")
     print(json.dumps(cfg, indent=2))

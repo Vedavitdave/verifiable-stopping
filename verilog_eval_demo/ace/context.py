@@ -30,6 +30,7 @@ from typing import Any, Optional
 
 from .metrics import Comparison, Metric, better_of, compare
 from ._reuse import extract_features
+from .seeds import SEED_SCHEME_VERSION
 
 SCHEMA_VERSION = 1
 
@@ -153,6 +154,13 @@ class AgentContext:
     duplicate_generations: int = 0        # duplicates produced across the whole run
     diversity_retries: int = 0            # diversity retries attempted
     action_exhausted: bool = False
+
+    # --- seeding (scheme v2) ---------------------------------------------------
+    # Seeds derive from PER-ACTION invocation counters, never from the iteration
+    # number, so a policy that skips or adds an iteration gets the same samples.
+    base_seed: int = 0
+    seed_scheme_version: int = SEED_SCHEME_VERSION
+    action_invocations: dict[str, int] = field(default_factory=dict)
 
     # --- latest cycle ----------------------------------------------------------
     latest_candidate: Optional[str] = None
@@ -365,6 +373,9 @@ class AgentContext:
             "duplicate_generations": self.duplicate_generations,
             "diversity_retries": self.diversity_retries,
             "action_exhausted": self.action_exhausted,
+            "base_seed": self.base_seed,
+            "seed_scheme_version": self.seed_scheme_version,
+            "action_invocations": dict(self.action_invocations),
             "latest_action": self.latest_action,
             "latest_candidate_path": self.latest_candidate_path,
             "current_metric": self.current_metric.to_dict() if self.current_metric else None,

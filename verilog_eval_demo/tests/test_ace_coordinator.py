@@ -10,6 +10,7 @@ from ace import termination as T                  # noqa: E402
 from ace.context import AgentContext              # noqa: E402
 from ace.coordinator import Coordinator, LadderPolicy  # noqa: E402
 from ace.metrics import metric_from_verify        # noqa: E402
+from ace.seeds import SeedBook                    # noqa: E402
 from tests.test_ace_context import compile_fail, functional, passing  # noqa: E402
 
 
@@ -174,7 +175,8 @@ class WaveformExtensionPointTest(unittest.TestCase):
         self.assertFalse(a.implemented)
         self.assertFalse(a.applicable(AgentContext()))
         with self.assertRaises(NotImplementedError):
-            a.run(AgentContext(), seed=0, temperature=0.0)
+            a.run(AgentContext(), seeds=SeedBook(base_seed=0, problem_id="P"),
+                  invocation_index=1, retry_index=0, temperature=0.0)
 
     def test_coordinator_never_selects_it_in_this_phase(self):
         c = coord()

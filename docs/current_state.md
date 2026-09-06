@@ -3,7 +3,8 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-09-07 · **HEAD:** `dc91253` · **11 commits ahead of `origin/main`** (not pushed)
+**Updated:** 2026-09-07 · **13 commits ahead of `origin/main`** (not pushed)
+**Trajectory schema v2 · seed scheme v2 · 209 tests passing**
 
 ---
 
@@ -45,9 +46,15 @@ Everything is reused through one file, `ace/_reuse.py`; nothing was reimplemente
   retained/compressed/dropped and why), bounded to the model while full history stays
   on disk. A reflection enters as a *hypothesis* and is only promoted to *confirmed*
   by measured improvement.
-- **Schema frozen at v1** (`ace/schema.py`) — required/optional field sets for
-  iteration records, terminal records, context, telemetry, decisions and generation
-  attempts, asserted in tests *and* against live records.
+- **Schema frozen at v2** (`ace/schema.py`) — required/optional field sets for
+  iteration records, terminal records, context, telemetry, decisions, generation
+  attempts and seed provenance, asserted in tests *and* against live records.
+- **Seed scheme v2** (`ace/seeds.py`) — generation seeds derive from
+  `base_seed | problem_id | role | stream | invocation_index | retry_index` via
+  SHA-256, never from the iteration number. Counters are **per action**, so the first
+  `reset_resample` draws the same sample whether it lands at iteration 2 or 8.
+  Reflection seeds key on the candidate hash. Every call carries provenance sufficient
+  to re-derive its seed.
 - **Waveform** — `vcd_to_json.py` + `dumper.v` exist and are costed (209-token window,
   98.9% smaller than a raw dump). `waveform_window` is a **registered but
   unimplemented** action; the Coordinator never selects it.
@@ -98,12 +105,10 @@ a true no-op when no duplicates occur.
 
 ## Unresolved problems
 
-1. **Seed confounding — blocking for any policy comparison.** Generation seeds derive
-   from the *iteration index*, so any policy that changes how many iterations elapse
-   also changes the sample stream. `fixed` vs `saturation` vs `stop_on_repeat` vs the
-   learned policy are therefore **not comparable**: a difference cannot be attributed
-   to the policy rather than to reshuffled sampling. Demonstrated live — the same
-   `reset_resample` gave a compile failure at internal seed 6 and a PASS at seed 4.
+1. **Three seed regimes exist and must never be compared** — legacy (frozen),
+   ACE schema-v1 smoke runs, and ACE schema-v2 onward. Only v2 runs are
+   policy-comparable. `seed_scheme_version` identifies the regime on every record.
+   *Seed confounding itself is now FIXED (D-23).*
 2. **CVDP feature transfer, unverified.** Every feature in `extract_features.py` is
    parsed from VerilogEval's `Hint:` grammar. CVDP is a different harness and is not
    on disk. If it emits nothing equivalent, `failure_signature()` does not transfer
@@ -116,18 +121,18 @@ a true no-op when no duplicates occur.
 
 ## Decisions requiring user input
 
-1. **Approve the seed fix.** Derive seeds from a run-level key — `(problem, action,
-   rung, attempt-count)` — or a per-call RNG independent of the path taken. Changes
-   reproducibility of anything already collected with this harness, so it needs a
-   deliberate call.
-2. **`reset_after_no_improvement` is 2 by inheritance from the legacy ladder.** Should
+1. **`reset_after_no_improvement` is 2 by inheritance from the legacy ladder.** Should
    be chosen deliberately before collection.
-3. **Per-role models** — ACE-RTL uses a stronger Reflector than Generator.
+2. **Per-role models** — ACE-RTL uses a stronger Reflector than Generator.
    `role_model_map` already supports it; currently both are the 7B.
 
 ## Exact recommended next step
 
-**Fix the seed derivation, then re-run `validate_live.py --hard-cap 12` and confirm
-Prob102 stays byte-identical** (it has no duplicates, so it is the control: its 9
-candidate hashes must not move). That single check tells you whether the new seeding
-is policy-independent. Only then begin trajectory collection.
+**Run `python3 validate_live.py --hard-cap 12` once** to confirm the v2 harness works
+against the live model. Expect the candidate hashes to differ from every earlier run —
+that is correct, because the seeds are now derived differently. **Do not read any
+pass/fail difference as policy performance**; the comparison to make is that every
+derived seed re-derives from its provenance and the frozen v2 contract holds against
+live records, both of which the validator now checks automatically.
+
+After that: decide `reset_after_no_improvement`, then begin trajectory collection.

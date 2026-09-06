@@ -1,4 +1,12 @@
-"""FROZEN trajectory schema, version 1.
+"""FROZEN trajectory schema, version 2.
+
+VERSION HISTORY
+    v1  2026-09-07  first freeze. Generation seeds were ITERATION-DERIVED.
+    v2  2026-09-07  seed scheme v2: policy-independent per-action seed streams, plus
+                    the provenance fields needed to reproduce any call. Bumped
+                    deliberately rather than changed silently -- v1 and v2 runs use
+                    different sampling and MUST NOT be compared for performance.
+
 
 These field sets are a CONTRACT. The reward model's training set will be built from
 trajectories written against them, so a silent change would split the corpus into
@@ -16,13 +24,14 @@ the terminal event under `failed_generation`, never as an iteration.
 """
 from __future__ import annotations
 
-VERSION = 1
+VERSION = 2
 
 RECORD_TYPE_ITERATION = "iteration"
 RECORD_TYPE_TERMINATION = "termination"
 
 ITERATION_REQUIRED = frozenset({
     "trajectory_schema_version", "record_type", "problem_id", "run_id", "seed",
+    "base_seed", "seed_scheme_version",
     "iteration", "model",
     # coordinator decision
     "coordinator_action", "coordinator_reason", "coordinator_signals", "current_rung",
@@ -46,10 +55,12 @@ ITERATION_OPTIONAL = frozenset({
     "reflection", "reflection_parse_ok", "reflection_raw", "reflection_error",
     "reflection_contained_code", "reflection_call", "reflection_prompt_chars",
     "reflection_fields_supplied", "context_delta_reflection",
+    "reflection_seed_provenance",
 })
 
 TERMINAL_REQUIRED = frozenset({
     "trajectory_schema_version", "record_type", "problem_id", "run_id", "seed",
+    "base_seed", "seed_scheme_version", "action_invocations",
     "iteration", "terminate", "termination_reason", "solved", "iterations_run",
     "best_metric", "best_candidate_path", "no_improvement_streak",
     "attempted_candidates", "distinct_normalised_candidates",
@@ -61,6 +72,7 @@ TERMINAL_OPTIONAL = frozenset()
 
 CONTEXT_REQUIRED = frozenset({
     "schema_version", "problem_id", "run_id", "seed", "dataset", "role_model_map",
+    "base_seed", "seed_scheme_version", "action_invocations",
     "iteration", "hard_cap",
     "current_rung", "highest_rung_reached", "pending_rung_entry",
     "duplicate_generations", "diversity_retries", "action_exhausted",
@@ -90,7 +102,15 @@ DECISION_OPTIONAL = frozenset()
 GENERATION_ATTEMPT_REQUIRED = frozenset({
     "attempt", "action", "rung", "seed", "temperature", "diversity_retry",
     "candidate_hash", "candidate_hash_norm", "duplicate", "calls",
+    "action_invocation_index", "retry_index", "seed_provenance",
 })
+
+# Everything needed to reproduce one model call's seed.
+SEED_PROVENANCE_REQUIRED = frozenset({
+    "base_seed", "derived_seed", "seed_scheme_version", "problem_id", "stream",
+    "action", "action_invocation_index", "retry_index", "role",
+})
+SEED_PROVENANCE_OPTIONAL = frozenset()
 GENERATION_ATTEMPT_OPTIONAL = frozenset({"route"})   # present only on a duplicate
 
 

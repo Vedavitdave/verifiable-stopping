@@ -24,9 +24,13 @@ from tests.test_ace_loop import (                  # noqa: E402
 
 
 class VersionPinTest(unittest.TestCase):
-    def test_version_is_pinned_at_one(self):
-        self.assertEqual(schema.VERSION, 1)
+    def test_version_is_pinned_at_two(self):
+        """v2 == seed scheme v2. Bumped deliberately from v1, which used
+        iteration-derived seeds; the two must never be compared for performance."""
+        self.assertEqual(schema.VERSION, 2)
         self.assertEqual(loop.TRAJECTORY_SCHEMA_VERSION, schema.VERSION)
+        from ace.seeds import SEED_SCHEME_VERSION
+        self.assertEqual(SEED_SCHEME_VERSION, 2)
 
     def test_record_type_constants(self):
         self.assertEqual(schema.RECORD_TYPE_ITERATION, "iteration")
@@ -96,7 +100,18 @@ class ContractTest(HarnessTestCase):
 
     def test_context_schema_version_is_pinned(self):
         recs, _, _ = self._all()
-        self.assertEqual(recs[0]["context_before"]["schema_version"], 1)
+        self.assertEqual(recs[0]["context_before"]["schema_version"], 1)  # AgentContext
+
+    def test_seed_provenance_matches_the_contract(self):
+        recs, _, _ = self._all()
+        provs = [pv for r in recs for a in r["generation_attempts"]
+                 for pv in a["seed_provenance"]]
+        provs += [r["reflection_seed_provenance"] for r in recs
+                  if r.get("reflection_seed_provenance")]
+        self.assertTrue(provs)
+        for pv in provs:
+            self.assert_contract(pv, schema.SEED_PROVENANCE_REQUIRED,
+                                 schema.SEED_PROVENANCE_OPTIONAL, "seed provenance")
 
     # ---- 4. model-call telemetry ---------------------------------------------
     def test_every_model_call_matches_the_telemetry_contract(self):

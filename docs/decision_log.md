@@ -155,3 +155,52 @@ They run 30 iterations × 5 parallel on a 550B model; we run a hard cap of 20 ×
 on a 7B.
 *Why:* on our corpus trials 3–5 already consume 61% of compute to rescue 4 problems and
 trial 5 rescued nothing. Single-process is a genuine gap, left as an extension point.
+
+## Reproducibility
+
+**D-23 — Seed scheme v2: policy-independent per-action seed streams.** 2026-09-07
+Generation seeds no longer derive from the global iteration number. They derive from a
+stable key — `base_seed | problem_id | role | stream | invocation_index | retry_index`
+— hashed with **SHA-256** (not Python's `hash()`, which is randomised per process) and
+folded into the backend's seed range. `invocation_index` counts invocations *of that
+action*, so the first `reset_resample` for a given (base seed, problem) draws the same
+sample whether it lands at global iteration 2, 3 or 8. Streams are independent per
+action and per role, so adding a reflection call cannot shift a future generation seed.
+Reflection seeds key on the **candidate hash**, not a call counter.
+
+*Why:* seeds derived from position made termination policies **non-comparable** — a
+difference could never be attributed to the policy rather than to reshuffled sampling.
+Observed live: the same `reset_resample` gave a compile failure at internal seed 6
+(reached at iteration 3) and a PASS at seed 4 (reached at iteration 2). That looked
+like a policy win and was not.
+
+*Scope:* the ACE harness only. The frozen legacy pipeline and its results are
+untouched and must not be reinterpreted.
+
+**D-24 — Three seed regimes exist; never compare across them.** 2026-09-07
+
+| Regime | Seeding | Comparable with |
+|---|---|---|
+| Legacy pipeline (frozen, `legacy-fixed-ladder`) | iteration-derived | itself only |
+| ACE schema **v1** smoke runs | iteration-derived | itself only |
+| ACE schema **v2** onward | policy-independent per-action | itself only |
+
+**No performance comparison may mix regimes.** The `seed_scheme_version` field is on
+every record and every provenance entry so the regime is always identifiable.
+
+**D-25 — Schema bumped to v2 deliberately, not silently.** 2026-09-07
+v2 adds `base_seed`, `seed_scheme_version`, `action_invocations`, per-attempt
+`action_invocation_index` / `retry_index` / `seed_provenance`, and
+`reflection_seed_provenance`. `SEED_PROVENANCE_REQUIRED` is its own contract: every
+model call can be reproduced from its record alone.
+*Why the bump rather than an edit:* v1 and v2 runs sample differently, so silently
+sharing a version number would let them be pooled into one corpus.
+
+**D-26 — The two multi-call actions are now ACE-native.** 2026-09-07
+`reset_resample` and `reason_then_generate` no longer delegate to the frozen
+`_rung1_generate` / `_l2_generate`, because those compute their own seeds from the loop
+position — exactly what v2 removes, in a file that must not change. The ACE versions
+mirror their logic step for step and still import the frozen **prompt templates,
+temperature constants and telemetry merging** through `ace/_reuse.py`; only the seeding
+differs. Internal self-check retries occupy a sub-range of `retry_index` so they can
+never collide with outer diversity retries.

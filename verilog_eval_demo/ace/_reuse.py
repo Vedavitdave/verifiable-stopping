@@ -38,9 +38,21 @@ from run_reflexion_loop import (          # noqa: E402
 
 # --- normalisation / hashing / bounding (frozen legacy ladder) -----------------
 from run_escalation_loop import (         # noqa: E402
+    ACTION_L2,
+    ACTION_RESET,
+    ACTION_RESET_RETRY,
+    L1_MAX_RETRIES,
+    L1_RETRY_TEMPERATURE_STEP,
+    L1_TEMPERATURE_BUMP,
+    L1_TEMPERATURE_CAP,
+    L2_CODE_TEMPLATE,
+    L2_REASONING_TEMPLATE,
+    L2_TEMPERATURE_BUMP,
+    L2_TEMPERATURE_CAP,
     VERIFIER_OUTPUT_CHAR_CAP,
     VERIFIER_OUTPUT_LINE_CAP,
     _bounded_verifier_output,
+    _merge_generation_telemetry,
     candidate_hash,
     candidate_hash_norm,
     normalize_code,
@@ -55,4 +67,8 @@ __all__ = [
     "build_repair_prompt", "parse_reflection", "verifier_output_text",
     "VERIFIER_OUTPUT_CHAR_CAP", "VERIFIER_OUTPUT_LINE_CAP", "_bounded_verifier_output",
     "candidate_hash", "candidate_hash_norm", "normalize_code", "extract_features",
+    "ACTION_L2", "ACTION_RESET", "ACTION_RESET_RETRY",
+    "L1_MAX_RETRIES", "L1_RETRY_TEMPERATURE_STEP", "L1_TEMPERATURE_BUMP",
+    "L1_TEMPERATURE_CAP", "L2_CODE_TEMPLATE", "L2_REASONING_TEMPLATE",
+    "L2_TEMPERATURE_BUMP", "L2_TEMPERATURE_CAP", "_merge_generation_telemetry",
 ]

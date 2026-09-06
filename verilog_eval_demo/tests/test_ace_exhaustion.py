@@ -66,12 +66,17 @@ class RouteTest(unittest.TestCase):
             self.c.route_duplicate(retry_already_used=False)
         self.assertEqual(self.c.ctx.duplicate_generations, 3)
 
-    def test_diversity_params_are_bounded_and_deterministic(self):
-        s1, t1 = A.diversity_params(5, 0.0)
-        s2, t2 = A.diversity_params(5, 0.0)
-        self.assertEqual((s1, t1), (s2, t2))
-        self.assertNotEqual(s1, 5)
-        self.assertLessEqual(A.diversity_params(0, 1.5)[1], A.DIVERSITY_TEMPERATURE_CAP)
+    def test_diversity_retry_bumps_temperature_within_the_cap(self):
+        self.assertGreater(A.diversity_temperature(0.0), 0.0)
+        self.assertLessEqual(A.diversity_temperature(1.5), A.DIVERSITY_TEMPERATURE_CAP)
+
+    def test_a_diversity_retry_uses_a_different_retry_index_not_a_seed_offset(self):
+        """Scheme v2: the retry re-uses the SAME invocation index at retry_index+1."""
+        from ace.seeds import SeedBook
+        b = SeedBook(base_seed=0, problem_id="P")
+        base, _ = b.generation("reason_then_generate", 1, 0)
+        retry, _ = b.generation("reason_then_generate", 1, 1)
+        self.assertNotEqual(base, retry)
 
     def test_a_higher_rung_would_be_preferred_over_terminating(self):
         """When a waveform action is added above reasoning, a repeat at reasoning must
@@ -128,8 +133,14 @@ class LoopTest(unittest.TestCase):
         self.assertTrue(term["failed_generation"]["generation_attempts"][-1]["diversity_retry"])
 
     def test_a_successful_diversity_retry_continues_with_a_new_candidate(self):
+        """Diversify at exactly the seed the top-rung diversity retry will derive, so
+        the test targets the retry mechanism rather than call ordering."""
+        from ace.seeds import SeedBook
+        book = SeedBook(base_seed=0, problem_id="P")
+        retry_seed, _ = book.generation("reason_then_generate", 1, 1, call_type="code")
+
         def gen(p, t, seed=None, **k):
-            return (ALT if (seed or 0) >= A.DIVERSITY_SEED_OFFSET else MODULE), dict(TELEM)
+            return (ALT if seed == retry_seed else MODULE), dict(TELEM)
         s, its, term = self.run_loop(gen)
         self.assertGreaterEqual(len(its), 2, "the retry's novel candidate was not evaluated")
         second = its[1]

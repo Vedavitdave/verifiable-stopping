@@ -33,6 +33,7 @@ class ReflectionResult:
     call: Optional[dict] = None
     prompt_chars: int = 0
     fields_supplied: list[str] = field(default_factory=list)
+    provenance: Optional[dict] = None
 
     def to_log(self) -> dict[str, Any]:
         return {
@@ -44,13 +45,22 @@ class ReflectionResult:
             "reflection_call": self.call,
             "reflection_prompt_chars": self.prompt_chars,
             "reflection_fields_supplied": self.fields_supplied,
+            "reflection_seed_provenance": self.provenance,
         }
 
 
-def reflect(ctx, *, seed: int, temperature: float = 0.0) -> ReflectionResult:
-    """Diagnose the current failure. Never raises on malformed model output."""
+def reflect(ctx, *, seeds, temperature: float = 0.0) -> ReflectionResult:
+    """Diagnose the current failure. Never raises on malformed model output.
+
+    The seed is keyed on the CANDIDATE hash (scheme v2), not on a call counter, so the
+    same candidate gets the same reflection seed however many calls a different policy
+    made earlier -- and reflections draw from the reflector role's own stream, so
+    adding one can never shift a future generation seed.
+    """
     supplied = ["specification", "required_interface", "latest_candidate",
                 "bounded_verifier_output"]
+    seed, prov = seeds.reflection(ctx.candidate_hash_norm or "unknown")
+    provenance = prov.to_dict()
     prompt = build_reflect_prompt(
         ctx.spec, ctx.interface, ctx.latest_candidate or "",
         ctx.latest_bounded_verifier_output or "",
@@ -59,17 +69,19 @@ def reflect(ctx, *, seed: int, temperature: float = 0.0) -> ReflectionResult:
         raw, telem = ask_model(prompt, temperature, seed=seed, call_type="reflect")
     except Exception as exc:                     # a tool/backend failure must not kill a batch
         return ReflectionResult(None, False, "", error=f"model_call_failed: {exc}",
-                                prompt_chars=len(prompt), fields_supplied=supplied)
+                                prompt_chars=len(prompt), fields_supplied=supplied,
+                                provenance=provenance)
 
     try:
         reflection, ok, err = parse_reflection(raw)
     except Exception as exc:
         return ReflectionResult(None, False, raw, error=f"parse_raised: {exc}", call=telem,
-                                prompt_chars=len(prompt), fields_supplied=supplied)
+                                prompt_chars=len(prompt), fields_supplied=supplied,
+                                provenance=provenance)
 
     return ReflectionResult(
         reflection=reflection if ok else None,
         parse_ok=ok, raw=raw, error=err, call=telem,
         contained_code=bool(_CODE_RE.search(raw or "")),
-        prompt_chars=len(prompt), fields_supplied=supplied,
+        prompt_chars=len(prompt), fields_supplied=supplied, provenance=provenance,
     )

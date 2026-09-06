@@ -201,6 +201,11 @@ def check_terminal(all_records: list[dict], iterations_: list[dict],
     atts = [a for r in iterations_ for a in r.get("generation_attempts", [])]
     problems += contract(atts, schema.GENERATION_ATTEMPT_REQUIRED,
                          schema.GENERATION_ATTEMPT_OPTIONAL, "attempt")
+    provs = [pv for a in atts for pv in a.get("seed_provenance", [])]
+    provs += [r["reflection_seed_provenance"] for r in iterations_
+              if r.get("reflection_seed_provenance")]
+    problems += contract(provs, schema.SEED_PROVENANCE_REQUIRED,
+                         schema.SEED_PROVENANCE_OPTIONAL, "seed_provenance")
     c.append((f"frozen schema v{schema.VERSION} contract holds", not problems,
               f"{len(iterations_)} iteration + 1 terminal + {len(ctxs)} context + "
               f"{len(calls)} call + {len(atts)} attempt records"
@@ -218,6 +223,26 @@ def check_terminal(all_records: list[dict], iterations_: list[dict],
                   fg.get("reason") is not None and bool(fg.get("generation_attempts")),
                   f"{fg.get('reason')}, {len(fg.get('generation_attempts', []))} attempt(s), "
                   f"{len(fg.get('generation_calls', []))} call(s) charged"))
+
+    # --- seed scheme v2: policy-independent, reproducible ----------------------
+    from ace.seeds import SEED_SCHEME_VERSION, derive_seed
+    c.append((f"seed scheme v{SEED_SCHEME_VERSION} on every record",
+              all(r.get("seed_scheme_version") == SEED_SCHEME_VERSION
+                  for r in iterations_),
+              f"{len(provs)} provenance record(s)"))
+    mismatched = [pv for pv in provs
+                  if derive_seed(base_seed=pv["base_seed"], problem_id=pv["problem_id"],
+                                 stream=pv["stream"],
+                                 invocation_index=pv["action_invocation_index"],
+                                 retry_index=pv["retry_index"], role=pv["role"])
+                  != pv["derived_seed"]]
+    c.append(("every derived seed reproduces from its provenance", not mismatched,
+              f"{len(provs) - len(mismatched)}/{len(provs)} re-derived exactly"))
+    seeds_seen = {(pv["stream"], pv["action_invocation_index"], pv["retry_index"]):
+                  pv["derived_seed"] for pv in provs}
+    c.append(("no seed collision across distinct keys",
+              len(set(seeds_seen.values())) == len(seeds_seen),
+              f"{len(seeds_seen)} distinct key(s)"))
 
     rungs = [r.get("current_rung") for r in iterations_]
     c.append(("rung is monotonic and logged per iteration",
@@ -271,8 +296,11 @@ def main(argv=None) -> int:
     print("LIVE HARNESS VALIDATION")
     print("=" * 78)
     print(f"model      {MODEL}\nendpoint   {OLLAMA_URL}")
+    from ace.seeds import SEED_SCHEME_VERSION as _SSV
     print(f"policy     saturation(n={args.saturation_n}), hard cap {args.hard_cap}, "
-          f"seed {args.seed}, temperature {args.temperature}\n")
+          f"base seed {args.seed}, temperature {args.temperature}")
+    print(f"schema     trajectory v{loop.TRAJECTORY_SCHEMA_VERSION}, "
+          f"seed scheme v{_SSV} (policy-independent per-action streams)\n")
 
     print("-- preflight " + "-" * 64)
     pf = preflight()
