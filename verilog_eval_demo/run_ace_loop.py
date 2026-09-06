@@ -1,0 +1,300 @@
+"""ACE-RTL-style agentic harness over the existing VerilogEval components.
+
+    SPEC -> GENERATOR -> VERIFIER -> REFLECTOR -> COORDINATOR
+         -> UPDATED AGENTIC CONTEXT -> GENERATOR ...
+
+This is a NEW CONTROL LAYER, not a replacement pipeline. Generation, verification,
+reflection parsing, normalisation, hashing and telemetry are imported unchanged
+(see `ace/_reuse.py`). `run_escalation_loop.py` is FROZEN as the legacy fixed-ladder
+baseline that produced the 6,313-record corpus and is not modified.
+
+Termination is configurable and is NOT hard-coded to the legacy five-candidate budget:
+
+    saturation      (default) stop after N consecutive evaluated candidates with no
+                    measurable improvement, N=5
+    fixed           legacy budget, N=5
+    stop_on_repeat  stop on the first normalised candidate repeat
+    learned         reserved, not implemented
+
+Two rules the loop enforces regardless of policy: stop immediately on verifier PASS,
+and never exceed the hard safety cap (default 20).
+
+Usage:
+    python3 run_ace_loop.py --problems Prob005_notgate --termination saturation
+    python3 run_ace_loop.py --problems-from ../verilog_eval_demo/subset30.json --dry-run
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import json
+import pathlib
+import sys
+import traceback
+import uuid
+from typing import Any, Optional
+
+HERE = pathlib.Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+from ace import actions as A                       # noqa: E402
+from ace import termination as T                   # noqa: E402
+from ace._reuse import (                           # noqa: E402
+    MODEL,
+    _bounded_verifier_output,
+    candidate_hash,
+    candidate_hash_norm,
+    compile_and_simulate,
+    extract_interface,
+    verifier_output_text,
+)
+from ace.context import AgentContext                # noqa: E402
+from ace.coordinator import Coordinator, LadderPolicy  # noqa: E402
+from ace.metrics import metric_from_verify          # noqa: E402
+from ace.reflector import reflect                   # noqa: E402
+
+PROB_DIR = HERE / "problems"
+DEFAULT_OUT_ROOT = HERE.parent / "results" / "ace"
+TRAJECTORY_SCHEMA_VERSION = 1
+
+
+def new_run_id() -> str:
+    return f"{_dt.datetime.now().strftime('%Y%m%dT%H%M%S')}-{uuid.uuid4().hex[:8]}"
+
+
+def problem_paths(problem_id: str) -> tuple[pathlib.Path, pathlib.Path, pathlib.Path]:
+    return (PROB_DIR / f"{problem_id}_prompt.txt",
+            PROB_DIR / f"{problem_id}_test.sv",
+            PROB_DIR / f"{problem_id}_ref.sv")
+
+
+def run_problem(
+    problem_id: str,
+    *,
+    run_dir: pathlib.Path,
+    run_id: str,
+    seed: int,
+    temperature: float,
+    coordinator_factory,
+) -> dict:
+    """One problem, one run. Returns a summary; writes trajectory.jsonl incrementally."""
+    prompt_path, test_path, ref_path = problem_paths(problem_id)
+    spec = prompt_path.read_text()
+    interface = extract_interface(spec) or "(interface not machine-extracted -- see specification above)"
+
+    prob_dir = run_dir / problem_id
+    cand_dir = prob_dir / "candidates"
+    cand_dir.mkdir(parents=True, exist_ok=False)     # never overwrite an existing run
+    traj_path = prob_dir / "trajectory.jsonl"
+
+    ctx = AgentContext(
+        problem_id=problem_id, run_id=run_id, seed=seed,
+        spec=spec, interface=interface,
+        role_model_map={"generator": MODEL, "reflector": MODEL},
+    )
+    coord = coordinator_factory(ctx)
+
+    termination_reason: Optional[str] = None
+    iteration = 0
+
+    with traj_path.open("a") as traj:
+        while True:
+            decision = coord.decide()
+            if decision.terminate:
+                termination_reason = decision.termination_reason
+                break
+
+            iteration += 1
+            ctx.iteration = iteration
+            context_before = ctx.to_log()
+            supplied = coord.prompt_context()
+
+            record: dict[str, Any] = {
+                "trajectory_schema_version": TRAJECTORY_SCHEMA_VERSION,
+                "problem_id": problem_id, "run_id": run_id, "seed": seed,
+                "iteration": iteration,
+                "model": MODEL,
+                **decision.to_log(),
+                "context_fields_supplied": sorted(supplied),
+                "context_before": context_before,
+            }
+
+            # ---------------------------------------------------------- GENERATOR
+            action = A.get(decision.action)
+            try:
+                result = action.run(ctx, seed=seed + iteration, temperature=temperature)
+            except NotImplementedError as exc:
+                record["error"] = f"action_not_implemented: {exc}"
+                traj.write(json.dumps(record) + "\n"); traj.flush()
+                termination_reason = "action_not_implemented"
+                break
+            except Exception as exc:                 # a backend failure must not kill the batch
+                record["error"] = f"generation_failed: {exc}"
+                record["traceback"] = traceback.format_exc(limit=4)
+                traj.write(json.dumps(record) + "\n"); traj.flush()
+                termination_reason = "generation_failed"
+                break
+
+            code = result.code
+            cand_path = cand_dir / f"iter_{iteration:03d}.v"
+            cand_path.write_text(code)
+            h_exact, h_norm = candidate_hash(code), candidate_hash_norm(code)
+
+            record.update({
+                "candidate_path": str(cand_path.relative_to(run_dir)),
+                "candidate_hash": h_exact, "candidate_hash_norm": h_norm,
+                "generation_calls": result.calls,
+                "generation_temperature": result.temperature,
+                "generation_seed": result.seed,
+                "action_detail": result.detail,
+            })
+
+            # ----------------------------------------------------------- VERIFIER
+            sim_path = cand_dir / f"iter_{iteration:03d}_sim"
+            try:
+                verify = compile_and_simulate(cand_path, test_path, ref_path, sim_path)
+            except Exception as exc:
+                record["error"] = f"verifier_failed: {exc}"
+                record["traceback"] = traceback.format_exc(limit=4)
+                traj.write(json.dumps(record) + "\n"); traj.flush()
+                termination_reason = "verifier_failed"
+                break
+
+            bounded, raw_chars, bounded_chars = _bounded_verifier_output(verify)
+            metric = metric_from_verify(verify)
+
+            record.update({
+                "compile_ok": verify["compile_ok"],
+                "compile_output": verify["compile_output"],           # RAW, stored in full
+                "compile_latency_s": verify["compile_latency_s"],
+                "sim_ran": verify["sim_ran"], "sim_timed_out": verify["sim_timed_out"],
+                "sim_output": verify["sim_output"],                   # RAW, stored in full
+                "sim_latency_s": verify["sim_latency_s"],
+                "pass": verify["passed"],
+                "mismatches": verify["mismatches"], "mismatch_total": verify["mismatch_total"],
+                "verifier_output_bounded": bounded,                   # what may enter a prompt
+                "verifier_output_raw_chars": raw_chars,
+                "verifier_output_bounded_chars": bounded_chars,
+                "metric": metric.to_dict(),
+            })
+
+            delta_eval = coord.observe_evaluation(
+                action=decision.action, candidate=code, candidate_path=str(cand_path),
+                verify_result=verify, metric=metric, bounded_verifier_output=bounded,
+                hash_exact=h_exact, hash_norm=h_norm,
+            )
+            record["context_delta_evaluation"] = delta_eval.to_dict()
+
+            # ---------------------------------------------------------- REFLECTOR
+            if not verify["passed"]:
+                rr = reflect(ctx, seed=seed + iteration)
+                record.update(rr.to_log())
+                delta_ref = coord.observe_reflection(rr.reflection)
+                record["context_delta_reflection"] = delta_ref.to_dict()
+
+            record["context_after"] = ctx.to_log()
+            traj.write(json.dumps(record) + "\n"); traj.flush()
+
+            if verify["passed"]:
+                termination_reason = "verifier_pass"
+                break
+
+    summary = {
+        "problem_id": problem_id, "run_id": run_id, "seed": seed,
+        "iterations": iteration,
+        "solved": ctx.passed,
+        "termination_reason": termination_reason,
+        "best_metric": ctx.best_metric.to_dict() if ctx.best_metric else None,
+        "best_candidate_path": ctx.best_candidate_path,
+        "no_improvement_streak": ctx.no_improvement_streak,
+        "attempted_candidates": len(ctx.seen_norm_hashes),
+        "distinct_normalised_candidates": len(set(ctx.seen_norm_hashes)),
+        "trajectory": str(traj_path),
+    }
+    (prob_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    return summary
+
+
+def parse_args(argv=None):
+    p = argparse.ArgumentParser(description="ACE-RTL-style harness (control layer only)")
+    p.add_argument("--problems", nargs="*", default=[], help="problem ids")
+    p.add_argument("--problems-from", type=pathlib.Path,
+                   help="a subset json with a 'problems' list of {problem_id}")
+    p.add_argument("--limit", type=int, default=None)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--temperature", type=float, default=0.0)
+    p.add_argument("--termination", choices=T.POLICY_NAMES, default="saturation")
+    p.add_argument("--termination-n", type=int, default=None,
+                   help="N for saturation (default 5) or fixed (default 5)")
+    p.add_argument("--hard-cap", type=int, default=T.HARD_CAP_DEFAULT)
+    p.add_argument("--reset-after-no-improvement", type=int, default=2)
+    p.add_argument("--no-reason-rung", action="store_true")
+    p.add_argument("--out-root", type=pathlib.Path, default=DEFAULT_OUT_ROOT)
+    p.add_argument("--run-id", default=None)
+    p.add_argument("--dry-run", action="store_true",
+                   help="print the resolved configuration and problem list, call no model")
+    return p.parse_args(argv)
+
+
+def main(argv=None) -> int:
+    args = parse_args(argv)
+
+    ids = list(args.problems)
+    if args.problems_from:
+        data = json.loads(args.problems_from.read_text())
+        ids += [p["problem_id"] for p in data["problems"]]
+    if args.limit:
+        ids = ids[: args.limit]
+    if not ids:
+        print("no problems selected (use --problems or --problems-from)", file=sys.stderr)
+        return 2
+
+    def factory(ctx):
+        return Coordinator(
+            ctx,
+            termination=T.build(args.termination, n=args.termination_n),
+            action_policy=LadderPolicy(
+                reset_after_no_improvement=args.reset_after_no_improvement,
+                allow_reason_rung=not args.no_reason_rung,
+            ),
+            hard_cap=args.hard_cap,
+        )
+
+    run_id = args.run_id or new_run_id()
+    run_dir = args.out_root / run_id
+    cfg = factory(AgentContext()).config()
+    cfg.update({"run_id": run_id, "seed": args.seed, "temperature": args.temperature,
+                "model": MODEL, "problems": ids})
+
+    print(f"ACE harness | run {run_id} | {len(ids)} problem(s)")
+    print(json.dumps(cfg, indent=2))
+    if args.dry_run:
+        print("\n[dry run] no model calls made")
+        return 0
+
+    run_dir.mkdir(parents=True, exist_ok=False)      # never overwrite an existing run
+    (run_dir / "config.json").write_text(json.dumps(cfg, indent=2) + "\n")
+
+    summaries = []
+    for pid in ids:
+        try:
+            s = run_problem(pid, run_dir=run_dir, run_id=run_id, seed=args.seed,
+                            temperature=args.temperature, coordinator_factory=factory)
+        except Exception as exc:                     # one bad problem must not kill the batch
+            s = {"problem_id": pid, "error": str(exc),
+                 "traceback": traceback.format_exc(limit=4), "solved": False}
+            print(f"  {pid}: ERROR {exc}", file=sys.stderr)
+        else:
+            print(f"  {pid}: {'PASS' if s['solved'] else 'fail'} "
+                  f"after {s['iterations']} iteration(s) -- {s['termination_reason']}")
+        summaries.append(s)
+
+    (run_dir / "summary.json").write_text(json.dumps(summaries, indent=2) + "\n")
+    solved = sum(1 for s in summaries if s.get("solved"))
+    print(f"\n{solved}/{len(summaries)} solved | {run_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

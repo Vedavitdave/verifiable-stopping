@@ -104,13 +104,42 @@ Full detail: `docs/reflexion_results.md`, `docs/review_reconciliation.md`.
 
 ## Next task
 
-**Build the `Hint:` line feature extractor** — parse every stored `sim_output` into structured
-features (diverging signal set, first-divergence time per signal, mismatch fraction, semantic hint
-flags), retroactively over all 6,313 records. No GPU needed. Unblocks the value model.
+**The ACE-RTL-style harness is BUILT** (`verilog_eval_demo/ace/` + `run_ace_loop.py`,
+131 tests passing). See `docs/ace_harness.md` for the data flow, the component mapping,
+the deviations and what remains.
 
-Then: stratified ~30-problem subset → train the value model (AgentPRM promise/progress, TD+GAE,
-**held-out PROBLEM split, not a trial split — that leaks**) → evaluate vs stop-on-repeat, fixed-5,
-fixed ladder, random rung, rung-only ablations, and HDLFORGE's 5-signal logistic score.
+**Immediate next step: a LIVE-MODEL smoke test.** Ollama is not reachable from the
+desktop workspace VM, so the smoke test so far replays stored candidates against the
+real verifier (`smoke_replay.py`). Run `python3 verilog_eval_demo/run_ace_loop.py
+--problems Prob085_shift4 --termination saturation` on the laptop shell or an NSCC node
+to confirm the model path.
+
+Then, in order: freeze the trajectory schema -> CVDP adapter (first check whether CVDP
+emits anything equivalent to VerilogEval's `Hint:` lines, since `failure_signature()`
+depends on them) -> trajectory collection until saturation -> AgentPRM baseline
+(promise/progress, TD+GAE, **held-out PROBLEM split, not a trial split -- that leaks**)
+-> our reward model.
+
+**Do not** build the reward model, the value model or the AgentPRM baseline before the
+collection schema is frozen.
+
+## Two implementations, one pipeline
+
+- `run_escalation_loop.py` is **FROZEN** as the **legacy fixed-ladder baseline**. It is
+  the reproducible implementation that produced the 6,313-record escalation corpus.
+  Tagged **`legacy-fixed-ladder`** at commit `498671c`. Do not modify it; the published
+  numbers depend on it staying exactly as it is.
+- `verilog_eval_demo/ace/` + `run_ace_loop.py` is a **new control layer over the same
+  tested components**, not a competing pipeline. Generation, verification, reflection
+  parsing, normalisation, hashing and telemetry are imported unchanged through
+  `ace/_reuse.py`.
+
+**Termination is no longer hard-coded to five candidates.** `--termination
+saturation|fixed|stop_on_repeat|learned`; saturation (default) stops after N=5
+consecutive candidates with no *measurable* improvement; a hard safety cap (default 20)
+and stop-on-PASS are enforced regardless of policy. Improvement is structural --
+`PASS > compiled functional > compile failure`, mismatch fractions compared only across
+equal denominators, and `EQUAL`/`INCOMPARABLE` never count as progress.
 
 ## Conventions & gotchas
 
