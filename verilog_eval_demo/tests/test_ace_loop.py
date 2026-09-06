@@ -20,6 +20,16 @@ from ace.context import AgentContext               # noqa: E402
 from ace.coordinator import Coordinator, LadderPolicy  # noqa: E402
 
 MODULE = "module TopModule(input a, output b); assign b = ~a; endmodule"
+
+
+def distinct_module(i: int) -> str:
+    """A genuinely different module per index. Comment-only variation will NOT do:
+    normalize_code strips comments, so those normalise to one hash and the harness
+    correctly routes them as duplicates."""
+    return (f"module TopModule(input a, output b);\n"
+            f"  wire w{i} = a;\n"
+            f"  assign b = ~w{i};\n"
+            f"endmodule")
 REFLECTION_JSON = json.dumps({
     "failure_category": "functional", "observed_problem": "wrong output",
     "root_cause": "inverted", "recommended_change": "flip it", "confidence": 0.7,
@@ -69,7 +79,7 @@ class HarnessTestCase(unittest.TestCase):
 
     def _run(self, verify_seq, *, gen_seq=None, reflect_text=REFLECTION_JSON,
              termination=None, hard_cap=20, action_policy=None):
-        gen_seq = gen_seq or [MODULE + f"\n// v{i}" for i in range(len(verify_seq))]
+        gen_seq = gen_seq or [distinct_module(i) for i in range(len(verify_seq) + 4)]
         gens, vers = list(gen_seq), list(verify_seq)
 
         def fake_gen(prompt, temperature, **kw):
@@ -132,18 +142,21 @@ class ScenarioTest(HarnessTestCase):
         self.assertIn(recs[1]["context_after"]["improvement_from_best"],
                       ("INCOMPARABLE", "WORSE"))
 
-    def test_repeat_detection(self):
-        same = MODULE + "\n// identical"
-        s, recs, _ = self._run([verify_functional()] * 3, gen_seq=[same] * 3)
-        self.assertFalse(recs[0]["context_after"]["normalized_repeat"])
-        self.assertTrue(recs[1]["context_after"]["normalized_repeat"])
-        self.assertGreaterEqual(recs[1]["context_after"]["no_change_streak"], 1)
+    def test_a_duplicate_never_becomes_an_evaluated_candidate(self):
+        """Under action exhaustion a regenerated duplicate is routed, not evaluated."""
+        same = MODULE
+        s, recs, _ = self._run([verify_functional()] * 4, gen_seq=[same] * 8)
+        self.assertEqual(len(recs), 1, "a duplicate was evaluated")
+        self.assertEqual(s["termination_reason"], "top_action_exhausted_repeat")
+        self.assertTrue(self.terminal["action_exhausted"])
 
-    def test_repeat_only_differing_in_comments_still_counts(self):
+    def test_comment_only_variation_is_treated_as_a_duplicate(self):
         a = MODULE + "\n// one"
-        b = MODULE + "\n// two"          # normalises identically
-        s, recs, _ = self._run([verify_functional()] * 2, gen_seq=[a, b])
-        self.assertTrue(recs[1]["context_after"]["normalized_repeat"])
+        b = MODULE + "\n// two"          # normalises identically to `a`
+        s, recs, _ = self._run([verify_functional()] * 4, gen_seq=[a, b, b, b, b, b])
+        self.assertEqual(len(recs), 1)
+        self.assertTrue(any(x["duplicate"]
+                            for x in self.terminal["failed_generation"]["generation_attempts"]))
 
     def test_malformed_reflection_does_not_crash_and_creates_no_lesson(self):
         s, recs, _ = self._run([verify_functional()] * 3, reflect_text="not json at all")

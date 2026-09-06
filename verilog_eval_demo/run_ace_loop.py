@@ -50,7 +50,9 @@ from ace._reuse import (                           # noqa: E402
     verifier_output_text,
 )
 from ace.context import AgentContext                # noqa: E402
-from ace.coordinator import Coordinator, LadderPolicy  # noqa: E402
+from ace.coordinator import (                          # noqa: E402
+    TOP_ACTION_EXHAUSTED, Coordinator, LadderPolicy,
+)
 from ace.metrics import metric_from_verify          # noqa: E402
 from ace.reflector import reflect                   # noqa: E402
 
@@ -96,6 +98,7 @@ def run_problem(
     coord = coordinator_factory(ctx)
 
     termination_reason: Optional[str] = None
+    failed_generation: Optional[dict] = None
     iteration = 0
 
     with traj_path.open("a") as traj:
@@ -122,30 +125,110 @@ def run_problem(
             }
 
             # ---------------------------------------------------------- GENERATOR
-            action = A.get(decision.action)
-            try:
-                result = action.run(ctx, seed=seed + iteration, temperature=temperature)
-            except NotImplementedError as exc:
-                record["error"] = f"action_not_implemented: {exc}"
-                traj.write(json.dumps(record) + "\n"); traj.flush()
-                termination_reason = "action_not_implemented"
-                break
-            except Exception as exc:                 # a backend failure must not kill the batch
-                record["error"] = f"generation_failed: {exc}"
-                record["traceback"] = traceback.format_exc(limit=4)
-                traj.write(json.dumps(record) + "\n"); traj.flush()
-                termination_reason = "generation_failed"
+            # Generate until a NOVEL candidate appears, or the action library is
+            # exhausted. A duplicate never consumes an evaluated-candidate slot: it
+            # is not written, compiled, simulated or reflected on. It is routed to an
+            # unused, meaningfully different action instead. Every model call made
+            # along the way is charged to this iteration.
+            attempts: list[dict[str, Any]] = []
+            all_calls: list[dict] = []
+            retry_used = False
+            is_diversity_retry = False
+            result = None
+            fatal = None
+
+            while True:
+                action = A.get(decision.action)
+                att_seed, att_temp = seed + iteration, temperature
+                if is_diversity_retry:
+                    att_seed, att_temp = A.diversity_params(att_seed, att_temp)
+
+                try:
+                    result = action.run(ctx, seed=att_seed, temperature=att_temp)
+                except NotImplementedError as exc:
+                    fatal = ("action_not_implemented", f"action_not_implemented: {exc}")
+                    break
+                except Exception as exc:      # a backend failure must not kill the batch
+                    fatal = ("generation_failed", f"generation_failed: {exc}")
+                    break
+
+                h_exact = candidate_hash(result.code)
+                h_norm = candidate_hash_norm(result.code)
+                duplicate = h_norm in ctx.seen_norm_hashes
+                all_calls += [c for c in result.calls if c]
+
+                att: dict[str, Any] = {
+                    "attempt": len(attempts) + 1,
+                    "action": decision.action,
+                    "rung": ctx.current_rung,
+                    "seed": att_seed,
+                    "temperature": att_temp,
+                    "diversity_retry": is_diversity_retry,
+                    "candidate_hash": h_exact,
+                    "candidate_hash_norm": h_norm,
+                    "duplicate": duplicate,
+                    "calls": [c for c in result.calls if c],
+                }
+                attempts.append(att)
+
+                if not duplicate:
+                    break
+
+                route = coord.route_duplicate(retry_already_used=retry_used)
+                att["route"] = route.to_dict()
+
+                if route.kind == "exhausted":
+                    fatal = (TOP_ACTION_EXHAUSTED, route.reason)
+                    break
+                if route.kind == "diversity_retry":
+                    retry_used = True
+                    is_diversity_retry = True
+                    continue
+                # escalate: ask the Coordinator for the higher rung's entry action
+                is_diversity_retry = False
+                decision = coord.decide()
+                if decision.terminate:
+                    fatal = (decision.termination_reason, decision.reason)
+                    break
+
+            record.update({
+                **decision.to_log(),
+                "generation_attempts": attempts,
+                "duplicate_generations_this_iteration":
+                    sum(1 for a in attempts if a["duplicate"]),
+                "generation_calls": all_calls,
+            })
+
+            if fatal is not None:
+                # No candidate was evaluated, so this must NOT become an iteration
+                # record: "iteration record implies an evaluated candidate" is the
+                # invariant every downstream consumer relies on. The attempt detail
+                # is carried on the terminal event instead.
+                reason, detail = fatal
+                termination_reason = reason
+                failed_generation = {
+                    "reason": reason,
+                    "detail": detail,
+                    "iteration_attempted": iteration,
+                    "generation_attempts": attempts,
+                    "generation_calls": all_calls,
+                    "action": decision.action,
+                    "rung": ctx.current_rung,
+                }
+                if reason == "generation_failed":
+                    failed_generation["traceback"] = traceback.format_exc(limit=4)
+                iteration -= 1        # no candidate was evaluated in this iteration
                 break
 
             code = result.code
             cand_path = cand_dir / f"iter_{iteration:03d}.v"
             cand_path.write_text(code)
-            h_exact, h_norm = candidate_hash(code), candidate_hash_norm(code)
+            h_exact = candidate_hash(code)
+            h_norm = candidate_hash_norm(code)
 
             record.update({
                 "candidate_path": str(cand_path.relative_to(run_dir)),
                 "candidate_hash": h_exact, "candidate_hash_norm": h_norm,
-                "generation_calls": result.calls,
                 "generation_temperature": result.temperature,
                 "generation_seed": result.seed,
                 "action_detail": result.detail,
@@ -220,6 +303,10 @@ def run_problem(
             "best_metric": ctx.best_metric.to_dict() if ctx.best_metric else None,
             "best_candidate_path": ctx.best_candidate_path,
             "no_improvement_streak": ctx.no_improvement_streak,
+            "duplicate_generations": ctx.duplicate_generations,
+            "diversity_retries": ctx.diversity_retries,
+            "action_exhausted": ctx.action_exhausted,
+            "failed_generation": failed_generation,
             "attempted_candidates": len(ctx.seen_norm_hashes),
             "distinct_normalised_candidates": len(set(ctx.seen_norm_hashes)),
             "context_final": ctx.to_log(),

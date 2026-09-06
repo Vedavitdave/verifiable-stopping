@@ -16,25 +16,56 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 import extract_features                              # noqa: E402
 import validate_live                                 # noqa: E402
-from ace import trajectory                           # noqa: E402
+from ace import schema, trajectory                   # noqa: E402
+
+# Fixtures are built FROM the frozen contract, so they cannot drift out of it as the
+# schema evolves -- a new required field shows up here as a None rather than as a
+# mysterious test failure.
+def _skeleton(required):
+    return {k: None for k in required}
+
+
+CTX = {**_skeleton(schema.CONTEXT_REQUIRED), "schema_version": schema.VERSION,
+       "current_rung": 0, "highest_rung_reached": 0, "iteration": 1}
 
 ITER = {
-    "record_type": "iteration", "problem_id": "P", "arm": "escalate", "seed": 0,
-    "trial_number": 1, "iteration": 1, "coordinator_action": "initial_generation",
-    "coordinator_reason": "no candidate yet", "current_rung": 0,
-    "compile_ok": True, "compile_output": "", "sim_ran": True, "sim_timed_out": False,
-    "sim_output": "Mismatches: 5 in 100 samples\n", "pass": False,
-    "mismatches": 5, "mismatch_total": 100,
+    **_skeleton(schema.ITERATION_REQUIRED),
+    "record_type": "iteration", "problem_id": "P", "run_id": "r", "seed": 0,
+    "trajectory_schema_version": schema.VERSION,
+    "iteration": 1, "model": "m", "arm": "escalate", "trial_number": 1,
+    "coordinator_action": "initial_generation", "coordinator_reason": "no candidate yet",
+    "coordinator_signals": {}, "current_rung": 0, "terminate": False,
+    "context_fields_supplied": [], "context_before": dict(CTX), "context_after": dict(CTX),
+    "context_delta_evaluation": {},
+    "generation_attempts": [], "generation_calls": [], "generation_seed": 0,
+    "generation_temperature": 0.0, "action_detail": {},
+    "duplicate_generations_this_iteration": 0,
+    "candidate_path": "c1.v", "candidate_hash": "h", "candidate_hash_norm": "h",
+    "compile_ok": True, "compile_output": "", "compile_latency_s": 0.1,
+    "sim_ran": True, "sim_timed_out": False,
+    "sim_output": "Mismatches: 5 in 100 samples\n", "sim_latency_s": 0.1,
+    "pass": False, "mismatches": 5, "mismatch_total": 100,
     "metric": {"tier_name": "FUNCTIONAL", "mismatch_frac": 0.05},
-    "candidate_path": "c1.v", "generation_calls": [], "context_after": {},
+    "verifier_output_bounded": "x", "verifier_output_bounded_chars": 1,
+    "verifier_output_raw_chars": 1,
 }
+# `arm`/`trial_number` are legacy-corpus keys the extractor expects; they are not part
+# of the ACE iteration contract, so strip them before any contract assertion.
+ITER_CONTRACT = {k: v for k, v in ITER.items()
+                 if k in schema.ITERATION_REQUIRED | schema.ITERATION_OPTIONAL}
+
 TERM = {
-    "record_type": "termination", "problem_id": "P", "iteration": 1, "terminate": True,
+    **_skeleton(schema.TERMINAL_REQUIRED),
+    "record_type": "termination", "problem_id": "P", "run_id": "r", "seed": 0,
+    "trajectory_schema_version": schema.VERSION,
+    "iteration": 1, "terminate": True, "iterations_run": 1,
     "termination_reason": "saturated(no_improvement_streak=5>=n=5)", "solved": False,
     "best_metric": {"tier_name": "FUNCTIONAL", "mismatch_frac": 0.05},
-    "best_candidate_path": "c1.v", "attempted_candidates": 1,
-    "distinct_normalised_candidates": 1, "no_improvement_streak": 5,
-    "current_rung": 2, "highest_rung_reached": 2, "context_final": {},
+    "best_candidate_path": "c1.v", "no_improvement_streak": 5,
+    "attempted_candidates": 1, "distinct_normalised_candidates": 1,
+    "current_rung": 2, "highest_rung_reached": 2,
+    "duplicate_generations": 0, "diversity_retries": 0, "action_exhausted": False,
+    "failed_generation": None, "context_final": dict(CTX),
 }
 
 
@@ -86,33 +117,33 @@ class ValidateLiveTest(unittest.TestCase):
 
     def test_check_terminal_passes_on_a_well_formed_trajectory(self):
         results = validate_live.check_terminal(
-            [ITER, TERM], [ITER], TERM,
+            [ITER_CONTRACT, TERM], [ITER_CONTRACT], TERM,
             {"termination_reason": TERM["termination_reason"]})
         failed = [(n, d) for n, ok, d in results if not ok]
         self.assertEqual(failed, [], f"unexpected failures: {failed}")
 
     def test_check_terminal_catches_a_missing_terminal(self):
-        results = validate_live.check_terminal([ITER], [ITER], None, {})
+        results = validate_live.check_terminal([ITER_CONTRACT], [ITER_CONTRACT], None, {})
         self.assertTrue(any(not ok for _, ok, _ in results))
 
     def test_check_terminal_catches_a_non_monotonic_rung(self):
-        a = dict(ITER, iteration=1, current_rung=2)
-        b = dict(ITER, iteration=2, current_rung=1)      # rung went DOWN
+        a = dict(ITER_CONTRACT, iteration=1, current_rung=2)
+        b = dict(ITER_CONTRACT, iteration=2, current_rung=1)      # rung went DOWN
         results = validate_live.check_terminal([a, b, TERM], [a, b], TERM,
                                                {"termination_reason": TERM["termination_reason"]})
         mono = [ok for n, ok, _ in results if "monotonic" in n]
         self.assertEqual(mono, [False])
 
     def test_check_terminal_catches_a_repeated_rung_entry_action(self):
-        a = dict(ITER, iteration=1, coordinator_action="reset_resample", current_rung=1)
-        b = dict(ITER, iteration=2, coordinator_action="reset_resample", current_rung=1)
+        a = dict(ITER_CONTRACT, iteration=1, coordinator_action="reset_resample", current_rung=1)
+        b = dict(ITER_CONTRACT, iteration=2, coordinator_action="reset_resample", current_rung=1)
         results = validate_live.check_terminal([a, b, TERM], [a, b], TERM,
                                                {"termination_reason": TERM["termination_reason"]})
         once = [ok for n, ok, _ in results if "at most once" in n]
         self.assertEqual(once, [False])
 
     def test_token_table_survives_records_without_calls(self):
-        rows, total = validate_live.token_table([ITER])
+        rows, total = validate_live.token_table([ITER_CONTRACT])
         self.assertEqual(rows, [])
         self.assertEqual(total, 0)
 

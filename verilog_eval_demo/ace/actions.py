@@ -26,6 +26,21 @@ from ._reuse import (
 import run_escalation_loop as legacy
 
 
+# A diversity retry re-runs the SAME action with a fresh seed and a bounded
+# temperature bump. Used only when the top rung regenerates a known duplicate:
+# there is no higher action to escalate to, so the last resort is to ask the same
+# action for a genuinely different sample before declaring it exhausted.
+DIVERSITY_SEED_OFFSET = 7919          # a prime, so it cannot alias the trial offsets
+DIVERSITY_TEMPERATURE_BUMP = 0.3
+DIVERSITY_TEMPERATURE_CAP = 1.2
+
+
+def diversity_params(seed: int, temperature: float) -> tuple[int, float]:
+    """The (seed, temperature) for one diversity retry. Bounded, deterministic."""
+    return seed + DIVERSITY_SEED_OFFSET, min(temperature + DIVERSITY_TEMPERATURE_BUMP,
+                                             DIVERSITY_TEMPERATURE_CAP)
+
+
 @dataclass
 class ActionResult:
     """What an action produced, plus everything needed to keep the log honest."""

@@ -22,6 +22,31 @@ from . import termination as T
 from .context import AgentContext, ContextDelta
 
 
+TOP_ACTION_EXHAUSTED = "top_action_exhausted_repeat"
+
+
+@dataclass
+class DuplicateRoute:
+    """What to do when an action regenerates an already-seen normalised candidate.
+
+    The general principle: a repeat routes to an UNUSED, MEANINGFULLY DIFFERENT
+    action. Termination happens only when no such implemented action remains, or
+    when the top action cannot produce a new candidate.
+
+    kind:
+      "escalate"        a higher rung exists -- climb and regenerate with its action
+      "diversity_retry" at the top rung -- one self-checking retry, fresh seed and a
+                        bounded temperature bump, on the SAME action
+      "exhausted"       the diversity retry also collided; terminate
+    """
+    kind: str
+    reason: str
+    rung: int = 0
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"kind": self.kind, "reason": self.reason, "rung": self.rung}
+
+
 @dataclass
 class Decision:
     action: str                       # an action name, or actions.STOP
@@ -215,6 +240,40 @@ class Coordinator:
         # (4) Otherwise choose an action.
         name, why, signals = self.action_policy.select(ctx)
         return Decision(name, why, signals=signals, rung=ctx.current_rung)
+
+    # ------------------------------------------------------ duplicate routing
+    def route_duplicate(self, *, retry_already_used: bool) -> DuplicateRoute:
+        """Route a duplicate GENERATION. Never called for an evaluated candidate:
+        a duplicate must not consume an evaluated-candidate slot."""
+        ctx = self.ctx
+        ctx.duplicate_generations += 1
+        top = self.action_policy.max_rung()
+
+        if ctx.current_rung < top:
+            ctx.current_rung += 1
+            ctx.highest_rung_reached = max(ctx.highest_rung_reached, ctx.current_rung)
+            ctx.pending_rung_entry = True
+            return DuplicateRoute(
+                "escalate",
+                f"regenerated a known candidate at rung {ctx.current_rung - 1}; "
+                f"escalating to rung {ctx.current_rung} for a different action",
+                ctx.current_rung)
+
+        if not retry_already_used:
+            ctx.diversity_retries += 1
+            return DuplicateRoute(
+                "diversity_retry",
+                f"regenerated a known candidate at the top rung ({top}); one "
+                f"self-checking diversity retry with a fresh seed and bounded "
+                f"temperature bump",
+                ctx.current_rung)
+
+        ctx.action_exhausted = True
+        return DuplicateRoute(
+            "exhausted",
+            f"the diversity retry at rung {ctx.current_rung} also collided with a "
+            f"previously seen candidate; no unused action remains",
+            ctx.current_rung)
 
     # -------------------------------------------------------------------- views
     def prompt_context(self) -> dict:

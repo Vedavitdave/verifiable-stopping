@@ -153,6 +153,54 @@ already failed. The ladder has run out; saturation is what ends the run.
 `current_rung` is logged separately from the action on every iteration record. A future
 *learned* router may be non-monotonic; this deterministic baseline is not.
 
+## 3c. Action exhaustion (a repeat routes, it does not just waste a slot)
+
+The first clean live run showed the cost of not doing this: Prob083 regenerated the
+*identical* candidate six times, spending 8,712 tokens -- 40% of the run -- for zero
+gain, while the free stop-on-repeat rule would have stopped at iteration 6 with the
+same best result. The deterministic baseline was losing to the hash it must beat.
+
+**General principle: a repeat routes to an unused, meaningfully different action.
+Termination happens only when no such implemented action remains, or when the top
+action cannot produce a new candidate.**
+
+A duplicate is detected at GENERATION time, before any candidate slot is spent:
+
+| Situation | Action |
+|---|---|
+| repeat below the top rung | escalate to the next rung, regenerate with its entry action |
+| first repeat at the top rung | one self-checking **diversity retry** -- same action, fresh seed (`+7919`), bounded temperature bump (`+0.3`, capped at 1.2) |
+| the diversity retry also collides | terminate with **`top_action_exhausted_repeat`** |
+
+**A duplicate is never written, compiled, simulated or reflected on.** All of this
+happens inside one iteration's generation phase, and **every model call along the way
+is charged to that iteration**. The attempt chain -- action, rung, seed, temperature,
+both hashes, duplicate flag, routing decision and token cost -- is recorded in
+`generation_attempts`.
+
+If the generation phase ends without a novel candidate, **no iteration record is
+written**: the invariant "an iteration record means an evaluated candidate" holds
+without exception, and the attempt detail is carried on the terminal event under
+`failed_generation`. The hard safety cap stays active throughout, and ordinary
+saturation is unchanged for genuinely different but non-improving candidates.
+
+**Extensibility:** when a waveform action is implemented above the reasoning rung, a
+repeat at reasoning will escalate to it rather than terminate -- the routing reads
+`max_rung()`, not a hard-coded 2. There is a test for exactly that.
+
+## 3d. The schema is FROZEN at version 1
+
+`ace/schema.py` holds the contract: required and optional field sets for iteration
+records, terminal records, context snapshots, model-call telemetry, Coordinator
+decisions and generation attempts. `tests/test_schema_contract.py` asserts every one
+of them across pass / compile-failure / mismatch / timeout outcomes, and
+`validate_live.py` checks the same contract against live records.
+
+Changing any set means bumping `TRAJECTORY_SCHEMA_VERSION` and deciding what happens
+to already-collected data -- which is the point: the reward model's training set will
+be built from these files, and a silent field change would split the corpus in two
+with nothing failing.
+
 ## 4. Context evolution
 
 `AgentContext` is versioned (`schema_version = 1`). Every cycle calls

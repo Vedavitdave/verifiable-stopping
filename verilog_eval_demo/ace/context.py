@@ -146,6 +146,14 @@ class AgentContext:
     highest_rung_reached: int = 0
     pending_rung_entry: bool = False
 
+    # --- duplicate routing / action exhaustion ---------------------------------
+    # A regenerated duplicate never becomes an evaluated candidate. It is routed to
+    # an unused, meaningfully different action; at the top rung it gets exactly one
+    # self-checking diversity retry before the action is declared exhausted.
+    duplicate_generations: int = 0        # duplicates produced across the whole run
+    diversity_retries: int = 0            # diversity retries attempted
+    action_exhausted: bool = False
+
     # --- latest cycle ----------------------------------------------------------
     latest_candidate: Optional[str] = None
     latest_candidate_path: Optional[str] = None
@@ -354,6 +362,9 @@ class AgentContext:
             "current_rung": self.current_rung,
             "highest_rung_reached": self.highest_rung_reached,
             "pending_rung_entry": self.pending_rung_entry,
+            "duplicate_generations": self.duplicate_generations,
+            "diversity_retries": self.diversity_retries,
+            "action_exhausted": self.action_exhausted,
             "latest_action": self.latest_action,
             "latest_candidate_path": self.latest_candidate_path,
             "current_metric": self.current_metric.to_dict() if self.current_metric else None,

@@ -35,6 +35,7 @@ if str(HERE) not in sys.path:
 
 import run_ace_loop as loop                            # noqa: E402
 from ace import termination as T                       # noqa: E402
+from ace import schema                                 # noqa: E402
 from ace import trajectory                             # noqa: E402
 from ace._reuse import MODEL                           # noqa: E402
 from ace.coordinator import Coordinator, LadderPolicy  # noqa: E402
@@ -175,6 +176,49 @@ def check_terminal(all_records: list[dict], iterations_: list[dict],
         c.append(("terminal reason matches the summary",
                   terminal.get("termination_reason") == summary.get("termination_reason"),
                   f"{terminal.get('termination_reason')!r}"))
+    # --- the FROZEN schema contract, checked against live records --------------
+    def contract(records, req, opt, label):
+        bad = []
+        for r in records:
+            missing, unexpected = schema.check(r, req, opt)
+            if missing or unexpected:
+                bad.append((label, sorted(missing), sorted(unexpected)))
+        return bad
+
+    problems = contract(iterations_, schema.ITERATION_REQUIRED,
+                        schema.ITERATION_OPTIONAL, "iteration")
+    if terminal:
+        problems += contract([terminal], schema.TERMINAL_REQUIRED,
+                             schema.TERMINAL_OPTIONAL, "terminal")
+    ctxs = ([r["context_before"] for r in iterations_]
+            + [r["context_after"] for r in iterations_]
+            + ([terminal["context_final"]] if terminal else []))
+    problems += contract(ctxs, schema.CONTEXT_REQUIRED, schema.CONTEXT_OPTIONAL, "context")
+    calls = [c for r in iterations_ for c in (r.get("generation_calls") or [])]
+    calls += [r["reflection_call"] for r in iterations_ if r.get("reflection_call")]
+    problems += contract(calls, schema.TELEMETRY_REQUIRED, schema.TELEMETRY_OPTIONAL,
+                         "telemetry")
+    atts = [a for r in iterations_ for a in r.get("generation_attempts", [])]
+    problems += contract(atts, schema.GENERATION_ATTEMPT_REQUIRED,
+                         schema.GENERATION_ATTEMPT_OPTIONAL, "attempt")
+    c.append((f"frozen schema v{schema.VERSION} contract holds", not problems,
+              f"{len(iterations_)} iteration + 1 terminal + {len(ctxs)} context + "
+              f"{len(calls)} call + {len(atts)} attempt records"
+              if not problems else f"violations: {problems[:2]}"))
+
+    # --- duplicates must never have consumed a candidate slot -------------------
+    dups = sum(a["duplicate"] for r in iterations_ for a in r.get("generation_attempts", []))
+    c.append(("no duplicate consumed a candidate slot",
+              all(r["candidate_path"] and r["metric"] for r in iterations_),
+              f"{len(iterations_)} evaluated candidate(s), {dups} duplicate "
+              f"generation(s) routed instead"))
+    if terminal and terminal.get("failed_generation"):
+        fg = terminal["failed_generation"]
+        c.append(("exhausted generation recorded on the terminal event",
+                  fg.get("reason") is not None and bool(fg.get("generation_attempts")),
+                  f"{fg.get('reason')}, {len(fg.get('generation_attempts', []))} attempt(s), "
+                  f"{len(fg.get('generation_calls', []))} call(s) charged"))
+
     rungs = [r.get("current_rung") for r in iterations_]
     c.append(("rung is monotonic and logged per iteration",
               all(r is not None for r in rungs) and rungs == sorted(rungs),
@@ -268,6 +312,12 @@ def main(argv=None) -> int:
         print(f"  {'it':<3}{'rung':<5}{'action':<22}{'why':<40}{'outcome':<22}"
               f"{'vs best':<14}streak")
         for r in records:
+            atts = r.get("generation_attempts", [])
+            if len(atts) > 1:
+                chain = " -> ".join(
+                    f"{a['action']}@r{a['rung']}{'(dup)' if a['duplicate'] else ''}"
+                    f"{'[retry]' if a['diversity_retry'] else ''}" for a in atts)
+                print(f"      routed: {chain}")
             m, ca = r.get("metric") or {}, r.get("context_after") or {}
             out = "PASS" if r.get("pass") else (
                 f"{m.get('tier_name','?')} {m['mismatch_frac']:.3f}"
