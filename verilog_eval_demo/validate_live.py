@@ -1,0 +1,270 @@
+"""Live harness validation: two problems, real model, real verifier, automatic checks.
+
+Runs `run_ace_loop` against a live Ollama on exactly two problems -- one that fails
+to COMPILE on the first candidate, one that compiles but MISMATCHES -- then checks
+every acceptance criterion against the produced trajectories and prints the report.
+
+This is a smoke test, not an experiment. It touches 2 problems with a small hard cap.
+
+Prerequisites (this is why it cannot run in the Cowork workspace VM):
+  * ollama serve, with qwen2.5-coder:7b pulled
+  * iverilog + vvp on PATH
+Optional:
+  URECA_OLLAMA_URL=http://<host>:11434/api/generate
+  URECA_MODEL=qwen2.5-coder:7b
+
+Usage:
+    python3 validate_live.py
+    python3 validate_live.py --hard-cap 6 --compile-problem Prob083_mt2015_q4b \
+                             --functional-problem Prob102_circuit3
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import pathlib
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+
+HERE = pathlib.Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import run_ace_loop as loop                            # noqa: E402
+from ace import termination as T                       # noqa: E402
+from ace._reuse import MODEL                           # noqa: E402
+from ace.coordinator import Coordinator, LadderPolicy  # noqa: E402
+from verilog_pipeline import OLLAMA_URL                 # noqa: E402
+
+REQUIRED_REFLECTION_FIELDS = ("failure_category", "observed_problem", "root_cause",
+                              "recommended_change", "confidence")
+OK, BAD = "PASS", "FAIL"
+
+
+# ---------------------------------------------------------------- preflight
+def preflight() -> list[tuple[str, bool, str]]:
+    out = []
+    for tool in ("iverilog", "vvp"):
+        p = subprocess.run(["which", tool], capture_output=True, text=True)
+        out.append((f"{tool} on PATH", p.returncode == 0, p.stdout.strip() or "MISSING"))
+    tags = OLLAMA_URL.replace("/api/generate", "/api/tags")
+    try:
+        with urllib.request.urlopen(tags, timeout=8) as r:
+            names = [m["name"] for m in json.load(r).get("models", [])]
+        out.append(("ollama reachable", True, tags))
+        out.append((f"model {MODEL} present", MODEL in names,
+                    ", ".join(names) if names else "no models"))
+    except Exception as exc:
+        out.append(("ollama reachable", False, f"{tags}: {exc}"))
+        out.append((f"model {MODEL} present", False, "unreachable"))
+    return out
+
+
+# ------------------------------------------------------------------ checks
+def check_run(records: list[dict], run_dir: pathlib.Path, problem: str,
+              expect_first_stage: str) -> list[tuple[str, bool, str]]:
+    c: list[tuple[str, bool, str]] = []
+    if not records:
+        return [("any iterations recorded", False, "trajectory is empty")]
+    first = records[0]
+
+    def gen_calls(r):
+        return [x for x in (r.get("generation_calls") or []) if x]
+
+    # 1. live initial generation
+    tok = sum((x.get("output_tokens") or 0) for x in gen_calls(first))
+    c.append(("live initial-generation call",
+              first["coordinator_action"] == "initial_generation" and tok > 0,
+              f"action={first['coordinator_action']}, output_tokens={tok}"))
+
+    # the failure mode this problem was chosen for
+    got = "compile_error" if not first["compile_ok"] else (
+        "pass" if first["pass"] else "functional")
+    c.append((f"first candidate is a {expect_first_stage}", got == expect_first_stage,
+              f"observed: {got}"))
+
+    failing = [r for r in records if not r.get("pass")]
+
+    # 2. live reflection call
+    rc = [r.get("reflection_call") for r in failing if r.get("reflection_call")]
+    c.append(("live reflection call", bool(rc) and all(x.get("output_tokens") for x in rc),
+              f"{len(rc)} reflection call(s) with real telemetry"))
+
+    # 3. structured reflection parses
+    parsed = [r for r in failing if r.get("reflection_parse_ok")]
+    complete = [r for r in parsed
+                if all(k in (r.get("reflection") or {}) for k in REQUIRED_REFLECTION_FIELDS)]
+    c.append(("structured reflection parses",
+              len(parsed) == len(failing) and len(complete) == len(parsed),
+              f"{len(parsed)}/{len(failing)} parsed, {len(complete)} with all 5 fields"))
+    c.append(("reflector produced no RTL",
+              not any(r.get("reflection_contained_code") for r in failing),
+              f"{sum(1 for r in failing if r.get('reflection_contained_code'))} call(s) leaked code"))
+
+    # 4. coordinator receives updated context
+    later = records[1:]
+    fed = all(r.get("coordinator_signals", {}).get("primary_failure_signature") is not None
+              for r in later)
+    c.append(("Coordinator sees updated context", bool(later) and fed,
+              f"{len(later)} follow-up decision(s) carried a failure signature"
+              if later else "single-iteration run (PASS or cap)"))
+
+    # 5. selected action executed
+    c.append(("every selected action executed",
+              all("error" not in r for r in records) and all(r.get("candidate_path") for r in records),
+              f"{len(records)} iteration(s), 0 errors"))
+
+    # 6. candidates preserved
+    cands = sorted((run_dir / problem / "candidates").glob("iter_*.v"))
+    c.append(("candidate files preserved", len(cands) == len(records),
+              f"{len(cands)} file(s) for {len(records)} iteration(s)"))
+
+    # 7. raw verifier output stored
+    raw_ok = all((r["compile_output"] if not r["compile_ok"] else r["sim_output"]) not in (None, "")
+                 for r in records)
+    c.append(("raw verifier output stored", raw_ok, "full compile/sim text on every record"))
+
+    # 8. bounded output entered the prompt
+    b = [r for r in failing if r.get("verifier_output_bounded")]
+    within = all(r["verifier_output_bounded_chars"] <= 2000 + 64 for r in b)
+    c.append(("bounded verifier output used in prompts", len(b) == len(failing) and within,
+              f"{len(b)}/{len(failing)} bounded, max "
+              f"{max((r['verifier_output_bounded_chars'] for r in b), default=0)} chars"))
+
+    # 9. telemetry
+    calls = [x for r in records for x in gen_calls(r)] + \
+            [r["reflection_call"] for r in failing if r.get("reflection_call")]
+    full = [x for x in calls if x.get("input_tokens") is not None
+            and x.get("output_tokens") is not None and x.get("wall_latency_s") is not None]
+    c.append(("token + latency telemetry on every call", len(full) == len(calls),
+              f"{len(full)}/{len(calls)} call(s) fully instrumented"))
+
+    # 10. context before/after
+    c.append(("context-before / context-after present",
+              all(r.get("context_before") is not None and r.get("context_after") is not None
+                  for r in records)
+              and any(r["context_before"] != r["context_after"] for r in records),
+              "present on every iteration and observably changing"))
+    return c
+
+
+def token_table(records: list[dict]) -> tuple[list[tuple], int]:
+    rows, total = [], 0
+    for r in records:
+        for x in (r.get("generation_calls") or []):
+            if not x:
+                continue
+            i, o = x.get("input_tokens") or 0, x.get("output_tokens") or 0
+            rows.append((r["iteration"], x.get("call_type", "generate"), i, o,
+                         x.get("wall_latency_s")))
+            total += i + o
+        rc = r.get("reflection_call")
+        if rc:
+            i, o = rc.get("input_tokens") or 0, rc.get("output_tokens") or 0
+            rows.append((r["iteration"], "reflect", i, o, rc.get("wall_latency_s")))
+            total += i + o
+    return rows, total
+
+
+def checksums_unchanged() -> tuple[bool, str]:
+    man = json.loads((HERE / "tests" / "benchmark_manifest.json").read_text())
+    bad = [n for n, h in man["files"].items()
+           if hashlib.sha256((HERE / "problems" / n).read_bytes()).hexdigest() != h]
+    return not bad, f"{len(man['files'])} files verified" if not bad else f"CHANGED: {bad[:5]}"
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--compile-problem", default="Prob083_mt2015_q4b")
+    ap.add_argument("--functional-problem", default="Prob102_circuit3")
+    ap.add_argument("--hard-cap", type=int, default=6)
+    ap.add_argument("--saturation-n", type=int, default=5)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--temperature", type=float, default=0.0)
+    ap.add_argument("--out-root", type=pathlib.Path,
+                    default=HERE.parent / "results" / "ace_live")
+    args = ap.parse_args(argv)
+
+    print("=" * 78)
+    print("LIVE HARNESS VALIDATION")
+    print("=" * 78)
+    print(f"model      {MODEL}\nendpoint   {OLLAMA_URL}")
+    print(f"policy     saturation(n={args.saturation_n}), hard cap {args.hard_cap}, "
+          f"seed {args.seed}, temperature {args.temperature}\n")
+
+    print("-- preflight " + "-" * 64)
+    pf = preflight()
+    for name, ok, detail in pf:
+        print(f"  [{OK if ok else BAD}] {name:<34} {detail}")
+    if not all(ok for _, ok, _ in pf):
+        print("\npreflight failed -- start `ollama serve` and ensure iverilog is installed")
+        return 2
+
+    def factory(ctx):
+        return Coordinator(ctx, termination=T.Saturation(args.saturation_n),
+                           action_policy=LadderPolicy(), hard_cap=args.hard_cap)
+
+    run_id = "live-" + loop.new_run_id()
+    run_dir = args.out_root / run_id
+    run_dir.mkdir(parents=True, exist_ok=False)
+    print(f"\nrun directory: {run_dir}")
+
+    plan = [(args.compile_problem, "compile_error"), (args.functional_problem, "functional")]
+    all_ok, grand_total = True, 0
+
+    for problem, expect in plan:
+        print("\n" + "=" * 78)
+        print(f"{problem}   (expecting a {expect} on the first candidate)")
+        print("=" * 78)
+        summary = loop.run_problem(problem, run_dir=run_dir, run_id=run_id, seed=args.seed,
+                                   temperature=args.temperature, coordinator_factory=factory)
+        traj = run_dir / problem / "trajectory.jsonl"
+        records = [json.loads(l) for l in traj.read_text().splitlines() if l.strip()]
+
+        print("\n-- action sequence " + "-" * 58)
+        print(f"  {'it':<3}{'action':<22}{'why':<44}{'outcome':<22}{'vs best':<14}streak")
+        for r in records:
+            m, ca = r.get("metric") or {}, r.get("context_after") or {}
+            out = "PASS" if r.get("pass") else (
+                f"{m.get('tier_name','?')} {m['mismatch_frac']:.3f}"
+                if m.get("mismatch_frac") is not None else m.get("tier_name", "?"))
+            print(f"  {r['iteration']:<3}{r['coordinator_action']:<22}"
+                  f"{r['coordinator_reason'][:42]:<44}{out:<22}"
+                  f"{str(ca.get('improvement_from_best')):<14}{ca.get('no_improvement_streak')}")
+
+        print(f"\n  result: {'SOLVED' if summary['solved'] else 'not solved'} "
+              f"after {summary['iterations']} iteration(s)")
+        print(f"  termination_reason: {summary['termination_reason']}")
+        if summary.get("best_metric"):
+            bm = summary["best_metric"]
+            print(f"  best: {bm['tier_name']}"
+                  + (f" {bm['mismatch_frac']:.3f}" if bm.get("mismatch_frac") is not None else ""))
+
+        print("\n-- tokens per model call " + "-" * 52)
+        rows, total = token_table(records)
+        print(f"  {'it':<4}{'call':<24}{'in':>8}{'out':>8}{'latency s':>12}")
+        for it, kind, i, o, lat in rows:
+            print(f"  {it:<4}{kind:<24}{i:>8}{o:>8}{(f'{lat:.2f}' if lat else '-'):>12}")
+        print(f"  {'':<4}{'TOTAL':<24}{'':>8}{'':>8}{total:>12} tokens")
+        grand_total += total
+
+        print("\n-- checks " + "-" * 67)
+        for name, ok, detail in check_run(records, run_dir, problem, expect):
+            all_ok &= ok
+            print(f"  [{OK if ok else BAD}] {name:<42} {detail}")
+
+    print("\n" + "=" * 78)
+    ok, detail = checksums_unchanged()
+    all_ok &= ok
+    print(f"  [{OK if ok else BAD}] {'benchmark checksums unchanged':<42} {detail}")
+    print(f"\n  grand total tokens across both problems: {grand_total:,}")
+    print(f"  overall: {'ALL CHECKS PASSED' if all_ok else 'SOME CHECKS FAILED'}")
+    print(f"  artifacts: {run_dir}")
+    return 0 if all_ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

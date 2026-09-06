@@ -15,13 +15,17 @@ import json
 import re
 import subprocess
 import time
+import os
 import urllib.request
 from pathlib import Path
 from typing import Optional
 
-MODEL = "qwen2.5-coder:7b"
+# Model and endpoint are env-overridable so the same code runs on the laptop, on an
+# NSCC compute node, or against any other OpenAI-shaped Ollama host, without editing
+# the source. Defaults are exactly the historical values, so unset env == old behaviour.
+MODEL = os.environ.get("URECA_MODEL", "qwen2.5-coder:7b")
 IVERILOG = ["iverilog", "-Wall", "-Winfloop", "-Wno-timescale", "-g2012", "-s", "tb"]
-OLLAMA_URL = "http://localhost:11434/api/generate"
+OLLAMA_URL = os.environ.get("URECA_OLLAMA_URL", "http://localhost:11434/api/generate")
 
 
 def ask_model(
