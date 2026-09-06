@@ -82,6 +82,8 @@ def main() -> int:
             if not line.strip():
                 continue
             r = json.loads(line)
+            if r.get("record_type") == "termination":
+                continue            # terminal events are not evaluated candidates
             passed[(r["problem_id"], r["arm"], r["seed"], r["trial_number"])] = bool(r["pass"])
 
     rows = []

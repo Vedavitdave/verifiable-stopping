@@ -323,7 +323,13 @@ def iter_records(results_root: Path):
             if not line:
                 continue
             try:
-                yield traj, lineno, json.loads(line)
+                rec = json.loads(line)
+                # Skip ACE terminal events: they carry no candidate and would be
+                # extracted as a bogus compile_error row (compile_ok absent -> falsy).
+                # Legacy records have no record_type and are always iterations.
+                if rec.get("record_type") == "termination":
+                    continue
+                yield traj, lineno, rec
             except json.JSONDecodeError as e:
                 print(f"  !! bad json {traj}:{lineno}: {e}", file=sys.stderr)
 

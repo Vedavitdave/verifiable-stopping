@@ -35,6 +35,7 @@ if str(HERE) not in sys.path:
 
 import run_ace_loop as loop                            # noqa: E402
 from ace import termination as T                       # noqa: E402
+from ace import trajectory                             # noqa: E402
 from ace._reuse import MODEL                           # noqa: E402
 from ace.coordinator import Coordinator, LadderPolicy  # noqa: E402
 from verilog_pipeline import OLLAMA_URL                 # noqa: E402
@@ -151,6 +152,40 @@ def check_run(records: list[dict], run_dir: pathlib.Path, problem: str,
     return c
 
 
+def check_terminal(all_records: list[dict], iterations_: list[dict],
+                   terminal: dict | None, summary: dict) -> list[tuple[str, bool, str]]:
+    """The terminal event, the record-type split, and the monotonic rung."""
+    c: list[tuple[str, bool, str]] = []
+    c.append(("every record declares a record_type",
+              all("record_type" in r for r in all_records),
+              f"{len(all_records)} record(s)"))
+    n_term = sum(1 for r in all_records if r.get("record_type") == "termination")
+    c.append(("exactly one terminal record", n_term == 1 and terminal is not None,
+              f"{n_term} terminal, {len(iterations_)} iteration(s)"))
+    c.append(("terminal event is not an evaluated candidate",
+              len(all_records) == len(iterations_) + 1
+              and all(k not in (terminal or {}) for k in ("candidate_path", "metric")),
+              f"{len(all_records)} records = {len(iterations_)} candidates + 1 terminal"))
+    if terminal:
+        c.append(("terminal carries reason, best candidate and counts",
+                  all(k in terminal for k in ("termination_reason", "best_metric",
+                                              "best_candidate_path", "attempted_candidates",
+                                              "context_final")),
+                  f"reason={terminal.get('termination_reason')}"))
+        c.append(("terminal reason matches the summary",
+                  terminal.get("termination_reason") == summary.get("termination_reason"),
+                  f"{terminal.get('termination_reason')!r}"))
+    rungs = [r.get("current_rung") for r in iterations_]
+    c.append(("rung is monotonic and logged per iteration",
+              all(r is not None for r in rungs) and rungs == sorted(rungs),
+              f"rungs {rungs}"))
+    entry_counts = {a: sum(1 for r in iterations_ if r["coordinator_action"] == a)
+                    for a in ("reset_resample", "reason_then_generate")}
+    c.append(("each rung entry action ran at most once",
+              all(v <= 1 for v in entry_counts.values()), str(entry_counts)))
+    return c
+
+
 def token_table(records: list[dict]) -> tuple[list[tuple], int]:
     rows, total = [], 0
     for r in records:
@@ -214,6 +249,7 @@ def main(argv=None) -> int:
 
     plan = [(args.compile_problem, "compile_error"), (args.functional_problem, "functional")]
     all_ok, grand_total = True, 0
+    terminations: list[tuple[str, str]] = []
 
     for problem, expect in plan:
         print("\n" + "=" * 78)
@@ -222,19 +258,26 @@ def main(argv=None) -> int:
         summary = loop.run_problem(problem, run_dir=run_dir, run_id=run_id, seed=args.seed,
                                    temperature=args.temperature, coordinator_factory=factory)
         traj = run_dir / problem / "trajectory.jsonl"
-        records = [json.loads(l) for l in traj.read_text().splitlines() if l.strip()]
+        # iterations() excludes the terminal event, which carries no candidate,
+        # metric or model calls and must never be counted as an evaluated candidate
+        records = trajectory.iterations(traj)
+        terminal = trajectory.terminal(traj)
+        all_records = trajectory.read_records(traj)
 
         print("\n-- action sequence " + "-" * 58)
-        print(f"  {'it':<3}{'action':<22}{'why':<44}{'outcome':<22}{'vs best':<14}streak")
+        print(f"  {'it':<3}{'rung':<5}{'action':<22}{'why':<40}{'outcome':<22}"
+              f"{'vs best':<14}streak")
         for r in records:
             m, ca = r.get("metric") or {}, r.get("context_after") or {}
             out = "PASS" if r.get("pass") else (
                 f"{m.get('tier_name','?')} {m['mismatch_frac']:.3f}"
                 if m.get("mismatch_frac") is not None else m.get("tier_name", "?"))
-            print(f"  {r['iteration']:<3}{r['coordinator_action']:<22}"
-                  f"{r['coordinator_reason'][:42]:<44}{out:<22}"
+            print(f"  {r['iteration']:<3}{r.get('current_rung','?'):<5}"
+                  f"{r['coordinator_action']:<22}"
+                  f"{r['coordinator_reason'][:38]:<40}{out:<22}"
                   f"{str(ca.get('improvement_from_best')):<14}{ca.get('no_improvement_streak')}")
 
+        terminations.append((problem, summary["termination_reason"]))
         print(f"\n  result: {'SOLVED' if summary['solved'] else 'not solved'} "
               f"after {summary['iterations']} iteration(s)")
         print(f"  termination_reason: {summary['termination_reason']}")
@@ -252,7 +295,9 @@ def main(argv=None) -> int:
         grand_total += total
 
         print("\n-- checks " + "-" * 67)
-        for name, ok, detail in check_run(records, run_dir, problem, expect):
+        checks = check_run(records, run_dir, problem, expect)
+        checks += check_terminal(all_records, records, terminal, summary)
+        for name, ok, detail in checks:
             all_ok &= ok
             print(f"  [{OK if ok else BAD}] {name:<42} {detail}")
 
@@ -260,6 +305,11 @@ def main(argv=None) -> int:
     ok, detail = checksums_unchanged()
     all_ok &= ok
     print(f"  [{OK if ok else BAD}] {'benchmark checksums unchanged':<42} {detail}")
+    print("\n  termination causes:")
+    for pid, reason in terminations:
+        by_sat = reason and reason.startswith("saturated")
+        print(f"    {pid:<28} {reason}"
+              f"{'   <- saturation (the policy under test)' if by_sat else ''}")
     print(f"\n  grand total tokens across both problems: {grand_total:,}")
     print(f"  overall: {'ALL CHECKS PASSED' if all_ok else 'SOME CHECKS FAILED'}")
     print(f"  artifacts: {run_dir}")
