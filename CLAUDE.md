@@ -162,6 +162,22 @@ equal denominators, and `EQUAL`/`INCOMPARABLE` never count as progress.
 - **Statistics honesty:** pooling 4 seeds over the same 156 problems inflates McNemar significance —
   seeds are not independent samples. Report the consistent per-seed margin.
 
+## Cross-agent synchronization (standing convention)
+
+After every completed implementation milestone or experiment:
+
+1. Update **`docs/current_state.md`** — the single source of truth for where things
+   stand. Keep it concise and **replace** stale content; do not append history.
+   It carries: current objective · work completed · files changed · tests and runs ·
+   measured results · unresolved problems · decisions needing user input ·
+   the exact recommended next step.
+2. Record durable research decisions in **`docs/decision_log.md`** (append-only:
+   entries are superseded, never deleted, each with its reasoning and what would
+   overturn it).
+3. Commit both **with** the corresponding code changes, in the same commit.
+4. **Do not create separate GPT handoff files** unless explicitly requested.
+   `docs/current_state.md` is the handoff.
+
 ## Docs in this repo
 
 - `docs/reflexion_results.md` — the Reflexion study results
