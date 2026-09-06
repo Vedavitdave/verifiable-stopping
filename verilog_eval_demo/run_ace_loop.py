@@ -200,6 +200,28 @@ def run_problem(
                 termination_reason = "verifier_pass"
                 break
 
+        # A terminal record, so trajectory.jsonl alone says why the run ended.
+        # Iteration records carry termination_reason=None by construction: at the
+        # moment one is written the Coordinator decided to ACT, not to stop. Without
+        # this record a downstream consumer reading only the trajectory cannot tell
+        # a saturated run from a capped one -- which the reward model will need.
+        traj.write(json.dumps({
+            "trajectory_schema_version": TRAJECTORY_SCHEMA_VERSION,
+            "problem_id": problem_id, "run_id": run_id, "seed": seed,
+            "iteration": iteration, "event": "termination",
+            "terminate": True,
+            "termination_reason": termination_reason,
+            "solved": ctx.passed,
+            "iterations_run": iteration,
+            "best_metric": ctx.best_metric.to_dict() if ctx.best_metric else None,
+            "best_candidate_path": ctx.best_candidate_path,
+            "no_improvement_streak": ctx.no_improvement_streak,
+            "attempted_candidates": len(ctx.seen_norm_hashes),
+            "distinct_normalised_candidates": len(set(ctx.seen_norm_hashes)),
+            "context_final": ctx.to_log(),
+        }) + "\n")
+        traj.flush()
+
     summary = {
         "problem_id": problem_id, "run_id": run_id, "seed": seed,
         "iterations": iteration,

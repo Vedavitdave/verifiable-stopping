@@ -90,12 +90,17 @@ class HarnessTestCase(unittest.TestCase):
              patch("ace.actions.ask_model", side_effect=fake_gen), \
              patch("run_escalation_loop.ask_model", side_effect=fake_gen), \
              patch("ace.reflector.ask_model", side_effect=fake_reflect):
-            run_dir = self.root / "run"
+            # a fresh dir per call: run_problem deliberately refuses to reuse one
+            self._runs = getattr(self, "_runs", 0) + 1
+            run_dir = self.root / f"run{self._runs}"
             summary = loop.run_problem(
                 "P", run_dir=run_dir, run_id="rid", seed=0, temperature=0.0,
                 coordinator_factory=factory)
-        records = [json.loads(l) for l in
-                   (run_dir / "P" / "trajectory.jsonl").read_text().splitlines() if l.strip()]
+        raw = [json.loads(l) for l in
+               (run_dir / "P" / "trajectory.jsonl").read_text().splitlines() if l.strip()]
+        # the last line is the terminal record; iteration records are the rest
+        records = [r for r in raw if r.get("event") != "termination"]
+        self.terminal = next((r for r in raw if r.get("event") == "termination"), None)
         return summary, records, run_dir
 
 
@@ -175,6 +180,41 @@ class ScenarioTest(HarnessTestCase):
         self.assertFalse(s["solved"])
 
 
+class TerminalRecordTest(HarnessTestCase):
+    """trajectory.jsonl alone must say why the run ended -- the reward model will be
+    trained on trajectories, and a saturated run must be distinguishable from a capped
+    one without reading a sibling summary file."""
+
+    def test_terminal_record_is_written(self):
+        self._run([verify_pass()])
+        self.assertIsNotNone(self.terminal)
+        self.assertTrue(self.terminal["terminate"])
+
+    def test_terminal_record_carries_the_reason(self):
+        self._run([verify_pass()])
+        self.assertEqual(self.terminal["termination_reason"], "verifier_pass")
+        self.assertTrue(self.terminal["solved"])
+
+    def test_terminal_reason_distinguishes_saturation_from_cap(self):
+        self._run([verify_functional()] * 10, termination=T.Saturation(3), hard_cap=20)
+        self.assertIn("saturated", self.terminal["termination_reason"])
+        self._run([verify_functional(50 - i) for i in range(40)],
+                  termination=T.Saturation(99), hard_cap=4)
+        self.assertIn("hard_safety_cap", self.terminal["termination_reason"])
+
+    def test_terminal_record_carries_final_state(self):
+        self._run([verify_functional()] * 4, termination=T.FixedBudget(4))
+        for k in ("best_metric", "best_candidate_path", "no_improvement_streak",
+                  "attempted_candidates", "distinct_normalised_candidates", "context_final"):
+            self.assertIn(k, self.terminal)
+
+    def test_iteration_records_have_no_termination_reason(self):
+        """By construction: when an iteration record is written the Coordinator chose
+        to act, not to stop."""
+        _, recs, _ = self._run([verify_functional()] * 3, termination=T.FixedBudget(3))
+        self.assertTrue(all(r["termination_reason"] is None for r in recs))
+
+
 class LoggingTest(HarnessTestCase):
     REQUIRED = ("problem_id", "run_id", "seed", "iteration", "coordinator_action",
                 "coordinator_reason", "coordinator_signals", "context_fields_supplied",
@@ -192,6 +232,15 @@ class LoggingTest(HarnessTestCase):
         self.assertIn("Hint:", recs[0]["sim_output"])                 # raw kept
         self.assertIsNotNone(recs[0]["verifier_output_bounded"])      # bounded is a copy
         self.assertGreater(recs[0]["verifier_output_raw_chars"], 0)
+
+    def test_generation_temperature_recorded_for_every_action(self):
+        """reason_then_generate previously logged None here."""
+        _, recs, _ = self._run([verify_functional()] * 6, termination=T.FixedBudget(6))
+        acted = [r for r in recs if r["coordinator_action"] != "initial_generation"]
+        self.assertTrue(acted)
+        for r in recs:
+            self.assertIsNotNone(r["generation_temperature"],
+                                 f"None temperature for {r['coordinator_action']}")
 
     def test_telemetry_present_for_every_model_call(self):
         _, recs, _ = self._run([verify_functional(), verify_pass()])

@@ -119,9 +119,13 @@ class ReasonThenGenerate:
         text, gen_telem, reasoning_telem = legacy._l2_generate(
             ctx.spec, ctx.interface, seed, temperature,
         )
+        # _l2_generate raises the temperature internally and does not return it;
+        # recompute from the same legacy constants so the log is not None and the
+        # two cannot drift apart.
+        temp_used = min(temperature + legacy.L2_TEMPERATURE_BUMP, legacy.L2_TEMPERATURE_CAP)
         return ActionResult(
             code=extract_verilog(text), raw_text=text,
-            calls=[reasoning_telem, gen_telem], seed=seed,
+            calls=[reasoning_telem, gen_telem], temperature=temp_used, seed=seed,
             detail={"reasoning_call": reasoning_telem},
         )
 
