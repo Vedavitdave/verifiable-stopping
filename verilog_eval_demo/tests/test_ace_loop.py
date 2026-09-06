@@ -14,6 +14,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 import run_ace_loop as loop                        # noqa: E402
+from ace import trajectory                         # noqa: E402
 from ace import termination as T                   # noqa: E402
 from ace.context import AgentContext               # noqa: E402
 from ace.coordinator import Coordinator, LadderPolicy  # noqa: E402
@@ -96,11 +97,10 @@ class HarnessTestCase(unittest.TestCase):
             summary = loop.run_problem(
                 "P", run_dir=run_dir, run_id="rid", seed=0, temperature=0.0,
                 coordinator_factory=factory)
-        raw = [json.loads(l) for l in
-               (run_dir / "P" / "trajectory.jsonl").read_text().splitlines() if l.strip()]
-        # the last line is the terminal record; iteration records are the rest
-        records = [r for r in raw if r.get("event") != "termination"]
-        self.terminal = next((r for r in raw if r.get("event") == "termination"), None)
+        traj = run_dir / "P" / "trajectory.jsonl"
+        self.raw = trajectory.read_records(traj)
+        records = trajectory.iterations(traj)      # terminal event excluded
+        self.terminal = trajectory.terminal(traj)
         return summary, records, run_dir
 
 
@@ -213,6 +213,47 @@ class TerminalRecordTest(HarnessTestCase):
         to act, not to stop."""
         _, recs, _ = self._run([verify_functional()] * 3, termination=T.FixedBudget(3))
         self.assertTrue(all(r["termination_reason"] is None for r in recs))
+
+
+class RecordTypeTest(HarnessTestCase):
+    """Terminal events must never be counted as evaluated candidates."""
+
+    def test_every_record_declares_its_type(self):
+        self._run([verify_functional()] * 3, termination=T.FixedBudget(3))
+        self.assertTrue(all("record_type" in r for r in self.raw))
+        self.assertEqual({r["record_type"] for r in self.raw},
+                         {"iteration", "termination"})
+
+    def test_exactly_one_terminal_record(self):
+        self._run([verify_functional()] * 3, termination=T.FixedBudget(3))
+        n = sum(1 for r in self.raw if r["record_type"] == "termination")
+        self.assertEqual(n, 1)
+        self.assertEqual(self.raw[-1]["record_type"], "termination")
+
+    def test_trial_count_ignores_the_terminal_event(self):
+        _, recs, run_dir = self._run([verify_functional()] * 4, termination=T.FixedBudget(4))
+        traj = run_dir / "P" / "trajectory.jsonl"
+        self.assertEqual(len(self.raw), 5)                    # 4 iterations + terminal
+        self.assertEqual(len(recs), 4)
+        self.assertEqual(trajectory.candidate_count(traj), 4)
+
+    def test_candidate_count_matches_files_on_disk_not_record_count(self):
+        _, recs, run_dir = self._run([verify_functional()] * 4, termination=T.FixedBudget(4))
+        traj = run_dir / "P" / "trajectory.jsonl"
+        files = sorted((run_dir / "P" / "candidates").glob("iter_*.v"))
+        self.assertEqual(len(files), trajectory.candidate_count(traj))
+        self.assertNotEqual(len(files), len(self.raw))        # the difference IS the terminal
+
+    def test_terminal_record_has_no_candidate_or_metric(self):
+        self._run([verify_functional()] * 2, termination=T.FixedBudget(2))
+        for k in ("candidate_path", "metric", "generation_calls"):
+            self.assertNotIn(k, self.terminal)
+
+    def test_iter_trials_helper_excludes_terminals_across_a_tree(self):
+        _, _, run_dir = self._run([verify_functional()] * 3, termination=T.FixedBudget(3))
+        rows = list(trajectory.iter_trials(run_dir))
+        self.assertEqual(len(rows), 3)
+        self.assertTrue(all(r["record_type"] == "iteration" for r in rows))
 
 
 class LoggingTest(HarnessTestCase):

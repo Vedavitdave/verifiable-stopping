@@ -29,26 +29,50 @@ class Decision:
     terminate: bool = False
     termination_reason: Optional[str] = None
     signals: dict[str, Any] = field(default_factory=dict)
+    rung: int = 0
 
     def to_log(self) -> dict[str, Any]:
         return {
             "coordinator_action": self.action,
             "coordinator_reason": self.reason,
+            "current_rung": self.rung,          # logged SEPARATELY from the action
             "terminate": self.terminate,
             "termination_reason": self.termination_reason,
             "coordinator_signals": self.signals,
         }
 
 
-class LadderPolicy:
-    """Deterministic action selection over the implemented rungs.
+MAX_RUNG = 2
 
-    Rules, in order:
-      1. no candidate yet                       -> initial_generation
-      2. the candidate repeated (normalised)    -> reset_resample   [ACE-RTL fresh_start]
-      3. no measurable improvement for K turns  -> reset_resample
-      4. a fresh start already failed to improve-> reason_then_generate
-      5. otherwise                              -> repair_in_place
+# The action that ENTERS each rung. Rung 0's entry action is in-place repair, which
+# is also its steady-state action, so entering rung 0 is a no-op distinction.
+RUNG_ENTRY_ACTION = {
+    0: A.RepairInPlace.name,
+    1: A.ResetResample.name,
+    2: A.ReasonThenGenerate.name,
+}
+RUNG_STEADY_ACTION = A.RepairInPlace.name
+
+
+class LadderPolicy:
+    """Deterministic, MONOTONIC escalation ladder.
+
+    Escalation state lives in the context (`current_rung`), never inferred from
+    `latest_action`. `current_rung` never decreases within a run -- this mirrors the
+    frozen legacy loop's `rung` counter, and it is what stops the reset/reason
+    oscillation observed in the first live validation run, where a memoryless policy
+    alternated reset_resample -> reason_then_generate -> reset_resample forever.
+
+    Semantics:
+      Rung 0  repair_in_place; stagnation or a repeat escalates to rung 1
+      Rung 1  entered by executing reset_resample ONCE; thereafter repair_in_place
+              operates on the fresh candidate while the rung STAYS 1; further
+              stagnation or a repeat escalates to rung 2; never returns to rung 0
+      Rung 2  entered by executing reason_then_generate; stays at rung 2 until PASS,
+              saturation or the hard cap; never falls back to rung 1. Further
+              stagnation re-runs the rung-2 entry action rather than descending.
+
+    A future LEARNED router may be non-monotonic. This deterministic baseline is not.
     """
     name = "ladder"
 
@@ -62,14 +86,35 @@ class LadderPolicy:
     def config(self) -> dict:
         return {
             "policy": self.name,
+            "monotonic": True,
+            "max_rung": MAX_RUNG if self.allow_reason_rung else 1,
             "reset_after_no_improvement": self.reset_after_no_improvement,
             "allow_reason_rung": self.allow_reason_rung,
             "escalate_on_repeat": self.escalate_on_repeat,
         }
 
+    # ------------------------------------------------------------- escalation
+    def should_escalate(self, ctx: AgentContext) -> tuple[bool, str]:
+        """Called once per evaluated candidate, never from decide()."""
+        if ctx.passed:
+            return False, ""
+        if self.escalate_on_repeat and ctx.normalized_repeat:
+            return True, f"candidate repeated a previous attempt (streak {ctx.no_change_streak})"
+        if ctx.no_improvement_streak >= self.reset_after_no_improvement:
+            return True, (f"{ctx.no_improvement_streak} consecutive candidates without "
+                          f"measurable improvement")
+        return False, ""
+
+    def max_rung(self) -> int:
+        return MAX_RUNG if self.allow_reason_rung else 1
+
+    # ---------------------------------------------------------------- selection
     def select(self, ctx: AgentContext) -> tuple[str, str, dict]:
         signals = {
             "iteration": ctx.iteration,
+            "current_rung": ctx.current_rung,
+            "highest_rung_reached": ctx.highest_rung_reached,
+            "pending_rung_entry": ctx.pending_rung_entry,
             "normalized_repeat": ctx.normalized_repeat,
             "no_change_streak": ctx.no_change_streak,
             "no_improvement_streak": ctx.no_improvement_streak,
@@ -81,25 +126,13 @@ class LadderPolicy:
         if ctx.latest_candidate is None:
             return A.InitialGeneration.name, "no candidate yet", signals
 
-        if self.escalate_on_repeat and ctx.normalized_repeat:
-            if (self.allow_reason_rung
-                    and ctx.latest_action == A.ResetResample.name):
-                return (A.ReasonThenGenerate.name,
-                        "fresh start still produced a repeat; escalating to reasoning", signals)
-            return (A.ResetResample.name,
-                    "candidate repeated a previous attempt; fresh start", signals)
+        if ctx.pending_rung_entry:
+            action = RUNG_ENTRY_ACTION[ctx.current_rung]
+            return action, f"entering rung {ctx.current_rung}: run its entry action", signals
 
-        if ctx.no_improvement_streak >= self.reset_after_no_improvement:
-            if (self.allow_reason_rung
-                    and ctx.latest_action == A.ResetResample.name):
-                return (A.ReasonThenGenerate.name,
-                        f"fresh start did not improve after "
-                        f"{ctx.no_improvement_streak} non-improving candidates", signals)
-            return (A.ResetResample.name,
-                    f"{ctx.no_improvement_streak} consecutive candidates without measurable "
-                    f"improvement; fresh start", signals)
-
-        return A.RepairInPlace.name, "in-place repair on fresh verifier evidence", signals
+        return (RUNG_STEADY_ACTION,
+                f"in-place repair on fresh verifier evidence at rung {ctx.current_rung}",
+                signals)
 
 
 class Coordinator:
@@ -118,7 +151,31 @@ class Coordinator:
 
     # ------------------------------------------------------------------ observe
     def observe_evaluation(self, **kw) -> ContextDelta:
-        d = self.ctx.record_evaluation(**kw)
+        ctx = self.ctx
+        # Whatever action just ran consumed any pending rung entry.
+        ctx.pending_rung_entry = False
+
+        d = ctx.record_evaluation(**kw)
+
+        # Escalation is a consequence of an EVALUATION, applied exactly once per
+        # evaluated candidate. Keeping it out of decide() means decide() is a pure
+        # read and cannot double-advance the rung if called more than once.
+        escalate, why = self.action_policy.should_escalate(ctx)
+        if escalate:
+            top = self.action_policy.max_rung()
+            if ctx.current_rung < top:
+                ctx.current_rung += 1
+                ctx.highest_rung_reached = max(ctx.highest_rung_reached, ctx.current_rung)
+                ctx.pending_rung_entry = True
+                d.note(f"escalated to rung {ctx.current_rung}: {why}")
+            else:
+                # At the top rung there is nowhere to escalate to. Do NOT re-run the
+                # entry action: reason_then_generate is by far the costliest action
+                # (one live iteration burned 5,473 tokens, 37% of that problem's whole
+                # budget), so re-running it every turn would spend the run on a
+                # strategy that has already failed. The ladder has run out; the run
+                # keeps repairing at the top rung until PASS, saturation or the cap.
+                d.note(f"at top rung {ctx.current_rung}, no further escalation: {why}")
         self.deltas.append(d)
         return d
 
@@ -157,7 +214,7 @@ class Coordinator:
 
         # (4) Otherwise choose an action.
         name, why, signals = self.action_policy.select(ctx)
-        return Decision(name, why, signals=signals)
+        return Decision(name, why, signals=signals, rung=ctx.current_rung)
 
     # -------------------------------------------------------------------- views
     def prompt_context(self) -> dict:

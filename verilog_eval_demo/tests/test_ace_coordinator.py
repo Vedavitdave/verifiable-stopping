@@ -117,29 +117,41 @@ class ActionSelectionTest(unittest.TestCase):
         c = coord()
         feed(c, functional(50), h="same")
         feed(c, functional(50), h="same")
+        self.assertEqual(c.ctx.current_rung, 1)          # escalated on the repeat
         d = c.decide()
-        self.assertEqual(d.action, A.ResetResample.name)
-        self.assertIn("repeated", d.reason)
+        self.assertEqual(d.action, A.ResetResample.name)  # rung 1's entry action
+        self.assertEqual(d.rung, 1)
         self.assertTrue(d.signals["normalized_repeat"])
 
     def test_failed_fresh_start_escalates_to_reasoning(self):
+        """Rung 1 -> rung 2, and the rung is read from the context, not the action."""
         c = coord()
         feed(c, functional(50), h="same")
-        feed(c, functional(50), h="same", action=A.ResetResample.name)
+        feed(c, functional(50), h="same")                 # -> rung 1
+        feed(c, functional(50), h="same", action=A.ResetResample.name)  # reset failed
+        self.assertEqual(c.ctx.current_rung, 2)
         d = c.decide()
         self.assertEqual(d.action, A.ReasonThenGenerate.name)
+        self.assertEqual(d.rung, 2)
 
     def test_stagnation_triggers_fresh_start(self):
         c = coord(action_policy=LadderPolicy(reset_after_no_improvement=2))
         feed(c, functional(50))
         feed(c, functional(50)); feed(c, functional(50))
+        self.assertEqual(c.ctx.current_rung, 1)
         self.assertEqual(c.decide().action, A.ResetResample.name)
 
     def test_reason_rung_can_be_disabled(self):
+        """With the reason rung off, rung 1 is the top: the ladder caps there and the
+        run continues repairing rather than climbing or re-resetting."""
         c = coord(action_policy=LadderPolicy(allow_reason_rung=False))
         feed(c, functional(50), h="s")
-        feed(c, functional(50), h="s", action=A.ResetResample.name)
+        feed(c, functional(50), h="s")                    # -> rung 1, entry pending
         self.assertEqual(c.decide().action, A.ResetResample.name)
+        feed(c, functional(50), h="s", action=A.ResetResample.name)
+        self.assertEqual(c.ctx.current_rung, 1)           # capped below rung 2
+        self.assertEqual(c.decide().action, A.RepairInPlace.name)
+        self.assertEqual(c.decide().rung, 1)
 
     def test_decisions_are_inspectable(self):
         c = coord()
@@ -169,6 +181,13 @@ class WaveformExtensionPointTest(unittest.TestCase):
         for i in range(10):
             feed(c, functional(50 - i), h=f"h{i}")
             self.assertNotEqual(c.decide().action, "waveform_window")
+
+    def test_rung_is_logged_separately_from_the_action(self):
+        c = coord()
+        feed(c, functional(50))
+        log = c.decide().to_log()
+        self.assertIn("current_rung", log)
+        self.assertIn("coordinator_action", log)
 
 
 if __name__ == "__main__":

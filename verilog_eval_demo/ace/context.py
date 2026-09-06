@@ -136,6 +136,16 @@ class AgentContext:
     iteration: int = 0
     hard_cap: int = 20
 
+    # --- escalation state (explicit, never inferred from latest_action) ---------
+    # The deterministic ladder is MONOTONIC, matching the frozen legacy loop's
+    # `rung` counter: current_rung never decreases within a run. A future learned
+    # router may be non-monotonic; this baseline is not.
+    #   pending_rung_entry -- the rung was just entered and its ENTRY action
+    #   (reset_resample for 1, reason_then_generate for 2) has not run yet.
+    current_rung: int = 0
+    highest_rung_reached: int = 0
+    pending_rung_entry: bool = False
+
     # --- latest cycle ----------------------------------------------------------
     latest_candidate: Optional[str] = None
     latest_candidate_path: Optional[str] = None
@@ -330,6 +340,7 @@ class AgentContext:
             "attempts_made": len(self.seen_norm_hashes),
             "primary_failure_signature": self.primary_failure_signature,
             "no_improvement_streak": self.no_improvement_streak,
+            "current_rung": self.current_rung,
             "best_metric": self.best_metric.to_dict() if self.best_metric else None,
         }
 
@@ -340,6 +351,9 @@ class AgentContext:
             "problem_id": self.problem_id, "run_id": self.run_id, "seed": self.seed,
             "dataset": self.dataset, "role_model_map": dict(self.role_model_map),
             "iteration": self.iteration, "hard_cap": self.hard_cap,
+            "current_rung": self.current_rung,
+            "highest_rung_reached": self.highest_rung_reached,
+            "pending_rung_entry": self.pending_rung_entry,
             "latest_action": self.latest_action,
             "latest_candidate_path": self.latest_candidate_path,
             "current_metric": self.current_metric.to_dict() if self.current_metric else None,

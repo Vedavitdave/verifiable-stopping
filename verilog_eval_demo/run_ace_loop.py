@@ -112,6 +112,7 @@ def run_problem(
 
             record: dict[str, Any] = {
                 "trajectory_schema_version": TRAJECTORY_SCHEMA_VERSION,
+                "record_type": "iteration",
                 "problem_id": problem_id, "run_id": run_id, "seed": seed,
                 "iteration": iteration,
                 "model": MODEL,
@@ -208,8 +209,11 @@ def run_problem(
         traj.write(json.dumps({
             "trajectory_schema_version": TRAJECTORY_SCHEMA_VERSION,
             "problem_id": problem_id, "run_id": run_id, "seed": seed,
-            "iteration": iteration, "event": "termination",
+            "iteration": iteration,
+            "record_type": "termination",
             "terminate": True,
+            "current_rung": ctx.current_rung,
+            "highest_rung_reached": ctx.highest_rung_reached,
             "termination_reason": termination_reason,
             "solved": ctx.passed,
             "iterations_run": iteration,

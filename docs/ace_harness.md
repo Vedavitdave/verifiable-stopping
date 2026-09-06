@@ -121,6 +121,38 @@ Tracked per iteration: `current_metric`, `best_metric`, `best_candidate_path`,
 
 ---
 
+## 3b. The ladder is monotonic; records are typed
+
+**Every JSONL record carries `record_type`:** `"iteration"` (one evaluated candidate)
+or `"termination"` (the single final event). A terminal record has no candidate, no
+metric and no model calls -- counting it as a trial would inflate trial counts and
+corrupt any per-trial training set. Use `ace/trajectory.py` (`iterations()`,
+`terminal()`, `candidate_count()`, `iter_trials()`) rather than reading raw lines.
+
+**Escalation state is explicit in the context** -- `current_rung`,
+`highest_rung_reached`, `pending_rung_entry` -- and never inferred from
+`latest_action`. The first live validation run exposed exactly that bug: a memoryless
+policy alternated `reset_resample -> reason_then_generate -> reset_resample` forever,
+because it keyed on the last action. `current_rung` now never decreases within a run,
+matching the frozen legacy loop's `rung` counter.
+
+| Rung | Entry action (once) | Steady action | Escalates on |
+|---|---|---|---|
+| 0 | -- | `repair_in_place` | repeat or stagnation -> rung 1 |
+| 1 | `reset_resample` | `repair_in_place` | repeat or stagnation -> rung 2 |
+| 2 | `reason_then_generate` | `repair_in_place` | nowhere; runs until PASS / saturation / cap |
+
+Escalation is applied in `Coordinator.observe_evaluation`, exactly once per evaluated
+candidate, so `decide()` is a pure read and cannot double-advance the rung.
+
+**At the top rung the entry action is not re-run.** `reason_then_generate` is by far
+the costliest action -- one live iteration burned 5,473 tokens, 37% of that problem's
+whole budget -- so re-running it every turn would spend the run on a strategy that has
+already failed. The ladder has run out; saturation is what ends the run.
+
+`current_rung` is logged separately from the action on every iteration record. A future
+*learned* router may be non-monotonic; this deterministic baseline is not.
+
 ## 4. Context evolution
 
 `AgentContext` is versioned (`schema_version = 1`). Every cycle calls
