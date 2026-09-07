@@ -3,8 +3,13 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-09-07 · **16 commits ahead of `origin/main`** (not pushed)
-**Trajectory schema v2 · seed scheme v2 · 212 tests passing · harness validated**
+**Updated:** 2026-09-07 · **pushed to `origin/main` at HEAD** (calibration sweep staged, not yet run)
+**Trajectory schema v2 · seed scheme v2 · 214 tests passing · harness validated**
+
+Waveform debugging is **deferred** (decision D-21) and is **out of scope** for this
+work. `waveform_window` stays registered-but-unimplemented; the Coordinator never
+selects it; it is not exercised by the calibration sweep below and no waveform code
+is touched.
 
 ---
 
@@ -34,7 +39,9 @@ Everything is reused through one file, `ace/_reuse.py`; nothing was reimplemente
   any timeout are INCOMPARABLE; EQUAL and INCOMPARABLE both mean *no measurable
   improvement*.
 - **Monotonic ladder** — `current_rung` is explicit context state, never inferred
-  from the last action, and never decreases. Each rung's entry action runs once.
+  from the last action, and never decreases. Each rung's entry action runs once *on
+  entry* (the top rung's entry action runs a second time only as the D-28 diversity
+  retry).
 - **Action exhaustion** — a duplicate is caught at *generation* time and routed to an
   unused action. At the top rung the single self-checking retry invokes that rung's
   **entry action at a fresh invocation index** (not the steady action that just failed
@@ -75,18 +82,23 @@ verilog_eval_demo/tests/        test_ace_{metrics,context,coordinator,ladder,loo
                                 test_benchmark_integrity.py  benchmark_manifest.json
 docs/                           ace_harness.md  feature_extraction.md
                                 code_delta_probe.md  waveform_rung_prototype.md
+nscc/                           run_ace_calibration.pbs   (new; sweep only, no NSCC job submitted yet)
+verilog_eval_demo/              subset30.json            (stratified 30-problem calibration subset)
 ```
 `*` only to make `MODEL`/`OLLAMA_URL` env-overridable; defaults unchanged.
 **Never modified:** `run_escalation_loop.py`, `verilog_eval_demo/problems/`.
 
 ## Tests and runs performed
 
-- **192 tests passing** (59 pre-existing + 133 new), including sha256 integrity over
-  all **312** official `_test.sv`/`_ref.sv` files.
+- **214 tests passing** — `python3 -m pytest verilog_eval_demo/tests/ -q` →
+  `214 passed, 9 subtests passed`. Includes sha256 integrity over all **312** official
+  `_test.sv`/`_ref.sv` files. (A bare `unittest discover` reports 206: it does not
+  collect the eight function-style tests in `test_extract_features.py`. pytest is the
+  project runner and is authoritative.)
 - **Offline smoke test** — real iverilog v12, real testbench, replayed candidates.
 - **Three live validations** on Qwen2.5-Coder-7B via Ollama. Latest
-  (`--hard-cap 12`): all 21 checks per problem, frozen v1 contract verified against
-  live records.
+  (`--hard-cap 12`): all 21 checks per problem, the frozen **schema v2** contract
+  verified against live records.
 - Legacy corpus re-extracts to **exactly 6,313 rows** — no regression.
 
 ## Measured results
@@ -129,17 +141,41 @@ one case that exercised it, not that solve rate improved.
 4. **Single-process only.** ACE-RTL's parallel scaling (11.30 → 4.08 iterations at
    1.12× tokens) is a real gap, left as a designed extension point.
 
-## Decisions requiring user input
+## The one open baseline hyperparameter: `reset_after_no_improvement`
 
-1. **`reset_after_no_improvement` is 2 by inheritance from the legacy ladder.** Should
-   be chosen deliberately before collection.
-2. **Per-role models** — ACE-RTL uses a stronger Reflector than Generator.
+There are **three separate numeric limits** in the baseline; do not conflate them.
+
+| Limit | Value | What it does |
+|---|---|---|
+| **`reset_after_no_improvement`** — *escalation* threshold | **2, by inheritance (open)** | after this many consecutive **evaluated candidates with no measurable improvement**, the deterministic ladder **climbs one rung** (`repair_in_place` → `reset_resample` → `reason_then_generate`). Purely internal; it never ends the run. `LadderPolicy.should_escalate`: `no_improvement_streak >= reset_after_no_improvement`. |
+| **saturation N** — *stop* threshold | **5, fixed** | after this many consecutive non-improving evaluated candidates **anywhere in the run**, the run **stops** with `saturated(...)`. Not under calibration. |
+| **hard cap** — *safety* limit | **20, fixed** | absolute ceiling on evaluated candidates regardless of policy; also not under calibration. A verifier PASS always stops immediately, above all of these. |
+
+`reset_after_no_improvement = 2` is inherited from the frozen legacy ladder, not
+chosen. Before main trajectory collection we run a **small pre-registered calibration
+sweep** over `{1, 2, 3}` on the stratified 30-problem subset
+(`verilog_eval_demo/subset30.json`), holding everything else fixed (model, subset,
+base seed 0, base temperature 0.0, saturation N=5, hard cap 20, verifier, seed
+scheme v2, trajectory schema v2). Script: `nscc/run_ace_calibration.pbs`. Each
+threshold writes to its own directory
+(`results/ace/calibration/<RUN_TAG>/reset_after_<k>/run`); `run_ace_loop.py` refuses
+to write into an existing directory, so runs cannot mix.
+
+This sweep exists to **choose and freeze one hand-written baseline value**. No
+threshold is "best" until the runs exist and are read.
+
+## Other decisions requiring user input
+
+1. **Per-role models** — ACE-RTL uses a stronger Reflector than Generator.
    `role_model_map` already supports it; currently both are the 7B.
 
 ## Exact recommended next step
 
-**Decide `reset_after_no_improvement`** (currently 2, inherited from the legacy
-ladder), then **begin trajectory collection**. The harness is validated end to end:
-schema v2 contract holds against live records, every seed re-derives from its
-provenance, policy changes now produce identical prefixes with divergence only at the
-point of action, and 212 tests pass.
+**Run `nscc/run_ace_calibration.pbs` on NSCC** (`qsub nscc/run_ace_calibration.pbs`
+from the repo root), read the three `results/ace/calibration/<RUN_TAG>/reset_after_*/`
+trees on tokens-per-solved and solve count, pick and freeze one
+`reset_after_no_improvement`, record it in `docs/decision_log.md`, **then** begin main
+trajectory collection. The harness itself is validated end to end: schema v2 contract
+holds against live records, every seed re-derives from its provenance, policy changes
+produce identical prefixes with divergence only at the point of action, and 214 tests
+pass.

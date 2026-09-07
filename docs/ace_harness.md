@@ -264,7 +264,9 @@ bounded by the legacy five-candidate budget.
 
 ## 6. Tests
 
-`python3 -m pytest verilog_eval_demo/tests/ -q` → **131 passed** (59 pre-existing, 72 new).
+`python3 -m pytest verilog_eval_demo/tests/ -q` → **214 passed, 9 subtests passed**
+(2026-09-07). The per-file counts in the table below are indicative and drift as tests
+are added; `docs/current_state.md` carries the authoritative total.
 
 | File | Covers |
 |---|---|

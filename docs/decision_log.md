@@ -261,3 +261,25 @@ every *diversity retry* uses an entry action, and the retry count matches the te
 record.
 *Lesson:* checks encode decisions. When a decision changes, its checks must be
 revisited in the same commit, or the next run reports a false alarm.
+
+## Baseline calibration
+
+**D-31 — `reset_after_no_improvement` is fixed by a pre-registered calibration sweep, not inheritance.** 2026-09-07
+The escalation threshold — consecutive evaluated candidates with no measurable
+improvement before the deterministic ladder climbs a rung — is currently 2, inherited
+unexamined from the frozen legacy ladder. Before main trajectory collection it is
+chosen by a controlled sweep over `{1, 2, 3}` on the stratified 30-problem subset
+(`verilog_eval_demo/subset30.json`), everything else held fixed: model, subset, base
+seed 0, base temperature 0.0, saturation N=5, hard cap 20, verifier, seed scheme v2,
+trajectory schema v2. Script: `nscc/run_ace_calibration.pbs`; one run directory per
+threshold (`results/ace/calibration/<RUN_TAG>/reset_after_<k>/run`), which
+`run_ace_loop.py` refuses to overwrite, so runs cannot mix.
+*Why:* D-05 (harness before reward model) requires the hand-written controller not to
+bake in unexamined choices; this is the last one. Deliberately a **small** sweep of one
+integer, not a hyperparameter search — the deliverable is a defensible frozen baseline.
+*Distinct from:* saturation N=5 (whole-run stop, D-14) and the hard cap of 20 (safety,
+D-22), neither of which is under calibration.
+*Not yet decided:* which value. No threshold is "best" until the runs exist and are
+read; the entry that picks one is a follow-up.
+*Overturned by:* the metric being flat across `{1, 2, 3}` (keep 2, and say why), or the
+subset later proving unrepresentative of the collection set.
