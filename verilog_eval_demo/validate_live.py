@@ -248,10 +248,32 @@ def check_terminal(all_records: list[dict], iterations_: list[dict],
     c.append(("rung is monotonic and logged per iteration",
               all(r is not None for r in rungs) and rungs == sorted(rungs),
               f"rungs {rungs}"))
-    entry_counts = {a: sum(1 for r in iterations_ if r["coordinator_action"] == a)
-                    for a in ("reset_resample", "reason_then_generate")}
-    c.append(("each rung entry action ran at most once",
-              all(v <= 1 for v in entry_counts.values()), str(entry_counts)))
+    # A rung's entry action runs ONCE on entry (the rung is monotonic, so each rung is
+    # entered at most once). Under D-28 it may ALSO run as a diversity retry, which is
+    # the point of option (c): the single retry is spent on the entry action rather
+    # than on repeating the steady action that just failed to diversify. So the two
+    # cases are counted separately rather than lumped into "at most once".
+    entry_actions = ("reset_resample", "reason_then_generate")
+    on_entry = {a: sum(1 for r in iterations_ for att in r.get("generation_attempts", [])
+                       if att["action"] == a and not att["diversity_retry"])
+                for a in entry_actions}
+    c.append(("each rung entry action ran once on entry",
+              all(v <= 1 for v in on_entry.values()), str(on_entry)))
+
+    retries = [att for r in iterations_ for att in r.get("generation_attempts", [])
+               if att["diversity_retry"]]
+    if terminal and terminal.get("failed_generation"):
+        retries += [a for a in terminal["failed_generation"]["generation_attempts"]
+                    if a["diversity_retry"]]
+    c.append(("every diversity retry used a rung entry action",
+              all(a["action"] in entry_actions for a in retries),
+              f"{len(retries)} retry/retries: "
+              f"{[a['action'] for a in retries] or 'none'}"))
+
+    declared = (terminal or {}).get("diversity_retries")
+    c.append(("retry count matches the terminal record",
+              declared is None or declared == len(retries),
+              f"terminal says {declared}, attempts show {len(retries)}"))
     return c
 
 

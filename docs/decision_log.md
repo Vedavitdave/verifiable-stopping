@@ -235,3 +235,29 @@ action.
 *Escalation routes also name their target action now*, and `entry_action()` tolerates a
 rung above the current table, so registering a waveform rung above reasoning needs no
 change to the routing.
+
+**D-29 — Seed scheme v2 delivered a genuine paired comparison.** 2026-09-07
+The D-16 → D-28 change was validated as a controlled A/B, the first valid one in this
+project. Same base seed, same seed regime, one policy change:
+
+| | it1–6 candidate hashes | it7 onwards |
+|---|---|---|
+| Prob083 | **identical** | exhausted (D-16) vs **SOLVED via the entry-action retry** (D-28) |
+| Prob102 | **identical** | diverges; both saturate at 9 iterations, best 0.248 either way |
+
+Identical prefixes with divergence exactly at the policy's point of action is what
+policy-independent seeding was built to produce, and it worked.
+*Honest reading:* n = 2 problems, 1 solve. This shows the mechanism had its intended
+effect on the single case that exercised it — the entry action produced a novel
+candidate where repeating the steady action had not. It is **not** evidence of a
+solve-rate improvement, and must not be reported as one.
+
+**D-30 — A validator assertion outlived the decision it encoded.** 2026-09-07
+The live run reported FAIL on "each rung entry action ran at most once" — a check
+written under D-16, contradicted by D-28, which makes the entry action run twice by
+design (once on entry, once as the retry). The harness was correct; the check was
+stale. Replaced with three narrower assertions: the entry action runs once *on entry*,
+every *diversity retry* uses an entry action, and the retry count matches the terminal
+record.
+*Lesson:* checks encode decisions. When a decision changes, its checks must be
+revisited in the same commit, or the next run reports a false alarm.

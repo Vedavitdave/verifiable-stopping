@@ -3,8 +3,8 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-09-07 · **15 commits ahead of `origin/main`** (not pushed)
-**Trajectory schema v2 · seed scheme v2 · 212 tests passing**
+**Updated:** 2026-09-07 · **16 commits ahead of `origin/main`** (not pushed)
+**Trajectory schema v2 · seed scheme v2 · 212 tests passing · harness validated**
 
 ---
 
@@ -91,25 +91,25 @@ docs/                           ace_harness.md  feature_extraction.md
 
 ## Measured results
 
-Live validation on Qwen2.5-Coder-7B, `--hard-cap 12`, **schema v2 / seed scheme v2**.
-All 24 checks per problem passed, plus benchmark checksums.
+Live validation, `--hard-cap 12`, schema v2 / seed scheme v2, with the D-28 retry.
+All checks pass on both problems plus benchmark checksums.
 
 | Problem | Iterations | Result | Termination | Tokens |
 |---|---|---|---|---|
-| Prob083_mt2015_q4b | 6 | best 0.318 | `top_action_exhausted_repeat` | 13,153 |
-| Prob102_circuit3 | 9 | best 0.248 | `saturated(5>=5)` | 20,522 |
+| Prob083_mt2015_q4b | 7 | **SOLVED** | `verifier_pass` | 16,236 |
+| Prob102_circuit3 | 9 | best 0.248 | `saturated(5>=5)` | 21,680 |
 
-Rungs monotonic (`[0,1,2,2,2,2]`, `[0,0,0,1,2,2,2,2,2]`); each entry action once;
-4 duplicate generations routed with **zero candidate slots wasted**.
+40/40 derived seeds re-derived exactly from their own provenance; no key collisions;
+rungs monotonic; 5 duplicate generations routed with zero candidate slots wasted.
 
-**Seed scheme verified live:** 36/36 derived seeds re-derived exactly from their own
-provenance, 36 distinct keys, no collisions. The diversity retry demonstrably works —
-Prob102's retry produced a novel candidate at temperature 0.3 where the base attempt
-had collided.
+**The first valid paired comparison in this project.** Against the immediately
+preceding run (identical base seed and seed regime, differing only in the D-28 retry),
+candidate hashes for **iterations 1–6 are identical on both problems**, diverging only
+at iteration 7 where the policy acts. Prob083 then solved via the entry-action retry
+where the steady-action retry had exhausted; Prob102's outcome was unchanged.
 
-**These numbers are NOT comparable with any earlier run.** Seed scheme v2 samples
-differently by design, so candidate hashes and pass/fail differ from the v1 smoke runs
-for reasons that have nothing to do with policy quality (D-24).
+**Read that honestly:** n = 2 problems, 1 solve. It shows the mechanism worked on the
+one case that exercised it, not that solve rate improved.
 
 ---
 
@@ -138,10 +138,8 @@ for reasons that have nothing to do with policy quality (D-24).
 
 ## Exact recommended next step
 
-**Run `python3 validate_live.py --hard-cap 12` once** to confirm the option-(c) retry
-behaves live — specifically that a top-rung duplicate now routes to
-`reason_then_generate` at a fresh invocation rather than repeating `repair_in_place`.
-The harness is otherwise validated: schema v2 contract holds against live records, all
-seeds re-derive from provenance, 212 tests pass.
-
-Then decide `reset_after_no_improvement` and begin trajectory collection.
+**Decide `reset_after_no_improvement`** (currently 2, inherited from the legacy
+ladder), then **begin trajectory collection**. The harness is validated end to end:
+schema v2 contract holds against live records, every seed re-derives from its
+provenance, policy changes now produce identical prefixes with divergence only at the
+point of action, and 212 tests pass.
