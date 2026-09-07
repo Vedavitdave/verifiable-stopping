@@ -141,13 +141,47 @@ class ValidateLiveTest(unittest.TestCase):
         mono = [ok for n, ok, _ in results if "monotonic" in n]
         self.assertEqual(mono, [False])
 
+    def _attempt(self, action, diversity_retry=False):
+        return {"attempt": 1, "action": action, "rung": 1, "seed": 1, "temperature": 0.0,
+                "action_invocation_index": 1, "retry_index": 0, "seed_provenance": [],
+                "diversity_retry": diversity_retry, "candidate_hash": "h",
+                "candidate_hash_norm": "h", "duplicate": False, "calls": []}
+
     def test_check_terminal_catches_a_repeated_rung_entry_action(self):
-        a = dict(ITER_CONTRACT, iteration=1, coordinator_action="reset_resample", current_rung=1)
-        b = dict(ITER_CONTRACT, iteration=2, coordinator_action="reset_resample", current_rung=1)
+        """Entering a rung twice is a monotonicity violation; a diversity retry is not
+        (D-28 spends the retry on the entry action deliberately)."""
+        a = dict(ITER_CONTRACT, iteration=1, current_rung=1,
+                 generation_attempts=[self._attempt("reset_resample")])
+        b = dict(ITER_CONTRACT, iteration=2, current_rung=1,
+                 generation_attempts=[self._attempt("reset_resample")])
         results = validate_live.check_terminal([a, b, TERM], [a, b], TERM,
                                                {"termination_reason": TERM["termination_reason"]})
-        once = [ok for n, ok, _ in results if "at most once" in n]
-        self.assertEqual(once, [False])
+        once = [ok for n, ok, _ in results if "once on entry" in n]
+        self.assertEqual(once, [False], "a repeated rung ENTRY was not caught")
+
+    def test_a_diversity_retry_on_the_entry_action_is_not_flagged(self):
+        """The D-28 behaviour must pass: entry once, plus one retry using that action."""
+        a = dict(ITER_CONTRACT, iteration=1, current_rung=2,
+                 generation_attempts=[self._attempt("reason_then_generate")])
+        b = dict(ITER_CONTRACT, iteration=2, current_rung=2,
+                 generation_attempts=[self._attempt("reason_then_generate",
+                                                    diversity_retry=True)])
+        term = dict(TERM, diversity_retries=1)
+        results = validate_live.check_terminal([a, b, term], [a, b], term,
+                                               {"termination_reason": term["termination_reason"]})
+        failed = [(n, d) for n, ok, d in results if not ok]
+        self.assertEqual(failed, [], f"D-28 behaviour was flagged: {failed}")
+
+    def test_check_terminal_catches_a_retry_that_is_not_an_entry_action(self):
+        """Option (c) requires the retry to use an entry action, never the steady one."""
+        a = dict(ITER_CONTRACT, iteration=1, current_rung=2,
+                 generation_attempts=[self._attempt("repair_in_place",
+                                                    diversity_retry=True)])
+        term = dict(TERM, diversity_retries=1)
+        results = validate_live.check_terminal([a, term], [a], term,
+                                               {"termination_reason": term["termination_reason"]})
+        entry = [ok for n, ok, _ in results if "diversity retry used" in n]
+        self.assertEqual(entry, [False])
 
     def test_token_table_survives_records_without_calls(self):
         rows, total = validate_live.token_table([ITER_CONTRACT])
