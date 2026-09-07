@@ -26,6 +26,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import datetime as _dt
 import json
 import pathlib
@@ -149,8 +150,8 @@ def run_problem(
                 if is_diversity_retry:
                     att_temp = A.diversity_temperature(att_temp)
                 else:
-                    # a fresh invocation of this action; a diversity retry re-uses the
-                    # same invocation index at a higher retry_index
+                    # a fresh invocation of this action (a diversity retry claims its
+                    # own invocation index when it is set up, just below)
                     invocation_index = seedbook.next_invocation(decision.action)
                     retry_index = 0
                 ctx.action_invocations = dict(seedbook.action_invocations)
@@ -198,9 +199,18 @@ def run_problem(
                     fatal = (TOP_ACTION_EXHAUSTED, route.reason)
                     break
                 if route.kind == "diversity_retry":
+                    # Spend the single retry on the rung's ENTRY action at a FRESH
+                    # invocation index, not on repeating the steady action that just
+                    # failed to diversify. Under seed scheme v2 a fresh invocation of
+                    # a different action is a genuinely different sample.
                     retry_used = True
                     is_diversity_retry = True
-                    retry_index += 1      # same invocation, a different retry stream
+                    decision = dataclasses.replace(
+                        decision, action=route.action,
+                        reason=f"diversity retry via the rung-{ctx.current_rung} entry "
+                               f"action after a duplicate")
+                    invocation_index = seedbook.next_invocation(route.action)
+                    retry_index = 0
                     continue
                 # escalate: ask the Coordinator for the higher rung's entry action
                 is_diversity_retry = False

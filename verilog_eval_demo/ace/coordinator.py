@@ -35,16 +35,20 @@ class DuplicateRoute:
 
     kind:
       "escalate"        a higher rung exists -- climb and regenerate with its action
-      "diversity_retry" at the top rung -- one self-checking retry, fresh seed and a
-                        bounded temperature bump, on the SAME action
+      "diversity_retry" at the top rung -- one self-checking retry that invokes the
+                        rung's ENTRY action (not the steady action that just failed to
+                        diversify), at a fresh invocation index and a bounded
+                        temperature bump
       "exhausted"       the diversity retry also collided; terminate
     """
     kind: str
     reason: str
     rung: int = 0
+    action: Optional[str] = None      # set for "escalate" and "diversity_retry"
 
     def to_dict(self) -> dict[str, Any]:
-        return {"kind": self.kind, "reason": self.reason, "rung": self.rung}
+        return {"kind": self.kind, "reason": self.reason, "rung": self.rung,
+                "action": self.action}
 
 
 @dataclass
@@ -77,6 +81,12 @@ RUNG_ENTRY_ACTION = {
     2: A.ReasonThenGenerate.name,
 }
 RUNG_STEADY_ACTION = A.RepairInPlace.name
+
+
+def entry_action(rung: int) -> str:
+    """The action that ENTERS a rung. A rung above the current table (a future
+    waveform rung, say) falls back to the steady action until it is registered."""
+    return RUNG_ENTRY_ACTION.get(rung, RUNG_STEADY_ACTION)
 
 
 class LadderPolicy:
@@ -152,7 +162,7 @@ class LadderPolicy:
             return A.InitialGeneration.name, "no candidate yet", signals
 
         if ctx.pending_rung_entry:
-            action = RUNG_ENTRY_ACTION[ctx.current_rung]
+            action = entry_action(ctx.current_rung)
             return action, f"entering rung {ctx.current_rung}: run its entry action", signals
 
         return (RUNG_STEADY_ACTION,
@@ -257,22 +267,25 @@ class Coordinator:
                 "escalate",
                 f"regenerated a known candidate at rung {ctx.current_rung - 1}; "
                 f"escalating to rung {ctx.current_rung} for a different action",
-                ctx.current_rung)
+                ctx.current_rung, action=entry_action(ctx.current_rung))
 
         if not retry_already_used:
             ctx.diversity_retries += 1
+            entry = entry_action(ctx.current_rung)
             return DuplicateRoute(
                 "diversity_retry",
                 f"regenerated a known candidate at the top rung ({top}); one "
-                f"self-checking diversity retry with a fresh seed and bounded "
-                f"temperature bump",
-                ctx.current_rung)
+                f"self-checking diversity retry using the rung's entry action "
+                f"'{entry}' at a fresh invocation, rather than repeating the steady "
+                f"action that just failed to diversify",
+                ctx.current_rung, action=entry)
 
         ctx.action_exhausted = True
         return DuplicateRoute(
             "exhausted",
-            f"the diversity retry at rung {ctx.current_rung} also collided with a "
-            f"previously seen candidate; no unused action remains",
+            f"the rung-{ctx.current_rung} entry action's diversity retry also collided "
+            f"with a previously seen candidate; no unused, meaningfully different "
+            f"action remains",
             ctx.current_rung)
 
     # -------------------------------------------------------------------- views

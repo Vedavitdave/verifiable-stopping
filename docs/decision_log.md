@@ -205,7 +205,7 @@ temperature constants and telemetry merging** through `ace/_reuse.py`; only the 
 differs. Internal self-check retries occupy a sub-range of `retry_index` so they can
 never collide with outer diversity retries.
 
-**D-27 — OPEN: exhaustion may fire while an unused action instance remains.** 2026-09-07
+**D-27 — RESOLVED (see D-28): exhaustion fired while an unused action instance remained.** 2026-09-07
 Live, Prob083 terminated `top_action_exhausted_repeat` with `no_improvement_streak = 0`
 — it had just improved to its best value. `repair_in_place` at rung 2 could not produce
 a novel candidate even at a fresh seed and +0.3 temperature (the model has a strong
@@ -217,3 +217,21 @@ different action remains; **D-16** says the top rung's entry action is not re-ru
 was adopted on cost grounds against re-running it *every turn* — not once at exhaustion.
 *Awaiting Vedavit's decision.* Recorded rather than resolved unilaterally because it
 changes what the deterministic baseline does, and therefore what gets collected.
+
+**D-28 — The diversity retry uses the rung's ENTRY action, not the steady action.**
+2026-09-07 · resolves D-27, option (c).
+At the top rung a duplicate now spends its single self-checking retry on the rung's
+**entry action at a fresh invocation index** — `reason_then_generate` invocation 2 —
+rather than re-running the steady `repair_in_place` that just proved it cannot
+diversify. Under seed scheme v2 a fresh invocation of a different action is a genuinely
+different sample, so this honours the general principle ("terminate only when no
+unused, meaningfully different action remains") at the cost of one call, while keeping
+D-16's guarantee that the entry action is not re-run *every turn*.
+*Evidence:* live, Prob083 terminated as exhausted with `no_improvement_streak = 0` —
+it had just improved to its best value — because `repair_in_place` returned the
+identical candidate at both retry seeds. The bump does work (Prob102's retry produced a
+novel candidate at the same +0.3), so the fault was spending the retry on the wrong
+action.
+*Escalation routes also name their target action now*, and `entry_action()` tolerates a
+rung above the current table, so registering a waveform rung above reasoning needs no
+change to the routing.

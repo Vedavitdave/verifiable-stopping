@@ -45,6 +45,22 @@ class RouteTest(unittest.TestCase):
         self.assertEqual(r.kind, "escalate")
         self.assertEqual(self.c.ctx.current_rung, 2)
 
+    def test_the_diversity_retry_uses_the_rungs_ENTRY_action(self):
+        """Option (c): spend the single retry on a meaningfully different action, not
+        on repeating the steady action that just failed to diversify."""
+        for _ in range(2):
+            self.c.route_duplicate(retry_already_used=False)          # climb to rung 2
+        r = self.c.route_duplicate(retry_already_used=False)
+        self.assertEqual(r.kind, "diversity_retry")
+        self.assertEqual(r.action, A.ReasonThenGenerate.name)
+        self.assertNotEqual(r.action, A.RepairInPlace.name)
+
+    def test_escalation_routes_name_the_new_rungs_entry_action(self):
+        r = self.c.route_duplicate(retry_already_used=False)
+        self.assertEqual(r.action, A.ResetResample.name)
+        r = self.c.route_duplicate(retry_already_used=False)
+        self.assertEqual(r.action, A.ReasonThenGenerate.name)
+
     def test_first_repeat_at_the_top_rung_triggers_a_diversity_retry(self):
         for _ in range(2):
             self.c.route_duplicate(retry_already_used=False)      # climb to the top
@@ -130,14 +146,38 @@ class LoopTest(unittest.TestCase):
         chain = [a["action"] for a in term["failed_generation"]["generation_attempts"]]
         self.assertEqual(chain, ["repair_in_place", "reset_resample",
                                  "reason_then_generate", "reason_then_generate"])
-        self.assertTrue(term["failed_generation"]["generation_attempts"][-1]["diversity_retry"])
+        last = term["failed_generation"]["generation_attempts"][-1]
+        self.assertTrue(last["diversity_retry"])
+        # option (c): the retry is the ENTRY action at a FRESH invocation index
+        self.assertEqual(last["action"], "reason_then_generate")
+        self.assertEqual(last["action_invocation_index"], 2)
+        self.assertEqual(last["retry_index"], 0)
+
+    def test_the_retry_does_not_repeat_the_steady_action(self):
+        """The failure mode option (c) removes: burning the one retry on the action
+        that just proved it cannot diversify."""
+        i = iter(range(999))
+
+        def gen(p, t, **k):
+            # everything collides except a couple of early distinct candidates
+            n = next(i)
+            return (distinct_module(n) if n < 2 else MODULE), dict(TELEM)
+        s, its, term = self.run_loop(gen)
+        fg = term.get("failed_generation")
+        if fg:
+            retries = [a for a in fg["generation_attempts"] if a["diversity_retry"]]
+            for a in retries:
+                self.assertNotEqual(a["action"], "repair_in_place",
+                                    "the retry repeated the steady action")
 
     def test_a_successful_diversity_retry_continues_with_a_new_candidate(self):
         """Diversify at exactly the seed the top-rung diversity retry will derive, so
         the test targets the retry mechanism rather than call ordering."""
+        # option (c): the retry invokes the rung's ENTRY action at a fresh invocation
+        # index, so the seed is reason_then_generate invocation 2, retry 0
         from ace.seeds import SeedBook
         book = SeedBook(base_seed=0, problem_id="P")
-        retry_seed, _ = book.generation("reason_then_generate", 1, 1, call_type="code")
+        retry_seed, _ = book.generation("reason_then_generate", 2, 0, call_type="code")
 
         def gen(p, t, seed=None, **k):
             return (ALT if seed == retry_seed else MODULE), dict(TELEM)

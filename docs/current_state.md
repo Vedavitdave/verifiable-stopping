@@ -3,8 +3,8 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-09-07 · **14 commits ahead of `origin/main`** (not pushed)
-**Trajectory schema v2 · seed scheme v2 · 209 tests passing**
+**Updated:** 2026-09-07 · **15 commits ahead of `origin/main`** (not pushed)
+**Trajectory schema v2 · seed scheme v2 · 212 tests passing**
 
 ---
 
@@ -36,9 +36,11 @@ Everything is reused through one file, `ace/_reuse.py`; nothing was reimplemente
 - **Monotonic ladder** — `current_rung` is explicit context state, never inferred
   from the last action, and never decreases. Each rung's entry action runs once.
 - **Action exhaustion** — a duplicate is caught at *generation* time and routed to an
-  unused action; at the top rung it gets one diversity retry (fresh seed, bounded
-  temperature bump) before `top_action_exhausted_repeat`. A duplicate is never
-  written, compiled, simulated or reflected on.
+  unused action. At the top rung the single self-checking retry invokes that rung's
+  **entry action at a fresh invocation index** (not the steady action that just failed
+  to diversify), with a bounded temperature bump; only if that also collides does the
+  run end with `top_action_exhausted_repeat`. A duplicate is never written, compiled,
+  simulated or reflected on.
 - **Configurable termination** — `saturation` (default, N=5 non-improving) / `fixed`
   (legacy) / `stop_on_repeat` / `learned` (reserved). Stop-on-PASS and a hard safety
   cap apply regardless of policy.
@@ -129,30 +131,17 @@ for reasons that have nothing to do with policy quality (D-24).
 
 ## Decisions requiring user input
 
-1. **Exhaustion vs the "no unused action remains" principle — surfaced live.**
-   Prob083 terminated with `top_action_exhausted_repeat` while it was still
-   *improving* (`no_improvement_streak = 0`, best 0.318 reached on the final
-   iteration). `repair_in_place` at rung 2 could not produce a novel candidate even
-   with a fresh seed and +0.3 temperature — but `reason_then_generate` had been
-   invoked only **once**, and under seed scheme v2 a second invocation draws a
-   genuinely different sample. So the stated principle ("terminate only when no
-   unused, meaningfully different action remains") and D-16 ("the top rung's entry
-   action is not re-run", adopted on cost grounds) now conflict.
-   Options: **(a)** keep as-is — exhaustion means the *steady* action cannot
-   diversify; **(b)** allow one re-invocation of the top rung's entry action before
-   exhausting; **(c)** make the diversity retry use the entry action rather than
-   repeating the steady action. (b) or (c) honour the principle at the cost of one
-   expensive call; D-16's concern was re-running it *every turn*, not once.
-2. **`reset_after_no_improvement` is 2 by inheritance from the legacy ladder.** Should
+1. **`reset_after_no_improvement` is 2 by inheritance from the legacy ladder.** Should
    be chosen deliberately before collection.
 2. **Per-role models** — ACE-RTL uses a stronger Reflector than Generator.
    `role_model_map` already supports it; currently both are the 7B.
 
 ## Exact recommended next step
 
-**Decide the exhaustion question above (a/b/c).** It is the only thing that changes
-the controller's behaviour before collection, and the live run showed it truncating an
-improving trajectory. Everything else in the harness is validated: schema v2 contract
-holds against live records, all seeds re-derive from provenance, 209 tests pass.
+**Run `python3 validate_live.py --hard-cap 12` once** to confirm the option-(c) retry
+behaves live — specifically that a top-rung duplicate now routes to
+`reason_then_generate` at a fresh invocation rather than repeating `repair_in_place`.
+The harness is otherwise validated: schema v2 contract holds against live records, all
+seeds re-derive from provenance, 212 tests pass.
 
-After that decision and `reset_after_no_improvement`, begin trajectory collection.
+Then decide `reset_after_no_improvement` and begin trajectory collection.
