@@ -82,6 +82,7 @@ verilog_eval_demo/tests/        test_ace_{metrics,context,coordinator,ladder,loo
                                 test_benchmark_integrity.py  benchmark_manifest.json
 docs/                           ace_harness.md  feature_extraction.md
                                 code_delta_probe.md  waveform_rung_prototype.md
+                                progress_brief_2026-09-07.{md,pdf}  (supervisor brief)
 nscc/                           run_ace_calibration.pbs   (new; sweep only, no NSCC job submitted yet)
 verilog_eval_demo/              subset30.json            (stratified 30-problem calibration subset)
 ```
@@ -163,6 +164,16 @@ to write into an existing directory, so runs cannot mix.
 
 This sweep exists to **choose and freeze one hand-written baseline value**. No
 threshold is "best" until the runs exist and are read.
+
+## Supervisor communication
+
+`docs/progress_brief_2026-09-07.md` (source) and `.pdf` (2-page, for Yan Rui and
+Aneesh) state the aim, what runs today, the deterministic baseline and its four stop
+conditions, the completed validation, and the one open question — whether the
+`{1, 2, 3}` sweep on the 30-problem subset is the right protocol for freezing
+`reset_after_no_improvement`, and whether tokens-per-solved and solve count are the
+right comparison metrics. The brief reports D-28/D-29 as **mechanism validated on
+n = 2, 1 rescue** and makes no solve-rate claim; waveform appears only as deferred.
 
 ## Other decisions requiring user input
 

@@ -283,3 +283,18 @@ D-22), neither of which is under calibration.
 read; the entry that picks one is a follow-up.
 *Overturned by:* the metric being flat across `{1, 2, 3}` (keep 2, and say why), or the
 subset later proving unrepresentative of the collection set.
+
+**D-32 — External reporting states the calibration question as open, and claims no
+solve-rate result.** 2026-09-07
+The supervisor brief (`docs/progress_brief_2026-09-07.md` / `.pdf`) is written to the
+evidence: the D-28 paired comparison is presented as *mechanism validated* (n = 2
+problems, 1 rescue) and explicitly not as a solve-rate improvement (D-29), and
+`reset_after_no_improvement` is presented as **inherited and still open**, with the
+pre-registered `{1, 2, 3}` sweep (D-31) described as planned rather than run. Waveform
+is named once, as deferred (D-21).
+*Why:* the brief's purpose is to get the calibration and freeze protocol reviewed
+before trajectory collection commits us to it. Overstating a two-problem result would
+have made the question look answered and lost the review.
+*Standing constraint:* the research policy is never adjusted to make a brief read
+better; the brief is regenerated from the repository state instead.
+
