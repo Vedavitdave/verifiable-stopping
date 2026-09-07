@@ -3,7 +3,7 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-09-07 · **13 commits ahead of `origin/main`** (not pushed)
+**Updated:** 2026-09-07 · **14 commits ahead of `origin/main`** (not pushed)
 **Trajectory schema v2 · seed scheme v2 · 209 tests passing**
 
 ---
@@ -89,17 +89,25 @@ docs/                           ace_harness.md  feature_extraction.md
 
 ## Measured results
 
+Live validation on Qwen2.5-Coder-7B, `--hard-cap 12`, **schema v2 / seed scheme v2**.
+All 24 checks per problem passed, plus benchmark checksums.
+
 | Problem | Iterations | Result | Termination | Tokens |
 |---|---|---|---|---|
-| Prob083_mt2015_q4b | 2 | SOLVED | `verifier_pass` | 2,830 |
-| Prob102_circuit3 | 9 | best 0.298 | `saturated(5>=5)` | 19,548 |
+| Prob083_mt2015_q4b | 6 | best 0.318 | `top_action_exhausted_repeat` | 13,153 |
+| Prob102_circuit3 | 9 | best 0.248 | `saturated(5>=5)` | 20,522 |
 
-Rungs monotonic (`[0,1]`, `[0,0,0,1,1,1,2,2,2]`); each entry action once; one
-duplicate routed with zero candidate slots wasted.
+Rungs monotonic (`[0,1,2,2,2,2]`, `[0,0,0,1,2,2,2,2,2]`); each entry action once;
+4 duplicate generations routed with **zero candidate slots wasted**.
 
-**Prob083's solve is a seed artifact, not a policy win** — see below. Prob102 is
-byte-identical across two runs (same 9 hashes, same tokens), confirming exhaustion is
-a true no-op when no duplicates occur.
+**Seed scheme verified live:** 36/36 derived seeds re-derived exactly from their own
+provenance, 36 distinct keys, no collisions. The diversity retry demonstrably works —
+Prob102's retry produced a novel candidate at temperature 0.3 where the base attempt
+had collided.
+
+**These numbers are NOT comparable with any earlier run.** Seed scheme v2 samples
+differently by design, so candidate hashes and pass/fail differ from the v1 smoke runs
+for reasons that have nothing to do with policy quality (D-24).
 
 ---
 
@@ -121,18 +129,30 @@ a true no-op when no duplicates occur.
 
 ## Decisions requiring user input
 
-1. **`reset_after_no_improvement` is 2 by inheritance from the legacy ladder.** Should
+1. **Exhaustion vs the "no unused action remains" principle — surfaced live.**
+   Prob083 terminated with `top_action_exhausted_repeat` while it was still
+   *improving* (`no_improvement_streak = 0`, best 0.318 reached on the final
+   iteration). `repair_in_place` at rung 2 could not produce a novel candidate even
+   with a fresh seed and +0.3 temperature — but `reason_then_generate` had been
+   invoked only **once**, and under seed scheme v2 a second invocation draws a
+   genuinely different sample. So the stated principle ("terminate only when no
+   unused, meaningfully different action remains") and D-16 ("the top rung's entry
+   action is not re-run", adopted on cost grounds) now conflict.
+   Options: **(a)** keep as-is — exhaustion means the *steady* action cannot
+   diversify; **(b)** allow one re-invocation of the top rung's entry action before
+   exhausting; **(c)** make the diversity retry use the entry action rather than
+   repeating the steady action. (b) or (c) honour the principle at the cost of one
+   expensive call; D-16's concern was re-running it *every turn*, not once.
+2. **`reset_after_no_improvement` is 2 by inheritance from the legacy ladder.** Should
    be chosen deliberately before collection.
 2. **Per-role models** — ACE-RTL uses a stronger Reflector than Generator.
    `role_model_map` already supports it; currently both are the 7B.
 
 ## Exact recommended next step
 
-**Run `python3 validate_live.py --hard-cap 12` once** to confirm the v2 harness works
-against the live model. Expect the candidate hashes to differ from every earlier run —
-that is correct, because the seeds are now derived differently. **Do not read any
-pass/fail difference as policy performance**; the comparison to make is that every
-derived seed re-derives from its provenance and the frozen v2 contract holds against
-live records, both of which the validator now checks automatically.
+**Decide the exhaustion question above (a/b/c).** It is the only thing that changes
+the controller's behaviour before collection, and the live run showed it truncating an
+improving trajectory. Everything else in the harness is validated: schema v2 contract
+holds against live records, all seeds re-derive from provenance, 209 tests pass.
 
-After that: decide `reset_after_no_improvement`, then begin trajectory collection.
+After that decision and `reset_after_no_improvement`, begin trajectory collection.

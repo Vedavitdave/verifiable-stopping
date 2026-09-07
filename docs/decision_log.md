@@ -204,3 +204,16 @@ mirror their logic step for step and still import the frozen **prompt templates,
 temperature constants and telemetry merging** through `ace/_reuse.py`; only the seeding
 differs. Internal self-check retries occupy a sub-range of `retry_index` so they can
 never collide with outer diversity retries.
+
+**D-27 — OPEN: exhaustion may fire while an unused action instance remains.** 2026-09-07
+Live, Prob083 terminated `top_action_exhausted_repeat` with `no_improvement_streak = 0`
+— it had just improved to its best value. `repair_in_place` at rung 2 could not produce
+a novel candidate even at a fresh seed and +0.3 temperature (the model has a strong
+mode; the bump does work — Prob102's retry produced a novel candidate under identical
+machinery). But `reason_then_generate` had been invoked only once, and under seed
+scheme v2 a second invocation is a genuinely different sample.
+*The conflict:* the general principle says terminate only when no unused, meaningfully
+different action remains; **D-16** says the top rung's entry action is not re-run, which
+was adopted on cost grounds against re-running it *every turn* — not once at exhaustion.
+*Awaiting Vedavit's decision.* Recorded rather than resolved unilaterally because it
+changes what the deterministic baseline does, and therefore what gets collected.
