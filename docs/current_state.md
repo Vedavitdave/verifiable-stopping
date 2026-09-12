@@ -3,7 +3,7 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-09-07 · **pushed to `origin/main` at HEAD** (calibration sweep staged, not yet run)
+**Updated:** 2026-09-12 · **calibration sweep RUN and frozen** (`reset_after_no_improvement = 2`, D-33)
 **Trajectory schema v2 · seed scheme v2 · 214 tests passing · harness validated**
 
 Waveform debugging is **deferred** (decision D-21) and is **out of scope** for this
@@ -142,38 +142,39 @@ one case that exercised it, not that solve rate improved.
 4. **Single-process only.** ACE-RTL's parallel scaling (11.30 → 4.08 iterations at
    1.12× tokens) is a real gap, left as a designed extension point.
 
-## The one open baseline hyperparameter: `reset_after_no_improvement`
+## The baseline is frozen: `reset_after_no_improvement = 2`
 
 There are **three separate numeric limits** in the baseline; do not conflate them.
 
 | Limit | Value | What it does |
 |---|---|---|
-| **`reset_after_no_improvement`** — *escalation* threshold | **2, by inheritance (open)** | after this many consecutive **evaluated candidates with no measurable improvement**, the deterministic ladder **climbs one rung** (`repair_in_place` → `reset_resample` → `reason_then_generate`). Purely internal; it never ends the run. `LadderPolicy.should_escalate`: `no_improvement_streak >= reset_after_no_improvement`. |
-| **saturation N** — *stop* threshold | **5, fixed** | after this many consecutive non-improving evaluated candidates **anywhere in the run**, the run **stops** with `saturated(...)`. Not under calibration. |
-| **hard cap** — *safety* limit | **20, fixed** | absolute ceiling on evaluated candidates regardless of policy; also not under calibration. A verifier PASS always stops immediately, above all of these. |
+| **`reset_after_no_improvement`** — *escalation* threshold | **2, FROZEN by measurement (D-33)** | after this many consecutive **evaluated candidates with no measurable improvement**, the deterministic ladder **climbs one rung** (`repair_in_place` -> `reset_resample` -> `reason_then_generate`). Purely internal; it never ends the run. |
+| **saturation N** — *stop* threshold | **5, fixed** | after this many consecutive non-improving evaluated candidates **anywhere in the run**, the run **stops** with `saturated(...)`. Never under calibration. |
+| **hard cap** — *safety* limit | **20, fixed** | absolute ceiling on evaluated candidates regardless of policy. A verifier PASS always stops immediately, above all of these. |
 
-`reset_after_no_improvement = 2` is inherited from the frozen legacy ladder, not
-chosen. Before main trajectory collection we run a **small pre-registered calibration
-sweep** over `{1, 2, 3}` on the stratified 30-problem subset
-(`verilog_eval_demo/subset30.json`), holding everything else fixed (model, subset,
-base seed 0, base temperature 0.0, saturation N=5, hard cap 20, verifier, seed
-scheme v2, trajectory schema v2). Script: `nscc/run_ace_calibration.pbs`. Each
-threshold writes to its own directory
-(`results/ace/calibration/<RUN_TAG>/reset_after_<k>/run`); `run_ace_loop.py` refuses
-to write into an existing directory, so runs cannot mix.
+The D-31 sweep ran on 2026-09-12 (NSCC job `18960026.pbs101`, 46m16s, three arms, all exit 0) over
+the stratified 30-problem subset with only the threshold varying. Thresholds **2 and 3 solved exactly
+the same 17/30** (McNemar p = 1.00, zero discordant pairs); threshold 1 reached 15/30 (p = 0.625 —
+suggestive, not significant). Threshold 3's apparent 16% cost advantage is carried by a single
+pathological run (Prob149 under threshold 2 hit the hard cap for 107,856 tokens); removing it reverses
+the ranking and the medians are identical. **No evidence to change the value — 2 is kept and frozen,
+now measured rather than inherited.** Full analysis: `docs/calibration_results.md`.
 
-This sweep exists to **choose and freeze one hand-written baseline value**. No
-threshold is "best" until the runs exist and are read.
+**The headline measurement from the sweep:** 83-91% of all tokens were spent on problems that were
+never solved. That is the budget a learned stopping policy competes for, and it holds across all
+three thresholds.
 
-## Supervisor communication
+## Two findings the sweep surfaced (both open)
 
-`docs/progress_brief_2026-09-07.md` (source) and `.pdf` (2-page, for Yan Rui and
-Aneesh) state the aim, what runs today, the deterministic baseline and its four stop
-conditions, the completed validation, and the one open question — whether the
-`{1, 2, 3}` sweep on the 30-problem subset is the right protocol for freezing
-`reset_after_no_improvement`, and whether tokens-per-solved and solve count are the
-right comparison metrics. The brief reports D-28/D-29 as **mechanism validated on
-n = 2, 1 rescue** and makes no solve-rate claim; waveform appears only as deferred.
+1. **Inference is not bit-deterministic at temperature 0 (D-34).** Three problems produced different
+   *first* candidates across arms from identical derived seeds and identical actions — before any
+   policy divergence. The seed scheme is correct; the nondeterminism is in Ollama/GPU. Paired runs are
+   **approximately**, not exactly, paired. Claims of exact reproducibility are withdrawn pending
+   characterisation; claims of *controlled* comparison stand. Next: run one arm twice, identical
+   settings, and measure how often first candidates differ.
+2. **Prob089 is lost to a generation timeout, not the policy (D-35).** `generation_failed: timed out`
+   at 0 iterations in all three arms. Needs a bounded retry or longer first-generation timeout before
+   main collection.
 
 ## Other decisions requiring user input
 
@@ -182,11 +183,9 @@ n = 2, 1 rescue** and makes no solve-rate claim; waveform appears only as deferr
 
 ## Exact recommended next step
 
-**Run `nscc/run_ace_calibration.pbs` on NSCC** (`qsub nscc/run_ace_calibration.pbs`
-from the repo root), read the three `results/ace/calibration/<RUN_TAG>/reset_after_*/`
-trees on tokens-per-solved and solve count, pick and freeze one
-`reset_after_no_improvement`, record it in `docs/decision_log.md`, **then** begin main
-trajectory collection. The harness itself is validated end to end: schema v2 contract
+**Begin main trajectory collection under the frozen baseline** — the calibration gate is
+cleared (D-33). Before the full run, fix the Prob089 first-generation timeout (D-35), and
+schedule the determinism repeat-run described in D-34. The harness itself is validated end to end: schema v2 contract
 holds against live records, every seed re-derives from its provenance, policy changes
 produce identical prefixes with divergence only at the point of action, and 214 tests
 pass.

@@ -298,3 +298,44 @@ have made the question look answered and lost the review.
 *Standing constraint:* the research policy is never adjusted to make a brief read
 better; the brief is regenerated from the repository state instead.
 
+**D-33 — `reset_after_no_improvement` is frozen at 2, by measurement rather than inheritance.** 2026-09-12
+The D-31 sweep ran on NSCC (job `18960026.pbs101`, 46m16s, all three arms exit 0) over the stratified
+30-problem subset, varying only the escalation threshold.
+
+| threshold | solved | tokens/solved (all 30) | tokens/solved (minus Prob149) | median tokens/problem |
+|---|---|---|---|---|
+| 1 | 15/30 | 23,687 | 21,570 | 7,696 |
+| **2** | **17/30** | 21,084 | **14,740** | 4,122 |
+| 3 | 17/30 | 17,613 | 15,404 | 4,122 |
+
+Thresholds 2 and 3 solved **exactly the same 17 problems** (McNemar p = 1.00, zero discordant pairs)
+despite diverging trajectories on 7 of 30. Threshold 1 lost two problems, p = 0.625 — suggestive, not
+significant. Threshold 3's apparent cost advantage is carried entirely by one run: Prob149 under
+threshold 2 hit the hard cap and spent 107,856 tokens, 30% of that arm's total; removing it reverses
+the ranking, and the medians for 2 and 3 are identical.
+*Decision:* keep **2** and freeze it. This is the outcome D-31 pre-registered as "the metric being
+flat across {1, 2, 3} — keep 2, and say why". The value is unchanged; its status is not — it is now
+measured rather than inherited, which was the point.
+*Unblocks:* main trajectory collection under a frozen deterministic baseline.
+*Overturned by:* a larger or differently stratified problem set, a different model, or multi-seed runs
+showing a real separation.
+Full analysis: `docs/calibration_results.md`.
+
+**D-34 — Inference is not bit-deterministic at temperature 0; "reproducible" is narrowed accordingly.** 2026-09-12
+Three problems (Prob028, Prob086, Prob149) produced different *first* candidates across arms from
+**identical derived seeds and identical actions**. Iteration 1 is `initial_generation`, before any
+policy divergence, so these were required to match. The seed scheme is correct — the same seed was
+derived and passed every time; the nondeterminism is in the inference stack (Ollama/GPU numerics or
+batching) and is invisible to the harness.
+*Consequence:* paired runs are **approximately**, not exactly, paired. D-29's "identical prefixes"
+result holds for most problems but is not a guarantee, and a one- or two-problem gap between arms
+cannot be attributed to policy with confidence. Claims of exact reproducibility are withdrawn until
+this is characterised; claims of *controlled* comparison stand, since the effect favours no arm.
+*Next:* repeat one arm twice under identical settings and measure how often first candidates differ.
+
+**D-35 — Prob089 is lost to a generation timeout, not to the policy.** 2026-09-12
+`Prob089_ece241_2014_q5a` terminated `generation_failed: timed out` at 0 iterations in all three arms:
+the model never returned a first candidate. Identical across arms, so the sweep is unaffected, but it
+discards 1 problem in 30 before the loop starts.
+*Next:* a bounded retry (or a longer timeout) on first generation, before main trajectory collection.
+
