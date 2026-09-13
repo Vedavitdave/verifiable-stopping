@@ -1,0 +1,20 @@
+# Excerpt from ollama_serve_19929854.pbs101.log (12.6 MB, not versioned).
+# Evidence for D-37: one generation task runs away; every other task is bounded.
+# Peak n_gen per task, largest first. Full log retained on NSCC and locally.
+
+# distinct generation tasks in the run: 117
+
+slot print_timing: id  0 | task 146082 | n_gen =  36758, tg = 123.58 t/s, tg_3s = 114.37 t/s
+slot print_timing: id  0 | task 35862 | n_gen =  36636, tg = 123.16 t/s, tg_3s = 115.05 t/s
+slot print_timing: id  0 | task 115832 | n_gen =   1258, tg = 139.44 t/s, tg_3s = 135.75 t/s
+slot print_timing: id  0 | task 224691 | n_gen =   1249, tg = 137.75 t/s, tg_3s = 138.01 t/s
+slot print_timing: id  0 | task 228648 | n_gen =   1242, tg = 137.79 t/s, tg_3s = 136.97 t/s
+slot print_timing: id  0 | task 114491 | n_gen =   1240, tg = 137.54 t/s, tg_3s = 135.15 t/s
+slot print_timing: id  0 | task 227383 | n_gen =   1228, tg = 136.28 t/s, tg_3s = 135.91 t/s
+slot print_timing: id  0 | task 226031 | n_gen =   1212, tg = 134.39 t/s, tg_3s = 131.27 t/s
+slot print_timing: id  0 | task 26919 | n_gen =    848, tg = 141.05 t/s, tg_3s = 139.90 t/s
+slot print_timing: id  0 | task 187997 | n_gen =    845, tg = 140.57 t/s, tg_3s = 139.63 t/s
+slot print_timing: id  0 | task 30457 | n_gen =    842, tg = 140.02 t/s, tg_3s = 135.44 t/s
+slot print_timing: id  0 | task 74216 | n_gen =    837, tg = 139.01 t/s, tg_3s = 141.60 t/s
+
+# ... remaining 105 tasks all peak below the values above.

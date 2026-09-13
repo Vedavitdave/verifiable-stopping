@@ -383,3 +383,47 @@ the sweep is rerun in full rather than patched in place.
 *Not yet confirmed:* the cluster's `ollama_serve_*.log` was not retrieved with the results, and no
 direct reproduction has been attempted. Both are cheap and are step one of applying the fix.
 
+**D-38 — Single-run policy comparison is invalid for this project; `baseline-v1` is not tagged.** 2026-09-13
+The D-36 audit ran (NSCC `19929854.pbs101`, 32m14s, both repeats exit 0). Repeating the frozen
+threshold-2 condition twice, varying nothing:
+
+| | solved | candidates | tokens/solved |
+|---|---|---|---|
+| original `reset_after_2` | 17/30 | 131 | 21,084 |
+| `rep_1` | 17/30 | 144 | 22,111 |
+| `rep_2` | 16/30 | 136 | 21,722 |
+
+First candidates agreed on **27/30**; the three exceptions are the same problems D-34 named, now
+across five runs with identical derived seeds. But **solve sets are not stable**: 14 problems solved
+in all three runs, 19 in at least one — **5 of 30 flip with no policy change**. Two runs scoring
+17/30 solved different sets.
+
+Discordant pairs, *identical* policy: 4, 1, 5. Discordant pairs, *different* thresholds in the
+calibration sweep: 4, 4, 0. **The noise floor equals or exceeds the policy signal.**
+*Decision:* `baseline-v1` is **not** tagged. The criterion was pre-registered before the numbers were
+seen — moving solve sets is a blocker — and they moved.
+*Rule adopted:* no policy comparison in this project may rest on one run per arm. Every future
+comparison needs k repeats per arm with paired testing pooled across repeats, k chosen against the
+measured floor rather than guessed.
+*Does not overturn D-33.* It strengthens it: a 4-problem threshold difference is exactly what two
+identical runs produce, which is a better reason to keep 2 than p = 0.625 was.
+*Open sequencing question:* trajectory collection needs a fixed policy producing a corpus, not
+run-to-run determinism, so it is not blocked by this on its own — the *evaluation* after it is.
+Whether to collect now or fix the floor first is not yet decided.
+Evidence: `docs/reliability_audit_results.md`.
+
+**D-39 — The pre-policy variation looks state-dependent (cold server), not random.** 2026-09-13
+The three unstable first candidates each take one of exactly **two** values, and which one correlates
+with whether the run was the **first after `ollama serve` started**. Across five runs (calibration
+arms 1-3, rep_1, rep_2): Prob028 and Prob086 fit a clean cold/warm split perfectly; Prob149 fits four
+of five (calibration arm 3, warm, took the cold value). Two attractors rather than a continuum is not
+the signature of free-floating GPU nondeterminism; it suggests model-load, first-allocation or
+KV-cache/slot state on a freshly started server.
+*If it holds:* a discarded warm-up generation before the first measured call may remove most of the
+pre-policy variation, which would lower the D-38 floor and reduce the k that future comparisons need.
+*Status:* hypothesis with 5 observations and one visible exception. **Not a conclusion.**
+*Test:* one short job — start the server, issue a discarded warm-up generation, run the frozen
+condition, compare first candidates against the warm runs. This is a harness-level change outside the
+frozen experimental policy (it adds no action, changes no seed, alters no prompt used for a scored
+candidate), but it must be versioned and recorded before any collection run uses it.
+

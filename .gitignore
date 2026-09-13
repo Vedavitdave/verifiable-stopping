@@ -20,6 +20,8 @@ results/reflexion_full/*/candidates/
 results/escalation/**/candidates/
 # ACE calibration/collection sweeps: same rule -- trajectories tracked, candidate RTL not
 results/ace/**/candidates/
+# raw ollama server logs: tens of MB of per-token timing; excerpts are committed instead
+results/**/ollama_serve_*.log
 
 # data & model checkpoints (large; not versioned)
 data/*

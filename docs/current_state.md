@@ -3,7 +3,7 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-09-13 · **policy frozen** (`reset_after_no_improvement = 2`, D-33) · **baseline reliability audit OPEN**
+**Updated:** 2026-09-13 · **policy frozen** (D-33) · **reliability audit RUN — `baseline-v1` BLOCKED (D-38)**
 **Trajectory schema v2 · seed scheme v2 · 214 tests passing · harness validated**
 
 Waveform debugging is **deferred** (decision D-21) and is **out of scope** for this
@@ -164,36 +164,43 @@ now measured rather than inherited.** Full analysis: `docs/calibration_results.m
 never solved. That is the budget a learned stopping policy competes for, and it holds across all
 three thresholds.
 
-## Baseline reliability audit — OPEN, blocks collection
+## Baseline reliability audit — RUN. `baseline-v1` is BLOCKED.
 
-The policy is frozen, but two things about the *baseline's reliability* are not settled, and main
-trajectory collection does not begin until they are. Plan: `docs/reliability_audit_plan.md`.
+NSCC job `19929854.pbs101`, 32m14s, both repeats exit 0. Two repeats of the frozen threshold-2
+condition, nothing varied. Full analysis: `docs/reliability_audit_results.md`.
 
-**Tooling is committed; the NSCC repeat runs have NOT been run.**
+| run | solved | candidates | tokens | tokens/solved |
+|---|---|---|---|---|
+| original `reset_after_2` | 17/30 | 131 | 358,433 | 21,084 |
+| `rep_1` | 17/30 | 144 | 375,884 | 22,111 |
+| `rep_2` | 16/30 | 136 | 347,547 | 21,722 |
 
-- `nscc/run_ace_repeatability.pbs` — repeats the frozen threshold-2 condition **twice**, changing
-  nothing, into `results/ace/repeatability/<RUN_TAG>/rep_<N>/run`. Logs git HEAD, dirty state,
-  resolved configuration, per-repeat elapsed time and exit code. Cannot overwrite or mix with the
-  calibration trees. ~35 min expected on one A100 (4h walltime requested as slack).
-- `verilog_eval_demo/analyze_repeatability.py` — refuses to compare runs that are not the same
-  condition, then reports first-candidate agreement (the pre-policy headline), solve-*set* agreement,
-  per-run cost and stop reasons, pairwise divergence points, and a plain-language interpretation that
-  declines to upgrade "no variation seen" into "reproducible".
+**First candidates: 27/30 identical.** The three that differ (Prob028, Prob086, Prob149) are the same
+three as in D-34, now seen across five runs, with identical derived seeds.
 
-Submit:
+**Solve sets are NOT stable — this is the blocker.** 14 problems solved in all three runs, 19 in at
+least one: **5 of 30 flip with no policy change at all.** Two runs scoring 17/30 did not solve the
+same 17.
 
-```bash
-ssh dave0015@aspire2antu.nscc.sg 'cd ~/verifiable-stopping && qsub nscc/run_ace_repeatability.pbs && qstat -u $USER'
-```
+**The noise floor exceeds the policy signal.** Discordant pairs between *identical* policies: 4, 1 and
+5. Between *different* thresholds in the calibration sweep: 4, 4 and 0. A single-run comparison
+cannot distinguish a policy effect from rerunning the same policy.
 
-## Two findings the sweep surfaced (both open)
+This does not overturn D-33 — it reinforces keeping the threshold, for a stronger reason than
+p = 0.625. It does invalidate single-run comparison as a method (D-38).
 
-1. **Inference is not bit-deterministic at temperature 0 (D-34).** Three problems produced different
-   *first* candidates across arms from identical derived seeds and identical actions — before any
-   policy divergence. The seed scheme is correct; the nondeterminism is in Ollama/GPU. Paired runs are
-   **approximately**, not exactly, paired. Claims of exact reproducibility are withdrawn pending
-   characterisation; claims of *controlled* comparison stand. Next: run one arm twice, identical
-   settings, and measure how often first candidates differ.
+**Lead worth testing first:** the three unstable first candidates take one of two values, and which
+one correlates with whether the run was the **first after `ollama serve` started** — 2 of 3 fit a
+clean cold/warm split across all five runs. That is state-dependence, not free-floating
+nondeterminism, and if it holds a discarded warm-up generation may remove most of it. Hypothesis with
+5 observations, not a conclusion.
+
+## Two findings the sweep surfaced (both open)## Two findings the sweep surfaced (both open)
+
+1. **Inference is not bit-deterministic at temperature 0 (D-34) — now QUANTIFIED.** 10% pre-policy
+   first-candidate disagreement (3/30), 17% unstable solve outcomes (5/30), solve-count spread ±1 over
+   three runs. The seed scheme is correct; the variation is in the inference stack. Claims of exact
+   reproducibility remain withdrawn and are not supported by any evidence we have.
 2. **Prob089 is lost to a generation timeout, not the policy (D-35).** **Diagnosed, not patched** —
    `docs/prob089_diagnosis.md`. The single timeout is `verilog_pipeline.py:56`
    (`urlopen(..., timeout=300)`); the request never returned, so it is not a parser failure and not a
@@ -211,12 +218,17 @@ ssh dave0015@aspire2antu.nscc.sg 'cd ~/verifiable-stopping && qsub nscc/run_ace_
 
 ## Exact recommended next step
 
-**Submit the reliability audit** (`qsub nscc/run_ace_repeatability.pbs`), then analyse all three
-observations of the frozen condition with `analyze_repeatability.py`, record the measured
-disagreement rate in `docs/reliability_audit_results.md` and amend D-34. In parallel, confirm the
-Prob089 diagnosis against the cluster's `ollama_serve_*.log` and the single `curl` test in
-`docs/prob089_diagnosis.md`, then apply the `num_predict` cap and rerun Prob089 on all three arms.
-**Main trajectory collection begins only after both close**, and `baseline-v1` is tagged only then. The harness itself is validated end to end: schema v2 contract
+**Decide the comparison protocol (D-38), then act on the cold-start lead.** The audit is complete and
+its answer is that single-run comparison does not work here. Two things follow, in order:
+
+1. **Test the cold-start hypothesis** — one short job: start `ollama serve`, issue a discarded warm-up
+   generation, then run the frozen condition; compare its first candidates against the warm runs. If
+   the pre-policy variation disappears, the floor may drop enough for a small k.
+2. **Fix Prob089** (`num_predict = 2048`, D-37 — now confirmed by the audit's server log) and rerun
+   Prob089 only, across all three arms.
+
+**`baseline-v1` is not tagged**, and main trajectory collection is a judgement call recorded in D-38:
+collection itself does not require determinism, but the evaluation that follows it does. The harness itself is validated end to end: schema v2 contract
 holds against live records, every seed re-derives from its provenance, policy changes
 produce identical prefixes with divergence only at the point of action, and 214 tests
 pass.

@@ -1,0 +1,263 @@
+=== job start: Sun Sep 13 23:08:05 +08 2026 ===
+host: x1000c3s4b0n0
+workdir: /home/users/ntu/dave0015/verifiable-stopping
+git HEAD: unknown
+git HEAD (short): unknown
+git describe: unknown
+git dirty: no
+
+=== nvidia-smi ===
+Sun Sep 13 23:08:08 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.124.06             Driver Version: 570.124.06     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:C1:00.0 Off |                    0 |
+| N/A   43C    P0             55W /  400W |       1MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+=== starting ollama serve (log: /home/users/ntu/dave0015/verifiable-stopping/ollama_serve_19929854.pbs101.log) ===
+waiting for ollama to answer on :11434 (up to ~2 min)...
+ollama ready (pid 2002076); qwen2.5-coder:7b present
+ollama version: ollama version is 0.33.1 
+
+=== repeatability run root: results/ace/repeatability/repeat_20260913T230821_seed0_reset2 ===
+=== resolved configuration ===
+  subset                       verilog_eval_demo/subset30.json
+  model                        qwen2.5-coder:7b
+  base seed                    0
+  temperature                  0.0
+  termination                  saturation(N=5)
+  hard cap                     20
+  reset_after_no_improvement   2
+  repetitions                  2
+  (seed scheme v2 and trajectory schema v2 are source constants, not flags;
+   each run's own config.json is the authoritative record)
+
+=== repeat 1 of 2 (Sun Sep 13 23:08:21 +08 2026) ===
+ACE harness | run run | 30 problem(s)
+{
+  "termination": {
+    "policy": "saturation",
+    "n_no_improvement": 5
+  },
+  "action_policy": {
+    "policy": "ladder",
+    "monotonic": true,
+    "max_rung": 2,
+    "reset_after_no_improvement": 2,
+    "allow_reason_rung": true,
+    "escalate_on_repeat": true
+  },
+  "hard_cap": 20,
+  "schema_version": 1,
+  "registered_actions": [
+    "initial_generation",
+    "reason_then_generate",
+    "repair_in_place",
+    "reset_resample",
+    "waveform_window"
+  ],
+  "implemented_actions": [
+    "initial_generation",
+    "repair_in_place",
+    "reset_resample",
+    "reason_then_generate"
+  ],
+  "run_id": "run",
+  "seed": 0,
+  "temperature": 0.0,
+  "model": "qwen2.5-coder:7b",
+  "problems": [
+    "Prob005_notgate",
+    "Prob010_mt2015_q4a",
+    "Prob015_vector1",
+    "Prob020_mt2015_eq2",
+    "Prob023_vector100r",
+    "Prob028_m2014_q4a",
+    "Prob030_popcount255",
+    "Prob034_dff8",
+    "Prob035_count1to10",
+    "Prob042_vector4",
+    "Prob044_vectorgates",
+    "Prob049_m2014_q4b",
+    "Prob054_edgedetect",
+    "Prob059_wire4",
+    "Prob063_review2015_shiftcount",
+    "Prob075_counter_2bc",
+    "Prob077_wire_decl",
+    "Prob079_fsm3onehot",
+    "Prob083_mt2015_q4b",
+    "Prob086_lfsr5",
+    "Prob089_ece241_2014_q5a",
+    "Prob100_fsm3comb",
+    "Prob102_circuit3",
+    "Prob106_always_nolatches",
+    "Prob117_circuit9",
+    "Prob127_lemmings1",
+    "Prob131_mt2015_q4",
+    "Prob139_2013_q2bfsm",
+    "Prob147_circuit10",
+    "Prob149_ece241_2013_q4"
+  ],
+  "seed_scheme_version": 2,
+  "trajectory_schema_version": 2
+}
+  Prob005_notgate: PASS after 1 iteration(s) -- verifier_pass
+  Prob010_mt2015_q4a: PASS after 1 iteration(s) -- verifier_pass
+  Prob015_vector1: PASS after 1 iteration(s) -- verifier_pass
+  Prob020_mt2015_eq2: PASS after 1 iteration(s) -- verifier_pass
+  Prob023_vector100r: PASS after 5 iteration(s) -- verifier_pass
+  Prob028_m2014_q4a: PASS after 8 iteration(s) -- verifier_pass
+  Prob030_popcount255: PASS after 1 iteration(s) -- verifier_pass
+  Prob034_dff8: fail after 6 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob035_count1to10: PASS after 3 iteration(s) -- verifier_pass
+  Prob042_vector4: PASS after 3 iteration(s) -- verifier_pass
+  Prob044_vectorgates: PASS after 1 iteration(s) -- verifier_pass
+  Prob049_m2014_q4b: PASS after 2 iteration(s) -- verifier_pass
+  Prob054_edgedetect: PASS after 1 iteration(s) -- verifier_pass
+  Prob059_wire4: PASS after 1 iteration(s) -- verifier_pass
+  Prob063_review2015_shiftcount: fail after 10 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob075_counter_2bc: fail after 11 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob077_wire_decl: PASS after 1 iteration(s) -- verifier_pass
+  Prob079_fsm3onehot: fail after 7 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob083_mt2015_q4b: fail after 9 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob086_lfsr5: fail after 6 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob089_ece241_2014_q5a: fail after 0 iteration(s) -- generation_failed
+  Prob100_fsm3comb: PASS after 5 iteration(s) -- verifier_pass
+  Prob102_circuit3: fail after 7 iteration(s) -- top_action_exhausted_repeat
+  Prob106_always_nolatches: PASS after 2 iteration(s) -- verifier_pass
+  Prob117_circuit9: fail after 7 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob127_lemmings1: fail after 7 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob131_mt2015_q4: PASS after 10 iteration(s) -- verifier_pass
+  Prob139_2013_q2bfsm: fail after 11 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob147_circuit10: fail after 9 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob149_ece241_2013_q4: fail after 7 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+
+17/30 solved | results/ace/repeatability/repeat_20260913T230821_seed0_reset2/rep_1/run
+repeat 1 elapsed: 1000s (exit 0)
+
+=== repeat 2 of 2 (Sun Sep 13 23:25:01 +08 2026) ===
+ACE harness | run run | 30 problem(s)
+{
+  "termination": {
+    "policy": "saturation",
+    "n_no_improvement": 5
+  },
+  "action_policy": {
+    "policy": "ladder",
+    "monotonic": true,
+    "max_rung": 2,
+    "reset_after_no_improvement": 2,
+    "allow_reason_rung": true,
+    "escalate_on_repeat": true
+  },
+  "hard_cap": 20,
+  "schema_version": 1,
+  "registered_actions": [
+    "initial_generation",
+    "reason_then_generate",
+    "repair_in_place",
+    "reset_resample",
+    "waveform_window"
+  ],
+  "implemented_actions": [
+    "initial_generation",
+    "repair_in_place",
+    "reset_resample",
+    "reason_then_generate"
+  ],
+  "run_id": "run",
+  "seed": 0,
+  "temperature": 0.0,
+  "model": "qwen2.5-coder:7b",
+  "problems": [
+    "Prob005_notgate",
+    "Prob010_mt2015_q4a",
+    "Prob015_vector1",
+    "Prob020_mt2015_eq2",
+    "Prob023_vector100r",
+    "Prob028_m2014_q4a",
+    "Prob030_popcount255",
+    "Prob034_dff8",
+    "Prob035_count1to10",
+    "Prob042_vector4",
+    "Prob044_vectorgates",
+    "Prob049_m2014_q4b",
+    "Prob054_edgedetect",
+    "Prob059_wire4",
+    "Prob063_review2015_shiftcount",
+    "Prob075_counter_2bc",
+    "Prob077_wire_decl",
+    "Prob079_fsm3onehot",
+    "Prob083_mt2015_q4b",
+    "Prob086_lfsr5",
+    "Prob089_ece241_2014_q5a",
+    "Prob100_fsm3comb",
+    "Prob102_circuit3",
+    "Prob106_always_nolatches",
+    "Prob117_circuit9",
+    "Prob127_lemmings1",
+    "Prob131_mt2015_q4",
+    "Prob139_2013_q2bfsm",
+    "Prob147_circuit10",
+    "Prob149_ece241_2013_q4"
+  ],
+  "seed_scheme_version": 2,
+  "trajectory_schema_version": 2
+}
+  Prob005_notgate: PASS after 1 iteration(s) -- verifier_pass
+  Prob010_mt2015_q4a: PASS after 1 iteration(s) -- verifier_pass
+  Prob015_vector1: PASS after 1 iteration(s) -- verifier_pass
+  Prob020_mt2015_eq2: PASS after 1 iteration(s) -- verifier_pass
+  Prob023_vector100r: PASS after 5 iteration(s) -- verifier_pass
+  Prob028_m2014_q4a: fail after 11 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob030_popcount255: PASS after 1 iteration(s) -- verifier_pass
+  Prob034_dff8: fail after 6 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob035_count1to10: PASS after 3 iteration(s) -- verifier_pass
+  Prob042_vector4: fail after 2 iteration(s) -- top_action_exhausted_repeat
+  Prob044_vectorgates: PASS after 1 iteration(s) -- verifier_pass
+  Prob049_m2014_q4b: PASS after 4 iteration(s) -- verifier_pass
+  Prob054_edgedetect: PASS after 1 iteration(s) -- verifier_pass
+  Prob059_wire4: PASS after 1 iteration(s) -- verifier_pass
+  Prob063_review2015_shiftcount: fail after 6 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob075_counter_2bc: PASS after 4 iteration(s) -- verifier_pass
+  Prob077_wire_decl: PASS after 1 iteration(s) -- verifier_pass
+  Prob079_fsm3onehot: fail after 7 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob083_mt2015_q4b: PASS after 4 iteration(s) -- verifier_pass
+  Prob086_lfsr5: fail after 7 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob089_ece241_2014_q5a: fail after 0 iteration(s) -- generation_failed
+  Prob100_fsm3comb: PASS after 2 iteration(s) -- verifier_pass
+  Prob102_circuit3: fail after 7 iteration(s) -- top_action_exhausted_repeat
+  Prob106_always_nolatches: PASS after 2 iteration(s) -- verifier_pass
+  Prob117_circuit9: fail after 7 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob127_lemmings1: fail after 7 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob131_mt2015_q4: fail after 13 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob139_2013_q2bfsm: fail after 14 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob147_circuit10: fail after 9 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+  Prob149_ece241_2013_q4: fail after 7 iteration(s) -- saturated(no_improvement_streak=5>=n=5)
+
+16/30 solved | results/ace/repeatability/repeat_20260913T230821_seed0_reset2/rep_2/run
+repeat 2 elapsed: 934s (exit 0)
+
+=== per-repeat summary ===
+repeat           elapsed    hh:mm:ss   exit
+rep_1              1000s    00:16:40      0
+rep_2               934s    00:15:34      0
+
+=== repeatability audit complete: results/ace/repeatability/repeat_20260913T230821_seed0_reset2 ===
+=== analyse with: python3 verilog_eval_demo/analyze_repeatability.py results/ace/repeatability/repeat_20260913T230821_seed0_reset2 ===
+=== job end: Sun Sep 13 23:40:35 +08 2026; total 1934s (00:32:14) ===
+=== stopping ollama (pid 2002076) ===
