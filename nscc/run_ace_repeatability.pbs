@@ -1,0 +1,162 @@
+#!/bin/bash
+#PBS -N ace-repeat
+#PBS -P personal-dave0015
+#PBS -q normal
+#PBS -l select=1:ncpus=16:ngpus=1:mem=110gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+
+# Baseline reliability audit (D-34). NOT an experiment.
+#
+# Repeats the ALREADY-FROZEN threshold-2 calibration condition twice, changing
+# nothing. Its only purpose is to measure how much run-to-run variation the
+# inference stack introduces at temperature 0, so that claims about paired
+# comparisons can be stated at the right strength.
+#
+# Held fixed and identical to the frozen calibration condition (D-33):
+#   model qwen2.5-coder:7b . subset verilog_eval_demo/subset30.json .
+#   base seed 0 . temperature 0.0 . termination saturation N=5 . hard cap 20 .
+#   reset_after_no_improvement=2 . seed scheme v2 . trajectory schema v2 .
+#   verifier iverilog + official VerilogEval testbenches.
+#
+# NOTHING about the action ladder, prompts, thresholds, schema or seeding is
+# varied here. If you find yourself editing those in this file, stop: this is an
+# audit, not a redesign.
+#
+# Output goes to its own tree, never into results/ace/calibration/:
+#   results/ace/repeatability/<RUN_TAG>/rep_<N>/run
+# RUN_TAG carries a timestamp and run_ace_loop.py refuses to write into an
+# existing directory (mkdir exist_ok=False), so repeats can neither overwrite
+# each other nor mix with the calibration trees.
+#
+# The two repetitions run as separate invocations, one after the other, so that
+# a failure in the first still leaves the second's result interpretable.
+#
+# Compute nodes on ASPIRE 2A have NO internet. ollama and the qwen2.5-coder:7b
+# weights must already be installed in $HOME from the login node.
+#
+# Submit from the repository root:
+#   qsub nscc/run_ace_repeatability.pbs
+
+set -euo pipefail
+
+cd "$PBS_O_WORKDIR"
+echo "=== job start: $(date) ==="
+echo "host: $(hostname)"
+echo "workdir: $(pwd)"
+echo "git HEAD: $(git rev-parse HEAD 2>/dev/null || echo unknown)"
+echo "git HEAD (short): $(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
+echo "git describe: $(git describe --tags --always --dirty 2>/dev/null || echo unknown)"
+echo "git dirty: $(test -n "$(git status --porcelain 2>/dev/null)" && echo YES || echo no)"
+
+module load miniforge3/25.3.1
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate vlsi
+export PATH="$HOME/ollama/bin:$PATH"
+
+echo
+echo "=== nvidia-smi ==="
+nvidia-smi || echo "WARNING: nvidia-smi failed (no GPU visible?)"
+echo
+
+if ! command -v ollama >/dev/null 2>&1; then
+  echo "ERROR: ollama is not available at \$HOME/ollama/bin" >&2
+  echo "Install it on the LOGIN node first (compute nodes have no internet)." >&2
+  exit 1
+fi
+
+OLLAMA_LOG="$PBS_O_WORKDIR/ollama_serve_${PBS_JOBID:-local}.log"
+echo "=== starting ollama serve (log: $OLLAMA_LOG) ==="
+ollama serve > "$OLLAMA_LOG" 2>&1 &
+OLLAMA_PID=$!
+trap 'echo "=== stopping ollama (pid $OLLAMA_PID) ==="; kill "$OLLAMA_PID" 2>/dev/null || true' EXIT
+
+echo "waiting for ollama to answer on :11434 (up to ~2 min)..."
+for _ in $(seq 1 24); do
+  curl -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1 && break
+  sleep 5
+done
+curl -fsS http://127.0.0.1:11434/api/tags >/dev/null   # hard-fail the job if still not ready
+
+MODEL_NAME="qwen2.5-coder:7b"
+ollama list | grep -q "$MODEL_NAME" || {
+  echo "ERROR: $MODEL_NAME is not installed in the NSCC Ollama store." >&2
+  echo "Pull it on the LOGIN node first: ollama pull $MODEL_NAME" >&2
+  exit 1
+}
+echo "ollama ready (pid $OLLAMA_PID); $MODEL_NAME present"
+echo "ollama version: $(ollama --version 2>&1 | tr '\n' ' ')"
+echo
+
+# ---------------------------------------------------------------- the condition
+# Frozen threshold-2 calibration condition. Do not parameterise these.
+SUBSET="verilog_eval_demo/subset30.json"
+SEED=0
+TEMPERATURE=0.0
+TERMINATION="saturation"
+TERMINATION_N=5
+HARD_CAP=20
+RESET_AFTER=2
+REPEATS=2
+
+RUN_TAG="repeat_$(date +%Y%m%dT%H%M%S)_seed0_reset2"
+RUN_ROOT="results/ace/repeatability/$RUN_TAG"
+echo "=== repeatability run root: $RUN_ROOT ==="
+echo "=== resolved configuration ==="
+printf '  %-28s %s\n' \
+  "subset"                      "$SUBSET" \
+  "model"                       "$MODEL_NAME" \
+  "base seed"                   "$SEED" \
+  "temperature"                 "$TEMPERATURE" \
+  "termination"                 "$TERMINATION(N=$TERMINATION_N)" \
+  "hard cap"                    "$HARD_CAP" \
+  "reset_after_no_improvement"  "$RESET_AFTER" \
+  "repetitions"                 "$REPEATS"
+echo "  (seed scheme v2 and trajectory schema v2 are source constants, not flags;"
+echo "   each run's own config.json is the authoritative record)"
+echo
+
+hms() { printf '%02d:%02d:%02d' $(($1/3600)) $((($1%3600)/60)) $(($1%60)); }
+SECONDS=0
+REPS_RUN=()
+ELAPSED=()
+RC=()
+
+for REP in $(seq 1 "$REPEATS"); do
+  echo "=== repeat $REP of $REPEATS ($(date)) ==="
+  t0=$SECONDS
+  set +e
+  python3 verilog_eval_demo/run_ace_loop.py \
+    --problems-from "$SUBSET" \
+    --seed "$SEED" \
+    --temperature "$TEMPERATURE" \
+    --termination "$TERMINATION" \
+    --termination-n "$TERMINATION_N" \
+    --hard-cap "$HARD_CAP" \
+    --reset-after-no-improvement "$RESET_AFTER" \
+    --out-root "$RUN_ROOT/rep_${REP}" \
+    --run-id run
+  rc=$?
+  set -e
+  REPS_RUN+=("$REP")
+  ELAPSED+=($((SECONDS - t0)))
+  RC+=("$rc")
+  echo "repeat $REP elapsed: $((SECONDS - t0))s (exit $rc)"
+  echo
+done
+
+echo "=== per-repeat summary ==="
+printf '%-12s %11s %11s %6s\n' "repeat" "elapsed" "hh:mm:ss" "exit"
+overall=0
+for i in "${!REPS_RUN[@]}"; do
+  e=${ELAPSED[$i]:-0}
+  printf '%-12s %10ds %11s %6s\n' "rep_${REPS_RUN[$i]}" "$e" "$(hms "$e")" "${RC[$i]:-n/a}"
+  [ "${RC[$i]:-1}" -eq 0 ] || overall=1
+done
+echo
+
+echo "=== repeatability audit complete: $RUN_ROOT ==="
+echo "=== analyse with: python3 verilog_eval_demo/analyze_repeatability.py $RUN_ROOT ==="
+echo "=== job end: $(date); total ${SECONDS}s ($(hms "$SECONDS")) ==="
+
+exit $overall

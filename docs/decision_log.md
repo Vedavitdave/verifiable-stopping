@@ -339,3 +339,47 @@ the model never returned a first candidate. Identical across arms, so the sweep 
 discards 1 problem in 30 before the loop starts.
 *Next:* a bounded retry (or a longer timeout) on first generation, before main trajectory collection.
 
+## Baseline reliability audit
+
+**D-36 — Reliability is audited before collection, not assumed.** 2026-09-13
+D-33 froze the policy; it did not establish that the frozen baseline behaves the same way twice.
+Before any trajectory corpus is collected, the frozen threshold-2 condition is repeated **twice**
+under `nscc/run_ace_repeatability.pbs`, changing nothing, into an isolated
+`results/ace/repeatability/` tree. With the original calibration arm that gives three observations of
+one condition. `verilog_eval_demo/analyze_repeatability.py` reports first-candidate agreement (the
+pre-policy measure — iteration 1 is `initial_generation` with an identical derived seed, so a
+disagreement there cannot be policy), solve-*set* agreement rather than solve count, per-run cost and
+stop reasons, and pairwise divergence points. It refuses to compare runs whose pinned configuration
+differs, so a sweep arm can never be mistaken for a repeat.
+*Why:* every future claim about a learned stopping policy is a comparison between runs. The size of
+the noise floor determines what such a comparison can support, and we do not currently know it.
+*Rule adopted:* zero observed disagreement is reported as low variation over the sample, never as
+bit-level reproducibility. The analyser enforces this in its own output and a test pins it.
+*Blocks:* main trajectory collection, and the `baseline-v1` tag.
+Plan: `docs/reliability_audit_plan.md`.
+
+**D-37 — Prob089 is a runaway generation hitting the client timeout; the fix is a length cap, applied later.** 2026-09-13
+Diagnosed from the existing trajectories, logs and code — **not patched** (`docs/prob089_diagnosis.md`).
+The only timeout is `verilog_pipeline.py:56`, a 300 s client socket timeout on Ollama's
+`/api/generate`. The request never returned: telemetry is written only after a response is parsed and
+`generation_calls` is empty, so it is not a parser failure; later problems ran normally on the same
+long-lived server, so it is not a crash; the prompt is 755 bytes, among the benchmark's smallest, so
+it is not size. Across 926 successful calls the slowest was 10.46 s — 29× under the timeout. No
+`num_predict` is sent, so generation is bounded only by the context window, and at temperature 0 with
+a deterministic derived seed the same degenerate continuation recurs identically in all three arms.
+*Smallest safe repair:* `num_predict = 2048` in `ask_model()` options, plus `done_reason` in
+telemetry. The largest completion ever observed was 1,349 tokens, so the cap sits 52% above it and
+cannot alter any call that succeeded; it converts an unbounded generation into a truncated one, which
+fails to compile and enters the normal repair ladder.
+*Rejected:* retry on timeout (identical seed reissues an identical hanging request), raising or
+lowering the timeout alone (neither recovers the problem), special-casing the problem id.
+*Rerun scope:* **Prob089 only, across all three arms** — the cap cannot change a completion shorter
+than itself. Qualified by D-34: "would reproduce" is a strong expectation, not a guarantee, which is
+what the D-36 audit measures. Sequence: audit first (unpatched, so Prob089 fails there too and gives
+a third observation), then cap, then rerun Prob089, then footnote `docs/calibration_results.md`.
+D-33 does not move — Prob089 failed identically in all three arms, so recovering it cannot change
+their relative ranking, only absolute counts, by at most one. If it ever would change the ranking,
+the sweep is rerun in full rather than patched in place.
+*Not yet confirmed:* the cluster's `ollama_serve_*.log` was not retrieved with the results, and no
+direct reproduction has been attempted. Both are cheap and are step one of applying the fix.
+

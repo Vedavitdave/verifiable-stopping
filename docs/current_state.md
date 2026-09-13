@@ -3,7 +3,7 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-09-12 · **calibration sweep RUN and frozen** (`reset_after_no_improvement = 2`, D-33)
+**Updated:** 2026-09-13 · **policy frozen** (`reset_after_no_improvement = 2`, D-33) · **baseline reliability audit OPEN**
 **Trajectory schema v2 · seed scheme v2 · 214 tests passing · harness validated**
 
 Waveform debugging is **deferred** (decision D-21) and is **out of scope** for this
@@ -164,6 +164,28 @@ now measured rather than inherited.** Full analysis: `docs/calibration_results.m
 never solved. That is the budget a learned stopping policy competes for, and it holds across all
 three thresholds.
 
+## Baseline reliability audit — OPEN, blocks collection
+
+The policy is frozen, but two things about the *baseline's reliability* are not settled, and main
+trajectory collection does not begin until they are. Plan: `docs/reliability_audit_plan.md`.
+
+**Tooling is committed; the NSCC repeat runs have NOT been run.**
+
+- `nscc/run_ace_repeatability.pbs` — repeats the frozen threshold-2 condition **twice**, changing
+  nothing, into `results/ace/repeatability/<RUN_TAG>/rep_<N>/run`. Logs git HEAD, dirty state,
+  resolved configuration, per-repeat elapsed time and exit code. Cannot overwrite or mix with the
+  calibration trees. ~35 min expected on one A100 (4h walltime requested as slack).
+- `verilog_eval_demo/analyze_repeatability.py` — refuses to compare runs that are not the same
+  condition, then reports first-candidate agreement (the pre-policy headline), solve-*set* agreement,
+  per-run cost and stop reasons, pairwise divergence points, and a plain-language interpretation that
+  declines to upgrade "no variation seen" into "reproducible".
+
+Submit:
+
+```bash
+ssh dave0015@aspire2antu.nscc.sg 'cd ~/verifiable-stopping && qsub nscc/run_ace_repeatability.pbs && qstat -u $USER'
+```
+
 ## Two findings the sweep surfaced (both open)
 
 1. **Inference is not bit-deterministic at temperature 0 (D-34).** Three problems produced different
@@ -172,9 +194,15 @@ three thresholds.
    **approximately**, not exactly, paired. Claims of exact reproducibility are withdrawn pending
    characterisation; claims of *controlled* comparison stand. Next: run one arm twice, identical
    settings, and measure how often first candidates differ.
-2. **Prob089 is lost to a generation timeout, not the policy (D-35).** `generation_failed: timed out`
-   at 0 iterations in all three arms. Needs a bounded retry or longer first-generation timeout before
-   main collection.
+2. **Prob089 is lost to a generation timeout, not the policy (D-35).** **Diagnosed, not patched** —
+   `docs/prob089_diagnosis.md`. The single timeout is `verilog_pipeline.py:56`
+   (`urlopen(..., timeout=300)`); the request never returned, so it is not a parser failure and not a
+   server crash (later problems ran fine on the same server). The slowest of 926 successful calls in
+   the sweep was 10.46 s, and no `num_predict` cap is sent, so the evidence points to runaway
+   generation hitting the client timeout — which also explains why it recurs identically at
+   temperature 0. Smallest safe repair: cap `num_predict` at 2048 (52% above the largest completion
+   ever observed, so no successful call changes) and record `done_reason` in telemetry. Requires
+   rerunning **Prob089 only, across all three arms** — not the full sweep.
 
 ## Other decisions requiring user input
 
@@ -183,9 +211,12 @@ three thresholds.
 
 ## Exact recommended next step
 
-**Begin main trajectory collection under the frozen baseline** — the calibration gate is
-cleared (D-33). Before the full run, fix the Prob089 first-generation timeout (D-35), and
-schedule the determinism repeat-run described in D-34. The harness itself is validated end to end: schema v2 contract
+**Submit the reliability audit** (`qsub nscc/run_ace_repeatability.pbs`), then analyse all three
+observations of the frozen condition with `analyze_repeatability.py`, record the measured
+disagreement rate in `docs/reliability_audit_results.md` and amend D-34. In parallel, confirm the
+Prob089 diagnosis against the cluster's `ollama_serve_*.log` and the single `curl` test in
+`docs/prob089_diagnosis.md`, then apply the `num_predict` cap and rerun Prob089 on all three arms.
+**Main trajectory collection begins only after both close**, and `baseline-v1` is tagged only then. The harness itself is validated end to end: schema v2 contract
 holds against live records, every seed re-derives from its provenance, policy changes
 produce identical prefixes with divergence only at the point of action, and 214 tests
 pass.
