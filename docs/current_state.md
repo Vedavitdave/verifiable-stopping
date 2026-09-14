@@ -3,7 +3,7 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-09-13 · **policy frozen** (D-33) · **reliability audit RUN — `baseline-v1` BLOCKED (D-38)**
+**Updated:** 2026-09-14 · **policy frozen** (D-33) · **`baseline-v1` BLOCKED (D-38)** · **cold-start hypothesis refuted (D-42)**
 **Trajectory schema v2 · seed scheme v2 · 224 tests passing · harness validated**
 
 Waveform debugging is **deferred** (decision D-21) and is **out of scope** for this
@@ -189,11 +189,22 @@ cannot distinguish a policy effect from rerunning the same policy.
 This does not overturn D-33 — it reinforces keeping the threshold, for a stronger reason than
 p = 0.625. It does invalidate single-run comparison as a method (D-38).
 
-**Lead worth testing first:** the three unstable first candidates take one of two values, and which
-one correlates with whether the run was the **first after `ollama serve` started** — 2 of 3 fit a
-clean cold/warm split across all five runs. That is state-dependence, not free-floating
-nondeterminism, and if it holds a discarded warm-up generation may remove most of it. Hypothesis with
-5 observations, not a conclusion.
+**The cold-start lead was tested and refuted (D-42).** NSCC job `20395296`: one run of the frozen
+condition preceded by a discarded warm-up generation. The warm-up fired correctly (3 tokens in 9.5 s
+— the model load, moved off the first measured candidate), but all three unstable first candidates
+still took the **cold** values, and the analyser's split check went from 3/3 fitting to **0/3**. The
+warm-start run behaves like a cold run: 22/30 trajectories identical to `rep_1`, zero pre-policy
+divergence with it.
+
+Four runs of the frozen condition now: **17, 17, 16, 16** solved; **14 solved in all four, 19 in at
+least one — the same 5 unstable**; first-candidate agreement still 27/30 on the same 3 problems. The
+floor has not moved.
+
+**Mechanism investigation is closed (D-42).** The cause is in the inference stack and outside our
+control; two jobs have failed to shift a 10% pre-policy disagreement rate. What the research needs is
+the measured floor, and that is measured. One thing worth keeping: the instability is **concentrated,
+not diffuse** — 25 of 30 problems are perfectly stable and the same 5 flip — which is why a
+per-problem repeat protocol can absorb it.
 
 ## Two findings the sweep surfaced (both open)
 
@@ -218,32 +229,20 @@ nondeterminism, and if it holds a discarded warm-up generation may remove most o
 
 ## Exact recommended next step
 
-**Run the cold-start test:** `qsub nscc/run_ace_warmstart.pbs` (~16 min). One run of the frozen
-threshold-2 condition, preceded by a single discarded warm-up generation issued outside the harness.
-Then analyse it alongside the three existing observations:
-
-```bash
-python3 verilog_eval_demo/analyze_repeatability.py --cold rep_1 \
-  results/ace/calibration/calibration_20260912T171136_seed0/reset_after_2 \
-  results/ace/repeatability/repeat_20260913T230821_seed0_reset2/rep_1 \
-  results/ace/repeatability/repeat_20260913T230821_seed0_reset2/rep_2 \
-  results/ace/warmup_test/<RUN_TAG>
-```
-
-Plan, and how each outcome is to be read, decided in advance: `docs/warmstart_test_plan.md`. One run
-cannot settle the hypothesis either way, and it says nothing yet about whether solve sets stabilise —
-which is the actual blocker.
+**Choose k — the number of repeats per arm that every future comparison must use — and write it into
+the evaluation protocol.** This is the only thing still standing between the project and corpus
+collection. The floor it must absorb is measured: solve-count spread ±1 over four runs, 5 of 30
+problems unstable, up to 5 discordant pairs between identical policies.
 
 Then, in order:
 
 1. **Fix Prob089** (`num_predict = 2048`, D-37 — confirmed by the audit's server log) and rerun
    Prob089 only, across all three arms.
-2. **Choose k** — the number of repeats per arm that every future comparison must use, set against
-   the floor measured in D-38, re-measured if the warm-up lowers it.
+2. **Begin trajectory collection** under the frozen baseline. Collection needs a fixed policy
+   producing a corpus, not run-to-run determinism; the protocol above covers the evaluation that
+   follows it.
+3. **Tag `baseline-v1`** once the protocol is written down and Prob089 is repaired — the tag then
+   means "frozen, and we know how much it varies", which is what it should have meant all along.
 
-**`baseline-v1` is not tagged.** Main trajectory collection remains a judgement call recorded in
-D-38: collection needs a fixed policy producing a corpus, not run-to-run determinism, but the
-evaluation that follows it does need a comparison protocol that works.
-
-Harness status is otherwise unchanged: schema v2 contract holds against live records, every seed
-re-derives from its provenance, and **224 tests pass**.
+Harness status otherwise unchanged: schema v2 contract holds against live records, every seed
+re-derives from its provenance, **224 tests pass**.

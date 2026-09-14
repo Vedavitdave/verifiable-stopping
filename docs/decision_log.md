@@ -456,3 +456,30 @@ is a dated snapshot that was accurate when issued, and editing it would misrepre
 to the supervisor.
 *Rule:* living documents track the current measurement; dated artefacts are never retro-edited.
 
+**D-42 — The cold-start hypothesis is refuted; stop chasing the mechanism.** 2026-09-14
+NSCC job `20395296`, 15m39s, exit 0. The warm-up fired correctly (`done_reason=stop`,
+`eval_count=3`, 9,548 ms — three tokens in nine seconds is the model load, moved off the first
+measured candidate as intended). The prediction still failed: all three unstable first candidates
+took the **cold** values (`1cc98a28`, `37db0667`, `3c0727c3`). The analyser's own check went from
+3/3 fitting a clean cold/warm split to **0/3** once the warm-start run was included.
+
+The warm-start run behaves like a cold run: 22/30 trajectories identical to `rep_1` with zero
+pre-policy divergence, against 16/30 and 15/30 versus the two warm runs.
+
+*Blocker unchanged.* Four runs of the frozen condition: 17, 17, 16, 16 solved; 14 solved in all four,
+19 in at least one; the **same 5 problems** unstable. First-candidate agreement still 27/30, the same
+3 problems. D-38 stands exactly as written.
+*Reading was pre-registered* (`docs/warmstart_test_plan.md`): cold values = weakens sharply, fall back
+to choosing k. Honoured.
+*Not ruled out:* the warm-up was trivially small (34-token prompt, 3 tokens out) against real prompts
+of 200-2,500 tokens. A representative-size warm-up might reach a state this one did not. That is a new
+hypothesis of the same shape, not a rescue of this one.
+*Decision:* **stop investigating the mechanism.** Two jobs have characterised a 10% pre-policy
+disagreement rate that has not moved, with a cause inside the inference stack and outside our control.
+The measured floor is what the research needs, and it is measured. Further mechanism work is a systems
+investigation, not this project's contribution.
+*Kept:* the instability is concentrated, not diffuse — 25 of 30 problems are perfectly stable across
+four runs and the same 5 flip; the same 3 first candidates vary every time. That is why a per-problem
+repeat protocol can absorb it.
+Evidence: `docs/warmstart_test_results.md`.
+
