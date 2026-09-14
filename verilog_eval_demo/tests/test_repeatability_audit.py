@@ -112,6 +112,58 @@ class TestFirstCandidateAgreement(unittest.TestCase):
             self.assertIn("not proof of bit-level reproducibility", out)
 
 
+class TestColdStartReport(unittest.TestCase):
+    """D-39: the --cold report must judge the split, not assume it."""
+
+    def _runs(self, cold_hash, warm_hashes):
+        t = pathlib.Path(tempfile.mkdtemp())
+        a = write_run(t / "cold", {"ProbA": ([cold_hash], True, "verifier_pass", 7)})
+        warms = [write_run(t / f"warm{i}", {"ProbA": ([h], True, "verifier_pass", 7)})
+                 for i, h in enumerate(warm_hashes)]
+        return [AR.load_run(r) for r in [a, *warms]]
+
+    def test_clean_split_reports_fits(self):
+        runs = self._runs("hCOLD", ["hWARM", "hWARM"])
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            AR.analyse(runs, cold={"cold"})
+        out = buf.getvalue()
+        self.assertIn("COLD-START HYPOTHESIS", out)
+        self.assertIn("FITS", out)
+        self.assertIn("1/1 differing problems fit", out)
+
+    def test_warm_runs_disagreeing_does_not_fit(self):
+        """If the warm runs differ from each other, cold/warm explains nothing."""
+        runs = self._runs("hCOLD", ["hWARM", "hOTHER"])
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            AR.analyse(runs, cold={"cold"})
+        out = buf.getvalue()
+        self.assertIn("does NOT fit", out)
+        self.assertIn("0/1 differing problems fit", out)
+
+    def test_no_disagreement_says_nothing_to_explain(self):
+        runs = self._runs("hSAME", ["hSAME", "hSAME"])
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            AR.analyse(runs, cold={"cold"})
+        self.assertIn("nothing to explain", buf.getvalue())
+
+
+class TestColdFlagParsing(unittest.TestCase):
+    def test_comma_separated_cold_does_not_swallow_positionals(self):
+        """A variadic --cold would eat the run paths; this pins the comma form."""
+        with tempfile.TemporaryDirectory() as td:
+            t = pathlib.Path(td)
+            a = write_run(t / "cold", {"ProbA": (["hC"], True, "verifier_pass", 7)})
+            b = write_run(t / "warm", {"ProbA": (["hW"], True, "verifier_pass", 7)})
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = AR.main(["--cold", "cold", str(a), str(b)])
+            self.assertEqual(rc, 0)
+            self.assertIn("COLD-START HYPOTHESIS", buf.getvalue())
+
+
 class TestSolveSetAndDivergence(unittest.TestCase):
     def test_flags_unstable_problem(self):
         with tempfile.TemporaryDirectory() as td:

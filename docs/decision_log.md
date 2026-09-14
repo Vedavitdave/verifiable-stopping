@@ -427,3 +427,32 @@ condition, compare first candidates against the warm runs. This is a harness-lev
 frozen experimental policy (it adds no action, changes no seed, alters no prompt used for a scored
 candidate), but it must be versioned and recorded before any collection run uses it.
 
+**D-40 — The cold-start hypothesis gets one pre-registered test, outside the harness.** 2026-09-14
+`nscc/run_ace_warmstart.pbs` runs the frozen threshold-2 condition once, cold in every respect except
+that a single generation has already been issued to the server. The warm-up is a direct `curl` to
+`/api/generate` **before `run_ace_loop.py` is invoked at all**, so it enters no trajectory, consumes
+no candidate slot, is never compiled, simulated, verified or reflected on, and touches no harness
+seed, invocation index or retry counter. It uses a fixed seed (999999) that the seed scheme never
+derives, and a `num_predict: 32` cap that applies to that one call only — `verilog_pipeline.py` stays
+unpatched and Prob089 still fails in this run, as expected.
+*Prediction:* the three unstable first candidates take the WARM values.
+*Reading fixed in advance* (`docs/warmstart_test_plan.md`): all three warm and agreement ≥ 27/30 =
+supports, and earns 2-3 more warm-start repeats; cold values = weakens sharply, fall back to choosing
+k; mixed or a new third value = insufficient, more repeats before any conclusion.
+*Limit stated up front:* one run cannot settle this either way, and it says nothing about whether
+solve **sets** stabilise — which is the actual D-38 blocker. A clean pass is one consistent
+observation, not a demonstrated cause.
+*Analysis:* `analyze_repeatability.py --cold LABEL[,LABEL]` reports whether the differing problems
+split cleanly by cold vs warm, as a check rather than an assumption. The flag is comma-separated on
+purpose: a variadic option before positional run paths swallows them, and a test pins that.
+*Boundaries honoured:* threshold stays 2, no further 1/2/3 calibration, no tag, no Prob089 patch, no
+collection, no learned model.
+
+**D-41 — Test-count drift corrected; dated artefacts left alone.** 2026-09-14
+`docs/current_state.md` and `docs/ace_harness.md` claimed 214 tests after the suite had grown. Both
+now state the measured figure, **224 passed, 9 subtests**. A duplicated heading in `current_state.md`
+was removed. `docs/progress_brief_2026-09-07.md` still says 214 and is **deliberately unchanged**: it
+is a dated snapshot that was accurate when issued, and editing it would misrepresent what was shown
+to the supervisor.
+*Rule:* living documents track the current measurement; dated artefacts are never retro-edited.
+

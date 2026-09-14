@@ -4,7 +4,7 @@
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
 **Updated:** 2026-09-13 · **policy frozen** (D-33) · **reliability audit RUN — `baseline-v1` BLOCKED (D-38)**
-**Trajectory schema v2 · seed scheme v2 · 214 tests passing · harness validated**
+**Trajectory schema v2 · seed scheme v2 · 224 tests passing · harness validated**
 
 Waveform debugging is **deferred** (decision D-21) and is **out of scope** for this
 work. `waveform_window` stays registered-but-unimplemented; the Coordinator never
@@ -91,8 +91,8 @@ verilog_eval_demo/              subset30.json            (stratified 30-problem 
 
 ## Tests and runs performed
 
-- **214 tests passing** — `python3 -m pytest verilog_eval_demo/tests/ -q` →
-  `214 passed, 9 subtests passed`. Includes sha256 integrity over all **312** official
+- **224 tests passing** — `python3 -m pytest verilog_eval_demo/tests/ -q` →
+  `224 passed, 9 subtests passed`. Includes sha256 integrity over all **312** official
   `_test.sv`/`_ref.sv` files. (A bare `unittest discover` reports 206: it does not
   collect the eight function-style tests in `test_extract_features.py`. pytest is the
   project runner and is authoritative.)
@@ -195,7 +195,7 @@ clean cold/warm split across all five runs. That is state-dependence, not free-f
 nondeterminism, and if it holds a discarded warm-up generation may remove most of it. Hypothesis with
 5 observations, not a conclusion.
 
-## Two findings the sweep surfaced (both open)## Two findings the sweep surfaced (both open)
+## Two findings the sweep surfaced (both open)
 
 1. **Inference is not bit-deterministic at temperature 0 (D-34) — now QUANTIFIED.** 10% pre-policy
    first-candidate disagreement (3/30), 17% unstable solve outcomes (5/30), solve-count spread ±1 over
@@ -218,17 +218,32 @@ nondeterminism, and if it holds a discarded warm-up generation may remove most o
 
 ## Exact recommended next step
 
-**Decide the comparison protocol (D-38), then act on the cold-start lead.** The audit is complete and
-its answer is that single-run comparison does not work here. Two things follow, in order:
+**Run the cold-start test:** `qsub nscc/run_ace_warmstart.pbs` (~16 min). One run of the frozen
+threshold-2 condition, preceded by a single discarded warm-up generation issued outside the harness.
+Then analyse it alongside the three existing observations:
 
-1. **Test the cold-start hypothesis** — one short job: start `ollama serve`, issue a discarded warm-up
-   generation, then run the frozen condition; compare its first candidates against the warm runs. If
-   the pre-policy variation disappears, the floor may drop enough for a small k.
-2. **Fix Prob089** (`num_predict = 2048`, D-37 — now confirmed by the audit's server log) and rerun
+```bash
+python3 verilog_eval_demo/analyze_repeatability.py --cold rep_1 \
+  results/ace/calibration/calibration_20260912T171136_seed0/reset_after_2 \
+  results/ace/repeatability/repeat_20260913T230821_seed0_reset2/rep_1 \
+  results/ace/repeatability/repeat_20260913T230821_seed0_reset2/rep_2 \
+  results/ace/warmup_test/<RUN_TAG>
+```
+
+Plan, and how each outcome is to be read, decided in advance: `docs/warmstart_test_plan.md`. One run
+cannot settle the hypothesis either way, and it says nothing yet about whether solve sets stabilise —
+which is the actual blocker.
+
+Then, in order:
+
+1. **Fix Prob089** (`num_predict = 2048`, D-37 — confirmed by the audit's server log) and rerun
    Prob089 only, across all three arms.
+2. **Choose k** — the number of repeats per arm that every future comparison must use, set against
+   the floor measured in D-38, re-measured if the warm-up lowers it.
 
-**`baseline-v1` is not tagged**, and main trajectory collection is a judgement call recorded in D-38:
-collection itself does not require determinism, but the evaluation that follows it does. The harness itself is validated end to end: schema v2 contract
-holds against live records, every seed re-derives from its provenance, policy changes
-produce identical prefixes with divergence only at the point of action, and 214 tests
-pass.
+**`baseline-v1` is not tagged.** Main trajectory collection remains a judgement call recorded in
+D-38: collection needs a fixed policy producing a corpus, not run-to-run determinism, but the
+evaluation that follows it does need a comparison protocol that works.
+
+Harness status is otherwise unchanged: schema v2 contract holds against live records, every seed
+re-derives from its provenance, and **224 tests pass**.

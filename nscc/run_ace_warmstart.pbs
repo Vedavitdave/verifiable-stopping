@@ -1,0 +1,190 @@
+#!/bin/bash
+#PBS -N ace-warmstart
+#PBS -P personal-dave0015
+#PBS -q normal
+#PBS -l select=1:ncpus=16:ngpus=1:mem=110gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+
+# Cold-start hypothesis test (D-39). ONE run. Not an experiment, not collection.
+#
+# D-38 found that repeating the frozen threshold-2 condition changes which
+# problems get solved. D-39 observed that the three unstable FIRST candidates
+# (Prob028, Prob086, Prob149) each take one of exactly two values, and that which
+# value appears correlates with whether the run was the first one after
+# `ollama serve` started. Two attractors, not a continuum -- which looks like
+# server state (model load, first CUDA allocation, KV-cache slot), not random
+# GPU nondeterminism.
+#
+# This job tests that. It is a COLD-start job in every respect EXCEPT that one
+# discarded warm-up generation is issued to the server before the harness runs.
+# If the hypothesis holds, the first candidates should now take the WARM values.
+#
+# Held identical to the frozen condition (D-33). Nothing here is varied:
+#   subset verilog_eval_demo/subset30.json . model qwen2.5-coder:7b .
+#   base seed 0 . temperature 0.0 . saturation N=5 . hard cap 20 .
+#   reset_after_no_improvement=2 . seed scheme v2 . trajectory schema v2 .
+#   verifier iverilog + official VerilogEval testbenches . prompts unchanged .
+#   actions unchanged . Prob089 NOT patched (it will fail here as it always has).
+#
+# THE WARM-UP IS OUTSIDE THE HARNESS. It is a direct curl to Ollama's
+# /api/generate, issued before run_ace_loop.py is invoked at all. Therefore it:
+#   - never enters a trajectory (the harness is not running yet);
+#   - consumes no candidate slot;
+#   - is never compiled, simulated or verified;
+#   - is never reflected on;
+#   - touches no harness seed, invocation index or retry counter;
+#   - uses its own fixed seed (below) that the seed scheme never derives, since
+#     harness seeds come from SHA-256 over problem/role/action/invocation.
+# Its output is discarded. Only its telemetry is logged, as evidence that it ran.
+#
+# Output: results/ace/warmup_test/<RUN_TAG>/run   (timestamped; run_ace_loop.py
+# uses mkdir(exist_ok=False), so it cannot overwrite or mix with the calibration
+# or repeatability trees).
+#
+# Submit from the repository root:
+#   qsub nscc/run_ace_warmstart.pbs
+
+set -euo pipefail
+
+cd "$PBS_O_WORKDIR"
+echo "=== job start: $(date) ==="
+echo "host: $(hostname)"
+echo "workdir: $(pwd)"
+echo "git HEAD: $(git rev-parse HEAD 2>/dev/null || echo unknown)"
+echo "git HEAD (short): $(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
+echo "git describe: $(git describe --tags --always --dirty 2>/dev/null || echo unknown)"
+echo "git dirty: $(test -n "$(git status --porcelain 2>/dev/null)" && echo YES || echo no)"
+
+module load miniforge3/25.3.1
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate vlsi
+export PATH="$HOME/ollama/bin:$PATH"
+
+echo
+echo "=== nvidia-smi ==="
+nvidia-smi || echo "WARNING: nvidia-smi failed (no GPU visible?)"
+echo
+
+if ! command -v ollama >/dev/null 2>&1; then
+  echo "ERROR: ollama is not available at \$HOME/ollama/bin" >&2
+  exit 1
+fi
+
+OLLAMA_LOG="$PBS_O_WORKDIR/ollama_serve_${PBS_JOBID:-local}.log"
+echo "=== starting ollama serve (log: $OLLAMA_LOG) ==="
+ollama serve > "$OLLAMA_LOG" 2>&1 &
+OLLAMA_PID=$!
+trap 'echo "=== stopping ollama (pid $OLLAMA_PID) ==="; kill "$OLLAMA_PID" 2>/dev/null || true' EXIT
+
+echo "waiting for ollama to answer on :11434 (up to ~2 min)..."
+for _ in $(seq 1 24); do
+  curl -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1 && break
+  sleep 5
+done
+curl -fsS http://127.0.0.1:11434/api/tags >/dev/null   # hard-fail if still not ready
+
+MODEL_NAME="qwen2.5-coder:7b"
+ollama list | grep -q "$MODEL_NAME" || {
+  echo "ERROR: $MODEL_NAME is not installed in the NSCC Ollama store." >&2
+  exit 1
+}
+echo "ollama ready (pid $OLLAMA_PID); $MODEL_NAME present"
+echo "ollama version: $(ollama --version 2>&1 | tr '\n' ' ')"
+echo
+
+# =========================================================================
+# THE WARM-UP -- the single thing this job adds, and the only difference
+# between it and a cold repeatability run.
+#
+# One generation, outside the harness, output discarded. num_predict is capped
+# at 32 purely so this call cannot itself run away (D-37); that cap applies to
+# THIS call only and does not touch verilog_pipeline.py, which remains unpatched.
+# WARMUP_SEED is fixed and documented so the warm-up is itself repeatable.
+# =========================================================================
+WARMUP_SEED=999999
+WARMUP_PROMPT="Write the word ok."
+echo "=== WARM-UP GENERATION (discarded, outside the harness) ==="
+echo "  endpoint : http://127.0.0.1:11434/api/generate"
+echo "  model    : $MODEL_NAME"
+echo "  seed     : $WARMUP_SEED   (fixed; never derived by the seed scheme)"
+echo "  options  : temperature 0, num_predict 32   (cap applies to this call only)"
+echo "  prompt   : $WARMUP_PROMPT"
+WARMUP_T0=$SECONDS
+WARMUP_RESPONSE=$(curl -fsS http://127.0.0.1:11434/api/generate -d "$(python3 - <<PYEOF
+import json
+print(json.dumps({
+    "model": "$MODEL_NAME",
+    "prompt": "$WARMUP_PROMPT",
+    "stream": False,
+    "options": {"temperature": 0, "seed": $WARMUP_SEED, "num_predict": 32},
+}))
+PYEOF
+)") || { echo "ERROR: warm-up generation failed; aborting before the measured run." >&2; exit 1; }
+echo "  result   : $(python3 -c "
+import json,sys
+d=json.loads(sys.argv[1])
+print('done_reason=%s eval_count=%s prompt_eval_count=%s total_duration_ms=%d'
+      % (d.get('done_reason'), d.get('eval_count'), d.get('prompt_eval_count'),
+         (d.get('total_duration') or 0)//1000000))
+" "$WARMUP_RESPONSE")"
+echo "  elapsed  : $((SECONDS - WARMUP_T0))s"
+echo "  (response text discarded -- it is not a candidate and is never verified)"
+echo
+
+# ---------------------------------------------------------------- the condition
+SUBSET="verilog_eval_demo/subset30.json"
+SEED=0
+TEMPERATURE=0.0
+TERMINATION="saturation"
+TERMINATION_N=5
+HARD_CAP=20
+RESET_AFTER=2
+
+RUN_TAG="warmstart_$(date +%Y%m%dT%H%M%S)_seed0_reset2"
+RUN_ROOT="results/ace/warmup_test/$RUN_TAG"
+echo "=== warm-start run root: $RUN_ROOT ==="
+echo "=== resolved configuration ==="
+printf '  %-28s %s\n' \
+  "subset"                      "$SUBSET" \
+  "model"                       "$MODEL_NAME" \
+  "base seed"                   "$SEED" \
+  "temperature"                 "$TEMPERATURE" \
+  "termination"                 "$TERMINATION(N=$TERMINATION_N)" \
+  "hard cap"                    "$HARD_CAP" \
+  "reset_after_no_improvement"  "$RESET_AFTER" \
+  "warm-up issued"              "yes (1 discarded generation, seed $WARMUP_SEED)"
+echo "  (seed scheme v2 and trajectory schema v2 are source constants, not flags;"
+echo "   the run's own config.json is the authoritative record)"
+echo
+
+hms() { printf '%02d:%02d:%02d' $(($1/3600)) $((($1%3600)/60)) $(($1%60)); }
+SECONDS=0
+set +e
+python3 verilog_eval_demo/run_ace_loop.py \
+  --problems-from "$SUBSET" \
+  --seed "$SEED" \
+  --temperature "$TEMPERATURE" \
+  --termination "$TERMINATION" \
+  --termination-n "$TERMINATION_N" \
+  --hard-cap "$HARD_CAP" \
+  --reset-after-no-improvement "$RESET_AFTER" \
+  --out-root "$RUN_ROOT" \
+  --run-id run
+rc=$?
+set -e
+
+echo
+echo "=== warm-start run complete ==="
+printf '%-24s %10ds %11s %6s\n' "warmstart" "$SECONDS" "$(hms "$SECONDS")" "$rc"
+echo "=== run root: $RUN_ROOT ==="
+echo "=== analyse with:"
+echo "  python3 verilog_eval_demo/analyze_repeatability.py \\"
+echo "    --cold rep_1 \\"
+echo "    results/ace/calibration/calibration_20260912T171136_seed0/reset_after_2 \\"
+echo "    results/ace/repeatability/repeat_20260913T230821_seed0_reset2/rep_1 \\"
+echo "    results/ace/repeatability/repeat_20260913T230821_seed0_reset2/rep_2 \\"
+echo "    $RUN_ROOT"
+echo "=== job end: $(date); total ${SECONDS}s ($(hms "$SECONDS")) ==="
+
+exit $rc

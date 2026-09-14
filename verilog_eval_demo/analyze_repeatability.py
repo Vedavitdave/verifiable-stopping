@@ -104,7 +104,7 @@ def first_divergence(a: list, b: list) -> int | None:
     return None if len(a) == len(b) else min(len(a), len(b)) + 1
 
 
-def analyse(runs: list[dict[str, Any]]) -> int:
+def analyse(runs: list[dict[str, Any]], cold: set[str] | None = None) -> int:
     labels = [r["label"] for r in runs]
     pids = sorted(set(itertools.chain.from_iterable(r["problems"] for r in runs)))
 
@@ -205,6 +205,30 @@ def analyse(runs: list[dict[str, Any]]) -> int:
         if divs:
             print(f"    divergence iterations: {sorted(set(divs))}")
 
+    # ---- cold-start hypothesis (D-39) --------------------------------------
+    cold = cold or set()
+    fits = unfits = 0
+    if cold and disagree:
+        print("\n--- COLD-START HYPOTHESIS (D-39) ---")
+        print(f"  runs labelled cold-start: {sorted(cold)}")
+        print("  A problem 'fits' if every cold run shares one first-candidate value,")
+        print("  every warm run shares another, and the two values differ.")
+        for pid, hs, _ in disagree:
+            cold_vals = {h for lab, h in zip(labels, hs) if lab in cold}
+            warm_vals = {h for lab, h in zip(labels, hs) if lab not in cold}
+            ok = len(cold_vals) == 1 and len(warm_vals) == 1 and cold_vals != warm_vals
+            fits += ok
+            unfits += not ok
+            print(f"    {pid:<34s} cold={sorted(str(v)[:8] for v in cold_vals)}"
+                  f" warm={sorted(str(v)[:8] for v in warm_vals)}"
+                  f"  {'FITS' if ok else 'does NOT fit'}")
+        print(f"\n  {fits}/{fits + unfits} differing problems fit a clean cold/warm split.")
+    elif cold:
+        print("\n--- COLD-START HYPOTHESIS (D-39) ---")
+        print(f"  runs labelled cold-start: {sorted(cold)}")
+        print("  No first-candidate disagreement at all in this comparison, so the")
+        print("  cold/warm split has nothing to explain here.")
+
     # ---- interpretation ----------------------------------------------------
     print("\n--- INTERPRETATION ---")
     n = len(pids)
@@ -236,8 +260,15 @@ def main(argv: list[str] | None = None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("runs", nargs="+", type=pathlib.Path,
                     help="run roots (dirs containing run/<problem>/trajectory.jsonl)")
+    # comma-separated, NOT nargs: a variadic option before positionals swallows them
+    ap.add_argument("--cold", default="", metavar="LABEL[,LABEL...]",
+                    help="comma-separated labels (run-root directory names) of runs that "
+                         "were the FIRST run after `ollama serve` started. Enables the "
+                         "D-39 cold-start report: whether the differing first candidates "
+                         "split cleanly by cold vs warm.")
     args = ap.parse_args(argv)
-    return analyse([load_run(r) for r in args.runs])
+    cold = {c.strip() for c in args.cold.split(",") if c.strip()}
+    return analyse([load_run(r) for r in args.runs], cold=cold or None)
 
 
 if __name__ == "__main__":
