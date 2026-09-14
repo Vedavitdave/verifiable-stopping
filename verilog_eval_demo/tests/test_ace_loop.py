@@ -65,7 +65,8 @@ def verify_timeout():
 
 
 TELEM = {"call_type": "t", "input_tokens": 10, "output_tokens": 20,
-         "total_duration_ns": 1, "eval_duration_ns": 1, "wall_latency_s": 0.01}
+         "total_duration_ns": 1, "eval_duration_ns": 1, "wall_latency_s": 0.01,
+         "done_reason": "stop"}
 
 
 class HarnessTestCase(unittest.TestCase):

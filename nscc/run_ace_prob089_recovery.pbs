@@ -1,0 +1,193 @@
+#!/bin/bash
+#PBS -N ace-prob089-recovery
+#PBS -P personal-dave0015
+#PBS -q normal
+#PBS -l select=1:ncpus=16:ngpus=1:mem=110gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+
+# Dedicated recovery run for ONE problem: Prob089_ece241_2014_q5a.
+#
+# D-37/D-44: Prob089 failed with `generation_failed: timed out` at 0 iterations in
+# ALL THREE arms of the D-31 calibration sweep -- a runaway generation (~36,700
+# tokens, confirmed against the ollama serve log in the D-38 audit) with no
+# num_predict cap, hitting the 300s client timeout in verilog_pipeline.ask_model()
+# before ever returning a candidate. verilog_pipeline.ask_model() now sends
+# num_predict=2048 by default (D-44) -- this run is what exercises that patch.
+#
+# This is NOT the calibration sweep rerun. It runs exactly one problem, under all
+# three frozen thresholds, so the recovered outcome can be folded into
+# docs/calibration_results.md as a footnote without disturbing the other 29
+# problems' already-analysed trajectories (D-33's ranking argument: Prob089 failed
+# identically in all three arms, so recovering it can change absolute solve counts
+# by at most one, never the relative ranking -- unless it does, in which case the
+# full sweep is rerun rather than patched in place; that check is step 4 of this
+# task, done after this job's output is read).
+#
+# Fixed, identical across all three thresholds (same as nscc/run_ace_calibration.pbs):
+#   model (qwen2.5-coder:7b) . base seed (0) . base temperature (0.0) .
+#   termination rule (saturation, N=5) . hard cap (20) . verifier (iverilog v12) .
+#   seed scheme v2 (source constant, unchanged) . duplicate/exhaustion policy (D-28).
+# The ONLY things that differ from the calibration sweep:
+#   (a) --problems Prob089_ece241_2014_q5a instead of --problems-from subset30.json
+#   (b) verilog_pipeline.ask_model() now caps num_predict (D-44) -- same code path
+#       every other problem in the sweep already ran under, just patched since.
+# Trajectory schema is v3 (done_reason now recorded); seed scheme is still v2.
+#
+# Each threshold writes to its own run directory under a NEW, timestamped
+# results/ace/prob089_recovery/ tree -- never results/ace/calibration/,
+# results/ace/repeatability/ or results/ace/warmstart/, so nothing already
+# collected can be overwritten or mixed with this recovery run. run_ace_loop.py
+# refuses to write into a directory that already exists (mkdir(exist_ok=False)).
+#
+# Waveform debugging remains deferred (D-21) and is not touched or exercised here.
+#
+# Compute nodes on ASPIRE 2A have NO internet. ollama and qwen2.5-coder:7b must
+# already be installed/pulled into $HOME from the login node before this job is
+# submitted; this script only starts the already-installed server.
+#
+# Submit from the repository root:
+#   qsub nscc/run_ace_prob089_recovery.pbs
+
+set -euo pipefail
+
+PROBLEM_ID="Prob089_ece241_2014_q5a"
+
+cd "$PBS_O_WORKDIR"
+echo "=== job start: $(date) ==="
+echo "host: $(hostname)"
+echo "workdir: $(pwd)"
+GIT_HEAD="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
+echo "git HEAD: $GIT_HEAD"
+git status --short 2>/dev/null | sed 's/^/git dirty: /' || true
+
+module load miniforge3/25.3.1
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate vlsi
+export PATH="$HOME/ollama/bin:$PATH"
+
+echo
+echo "=== nvidia-smi ==="
+nvidia-smi || echo "WARNING: nvidia-smi failed (no GPU visible?)"
+echo
+
+if ! command -v ollama >/dev/null 2>&1; then
+  echo "ERROR: ollama is not available at \$HOME/ollama/bin" >&2
+  echo "Install it on the LOGIN node first (compute nodes have no internet)." >&2
+  exit 1
+fi
+
+OLLAMA_LOG="$PBS_O_WORKDIR/ollama_serve_${PBS_JOBID:-local}.log"
+echo "=== starting ollama serve (log: $OLLAMA_LOG) ==="
+ollama serve > "$OLLAMA_LOG" 2>&1 &
+OLLAMA_PID=$!
+trap 'echo "=== stopping ollama (pid $OLLAMA_PID) ==="; kill "$OLLAMA_PID" 2>/dev/null || true' EXIT
+
+echo "waiting for ollama to answer on :11434 (up to ~2 min)..."
+for _ in $(seq 1 24); do
+  curl -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1 && break
+  sleep 5
+done
+curl -fsS http://127.0.0.1:11434/api/tags >/dev/null   # hard-fail the job if still not ready
+
+MODEL_NAME="qwen2.5-coder:7b"
+ollama list | grep -q "$MODEL_NAME" || {
+  echo "ERROR: $MODEL_NAME is not installed in the NSCC Ollama store." >&2
+  echo "Pull it on the LOGIN node first: ollama pull $MODEL_NAME" >&2
+  exit 1
+}
+echo "ollama ready (pid $OLLAMA_PID); $MODEL_NAME present"
+echo
+
+RUN_TAG="prob089_recovery_$(date +%Y%m%dT%H%M%S)_seed0"
+RUN_ROOT="results/ace/prob089_recovery/$RUN_TAG"
+echo "=== recovery run root: $RUN_ROOT ==="
+echo "=== confirming the patch is live (verilog_pipeline.MAX_OUTPUT_TOKENS) ==="
+python3 -c "import sys; sys.path.insert(0, 'verilog_eval_demo'); import verilog_pipeline as VP; print('MAX_OUTPUT_TOKENS =', VP.MAX_OUTPUT_TOKENS)"
+echo
+
+hms() { printf '%02d:%02d:%02d' $(($1/3600)) $((($1%3600)/60)) $(($1%60)); }
+SECONDS=0
+THRESHOLDS_RUN=()
+ELAPSED=()
+RC=()
+
+for THRESHOLD in 1 2 3; do
+  echo "=== recovery: $PROBLEM_ID, reset_after_no_improvement=$THRESHOLD ($(date)) ==="
+  t0=$SECONDS
+  set +e
+  python3 verilog_eval_demo/run_ace_loop.py \
+    --problems "$PROBLEM_ID" \
+    --seed 0 \
+    --temperature 0.0 \
+    --termination saturation \
+    --termination-n 5 \
+    --hard-cap 20 \
+    --reset-after-no-improvement "$THRESHOLD" \
+    --out-root "$RUN_ROOT/reset_after_${THRESHOLD}" \
+    --run-id run
+  rc=$?
+  set -e
+  elapsed=$((SECONDS - t0))
+  THRESHOLDS_RUN+=("$THRESHOLD")
+  ELAPSED+=("$elapsed")
+  RC+=("$rc")
+  echo "reset_after_${THRESHOLD} elapsed: ${elapsed}s (exit $rc)"
+
+  echo "--- resolved config (reset_after_${THRESHOLD}) ---"
+  cat "$RUN_ROOT/reset_after_${THRESHOLD}/run/config.json" 2>/dev/null || echo "(config.json not written -- run did not start)"
+
+  echo "--- $PROBLEM_ID outcome (reset_after_${THRESHOLD}) ---"
+  python3 - "$RUN_ROOT/reset_after_${THRESHOLD}/run/$PROBLEM_ID/trajectory.jsonl" <<'PYEOF'
+import json, sys
+path = sys.argv[1]
+try:
+    recs = [json.loads(l) for l in open(path) if l.strip()]
+except FileNotFoundError:
+    print(f"  (no trajectory file at {path})")
+    sys.exit(0)
+
+term = next((r for r in recs if r.get("record_type") == "termination"), None)
+iters = [r for r in recs if r.get("record_type") == "iteration"]
+
+calls = []
+for r in iters:
+    calls += [c for c in (r.get("generation_calls") or []) if c]
+    rc = r.get("reflection_call")
+    if rc:
+        calls.append(rc)
+if term and term.get("failed_generation"):
+    calls += [c for c in (term["failed_generation"].get("generation_calls") or []) if c]
+
+total_tokens = sum((c.get("input_tokens") or 0) + (c.get("output_tokens") or 0) for c in calls)
+
+if term is None:
+    print("  NO TERMINATION RECORD -- run did not complete for this problem")
+else:
+    print(f"  solved={term['solved']}  iterations_run={term['iterations_run']}  "
+          f"termination_reason={term['termination_reason']}")
+    print(f"  best_metric={term.get('best_metric')}")
+    print(f"  total_tokens={total_tokens}  generation/reflection calls={len(calls)}")
+
+for i, c in enumerate(calls):
+    print(f"  call {i}: call_type={c.get('call_type')}  done_reason={c.get('done_reason')}  "
+          f"output_tokens={c.get('output_tokens')}  wall_latency_s={c.get('wall_latency_s')}")
+PYEOF
+  echo
+done
+
+echo "=== per-threshold summary ==="
+printf '%-24s %11s %11s %6s\n' "threshold" "elapsed" "hh:mm:ss" "exit"
+overall=0
+for i in "${!THRESHOLDS_RUN[@]}"; do
+  e=${ELAPSED[$i]:-0}
+  printf '%-24s %10ds %11s %6s\n' "reset_after=${THRESHOLDS_RUN[$i]}" "$e" "$(hms "$e")" "${RC[$i]:-n/a}"
+  [ "${RC[$i]:-1}" -eq 0 ] || overall=1
+done
+echo
+
+echo "=== prob089 recovery complete: $RUN_ROOT ==="
+echo "=== job end: $(date); total ${SECONDS}s ($(hms "$SECONDS")); git HEAD was $GIT_HEAD ==="
+
+# Non-zero job exit if any threshold failed, but only after the summary prints.
+exit $overall

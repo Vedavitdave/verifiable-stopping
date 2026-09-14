@@ -3,8 +3,12 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-09-14 · **policy frozen** (D-33) · **`baseline-v1` BLOCKED (D-38)** · **cold-start hypothesis refuted (D-42)**
-**Trajectory schema v2 · seed scheme v2 · 224 tests passing · harness validated**
+**Updated:** 2026-09-15 · **policy frozen** (D-33) · **k=3 evaluation protocol adopted (D-43)** ·
+**generation cap applied, schema bumped to v3 (D-44)** · **`baseline-v1` NOT YET TAGGED** —
+Prob089 recovery run is prepared but not submitted (NSCC needs interactive auth this session
+does not have)
+**Trajectory schema v3 (telemetry-only bump from v2; sampling/seed scheme unchanged) · seed
+scheme v2 · 232 tests passing · harness validated**
 
 Waveform debugging is **deferred** (decision D-21) and is **out of scope** for this
 work. `waveform_window` stays registered-but-unimplemented; the Coordinator never
@@ -55,9 +59,11 @@ Everything is reused through one file, `ace/_reuse.py`; nothing was reimplemente
   retained/compressed/dropped and why), bounded to the model while full history stays
   on disk. A reflection enters as a *hypothesis* and is only promoted to *confirmed*
   by measured improvement.
-- **Schema frozen at v2** (`ace/schema.py`) — required/optional field sets for
+- **Schema frozen, now at v3** (`ace/schema.py`) — required/optional field sets for
   iteration records, terminal records, context, telemetry, decisions, generation
-  attempts and seed provenance, asserted in tests *and* against live records.
+  attempts and seed provenance, asserted in tests *and* against live records. v3
+  (D-44) added telemetry's `done_reason` only; sampling and seed scheme v2 are
+  unchanged, so v2 and v3 runs are still policy-comparable, unlike v1 vs v2.
 - **Seed scheme v2** (`ace/seeds.py`) — generation seeds derive from
   `base_seed | problem_id | role | stream | invocation_index | retry_index` via
   SHA-256, never from the iteration number. Counters are **per action**, so the first
@@ -76,31 +82,46 @@ verilog_eval_demo/ace/          __init__ _reuse metrics context actions reflecto
 verilog_eval_demo/              run_ace_loop.py  validate_live.py  smoke_replay.py
                                 make_subset.py  extract_features.py  code_delta_probe.py
                                 vcd_to_json.py  dumper.v  verilog_pipeline.py*
+                                analyze_repeatability.py
 verilog_eval_demo/tests/        test_ace_{metrics,context,coordinator,ladder,loop,
                                 exhaustion}.py  test_schema_contract.py
                                 test_terminal_record_consumers.py
                                 test_benchmark_integrity.py  benchmark_manifest.json
+                                test_repeatability_audit.py  test_verilog_pipeline.py (D-44, new)
 docs/                           ace_harness.md  feature_extraction.md
                                 code_delta_probe.md  waveform_rung_prototype.md
                                 progress_brief_2026-09-07.{md,pdf}  (supervisor brief)
-nscc/                           run_ace_calibration.pbs   (new; sweep only, no NSCC job submitted yet)
+                                calibration_results.md  reliability_audit_plan.md
+                                reliability_audit_results.md  prob089_diagnosis.md
+                                warmstart_test_plan.md  warmstart_test_results.md
+nscc/                           run_ace_calibration.pbs        (ran: job 18960026.pbs101, D-33)
+                                run_ace_repeatability.pbs       (ran: job 19929854.pbs101, D-38)
+                                run_ace_warmstart.pbs           (ran: job 20395296, D-42)
+                                run_ace_prob089_recovery.pbs    (new, D-44 -- NOT YET RUN, see below)
 verilog_eval_demo/              subset30.json            (stratified 30-problem calibration subset)
 ```
-`*` only to make `MODEL`/`OLLAMA_URL` env-overridable; defaults unchanged.
+`*` `verilog_pipeline.py` also gained the D-44 generation cap and `done_reason` telemetry this session.
 **Never modified:** `run_escalation_loop.py`, `verilog_eval_demo/problems/`.
 
 ## Tests and runs performed
 
-- **224 tests passing** — `python3 -m pytest verilog_eval_demo/tests/ -q` →
-  `224 passed, 9 subtests passed`. Includes sha256 integrity over all **312** official
-  `_test.sv`/`_ref.sv` files. (A bare `unittest discover` reports 206: it does not
-  collect the eight function-style tests in `test_extract_features.py`. pytest is the
+- **232 tests passing** — `python3 -m pytest verilog_eval_demo/tests/ -q` →
+  `232 passed, 9 subtests passed`. Includes sha256 integrity over all **312** official
+  `_test.sv`/`_ref.sv` files, and (new, D-44) `test_verilog_pipeline.py`: the
+  `num_predict` cap is on the wire for every `call_type`, `done_reason` is recorded
+  and survives a server that omits it, and a captured telemetry dict satisfies the
+  (now v3) `TELEMETRY` contract. (A bare `unittest discover` reports fewer: it does
+  not collect the function-style tests in `test_extract_features.py`. pytest is the
   project runner and is authoritative.)
 - **Offline smoke test** — real iverilog v12, real testbench, replayed candidates.
-- **Three live validations** on Qwen2.5-Coder-7B via Ollama. Latest
-  (`--hard-cap 12`): all 21 checks per problem, the frozen **schema v2** contract
+- **Three live validations** on Qwen2.5-Coder-7B via Ollama (schema v2, pre-D-44).
+  Latest (`--hard-cap 12`): all 21 checks per problem, the frozen schema contract
   verified against live records.
 - Legacy corpus re-extracts to **exactly 6,313 rows** — no regression.
+- **NSCC runs (real model, real verifier):** calibration sweep (D-33, job
+  `18960026.pbs101`), reliability audit (D-38, job `19929854.pbs101`), warm-start
+  test (D-42, job `20395296`) — all under schema v2. No run has yet executed under
+  the v3/D-44 generation cap; the Prob089 recovery job below is the first.
 
 ## Measured results
 
@@ -206,21 +227,52 @@ the measured floor, and that is measured. One thing worth keeping: the instabili
 not diffuse** — 25 of 30 problems are perfectly stable and the same 5 flip — which is why a
 per-problem repeat protocol can absorb it.
 
-## Two findings the sweep surfaced (both open)
+## Findings the sweep surfaced
 
-1. **Inference is not bit-deterministic at temperature 0 (D-34) — now QUANTIFIED.** 10% pre-policy
-   first-candidate disagreement (3/30), 17% unstable solve outcomes (5/30), solve-count spread ±1 over
-   three runs. The seed scheme is correct; the variation is in the inference stack. Claims of exact
-   reproducibility remain withdrawn and are not supported by any evidence we have.
-2. **Prob089 is lost to a generation timeout, not the policy (D-35).** **Diagnosed, not patched** —
-   `docs/prob089_diagnosis.md`. The single timeout is `verilog_pipeline.py:56`
-   (`urlopen(..., timeout=300)`); the request never returned, so it is not a parser failure and not a
-   server crash (later problems ran fine on the same server). The slowest of 926 successful calls in
-   the sweep was 10.46 s, and no `num_predict` cap is sent, so the evidence points to runaway
-   generation hitting the client timeout — which also explains why it recurs identically at
-   temperature 0. Smallest safe repair: cap `num_predict` at 2048 (52% above the largest completion
-   ever observed, so no successful call changes) and record `done_reason` in telemetry. Requires
-   rerunning **Prob089 only, across all three arms** — not the full sweep.
+1. **Inference is not bit-deterministic at temperature 0 (D-34) — QUANTIFIED, mechanism investigation
+   CLOSED (D-42).** 10% pre-policy first-candidate disagreement (3/30), 17% unstable solve outcomes
+   (5/30), solve-count spread ±1 over four runs. The seed scheme is correct; the variation is in the
+   inference stack, outside this project's control, and two jobs (D-39 cold-start hypothesis, D-42
+   refutation) failed to move it. Claims of exact reproducibility remain withdrawn.
+2. **Prob089 was lost to a generation timeout, not the policy (D-35/D-37) — REPAIRED (D-44).**
+   `verilog_pipeline.ask_model()` now sends `num_predict=2048` on every call and records
+   `done_reason` in telemetry (trajectory schema bumped to **v3** for the new field only — sampling
+   and seed scheme v2 are unchanged, so v2 and v3 runs remain policy-comparable). The patch is
+   applied and unit-tested (`test_verilog_pipeline.py`); it has **not yet been exercised against the
+   live model** — that is the Prob089 recovery run below.
+
+## Evaluation protocol (D-43) — ADOPTED
+
+**Every future reported method comparison uses k = 3 repeated runs per arm.** Same held-out tasks,
+three matched base seeds, same model/verifier/budgets/server-start protocol across every arm. Report:
+aggregate solve rate, total tokens ÷ total solves (pooled), variation across repeats, and paired
+problem-level outcomes. **No comparison may claim a win from a single run per arm.** This is an
+evaluation rule, not a change to the frozen stopping policy (D-33 stands: threshold 2, saturation N=5,
+hard cap 20). Full reasoning, including why k=3 rather than a larger or smaller number: D-43.
+
+## Prob089 recovery — SCRIPT READY, **NOT YET RUN**
+
+`nscc/run_ace_prob089_recovery.pbs` runs `Prob089_ece241_2014_q5a` only, under thresholds 1/2/3, with
+the D-44 generation cap now live, into a new `results/ace/prob089_recovery/<RUN_TAG>/reset_after_<k>/`
+tree that cannot collide with `results/ace/{calibration,repeatability,warmup_test}/`. It logs git HEAD,
+the resolved config, and — per problem, per threshold — solved/iterations/termination reason, total
+tokens, and every generation/reflection call's `done_reason` and `output_tokens`, directly in job
+stdout as well as in the trajectory files.
+
+**Blocker: this session could not submit it.** `aspire2antu.nscc.sg` only offers
+`gssapi-keyex, gssapi-with-mic, password` authentication (confirmed by a direct SSH attempt); this is
+a non-interactive tool session with no password/OTP prompt available and no cached control-master
+socket. **Run manually:**
+```
+qsub nscc/run_ace_prob089_recovery.pbs
+```
+from an authenticated NSCC login-node shell, from the repo root (this session's HEAD, once pushed).
+
+## `baseline-v1` — NOT TAGGED
+
+Blocked on the Prob089 recovery run above: whether Prob089 now reaches verification, and whether its
+recovered outcome changes the threshold-1/2/3 ranking, are both unknown until that job's output is
+read. Do not tag until then (see "Exact recommended next step").
 
 ## Other decisions requiring user input
 
@@ -229,20 +281,19 @@ per-problem repeat protocol can absorb it.
 
 ## Exact recommended next step
 
-**Choose k — the number of repeats per arm that every future comparison must use — and write it into
-the evaluation protocol.** This is the only thing still standing between the project and corpus
-collection. The floor it must absorb is measured: solve-count spread ±1 over four runs, 5 of 30
-problems unstable, up to 5 discordant pairs between identical policies.
+1. **Run `nscc/run_ace_prob089_recovery.pbs`** from an authenticated NSCC shell (this session could
+   not — see above).
+2. **Read its output** and confirm: does Prob089 now produce a bounded candidate and reach
+   verification? Does its recovered outcome change which of thresholds 1/2/3 solves the most /
+   cheapest, or do 2 and 3 still tie as in D-33?
+   - If the ranking is unchanged: footnote `docs/calibration_results.md` with the recovered per-arm
+     outcome, then tag `baseline-v1` (annotated, meaning: threshold 2, bounded generation, known
+     inference variation, k=3 evaluation protocol) and push it.
+   - If the ranking changes: **do not tag.** Report the conflict; the D-33 sweep would need rerunning
+     in full under the v3/D-44 cap, which is a bigger step than this task authorises.
+3. **Begin main trajectory collection** under the frozen, capped baseline once `baseline-v1` is
+   tagged. Collection needs a fixed policy producing a corpus, not run-to-run determinism — the D-43
+   protocol governs the *evaluation* that follows collection, not collection itself.
 
-Then, in order:
-
-1. **Fix Prob089** (`num_predict = 2048`, D-37 — confirmed by the audit's server log) and rerun
-   Prob089 only, across all three arms.
-2. **Begin trajectory collection** under the frozen baseline. Collection needs a fixed policy
-   producing a corpus, not run-to-run determinism; the protocol above covers the evaluation that
-   follows it.
-3. **Tag `baseline-v1`** once the protocol is written down and Prob089 is repaired — the tag then
-   means "frozen, and we know how much it varies", which is what it should have meant all along.
-
-Harness status otherwise unchanged: schema v2 contract holds against live records, every seed
-re-derives from its provenance, **224 tests pass**.
+Harness status otherwise unchanged: the (now v3) schema contract holds against live records, every
+seed re-derives from its provenance, **232 tests pass**.

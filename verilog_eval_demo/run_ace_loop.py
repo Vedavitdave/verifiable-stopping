@@ -56,11 +56,11 @@ from ace.coordinator import (                          # noqa: E402
 )
 from ace.metrics import metric_from_verify          # noqa: E402
 from ace.reflector import reflect                   # noqa: E402
+from ace.schema import VERSION as TRAJECTORY_SCHEMA_VERSION  # noqa: E402
 from ace.seeds import SEED_SCHEME_VERSION, SeedBook  # noqa: E402
 
 PROB_DIR = HERE / "problems"
 DEFAULT_OUT_ROOT = HERE.parent / "results" / "ace"
-TRAJECTORY_SCHEMA_VERSION = 2
 
 
 def new_run_id() -> str:

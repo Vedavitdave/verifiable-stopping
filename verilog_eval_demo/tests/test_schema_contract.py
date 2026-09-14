@@ -1,4 +1,4 @@
-"""The frozen trajectory schema, version 1.
+"""The frozen trajectory schema, version 3.
 
 These tests are the contract. The reward model's training set will be built from
 trajectories written against them, so a silent field change would split the corpus
@@ -24,10 +24,12 @@ from tests.test_ace_loop import (                  # noqa: E402
 
 
 class VersionPinTest(unittest.TestCase):
-    def test_version_is_pinned_at_two(self):
-        """v2 == seed scheme v2. Bumped deliberately from v1, which used
-        iteration-derived seeds; the two must never be compared for performance."""
-        self.assertEqual(schema.VERSION, 2)
+    def test_version_is_pinned_at_three(self):
+        """v3 adds telemetry's `done_reason` (D-43, the num_predict cap) and is
+        otherwise identical to v2: same sampling, same seed scheme. Unlike v1->v2,
+        a v2 and a v3 run ARE policy-comparable -- this bump is telemetry-only, so
+        seed scheme v2 is deliberately NOT bumped alongside it."""
+        self.assertEqual(schema.VERSION, 3)
         self.assertEqual(loop.TRAJECTORY_SCHEMA_VERSION, schema.VERSION)
         from ace.seeds import SEED_SCHEME_VERSION
         self.assertEqual(SEED_SCHEME_VERSION, 2)

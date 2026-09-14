@@ -27,6 +27,21 @@ MODEL = os.environ.get("URECA_MODEL", "qwen2.5-coder:7b")
 IVERILOG = ["iverilog", "-Wall", "-Winfloop", "-Wno-timescale", "-g2012", "-s", "tb"]
 OLLAMA_URL = os.environ.get("URECA_OLLAMA_URL", "http://localhost:11434/api/generate")
 
+# Generation length cap for every normal model call (generation and reflection alike).
+# See docs/prob089_diagnosis.md and decision D-37/D-43: with no num_predict set,
+# generation is bounded only by the model's context window, and Prob089 hit a
+# reproducible runaway completion (~36,700 tokens) that ran out the 300s client
+# timeout below instead of the model choosing to stop. Across every call that ever
+# succeeded in the calibration + repeatability sweeps (926 + more), the largest
+# completion observed was 1,349 output tokens; 2048 sits 52% above that, so no call
+# that would have succeeded is altered, while a runaway is now truncated in seconds
+# rather than minutes. This is a stop-length cap, not a quality change: at fixed
+# temperature and seed, the emitted tokens up to the cap are identical to what an
+# uncapped call would have emitted -- capped generation either matches the eventual
+# real output (if it was going to stop before 2048 anyway) or truncates a runaway
+# into a compile failure, which the repair ladder already treats as first-class.
+MAX_OUTPUT_TOKENS = 2048
+
 
 def ask_model(
     prompt: str,
@@ -35,17 +50,27 @@ def ask_model(
     model: str = MODEL,
     seed: Optional[int] = None,
     call_type: str = "generate",
+    num_predict: Optional[int] = MAX_OUTPUT_TOKENS,
 ) -> tuple[str, dict]:
     """Call Ollama's /api/generate. Returns (response_text, telemetry).
 
+    `num_predict` caps generation length (default MAX_OUTPUT_TOKENS, applied to
+    every caller -- ACE harness, Reflexion loop and legacy escalation loop alike,
+    since all three share this one function). Pass None only to disable the cap
+    for a diagnostic/one-off call outside the normal loop; no caller in this repo
+    does that.
+
     telemetry carries the real values Ollama reports -- never estimated:
       call_type, input_tokens (prompt_eval_count), output_tokens (eval_count),
-      total_duration_ns, eval_duration_ns, and wall_latency_s measured locally
-      around the request.
+      total_duration_ns, eval_duration_ns, wall_latency_s measured locally around
+      the request, and done_reason (why generation stopped -- "stop" for a normal
+      end-of-sequence, "length" if the num_predict cap was hit).
     """
     options = {"temperature": temperature}
     if seed is not None:
         options["seed"] = seed
+    if num_predict is not None:
+        options["num_predict"] = num_predict
     payload = json.dumps({
         "model": model, "prompt": prompt, "stream": False, "options": options,
     }).encode()
@@ -63,6 +88,7 @@ def ask_model(
         "total_duration_ns": data.get("total_duration"),
         "eval_duration_ns": data.get("eval_duration"),
         "wall_latency_s": round(wall, 4),
+        "done_reason": data.get("done_reason"),
     }
     return data.get("response", ""), telemetry
 

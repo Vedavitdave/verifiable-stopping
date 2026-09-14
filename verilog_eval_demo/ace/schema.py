@@ -6,6 +6,12 @@ VERSION HISTORY
                     the provenance fields needed to reproduce any call. Bumped
                     deliberately rather than changed silently -- v1 and v2 runs use
                     different sampling and MUST NOT be compared for performance.
+    v3  2026-09-15  telemetry gained `done_reason` (D-43: every generation call now
+                    carries a num_predict cap, so `done_reason` distinguishes a normal
+                    stop from a truncation). Sampling, prompts, actions, thresholds and
+                    seed scheme are UNCHANGED from v2 -- this is a telemetry-only bump,
+                    unlike v1->v2. A v2 run and a v3 run remain policy-comparable; they
+                    differ only in whether `done_reason` is present on each call.
 
 
 These field sets are a CONTRACT. The reward model's training set will be built from
@@ -24,7 +30,7 @@ the terminal event under `failed_generation`, never as an iteration.
 """
 from __future__ import annotations
 
-VERSION = 2
+VERSION = 3
 
 RECORD_TYPE_ITERATION = "iteration"
 RECORD_TYPE_TERMINATION = "termination"
@@ -87,9 +93,14 @@ CONTEXT_REQUIRED = frozenset({
 CONTEXT_OPTIONAL = frozenset()
 
 # Every model call, whatever made it. Values come from Ollama, never estimated.
+# done_reason (v3): "stop" is a normal end-of-sequence; "length" means the
+# num_predict cap (MAX_OUTPUT_TOKENS in verilog_pipeline.ask_model) was hit --
+# i.e. this call would otherwise have kept generating. Always present as a key
+# (ask_model always reads it via .get), so it is REQUIRED, not OPTIONAL, even
+# though its value can be None if a server ever omits the field.
 TELEMETRY_REQUIRED = frozenset({
     "call_type", "input_tokens", "output_tokens",
-    "total_duration_ns", "eval_duration_ns", "wall_latency_s",
+    "total_duration_ns", "eval_duration_ns", "wall_latency_s", "done_reason",
 })
 TELEMETRY_OPTIONAL = frozenset()
 

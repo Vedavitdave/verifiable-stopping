@@ -483,3 +483,84 @@ four runs and the same 5 flip; the same 3 first candidates vary every time. That
 repeat protocol can absorb it.
 Evidence: `docs/warmstart_test_results.md`.
 
+## Evaluation protocol
+
+**D-43 — Every future reported method comparison uses k = 3 repeated runs per arm.** 2026-09-15
+`Every future reported method comparison uses k = 3 repeated runs per arm.`
+This is an **evaluation rule**, not a change to the frozen baseline stopping policy (D-33: threshold
+2, saturation N=5, hard cap 20 all stand unchanged).
+
+Each arm in a comparison must use: the same held-out tasks, **three matched base seeds** (not three
+arbitrary seeds chosen per arm), the same model, the same verifier, the same token/candidate budgets,
+and the same server-start protocol (D-42 found no warm-up effect, so this is about running the same
+startup sequence, not compensating for one). A report must give: aggregate solve rate across the k
+repeats, total tokens divided by total solves (pooled, not averaged-of-ratios), the variation across
+repeats (solve-count spread and which problems were unstable, in the shape of D-38's table), and
+paired **problem-level** outcomes between arms, not just the aggregate counts. **No comparison may
+claim a win from a single run per arm.**
+
+*Why k = 3, not 2 or 5:* D-38 measured the noise floor directly — repeating the identical frozen
+condition (4 total observations, D-38 + D-42) produced a solve-count spread of ±1 (16/17/17/16) with
+4-5 discordant problems between *any two* of those identical runs, against 4 discordant problems
+between the *most different* calibration thresholds (1 vs 2). One run per arm cannot separate a policy
+effect from this floor at all: D-38 showed the calibration sweep's own signal (4 discordant pairs)
+sits inside the range produced by rerunning nothing (1-5 discordant pairs). k = 3 does not make the
+floor disappear, but it triples the paired evidence per arm and lets solve-count spread be reported
+as data rather than discovered by accident, which is what actually happened here. k is deliberately
+small: this is a hand-frozen baseline evaluation protocol, not a well-powered statistical study, and
+the limitations section of every comparison must say so.
+*Why not chase the floor to zero first:* D-42 closed the mechanism investigation — two jobs
+characterised the disagreement rate without moving it, and its cause is inside the inference stack,
+outside this project's control and outside its contribution. k absorbs a floor that further
+investigation is not expected to shrink.
+*Consequence:* the D-33 calibration sweep and the D-38/D-42 reliability audit — every one-run and
+two-run comparison so far — remain correctly read as **not meeting this bar**. That reading was
+already stated honestly in `docs/calibration_results.md` and `docs/reliability_audit_results.md`
+(McNemar p-values, "suggestive not significant", "does not overturn D-33") and does not change; D-43
+formalises the rule those documents were already following, and binds every comparison *from here on*,
+in particular the eventual reward-model-vs-baseline comparison this whole project is building toward.
+*Overturned by:* a materially different noise floor being measured later (a different model, a
+different subset, or a fix to the inference-stack cause D-42 left uninvestigated) — then k is
+reconsidered against the new floor, not kept by default.
+
+## Runaway generation
+
+**D-44 — `num_predict = 2048` applied centrally to every normal generation call; trajectory schema bumped to v3 for `done_reason`.** 2026-09-15
+D-37 diagnosed Prob089 as runaway generation (~36,700 tokens, confirmed by the D-38 audit's server log
+against a largest legitimate completion of 1,258-1,349 tokens across 926+ successful calls) hitting the
+300s client timeout in `verilog_pipeline.py`'s `ask_model()` because no `num_predict` was ever sent.
+The repair lands in `ask_model()` itself — the one function every caller shares (ACE harness, Reflexion
+loop, and the frozen legacy escalation loop, should it ever be rerun) — not as a Prob089 special case:
+`options["num_predict"]` defaults to `MAX_OUTPUT_TOKENS = 2048`, overridable to `None` only for a
+one-off diagnostic call outside the normal loop (no caller in this repo does that).
+*Why 2048 is safe:* it is a stop-**length**, not a quality change — at fixed temperature and seed the
+emitted tokens up to the cap are identical to what an uncapped call would emit. The largest completion
+that ever succeeded across every calibration and repeatability run was 1,349 output tokens; 2048 sits
+52% above it, so no call that would have succeeded is altered. A runaway is now truncated into a
+compile failure in seconds instead of exhausting the 300s timeout in minutes, and a compile failure is
+already a first-class outcome the repair ladder handles.
+*Telemetry:* `ask_model()`'s return dict gains `done_reason` (Ollama's stop reason — `"stop"` for a
+normal end-of-sequence, `"length"` if the cap was hit), read via `.get()` so a server that omits it
+yields `None` rather than a crash. `output_tokens` (generated-token count) was already recorded; no
+change needed there.
+*Schema:* `done_reason` is always present as a *key* (never conditionally omitted), so it is added to
+`TELEMETRY_REQUIRED`, which changes the frozen v2 contract — per the schema file's own rule, this
+requires a version bump. Bumped to **v3**, deliberately narrower than the v1->v2 bump: v3 changes
+telemetry only — sampling, prompts, actions, thresholds and seed scheme v2 are all unchanged, so
+**a v2 run and a v3 run remain policy-comparable**, unlike v1 vs v2. `run_ace_loop.TRAJECTORY_SCHEMA_VERSION`
+is now imported from `ace.schema.VERSION` instead of being hand-duplicated, closing a small
+drift risk the two constants had carried since D-25.
+*Already-collected data:* the D-31 calibration, D-36/D-38 repeatability and D-40/D-42 warm-start runs
+stay stamped v2 and are not retroactively edited or reinterpreted; they are audit artefacts, not corpus
+data, and the fields they lack (`done_reason`) are optional-by-absence in the sense that no consumer of
+those trajectories reads it.
+*Rejected alternatives (from D-37, unchanged):* retry on timeout (identical seed reissues an identical
+hang), raising or lowering the timeout alone (loses the problem or wastes wall-clock either way),
+special-casing Prob089's problem id (hides a general failure mode).
+*Scope:* prompts, actions, the duplicate/exhaustion policy, the ladder thresholds, the verifier and the
+seed scheme are all untouched. Only `ask_model()`'s options and telemetry, and the schema version that
+telemetry addition forces, changed.
+Tests: `verilog_eval_demo/tests/test_verilog_pipeline.py` (new) proves the cap is on the wire for every
+`call_type`, that `done_reason` is recorded and survives a server that omits it, and that a captured
+telemetry dict satisfies the (now v3) `TELEMETRY` contract.
+
