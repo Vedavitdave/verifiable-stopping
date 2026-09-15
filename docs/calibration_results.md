@@ -56,6 +56,14 @@ trajectories are not identical (they diverge on 7 of 30 problems), so this is a 
 outcome rather than two names for one policy. Threshold 1's deficit of two problems is **suggestive,
 not significant**: four discordant pairs cannot separate the arms.
 
+**Stated carefully, for any future citation of this result:** thresholds 2 and 3 achieved more
+verified solves than threshold 1 in this calibration, but the difference was not statistically
+significant and sits within the measured run-to-run variation (see `docs/reliability_audit_results.md`:
+repeating the identical frozen condition alone produced 4–5 discordant problems, the same size as the
+1-vs-2 gap here). Thresholds 2 or 3 must **not** be described as having "beaten" threshold 1 — the
+data supports "tied with each other, and not distinguishable from 1 at this sample size," nothing
+stronger.
+
 ## 3. The cost advantage does not survive an outlier check
 
 Threshold 3 appears 16% cheaper per solve. That advantage rests on a single run: under threshold 2,
@@ -110,6 +118,48 @@ three arms** — the model never returned a first candidate. This is a harness/s
 stopping decision. It is identical across arms so it does not affect the comparison, but it is one
 problem in thirty being discarded before the loop starts.
 
+## 7. Prob089 recovery — LOCAL machine, not NSCC (2026-09-15)
+
+D-37/D-44 diagnosed Prob089 as a runaway generation with no length cap, hitting the 300s client
+timeout before returning anything (§6 above). `verilog_pipeline.ask_model()` now caps every call at
+`num_predict=2048` and records `done_reason`. **NSCC was unavailable** when this was checked, so the
+recovery ran on a **local machine** (laptop Ollama) instead of the originally-planned NSCC job,
+using the same configured model name (`qwen2.5-coder:7b`), seed, temperature, and code path, on the
+same problem and thresholds.
+
+| threshold | solved | termination | iterations | tokens | calls | done_reason | largest single completion |
+|---|---|---|---|---|---|---|---|
+| 1 | No | `saturated(5≥5)` | 12 | 43,796 | 36 | all `stop` | 864 tokens |
+| 2 | No | `saturated(5≥5)` | 9 | 27,824 | 22 | all `stop` | 977 tokens |
+| 3 | No | `saturated(5≥5)` | 9 | 29,003 | 23 | all `stop` | 977 tokens |
+
+**What this confirms:** every one of the 81 calls across the three thresholds finished on its own
+(`done_reason: "stop"`), none within reach of the 2048-token cap, and each run reached the verifier
+repeatedly (`best_metric.tier_name = "FUNCTIONAL"`, i.e. iverilog compiled it and vvp compared it
+against the reference — concrete mismatch counts of 209/436, 208/436, 208/436). Before the fix this
+problem produced zero iterations and zero verifier contact in all three arms. With the cap-enabled
+code path, Prob089 completed normally and reached the verifier in all three recovery runs; no new
+runaway occurred. The cap's request-level enforcement is covered by the D-44 unit tests, but this
+recovery did not observe the cap binding because every call ended naturally with
+`done_reason='stop'` below 2,048 generated tokens.
+
+**What this does NOT change:** Prob089 was **not solved** under any of the three thresholds, so it
+cannot move any threshold's solve count — it was 0 wins before (never attempted) and 0 wins now
+(attempted, failed). The frozen ranking (2 and 3 tie at 17/30, both ahead of 1's 15/30, not
+statistically distinguishable per §2) is unchanged.
+
+**Scope of this evidence, stated plainly:**
+- It shows Prob089 completing normally and reaching the verifier under the cap-enabled code path,
+  with no new runaway — it does not demonstrate the cap's own enforcement (truncation), since no
+  call needed it; that request-level behaviour is covered separately by the D-44 unit tests.
+- It supports "Prob089 does not overturn the solve ranking" — solve counts are unaffected because it
+  stayed unsolved.
+- It is **not** an official NSCC A100 token-cost measurement, and its token counts are **not**
+  merged into the totals in §1/§3/§4 above. Those NSCC totals still exclude Prob089 exactly as
+  measured on 2026-09-12; this local run is reported separately, on its own line, on purpose.
+
+Trajectories: `results/ace/prob089_recovery/prob089_recovery_local_20260915T122037_seed0/reset_after_{1,2,3}/run/`.
+
 ## Implications
 
 1. **Freeze `reset_after_no_improvement = 2`** (see D-33). The sweep found no evidence to change it:
@@ -118,8 +168,8 @@ problem in thirty being discarded before the loop starts.
    and say why"). This is now a *measured* default rather than an inherited one, which is the whole
    point of running it.
 2. **The controller is now frozen** and trajectory collection can begin.
-3. **Fix the Prob089 generation timeout** before the main collection run — a retry or a longer
-   timeout on first generation recovers a problem currently thrown away.
+3. **Prob089's generation timeout is fixed and confirmed (§7).** Recovered locally (NSCC was down);
+   it remains unsolved under all three thresholds, so the frozen ranking above is unaffected.
 4. **Characterise the temperature-0 nondeterminism** before making any claim that depends on exact
    run-to-run reproducibility.
 

@@ -1,7 +1,8 @@
 # Prob089 — diagnosis of the `generation_failed` timeout
 
-**Status: diagnosed, NOT patched.** This document states what the evidence supports and what the
-smallest safe repair would be. No code has been changed.
+**Status: diagnosed, PATCHED (D-44), and CONFIRMED against the live model (2026-09-15, local
+recovery run — see "Recovery confirmed" at the end of this document).** The sections below record
+the original diagnosis as written before the patch; nothing in them has been edited after the fact.
 
 ## The observation
 
@@ -140,3 +141,33 @@ measures. Sequencing follows from that:
 
 If the amended counts ever *would* change the ranking, the sweep gets rerun in full rather than
 patched in place. That is not the expected case, and it must be checked rather than assumed.
+
+## Recovery confirmed (local run, 2026-09-15)
+
+The cap (D-44) was applied, and Prob089 was rerun on all three thresholds. **NSCC was unavailable**
+at the time, so this ran on a local machine (laptop Ollama) instead of the originally-planned NSCC
+job, using the same configured model name (`qwen2.5-coder:7b`), seed, temperature, and code path —
+same problem, same thresholds.
+
+**Confirmed:** every one of 81 model calls across the three thresholds returned `done_reason: "stop"`
+(a normal, self-chosen end of generation), the largest single completion was 977 tokens — well under
+the 2048 cap — and each threshold's run reached the external verifier repeatedly (iverilog compiled
+the candidate and `vvp` compared it against the reference, giving concrete mismatch counts). Before
+the patch this problem produced zero iterations and never reached the verifier once, in any arm.
+With the cap-enabled code path, Prob089 completed normally and reached the verifier in all three
+recovery runs; no new runaway occurred. The cap's request-level enforcement is covered by the D-44
+unit tests, but this recovery did not observe the cap binding because every call ended naturally
+with `done_reason='stop'` below 2,048 generated tokens.
+
+**Not confirmed by this evidence:** the model still did not solve Prob089 under any threshold
+(threshold 1: 12 iterations, `saturated`; thresholds 2 and 3: 9 iterations each, `saturated`). The
+fix repairs the *infrastructure failure* (never getting a candidate); it does not make the model
+better at this particular FSM problem. Because it stayed unsolved everywhere, its recovery cannot
+change which threshold has the most solves — D-33's frozen ranking is unaffected. Full numbers:
+`docs/calibration_results.md` §7.
+
+**On the local-vs-NSCC substitution:** this run shows Prob089 completing normally and reaching the
+verifier under the cap-enabled code path (see above) and supports "Prob089 does not overturn the
+solve ranking." It is **not** a substitute for an official
+NSCC A100 measurement, and its token counts are reported on their own, not folded into the NSCC
+calibration totals.

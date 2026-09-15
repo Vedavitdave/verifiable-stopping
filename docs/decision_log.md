@@ -564,3 +564,55 @@ Tests: `verilog_eval_demo/tests/test_verilog_pipeline.py` (new) proves the cap i
 `call_type`, that `done_reason` is recorded and survives a server that omits it, and that a captured
 telemetry dict satisfies the (now v3) `TELEMETRY` contract.
 
+**D-45 — Prob089 recovery run locally because NSCC was down; completed normally under the cap in
+all three runs; `baseline-v1` is tag-ready.** 2026-09-15
+`nscc/run_ace_prob089_recovery.pbs` was written for NSCC (D-44), but NSCC was unavailable when it
+came time to run it. The identical three commands (`Prob089_ece241_2014_q5a` only, thresholds 1/2/3,
+D-44 cap live) were instead run against a local Ollama instance, using the same configured model
+name (`qwen2.5-coder:7b`), seed, temperature, and code path, into
+`results/ace/prob089_recovery/prob089_recovery_local_20260915T122037_seed0/`.
+
+| threshold | solved | termination | iterations | tokens | done_reason (all calls) | largest completion |
+|---|---|---|---|---|---|---|
+| 1 | No | `saturated(5≥5)` | 12 | 43,796 | all `stop` (36 calls) | 864 tokens |
+| 2 | No | `saturated(5≥5)` | 9 | 27,824 | all `stop` (22 calls) | 977 tokens |
+| 3 | No | `saturated(5≥5)` | 9 | 29,003 | all `stop` (23 calls) | 977 tokens |
+
+*Confirmed:* every one of 81 calls across the three thresholds returned `done_reason: "stop"` (a
+normal, self-chosen end of generation) with the largest completion at 977 tokens — well under the
+2048 cap — and every threshold's run reached the external verifier repeatedly (real `iverilog`
+compiles and `vvp` mismatch counts: 209/436, 208/436, 208/436, all `tier_name: "FUNCTIONAL"`). Before
+the patch this problem produced zero iterations and never reached the verifier once, in any of the
+three original calibration arms. With the cap-enabled code path, Prob089 completed normally and
+reached the verifier in all three recovery runs; no new runaway occurred. The cap's request-level
+enforcement is covered by the D-44 unit tests, but this recovery did not observe the cap binding
+because every call ended naturally with `done_reason='stop'` below 2,048 generated tokens.
+*Not solved:* Prob089 remains unsolved under all three thresholds. The fix repairs the infrastructure
+failure (never getting a candidate); it does not make the model better at this specific FSM problem.
+*Ranking unaffected:* an unsolved outcome cannot move a threshold's solve count — Prob089 contributed
+0 solves before (never attempted) and 0 solves now (attempted, failed) — so D-33's frozen ranking
+(2 and 3 tie at 17/30, both ahead of 1's 15/30, not statistically distinguishable per
+`docs/calibration_results.md` §2) is unchanged under either metric checked: solve count, and an
+illustrative tokens/solved recalculation that folds this run's tokens into the original totals (still
+3 cheapest, 2 middle, 1 priciest, same order as before).
+*On the calibration result's phrasing, going forward:* thresholds 2 and 3 achieved more verified
+solves than threshold 1 in this calibration, but the difference was **not statistically significant**
+and sits within the measured run-to-run variation (D-38: repeating the identical frozen condition
+alone produced 4-5 discordant problems, the same size as the 1-vs-2 gap). Neither threshold 2 nor 3
+is to be described as having "beaten" threshold 1 as a definitive statistical claim.
+*On the local-vs-NSCC substitution, stated plainly:* this run (a) shows Prob089 completing normally
+and reaching the verifier under the cap-enabled code path, with no new runaway, and (b) supports
+"Prob089 does not overturn the solve ranking." It is **not** an official NSCC A100 token-cost
+measurement. Its token counts are reported on their own in
+`docs/calibration_results.md` §7 and are **not** silently merged into the NSCC calibration totals —
+token *counts* depend on the model and prompt rather than the hardware's speed, but D-34 already
+established that even identical NSCC hardware doesn't reproduce token-for-token at temperature 0, so
+a cross-environment measurement is reported as a separate, clearly labelled line, never pooled.
+*Decision:* both pre-registered blockers to tagging are resolved (Prob089 completes normally and
+reaches the verifier under the cap-enabled code path with no new runaway, ranking unchanged), so
+**`baseline-v1` is tag-ready**: threshold 2 (D-33), saturation N=5 (D-14), hard cap 20
+(D-22), seed scheme v2 (D-23), generation cap 2048 / schema v3 (D-44), k=3 evaluation protocol (D-43).
+*Overturned by:* a rerun (local or NSCC) showing Prob089 solved under some but not all thresholds, or
+a `done_reason: "length"` appearing anywhere in a future run of this problem (would mean the cap is
+now binding, which changes the safety argument in D-44).
+

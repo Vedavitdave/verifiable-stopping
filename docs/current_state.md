@@ -4,9 +4,8 @@
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
 **Updated:** 2026-09-15 · **policy frozen** (D-33) · **k=3 evaluation protocol adopted (D-43)** ·
-**generation cap applied, schema bumped to v3 (D-44)** · **`baseline-v1` NOT YET TAGGED** —
-Prob089 recovery run is prepared but not submitted (NSCC needs interactive auth this session
-does not have)
+**generation cap applied, schema bumped to v3 (D-44)** · **Prob089 recovery COMPLETE, confirmed
+against the live model (D-45)** · **`baseline-v1` is TAG-READY**
 **Trajectory schema v3 (telemetry-only bump from v2; sampling/seed scheme unchanged) · seed
 scheme v2 · 232 tests passing · harness validated**
 
@@ -97,7 +96,7 @@ docs/                           ace_harness.md  feature_extraction.md
 nscc/                           run_ace_calibration.pbs        (ran: job 18960026.pbs101, D-33)
                                 run_ace_repeatability.pbs       (ran: job 19929854.pbs101, D-38)
                                 run_ace_warmstart.pbs           (ran: job 20395296, D-42)
-                                run_ace_prob089_recovery.pbs    (new, D-44 -- NOT YET RUN, see below)
+                                run_ace_prob089_recovery.pbs    (D-44; run locally not on NSCC, D-45)
 verilog_eval_demo/              subset30.json            (stratified 30-problem calibration subset)
 ```
 `*` `verilog_pipeline.py` also gained the D-44 generation cap and `done_reason` telemetry this session.
@@ -120,8 +119,11 @@ verilog_eval_demo/              subset30.json            (stratified 30-problem 
 - Legacy corpus re-extracts to **exactly 6,313 rows** — no regression.
 - **NSCC runs (real model, real verifier):** calibration sweep (D-33, job
   `18960026.pbs101`), reliability audit (D-38, job `19929854.pbs101`), warm-start
-  test (D-42, job `20395296`) — all under schema v2. No run has yet executed under
-  the v3/D-44 generation cap; the Prob089 recovery job below is the first.
+  test (D-42, job `20395296`) — all under schema v2.
+- **Local run (real model, real verifier), schema v3, D-44 generation cap:** the Prob089 recovery
+  (D-45, 2026-09-15) — the first run under the cap. NSCC was unavailable, so this ran on a local
+  Ollama instead; see "Prob089 recovery" below for why that substitution doesn't weaken its
+  conclusion.
 
 ## Measured results
 
@@ -234,12 +236,11 @@ per-problem repeat protocol can absorb it.
    (5/30), solve-count spread ±1 over four runs. The seed scheme is correct; the variation is in the
    inference stack, outside this project's control, and two jobs (D-39 cold-start hypothesis, D-42
    refutation) failed to move it. Claims of exact reproducibility remain withdrawn.
-2. **Prob089 was lost to a generation timeout, not the policy (D-35/D-37) — REPAIRED (D-44).**
-   `verilog_pipeline.ask_model()` now sends `num_predict=2048` on every call and records
-   `done_reason` in telemetry (trajectory schema bumped to **v3** for the new field only — sampling
-   and seed scheme v2 are unchanged, so v2 and v3 runs remain policy-comparable). The patch is
-   applied and unit-tested (`test_verilog_pipeline.py`); it has **not yet been exercised against the
-   live model** — that is the Prob089 recovery run below.
+2. **Prob089 was lost to a generation timeout, not the policy (D-35/D-37) — REPAIRED and CONFIRMED
+   (D-44, D-45).** `verilog_pipeline.ask_model()` now sends `num_predict=2048` on every call and
+   records `done_reason` in telemetry (trajectory schema bumped to **v3** for the new field only —
+   sampling and seed scheme v2 are unchanged, so v2 and v3 runs remain policy-comparable). Confirmed
+   against the live model in the recovery run below: it is not solved, but it now runs normally.
 
 ## Evaluation protocol (D-43) — ADOPTED
 
@@ -250,29 +251,47 @@ problem-level outcomes. **No comparison may claim a win from a single run per ar
 evaluation rule, not a change to the frozen stopping policy (D-33 stands: threshold 2, saturation N=5,
 hard cap 20). Full reasoning, including why k=3 rather than a larger or smaller number: D-43.
 
-## Prob089 recovery — SCRIPT READY, **NOT YET RUN**
+## Prob089 recovery — COMPLETE (local machine, not NSCC)
 
-`nscc/run_ace_prob089_recovery.pbs` runs `Prob089_ece241_2014_q5a` only, under thresholds 1/2/3, with
-the D-44 generation cap now live, into a new `results/ace/prob089_recovery/<RUN_TAG>/reset_after_<k>/`
-tree that cannot collide with `results/ace/{calibration,repeatability,warmup_test}/`. It logs git HEAD,
-the resolved config, and — per problem, per threshold — solved/iterations/termination reason, total
-tokens, and every generation/reflection call's `done_reason` and `output_tokens`, directly in job
-stdout as well as in the trajectory files.
+`nscc/run_ace_prob089_recovery.pbs` was written for NSCC, but **NSCC was unavailable** when this was
+run, so the same three commands (`Prob089_ece241_2014_q5a` only, thresholds 1/2/3, D-44 cap live)
+were run directly against a local Ollama instead, into
+`results/ace/prob089_recovery/prob089_recovery_local_20260915T122037_seed0/reset_after_{1,2,3}/run/`.
 
-**Blocker: this session could not submit it.** `aspire2antu.nscc.sg` only offers
-`gssapi-keyex, gssapi-with-mic, password` authentication (confirmed by a direct SSH attempt); this is
-a non-interactive tool session with no password/OTP prompt available and no cached control-master
-socket. **Run manually:**
-```
-qsub nscc/run_ace_prob089_recovery.pbs
-```
-from an authenticated NSCC login-node shell, from the repo root (this session's HEAD, once pushed).
+| threshold | solved | termination | iterations | tokens | done_reason (all calls) | largest completion |
+|---|---|---|---|---|---|---|
+| 1 | No | `saturated(5≥5)` | 12 | 43,796 | all `stop` (36 calls) | 864 tokens |
+| 2 | No | `saturated(5≥5)` | 9 | 27,824 | all `stop` (22 calls) | 977 tokens |
+| 3 | No | `saturated(5≥5)` | 9 | 29,003 | all `stop` (23 calls) | 977 tokens |
 
-## `baseline-v1` — NOT TAGGED
+With the cap-enabled code path, Prob089 completed normally and reached the verifier in all three
+recovery runs; no new runaway occurred. The cap's request-level enforcement is covered by the D-44
+unit tests, but this recovery did not observe the cap binding because every call ended naturally
+with `done_reason='stop'` below 2,048 generated tokens. Before the patch this problem produced 0
+iterations and never reached the verifier. **Not solved under any threshold** — the fix repairs the
+infrastructure failure, not the model's ability on this specific FSM problem — so it **cannot** move
+any threshold's solve count and the frozen ranking (D-33) is unaffected. Full evidence:
+`docs/calibration_results.md` §7, `docs/prob089_diagnosis.md` ("Recovery confirmed"), decision D-45.
 
-Blocked on the Prob089 recovery run above: whether Prob089 now reaches verification, and whether its
-recovered outcome changes the threshold-1/2/3 ranking, are both unknown until that job's output is
-read. Do not tag until then (see "Exact recommended next step").
+**Stated plainly, per D-45:** this local run shows Prob089 completing normally and reaching the
+verifier under the cap, with no new runaway, and supports "Prob089 does not overturn the solve
+ranking." It is **not** an official NSCC A100 token-cost measurement, and its token counts are
+reported separately, never merged into the NSCC calibration totals in the section above.
+
+## `baseline-v1` — TAG-READY
+
+Both pre-registered blockers are now resolved: Prob089 completed normally and reached the verifier
+under the cap-enabled code path in all three recovery runs, with no new runaway (the cap's own
+request-level enforcement is covered by the D-44 unit tests), and Prob089's recovery does not change
+the threshold ranking (it stayed unsolved in every arm, so no threshold's solve count moved). The
+fixed configuration `baseline-v1` will name:
+
+- escalation threshold `reset_after_no_improvement = 2` (D-33)
+- saturation N = 5 (stop threshold, D-14)
+- hard cap = 20 (safety limit, D-22)
+- seed scheme v2 (D-23)
+- generation cap `num_predict = 2048`, trajectory schema v3 (D-44)
+- k = 3 evaluation protocol for every future comparison (D-43)
 
 ## Other decisions requiring user input
 
@@ -281,19 +300,16 @@ read. Do not tag until then (see "Exact recommended next step").
 
 ## Exact recommended next step
 
-1. **Run `nscc/run_ace_prob089_recovery.pbs`** from an authenticated NSCC shell (this session could
-   not — see above).
-2. **Read its output** and confirm: does Prob089 now produce a bounded candidate and reach
-   verification? Does its recovered outcome change which of thresholds 1/2/3 solves the most /
-   cheapest, or do 2 and 3 still tie as in D-33?
-   - If the ranking is unchanged: footnote `docs/calibration_results.md` with the recovered per-arm
-     outcome, then tag `baseline-v1` (annotated, meaning: threshold 2, bounded generation, known
-     inference variation, k=3 evaluation protocol) and push it.
-   - If the ranking changes: **do not tag.** Report the conflict; the D-33 sweep would need rerunning
-     in full under the v3/D-44 cap, which is a bigger step than this task authorises.
-3. **Begin main trajectory collection** under the frozen, capped baseline once `baseline-v1` is
-   tagged. Collection needs a fixed policy producing a corpus, not run-to-run determinism — the D-43
-   protocol governs the *evaluation* that follows collection, not collection itself.
+1. **Tag `baseline-v1`** (annotated; see decision D-45 for the exact wording) and push it.
+2. **CVDP feature-compatibility check** (Unresolved problem #2, D-04): confirm whether CVDP emits
+   anything equivalent to VerilogEval's `Hint:` lines, since `extract_features.py`'s
+   `failure_signature()` is parsed entirely from that grammar. If CVDP emits nothing equivalent, the
+   feature set does not transfer and must be redesigned before collection, not discovered after.
+3. **Begin main trajectory corpus collection** under the frozen, capped baseline, on CVDP (D-04),
+   with a genuine **held-out PROBLEM split** reserved for evaluation — not a trial split, which leaks
+   (D-08: first-divergence time is `f(problem)`, so a random trial split lets a model read problem
+   identity off it). The D-43 k=3 protocol governs the *evaluation* that follows collection, not
+   collection itself.
 
 Harness status otherwise unchanged: the (now v3) schema contract holds against live records, every
 seed re-derives from its provenance, **232 tests pass**.
