@@ -700,3 +700,26 @@ formal-PoC control gate must be re-run after any Yosys upgrade before new outcom
 *Overturned by:* a control failing on this version; sequential modules requiring bounded/inductive
 proofs (SymbiYosys/eqy); designs too large for a single flat SAT query; or a need for
 laptop/NSCC version parity (OSS CAD Suite, pinned by release date).
+
+**D-49 — Reusable combinational formal verifier approved; formal PoC complete for the validated narrow scope only.** 2026-09-30
+User approval, after the refactor that moved the PoC's checking logic into
+`verilog_eval_demo/formal_equivalence.py` (`check_equivalence` → `EquivalenceResult`), with
+`formal_poc.py` reduced to a thin runner over it. The three-control gate was rerun on the refactored
+code before approval.
+
+*Evidence:*
+- **12/12 PoC controls correct** (`mux4to1`, `gray2bin` × byte-identical positive, semantic-rewrite
+  positive, negative × 2 runs). Verdicts were repeat-consistent and identical to the pre-refactor
+  records.
+- **Every negative was replay-confirmed:** Icarus reproduced Yosys's exact gold and gate outputs.
+- **247 local unittest tests pass**, including 23 new verifier result-contract tests.
+
+*Scope:* **only the validated combinational setting**: small combinational RTL, 2-valued semantics,
+shipped parameters. The reference RTL is reference RTL for checker validation, not a proven
+specification. This is the one verifier later pipelines must call, rather than copying its logic.
+
+*Does NOT authorize:* sequential equivalence (no tool chosen), X/Z semantics, a mutation engine,
+full corpus collection, LLM calls or training. Each needs its own explicit decision.
+
+*Overturned by:* any control failing on a rerun (including after a Yosys upgrade, per D-48), or a
+verifier change that alters verdicts on the committed PoC records.

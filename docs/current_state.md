@@ -13,11 +13,13 @@ VerilogDB deferred pending dataset access (D-47, `docs/golden_rtl_source_audit.m
 **OpenCores feasibility pilot COMPLETE: three bounded screening rounds (38 candidates, 22
 projects) — 18 fully eligible + 2 parameter-configured eligible = 20 of 20; 20-module
 target MET (`docs/opencores_pilot_manifest.md`) — screening stopped immediately on reaching
-20, per the pre-declared stop rule** · **formal-equivalence proof of concept IN PROGRESS, not
-complete: Yosys 0.69 (Homebrew, laptop) chosen as the initial combinational-equivalence tool
-(D-48); three-control gate (byte-identical, semantic-rewrite, counterexample) passed on `mux4to1` +
-`gray2bin` but awaiting user review — no mutation
-engine or model work begins until a separate, explicit decision authorizes it**
+20, per the pre-declared stop rule** · **formal-equivalence proof of concept COMPLETE for the
+validated narrow scope: small combinational RTL with 2-valued semantics (D-49). Yosys 0.69
+(Homebrew, laptop) is the combinational-equivalence tool (D-48). The reusable verifier
+`formal_equivalence.py` passed the three-control gate (byte-identical, semantic-rewrite,
+counterexample) on `mux4to1` + `gray2bin`. No sequential designs, no X/Z semantics, and no claim
+that the reference RTL is a proven specification. No mutation engine, corpus collection, LLM calls
+or training have started; each needs a separate, explicit decision**
 **Trajectory schema v3 (telemetry-only bump from v2; sampling/seed scheme unchanged) · seed
 scheme v2 · 232 tests passing · harness validated**
 
@@ -110,7 +112,9 @@ nscc/                           run_ace_calibration.pbs        (ran: job 1896002
                                 run_ace_warmstart.pbs           (ran: job 20395296, D-42)
                                 run_ace_prob089_recovery.pbs    (D-44; run locally not on NSCC, D-45)
 verilog_eval_demo/              subset30.json            (stratified 30-problem calibration subset)
-verilog_eval_demo/              formal_poc.py            (formal-equivalence PoC checker, D-48; new)
+verilog_eval_demo/              formal_equivalence.py    (reusable combinational verifier, D-48; new)
+verilog_eval_demo/              formal_poc.py            (thin three-control PoC runner over it)
+verilog_eval_demo/tests/        test_formal_equivalence.py  (verifier result contract; new)
 docs/                           formal_equivalence_preflight.md  (preflight + PoC plan/results; new)
 results/formal_poc/             records.jsonl            (12 PoC records; fixtures/logs live in
                                                           gitignored external_sources/formal_poc/)
@@ -130,7 +134,9 @@ results/formal_poc/             records.jsonl            (12 PoC records; fixtur
   project runner and is authoritative.)
 - **Laptop test runner, 2026-09-30:** pytest is not installed for any Python on the laptop, so the
   formal-PoC session used `python3 -m unittest discover -s verilog_eval_demo/tests -t .` →
-  **224 tests OK** before and after (the unittest subset of the 232; no test was added or changed).
+  **247 tests OK**: the 224 previously collected (the unittest subset of the 232) plus 23 new
+  verifier contract tests in `test_formal_equivalence.py`. The 13 that call Yosys/Icarus are skipped
+  where those tools are absent.
 - **Formal-equivalence PoC (D-48)** — `python3 verilog_eval_demo/formal_poc.py --runs 2` → 12/12
   controls correct, repeat-consistent verdicts; see "Formal-equivalence proof of concept" below.
 - **Offline smoke test** — real iverilog v12, real testbench, replayed candidates.
@@ -320,7 +326,7 @@ configuration `baseline-v1` names:
 - generation cap `num_predict = 2048`, trajectory schema v3 (D-44)
 - k = 3 evaluation protocol for every future comparison (D-43)
 
-## Formal-equivalence proof of concept — IN PROGRESS (D-48)
+## Formal-equivalence proof of concept — COMPLETE for the validated narrow scope (D-48, D-49)
 
 Plan, execution and results: `docs/formal_equivalence_preflight.md` (§0 is what was actually run).
 
@@ -333,11 +339,16 @@ Plan, execution and results: `docs/formal_equivalence_preflight.md` (§0 is what
 RTL for validating the checker, not proven-correct specs. `prio_encoder` was excluded because its
 multi-hot behaviour is unspecified: it ORs asserted indices together.
 
-**Checker:** `verilog_eval_demo/formal_poc.py` (schema `formal_poc/v2`). Before any proof it
-runs a fixture byte check, an interface, parameter and statefulness check, and a pre-check
-independent of Yosys. The proof itself is a miter plus Yosys SAT with a vacuity guard, under a 60 s
-solver / 120 s whole-check timeout. Every counterexample is replayed in iverilog 13.0 and must
-reproduce Yosys's exact gold and gate output values.
+**Verifier:** `verilog_eval_demo/formal_equivalence.py`, the reusable component the mutation
+pipeline will call. `check_equivalence(...)` returns an `EquivalenceResult`. It checks interface,
+parameters and statefulness before any proof, then runs a miter plus Yosys SAT with a vacuity guard,
+under a 60 s solver / 120 s wall-clock timeout. Every counterexample is replayed in iverilog 13.0
+and must reproduce Yosys's exact gold and gate output values; if it doesn't, the result is
+`UNKNOWN/TIMEOUT` (`replay_mismatch`).
+
+**PoC runner:** `verilog_eval_demo/formal_poc.py` (schema `formal_poc/v2`) adds the fixture byte
+check and the Yosys-independent pre-checks, under their own 120 s budget, then calls the
+verifier.
 
 **Result:** 12 records (2 modules × 3 controls × 2 runs), all correct:
 
@@ -362,19 +373,22 @@ reproduce Yosys's exact gold and gate output values.
   fail-closed paths (interface mismatch, inferred latch, syntax error, wall timeout), and a check
   that the exhaustive pre-check does distinguish the negative fixtures.
 
-**Why it is not complete:**
-- It awaits user review and commit approval.
-- The solver-timeout path has never been exercised.
-- Sequential modules, larger designs and X/Z semantics are untested.
-
-**Not authorized by this result:** the mutation engine, sequential equivalence, corpus collection,
-LLM calls and training.
+**Complete only for the validated narrow scope: small combinational RTL with 2-valued semantics**
+(approved as D-49). Every limitation still applies:
+- **No sequential designs.** 12 of the 20 pilot modules are sequential, and there's no tool
+  decision for them.
+- **No X/Z semantics.** The proof and the replay are 2-valued.
+- **The reference RTL is not a proven specification.** It is reference RTL for validating the
+  checker.
+- **Larger designs are untested**, and the solver-timeout path has only been unit-tested.
+- **No mutation engine, corpus collection, LLM calls or training have started.** D-49 does not
+  authorize sequential equivalence or full corpus collection.
 
 ## Other decisions requiring user input
 
-1. **Formal PoC sign-off** — review the three-control gate result and approve (or not) the
-   commit; then decide whether the next step is sequential-module equivalence (needs
-   SymbiYosys/eqy — a new tool decision) or the mutation engine.
+1. **Next formal step (after D-49)** — decide whether the next step is sequential-module
+   equivalence (needs SymbiYosys/eqy — a new tool decision) or the mutation engine. Neither is
+   authorized yet.
 2. **Per-role models** — ACE-RTL uses a stronger Reflector than Generator.
    `role_model_map` already supports it; currently both are the 7B.
 
@@ -409,17 +423,17 @@ LLM calls and training.
    dependency, vendor-IP, or compile requirements — so "select and audit a new source" is **not**
    triggered. The compilation/interface feasibility work itself is **done** — that is exactly
    what this 38-candidate screen was (`docs/opencores_pilot_manifest.md`), not a future task.
-4a. **Formal-equivalence proof of concept — IN PROGRESS** (see the section above;
-   `docs/formal_equivalence_preflight.md`). The preflight is done, Yosys 0.69 is installed and chosen
-   (D-48), and the three-control gate (byte-identical positive, semantic-rewrite positive,
-   replay-confirmed counterexample) passed on `mux4to1` and `gray2bin`. **Immediate next step:
-   the user reviews the PoC and approves (or rejects) the commit.** Still no mutation engine,
-   synthetic corpus collection, LLM agent calls or model training.
+4a. ~~Formal-equivalence proof of concept.~~ **COMPLETE for the validated narrow scope** (small
+   combinational RTL, 2-valued semantics; D-48 tool, D-49 approval; see the section above and
+   `docs/formal_equivalence_preflight.md`). The reusable verifier `formal_equivalence.py` passed
+   the three-control gate on `mux4to1` and `gray2bin`. **Immediate next step: a separate, explicit
+   decision** between sequential-module equivalence and the mutation engine. Still no mutation
+   engine, synthetic corpus collection, LLM agent calls or model training.
 5. **Build the training corpus** per D-46/D-47 and `docs/learned_stopping_evaluation_protocol.md`
    §1, once a further explicit decision authorizes moving past feasibility screening: the
    selected golden-RTL source (the 20-module OpenCores pilot set) plus a controlled
    mutation engine (does not exist yet) and formal-equivalence judging (combinational: Yosys 0.69,
-   D-48, PoC in progress; sequential: no tool chosen).
+   D-48, validated for the narrow scope, D-49; sequential: no tool chosen).
    VerilogEval, CVDP, and ResBench are **not** used for this corpus — they stay evaluation-only. A
    genuine **held-out repository/project split** governs training/dev (§1.5 of the protocol), the
    same leakage discipline as D-08's problem-level split, one level up. The D-43 k=3 protocol

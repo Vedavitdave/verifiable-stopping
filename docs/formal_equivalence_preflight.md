@@ -27,8 +27,17 @@ benchmark, harness or corpus file has changed. The document implements the
 
 ### What was run
 
-**Checker:** `verilog_eval_demo/formal_poc.py` (record schema `formal_poc/v2`).
-Command: `python3 verilog_eval_demo/formal_poc.py --runs 2`.
+**Verifier:** `verilog_eval_demo/formal_equivalence.py`. This is the reusable
+component, `check_equivalence(reference_path, candidate_path, top_module,
+parameter_overrides, output_dir, solver_timeout_s=60, wall_timeout_s=120, *,
+expected_parameters=None)`, which returns an `EquivalenceResult`. Later consumers,
+such as the mutation pipeline, call this rather than copying logic.
+
+**PoC runner:** `verilog_eval_demo/formal_poc.py` (record schema `formal_poc/v2`).
+It builds the fixtures, runs the Yosys-independent pre-checks, calls
+`check_equivalence` with no overrides and `expected_parameters` = the shipped
+values, and writes the records. Command:
+`python3 verilog_eval_demo/formal_poc.py --runs 2`.
 
 **Where files live:**
 - fixtures and logs: `external_sources/formal_poc/` (gitignored);
@@ -70,9 +79,14 @@ Command: `python3 verilog_eval_demo/formal_poc.py --runs 2`.
 6. Classify from exactly one verdict line plus exit code 0.
 7. Replay every counterexample through iverilog on both designs. iverilog must
    reproduce Yosys's exact gold and gate output values, and they must differ.
+   Otherwise the verifier returns `UNKNOWN/TIMEOUT` with reason
+   `replay_mismatch`, never `COUNTEREXAMPLE`. This is §4 step 4's "a
+   counterexample that doesn't replay is a checker defect".
 
-The 120 s wall-clock budget covers the whole check, including pre-checks and
-replay.
+Step 1 and the step-3 pre-checks run in the PoC runner, under their own 120 s
+wall-clock budget. Steps 2 and 4–7 run inside `check_equivalence`, whose 120 s
+budget covers elaboration, proof and replay. Logs go to `<log_dir>/precheck/`
+and `<log_dir>/verify/` respectively.
 
 **Changes from the §4 draft:**
 - `-make_outputs` and `-show-outputs` were added for the exact-value replay.
@@ -476,10 +490,12 @@ The example is abridged: `interface` lists every port in real records, and the
 `witness_precheck` inputs include every input port.
 
 - `reason` and `error` are `null` unless `result` is `UNKNOWN/TIMEOUT`. In that
-  case `reason` is one of the codes `formal_poc.py` emits: `solver_timeout`,
+  case `reason` is one of `formal_equivalence.REASON_CODES`: `solver_timeout`,
   `wall_timeout`, `tool_error`, `interface_mismatch`, `parameter_mismatch`,
-  `scope_violation`, `vacuity_guard` or `fixture_error`.
-- `counterexample` and `replay` are `null` unless `result` is `COUNTEREXAMPLE`.
+  `scope_violation`, `vacuity_guard` or `replay_mismatch` (from the verifier),
+  or `fixture_error` (from the PoC runner's pre-checks).
+- `counterexample` and `replay` are `null` unless Yosys found a model. They are
+  set for `COUNTEREXAMPLE`, and kept for audit on a `replay_mismatch`.
 - `witness_precheck` is set only for `negative`.
 - `exhaustive_precheck` is set only for `positive_semantic`, in the form
   `{"reference": {"input_bits", "vectors", "outputs_sha256"}, "candidate": {…}, "passed"}`.
