@@ -723,3 +723,41 @@ full corpus collection, LLM calls or training. Each needs its own explicit decis
 
 *Overturned by:* any control failing on a rerun (including after a Yosys upgrade, per D-48), or a
 verifier change that alters verdicts on the committed PoC records.
+
+**D-50 — Narrow combinational mutation pilot authorized: formally confirmed buggy starting points, feasibility only.** 2026-09-30
+User authorization. Implemented as `verilog_eval_demo/mutation_poc.py` (plan and results:
+`docs/mutation_pilot_plan.md`).
+
+*Scope:*
+- Only `mux4to1` (OC-26) and `gray2bin` (OC-22), at the exact shipped parameters the formal PoC
+  validated, with golden sources pinned by SHA-256.
+- Two to four hand-chosen **semantic, compile-valid** mutations from a declarative manifest.
+  Syntax-error mutations are excluded.
+- All formal judging goes through the D-49 verifier (`check_equivalence`), with no duplicated
+  Yosys/SAT/replay logic.
+- Mutated RTL and logs stay in gitignored `external_sources/mutation_poc/`; only compact JSONL
+  records are tracked.
+
+*Acceptance rule:* a mutation is kept only if the pin matches, every edit matches its exact expected
+replacement count, the candidate differs from the golden source and compiles, and the verifier
+returns `COUNTEREXAMPLE` with the Icarus replay confirmed. `EQUIVALENT`, `UNKNOWN/TIMEOUT`, a count
+mismatch, a compile failure or an unconfirmed replay means the mutation is rejected and recorded,
+never silently dropped.
+
+*Result:* 4/4 accepted:
+- `OC26-mux4to1-CBP01`, case-branch permutation;
+- `OC26-mux4to1-CINV01`, enable-condition inversion;
+- `OC22-gray2bin-OPSUB01`, XOR→OR;
+- `OC22-gray2bin-OBO01`, shift off-by-one.
+
+Each has a replay-confirmed counterexample. Two of the four reuse the formal-PoC negatives.
+
+*Why:* later agent-repair experiments need buggy starting points whose bugginess is *proven*
+against a reference rather than assumed, and whose provenance is reproducible byte for byte.
+
+*Does NOT authorize:* a training corpus or corpus collection, LLM calls, repair trajectories, a
+stopping model, training, sequential equivalence, X/Z semantics, new modules, or syntax-error
+mutations. The OpenCores files remain reference implementations, not proven specifications.
+
+*Overturned by:* a pinned golden source changing, a verifier change that alters these verdicts, or
+evidence that the accepted mutants are unsuitable as repair starting points.

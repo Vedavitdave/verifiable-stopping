@@ -18,8 +18,11 @@ validated narrow scope: small combinational RTL with 2-valued semantics (D-49). 
 (Homebrew, laptop) is the combinational-equivalence tool (D-48). The reusable verifier
 `formal_equivalence.py` passed the three-control gate (byte-identical, semantic-rewrite,
 counterexample) on `mux4to1` + `gray2bin`. No sequential designs, no X/Z semantics, and no claim
-that the reference RTL is a proven specification. No mutation engine, corpus collection, LLM calls
-or training have started; each needs a separate, explicit decision**
+that the reference RTL is a proven specification** · **narrow combinational mutation pilot
+AUTHORIZED and run (D-50): 4/4 hand-chosen semantic mutations on `mux4to1` + `gray2bin` accepted,
+each a replay-confirmed `COUNTEREXAMPLE` (`docs/mutation_pilot_plan.md`); a feasibility pilot, not a
+training corpus. Corpus collection, LLM calls, LLM repair trajectories and training remain
+UNAUTHORIZED**
 **Trajectory schema v3 (telemetry-only bump from v2; sampling/seed scheme unchanged) · seed
 scheme v2 · 232 tests passing · harness validated**
 
@@ -115,6 +118,11 @@ verilog_eval_demo/              subset30.json            (stratified 30-problem 
 verilog_eval_demo/              formal_equivalence.py    (reusable combinational verifier, D-48; new)
 verilog_eval_demo/              formal_poc.py            (thin three-control PoC runner over it)
 verilog_eval_demo/tests/        test_formal_equivalence.py  (verifier result contract; new)
+verilog_eval_demo/              mutation_poc.py          (narrow mutation pilot, D-50; new)
+verilog_eval_demo/tests/        test_mutation_poc.py     (manifest/replacement logic; new)
+docs/                           mutation_pilot_plan.md   (mutation pilot plan + results; new)
+results/mutation_poc/           records.jsonl            (4 mutation records; mutants/logs live in
+                                                          gitignored external_sources/mutation_poc/)
 docs/                           formal_equivalence_preflight.md  (preflight + PoC plan/results; new)
 results/formal_poc/             records.jsonl            (12 PoC records; fixtures/logs live in
                                                           gitignored external_sources/formal_poc/)
@@ -134,9 +142,12 @@ results/formal_poc/             records.jsonl            (12 PoC records; fixtur
   project runner and is authoritative.)
 - **Laptop test runner, 2026-09-30:** pytest is not installed for any Python on the laptop, so the
   formal-PoC session used `python3 -m unittest discover -s verilog_eval_demo/tests -t .` →
-  **247 tests OK**: the 224 previously collected (the unittest subset of the 232) plus 23 new
-  verifier contract tests in `test_formal_equivalence.py`. The 13 that call Yosys/Icarus are skipped
-  where those tools are absent.
+  **263 tests OK**: the 224 previously collected (the unittest subset of the 232), plus 23
+  verifier contract tests in `test_formal_equivalence.py` (the 13 that call Yosys/Icarus are
+  skipped where those tools are absent), plus 16 tool-free mutation-pilot tests in
+  `test_mutation_poc.py`.
+- **Mutation pilot (D-50)** — `python3 verilog_eval_demo/mutation_poc.py` → 4/4 accepted, each a
+  replay-confirmed `COUNTEREXAMPLE`; see "Narrow combinational mutation pilot" below.
 - **Formal-equivalence PoC (D-48)** — `python3 verilog_eval_demo/formal_poc.py --runs 2` → 12/12
   controls correct, repeat-consistent verdicts; see "Formal-equivalence proof of concept" below.
 - **Offline smoke test** — real iverilog v12, real testbench, replayed candidates.
@@ -381,14 +392,50 @@ verifier.
 - **The reference RTL is not a proven specification.** It is reference RTL for validating the
   checker.
 - **Larger designs are untested**, and the solver-timeout path has only been unit-tested.
-- **No mutation engine, corpus collection, LLM calls or training have started.** D-49 does not
-  authorize sequential equivalence or full corpus collection.
+- **Mutation work is limited to the narrow D-50 pilot below.** No corpus collection, LLM calls or
+  training have started. D-49 does not authorize sequential equivalence or full corpus collection.
+
+## Narrow combinational mutation pilot — AUTHORIZED, run (D-50)
+
+Plan, acceptance rule and results: `docs/mutation_pilot_plan.md`. This is a **feasibility pilot,
+not a training corpus**. The OpenCores files remain reference implementations, not proven specs.
+Verifier scope stays combinational and 2-valued. No LLM or stopping model is involved.
+
+**How it works:**
+- `verilog_eval_demo/mutation_poc.py` holds a declarative, source-pinned manifest. The golden
+  SHA-256s equal the formal-PoC references, and a unit test checks this.
+- Each edit must match an exact expected replacement count. Candidates must differ from the golden
+  source and compile under iverilog.
+- All formal judging goes through `formal_equivalence.check_equivalence`.
+- A mutation is ACCEPTED only as a replay-confirmed `COUNTEREXAMPLE`. Everything else is REJECTED
+  with a recorded reason.
+
+**Result: 4/4 accepted, 0 rejected**
+
+| Mutation | Counterexample | Golden → mutant |
+|---|---|---|
+| `OC26-mux4to1-CBP01`, `s=01`/`s=10` arms swapped | `s=10` | `z` 0000 → 0001 |
+| `OC26-mux4to1-CINV01`, `if (!e)` → `if (e)` | `e=0, i0=0001` | `z` 0000 → 0001 |
+| `OC22-gray2bin-OPSUB01`, `^` → `\|` | `gray=1001` | `bin` 1110 → 1111 |
+| `OC22-gray2bin-OBO01`, `gray>>i` → `gray>>(i+1)` | `gray=1100` | `bin` 1000 → 0100 |
+
+Two of the four reuse the formal-PoC negatives, and their candidates are byte-identical to the PoC
+fixtures.
+
+**Limits:**
+- Four single-edit mutants on 4-bit modules aren't evidence about any bug population.
+- How hard they are to repair is unmeasured.
+- The rejection paths have been exercised only in unit tests; no real mutant was rejected.
+
+**Still UNAUTHORIZED:** corpus collection, LLM calls, LLM repair trajectories, stopping-model or
+other training, sequential equivalence, new modules, and syntax-error mutations.
 
 ## Other decisions requiring user input
 
-1. **Next formal step (after D-49)** — decide whether the next step is sequential-module
-   equivalence (needs SymbiYosys/eqy — a new tool decision) or the mutation engine. Neither is
-   authorized yet.
+1. **Next step after the D-50 mutation pilot** — decide between, for example, a first
+   (separately authorized) LLM repair experiment on the four accepted mutants, widening the
+   mutation pilot to more modules or categories, or sequential-module equivalence (needs
+   SymbiYosys/eqy — a new tool decision). None of these is authorized yet.
 2. **Per-role models** — ACE-RTL uses a stronger Reflector than Generator.
    `role_model_map` already supports it; currently both are the 7B.
 
@@ -426,13 +473,16 @@ verifier.
 4a. ~~Formal-equivalence proof of concept.~~ **COMPLETE for the validated narrow scope** (small
    combinational RTL, 2-valued semantics; D-48 tool, D-49 approval; see the section above and
    `docs/formal_equivalence_preflight.md`). The reusable verifier `formal_equivalence.py` passed
-   the three-control gate on `mux4to1` and `gray2bin`. **Immediate next step: a separate, explicit
-   decision** between sequential-module equivalence and the mutation engine. Still no mutation
-   engine, synthetic corpus collection, LLM agent calls or model training.
+   the three-control gate on `mux4to1` and `gray2bin`.
+4b. ~~Narrow combinational mutation pilot.~~ **Authorized and run (D-50)**: 4/4 mutations accepted
+   as replay-confirmed counterexamples (`docs/mutation_pilot_plan.md`). **Immediate next step: a
+   separate, explicit decision** on what follows (see "Other decisions requiring user input" #1).
+   Still no synthetic corpus collection, LLM agent calls, repair trajectories or model training.
 5. **Build the training corpus** per D-46/D-47 and `docs/learned_stopping_evaluation_protocol.md`
    §1, once a further explicit decision authorizes moving past feasibility screening: the
    selected golden-RTL source (the 20-module OpenCores pilot set) plus a controlled
-   mutation engine (does not exist yet) and formal-equivalence judging (combinational: Yosys 0.69,
+   mutation engine (only the narrow D-50 pilot exists; no corpus-scale engine) and
+   formal-equivalence judging (combinational: Yosys 0.69,
    D-48, validated for the narrow scope, D-49; sequential: no tool chosen).
    VerilogEval, CVDP, and ResBench are **not** used for this corpus — they stay evaluation-only. A
    genuine **held-out repository/project split** governs training/dev (§1.5 of the protocol), the
