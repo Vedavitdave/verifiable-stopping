@@ -646,3 +646,33 @@ decision only.
 *Overturned by:* a future supervisor direction reopening CVDP (or another evaluation suite) as a
 training source.
 
+**D-47 — OpenCores selected as the source for the 20-module feasibility pilot; not a final
+training-corpus decision.** 2026-09-29
+Per the read-only audit in `docs/golden_rtl_source_audit.md`: of the two provisional sources named
+in D-46/`docs/learned_stopping_evaluation_protocol.md` (VerilogDB, OpenCores), **OpenCores is
+selected for the 20-module feasibility pilot** because its official access is confirmed (the site,
+per-project downloads, and SVN/WebSVN browsing were all reached directly during the audit).
+**VerilogDB remains a future revisit option**, blocked on unresolved public dataset access — no
+download location (GitHub, HuggingFace, or otherwise) could be found for it during the audit, so it
+cannot be used for anything hands-on until that is resolved.
+
+*This is not a final selection for the full training corpus.* It selects OpenCores only for the
+bounded 20-module pilot §5 of the protocol calls for. A full-corpus source decision is a separate,
+later step and may still favor VerilogDB (or a mix) if its access question resolves favorably —
+nothing here forecloses that.
+
+*Every module remains individually conditional.* Selecting OpenCores as the pilot's source does not
+pre-clear any specific module. Each module the pilot actually picks is separately checked against its
+own license, provenance, interface, dependency, and toolchain compatibility (the pilot's own
+screening rule and manifest, `docs/opencores_pilot_manifest.md`) before being counted as eligible —
+site-level accessibility answers "can we reach this source," not "is this specific module usable."
+
+*Why:* an audit that cannot confirm a source is downloadable cannot responsibly be used to plan
+hands-on work against it (`docs/golden_rtl_source_audit.md` §4). Between the two provisional names,
+only one clears that bar today.
+*Scope:* documentation and source-selection only. No corpus collected, no mutation engine built, no
+formal-equivalence tool installed, no model trained, `baseline-v1` untouched.
+*Overturned by:* VerilogDB's dataset access being confirmed and audited, at which point it is
+re-evaluated as a primary candidate for the full corpus (not automatically for a re-run pilot, since
+OpenCores' pilot results stand as their own evidence once collected).
+

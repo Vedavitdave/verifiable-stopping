@@ -3,11 +3,18 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-09-29 · **policy frozen** (D-33) · **k=3 evaluation protocol adopted (D-43)** ·
+**Updated:** 2026-09-30 · **policy frozen** (D-33) · **k=3 evaluation protocol adopted (D-43)** ·
 **generation cap applied, schema bumped to v3 (D-44)** · **Prob089 recovery COMPLETE, confirmed
 against the live model (D-45)** · **`baseline-v1` is an annotated tag, pushed to `origin`** ·
 **learned-model scope revised: CVDP is now evaluation-only, training moves to a separate
-golden-RTL-plus-mutation corpus (D-46, supervisor direction 2026-09-29)**
+golden-RTL-plus-mutation corpus (D-46, supervisor direction 2026-09-29)** · **golden-RTL
+source-selection audit COMPLETE: OpenCores selected for the 20-module feasibility pilot,
+VerilogDB deferred pending dataset access (D-47, `docs/golden_rtl_source_audit.md`)** ·
+**OpenCores feasibility pilot COMPLETE: three bounded screening rounds (38 candidates, 22
+projects) — 18 fully eligible + 2 parameter-configured eligible = 20 of 20; 20-module
+target MET (`docs/opencores_pilot_manifest.md`) — screening stopped immediately on reaching
+20, per the pre-declared stop rule; no mutation engine, formal-equivalence tool, or model
+work begins until a separate, explicit decision authorizes it**
 **Trajectory schema v3 (telemetry-only bump from v2; sampling/seed scheme unchanged) · seed
 scheme v2 · 232 tests passing · harness validated**
 
@@ -316,13 +323,46 @@ configuration `baseline-v1` names:
    `failure_signature()` is parsed entirely from that grammar. This is now an **evaluation-panel**
    compatibility question, not a training-transfer question (D-46) — run the proposed 5-task-per-suite
    pilot before freezing the proposed 10-task-per-suite evaluation panel.
-3. **Build the training corpus** per D-46 and `docs/learned_stopping_evaluation_protocol.md` §1: a
-   separate golden-RTL source (provisional, unverified sourcing) plus a controlled mutation engine
-   (does not exist yet) and formal-equivalence judging (tool not yet chosen). VerilogEval, CVDP, and
-   ResBench are **not** used for this corpus — they stay evaluation-only. A genuine **held-out
-   repository/project split** governs training/dev (§1.5 of the protocol), the same leakage discipline
-   as D-08's problem-level split, one level up. The D-43 k=3 protocol governs the *evaluation* that
-   follows collection, not collection itself.
+3. ~~Golden-RTL source-selection audit.~~ **Done** — `docs/golden_rtl_source_audit.md` (D-47):
+   OpenCores selected for the pilot (confirmed accessible today); VerilogDB deferred (dataset
+   access unresolved). Not a final full-corpus source decision.
+4. ~~OpenCores compilation/interface feasibility audit.~~ **Done — target MET.**
+   `docs/opencores_pilot_manifest.md`: 38 candidates screened across 22 distinct official
+   OpenCores projects over three bounded rounds (19 candidates / 12 projects, then +11 / +6,
+   then a final +8 / +4 prioritising Arithmetic Core and System Controller leads) — interface +
+   dependency inspection, iverilog compile/interface check only, no mutation, no
+   formal-equivalence tool, no LLM calls throughout. Result: **18 fully eligible, 2
+   parameter-configured eligible** (compile only with an explicit non-zero parameter override —
+   any future use needs a fixed wrapper/config; not independently compilable as shipped), **2
+   licence-pending** (clean compile, but a file-header LGPL/project-level-BSD conflict excludes
+   them from the count, per the pre-declared rule), **16 rejected** (tied most common reasons,
+   4 each: confirmed `iverilog` compile failures on real downloaded source, and no declared
+   license; full breakdown in the manifest's "Final summary"). **Combined usable (fully +
+   parameter-configured): 20 of 20 — target MET.** Screening stopped immediately on reaching 20,
+   per the pre-declared stop rule, using 38 of the maximum 49 candidates allowed. OpenCores
+   supplied a complete pilot set under the pre-declared rules without relaxing license,
+   dependency, vendor-IP, or compile requirements — so "select and audit a new source" is **not**
+   triggered. The compilation/interface feasibility work itself is **done** — that is exactly
+   what this 38-candidate screen was (`docs/opencores_pilot_manifest.md`), not a future task.
+   **The next task is formal-equivalence proof-of-concept planning and a local/NSCC
+   tool-availability preflight** (which formal-equivalence tool — e.g. Yosys/`eqy`/SymbiYosys —
+   is actually installable and usable, on which environment) — planning and environment-checking
+   only. **Still no mutation engine, synthetic corpus collection, LLM agent calls, or model
+   training.** Before the proof-of-concept is trusted on any of the 20 pilot modules, it must
+   first be validated on a very small subset of the fully eligible modules using **both a
+   known-equivalent positive control** (the module compared against itself, or an
+   equivalence-preserving transform, expected result `EQUIVALENT`) **and a known-different
+   negative control** (the module compared against a deliberately altered variant, expected
+   result `COUNTEREXAMPLE`) — a tool that cannot correctly distinguish both is not validated,
+   regardless of what it reports on real candidates.
+5. **Build the training corpus** per D-46/D-47 and `docs/learned_stopping_evaluation_protocol.md`
+   §1, once a further explicit decision authorizes moving past feasibility screening: the
+   selected golden-RTL source (the 20-module OpenCores pilot set) plus a controlled
+   mutation engine (does not exist yet) and formal-equivalence judging (tool not yet chosen).
+   VerilogEval, CVDP, and ResBench are **not** used for this corpus — they stay evaluation-only. A
+   genuine **held-out repository/project split** governs training/dev (§1.5 of the protocol), the
+   same leakage discipline as D-08's problem-level split, one level up. The D-43 k=3 protocol
+   governs the *evaluation* that follows collection, not collection itself.
 
 Harness status otherwise unchanged: the (now v3) schema contract holds against live records, every
 seed re-derives from its provenance, **232 tests pass**.
