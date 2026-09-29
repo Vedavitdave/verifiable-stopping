@@ -3,9 +3,11 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-09-15 · **policy frozen** (D-33) · **k=3 evaluation protocol adopted (D-43)** ·
+**Updated:** 2026-09-29 · **policy frozen** (D-33) · **k=3 evaluation protocol adopted (D-43)** ·
 **generation cap applied, schema bumped to v3 (D-44)** · **Prob089 recovery COMPLETE, confirmed
-against the live model (D-45)** · **`baseline-v1` is TAG-READY**
+against the live model (D-45)** · **`baseline-v1` is an annotated tag, pushed to `origin`** ·
+**learned-model scope revised: CVDP is now evaluation-only, training moves to a separate
+golden-RTL-plus-mutation corpus (D-46, supervisor direction 2026-09-29)**
 **Trajectory schema v3 (telemetry-only bump from v2; sampling/seed scheme unchanged) · seed
 scheme v2 · 232 tests passing · harness validated**
 
@@ -157,8 +159,11 @@ one case that exercised it, not that solve rate improved.
    *Seed confounding itself is now FIXED (D-23).*
 2. **CVDP feature transfer, unverified.** Every feature in `extract_features.py` is
    parsed from VerilogEval's `Hint:` grammar. CVDP is a different harness and is not
-   on disk. If it emits nothing equivalent, `failure_signature()` does not transfer
-   and we would train on one observation space and evaluate on another.
+   on disk. As of D-46, CVDP is an **evaluation-only** suite (never trained on), so
+   this question is now "does `failure_signature()` produce a usable signal at
+   evaluation time on CVDP problems," not a train/eval mismatch risk — but it is
+   still unverified and still blocks the compatibility pilot in
+   `docs/learned_stopping_evaluation_protocol.md` §2.2 until checked.
 3. **The 53% compute-saving figure does not reproduce** (35.4% by token accounting).
    Still quoted in `reflexion_results.md`, `literature_review.md`,
    `review_reconciliation.md` and the draft positioning statement.
@@ -278,13 +283,16 @@ verifier under the cap, with no new runaway, and supports "Prob089 does not over
 ranking." It is **not** an official NSCC A100 token-cost measurement, and its token counts are
 reported separately, never merged into the NSCC calibration totals in the section above.
 
-## `baseline-v1` — TAG-READY
+## `baseline-v1` — annotated tag, pushed to `origin`
 
-Both pre-registered blockers are now resolved: Prob089 completed normally and reached the verifier
+Both pre-registered blockers were resolved: Prob089 completed normally and reached the verifier
 under the cap-enabled code path in all three recovery runs, with no new runaway (the cap's own
-request-level enforcement is covered by the D-44 unit tests), and Prob089's recovery does not change
-the threshold ranking (it stayed unsolved in every arm, so no threshold's solve count moved). The
-fixed configuration `baseline-v1` will name:
+request-level enforcement is covered by the D-44 unit tests), and Prob089's recovery did not change
+the threshold ranking (it stayed unsolved in every arm, so no threshold's solve count moved). As
+noted above, that recovery run was local, not NSCC, and its token counts are reported separately,
+never merged into the NSCC calibration totals. `baseline-v1` is now tagged (annotated) and present
+on `origin`, confirmed via `git ls-remote --tags origin`, alongside `legacy-fixed-ladder`. The fixed
+configuration `baseline-v1` names:
 
 - escalation threshold `reset_after_no_improvement = 2` (D-33)
 - saturation N = 5 (stop threshold, D-14)
@@ -300,16 +308,21 @@ fixed configuration `baseline-v1` will name:
 
 ## Exact recommended next step
 
-1. **Tag `baseline-v1`** (annotated; see decision D-45 for the exact wording) and push it.
-2. **CVDP feature-compatibility check** (Unresolved problem #2, D-04): confirm whether CVDP emits
+1. ~~Tag `baseline-v1` and push it.~~ **Done** — `baseline-v1` and `legacy-fixed-ladder` are both
+   tagged and present on `origin`. Unaffected by D-46.
+2. **CVDP/ResBench compatibility pilot** (Unresolved problem #2; protocol
+   `docs/learned_stopping_evaluation_protocol.md` §2.2): confirm whether CVDP and ResBench emit
    anything equivalent to VerilogEval's `Hint:` lines, since `extract_features.py`'s
-   `failure_signature()` is parsed entirely from that grammar. If CVDP emits nothing equivalent, the
-   feature set does not transfer and must be redesigned before collection, not discovered after.
-3. **Begin main trajectory corpus collection** under the frozen, capped baseline, on CVDP (D-04),
-   with a genuine **held-out PROBLEM split** reserved for evaluation — not a trial split, which leaks
-   (D-08: first-divergence time is `f(problem)`, so a random trial split lets a model read problem
-   identity off it). The D-43 k=3 protocol governs the *evaluation* that follows collection, not
-   collection itself.
+   `failure_signature()` is parsed entirely from that grammar. This is now an **evaluation-panel**
+   compatibility question, not a training-transfer question (D-46) — run the proposed 5-task-per-suite
+   pilot before freezing the proposed 10-task-per-suite evaluation panel.
+3. **Build the training corpus** per D-46 and `docs/learned_stopping_evaluation_protocol.md` §1: a
+   separate golden-RTL source (provisional, unverified sourcing) plus a controlled mutation engine
+   (does not exist yet) and formal-equivalence judging (tool not yet chosen). VerilogEval, CVDP, and
+   ResBench are **not** used for this corpus — they stay evaluation-only. A genuine **held-out
+   repository/project split** governs training/dev (§1.5 of the protocol), the same leakage discipline
+   as D-08's problem-level split, one level up. The D-43 k=3 protocol governs the *evaluation* that
+   follows collection, not collection itself.
 
 Harness status otherwise unchanged: the (now v3) schema contract holds against live records, every
 seed re-derives from its provenance, **232 tests pass**.

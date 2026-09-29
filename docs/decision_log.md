@@ -616,3 +616,33 @@ reaches the verifier under the cap-enabled code path with no new runaway, rankin
 a `done_reason: "length"` appearing anywhere in a future run of this problem (would mean the cap is
 now binding, which changes the safety argument in D-44).
 
+## Learned-model scope
+
+**D-46 — CVDP portion of D-04 superseded: CVDP is evaluation-only; training uses a separate golden-RTL-plus-mutation corpus.** 2026-09-29
+Supervisor direction, received 2026-09-29. D-04 ("The reward model trains on CVDP; the policy is
+built on the escalation arm") is **partially superseded**: the training clause no longer holds.
+
+**New scope, as directed:**
+- **VerilogEval, CVDP, and ResBench are the three evaluation suites** — all evaluation-only, none a
+  final-training source. This extends D-04's existing exclusion of VerilogEval (already
+  evaluation-only in practice, per `baseline-v1`'s calibration/evaluation split) to CVDP as well,
+  closing the gap D-04 had left open.
+- **Training data comes from separate golden RTL sources plus synthetic mutations** — external RTL
+  (provisional sourcing: VerilogDB/OpenCores, unverified per D-06, see
+  `docs/learned_stopping_evaluation_protocol.md`) with controlled bug injection, judged against the
+  golden reference by formal equivalence where feasible. This corpus does not exist yet; this entry
+  records the scope decision, not a completed collection.
+- Full protocol: `docs/learned_stopping_evaluation_protocol.md`.
+
+*Why:* keeping every evaluation suite — including CVDP — untouched by training removes the one
+channel (D-04's original CVDP-training plan) through which the final learned-model comparison could
+have shared distribution with an evaluation suite. A separate synthetic-mutation corpus gives a
+training source with no overlap, by construction, with any of the three suites the model is later
+judged against.
+*What does NOT change:* `baseline-v1` (D-33 threshold 2, D-14 saturation N=5, D-22 hard cap 20, D-23
+seed scheme v2, D-44 generation cap/schema v3, D-43 k=3 evaluation protocol) — untouched. No corpus
+has been collected, no model trained, no benchmark data modified under this entry; it is a scope
+decision only.
+*Overturned by:* a future supervisor direction reopening CVDP (or another evaluation suite) as a
+training source.
+
