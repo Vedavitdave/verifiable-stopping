@@ -1,7 +1,12 @@
 # Formal-equivalence preflight and proof-of-concept plan
 
-**Status: proof of concept IN PROGRESS, 2026-09-30.** §1–§6 are the original
-plan, and §1 describes the machine *before* installation. What was actually
+**Status: proof of concept COMPLETE for the validated narrow scope (D-49),
+2026-09-30.** That scope is small combinational RTL with 2-valued semantics at
+shipped parameters (`mux4to1`, `gray2bin`). It covers no sequential designs, no
+X/Z semantics and no large designs. The reference RTL is not a proven
+specification. No mutation engine, corpus collection, LLM calls or model
+training have started or been authorized. §1–§6 are the original plan, and §1
+describes the machine *before* installation. What was actually
 decided and run is in **§0**, which overrides §2–§6 wherever they differ. No
 benchmark, harness or corpus file has changed. The document implements the
 "next task" named in `docs/current_state.md` and the judging contract in
