@@ -13,8 +13,11 @@ VerilogDB deferred pending dataset access (D-47, `docs/golden_rtl_source_audit.m
 **OpenCores feasibility pilot COMPLETE: three bounded screening rounds (38 candidates, 22
 projects) — 18 fully eligible + 2 parameter-configured eligible = 20 of 20; 20-module
 target MET (`docs/opencores_pilot_manifest.md`) — screening stopped immediately on reaching
-20, per the pre-declared stop rule; no mutation engine, formal-equivalence tool, or model
-work begins until a separate, explicit decision authorizes it**
+20, per the pre-declared stop rule** · **formal-equivalence proof of concept IN PROGRESS, not
+complete: Yosys 0.69 (Homebrew, laptop) chosen as the initial combinational-equivalence tool
+(D-48); three-control gate (byte-identical, semantic-rewrite, counterexample) passed on `mux4to1` +
+`gray2bin` but awaiting user review — no mutation
+engine or model work begins until a separate, explicit decision authorizes it**
 **Trajectory schema v3 (telemetry-only bump from v2; sampling/seed scheme unchanged) · seed
 scheme v2 · 232 tests passing · harness validated**
 
@@ -107,6 +110,10 @@ nscc/                           run_ace_calibration.pbs        (ran: job 1896002
                                 run_ace_warmstart.pbs           (ran: job 20395296, D-42)
                                 run_ace_prob089_recovery.pbs    (D-44; run locally not on NSCC, D-45)
 verilog_eval_demo/              subset30.json            (stratified 30-problem calibration subset)
+verilog_eval_demo/              formal_poc.py            (formal-equivalence PoC checker, D-48; new)
+docs/                           formal_equivalence_preflight.md  (preflight + PoC plan/results; new)
+results/formal_poc/             records.jsonl            (12 PoC records; fixtures/logs live in
+                                                          gitignored external_sources/formal_poc/)
 ```
 `*` `verilog_pipeline.py` also gained the D-44 generation cap and `done_reason` telemetry this session.
 **Never modified:** `run_escalation_loop.py`, `verilog_eval_demo/problems/`.
@@ -121,6 +128,11 @@ verilog_eval_demo/              subset30.json            (stratified 30-problem 
   (now v3) `TELEMETRY` contract. (A bare `unittest discover` reports fewer: it does
   not collect the function-style tests in `test_extract_features.py`. pytest is the
   project runner and is authoritative.)
+- **Laptop test runner, 2026-09-30:** pytest is not installed for any Python on the laptop, so the
+  formal-PoC session used `python3 -m unittest discover -s verilog_eval_demo/tests -t .` →
+  **224 tests OK** before and after (the unittest subset of the 232; no test was added or changed).
+- **Formal-equivalence PoC (D-48)** — `python3 verilog_eval_demo/formal_poc.py --runs 2` → 12/12
+  controls correct, repeat-consistent verdicts; see "Formal-equivalence proof of concept" below.
 - **Offline smoke test** — real iverilog v12, real testbench, replayed candidates.
 - **Three live validations** on Qwen2.5-Coder-7B via Ollama (schema v2, pre-D-44).
   Latest (`--hard-cap 12`): all 21 checks per problem, the frozen schema contract
@@ -308,9 +320,62 @@ configuration `baseline-v1` names:
 - generation cap `num_predict = 2048`, trajectory schema v3 (D-44)
 - k = 3 evaluation protocol for every future comparison (D-43)
 
+## Formal-equivalence proof of concept — IN PROGRESS (D-48)
+
+Plan, execution and results: `docs/formal_equivalence_preflight.md` (§0 is what was actually run).
+
+**Toolchain:**
+- Yosys 0.69 via Homebrew, laptop only. Exact version:
+  `Yosys 0.69+post (git sha1 143eb14f…, Release, AppleClang clang++ 17.0.0.17000604)`.
+- Nothing else installed. NSCC not used (it was unreachable during the preflight).
+
+**Modules:** `mux4to1` (OC-26) and `gray2bin` (OC-22), at shipped parameters. These are reference
+RTL for validating the checker, not proven-correct specs. `prio_encoder` was excluded because its
+multi-hot behaviour is unspecified: it ORs asserted indices together.
+
+**Checker:** `verilog_eval_demo/formal_poc.py` (schema `formal_poc/v2`). Before any proof it
+runs a fixture byte check, an interface, parameter and statefulness check, and a pre-check
+independent of Yosys. The proof itself is a miter plus Yosys SAT with a vacuity guard, under a 60 s
+solver / 120 s whole-check timeout. Every counterexample is replayed in iverilog 13.0 and must
+reproduce Yosys's exact gold and gate output values.
+
+**Result:** 12 records (2 modules × 3 controls × 2 runs), all correct:
+
+| Control | `mux4to1` | `gray2bin` | Expected answer established beforehand by |
+|---|---|---|---|
+| byte-identical positive | `EQUIVALENT` ×2 | `EQUIVALENT` ×2 | SHA-256 equal to the reference |
+| semantic-rewrite positive | `EQUIVALENT` ×2 | `EQUIVALENT` ×2 | SHA-256 differs from the reference, plus exhaustive iverilog equality (2^19 / 2^4 vectors) |
+| negative counterexample | `COUNTEREXAMPLE` ×2, replay ✔ | `COUNTEREXAMPLE` ×2, replay ✔ | hand-derived witness shown to differ in iverilog |
+
+- **Semantic rewrites** (hand-written, structurally different; the elaborated cells differ):
+  - `mux4to1`: continuous-assign 2:1 mux tree plus `{WID{e}}` AND mask, replacing
+    `always`/`case`/if-else (`$pmux $eq $logic_not $mux` → `$and $mux`);
+  - `gray2bin`: MSB-first XOR recurrence `bin[k] = bin[k+1] ^ gray[k]`, replacing per-bit
+    reduction XOR (`$reduce_xor` → `$xor`).
+- **Negatives:**
+  - `mux4to1` with `s=01`/`s=10` swapped: counterexample `s=10`, 0000 vs 0001;
+  - `gray2bin` with reduction XOR → OR: counterexample `gray=1001`, 1110 vs 1111.
+- There were zero `UNKNOWN/TIMEOUT` results, and verdicts were consistent across runs.
+  **The three-control gate PASSED.** The gate requires consistent verdicts, not identical
+  counterexamples.
+- *Exploratory only, not gate evidence and not in the records:* one-off scratch probes of the
+  fail-closed paths (interface mismatch, inferred latch, syntax error, wall timeout), and a check
+  that the exhaustive pre-check does distinguish the negative fixtures.
+
+**Why it is not complete:**
+- It awaits user review and commit approval.
+- The solver-timeout path has never been exercised.
+- Sequential modules, larger designs and X/Z semantics are untested.
+
+**Not authorized by this result:** the mutation engine, sequential equivalence, corpus collection,
+LLM calls and training.
+
 ## Other decisions requiring user input
 
-1. **Per-role models** — ACE-RTL uses a stronger Reflector than Generator.
+1. **Formal PoC sign-off** — review the three-control gate result and approve (or not) the
+   commit; then decide whether the next step is sequential-module equivalence (needs
+   SymbiYosys/eqy — a new tool decision) or the mutation engine.
+2. **Per-role models** — ACE-RTL uses a stronger Reflector than Generator.
    `role_model_map` already supports it; currently both are the 7B.
 
 ## Exact recommended next step
@@ -344,21 +409,17 @@ configuration `baseline-v1` names:
    dependency, vendor-IP, or compile requirements — so "select and audit a new source" is **not**
    triggered. The compilation/interface feasibility work itself is **done** — that is exactly
    what this 38-candidate screen was (`docs/opencores_pilot_manifest.md`), not a future task.
-   **The next task is formal-equivalence proof-of-concept planning and a local/NSCC
-   tool-availability preflight** (which formal-equivalence tool — e.g. Yosys/`eqy`/SymbiYosys —
-   is actually installable and usable, on which environment) — planning and environment-checking
-   only. **Still no mutation engine, synthetic corpus collection, LLM agent calls, or model
-   training.** Before the proof-of-concept is trusted on any of the 20 pilot modules, it must
-   first be validated on a very small subset of the fully eligible modules using **both a
-   known-equivalent positive control** (the module compared against itself, or an
-   equivalence-preserving transform, expected result `EQUIVALENT`) **and a known-different
-   negative control** (the module compared against a deliberately altered variant, expected
-   result `COUNTEREXAMPLE`) — a tool that cannot correctly distinguish both is not validated,
-   regardless of what it reports on real candidates.
+4a. **Formal-equivalence proof of concept — IN PROGRESS** (see the section above;
+   `docs/formal_equivalence_preflight.md`). The preflight is done, Yosys 0.69 is installed and chosen
+   (D-48), and the three-control gate (byte-identical positive, semantic-rewrite positive,
+   replay-confirmed counterexample) passed on `mux4to1` and `gray2bin`. **Immediate next step:
+   the user reviews the PoC and approves (or rejects) the commit.** Still no mutation engine,
+   synthetic corpus collection, LLM agent calls or model training.
 5. **Build the training corpus** per D-46/D-47 and `docs/learned_stopping_evaluation_protocol.md`
    §1, once a further explicit decision authorizes moving past feasibility screening: the
    selected golden-RTL source (the 20-module OpenCores pilot set) plus a controlled
-   mutation engine (does not exist yet) and formal-equivalence judging (tool not yet chosen).
+   mutation engine (does not exist yet) and formal-equivalence judging (combinational: Yosys 0.69,
+   D-48, PoC in progress; sequential: no tool chosen).
    VerilogEval, CVDP, and ResBench are **not** used for this corpus — they stay evaluation-only. A
    genuine **held-out repository/project split** governs training/dev (§1.5 of the protocol), the
    same leakage discipline as D-08's problem-level split, one level up. The D-43 k=3 protocol

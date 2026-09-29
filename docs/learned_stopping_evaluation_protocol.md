@@ -75,10 +75,15 @@ collection this harness has run so far.
 
 Candidate repairs are judged against the golden RTL using **formal equivalence
 where feasible**, not simulation-based testbench PASS/FAIL. This is a new
-capability: no formal-equivalence tool is present in `requirements.txt` or
-anywhere in this repo today. A prerequisite build step must add and pin one
-(e.g. an open-source Yosys-based equivalence flow such as `eqy`/SymbiYosys — to
-be confirmed and recorded in `docs/decision_log.md` before use, per D-06).
+capability, and this section's own requirement is that **any formal tool is
+chosen, and its exact version recorded in `docs/decision_log.md`, before it
+judges anything**. For combinational modules that is **D-48** (Yosys 0.69,
+Homebrew, laptop; the exact `yosys -V` string is recorded there and in every
+proof-of-concept record). It is a system tool, not a `requirements.txt`
+dependency. No tool is chosen yet for sequential modules (e.g. SymbiYosys/`eqy`);
+the same record-before-use requirement applies. *(Correction: an earlier
+version of this paragraph cited D-06 for tool pinning. D-06 concerns citation
+verification, not tools.)*
 
 **Pre-formal outcome is a separate, earlier stage.** Compilation/parser failure
 is its own outcome, checked before a candidate ever reaches the formal checker —
@@ -439,7 +444,9 @@ binding constraint.
   harness compatibility are all still unaudited and must be resolved and logged
   before execution, per D-06.
 - Which formal-equivalence tool is added, and its version/licensing — a build
-  prerequisite for §1.4, not decided here.
+  prerequisite for §1.4. Combinational modules: decided as D-48 (Yosys 0.69),
+  with a proof of concept in progress (`docs/formal_equivalence_preflight.md`).
+  Sequential modules: still open.
 - The mutation engine's exact category taxonomy — a build prerequisite for §1.2.
 
 None of these block writing this protocol; they block *running* it.

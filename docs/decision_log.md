@@ -676,3 +676,27 @@ formal-equivalence tool installed, no model trained, `baseline-v1` untouched.
 re-evaluated as a primary candidate for the full corpus (not automatically for a re-run pilot, since
 OpenCores' pilot results stand as their own evidence once collected).
 
+**D-48 — Yosys 0.69 (Homebrew, laptop) chosen as the initial combinational-equivalence tool.** 2026-09-30
+User decision, taken after the read-only preflight (`docs/formal_equivalence_preflight.md` §1 found
+no formal tool installed anywhere; NSCC was unreachable). Installed with `brew install yosys` on the
+laptop (macOS 15.5, arm64) — bottle `yosys--0.69.arm64_sequoia`, pulling `libtommath 1.3.0`,
+`tcl-tk 9.0.4_1`, `tomlplusplus 3.4.0`. Exact `yosys -V`:
+`Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)`.
+
+*Flow:* Yosys alone — elaborate both sides at shipped parameters, `miter -equiv -flatten
+-make_outputs -make_assert`, then the built-in SAT solver (`sat -prove-asserts -timeout 60`, minisat
+backend). For a combinational module one SAT query over the miter is a complete proof over all
+2-valued inputs; no external SMT solver is involved.
+*Explicitly not chosen (now):* eqy, SymbiYosys, z3, Boolector, OSS CAD Suite; NSCC is not used.
+*Scope:* **combinational modules only.** This does not choose a tool for the 12 sequential pilot
+modules, and it does not authorize a mutation engine. It is the tool under test in the formal
+proof of concept (`verilog_eval_demo/formal_poc.py`), which is in progress.
+
+*Why:* it is the minimum toolchain that can prove combinational equivalence — one binary, same flow
+on laptop and (later, if ever needed) NSCC — and its outcomes can be cross-checked by the
+already-installed Icarus Verilog 13.0 replaying every counterexample.
+*Known weakness:* Homebrew versions float. Every PoC record carries the verbatim `yosys -V`, and the
+formal-PoC control gate must be re-run after any Yosys upgrade before new outcomes are trusted.
+*Overturned by:* a control failing on this version; sequential modules requiring bounded/inductive
+proofs (SymbiYosys/eqy); designs too large for a single flat SAT query; or a need for
+laptop/NSCC version parity (OSS CAD Suite, pinned by release date).
