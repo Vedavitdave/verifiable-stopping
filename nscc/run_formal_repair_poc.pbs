@@ -1,0 +1,196 @@
+#!/bin/bash
+#PBS -N formal-repair-poc
+#PBS -P personal-dave0015
+#PBS -q normal
+#PBS -l select=1:ncpus=16:ngpus=1:mem=110gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+
+# First live formal-repair feasibility pilot (pre-registered as D-52). ONE run:
+#   run ID qwen25coder7b-t0-poc-r1 . the four accepted D-50 mutants . one trial each .
+#   qwen2.5-coder:7b . temperature 0.0 . temporary cap of 3 repair attempts.
+# It verifies end-to-end repair-trajectory collection on NSCC. It does NOT estimate model
+# quality, compare policies, claim a solve rate, or train anything. No retries, no second
+# run ID, no other model/temperature/trial count: a failure is reported, not retried.
+#
+# Fail-closed order -- every check completes before the first LLM call:
+#   1. repository root + clean TRACKED checkout (untracked files are ignored)
+#   2. python3, yosys, iverilog, vvp, ollama on PATH (versions printed)
+#   3. this run ID has no existing output (the harness also refuses; checked early here)
+#   4. gitignored inputs present with the exact committed bytes: the 2 golden OpenCores
+#      files and the 4 mutant files (checked by the harness's own loader)
+#   5. the 12-control formal-equivalence gate (formal_poc.py --runs 2) re-run with NSCC's
+#      own Yosys/Icarus in a TEMPORARY COPY of the working tree -- it rewrites
+#      results/formal_poc/records.jsonl, which would dirty this checkout and make the
+#      harness refuse; must exit 0 AND print "GATE: PASSED"; the checkout is re-checked
+#      clean afterwards
+#   6. ollama serve up, and qwen2.5-coder:7b already present (compute nodes have no
+#      internet: ollama and the weights must be installed from the LOGIN node first)
+#
+# Submit from the repository root (see docs/formal_repair_poc_plan.md for what must be
+# copied to NSCC first):
+#   qsub nscc/run_formal_repair_poc.pbs
+
+set -euo pipefail
+
+RUN_ID="qwen25coder7b-t0-poc-r1"
+MODEL_NAME="qwen2.5-coder:7b"
+JOB="${PBS_JOBID:-local}"
+
+cd "${PBS_O_WORKDIR:-$(pwd)}"
+REPO="$(pwd)"
+LOG_DIR="$REPO/external_sources/formal_repair_poc/nscc_logs"      # gitignored
+OLLAMA_PID=""
+GATE_DIR=""
+
+cleanup() {
+  if [ -n "$OLLAMA_PID" ]; then
+    echo "=== stopping ollama (pid $OLLAMA_PID) ==="
+    kill "$OLLAMA_PID" 2>/dev/null || true
+    wait "$OLLAMA_PID" 2>/dev/null || true
+  fi
+  if [ -n "$GATE_DIR" ] && [ -d "$GATE_DIR" ]; then
+    rm -rf "$GATE_DIR"
+  fi
+}
+trap cleanup EXIT
+
+fail() { echo "PREFLIGHT FAILED: $*" >&2; exit 2; }
+
+echo "=== job start: $(date) ==="
+echo "host: $(hostname)"
+echo "workdir: $REPO"
+
+# --- 1. repository root + clean tracked checkout ---------------------------------------
+TOP="$(git rev-parse --show-toplevel 2>/dev/null)" || fail "not inside a git checkout"
+[ "$TOP" = "$REPO" ] || fail "submit from the repository root ($TOP), not $REPO"
+GIT_HEAD="$(git rev-parse HEAD)"
+echo "git HEAD: $GIT_HEAD"
+tracked_dirty() { git status --porcelain --untracked-files=no; }
+DIRTY="$(tracked_dirty)" || fail "cannot read git status"
+if [ -n "$DIRTY" ]; then
+  printf '%s\n' "$DIRTY" | sed 's/^/  tracked change: /' >&2
+  fail "the tracked checkout is not clean"
+fi
+echo "tracked checkout: clean"
+
+module load miniforge3/25.3.1
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate vlsi
+export PATH="$HOME/ollama/bin:$PATH"
+
+# --- 2. tools ----------------------------------------------------------------------------
+for tool in python3 yosys iverilog vvp ollama; do
+  command -v "$tool" >/dev/null 2>&1 || fail "$tool is not on PATH"
+done
+PY_VER="$(python3 --version 2>&1)"
+YOSYS_VER="$(yosys -V 2>&1 | head -n 1)"
+IVERILOG_VER="$(iverilog -V 2>&1 | head -n 1)"
+OLLAMA_VER="$(ollama --version 2>&1 | tail -n 1)"
+GPU="$(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null | head -n 1)" \
+  || GPU="unavailable"
+echo "python:   $PY_VER"
+echo "yosys:    $YOSYS_VER"
+echo "iverilog: $IVERILOG_VER"
+echo "ollama:   $OLLAMA_VER"
+echo "gpu:      ${GPU:-unavailable}"
+
+# --- 3. no existing output for this run ID -------------------------------------------------
+for d in "results/formal_repair_poc/$RUN_ID" "external_sources/formal_repair_poc/$RUN_ID"; do
+  [ ! -e "$d" ] || fail "$d already exists; live runs never append (D-51)"
+done
+
+# --- 4. gitignored inputs with the committed bytes ------------------------------------------
+python3 - <<'PY' || fail "gitignored golden/mutant inputs are missing or differ from the committed records"
+import sys
+sys.path.insert(0, "verilog_eval_demo")
+import formal_repair_poc as RP
+starts = RP.load_accepted_mutations(RP.MUTATION_RECORDS, RP.ROOT)
+assert len(starts) == 4, f"expected 4 accepted mutants, found {len(starts)}"
+for s in starts:
+    print(f"  input ok: {s.mutation_id}  golden {s.golden_sha256[:12]}  mutant {s.mutant_sha256[:12]}")
+PY
+
+# --- 5. formal gate on NSCC's own tools, in a temporary copy ----------------------------------
+mkdir -p "$LOG_DIR"
+GATE_LOG="$LOG_DIR/formal_gate_${JOB}.log"
+GATE_DIR="$(mktemp -d "${TMPDIR:-/tmp}/formal_gate.XXXXXX")"
+echo "=== formal gate in temporary copy $GATE_DIR (log: $GATE_LOG) ==="
+tar -C "$REPO" --exclude=./.git --exclude=./results -cf - . | tar -C "$GATE_DIR" -xf -
+set +e
+(cd "$GATE_DIR" && python3 verilog_eval_demo/formal_poc.py --runs 2) > "$GATE_LOG" 2>&1
+GATE_RC=$?
+set -e
+tail -n 5 "$GATE_LOG"
+if [ "$GATE_RC" -ne 0 ] || ! grep -qx "GATE: PASSED" "$GATE_LOG"; then
+  fail "formal gate did not pass on NSCC tools (exit $GATE_RC); see $GATE_LOG"
+fi
+GATE_RESULT="PASSED (12 controls x 2 runs)"
+DIRTY="$(tracked_dirty)" || fail "cannot read git status after the gate"
+[ -z "$DIRTY" ] || fail "the tracked checkout became dirty during the gate: $DIRTY"
+echo "formal gate: $GATE_RESULT; tracked checkout still clean"
+
+# --- 6. ollama + model ------------------------------------------------------------------------
+OLLAMA_LOG="$LOG_DIR/ollama_serve_${JOB}.log"
+echo "=== starting ollama serve (log: $OLLAMA_LOG) ==="
+ollama serve > "$OLLAMA_LOG" 2>&1 &
+OLLAMA_PID=$!
+echo "waiting for ollama to answer on :11434 (up to ~2 min)..."
+READY=0
+for _ in $(seq 1 24); do
+  if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then READY=1; break; fi
+  sleep 5
+done
+[ "$READY" -eq 1 ] || fail "ollama did not become ready"
+MODELS="$(ollama list)" || fail "ollama list failed"
+MODEL_LINE="$(printf '%s\n' "$MODELS" | awk -v m="$MODEL_NAME" '$1 == m')"
+[ -n "$MODEL_LINE" ] || fail "$MODEL_NAME is not installed; pull it on the LOGIN node first"
+echo "model present: $MODEL_LINE"
+
+# --- the one permitted live experiment --------------------------------------------------------
+echo
+echo "=== live formal-repair pilot: $RUN_ID ($(date)) ==="
+SECONDS=0
+set +e
+python3 verilog_eval_demo/formal_repair_poc.py \
+  --live \
+  --run-id qwen25coder7b-t0-poc-r1 \
+  --trials 1 \
+  --model qwen2.5-coder:7b \
+  --temperature 0.0
+RUN_RC=$?
+set -e
+RUN_SECONDS=$SECONDS
+
+# --- summary ----------------------------------------------------------------------------------
+OUT="results/formal_repair_poc/$RUN_ID"
+echo
+echo "=================== END-OF-JOB SUMMARY ==================="
+echo "host:        $(hostname)"
+echo "gpu:         ${GPU:-unavailable}"
+echo "git commit:  $GIT_HEAD"
+echo "yosys:       $YOSYS_VER"
+echo "iverilog:    $IVERILOG_VER"
+echo "ollama:      $OLLAMA_VER"
+echo "model:       $MODEL_LINE"
+echo "formal gate: $GATE_RESULT"
+echo "live run:    exit $RUN_RC after ${RUN_SECONDS}s"
+python3 - "$OUT" <<'PY' || echo "(summary could not be read)"
+import json, pathlib, sys
+out = pathlib.Path(sys.argv[1])
+cfg, traj = out / "config.json", out / "trajectories.jsonl"
+print(f"config.json:       {cfg if cfg.is_file() else 'NOT CREATED'}")
+print(f"trajectories.jsonl: {traj if traj.is_file() else 'NOT CREATED'}")
+if not traj.is_file():
+    sys.exit(0)
+recs = [json.loads(l) for l in traj.read_text().splitlines() if l.strip()]
+terms = [r for r in recs if r["record_type"] == "terminal"]
+print(f"records: {len(recs)} ({len(recs) - len(terms)} attempt, {len(terms)} terminal)")
+for t in terms:
+    print(f"  {t['mutation_id']:22s} {t['terminal_reason']:24s} attempts={t['total_attempts']}"
+          f"  in={t['total_input_tokens']} out={t['total_output_tokens']}")
+print(f"total tokens: input={sum(t['total_input_tokens'] for t in terms)} "
+      f"output={sum(t['total_output_tokens'] for t in terms)}")
+PY
+echo "=== job end: $(date) ==="
+exit "$RUN_RC"

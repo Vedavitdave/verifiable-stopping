@@ -21,8 +21,13 @@ counterexample) on `mux4to1` + `gray2bin`. No sequential designs, no X/Z semanti
 that the reference RTL is a proven specification** · **narrow combinational mutation pilot
 AUTHORIZED and run (D-50): 4/4 hand-chosen semantic mutations on `mux4to1` + `gray2bin` accepted,
 each a replay-confirmed `COUNTEREXAMPLE` (`docs/mutation_pilot_plan.md`); a feasibility pilot, not a
-training corpus. Corpus collection, LLM calls, LLM repair trajectories and training remain
-UNAUTHORIZED**
+training corpus** · **formal-repair harness (`formal_repair_poc.py`): dry-run implementation
+AUTHORIZED and tested (D-51). Fixed temporary cap of 3 repair attempts; immutable per-run output
+directories keyed by `--run-id`** · **exactly ONE live feasibility pilot pre-registered (D-52):
+on NSCC/A100 via `nscc/run_formal_repair_poc.pbs`, run ID `qwen25coder7b-t0-poc-r1`, 4 mutants ×
+1 trial, `qwen2.5-coder:7b`, temperature 0.0; NSCC tools validated by the formal gate in the same
+job before any call. Not yet submitted. It is not a model-quality or stopping-policy estimate, and
+no second run is authorized. Corpus collection and training remain UNAUTHORIZED**
 **Trajectory schema v3 (telemetry-only bump from v2; sampling/seed scheme unchanged) · seed
 scheme v2 · 232 tests passing · harness validated**
 
@@ -123,6 +128,10 @@ verilog_eval_demo/tests/        test_mutation_poc.py     (manifest/replacement l
 docs/                           mutation_pilot_plan.md   (mutation pilot plan + results; new)
 results/mutation_poc/           records.jsonl            (4 mutation records; mutants/logs live in
                                                           gitignored external_sources/mutation_poc/)
+verilog_eval_demo/              formal_repair_poc.py     (formal-repair trajectory harness, D-51; new)
+verilog_eval_demo/tests/        test_formal_repair_poc.py  (offline harness tests; new)
+nscc/                           run_formal_repair_poc.pbs  (the one D-52 live pilot job; new)
+docs/                           formal_repair_poc_plan.md  (harness plan, policy, schema; new)
 docs/                           formal_equivalence_preflight.md  (preflight + PoC plan/results; new)
 results/formal_poc/             records.jsonl            (12 PoC records; fixtures/logs live in
                                                           gitignored external_sources/formal_poc/)
@@ -142,10 +151,16 @@ results/formal_poc/             records.jsonl            (12 PoC records; fixtur
   project runner and is authoritative.)
 - **Laptop test runner, 2026-09-30:** pytest is not installed for any Python on the laptop, so the
   formal-PoC session used `python3 -m unittest discover -s verilog_eval_demo/tests -t .` →
-  **263 tests OK**: the 224 previously collected (the unittest subset of the 232), plus 23
-  verifier contract tests in `test_formal_equivalence.py` (the 13 that call Yosys/Icarus are
-  skipped where those tools are absent), plus 16 tool-free mutation-pilot tests in
-  `test_mutation_poc.py`.
+  **301 tests OK**, made up of:
+  - the 224 previously collected (the unittest subset of the 232);
+  - 23 verifier contract tests in `test_formal_equivalence.py` (the 13 that call Yosys/Icarus
+    are skipped where those tools are absent);
+  - 16 tool-free mutation-pilot tests in `test_mutation_poc.py`;
+  - 38 formal-repair harness tests in `test_formal_repair_poc.py` (mocked model; 1 end-to-end
+    test uses the real Yosys/Icarus; 3 use a real temporary git repository).
+- **Formal-repair harness dry run (D-51)** — `python3 verilog_eval_demo/formal_repair_poc.py` →
+  4/4 starting mutants validated and re-verified; attempt-1 prompts built and isolation-checked.
+  No model call and no trajectory record.
 - **Mutation pilot (D-50)** — `python3 verilog_eval_demo/mutation_poc.py` → 4/4 accepted, each a
   replay-confirmed `COUNTEREXAMPLE`; see "Narrow combinational mutation pilot" below.
 - **Formal-equivalence PoC (D-48)** — `python3 verilog_eval_demo/formal_poc.py --runs 2` → 12/12
@@ -430,12 +445,67 @@ fixtures.
 **Still UNAUTHORIZED:** corpus collection, LLM calls, LLM repair trajectories, stopping-model or
 other training, sequential equivalence, new modules, and syntax-error mutations.
 
+## Formal-repair trajectory harness — dry run AUTHORIZED and tested (D-51)
+
+Plan, policy, schema and isolation rules: `docs/formal_repair_poc_plan.md`.
+
+**What it does:**
+- `formal_repair_poc.py` runs `known mutant → repair attempt → compile → formal verifier →
+  counterexample feedback → next attempt or terminal` for the four accepted D-50 mutants.
+- Golden RTL reaches only `check_equivalence()`.
+- Prompts carry only the module name, the latest candidate and bounded verifier feedback, and are
+  isolation-checked before any call.
+
+**Fixed temporary policy:** `revise_latest`, at most 3 repair attempts, stop on `EQUIVALENT`.
+This is a trajectory-collection cap, not the learned stopping policy or a baseline.
+
+**Terminal rules (confirmed, D-51):**
+- `SOLVED` / `REPAIR_BUDGET_EXHAUSTED` / `MODEL_OUTPUT_INVALID` / `VERIFIER_UNKNOWN`;
+- a compile failure consumes an attempt but is repairable from compiler feedback;
+- an interface or parameter change is `MODEL_OUTPUT_INVALID`.
+
+**Provenance:**
+- `--live` requires `--run-id`, and each run gets its own immutable
+  `results/formal_repair_poc/<run-id>/` (`config.json` written before any call, plus
+  `trajectories.jsonl`) and `external_sources/formal_repair_poc/<run-id>/`.
+- Existing output is refused, never appended to.
+- `--live` also requires a **clean tracked worktree**. Modified, staged or deleted tracked files,
+  or an unreadable git status, refuse the run before anything is read or created. Untracked files,
+  such as the ledger-inspection `.ndjson`, are ignored. Commit the harness itself before any live
+  run: an untracked harness would pass the guard, but HEAD wouldn't contain it.
+- Every record carries `run_id`.
+- Seeds exclude the run ID, so repeated runs isolate model/server variation.
+
+**Status:** no live model call has been made, and no trajectory record exists.
+
+**First live pilot pre-registered (D-52), on NSCC/A100 only:**
+- job `nscc/run_formal_repair_poc.pbs` (1 GPU, 16 CPUs, 110 GB, 2 h);
+- run ID `qwen25coder7b-t0-poc-r1`: the four D-50 mutants, one trial each, `qwen2.5-coder:7b`,
+  temperature 0.0, the 3-attempt cap;
+- it's a feasibility run, not an estimate of model quality or stopping-policy performance.
+
+Before any LLM call the job fails closed on:
+- a dirty tracked checkout;
+- missing `python3`, `yosys`, `iverilog`, `vvp` or `ollama`;
+- existing output for the run ID;
+- gitignored inputs that differ from the committed records;
+- the 12-control formal gate not passing on NSCC's own tools (run in a temporary copy of the
+  working tree);
+- the model not being installed.
+
+The job has **not been submitted.** No second run is authorized. Local work stays dry-run and
+testing only.
+
+**Known risk:** the starting mutants keep the OpenCores file header, a public-source
+contamination risk. Not mitigated.
+
 ## Other decisions requiring user input
 
-1. **Next step after the D-50 mutation pilot** — decide between, for example, a first
-   (separately authorized) LLM repair experiment on the four accepted mutants, widening the
-   mutation pilot to more modules or categories, or sequential-module equivalence (needs
-   SymbiYosys/eqy — a new tool decision). None of these is authorized yet.
+1. **Submit the D-52 NSCC pilot, then review it** — after copying the gitignored inputs to NSCC
+   and confirming Yosys is on NSCC's PATH (see `docs/formal_repair_poc_plan.md`), submit
+   `nscc/run_formal_repair_poc.pbs` once. Any further live run, widening the mutation pilot, or
+   sequential-module equivalence (which needs SymbiYosys/eqy, a new tool decision) needs review
+   and a new decision.
 2. **Per-role models** — ACE-RTL uses a stronger Reflector than Generator.
    `role_model_map` already supports it; currently both are the 7B.
 
@@ -475,9 +545,18 @@ other training, sequential equivalence, new modules, and syntax-error mutations.
    `docs/formal_equivalence_preflight.md`). The reusable verifier `formal_equivalence.py` passed
    the three-control gate on `mux4to1` and `gray2bin`.
 4b. ~~Narrow combinational mutation pilot.~~ **Authorized and run (D-50)**: 4/4 mutations accepted
-   as replay-confirmed counterexamples (`docs/mutation_pilot_plan.md`). **Immediate next step: a
-   separate, explicit decision** on what follows (see "Other decisions requiring user input" #1).
-   Still no synthetic corpus collection, LLM agent calls, repair trajectories or model training.
+   as replay-confirmed counterexamples (`docs/mutation_pilot_plan.md`).
+4c. ~~Formal-repair harness (dry run).~~ **Authorized and tested (D-51)**
+   (`docs/formal_repair_poc_plan.md`).
+4d. **D-52 live pilot: pre-registered, NOT yet submitted.** It's one NSCC/A100 job,
+   `nscc/run_formal_repair_poc.pbs`, for run ID `qwen25coder7b-t0-poc-r1`. **Immediate next
+   step:**
+   1. sync the gitignored inputs to NSCC;
+   2. confirm Yosys is available there;
+   3. submit once;
+   4. review the outcome before anything else.
+
+   Still no synthetic corpus collection or model training.
 5. **Build the training corpus** per D-46/D-47 and `docs/learned_stopping_evaluation_protocol.md`
    §1, once a further explicit decision authorizes moving past feasibility screening: the
    selected golden-RTL source (the 20-module OpenCores pilot set) plus a controlled

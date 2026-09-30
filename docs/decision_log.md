@@ -761,3 +761,85 @@ mutations. The OpenCores files remain reference implementations, not proven spec
 
 *Overturned by:* a pinned golden source changing, a verifier change that alters these verdicts, or
 evidence that the accepted mutants are unsuitable as repair starting points.
+
+**D-51 — Formal-repair harness: dry-run implementation authorized and tested; live calls still need a separate decision; two terminal-policy rules confirmed.** 2026-09-30
+User decision. `verilog_eval_demo/formal_repair_poc.py` (plan: `docs/formal_repair_poc_plan.md`)
+implements `known mutant → repair attempt → compile → formal verifier → counterexample feedback →
+next attempt or terminal outcome` for the four accepted D-50 mutants. It uses one fixed, temporary
+policy: `revise_latest`, at most 3 repair attempts, stop on `EQUIVALENT`, with terminal outcomes
+`SOLVED` / `REPAIR_BUDGET_EXHAUSTED` / `MODEL_OUTPUT_INVALID` / `VERIFIER_UNKNOWN`. This is a
+trajectory-collection cap, **not** the learned stopping policy and **not** a research baseline.
+
+*Authorized:* the dry-run/mock implementation and its offline tests. Without `--live` nothing is
+generated.
+
+*Confirmed terminal-policy rules:*
+1. A compile failure consumes an attempt but is repairable: the compiler feedback drives the next
+   attempt.
+2. An interface or parameter change is `MODEL_OUTPUT_INVALID`, because it breaks the prompt's
+   preserve-interface requirement.
+
+*Provenance:*
+- `--live` requires a safe `--run-id`.
+- `--live` requires a **clean tracked worktree** (`git status --untracked-files=no`), checked
+  before the mutation records are read or anything is created. Modified, staged or deleted
+  tracked files, or an unreadable git status, refuse the run, so the recorded Git HEAD
+  reproduces the code that ran (`tracked_changes: false`). Untracked files, such as the
+  ledger-inspection `.ndjson`, are ignored.
+- Each live run writes to its own immutable `results/formal_repair_poc/<run-id>/` (with
+  `config.json` written before any model call, and `trajectories.jsonl`) and
+  `external_sources/formal_repair_poc/<run-id>/`. A run refuses to start if either exists, and
+  never appends.
+- Every record carries `run_id`.
+- The seed (`formal-repair-poc/v1 | mutation ID | model | trial | attempt`) deliberately excludes
+  the run ID, so a repeated run measures model/server variation.
+
+*Isolation:* golden RTL reaches only `check_equivalence()`. Prompts carry only the module name,
+the latest candidate and bounded verifier feedback, and are checked against mutation metadata and
+golden text before any call.
+
+*Does NOT authorize:* any live LLM/Ollama call, trajectory collection, corpus collection or
+training. Live runs need their own explicit decision.
+
+*Overturned by:* a live-run decision that changes the policy or cap, or evidence (for example the
+known OpenCores-header contamination risk, recorded in the plan) that the starting points or the
+prompt design are unsuitable.
+
+**D-52 — Pre-registered: exactly one live formal-repair feasibility pilot, on NSCC (A100), not the laptop.** 2026-09-30
+User authorization. The pilot runs once, as the NSCC batch job `nscc/run_formal_repair_poc.pbs`
+(1 GPU, 16 CPUs, 110 GB, 2 h, `personal-dave0015`, `normal` queue). Local work stays dry-run and
+testing only.
+
+*Pre-registered configuration:*
+- **Run ID:** `qwen25coder7b-t0-poc-r1`.
+- **Mutants:** the four accepted D-50 mutants (`OC26-mux4to1-CBP01`, `OC26-mux4to1-CINV01`,
+  `OC22-gray2bin-OPSUB01`, `OC22-gray2bin-OBO01`).
+- **Model:** `qwen2.5-coder:7b`, temperature `0.0`, one trial per mutant.
+- **Policy:** the temporary cap of 3 repair attempts, with the D-51 terminal rules.
+- **Command:** exactly
+  `formal_repair_poc.py --live --run-id qwen25coder7b-t0-poc-r1 --trials 1 --model qwen2.5-coder:7b --temperature 0.0`.
+  No retries, no other run ID, model, temperature or trial count.
+
+*NSCC tool compatibility is validated in the same job, before any LLM call.* The job fails closed
+unless each of these holds:
+1. the checkout is clean (tracked files);
+2. `python3`, `yosys`, `iverilog`, `vvp` and `ollama` are present;
+3. the run ID has no existing output;
+4. the gitignored golden and mutant inputs match the committed records byte for byte;
+5. the 12-control formal gate (`formal_poc.py --runs 2`) passes on NSCC's own Yosys/Icarus. It
+   runs in a temporary copy of the working tree, so its rewrite of
+   `results/formal_poc/records.jsonl` cannot dirty the checkout;
+6. `qwen2.5-coder:7b` is already installed.
+
+*Purpose:* verify end-to-end repair-trajectory collection on the official venue, and inspect the
+outcomes.
+
+*What this pilot is not:* one four-mutant, one-trial feasibility run. It does **not** estimate model
+quality or stopping-policy performance, compare policies, claim a solve rate, or produce training
+data.
+
+*No second run is authorized.* Any further live run, including a re-run after a failure, needs
+review and a new decision.
+
+*Overturned by:* failure of any preflight guard (the pilot then doesn't run, and the cause is
+reviewed before anything else), or review of this pilot's outcome.
