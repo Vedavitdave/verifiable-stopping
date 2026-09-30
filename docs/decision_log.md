@@ -906,3 +906,40 @@ live pilot needs an explicit decision.** Suggested order:
 1. pull on NSCC;
 2. run the diagnostic on a compute node;
 3. only then decide on a retry.
+
+**D-55 — D-54 refuted: git is not usable in the default compute-node environment; the cause is not just a missing PATH entry. A live retry remains unauthorized.** 2026-09-30
+*Evidence (reported from the committed `nscc/diag_git_preflight.pbs` on a compute node):* git was
+not found before appending `/usr/bin:/bin`, **and still not found after**. Both git checks
+(`rev-parse --show-toplevel`, `status --porcelain`) exited **127**, "command not found".
+
+*Finding:* D-54's explanation, that git exists but `/usr/bin` was missing from the batch PATH, is
+**refuted**. **git is not usable in the default compute-node environment** — not on the batch PATH,
+and not after appending `/usr/bin:/bin` — although the login node has `/usr/bin/git` 2.43.7. This
+is what stopped the D-52 job (`25637270.pbs101`, zero model calls, D-53). Whether the
+Miniforge/`vlsi` environment or an NSCC module provides git is not yet known; that is what
+`nscc/diag_git_env.pbs` determines.
+
+*Consequences for the committed runner (`a123226`):*
+- Its appended `/usr/bin:/bin` had no effect, so it is **removed** in the commit that records this
+  entry. The explicit git-availability check and git's unsuppressed stderr stay.
+- Its git checks run **before** `module load` / `conda activate`. So even if the runner's
+  environment provides git, the runner would still fail as it stands.
+
+Beyond removing that line, any change to the runner (for example moving the git checks after
+environment activation) is a later decision.
+
+*Next (prepared, not committed or submitted):* `nscc/diag_git_env.pbs`, CPU-only. It makes no
+model, formal or mutation call, and installs or loads nothing beyond `miniforge3/25.3.1`. It:
+- records the raw compute-node environment using shell builtins;
+- looks for an NSCC git module (`module avail` / `module spider`) without loading one;
+- loads the runner's exact environment (`module load miniforge3/25.3.1`, conda hook,
+  `conda activate vlsi`);
+- then checks whether git resolves, and runs `rev-parse` plus the clean-tracked `status`.
+
+Possible remedies are **options, not decisions**, and none is taken:
+- git from the runner's conda environment, if present, with the check moved after activation;
+- an NSCC git module;
+- verifying the clean checkout on the login node at submission time.
+
+*Rule:* **a live retry remains unauthorized** (D-53). Run ID `qwen25coder7b-t0-poc-r1` is
+unchanged and still has no output.

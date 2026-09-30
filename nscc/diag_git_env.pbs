@@ -1,0 +1,149 @@
+#!/bin/bash
+#PBS -N git-env-diag
+#PBS -P personal-dave0015
+#PBS -q normal
+#PBS -l select=1:ncpus=1:mem=2gb
+#PBS -l walltime=00:10:00
+#PBS -j oe
+
+# Diagnostic ONLY (D-55). nscc/diag_git_preflight.pbs showed that git is NOT usable in the
+# default compute-node environment, even after appending /usr/bin:/bin (both git checks exit
+# 127), which refutes D-54's PATH-only explanation. This job determines whether the
+# Miniforge/vlsi environment the live runner loads, or an NSCC module, provides it:
+#   module load miniforge3/25.3.1 ; source the conda shell hook ; conda activate vlsi
+# It also looks (read-only) for an NSCC git module, but never loads one.
+#
+# It makes NO Ollama or model call, NO formal-verification call, NO mutation or trajectory
+# work, requests no GPU, installs nothing, loads no module other than miniforge3/25.3.1, and
+# writes no tracked file. Every git command is read-only (GIT_OPTIONAL_LOCKS=0). Tool checks
+# for yosys/iverilog/vvp/ollama are `command -v` lookups only -- nothing is executed.
+#
+# Exit 0 only if, after the runner's environment is loaded, git resolves AND
+# `git rev-parse --show-toplevel` AND `git status --porcelain --untracked-files=no` succeed.
+#
+# Submit from the pilot checkout's root:
+#   cd ~/verifiable-stopping-formal-pilot && qsub nscc/diag_git_env.pbs
+
+export GIT_OPTIONAL_LOCKS=0
+section() { printf '\n=== %s ===\n' "$1"; }
+
+# Shell builtins only until the environment is loaded: nothing here relies on PATH (sed,
+# head, etc. may be missing from the raw batch environment just as git is).
+indent() {   # pure-bash replacement for `sed 's/^/  /'`
+  local line
+  while IFS= read -r line || [ -n "$line" ]; do printf '  %s\n' "$line"; done
+}
+where() {   # `command -v` for each name, or NOT FOUND
+  local t
+  for t in "$@"; do
+    printf '  %-9s %s\n' "$t" "$(command -v "$t" 2>/dev/null || echo 'NOT FOUND')"
+  done
+}
+probe_git_files() {   # does a git binary exist at the usual absolute paths?
+  local f
+  for f in /usr/bin/git /bin/git /usr/local/bin/git /opt/bin/git; do
+    if [ -x "$f" ]; then echo "  $f: present"; else echo "  $f: absent"; fi
+  done
+}
+
+# ---- 1. raw compute-node environment, exactly as PBS provides it -------------------------
+section "1. raw environment (as PBS provides it)"
+echo "BASH_VERSION:  ${BASH_VERSION:-<unset>}"
+echo "SHELL:         ${SHELL:-<unset>}"
+echo "HOME:          ${HOME:-<unset>}"
+echo "USER:          ${USER:-<unset>}"
+echo "HOSTNAME:      ${HOSTNAME:-<unset>}"
+echo "PBS_JOBID:     ${PBS_JOBID:-<unset>}"
+echo "PBS_O_WORKDIR: ${PBS_O_WORKDIR:-<unset>}"
+echo "PATH:          ${PATH:-<unset>}"
+echo "MODULEPATH:    ${MODULEPATH:-<unset>}"
+echo "tool lookup on the raw PATH:"
+where git date hostname env sed grep ls module conda python3
+echo "git at absolute paths:"
+probe_git_files
+echo "is 'module' defined here? (type -t: function/alias/file, empty if not)"
+echo "  $(type -t module 2>/dev/null || echo 'not defined')"
+echo "full exported environment (bash builtin 'export -p'):"
+export -p | indent
+
+if [ -z "${PBS_O_WORKDIR:-}" ]; then
+  echo "PBS_O_WORKDIR is unset; cannot diagnose the submission directory" >&2
+  exit 2
+fi
+cd "$PBS_O_WORKDIR" || { echo "cd \"$PBS_O_WORKDIR\" failed" >&2; exit 2; }
+
+# ---- 2. is there an NSCC git module? (look only; never load) --------------------------------
+section "2. NSCC git module availability (read-only; nothing loaded)"
+if type module >/dev/null 2>&1; then
+  echo "module avail git:"
+  module avail git 2>&1 | indent
+  echo "module spider git (Lmod only; harmless if unsupported):"
+  module spider git 2>&1 | indent
+else
+  echo "  'module' is not defined in the raw batch environment"
+fi
+
+# ---- 3. load the live runner's exact environment -----------------------------------------------
+section "3. load the live runner's environment"
+echo "\$ module load miniforge3/25.3.1"
+module load miniforge3/25.3.1
+MODULE_RC=$?
+echo "  exit code: $MODULE_RC"
+CONDA_BASE="$(conda info --base 2>&1)"
+CONDA_INFO_RC=$?
+echo "\$ conda info --base  ->  $CONDA_BASE  (exit $CONDA_INFO_RC)"
+echo "\$ source \"\$CONDA_BASE/etc/profile.d/conda.sh\""
+# shellcheck disable=SC1091
+source "$CONDA_BASE/etc/profile.d/conda.sh"
+HOOK_RC=$?
+echo "  exit code: $HOOK_RC"
+echo "\$ conda activate vlsi"
+conda activate vlsi
+ACTIVATE_RC=$?
+echo "  exit code: $ACTIVATE_RC"
+echo "CONDA_PREFIX: ${CONDA_PREFIX:-<unset>}"
+echo "PATH now:     $PATH"
+echo "module list:"
+module list 2>&1 | indent
+
+section "4. tool lookup after the runner's environment is loaded (lookups only)"
+where git python3 yosys iverilog vvp curl tar mktemp awk
+echo "git at absolute paths:"
+probe_git_files
+echo "is git a package in the active conda env? (conda list, read-only)"
+conda list '^git$' 2>&1 | indent
+
+# ---- 5. the live runner's two git checks, in this environment ----------------------------------
+section "5. git checks after loading the runner's environment"
+if command -v git >/dev/null 2>&1; then
+  GIT_AFTER="found"
+  echo "git: $(command -v git) ($(git --version 2>&1))"
+else
+  GIT_AFTER="NOT FOUND"
+  echo "git: NOT FOUND"
+fi
+echo "\$ git -C \"\$PBS_O_WORKDIR\" rev-parse --show-toplevel"
+git -C "$PBS_O_WORKDIR" rev-parse --show-toplevel
+TOPLEVEL_RC=$?
+echo "  exit code: $TOPLEVEL_RC"
+echo "\$ git -C \"\$PBS_O_WORKDIR\" status --porcelain --untracked-files=no"
+git -C "$PBS_O_WORKDIR" status --porcelain --untracked-files=no
+STATUS_RC=$?
+echo "  exit code: $STATUS_RC"
+
+section "result"
+echo "module load exit:               $MODULE_RC"
+echo "conda activate vlsi exit:       $ACTIVATE_RC"
+echo "git after runner environment:   $GIT_AFTER"
+echo "rev-parse --show-toplevel exit: $TOPLEVEL_RC"
+echo "status --porcelain exit:        $STATUS_RC"
+if [ "$MODULE_RC" -ne 0 ] || [ "$HOOK_RC" -ne 0 ] || [ "$ACTIVATE_RC" -ne 0 ]; then
+  echo "DIAGNOSTIC: INCONCLUSIVE -- the runner's environment did not load (see section 3)"
+  exit 1
+fi
+if [ "$GIT_AFTER" = "found" ] && [ "$TOPLEVEL_RC" -eq 0 ] && [ "$STATUS_RC" -eq 0 ]; then
+  echo "DIAGNOSTIC: git WORKS once the runner's module+conda environment is loaded"
+  exit 0
+fi
+echo "DIAGNOSTIC: git is NOT usable even after loading the runner's environment"
+exit 1

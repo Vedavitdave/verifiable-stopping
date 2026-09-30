@@ -500,14 +500,16 @@ Before any LLM call the job fails closed on:
 - That was before `module load`, any output directory, the formal gate, or `ollama serve`, so
   nothing was created for run ID `qwen25coder7b-t0-poc-r1`.
 - The same checkout (`~/verifiable-stopping-formal-pilot`, git 2.43.7) works on the login node.
-- **Cause found (D-54):** the compute node's batch PATH lacks `/usr/bin`, so `git` wasn't found.
-- **Fix committed, not yet run on NSCC:**
-  - the runner now appends `/usr/bin:/bin` to PATH before any external command;
-  - it fails clearly if git is still missing;
-  - it no longer hides git's stderr.
-- The read-only, CPU-only diagnostic `nscc/diag_git_preflight.pbs` now shows git's availability
-  before and after the identical fix. Locally, with a stripped PATH, it reports the fix
-  confirmed; this hasn't been shown on NSCC yet.
+- **D-54's PATH explanation is REFUTED (D-55).** On a compute node, git was not found before or
+  after appending `/usr/bin:/bin`, and both git checks exited 127. **git is not usable in the
+  default compute-node environment.** Whether Miniforge/`vlsi` or an NSCC module provides it is
+  not yet known.
+- The ineffective `/usr/bin:/bin` PATH line has been removed from the runner. Its explicit
+  git-availability check and unsuppressed git stderr stay. Its git checks still run *before*
+  `module load` / `conda activate`.
+- **Next diagnostic (prepared, not committed or submitted):** `nscc/diag_git_env.pbs`, CPU-only
+  and read-only. It checks whether git appears once the runner's exact module + conda `vlsi`
+  environment is loaded, and whether an NSCC git module exists, without loading one.
 
 **Any retry needs an explicit decision.** No second run is authorized. Local work stays dry-run
 and testing only.
@@ -517,12 +519,16 @@ contamination risk. Not mitigated.
 
 ## Other decisions requiring user input
 
-1. **Confirm the PATH fix on NSCC, then decide on a retry (D-53, D-54):**
-   1. `git pull` the NSCC pilot checkout (the fix and diagnostic are committed);
-   2. submit the read-only `nscc/diag_git_preflight.pbs` and confirm "PATH fix CONFIRMED" on a
-      compute node;
-   3. then decide explicitly whether to retry the pilot, and whether to reuse run ID
+1. **Find where git can come from on a compute node (D-55):**
+   1. review, commit and pull `nscc/diag_git_env.pbs`;
+   2. submit it (CPU-only, read-only);
+   3. choose a remedy: git from the runner's conda environment with the check moved after
+      activation, an NSCC git module, or verifying the clean checkout on the login node at
+      submission;
+   4. only then decide explicitly on a retry, and whether to reuse run ID
       `qwen25coder7b-t0-poc-r1`, which has no output.
+
+   **A live retry remains unauthorized.**
 
    Any other live run, widening the mutation pilot, or sequential-module equivalence needs review
    and a new decision.
@@ -569,10 +575,10 @@ contamination risk. Not mitigated.
 4c. ~~Formal-repair harness (dry run).~~ **Authorized and tested (D-51)**
    (`docs/formal_repair_poc_plan.md`).
 4d. **D-52 live pilot: submitted once as `25637270.pbs101`, FAILED at preflight step 1 with zero
-   model calls (D-53). Cause: `/usr/bin` missing from the compute node's batch PATH; runner fix
-   committed, not yet run on NSCC (D-54).** **Immediate next step:** pull on NSCC, confirm the fix
-   with the read-only diagnostic on a compute node, then make an explicit retry decision. Nothing is to be
-   retried automatically.
+   model calls (D-53). D-54's PATH explanation is refuted: git is not usable in the default
+   compute-node environment (D-55).** **Immediate next step:** run the read-only
+   `nscc/diag_git_env.pbs` to see whether the runner's module + conda environment provides git,
+   then choose a remedy. **A live retry remains unauthorized;** nothing is retried automatically.
 
    Still no synthetic corpus collection or model training.
 5. **Build the training corpus** per D-46/D-47 and `docs/learned_stopping_evaluation_protocol.md`

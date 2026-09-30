@@ -33,12 +33,6 @@
 
 set -euo pipefail
 
-# D-54: on the NSCC compute node the batch PATH lacked /usr/bin, so `git` (and other system
-# tools such as date and hostname) were not found; job 25637270.pbs101 stopped at its first
-# git call. Append the standard system directories before ANY external command. Appending,
-# not prepending, keeps whatever the batch PATH (and later module/conda) already prefers.
-export PATH="${PATH:+$PATH:}/usr/bin:/bin"
-
 RUN_ID="qwen25coder7b-t0-poc-r1"
 MODEL_NAME="qwen2.5-coder:7b"
 JOB="${PBS_JOBID:-local}"
@@ -69,7 +63,7 @@ echo "workdir: $REPO"
 
 # --- 1. repository root + clean tracked checkout ---------------------------------------
 command -v git >/dev/null 2>&1 \
-  || fail "git is not on PATH even after adding /usr/bin and /bin (PATH=$PATH)"
+  || fail "git is not usable in this job's environment (not on PATH=$PATH); see D-55"
 echo "git: $(command -v git) ($(git --version))"
 # git's own stderr is kept: hiding it is why the D-52 failure could not be diagnosed (D-53).
 TOP="$(git rev-parse --show-toplevel)" || fail "git rev-parse failed in $REPO (git's error is above)"
