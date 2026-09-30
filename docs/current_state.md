@@ -26,7 +26,9 @@ AUTHORIZED and tested (D-51). Fixed temporary cap of 3 repair attempts; immutabl
 directories keyed by `--run-id`** · **exactly ONE live feasibility pilot pre-registered (D-52):
 on NSCC/A100 via `nscc/run_formal_repair_poc.pbs`, run ID `qwen25coder7b-t0-poc-r1`, 4 mutants ×
 1 trial, `qwen2.5-coder:7b`, temperature 0.0; NSCC tools validated by the formal gate in the same
-job before any call. Not yet submitted. It is not a model-quality or stopping-policy estimate, and
+job before any call. Submitted once as `25637270.pbs101`; it FAILED at preflight step 1 ("not
+inside a git checkout") with zero model calls and no output (D-53). It is not a model-quality or
+stopping-policy estimate, and
 no second run is authorized. Corpus collection and training remain UNAUTHORIZED**
 **Trajectory schema v3 (telemetry-only bump from v2; sampling/seed scheme unchanged) · seed
 scheme v2 · 232 tests passing · harness validated**
@@ -493,18 +495,36 @@ Before any LLM call the job fails closed on:
   working tree);
 - the model not being installed.
 
-The job has **not been submitted.** No second run is authorized. Local work stays dry-run and
-testing only.
+**Submitted once, failed at preflight, zero model calls (D-53):**
+- Job `25637270.pbs101` stopped at step 1 with `PREFLIGHT FAILED: not inside a git checkout`.
+- That was before `module load`, any output directory, the formal gate, or `ollama serve`, so
+  nothing was created for run ID `qwen25coder7b-t0-poc-r1`.
+- The same checkout (`~/verifiable-stopping-formal-pilot`, git 2.43.7) works on the login node.
+- **Cause found (D-54):** the compute node's batch PATH lacks `/usr/bin`, so `git` wasn't found.
+- **Fix committed, not yet run on NSCC:**
+  - the runner now appends `/usr/bin:/bin` to PATH before any external command;
+  - it fails clearly if git is still missing;
+  - it no longer hides git's stderr.
+- The read-only, CPU-only diagnostic `nscc/diag_git_preflight.pbs` now shows git's availability
+  before and after the identical fix. Locally, with a stripped PATH, it reports the fix
+  confirmed; this hasn't been shown on NSCC yet.
+
+**Any retry needs an explicit decision.** No second run is authorized. Local work stays dry-run
+and testing only.
 
 **Known risk:** the starting mutants keep the OpenCores file header, a public-source
 contamination risk. Not mitigated.
 
 ## Other decisions requiring user input
 
-1. **Submit the D-52 NSCC pilot, then review it** — after copying the gitignored inputs to NSCC
-   and confirming Yosys is on NSCC's PATH (see `docs/formal_repair_poc_plan.md`), submit
-   `nscc/run_formal_repair_poc.pbs` once. Any further live run, widening the mutation pilot, or
-   sequential-module equivalence (which needs SymbiYosys/eqy, a new tool decision) needs review
+1. **Confirm the PATH fix on NSCC, then decide on a retry (D-53, D-54):**
+   1. `git pull` the NSCC pilot checkout (the fix and diagnostic are committed);
+   2. submit the read-only `nscc/diag_git_preflight.pbs` and confirm "PATH fix CONFIRMED" on a
+      compute node;
+   3. then decide explicitly whether to retry the pilot, and whether to reuse run ID
+      `qwen25coder7b-t0-poc-r1`, which has no output.
+
+   Any other live run, widening the mutation pilot, or sequential-module equivalence needs review
    and a new decision.
 2. **Per-role models** — ACE-RTL uses a stronger Reflector than Generator.
    `role_model_map` already supports it; currently both are the 7B.
@@ -548,13 +568,11 @@ contamination risk. Not mitigated.
    as replay-confirmed counterexamples (`docs/mutation_pilot_plan.md`).
 4c. ~~Formal-repair harness (dry run).~~ **Authorized and tested (D-51)**
    (`docs/formal_repair_poc_plan.md`).
-4d. **D-52 live pilot: pre-registered, NOT yet submitted.** It's one NSCC/A100 job,
-   `nscc/run_formal_repair_poc.pbs`, for run ID `qwen25coder7b-t0-poc-r1`. **Immediate next
-   step:**
-   1. sync the gitignored inputs to NSCC;
-   2. confirm Yosys is available there;
-   3. submit once;
-   4. review the outcome before anything else.
+4d. **D-52 live pilot: submitted once as `25637270.pbs101`, FAILED at preflight step 1 with zero
+   model calls (D-53). Cause: `/usr/bin` missing from the compute node's batch PATH; runner fix
+   committed, not yet run on NSCC (D-54).** **Immediate next step:** pull on NSCC, confirm the fix
+   with the read-only diagnostic on a compute node, then make an explicit retry decision. Nothing is to be
+   retried automatically.
 
    Still no synthetic corpus collection or model training.
 5. **Build the training corpus** per D-46/D-47 and `docs/learned_stopping_evaluation_protocol.md`

@@ -1,0 +1,116 @@
+#!/bin/bash
+#PBS -N git-preflight-diag
+#PBS -P personal-dave0015
+#PBS -q normal
+#PBS -l select=1:ncpus=1:mem=2gb
+#PBS -l walltime=00:05:00
+#PBS -j oe
+
+# Diagnostic ONLY (D-53, D-54). The D-52 pilot job 25637270.pbs101 stopped at its first git
+# call because the compute node's batch PATH lacks /usr/bin. This job proves, on a compute
+# node, that the PATH fix now in nscc/run_formal_repair_poc.pbs works:
+#   1. record which tools resolve on the batch PATH exactly as PBS gives it (before the fix);
+#   2. apply the SAME line the live runner uses:  export PATH="${PATH:+$PATH:}/usr/bin:/bin"
+#   3. record the lookups again, then run the runner's two git checks with stderr and exit
+#      codes preserved.
+# It exits 0 only if git resolves after the fix AND both git checks succeed.
+#
+# It makes NO Ollama or model call, NO formal-verification call, NO mutation or trajectory
+# work, requests no GPU, and writes no tracked file. Every git command is read-only;
+# GIT_OPTIONAL_LOCKS=0 stops `git status` from refreshing .git/index.
+#
+# Submit from the pilot checkout's root:
+#   cd ~/verifiable-stopping-formal-pilot && qsub nscc/diag_git_preflight.pbs
+
+set -u
+export GIT_OPTIONAL_LOCKS=0
+
+# Tools the live runner needs before `module load` (git, date, hostname, sed) and later
+# (grep, awk, tar, mktemp, head, tail, seq, sleep, curl). Only shell builtins are used until
+# the fix is applied, so this part runs even if nothing resolves.
+TOOLS="git date hostname id sed grep awk tar mktemp head tail seq sleep curl"
+lookup() {
+  for t in $TOOLS; do
+    printf '  %-8s %s\n' "$t" "$(command -v "$t" 2>/dev/null || echo 'NOT FOUND')"
+  done
+}
+
+printf '\n=== BEFORE the fix: batch PATH exactly as PBS provides it ===\n'
+echo "PATH: ${PATH:-<unset>}"
+lookup
+if command -v git >/dev/null 2>&1; then GIT_BEFORE="found"; else GIT_BEFORE="NOT FOUND"; fi
+
+# ---- the fix: identical to nscc/run_formal_repair_poc.pbs --------------------------------
+export PATH="${PATH:+$PATH:}/usr/bin:/bin"
+
+printf '\n=== AFTER the fix ===\n'
+echo "PATH: $PATH"
+lookup
+if command -v git >/dev/null 2>&1; then GIT_AFTER="found"; else GIT_AFTER="NOT FOUND"; fi
+
+section() { printf '\n=== %s ===\n' "$1"; }
+
+section "identity"
+echo "date:           $(date)"
+echo "hostname:       $(hostname)"
+echo "id:             $(id)"
+echo "HOME:           ${HOME:-<unset>}"
+echo "PBS_JOBID:      ${PBS_JOBID:-<unset>}"
+echo "PBS_O_WORKDIR:  ${PBS_O_WORKDIR:-<unset>}"
+echo "pwd (initial):  $(pwd)"
+
+if [ -z "${PBS_O_WORKDIR:-}" ]; then
+  echo "PBS_O_WORKDIR is unset; cannot diagnose the submission directory" >&2
+  exit 2
+fi
+cd "$PBS_O_WORKDIR" || { echo "cd \"$PBS_O_WORKDIR\" failed" >&2; exit 2; }
+echo "pwd (logical):  $(pwd -L)"
+echo "pwd (physical): $(pwd -P)"
+
+section "working directory and .git"
+ls -ld "$PBS_O_WORKDIR" 2>&1
+ls -ld "$PBS_O_WORKDIR/.git" 2>&1
+stat -c 'owner uid=%u (%U)  mode=%A  %n' "$PBS_O_WORKDIR" "$PBS_O_WORKDIR/.git" 2>&1
+
+section "git binary (after the fix)"
+command -v git 2>&1 || echo "git: NOT on PATH"
+git --version 2>&1
+show() {   # print captured output indented, or "(none)" when empty
+  if [ -n "$1" ]; then printf '%s\n' "$1" | sed 's/^/  /'; else echo "  (none)"; fi
+}
+echo "GIT_* environment:"
+show "$(env | grep '^GIT_')"
+
+section "safe.directory configuration"
+for scope in --system --global; do
+  echo "git config $scope --get-all safe.directory:"
+  show "$(git config "$scope" --get-all safe.directory 2>&1)"
+done
+echo "every safe.directory visible here, with origin:"
+show "$(git config --show-origin --get-all safe.directory 2>&1)"
+
+section "git -C \"\$PBS_O_WORKDIR\" rev-parse --show-toplevel"
+git -C "$PBS_O_WORKDIR" rev-parse --show-toplevel
+TOPLEVEL_RC=$?
+echo "exit code: $TOPLEVEL_RC"
+
+section "git -C \"\$PBS_O_WORKDIR\" status --porcelain --untracked-files=no"
+git -C "$PBS_O_WORKDIR" status --porcelain --untracked-files=no
+STATUS_RC=$?
+echo "exit code: $STATUS_RC"
+
+section "result"
+echo "git before fix:                 $GIT_BEFORE"
+echo "git after fix:                  $GIT_AFTER"
+echo "rev-parse --show-toplevel exit: $TOPLEVEL_RC"
+echo "status --porcelain exit:        $STATUS_RC"
+if [ "$GIT_AFTER" != "found" ] || [ "$TOPLEVEL_RC" -ne 0 ] || [ "$STATUS_RC" -ne 0 ]; then
+  echo "DIAGNOSTIC: FAILED -- the PATH fix does not make the git checks pass on this node"
+  exit 1
+fi
+if [ "$GIT_BEFORE" = "found" ]; then
+  echo "DIAGNOSTIC: git checks pass; git was ALREADY found before the fix on this node"
+else
+  echo "DIAGNOSTIC: PATH fix CONFIRMED -- git missing before the fix, both git checks pass after"
+fi
+exit 0

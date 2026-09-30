@@ -843,3 +843,66 @@ review and a new decision.
 
 *Overturned by:* failure of any preflight guard (the pilot then doesn't run, and the cause is
 reviewed before anything else), or review of this pilot's outcome.
+
+**D-53 — The D-52 pilot job failed at preflight with zero model calls; any retry needs an explicit decision.** 2026-09-30
+The one D-52 job, `25637270.pbs101` (started 14:30, as reported), exited at the first preflight
+step with `PREFLIGHT FAILED: not inside a git checkout`.
+
+*What did not happen:* that step runs before `module load`, before any log or output directory is
+created, before the formal gate, and before `ollama serve` starts. So:
+- **zero model calls**, and no Ollama server;
+- no formal gate on NSCC;
+- no `config.json` or trajectory record;
+- no `results/formal_repair_poc/` or `external_sources/formal_repair_poc/` directory for run ID
+  `qwen25coder7b-t0-poc-r1`.
+
+*What is known:* on the login node, the same clean checkout
+(`/home/users/ntu/dave0015/verifiable-stopping-formal-pilot`, `/usr/bin/git` 2.43.7) passes
+`git rev-parse --show-toplevel`. The live runner discards `git rev-parse`'s stderr, so the compute
+node's actual git error was not captured. **The cause is unknown**, and no cause is assumed here.
+
+*Next:* a separate read-only diagnostic, `nscc/diag_git_preflight.pbs`, has been prepared. It is
+CPU-only, requests no GPU, and makes no Ollama, model or formal call. It prints the compute node's
+identity, `PATH`, directory and `.git` ownership, the git version, the `safe.directory`
+configuration, and the full stderr and exit code of `git rev-parse --show-toplevel` and
+`git status`. It has not been submitted.
+
+*Rule:* D-52's "no second run" stands. **Any retry of the live pilot needs an explicit decision.**
+That includes:
+- whether to change the live runner, for example to surface git's stderr;
+- whether to reuse run ID `qwen25coder7b-t0-poc-r1`, which is possible because no output was
+  created for it.
+
+**D-54 — Cause of the D-52 preflight failure found: `/usr/bin` missing from the compute node's batch PATH. Fix prepared; no retry yet.** 2026-09-30
+*Finding (from the user's NSCC investigation):* on the compute node, the batch PATH doesn't
+include `/usr/bin`, so `git` (`/usr/bin/git` on the login node) wasn't found. The runner then
+reported the misleading "not inside a git checkout".
+
+*Fix, in `nscc/run_formal_repair_poc.pbs`:*
+- Directly after `set -euo pipefail`, before *any* external command (the runner also calls `date`
+  and `hostname` first), it runs `export PATH="${PATH:+$PATH:}/usr/bin:/bin"`. The directories are
+  **appended**, so nothing already on the batch PATH, and nothing `module load`/`conda activate`
+  adds later, changes precedence.
+- Before the first git command, `command -v git` must succeed; otherwise the job fails with a
+  clear "git is not on PATH even after adding /usr/bin and /bin" message.
+- `git rev-parse` no longer discards its stderr.
+
+*Diagnostic, in `nscc/diag_git_preflight.pbs`:* it now records which tools resolve on the batch
+PATH before the fix, applies the **identical** line, records them again, and runs both git checks.
+It exits 0 only if git resolves after the fix and both checks pass.
+
+*Local evidence, simulated with a PATH lacking `/usr/bin` and `/bin`:*
+- the committed runner reproduces `PREFLIGHT FAILED: not inside a git checkout` (and
+  `hostname: command not found`);
+- the fixed runner resolves git and proceeds to the next guard;
+- the diagnostic reports "PATH fix CONFIRMED".
+
+**Not yet shown on an NSCC compute node.**
+
+*Status:* the runner fix and the diagnostic are committed together with this entry, so the NSCC
+checkout receives both through `git pull`. Nothing has been copied to NSCC or submitted. Run ID
+`qwen25coder7b-t0-poc-r1` is unchanged and still has no output. **D-53 stands: any retry of the
+live pilot needs an explicit decision.** Suggested order:
+1. pull on NSCC;
+2. run the diagnostic on a compute node;
+3. only then decide on a retry.
