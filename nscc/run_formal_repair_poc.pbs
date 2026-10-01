@@ -14,6 +14,7 @@
 # run ID, no other model/temperature/trial count: a failure is reported, not retried.
 #
 # Fail-closed order -- every check completes before the first LLM call:
+#   0. load NSCC's git/2.39.2 module (D-56); system git is not available on compute nodes
 #   1. repository root + clean TRACKED checkout (untracked files are ignored)
 #   2. python3, yosys, iverilog, vvp, ollama on PATH (versions printed)
 #   3. this run ID has no existing output (the harness also refuses; checked early here)
@@ -57,13 +58,19 @@ trap cleanup EXIT
 
 fail() { echo "PREFLIGHT FAILED: $*" >&2; exit 2; }
 
+# Git is an explicit NSCC module, not supplied by the system or the vlsi environment.
+# Load it before the first Git check; the later Python guard inherits this PATH too.
+type module >/dev/null 2>&1 || fail "the NSCC module command is unavailable"
+module load git/2.39.2 || fail "cannot load NSCC module git/2.39.2"
+export GIT_OPTIONAL_LOCKS=0
+
 echo "=== job start: $(date) ==="
 echo "host: $(hostname)"
 echo "workdir: $REPO"
 
 # --- 1. repository root + clean tracked checkout ---------------------------------------
 command -v git >/dev/null 2>&1 \
-  || fail "git is not usable in this job's environment (not on PATH=$PATH); see D-55"
+  || fail "git/2.39.2 loaded but git is still unavailable (PATH=$PATH)"
 echo "git: $(command -v git) ($(git --version))"
 # git's own stderr is kept: hiding it is why the D-52 failure could not be diagnosed (D-53).
 TOP="$(git rev-parse --show-toplevel)" || fail "git rev-parse failed in $REPO (git's error is above)"
@@ -84,7 +91,8 @@ conda activate vlsi
 export PATH="$HOME/ollama/bin:$PATH"
 
 # --- 2. tools ----------------------------------------------------------------------------
-for tool in python3 yosys iverilog vvp ollama; do
+# Check Git again after conda activation, since the Python live guard needs it then.
+for tool in git python3 yosys iverilog vvp ollama curl tar mktemp sed grep awk head tail seq sleep date hostname rm; do
   command -v "$tool" >/dev/null 2>&1 || fail "$tool is not on PATH"
 done
 PY_VER="$(python3 --version 2>&1)"
@@ -129,7 +137,7 @@ tail -n 5 "$GATE_LOG"
 if [ "$GATE_RC" -ne 0 ] || ! grep -qx "GATE: PASSED" "$GATE_LOG"; then
   fail "formal gate did not pass on NSCC tools (exit $GATE_RC); see $GATE_LOG"
 fi
-GATE_RESULT="PASSED (12 controls x 2 runs)"
+GATE_RESULT="PASSED (12 controls total: 2 modules x 3 controls x 2 runs)"
 DIRTY="$(tracked_dirty)" || fail "cannot read git status after the gate"
 [ -z "$DIRTY" ] || fail "the tracked checkout became dirty during the gate: $DIRTY"
 echo "formal gate: $GATE_RESULT; tracked checkout still clean"

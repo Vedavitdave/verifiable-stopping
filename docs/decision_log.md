@@ -943,3 +943,35 @@ Possible remedies are **options, not decisions**, and none is taken:
 
 *Rule:* **a live retry remains unauthorized** (D-53). Run ID `qwen25coder7b-t0-poc-r1` is
 unchanged and still has no output.
+
+**D-56 — Use NSCC's explicit `git/2.39.2` module before provenance checks; confirm on a CPU node before retrying the live pilot.** 2026-10-01
+
+*Evidence reported by the user:* diagnostic job `25639157.pbs101` loaded
+`miniforge3/25.3.1` and activated `vlsi` successfully (exit 0), but Git remained unavailable and
+both Git checks exited 127. Subsequently, `module avail git` on the login node listed
+`git/2.39.2`. The unsupported `module spider` command is not used in the new check.
+
+*Decision:* load exactly `git/2.39.2` in `nscc/run_formal_repair_poc.pbs` before its first Git
+command. Preserve the clean-tracked-worktree rule and Git's stderr; check Git again after
+Miniforge/`vlsi` activation so the Python harness inherits a working command. This is an
+environment correction, with no changes to prompts, seeds, actions, attempt budgets or verifier
+semantics. Correct the summary's control count to 12 total (2 modules × 3 controls × 2 runs).
+
+*Confirmation:* the revised `nscc/diag_git_env.pbs` requests 1 CPU, 2 GB, 10 minutes and no GPU.
+It loads the two exact modules, checks Git before and after conda activation, and requires a
+clean tracked checkout. It also lists every required runner tool, including Yosys and Ollama,
+and reports all missing tools in one result. Those checks are lookups only; it executes no
+Ollama, model, formal-verification or mutation call and writes no tracked file. It does not dump
+the full exported environment. `GIT MODULE CONFIRMED` proves only the Git checks; full readiness
+requires `DIAGNOSTIC: READY` as well. Lookup success does not prove formal correctness or model
+weights availability; the existing live formal gate and model check remain required.
+
+*Status:* code prepared locally; compute-node confirmation is pending. No new NSCC job has been
+submitted from this workspace. The user's request to fix NSCC authorizes this preparation and
+the CPU check; it does not supersede D-53's requirement to review evidence before a live retry.
+The live run ID remains `qwen25coder7b-t0-poc-r1`. Its directories must still be absent before
+any explicit retry decision. Earlier diagnostic logs and the old NSCC checkout are preserved.
+
+*What would overturn this:* the explicit module fails to load or Git fails after either
+activation step on a compute node. Report that specific error rather than remove provenance
+checks or silently run a different policy.

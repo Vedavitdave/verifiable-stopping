@@ -3,7 +3,8 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-09-30 · **policy frozen** (D-33) · **k=3 evaluation protocol adopted (D-43)** ·
+**Updated:** 2026-10-01 · **NSCC Git-module remediation prepared (D-56), compute-node confirmation pending** ·
+**policy frozen** (D-33) · **k=3 evaluation protocol adopted (D-43)** ·
 **generation cap applied, schema bumped to v3 (D-44)** · **Prob089 recovery COMPLETE, confirmed
 against the live model (D-45)** · **`baseline-v1` is an annotated tag, pushed to `origin`** ·
 **learned-model scope revised: CVDP is now evaluation-only, training moves to a separate
@@ -502,14 +503,17 @@ Before any LLM call the job fails closed on:
 - The same checkout (`~/verifiable-stopping-formal-pilot`, git 2.43.7) works on the login node.
 - **D-54's PATH explanation is REFUTED (D-55).** On a compute node, git was not found before or
   after appending `/usr/bin:/bin`, and both git checks exited 127. **git is not usable in the
-  default compute-node environment.** Whether Miniforge/`vlsi` or an NSCC module provides it is
-  not yet known.
-- The ineffective `/usr/bin:/bin` PATH line has been removed from the runner. Its explicit
-  git-availability check and unsuppressed git stderr stay. Its git checks still run *before*
-  `module load` / `conda activate`.
-- **Next diagnostic (prepared, not committed or submitted):** `nscc/diag_git_env.pbs`, CPU-only
-  and read-only. It checks whether git appears once the runner's exact module + conda `vlsi`
-  environment is loaded, and whether an NSCC git module exists, without loading one.
+  default compute-node environment.** Job `25639157.pbs101` then confirmed that
+  Miniforge/`vlsi` alone does not provide Git either; both modules/environment activation
+  succeeded but the Git checks still exited 127.
+- **The login node lists `git/2.39.2` via `module avail git` (reported by the user).** The runner
+  now loads that exact module before the first Git check and checks Git again after activating
+  `vlsi`, so the Python provenance guard inherits it. Compute-node availability remains to be
+  confirmed; this is the specific remedy selected in D-56, not a completed NSCC run.
+- **Next diagnostic:** pull this revision and submit `nscc/diag_git_env.pbs` once. It loads
+  `git/2.39.2` plus Miniforge/`vlsi`, verifies both Git checks and a clean tracked checkout,
+  and reports all missing runner tools together (lookups only). It makes no model or formal
+  call. `GIT MODULE CONFIRMED` alone is insufficient: also require `DIAGNOSTIC: READY`.
 
 **Any retry needs an explicit decision.** No second run is authorized. Local work stays dry-run
 and testing only.
@@ -519,14 +523,14 @@ contamination risk. Not mitigated.
 
 ## Other decisions requiring user input
 
-1. **Find where git can come from on a compute node (D-55):**
-   1. review, commit and pull `nscc/diag_git_env.pbs`;
-   2. submit it (CPU-only, read-only);
-   3. choose a remedy: git from the runner's conda environment with the check moved after
-      activation, an NSCC git module, or verifying the clean checkout on the login node at
-      submission;
-   4. only then decide explicitly on a retry, and whether to reuse run ID
-      `qwen25coder7b-t0-poc-r1`, which has no output.
+1. **Confirm the selected NSCC Git-module remedy (D-56):**
+   1. pull the runner and `nscc/diag_git_env.pbs` into the clean
+      `~/verifiable-stopping-formal-pilot` checkout;
+   2. submit the CPU-only diagnostic once;
+   3. require `GIT MODULE CONFIRMED` and `DIAGNOSTIC: READY`; address any listed missing tools
+      before allocating another GPU job;
+   4. then record the evidence and explicitly decide on the one live-pilot retry and reuse of
+      run ID `qwen25coder7b-t0-poc-r1`, only if its two output directories still do not exist.
 
    **A live retry remains unauthorized.**
 
@@ -576,9 +580,10 @@ contamination risk. Not mitigated.
    (`docs/formal_repair_poc_plan.md`).
 4d. **D-52 live pilot: submitted once as `25637270.pbs101`, FAILED at preflight step 1 with zero
    model calls (D-53). D-54's PATH explanation is refuted: git is not usable in the default
-   compute-node environment (D-55).** **Immediate next step:** run the read-only
-   `nscc/diag_git_env.pbs` to see whether the runner's module + conda environment provides git,
-   then choose a remedy. **A live retry remains unauthorized;** nothing is retried automatically.
+   compute-node environment, and Miniforge/`vlsi` does not provide it either.** **Immediate next
+   step (D-56):** pull and submit `nscc/diag_git_env.pbs` once to confirm the explicit
+   `git/2.39.2` module remedy and check every runner tool. **A live retry remains unauthorized;**
+   nothing is retried automatically.
 
    Still no synthetic corpus collection or model training.
 5. **Build the training corpus** per D-46/D-47 and `docs/learned_stopping_evaluation_protocol.md`
