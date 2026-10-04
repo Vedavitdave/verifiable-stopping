@@ -35,6 +35,16 @@ reconcile.
 
     python3 verilog_eval_demo/stopping_eval.py selfcheck RUN_ROOT [RUN_ROOT ...]
     python3 verilog_eval_demo/stopping_eval.py replay    RUN_ROOT [RUN_ROOT ...]
+    python3 verilog_eval_demo/stopping_eval.py longrun   RUN_ROOT [RUN_ROOT ...]
+
+LONG REFERENCE RUNS (D-71)
+A reference run made with the give-up rule switched off (it ends only on PASS, the hard
+cap, or when no novel candidate can be generated) records what happens AFTER the point
+where `baseline-v1` would have stopped. Cutting such a run with saturation(5) gives the
+baseline's own behaviour exactly -- same reasoning as above -- and the candidates after
+that cut answer the recovery question for the baseline's stops without a live probe.
+`longrun` reports every rule against that emulated baseline; a rule that runs longer
+than the baseline can therefore GAIN solves as well as lose them.
 """
 from __future__ import annotations
 
@@ -192,6 +202,15 @@ def default_rules() -> list:
             + [fixed_budget(n) for n in (1, 2, 3, 5)] + [stop_on_duplicate()])
 
 
+BASELINE_SATURATION_N = 5                # baseline-v1's stop rule (D-33); not a parameter
+
+
+def extended_rules() -> list:
+    """For long reference runs: the default rules plus ones that run past the baseline."""
+    return ([saturation(n) for n in (1, 2, 3, 4, 5, 6, 8, 10)]
+            + [fixed_budget(n) for n in (1, 2, 3, 5, 8, 10, 15)] + [stop_on_duplicate()])
+
+
 def reference_saturation_n(run: Run) -> Optional[int]:
     term = run.config.get("termination") or {}
     return term.get("n_no_improvement") if term.get("policy") == "saturation" else None
@@ -260,7 +279,8 @@ def _reason_class(reason: str) -> str:
 
 
 def compare(reference: Sequence[Outcome], policy: Sequence[Outcome]) -> dict:
-    """Paired, per problem. For a stopping-only rule nothing can be gained, only lost."""
+    """Paired, per problem. Against the reference run itself nothing can be gained, only
+    lost; against a baseline CUT from a longer run, a rule that runs longer can gain."""
     ref = {o.problem_id: o for o in reference}
     pol = {o.problem_id: o for o in policy}
     if set(ref) != set(pol):
@@ -404,6 +424,74 @@ def selfcheck(run: Run) -> list:
     return problems
 
 
+# ------------------------------------------------------------------ long reference runs
+def longrun_check(run: Run) -> list:
+    """A run is usable as a LONG reference only if it ran past where the baseline stops.
+    Returns the reasons it is not; empty means usable."""
+    issues = []
+    n = reference_saturation_n(run)
+    if n is not None and n <= BASELINE_SATURATION_N:
+        issues.append(f"{run.label}: recorded with saturation({n}); it stops where the baseline "
+                      f"does, so it holds nothing past the baseline's stop")
+    for p in run.problems:
+        if not p.solved and p.terminal_reason.startswith(("saturated", "fixed_budget_exhausted")):
+            issues.append(f"{p.problem_id}: ended by '{p.terminal_reason}' after "
+                          f"{len(p.candidates)} candidates, not by the hard cap or exhaustion")
+    return issues
+
+
+def baseline_view(run: Run, n: int = BASELINE_SATURATION_N) -> dict:
+    """Cut a long reference run with the baseline's rule and say what came after each cut."""
+    issues = longrun_check(run)
+    if issues:
+        raise ValueError("not a long reference run: " + "; ".join(issues))
+    base = replay_run(run, saturation(n))
+    recs = recovery_check(run, base)
+    return {"outcomes": base, "summary": summarize(base), "recovery": recs,
+            "recovery_summary": summarize_recovery(recs)}
+
+
+def cmd_longrun(roots) -> int:
+    for root in roots:
+        run = load_run(root)
+        issues = longrun_check(run)
+        print(f"\n=== {run.label}  ({run.path}) ===")
+        if issues:
+            print("NOT A LONG REFERENCE RUN:")
+            for line in issues:
+                print("   -", line)
+            return 1
+        ref = summarize(replay_run(run, reference_rule()))
+        view = baseline_view(run)
+        base_out, base, rs = view["outcomes"], view["summary"], view["recovery_summary"]
+        print(f"long run (give-up rule off): {ref['solved']}/{ref['problems']} solved, "
+              f"{ref['total_tokens']:,} tokens, {ref['candidates']} candidates; ended by {ref['reasons']}")
+        print(f"baseline cut, saturation({BASELINE_SATURATION_N}): {base['solved']}/{base['problems']} "
+              f"solved, {base['total_tokens']:,} tokens, {base['candidates']} candidates")
+        print(f"\nthe baseline's {rs['unsuccessful_stops']} unsuccessful stops, continued to the cap:")
+        print(f"  solved later            {rs['recovered']}  "
+              f"({rs['recovery_tokens']:,} further tokens, {rs['recovery_candidates']} further candidates)")
+        print(f"  still unsolved          {rs['not_recovered_in_recorded_continuation']}")
+        print(f"  nothing recorded after  {rs['needs_live_probe']}  (the long run ended at the same point)")
+        wasted = sum(r.extra_tokens for r in view["recovery"] if r.recovered is False)
+        print(f"  tokens spent past the stop without a solve: {wasted:,}")
+        by_id = {p.problem_id: p for p in run.problems}
+        for r in view["recovery"]:
+            if r.recovered:
+                print(f"   - {r.problem_id}: baseline stops at {r.stop_iteration}, solved at "
+                      f"{by_id[r.problem_id].solve_iteration}, {r.extra_tokens:,} further tokens")
+        print(f"\n| {'rule':<18} | solved | tokens       | vs baseline | lost | gained |")
+        print("|" + "-" * 20 + "|--------|--------------|-------------|------|--------|")
+        for rule in extended_rules() + [reference_rule()]:
+            out = replay_run(run, rule)
+            s, c = summarize(out), compare(base_out, out)
+            mark = "  <- baseline" if rule.saturation_n == BASELINE_SATURATION_N else ""
+            print(f"| {rule.name:<18} | {s['solved']:>2}/{s['problems']:<3} | {s['total_tokens']:>12,} | "
+                  f"{(-c['tokens_saved_frac'] or 0.0):>+10.1%} | {len(c['solves_lost']):>4} | "
+                  f"{len(c['solves_gained']):>6} |{mark}")
+    return 0
+
+
 # ------------------------------------------------------------------ CLI
 def _fmt(x, spec=",") -> str:
     return "n/a" if x is None else format(x, spec)
@@ -453,11 +541,12 @@ def cmd_replay(roots) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("selfcheck", "replay"))
+    ap.add_argument("command", choices=("selfcheck", "replay", "longrun"))
     ap.add_argument("runs", nargs="+", type=pathlib.Path,
                     help="run roots (dirs containing run/<problem>/trajectory.jsonl)")
     args = ap.parse_args(argv)
-    return cmd_selfcheck(args.runs) if args.command == "selfcheck" else cmd_replay(args.runs)
+    return {"selfcheck": cmd_selfcheck, "replay": cmd_replay,
+            "longrun": cmd_longrun}[args.command](args.runs)
 
 
 if __name__ == "__main__":

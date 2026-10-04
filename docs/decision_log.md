@@ -1510,3 +1510,39 @@ test continuing past the baseline's own stop: all 54 of the baseline's unsuccess
 *Not done, not authorized:* part E (live comparison and probe), the freeze, the full-benchmark
 baseline.
 
+**D-71 — A long reference run on the development problems, so the setup can measure past the baseline's stop. Prepared; one repeat authorized; not yet run.** 2026-10-04
+*Direction:* Yan Rui, 2026-10-04, reported by the user: measuring must go beyond the baseline's
+give-up point — it is not enough to record whether a problem succeeded or failed by then. The user
+then asked to run it ("ok lets run it").
+
+*Gap this closes:* replay only cuts runs shorter (D-69). Every run on disk ends where `baseline-v1`
+ends, so all 54 of the baseline's unsuccessful stops in D-70 were "needs a live probe".
+
+*What is run:* `nscc/run_ace_longrun.pbs` — the 30 calibration problems under `baseline-v1` with one
+change: the give-up rule is off. A problem ends on verifier PASS, the hard cap of 20 evaluated
+candidates, or action exhaustion. Expressed with existing flags (`--termination fixed
+--termination-n 20 --hard-cap 20`); **no harness code changed**, `run_escalation_loop.py` and the
+`ace/` package untouched. Output under `results/ace/longrun/`. One repeat by default
+(`qsub -v REPEATS=3` for up to three).
+
+*Why it still measures the baseline:* the termination policy decides when to stop and never which
+action comes next, so a long run's opening candidates are what `baseline-v1` produces, and cutting it
+with saturation(5) recovers the baseline. Verified end to end through the real loop with a scripted
+model (`tests/test_longrun_end_to_end.py`): the cut equals a live saturation(5) run in solve, stop
+candidate, tokens and action sequence, for never-solved, late-solved and early-solved scripts.
+
+*Report:* `stopping_eval.py longrun RUN_ROOT` — long-run totals; the baseline cut; for each of the
+baseline's unsuccessful stops whether the continuation solved it, at what further cost, or spent
+tokens without a solve; and every rule (now including ones longer than the baseline: saturation 6,
+8, 10 and caps of 8, 10, 15) against the baseline cut, with solves lost **and gained**. It refuses a
+run that is not longer than the baseline. 5 tests on a hand-worked long run, 4 end-to-end; suite 349
+run, 15 skipped (no EDA tools on the laptop VM).
+
+*Limits, stated in advance:* development problems, so not an evaluation result. One repeat is one
+sample of a process that varies run to run (D-38); no comparison is reported from it (D-43). "Still
+unsolved at 20" does not mean unsolvable. Action exhaustion can still end a problem early; those
+stops stay "nothing recorded after". Cost estimate, not a measurement: roughly two to three times a
+baseline run, i.e. 35-50 minutes on the A100.
+
+*Not done, not authorized:* the live two-rule comparison (part E), the freeze, the full-benchmark
+baseline, corpus collection, training.

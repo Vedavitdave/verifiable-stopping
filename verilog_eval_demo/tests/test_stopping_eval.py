@@ -48,11 +48,11 @@ def _terminal(reason, failed_tokens=0):
     return rec
 
 
-def write_run(root: pathlib.Path, problems: dict, n=5) -> pathlib.Path:
+def write_run(root: pathlib.Path, problems: dict, n=5, config=None) -> pathlib.Path:
     rd = root / "run"
     rd.mkdir(parents=True)
     (rd / "config.json").write_text(json.dumps(
-        {"termination": {"policy": "saturation", "n_no_improvement": n}}))
+        config or {"termination": {"policy": "saturation", "n_no_improvement": n}}))
     for pid, records in problems.items():
         (rd / pid).mkdir()
         (rd / pid / "trajectory.jsonl").write_text("\n".join(json.dumps(r) for r in records) + "\n")
@@ -249,6 +249,78 @@ class CliTest(Base):
         self.assertIn("self-check: PASS", text)
         self.assertIn("1,700 on evaluated candidates + 70 on attempts after the last", text)
         self.assertIn("saturation(1)", text)
+
+
+class LongRunTest(unittest.TestCase):
+    """A hand-made LONG reference run: give-up rule off, hard cap 9.
+
+      L1  pass at 1                                              100   solved
+      L2  seven fails (streaks 0..6), pass at 8                 1150   solved
+      L3  nine fails (streaks 0..8), hard cap                   1350   unsolved
+      L4  six fails that keep improving (streaks 0,1,2,0,1,2),
+          then out of novel candidates (70)                      970   unsolved
+      long run: 2/4 solved, 3,570 tokens.
+
+    Baseline cut, saturation(5): L2 and L3 stop at candidate 6 (900 each); L4 never
+    reaches a streak of 5. So 1/4 solved, 100 + 900 + 900 + 970 = 2,870 tokens.
+      L2  solved later: candidates 7 and 8, 150 + 100 = 250 further tokens
+      L3  still unsolved: candidates 7, 8, 9 = 450 further tokens
+      L4  nothing recorded after
+    fixed_budget(8): L2 solved again (gained), L3 cut at 8 (1,200) ->
+      100 + 1150 + 1200 + 970 = 3,420 tokens, 550 MORE than the baseline cut.
+    """
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.root = pathlib.Path(self._tmp.name)
+        problems = {
+            "L1": [_iteration(1, True, 0), _terminal("verifier_pass")],
+            "L2": [_iteration(i, False, i - 1) for i in range(1, 8)]
+                  + [_iteration(8, True, 0), _terminal("verifier_pass")],
+            "L3": [_iteration(i, False, i - 1) for i in range(1, 10)]
+                  + [_terminal("hard_safety_cap(9)")],
+            "L4": [_iteration(i, False, (i - 1) % 3) for i in range(1, 7)]
+                  + [_terminal("top_action_exhausted_repeat", failed_tokens=70)],
+        }
+        self.cfg = {"termination": {"policy": "fixed", "n": 9}, "hard_cap": 9}
+        self.run_ = SE.load_run(write_run(self.root / "long", problems, config=self.cfg))
+
+    def test_long_run_totals_by_hand(self):
+        s = SE.summarize(SE.replay_run(self.run_, SE.reference_rule()))
+        self.assertEqual((s["solved"], s["total_tokens"], s["candidates"]), (2, 3570, 24))
+        self.assertEqual(SE.longrun_check(self.run_), [])
+
+    def test_baseline_cut_and_what_came_after_each_stop(self):
+        v = SE.baseline_view(self.run_)
+        self.assertEqual((v["summary"]["solved"], v["summary"]["total_tokens"]), (1, 2870))
+        r = {x.problem_id: x for x in v["recovery"]}
+        self.assertEqual((r["L2"].recovered, r["L2"].stop_iteration, r["L2"].extra_candidates,
+                          r["L2"].extra_tokens), (True, 6, 2, 250))
+        self.assertEqual((r["L3"].recovered, r["L3"].extra_candidates, r["L3"].extra_tokens),
+                         (False, 3, 450))
+        self.assertIsNone(r["L4"].recovered)
+        self.assertEqual(v["recovery_summary"], {
+            "unsuccessful_stops": 3, "recovered": 1, "not_recovered_in_recorded_continuation": 1,
+            "needs_live_probe": 1, "recovery_tokens": 250, "recovery_candidates": 2})
+
+    def test_a_longer_rule_can_gain_a_solve_over_the_baseline_cut(self):
+        base = SE.baseline_view(self.run_)["outcomes"]
+        out = SE.replay_run(self.run_, SE.fixed_budget(8))
+        c = SE.compare(base, out)
+        self.assertEqual(SE.summarize(out)["total_tokens"], 3420)
+        self.assertEqual((c["solves_gained"], c["solves_lost"], c["tokens_saved"]), (["L2"], [], -550))
+
+    def test_a_baseline_length_run_is_refused_as_a_long_reference(self):
+        short = SE.load_run(write_run(self.root / "short", hand_made()))
+        self.assertTrue(SE.longrun_check(short))
+        with self.assertRaisesRegex(ValueError, "not a long reference run"):
+            SE.baseline_view(short)
+
+    def test_cli_prints_a_report_and_refuses_a_short_run(self):
+        self.assertEqual(SE.main(["longrun", str(self.root / "long")]), 0)
+        write_run(self.root / "short2", hand_made())
+        self.assertEqual(SE.main(["longrun", str(self.root / "short2")]), 1)
 
 
 if __name__ == "__main__":

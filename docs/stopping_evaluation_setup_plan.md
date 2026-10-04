@@ -2,7 +2,7 @@
 
 **Status, 2026-10-04: Stage 1 BUILT (D-69) on the user's go-ahead — parts A-D in
 `verilog_eval_demo/stopping_eval.py`, tested against a hand-made run with hand-worked answers.
-Stage 2 DONE (D-70): replay results in `docs/stopping_replay_results.md`. Stages 3-6 are not started and each still needs its own decision.** This comes *before* the
+Stage 2 DONE (D-70): replay results in `docs/stopping_replay_results.md`. Stage 2b PREPARED (D-71): a long reference run on the development problems, launcher and report built, not yet run. Stages 3-6 are not started and each still needs its own decision.** This comes *before* the
 training-corpus work in `docs/corpus_design_plan.md`.
 
 ## 1. Direction this follows
@@ -70,6 +70,7 @@ The 30 calibration problems (`subset30.json`), using runs already on disk — no
 |---|---|---|---|
 | 1 | Build parts A-D; test each on hand-made example runs with known answers — **DONE (D-69)**; the live half of part C (the probe for stops with no recorded continuation) waits for part E | laptop | every part returns the known answer — **met** |
 | 2 | Replay the §4 rules over the 4 reference runs | laptop | the §4 self-check passes on all 4 runs — **met**. **DONE (D-70)**: `docs/stopping_replay_results.md` |
+| 2b | **Long reference run** on the 30 development problems: give-up rule off, so each problem ends on PASS, the hard cap (20) or action exhaustion. Cutting it with saturation(5) gives the baseline; what follows each cut answers the recovery question for the baseline's own stops — **PREPARED (D-71)**, `nscc/run_ace_longrun.pbs` + `stopping_eval.py longrun` | NSCC A100, one job | the cut reproduces a live baseline run on a scripted model — **met**; live run not yet done |
 | 3 | Build part E against a scripted model | laptop | matched-seed, three-repeat run completes end to end |
 | 4 | **Freeze the setup** (tagged) | — | after this, no metric definition changes |
 | 5 | **Full-benchmark baseline**: `baseline-v1` through the frozen setup, three matched repeats | NSCC A100 | this is the baseline every later method is compared with |
@@ -82,7 +83,8 @@ A100-hours, under 300 SU. Live recovery probes are extra.
 ## 7. What this cannot show
 
 - **Replay cannot test continuing past where the recorded run stopped.** For that the reference
-  runs would have to be longer than the baseline's, which today's are not.
+  runs have to be longer than the baseline's. The four runs on disk are not; the Stage 2b long run
+  (D-71) is, up to the hard cap of 20 candidates. Nothing is known past the cap.
 - Numbers on the 30 development problems are **not evaluation results**. Their difficulty is
   already known and reported.
 - Inference is not bit-identical between runs at temperature 0 (D-34), so a live comparison of one
@@ -98,6 +100,9 @@ A100-hours, under 300 SU. Live recovery probes are extra.
    Baseline numbers may be read; they may not steer the method.
 3. **Live probe parameters** (how many extra candidates, at which rung) are to be fixed before
    Stage 5 runs.
-4. **Run length for future reference runs.** `docs/corpus_design_plan.md` proposes running corpus
-   trajectories to the hard cap; the protocol (§3.1) says natural termination. To be settled before
-   any collection — it does not affect Stages 1-4.
+4. **Run length for future reference runs.** For the *measurement* runs this is settled by
+   supervisor direction (2026-10-04: measuring must go beyond the baseline's stop) — reference runs
+   go to the hard cap (D-71). Whether the Stage 5 full-benchmark baseline is recorded the same way
+   (one long run serving as both baseline and continuation) is to be confirmed after Stage 2b.
+   For *corpus* trajectories the question in `docs/corpus_design_plan.md` versus protocol §3.1
+   stays open.
