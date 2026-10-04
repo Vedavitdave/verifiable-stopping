@@ -14,6 +14,7 @@
 # work, requests no GPU, installs nothing, loads only git/2.39.2 and miniforge3/25.3.1, and
 # writes no tracked file. Every git command is read-only (GIT_OPTIONAL_LOCKS=0). Tool checks
 # for yosys/iverilog/vvp/ollama are `command -v` lookups only -- nothing is executed.
+# D-58's separate Yosys environment supplies only an appended bin directory; vlsi stays active.
 #
 # Exit 0 only if both modules and vlsi load, Git works before and after conda,
 # the tracked checkout is clean, and all required runner tools resolve on PATH.
@@ -119,6 +120,9 @@ if [ "$ACTIVATE_RC" -ne 0 ]; then
   exit 2
 fi
 export PATH="$HOME/ollama/bin:$PATH"
+YOSYS_BIN_DIR="$HOME/.conda/envs/ureca-yosys-069/bin"
+export PATH="$PATH:$YOSYS_BIN_DIR"
+echo "selected Yosys directory (D-58): $YOSYS_BIN_DIR"
 echo "CONDA_PREFIX: ${CONDA_PREFIX:-<unset>}"
 echo "PATH now:     $PATH"
 echo "module list:"
@@ -169,6 +173,10 @@ if [ -n "$TRACKED_STATUS" ]; then
 fi
 if [ -n "$MISSING_TOOLS" ]; then
   echo "DIAGNOSTIC: FAILED -- missing runner tools:$MISSING_TOOLS"
+  exit 1
+fi
+if [ "$(command -v yosys)" != "$YOSYS_BIN_DIR/yosys" ]; then
+  echo "DIAGNOSTIC: FAILED -- yosys does not resolve to the selected D-58 tool environment"
   exit 1
 fi
 echo "DIAGNOSTIC: READY -- clean checkout and all required runner tools found"

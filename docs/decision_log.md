@@ -975,3 +975,52 @@ any explicit retry decision. Earlier diagnostic logs and the old NSCC checkout a
 *What would overturn this:* the explicit module fails to load or Git fails after either
 activation step on a compute node. Report that specific error rather than remove provenance
 checks or silently run a different policy.
+
+**D-57 — NSCC Git-module remedy confirmed; tool readiness still blocked only by missing Yosys.** 2026-10-04
+
+*Evidence reported by the user:* CPU diagnostic `25678829.pbs101`, submitted from the pilot
+checkout after updating to `302848b`, printed `GIT MODULE CONFIRMED`. It loaded `git/2.39.2`
+and `miniforge3/25.3.1`, activated `vlsi`, resolved Git to `/app/apps/git/2.39.2/bin/git`, and
+both repository discovery and clean tracked status exited 0. All listed runner tools resolved
+except `yosys`; the final verdict was `DIAGNOSTIC: FAILED -- missing runner tools: yosys`.
+
+*Conclusion:* the Git blocker is resolved in this tested compute-node environment, not just
+on the login node. The repair pilot is not ready yet. No formal gate or model call happened in
+this CPU diagnostic. Its pasted output is the current evidence; a full raw log has not been
+copied into the local repository. D-56's selected module remains in the runner.
+
+**D-58 — Select an isolated, exact conda-forge Yosys package for NSCC; preserve the existing `vlsi` environment.** 2026-10-04
+
+*Evidence reported by the user:* `module avail yosys` listed no module. A conda-forge package
+search on the NSCC login node listed Linux build `yosys=0.69=py311h8e178e3_0`.
+
+*Selected setup:* create a NEW tool environment at
+`/home/users/ntu/dave0015/.conda/envs/ureca-yosys-069` using only the conda-forge channel and
+that exact version/build. Review a `conda create --dry-run` plan before installing. Check that
+the target does not already exist; do not delete, replace, clone over or update an existing
+environment. The existing `vlsi` environment, its Python and Icarus remain unchanged.
+
+The two PBS scripts append this tool environment's `bin` directory after activating `vlsi`.
+They do not activate the Yosys environment or source the OSS CAD Suite environment. A Yosys
+that resolves to a different earlier PATH entry is refused. This is an environment-loading
+change only: repair prompts, seeds, verifier logic, model, temperature and attempt cap stay
+unchanged. No package is installed by either PBS script.
+
+*Validation boundary:* the Linux conda package shares release number 0.69 with the laptop's
+Homebrew installation, but its binary/build is different. No parity claim is made. Record
+the actual `yosys -V` before formal judging. Require compute-node `DIAGNOSTIC: READY`, then
+the existing 12-control formal gate and counterexample replay on NSCC tools before any model
+call. Tool lookup is not a proof of runtime or verifier compatibility.
+
+*Status:* installation and NSCC validation are pending. No new GPU job or live repair run has
+been submitted from this workspace. D-53's evidence-review requirement before a live retry
+remains; this setup does not authorize corpus collection, training or sequential equivalence.
+
+*Local checks:* both PBS scripts pass `bash -n`; `git diff --check` passes; the documented
+unittest runner passes all 301 tests. A local PATH smoke check confirms that appending a tool
+directory retains the earlier Python selection while making Yosys available. None of these
+checks establishes that the isolated Linux package can run on NSCC; that remains pending.
+
+*What would overturn this:* the package cannot solve for NSCC's platform, Yosys cannot run
+without changing `vlsi`, or the formal gate fails. Report that evidence and select a new pinned
+route rather than relax the verifier gate or silently change package versions.

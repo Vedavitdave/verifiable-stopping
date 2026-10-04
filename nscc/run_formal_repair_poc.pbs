@@ -89,6 +89,13 @@ module load miniforge3/25.3.1
 source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate vlsi
 export PATH="$HOME/ollama/bin:$PATH"
+# D-58: Yosys lives in its own pinned tool environment. Append its bin directory
+# so vlsi's Python/Icarus and the Git module keep their existing precedence.
+YOSYS_BIN_DIR="$HOME/.conda/envs/ureca-yosys-069/bin"
+[ -x "$YOSYS_BIN_DIR/yosys" ] || fail "Yosys tool environment is missing: $YOSYS_BIN_DIR/yosys (see D-58)"
+export PATH="$PATH:$YOSYS_BIN_DIR"
+[ "$(command -v yosys)" = "$YOSYS_BIN_DIR/yosys" ] \
+  || fail "another yosys shadows the selected D-58 tool environment: $(command -v yosys)"
 
 # --- 2. tools ----------------------------------------------------------------------------
 # Check Git again after conda activation, since the Python live guard needs it then.

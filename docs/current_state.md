@@ -3,7 +3,7 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-10-01 · **NSCC Git-module remediation prepared (D-56), compute-node confirmation pending** ·
+**Updated:** 2026-10-04 · **NSCC Git-module fix CONFIRMED on a compute node (D-57); isolated Yosys setup prepared, installation and validation pending (D-58)** ·
 **policy frozen** (D-33) · **k=3 evaluation protocol adopted (D-43)** ·
 **generation cap applied, schema bumped to v3 (D-44)** · **Prob089 recovery COMPLETE, confirmed
 against the live model (D-45)** · **`baseline-v1` is an annotated tag, pushed to `origin`** ·
@@ -508,12 +508,21 @@ Before any LLM call the job fails closed on:
   succeeded but the Git checks still exited 127.
 - **The login node lists `git/2.39.2` via `module avail git` (reported by the user).** The runner
   now loads that exact module before the first Git check and checks Git again after activating
-  `vlsi`, so the Python provenance guard inherits it. Compute-node availability remains to be
-  confirmed; this is the specific remedy selected in D-56, not a completed NSCC run.
-- **Next diagnostic:** pull this revision and submit `nscc/diag_git_env.pbs` once. It loads
-  `git/2.39.2` plus Miniforge/`vlsi`, verifies both Git checks and a clean tracked checkout,
-  and reports all missing runner tools together (lookups only). It makes no model or formal
-  call. `GIT MODULE CONFIRMED` alone is insufficient: also require `DIAGNOSTIC: READY`.
+  `vlsi`, so the Python provenance guard inherits it. **Confirmed by CPU job
+  `25678829.pbs101` (user-reported output, D-57):** Git resolved to
+  `/app/apps/git/2.39.2/bin/git`; repository discovery and clean tracked status both exited 0
+  after conda activation. The diagnostic's only missing runner tool was `yosys`.
+- `module avail yosys` listed no site module. The user's conda-forge search listed
+  `yosys=0.69=py311h8e178e3_0`. **D-58 selects this exact package for an isolated environment**
+  at `/home/users/ntu/dave0015/.conda/envs/ureca-yosys-069`, not an update to `vlsi`.
+  Both PBS scripts append that environment's `bin` directory without activating it; the
+  existing Python/Icarus selection is preserved and a shadowing Yosys is refused.
+- **Immediate next step:** preview the isolated conda installation with `--dry-run`, then
+  install if its plan is acceptable and the target directory does not already exist. Installation
+  has not been reported as complete. Pull this revision and run the CPU diagnostic once after
+  installation; require `DIAGNOSTIC: READY`. The Linux package shares the laptop's release
+  number, not its exact build. Record the actual `yosys -V` before formal judging; the 12-control
+  formal gate on NSCC's tools must still pass before any model call. No new GPU job submitted.
 
 **Any retry needs an explicit decision.** No second run is authorized. Local work stays dry-run
 and testing only.
@@ -523,12 +532,12 @@ contamination risk. Not mitigated.
 
 ## Other decisions requiring user input
 
-1. **Confirm the selected NSCC Git-module remedy (D-56):**
-   1. pull the runner and `nscc/diag_git_env.pbs` into the clean
-      `~/verifiable-stopping-formal-pilot` checkout;
-   2. submit the CPU-only diagnostic once;
-   3. require `GIT MODULE CONFIRMED` and `DIAGNOSTIC: READY`; address any listed missing tools
-      before allocating another GPU job;
+1. **Finish the isolated NSCC Yosys setup (D-58; Git fix confirmed, D-57):**
+   1. preview and install the exact conda package in a new `ureca-yosys-069` tool environment,
+      preserving `vlsi`; do not replace an existing environment;
+   2. pull the runner and CPU diagnostic into the clean
+      `~/verifiable-stopping-formal-pilot` checkout and confirm tool readiness on a compute node;
+   3. require `DIAGNOSTIC: READY`, record the actual Yosys version and retain the live formal gate;
    4. then record the evidence and explicitly decide on the one live-pilot retry and reuse of
       run ID `qwen25coder7b-t0-poc-r1`, only if its two output directories still do not exist.
 
@@ -581,8 +590,9 @@ contamination risk. Not mitigated.
 4d. **D-52 live pilot: submitted once as `25637270.pbs101`, FAILED at preflight step 1 with zero
    model calls (D-53). D-54's PATH explanation is refuted: git is not usable in the default
    compute-node environment, and Miniforge/`vlsi` does not provide it either.** **Immediate next
-   step (D-56):** pull and submit `nscc/diag_git_env.pbs` once to confirm the explicit
-   `git/2.39.2` module remedy and check every runner tool. **A live retry remains unauthorized;**
+   step (D-58):** install the selected isolated Yosys package and confirm compute-node tool
+   readiness; the Git-module remedy is already confirmed by job `25678829.pbs101` (D-57).
+   **A live retry remains unauthorized;**
    nothing is retried automatically.
 
    Still no synthetic corpus collection or model training.
