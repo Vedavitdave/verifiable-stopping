@@ -1052,3 +1052,46 @@ corpus collection or training is authorized by this entry. D-53's live-retry rev
 *Local checks:* PBS syntax and diff checks pass; all 301 unittest tests pass. Smoke tests of
 the diagnostic's startup block confirm that nonzero `yosys -V` refuses readiness and exit 0
 records its version before readiness. These are not NSCC compute-node evidence.
+
+**D-60 — NSCC compute-node tool readiness and isolated Yosys startup confirmed; formal compatibility is still pending.** 2026-10-04
+
+*Evidence reported by the user:* CPU diagnostic `25679008.pbs101`, submitted after pulling
+`02abb3b`, printed `DIAGNOSTIC: READY -- clean checkout, all required tools found, Yosys
+startup passed`. Module loading and `vlsi` activation exited 0. Git resolved to
+`/app/apps/git/2.39.2/bin/git`; repository discovery and clean tracked status exited 0.
+Python, Icarus and `vvp` remained in `vlsi`; Yosys resolved to the selected isolated
+`ureca-yosys-069` environment. `yosys -V` exited 0 with the full version string recorded in
+D-59. All required runner tools resolved.
+
+*Boundary:* this CPU diagnostic did not run a formal proof, inspect model weights or call
+the model. The evidence is the user's pasted compute-node output; the raw log has not been
+copied to this local checkout. D-53's requirement to review one live retry remains. Before
+reusing `qwen25coder7b-t0-poc-r1`, check that both output directories are still absent and
+no duplicate pilot is active. Keep the live job's 12-control formal gate and model check.
+No GPU pilot, corpus collection or training was submitted by this step.
+
+**D-61 — Avoid a locally reproduced SIGPIPE in the live launcher's Icarus version logging.** 2026-10-04
+
+*Evidence:* while reviewing the ready-to-submit launcher, executing its version pipeline
+against local Icarus 13 under Bash `pipefail` returned exit **141**:
+`IVERILOG_VER="$(iverilog -V 2>&1 | head -n 1)"`. `head` closes the pipe after one line;
+Icarus still has verbose version/license output to write. Under the runner's `set -e`,
+that logging step can abort before the formal gate or model call. This was reproduced
+locally, not observed in an NSCC pilot.
+
+*Correction:* capture the complete `iverilog -V` output first, refusing preflight on a
+nonzero tool exit, then select the first line with Bash parameter expansion. No pipe is
+closed early. This changes version telemetry only, not prompts, seeds, actions, model,
+budgets, verdicts or tool selection. The user's ongoing request to fix NSCC governs this
+launcher preparation; it does not broaden the D-52 experiment scope.
+
+*Checks:* three tests execute the actual PBS block with a verbose fake tool, a tool that
+fails, and a single-line tool. Also check the corrected block with real local Icarus,
+PBS syntax, the full available unittest suite and whitespace. The baseline before this
+change was 301 passing unittest tests. Actual post-change results are recorded in
+`current_state.md`; no model calls are involved in these checks.
+
+*Boundary:* this does not claim NSCC Icarus had already failed with SIGPIPE or that the
+live formal gate now passes. No new GPU job has been submitted. Readiness needs no
+repeat CPU lookup diagnostic solely for this logging correction; the existing formal
+gate remains the runtime acceptance check in the explicitly approved narrow retry.

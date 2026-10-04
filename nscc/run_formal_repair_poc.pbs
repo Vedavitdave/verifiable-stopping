@@ -104,7 +104,10 @@ for tool in git python3 yosys iverilog vvp ollama curl tar mktemp sed grep awk h
 done
 PY_VER="$(python3 --version 2>&1)"
 YOSYS_VER="$(yosys -V 2>&1 | head -n 1)"
-IVERILOG_VER="$(iverilog -V 2>&1 | head -n 1)"
+# Read the complete version output before selecting its first line. With pipefail,
+# piping this verbose command into head can terminate iverilog with SIGPIPE (141).
+IVERILOG_VER="$(iverilog -V 2>&1)" || fail "iverilog -V failed: $IVERILOG_VER"
+IVERILOG_VER="${IVERILOG_VER%%$'\n'*}"
 OLLAMA_VER="$(ollama --version 2>&1 | tail -n 1)"
 GPU="$(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null | head -n 1)" \
   || GPU="unavailable"

@@ -3,7 +3,7 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-10-04 · **NSCC Git-module fix CONFIRMED on a compute node (D-57); isolated Yosys installed and starts on the login node (D-59); compute-node startup and formal gate pending** ·
+**Updated:** 2026-10-04 · **NSCC compute-node tool readiness and Yosys startup CONFIRMED by CPU job `25679008.pbs101` (user-reported, D-60); Icarus version-logging crash fixed locally (D-61); live formal gate and repair run still pending** ·
 **policy frozen** (D-33) · **k=3 evaluation protocol adopted (D-43)** ·
 **generation cap applied, schema bumped to v3 (D-44)** · **Prob089 recovery COMPLETE, confirmed
 against the live model (D-45)** · **`baseline-v1` is an annotated tag, pushed to `origin`** ·
@@ -152,15 +152,16 @@ results/formal_poc/             records.jsonl            (12 PoC records; fixtur
   (now v3) `TELEMETRY` contract. (A bare `unittest discover` reports fewer: it does
   not collect the function-style tests in `test_extract_features.py`. pytest is the
   project runner and is authoritative.)
-- **Laptop test runner, 2026-09-30:** pytest is not installed for any Python on the laptop, so the
+- **Laptop test runner, 2026-10-04:** pytest is not installed for any Python on the laptop, so the
   formal-PoC session used `python3 -m unittest discover -s verilog_eval_demo/tests -t .` →
-  **301 tests OK**, made up of:
+  **304 tests OK**, made up of:
   - the 224 previously collected (the unittest subset of the 232);
   - 23 verifier contract tests in `test_formal_equivalence.py` (the 13 that call Yosys/Icarus
     are skipped where those tools are absent);
   - 16 tool-free mutation-pilot tests in `test_mutation_poc.py`;
   - 38 formal-repair harness tests in `test_formal_repair_poc.py` (mocked model; 1 end-to-end
-    test uses the real Yosys/Icarus; 3 use a real temporary git repository).
+    test uses the real Yosys/Icarus; 3 use a real temporary git repository);
+  - 3 PBS version-logging regression tests in `test_nscc_runner_versions.py` (D-61).
 - **Formal-repair harness dry run (D-51)** — `python3 verilog_eval_demo/formal_repair_poc.py` →
   4/4 starting mutants validated and re-verified; attempt-1 prompts built and isolation-checked.
   No model call and no trajectory record.
@@ -521,10 +522,18 @@ Before any LLM call the job fails closed on:
   selected the new environment only; the conda transaction completed. Running its absolute-path
   `yosys -V` printed `Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU ...)` (full literal
   string in D-59). This is a different build from the laptop's Homebrew binary.
-- **Immediate next step:** pull this revision and submit the CPU diagnostic once. It now also
-  runs the selected Yosys binary's `-V` to check compute-node startup, with no input design or
-  formal call. Require `DIAGNOSTIC: READY`. The 12-control formal gate on NSCC's tools must
-  still pass before any model call. No new GPU job submitted.
+- **Compute-node readiness CONFIRMED (user-reported, D-60):** CPU job `25679008.pbs101`
+  printed `DIAGNOSTIC: READY`. Git discovery and clean tracked status exited 0; Python/Icarus
+  remained selected from `vlsi`; the isolated Yosys resolved correctly and `yosys -V` exited 0.
+  This is startup/lookup evidence, not a formal proof or confirmation of model weights.
+- **Launcher version-logging fix (D-61):** local Icarus 13 reproduced exit 141 from
+  `iverilog -V | head -n 1` under `pipefail`. The runner now captures the full output and then
+  selects the first line with Bash; a failed version command still refuses preflight.
+  Three executable-block regression tests and a real local Icarus check cover the fix.
+- **Immediate next step:** pull the corrected launcher, confirm there is no active duplicate job
+  and both run-ID directories remain absent, then explicitly decide on the one D-52 pilot
+  retry. The existing 12-control formal gate must still pass before any model call.
+  No new GPU job submitted.
 
 **Any retry needs an explicit decision.** No second run is authorized. Local work stays dry-run
 and testing only.
@@ -534,14 +543,14 @@ contamination risk. Not mitigated.
 
 ## Other decisions requiring user input
 
-1. **Confirm the installed NSCC Yosys setup on a compute node (D-59):**
-   1. the isolated installation is complete on the login node; preserve `vlsi` and the
-      selected tool environment;
-   2. pull the runner and updated CPU diagnostic into the clean
-      `~/verifiable-stopping-formal-pilot` checkout and confirm tool readiness on a compute node;
-   3. require `DIAGNOSTIC: READY`, record the actual Yosys version and retain the live formal gate;
-   4. then record the evidence and explicitly decide on the one live-pilot retry and reuse of
-      run ID `qwen25coder7b-t0-poc-r1`, only if its two output directories still do not exist.
+1. **Decide on one live-pilot retry after compute-node readiness (D-60):**
+   1. CPU job `25679008.pbs101` confirmed tool lookup, clean tracked checkout and Yosys startup;
+      preserve `vlsi` and the isolated tool environment;
+   2. pull the D-61 launcher correction into `~/verifiable-stopping-formal-pilot`;
+   3. check for active duplicate jobs and confirm both run-ID directories remain absent;
+   4. explicitly decide on one retry with unchanged run ID `qwen25coder7b-t0-poc-r1`, four
+      mutants, one trial each and a maximum of three repair attempts each (12 model calls).
+      The formal gate and model-presence check remain mandatory before any repair call.
 
    **A live retry remains unauthorized.**
 
@@ -592,9 +601,10 @@ contamination risk. Not mitigated.
 4d. **D-52 live pilot: submitted once as `25637270.pbs101`, FAILED at preflight step 1 with zero
    model calls (D-53). D-54's PATH explanation is refuted: git is not usable in the default
    compute-node environment, and Miniforge/`vlsi` does not provide it either.** **Immediate next
-   step (D-59):** pull and run the CPU diagnostic to confirm compute-node tool readiness and
-   Yosys startup; its isolated installation and login-node startup are complete. The Git-module
-   remedy is already confirmed by job `25678829.pbs101` (D-57).
+   step (D-60/D-61):** compute-node readiness and Yosys startup passed in CPU job
+   `25679008.pbs101`. Pull the version-logging correction, check active jobs and unused run-ID
+   directories, then review the one narrow live retry. Formal compatibility remains untested
+   on NSCC and must pass the existing gate within the live job.
    **A live retry remains unauthorized;**
    nothing is retried automatically.
 
