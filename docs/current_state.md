@@ -3,7 +3,7 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-10-04 · **First live formal-repair pilot completed on NSCC/A100 as `25679126.pbs101` (user-reported, D-62): formal gate 12/12 passed, 2 verified repairs and 2 invalid outputs; invalid-output diagnosis and raw-artifact retrieval pending** ·
+**Updated:** 2026-10-04 · **First live formal-repair pilot completed on NSCC/A100 as `25679126.pbs101` (user-reported, D-62): formal gate 12/12 passed, 2 verified repairs and 2 invalid outputs; both invalid outputs diagnosed as changed port indexing with original bugs retained by code inspection (D-63); live-prompt audit and raw-artifact retrieval pending** ·
 **policy frozen** (D-33) · **k=3 evaluation protocol adopted (D-43)** ·
 **generation cap applied, schema bumped to v3 (D-44)** · **Prob089 recovery COMPLETE, confirmed
 against the live model (D-45)** · **`baseline-v1` is an annotated tag, pushed to `origin`** ·
@@ -555,24 +555,36 @@ The summary reports 1,849 input tokens, 626 output tokens and twelve JSONL recor
 attempt records include the four starting mutants; there were only four model calls).
 Remote outputs are `results/formal_repair_poc/qwen25coder7b-t0-poc-r1/{config.json,trajectories.jsonl}`;
 prompts, responses and verification artifacts are under the matching `external_sources/` directory.
-These files have not yet been copied locally. `MODEL_OUTPUT_INVALID` can mean extraction/name
-failure or a forbidden interface/parameter change; the exact reason is not established by this
-summary. Do not treat these two outcomes as formally disproven repairs or infer a learned-stop
-benefit. No trajectory used multiple repair calls, so useful continuation-value evidence remains
-unshown. The tiny, deliberately selected pilot is not a performance estimate.
+These files have not yet been copied locally. The user subsequently pasted the two rejected
+attempts' diagnostic fields and both actual responses (D-63): extraction succeeded, and both
+formal records report `interface_mismatch`. The model changed every data port and `z` from
+`[WID:1]` to `[WID-1:0]` (width 4 unchanged, offset 1 to 0). The scope guard rejected each
+candidate before the SAT logic proof. By comparison with the pinned source/mutation records,
+the `CBP01` response also retains the swapped `01`/`10` branches, and the `CINV01` response
+retains the inverted `if (e)` condition. These are code-inspection observations, not new
+formal verdicts; immutable records and their terminal labels are unchanged. The actual live
+prompts and counterexample feedback have not yet been inspected. No trajectory used multiple
+repair calls, so useful continuation-value evidence remains unshown. The tiny, deliberately
+selected pilot is not a performance estimate or evidence of useful learned stopping.
 
-**Immediate next step:** inspect the invalid-output records and responses read-only, preserve
-all run artifacts and retrieve the raw evidence. No automatic resubmission, output overwrite,
-policy change, corpus-scale collection or model training is authorized by this result.
+**Immediate next step:** inspect the saved live prompt/feedback read-only and preserve/retrieve
+the raw evidence, then review a scoped follow-up. Possible changes to discuss are clearer
+preservation of exact port ranges and bounded repair of an invalid interface using its
+diagnostic, not relaxation of the verifier contract or automatic source correction. Neither
+change is implemented or selected. No automatic resubmission, output overwrite, policy change,
+corpus-scale collection or model training is authorized by this result.
 
 **Known risk:** the starting mutants keep the OpenCores file header, a public-source
 contamination risk. Not mitigated.
 
 ## Other decisions requiring user input
 
-1. **Resolve the two invalid outputs before any new live experiment (D-62):** inspect extraction,
-   interface and parameter diagnostics, together with the actual model responses. Decide on any
-   correction only after the cause is known. Preserve the completed run and never reuse its ID.
+1. **Review a scoped follow-up after invalid-output diagnosis (D-63):** both interface violations
+   and the retained logic bugs are understood from the pasted records/responses. Inspect the
+   actual live feedback before selecting any prompt or terminal-policy change. Preserve the
+   completed run and never reuse its ID. A clearer prompt and retrying an interface violation
+   within the existing budget are proposals only; do not weaken the verifier or claim either
+   will repair the bugs.
    Any additional live run, policy change, widening of the mutation pilot or sequential-module
    equivalence needs review and a new decision. Stopping effectiveness still needs a small
    controlled evaluation before training; this feasibility run does not measure it.
@@ -621,8 +633,10 @@ contamination risk. Not mitigated.
 4d. **First live feasibility pilot completed (user-reported, D-62):** original submission
    `25637270.pbs101` failed before model calls; reviewed retry `25679126.pbs101` at `3f10e66`
    passed the NSCC formal gate and exited 0. Two verified repairs, two invalid outputs,
-   four repair calls, 19 s live execution. **Immediate next step:** inspect invalid-output
-   records/responses and retrieve the raw artifacts. No further live retry is authorized.
+   four repair calls, 19 s live execution. Both invalid outputs are diagnosed (D-63): changed
+   port indexing, with original logic bugs still present by code inspection. **Immediate next
+   step:** inspect the saved prompt/feedback, retrieve raw artifacts and review a scoped
+   follow-up. No further live retry is authorized.
 
    Still no corpus-scale collection, learned stopping controller or model training.
 5. **Build the training corpus** per D-46/D-47 and `docs/learned_stopping_evaluation_protocol.md`

@@ -1139,3 +1139,41 @@ use these outcomes to select a learned model or make a statistical improvement c
 Do not overwrite or rerun this run ID. Any new live run or policy change needs a new scoped
 decision. Corpus-scale collection and training have not started; the small stopping-effectiveness
 evaluation requested by Yan Rui is still required before training.
+
+**D-63 — Both live `mux4to1` rejections diagnosed: port indexing changed, and each response retained its original logic bug.** 2026-10-04
+
+*Evidence:* following D-62, the user ran a read-only query of the remote trajectory JSONL and
+pasted the two attempt-1 diagnostics, then printed and pasted each `response.txt`. Both
+records report `candidate.extracted: true` and formal reason `interface_mismatch`. At WID=4,
+reference data ports `i0`–`i3` and output `z` have width 4, offset 1; candidate ports have
+width 4, offset 0. Direction, range direction and signedness match in the reported metadata.
+The pasted sources explicitly change `[WID:1]` to `[WID-1:0]` in those declarations.
+
+*Diagnosis:* the verifier's declared exact-interface guard correctly rejects the shifted
+indices before constructing/running the SAT logic proof. This is not a compute-environment
+failure, failed extraction, or evidence that the SAT solver returned a functional
+counterexample for these particular candidates. The original immutable outcomes remain
+`MODEL_OUTPUT_INVALID`.
+
+Comparing the responses with the locally available pinned reference and mutation records:
+- `CBP01` retains `s=01 -> i2`, `s=10 -> i1`, rather than the reference's `01 -> i1`, `10 -> i2`;
+- `CINV01` retains `if (e)` rather than the reference's `if (!e)`.
+
+These retained bugs are established by source inspection, not a fresh simulation/formal
+experiment. Neither response repaired its original mutation merely while adopting different
+port indexing. No repair verdict, training label, artifact, or historical outcome is rewritten.
+The raw remote files have not been copied locally or hash-checked against these pasted
+excerpts; actual live prompts/feedback remain to be inspected. The model's internal reason
+for choosing these edits is unknown.
+
+*Next:* inspect saved live counterexample feedback read-only. Then review a narrowly scoped
+follow-up: explicitly preserve exact ranges in the prompt, and/or allow an interface
+violation to consume a repair attempt and receive actionable feedback while retaining a
+fixed total cap. These are options, not selected implementations, and neither is assumed
+to solve the logic bugs. Keep the strict verifier contract; do not automatically patch
+model outputs or feed golden source/mutation answers into repair prompts. A prompt/policy
+change would require recorded configuration changes and a fresh immutable run ID.
+
+No model was called, no candidate was modified, and no new NSCC job was submitted during
+this diagnosis. No corpus-scale collection or training is authorized. The first pilot
+contains no multi-repair trajectory, so it cannot yet demonstrate the value of continuing.
