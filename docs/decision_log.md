@@ -1177,3 +1177,77 @@ change would require recorded configuration changes and a fresh immutable run ID
 No model was called, no candidate was modified, and no new NSCC job was submitted during
 this diagnosis. No corpus-scale collection or training is authorized. The first pilot
 contains no multi-repair trajectory, so it cannot yet demonstrate the value of continuing.
+
+**D-64 — One four-mutant follow-up prepared: a fixed starting-module interface in every prompt, and interface mismatches retried inside the same cap of 3. Not submitted.** 2026-10-04
+
+*Authorization and scope:* the user approved (2026-10-04) implementing these two changes and
+preparing **one** four-mutant NSCC follow-up. Preparation only. Nothing has been copied to NSCC or
+submitted; submission is the user's step. No extra trials, models, temperatures, corpus collection,
+training, or stopping-performance claim is authorized by this entry.
+
+*Evidence that motivated it:* D-63 established that both `mux4to1` attempt-1 responses changed
+`[WID:1]` to `[WID-1:0]` and kept their original bug. The user then printed the live feedback that
+had been sent with the `CINV01` attempt-1 prompt: compile OK, not equivalent, counterexample
+`e=0, i0=0001, s=00`, `z` expected `0000` and got `0001`. The failing input and expected output
+therefore reached the model; the response still kept `if (e)`. Under the r1 policy an interface
+violation was terminal (`MODEL_OUTPUT_INVALID` at attempt 1), so attempts 2 and 3 were never used
+and we do not know whether further feedback would have recovered either case.
+
+*What changed (`verilog_eval_demo/formal_repair_poc.py`):*
+- **Prompt `fixed-starting-interface/v1`.** Every prompt now carries a fixed interface contract —
+  exact port directions, widths, bit indices, signedness and parameters — derived **only** from the
+  starting mutant's own attempt-0 elaboration (`make_interface_contract`), never from the reference
+  and never re-derived from a model-generated candidate. The contract is frozen for the whole trial,
+  written to `<mutation>/trial<k>/interface_contract.json`, and hashed into every record as
+  `interface_contract_sha256`. A trial whose starting mutant yields no contract is refused rather
+  than run with a weaker prompt.
+- **Policy `bounded-interface-retry/v1`.** An `interface_mismatch` now consumes an attempt and is
+  fed back as a diagnostic, and the loop continues **within the same total cap of 3**. If the final
+  attempt is still mismatched the trial ends `MODEL_OUTPUT_INVALID`, as before. `parameter_mismatch`,
+  unextractable output and every other verifier `UNKNOWN` keep their previous terminal behaviour.
+- **Record schema `formal_repair_poc/v2`** (adds `interface_contract_sha256`), config schema v2.
+- **The verifier is unchanged and stays strict.** No candidate is auto-patched; no golden source,
+  mutation ID, category, description or original edit enters a prompt.
+
+*Launcher:* `nscc/run_formal_repair_followup.pbs` sets run ID `qwen25coder7b-t0-poc-r2` and
+delegates to the shared `nscc/run_formal_repair_poc.pbs`, which now pins the record schema to the
+run ID (r1 -> v1, r2 -> v2) and refuses any other run ID. r1's results are preserved untouched; r2
+writes to new exclusive directories. Same resources, same fail-closed preflight and formal gate.
+
+*Verification:* `test_formal_repair_poc.py` and `test_nscc_runner_versions.py` pass. The two
+real-tool integration tests are skipped wherever yosys/iverilog are absent, so they were run
+separately against real tools (Yosys 0.33, Icarus 12.0 — **older than NSCC's 0.69 / 13.0**): 50
+tests, 0 skipped, all passing, including the scripted sequence *changed indices rejected -> retry
+with diagnostic -> remaining logic bug found by a replay-confirmed counterexample -> correct repair
+accepted at attempt 3*. That validates the plumbing with a scripted model. It says nothing about
+whether Qwen recovers live.
+
+*How r2 must be read — fixed before it runs:*
+1. **r2 is not "r1 plus retries".** The prompt changed for all four mutants, including the two
+   `gray2bin` cases that were `SOLVED` in r1. They can regress. A regression there is a prompt
+   effect and is reported as one.
+2. **The cap is tight for a case that drifts.** On an interface-mismatch retry the equivalence proof
+   is not run, so the next prompt carries the interface diagnostic but **no functional
+   counterexample**. A mutant whose attempt 1 both drifts and keeps its bug — which is what r1 saw
+   for both `mux4to1` cases — needs attempt 2 to restore the interface and attempt 3 to fix the
+   logic, with nothing to spare. A failure in r2 is therefore **ambiguous between "the model cannot
+   recover" and "three attempts is too few"**, and must not be read as the former.
+3. **Seeds.** The seed formula excludes the run ID, so r2's attempt-1 seeds equal r1's. A different
+   attempt-1 output is attributable to the prompt change — subject to D-34: inference is not
+   bit-deterministic at temperature 0, so one run cannot separate the two cleanly.
+4. **n = 4 mutants, one trial, one model, temperature 0.** No solve rate, no model-quality estimate,
+   no evidence about a learned stopping method.
+
+*Known bounded exception to prompt isolation:* the interface diagnostic appended to feedback is the
+verifier's own error string, which quotes the **reference's** port metadata alongside the
+candidate's. For these four mutants it reveals nothing the fixed contract does not already state —
+every D-50 mutation is logic-only, so reference interface = starting-mutant interface — and it is
+port metadata, not source. It is nonetheless reference-derived text in a prompt, which the fixed
+contract was specifically built to avoid. **Before any corpus-scale use**, the diagnostic should be
+rebuilt as *fixed contract vs candidate* so that no reference-derived value reaches a prompt even in
+principle. Not changed here: it would alter the reviewed prompt immediately before the run.
+
+*Overturned by:* a mutation that changes the interface entering the pilot set (the exception above
+would then leak real information); or evidence that the contract differs from the reference
+interface for any accepted mutant.
+

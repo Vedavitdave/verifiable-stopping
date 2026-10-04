@@ -36,6 +36,8 @@ RUN_ID = "test-run.01"
 SECRET_META = {"category": "operator_substitution",
                "description": "AND replaced by OR in the only assignment",
                "rationale": "SECRET_RATIONALE_TEXT"}
+PORTS = {"a": {"direction": "input", "width": 2, "offset": 0, "upto": 0, "signed": 0},
+         "y": {"direction": "output", "width": 1, "offset": 0, "upto": 0, "signed": 0}}
 
 
 def _sha(text):
@@ -54,7 +56,8 @@ def _cex(result=FE.COUNTEREXAMPLE, reason=None, confirmed=True):
         parameter_overrides={}, expected_parameters=None,
         tool={"yosys": "Yosys test", "iverilog": "Icarus test", "flow": FE.FLOW},
         timeout_s={"solver": 60, "wall": 120}, output_dir="o", counterexample=cx,
-        replay=replay, output_bits_compared=1)
+        replay=replay, output_bits_compared=1, candidate_interface=copy.deepcopy(PORTS),
+        params_elaborated={"reference": {}, "candidate": {}})
 
 
 class MockClient:
@@ -167,10 +170,11 @@ class PromptIsolationTest(Fixture):
         self.assertIn("`m`", first)                      # preserve-interface requirement
         self.assertIn("ONLY the complete corrected Verilog module", first)
 
-    def test_prompt_is_built_only_from_its_three_inputs(self):
-        p = RP.build_prompt("m", "module m; endmodule", "Compile: OK")
+    def test_prompt_is_built_only_from_its_four_inputs(self):
+        contract = RP.make_interface_contract(RP._formal_summary(_cex()))
+        p = RP.build_prompt("m", "module m; endmodule", "Compile: OK", interface_contract=contract)
         self.assertEqual(p, RP.PROMPT_TEMPLATE.format(top="m", candidate="module m; endmodule",
-                                                      feedback="Compile: OK"))
+                         feedback="Compile: OK", interface_contract=RP.describe_interface_contract(contract)))
 
     def test_compile_errors_are_scrubbed_of_paths(self):
         # The candidate path contains the mutation ID; compiler messages must not.
@@ -193,6 +197,67 @@ class PromptIsolationTest(Fixture):
         long = RP.format_feedback({"passed": False, "stderr": "x\n" * 500}, None)
         self.assertLessEqual(len(long), RP.VERIFIER_OUTPUT_CHAR_CAP + 20)
         self.assertIn("...[truncated]", long)
+
+
+class FixedContractTest(Fixture):
+    def test_exact_nonzero_ranges_and_parameter_values_are_explicit(self):
+        initial = RP._formal_summary(_cex())
+        initial["candidate_interface"]["a"].update(width=4, offset=1)
+        initial["candidate_parameters"] = {"WID": 4}
+        contract = RP.make_interface_contract(initial)
+        description = RP.describe_interface_contract(contract)
+        self.assertIn('Parameters: {"WID": 4}', description)
+        self.assertIn("input [4:1] a;", description)
+        self.assertNotIn("[3:0]", description)
+
+    def test_contract_copy_cannot_drift_with_later_metadata(self):
+        initial = RP._formal_summary(_cex())
+        contract = RP.make_interface_contract(initial)
+        initial["candidate_interface"]["a"]["offset"] = 9
+        initial["candidate_parameters"]["changed"] = 1
+        self.assertEqual(contract["ports"]["a"]["offset"], 0)
+        self.assertEqual(contract["parameters"], {})
+
+    def test_missing_or_unconfirmed_contract_metadata_is_refused(self):
+        for field in ("candidate_interface", "candidate_parameters", "replay_confirmed"):
+            with self.subTest(field), self.assertRaises(ValueError):
+                initial = RP._formal_summary(_cex())
+                initial[field] = None
+                RP.make_interface_contract(initial)
+
+    def test_signed_ascending_range_is_rendered_without_reversing_it(self):
+        initial = RP._formal_summary(_cex())
+        initial["candidate_interface"]["a"].update(width=4, offset=1, upto=1, signed=1)
+        self.assertIn("input signed [1:4] a;",
+                      RP.describe_interface_contract(RP.make_interface_contract(initial)))
+
+    def test_fixed_contract_survives_interface_drift_and_uses_no_reference_metadata(self):
+        initial, rejected = _cex(), _cex(FE.UNKNOWN, "interface_mismatch")
+        initial.interface = {"REFERENCE_ONLY_SECRET": {}}
+        rejected.candidate_interface["a"]["offset"] = 1
+        invalid = "```verilog\nmodule m(input [2:1] a, output y); assign y = a[1] | a[2]; endmodule\n```"
+        recs, client, _ = self.trial([invalid, FIXED], [initial, rejected, _cex(FE.EQUIVALENT)])
+        for call in client.calls:
+            fixed = call["prompt"].split("Fixed interface from the original starting module", 1)[1]
+            fixed = fixed.split("Current candidate:", 1)[0]
+            self.assertIn("input [1:0] a;", fixed)
+            self.assertNotIn("[2:1]", fixed)
+            self.assertNotIn("REFERENCE_ONLY_SECRET", call["prompt"])
+        self.assertIn("input [2:1] a", client.calls[1]["prompt"].split("Current candidate:", 1)[1])
+        rejected_path = pathlib.Path(recs[1]["artifact_dir"]) / "candidate.v"
+        self.assertEqual(rejected_path.read_text(), RP.extract_candidate(invalid, "m"))
+        contract_path = self.root / "work" / MID / "trial0" / "interface_contract.json"
+        contract = json.loads(contract_path.read_text())
+        canonical = json.dumps(contract, sort_keys=True, separators=(",", ":"))
+        self.assertTrue(all(r["interface_contract_sha256"] == _sha(canonical) for r in recs))
+
+    def test_interface_feedback_keeps_existing_output_caps(self):
+        formal = RP._formal_summary(_cex(FE.UNKNOWN, "interface_mismatch"))
+        formal["error"] = "port mismatch\n" * 500
+        feedback = RP.format_feedback({"passed": True, "stderr": ""}, formal)
+        self.assertIn("Interface check: FAILED", feedback)
+        self.assertIn("...[truncated]", feedback)
+        self.assertLessEqual(len(feedback), RP.VERIFIER_OUTPUT_CHAR_CAP + 20)
 
 
 class SeedTest(unittest.TestCase):
@@ -241,9 +306,42 @@ class TerminalRuleTest(Fixture):
                 self.assertEqual(ce.call_count, 1)          # never judged
                 self.assertFalse(recs[-2]["candidate"]["extracted"])
 
-    def test_interface_change_is_invalid_model_output(self):
-        recs, _, _ = self.trial([STILL_WRONG], [_cex(), _cex(FE.UNKNOWN, "interface_mismatch")])
+    def test_interface_change_retries_and_can_solve(self):
+        recs, client, _ = self.trial([STILL_WRONG, FIXED],
+            [_cex(), _cex(FE.UNKNOWN, "interface_mismatch"), _cex(FE.EQUIVALENT)])
+        self.assertEqual((recs[-1]["terminal_reason"], recs[-1]["solved_at_attempt"]), (RP.SOLVED, 2))
+        self.assertEqual(len(client.calls), 2)
+        self.assertIn("Interface check: FAILED", client.calls[1]["prompt"])
+        self.assertIn("functional correctness is still unknown", client.calls[1]["prompt"])
+        self.assertIn("Interface diagnostic: scripted", client.calls[1]["prompt"])
+        # The rejected attempt remains UNKNOWN with its original reason, never relabelled PASS/FAIL.
+        self.assertEqual((recs[1]["formal"]["result"], recs[1]["formal"]["reason"]),
+                         (FE.UNKNOWN, "interface_mismatch"))
+
+    def test_repeated_interface_changes_stop_at_total_cap(self):
+        recs, client, _ = self.trial([STILL_WRONG] * 3,
+            [_cex()] + [_cex(FE.UNKNOWN, "interface_mismatch") for _ in range(3)])
         self.assertEqual(recs[-1]["terminal_reason"], RP.MODEL_OUTPUT_INVALID)
+        self.assertEqual(recs[-1]["total_attempts"], 3)
+        self.assertEqual(len(client.calls), 3)
+
+    def test_interface_retry_then_functional_failure_then_solution(self):
+        recs, client, _ = self.trial([STILL_WRONG, STILL_WRONG, FIXED],
+            [_cex(), _cex(FE.UNKNOWN, "interface_mismatch"), _cex(), _cex(FE.EQUIVALENT)])
+        self.assertEqual((recs[-1]["terminal_reason"], recs[-1]["solved_at_attempt"]), (RP.SOLVED, 3))
+        self.assertEqual(len(client.calls), 3)
+        self.assertIn("NOT EQUIVALENT", client.calls[2]["prompt"])
+
+    def test_parameter_change_remains_terminal(self):
+        recs, client, _ = self.trial([STILL_WRONG], [_cex(), _cex(FE.UNKNOWN, "parameter_mismatch")])
+        self.assertEqual(recs[-1]["terminal_reason"], RP.MODEL_OUTPUT_INVALID)
+        self.assertEqual(len(client.calls), 1)
+
+    def test_interface_retry_does_not_retry_subsequent_solver_failure(self):
+        recs, client, _ = self.trial([STILL_WRONG] * 2,
+            [_cex(), _cex(FE.UNKNOWN, "interface_mismatch"), _cex(FE.UNKNOWN, "solver_timeout")])
+        self.assertEqual(recs[-1]["terminal_reason"], RP.VERIFIER_UNKNOWN)
+        self.assertEqual(len(client.calls), 2)
 
     def test_verifier_unknown_is_terminal(self):
         recs, client, _ = self.trial([STILL_WRONG] * 3, [_cex(), _cex(FE.UNKNOWN, "solver_timeout")])
@@ -272,6 +370,8 @@ class TerminalRuleTest(Fixture):
         self.assertEqual(a1["action"], RP.ACTION_REVISE)
         self.assertEqual(a1["telemetry"]["done_reason"], "stop")
         self.assertEqual(a1["formal"]["counterexample"]["inputs"], {"a": "01"})
+        self.assertEqual(len({r["interface_contract_sha256"] for r in recs}), 1)
+        self.assertRegex(a1["interface_contract_sha256"], r"^[0-9a-f]{64}$")
         self.assertIsNone(recs[0]["seed"])                   # attempt 0: no model call
         self.assertEqual((recs[-1]["total_input_tokens"], recs[-1]["total_output_tokens"]), (200, 80))
         self.assertIn(recs[-1]["terminal_reason"], RP.TERMINAL_REASONS)
@@ -395,7 +495,12 @@ class LiveRunProvenanceTest(_LiveHarness):
         self.assertEqual(cfg["mutations"][0]["golden_sha256"], _sha(GOLDEN))
         self.assertEqual(cfg["mutations"][0]["start_mutant_sha256"], _sha(MUTANT))
         self.assertEqual(cfg["policy"]["max_repair_attempts"], 3)
-        self.assertEqual(cfg["policy"]["interface_or_parameter_change"], RP.MODEL_OUTPUT_INVALID)
+        self.assertEqual(cfg["schema"], "formal_repair_poc/config/v2")
+        self.assertEqual(cfg["record_schema"], "formal_repair_poc/v2")
+        self.assertEqual(cfg["policy"]["version"], RP.POLICY_VERSION)
+        self.assertIn("within total cap", cfg["policy"]["interface_mismatch"])
+        self.assertEqual(cfg["policy"]["parameter_mismatch"], "MODEL_OUTPUT_INVALID (terminal)")
+        self.assertEqual(cfg["prompt"]["version"], RP.PROMPT_VERSION)
         self.assertFalse(cfg["seed"]["includes_run_id"])
         self.assertEqual(cfg["verifier"]["yosys"], "Yosys T")
         self.assertEqual(set(cfg["model"]), {"name", "temperature", "num_predict", "endpoint"})
@@ -411,6 +516,17 @@ class LiveRunProvenanceTest(_LiveHarness):
             seeds.append([c["seed"] for c in self.client.calls])
         self.assertEqual(seeds[0], seeds[1])
         self.assertTrue(seeds[0])
+
+    def test_new_v2_run_preserves_existing_v1_output(self):
+        old = self.results / "qwen25coder7b-t0-poc-r1"
+        old.mkdir(parents=True)
+        record = old / RP.TRAJECTORY_FILE
+        record.write_text('{"schema":"formal_repair_poc/v1","historical":true}\n')
+        before = record.read_bytes()
+        self.run_id = "qwen25coder7b-t0-poc-r2"
+        self.assertEqual(self.main(["--live", "--run-id", self.run_id]), 0)
+        self.assertEqual(record.read_bytes(), before)
+        self.assertTrue((self.results / self.run_id / RP.TRAJECTORY_FILE).is_file())
 
     def test_dirty_tracked_worktree_refuses_before_anything(self):
         self.git.return_value = [" M docs/current_state.md", "M  verilog_eval_demo/x.py"]
@@ -502,6 +618,32 @@ class EndToEndMockModelTest(Fixture):
         self.assertTrue(all(r["formal"]["replay_confirmed"] for r in recs[:2]))
         self.assertEqual((recs[-1]["terminal_reason"], recs[-1]["solved_at_attempt"]), (RP.SOLVED, 2))
         self.assertNotIn("GOLDEN_ONLY_MARKER", "".join(c["prompt"] for c in client.calls))
+
+    def test_real_verifier_rejects_drift_then_checks_logic_before_solving(self):
+        # An independent tiny fixture exercises the real nonzero-index contract guard.
+        gold = "module m(input [2:1] a, output y); assign y = a[1] & a[2]; endmodule\n"
+        mutant = "module m(input [2:1] a, output y); assign y = a[1] | a[2]; endmodule\n"
+        (self.root / "gold" / "m.v").write_text(gold)
+        (self.root / "mut" / f"{MID}.v").write_text(mutant)
+        rec = self.accepted()
+        rec["golden"].update(sha256_pinned=_sha(gold), sha256_observed=_sha(gold))
+        rec["candidate"]["sha256"] = _sha(mutant)
+        rec["edits"] = [{"old": "a[1] & a[2]", "new": "a[1] | a[2]", "count": 1}]
+        self.write_records([rec])
+        invalid = "module m(input [1:0] a, output y); assign y = a[0] | a[1]; endmodule"
+        client = MockClient([invalid, mutant, gold])
+        recs = RP.run_trial(self.start(), client, 0, self.root / "work", run_id=RUN_ID,
+                            model="mock-model")
+        attempts = recs[:-1]
+        self.assertEqual([r["formal"]["result"] for r in attempts],
+                         [FE.COUNTEREXAMPLE, FE.UNKNOWN, FE.COUNTEREXAMPLE, FE.EQUIVALENT])
+        self.assertEqual(attempts[1]["formal"]["reason"], "interface_mismatch")
+        self.assertIsNone(attempts[1]["formal"]["output_bits_compared"])
+        self.assertTrue(attempts[2]["formal"]["replay_confirmed"])
+        self.assertEqual((recs[-1]["terminal_reason"], recs[-1]["solved_at_attempt"]), (RP.SOLVED, 3))
+        self.assertEqual(len(client.calls), 3)
+        self.assertIn("Interface diagnostic:", client.calls[1]["prompt"])
+        self.assertIn("input [2:1] a;", client.calls[1]["prompt"])
 
 
 if __name__ == "__main__":

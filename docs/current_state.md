@@ -3,7 +3,7 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-10-04 · **First live formal-repair pilot completed on NSCC/A100 as `25679126.pbs101` (user-reported, D-62): formal gate 12/12 passed, 2 verified repairs and 2 invalid outputs; both invalid outputs diagnosed as changed port indexing with original bugs retained by code inspection (D-63); live-prompt audit and raw-artifact retrieval pending** ·
+**Updated:** 2026-10-04 · **First live formal-repair pilot completed on NSCC/A100 as `25679126.pbs101` (user-reported, D-62): formal gate 12/12 passed, 2 verified repairs and 2 invalid outputs; both invalid outputs diagnosed as changed port indexing with original bugs retained by code inspection (D-63)** · **ONE follow-up PREPARED, NOT SUBMITTED (D-64): run ID `qwen25coder7b-t0-poc-r2` via `nscc/run_formal_repair_followup.pbs` — fixed starting-module interface contract in every prompt, interface mismatches retried inside the same cap of 3, record schema `formal_repair_poc/v2`, verifier unchanged; r1 preserved. Read r2 per D-64: new prompt for all four mutants, and a failure is ambiguous between "cannot recover" and "cap too tight"** ·
 **policy frozen** (D-33) · **k=3 evaluation protocol adopted (D-43)** ·
 **generation cap applied, schema bumped to v3 (D-44)** · **Prob089 recovery COMPLETE, confirmed
 against the live model (D-45)** · **`baseline-v1` is an annotated tag, pushed to `origin`** ·
@@ -30,8 +30,9 @@ on NSCC/A100 via `nscc/run_formal_repair_poc.pbs`, run ID `qwen25coder7b-t0-poc-
 job before any call. Original submission `25637270.pbs101` failed before any model call (D-53).
 After environment fixes and readiness review, the user submitted one narrow retry as
 `25679126.pbs101` at `3f10e66`; it exited 0 with four model calls (D-62). It is not a model-quality
-or stopping-policy estimate. No additional live run is authorized. Corpus-scale collection and
-training remain UNAUTHORIZED**
+or stopping-policy estimate. Exactly one further live run is prepared — the D-64 follow-up `r2`, at
+most 12 model calls — and it is submitted by the user, not automatically. Corpus-scale collection
+and training remain UNAUTHORIZED**
 **Trajectory schema v3 (telemetry-only bump from v2; sampling/seed scheme unchanged) · seed
 scheme v2 · 232 tests passing · harness validated**
 

@@ -6,12 +6,11 @@
 #PBS -l walltime=02:00:00
 #PBS -j oe
 
-# First live formal-repair feasibility pilot (pre-registered as D-52). ONE run:
-#   run ID qwen25coder7b-t0-poc-r1 . the four accepted D-50 mutants . one trial each .
-#   qwen2.5-coder:7b . temperature 0.0 . temporary cap of 3 repair attempts.
-# It verifies end-to-end repair-trajectory collection on NSCC. It does NOT estimate model
-# quality, compare policies, claim a solve rate, or train anything. No retries, no second
-# run ID, no other model/temperature/trial count: a failure is reported, not retried.
+# Shared fail-closed launcher. D-52's historical default r1 requires record schema v1.
+# D-64's ONE prepared follow-up uses run_formal_repair_followup.pbs, which selects r2/v2.
+# Both scopes: four D-50 mutants, one trial each, qwen2.5-coder:7b, temperature 0.0,
+# at most 3 TOTAL repair attempts (at most 12 model calls). No automatic job retries,
+# extra trials, corpus collection, training, or stopping-performance claim.
 #
 # Fail-closed order -- every check completes before the first LLM call:
 #   0. load NSCC's git/2.39.2 module (D-56); system git is not available on compute nodes
@@ -30,11 +29,11 @@
 #
 # Submit from the repository root (see docs/formal_repair_poc_plan.md for what must be
 # copied to NSCC first):
-#   qsub nscc/run_formal_repair_poc.pbs
+#   qsub nscc/run_formal_repair_followup.pbs   # D-64, once, after submission review
 
 set -euo pipefail
 
-RUN_ID="qwen25coder7b-t0-poc-r1"
+RUN_ID="${FORMAL_REPAIR_RUN_ID:-qwen25coder7b-t0-poc-r1}"
 MODEL_NAME="qwen2.5-coder:7b"
 JOB="${PBS_JOBID:-local}"
 
@@ -57,6 +56,12 @@ cleanup() {
 trap cleanup EXIT
 
 fail() { echo "PREFLIGHT FAILED: $*" >&2; exit 2; }
+
+case "$RUN_ID" in
+  qwen25coder7b-t0-poc-r1) EXPECTED_RECORD_SCHEMA="formal_repair_poc/v1" ;;
+  qwen25coder7b-t0-poc-r2) EXPECTED_RECORD_SCHEMA="formal_repair_poc/v2" ;;
+  *) fail "run ID is outside the two registered pilot scopes: $RUN_ID" ;;
+esac
 
 # Git is an explicit NSCC module, not supplied by the system or the vlsi environment.
 # Load it before the first Git check; the later Python guard inherits this PATH too.
@@ -123,10 +128,14 @@ for d in "results/formal_repair_poc/$RUN_ID" "external_sources/formal_repair_poc
 done
 
 # --- 4. gitignored inputs with the committed bytes ------------------------------------------
-python3 - <<'PY' || fail "gitignored golden/mutant inputs are missing or differ from the committed records"
+python3 - "$EXPECTED_RECORD_SCHEMA" <<'PY' || fail "record schema or pinned golden/mutant input check failed"
 import sys
 sys.path.insert(0, "verilog_eval_demo")
 import formal_repair_poc as RP
+if RP.SCHEMA != sys.argv[1]:
+    raise SystemExit(f"record schema mismatch: launcher expects {sys.argv[1]}, code uses {RP.SCHEMA}; "
+                     "use the matching follow-up launcher, not the historical r1 launcher")
+print(f"record schema: {RP.SCHEMA}; prompt: {RP.PROMPT_VERSION}; policy: {RP.POLICY_VERSION}")
 starts = RP.load_accepted_mutations(RP.MUTATION_RECORDS, RP.ROOT)
 assert len(starts) == 4, f"expected 4 accepted mutants, found {len(starts)}"
 for s in starts:
@@ -176,7 +185,7 @@ SECONDS=0
 set +e
 python3 verilog_eval_demo/formal_repair_poc.py \
   --live \
-  --run-id qwen25coder7b-t0-poc-r1 \
+  --run-id "$RUN_ID" \
   --trials 1 \
   --model qwen2.5-coder:7b \
   --temperature 0.0
@@ -207,10 +216,14 @@ if not traj.is_file():
     sys.exit(0)
 recs = [json.loads(l) for l in traj.read_text().splitlines() if l.strip()]
 terms = [r for r in recs if r["record_type"] == "terminal"]
-print(f"records: {len(recs)} ({len(recs) - len(terms)} attempt, {len(terms)} terminal)")
+attempts = [r for r in recs if r["record_type"] == "attempt"]
+initial = sum(r["attempt"] == 0 for r in attempts)
+print(f"records: {len(recs)} ({initial} initial, {len(attempts) - initial} repair, {len(terms)} terminal)")
 for t in terms:
+    mismatches = sum((r.get("formal") or {}).get("reason") == "interface_mismatch"
+                     for r in attempts if r["mutation_id"] == t["mutation_id"] and r["trial_id"] == t["trial_id"])
     print(f"  {t['mutation_id']:22s} {t['terminal_reason']:24s} attempts={t['total_attempts']}"
-          f"  in={t['total_input_tokens']} out={t['total_output_tokens']}")
+          f"  interface_mismatches={mismatches} in={t['total_input_tokens']} out={t['total_output_tokens']}")
 print(f"total tokens: input={sum(t['total_input_tokens'] for t in terms)} "
       f"output={sum(t['total_output_tokens'] for t in terms)}")
 PY

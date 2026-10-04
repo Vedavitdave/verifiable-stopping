@@ -54,3 +54,42 @@ class RunnerVersionTests(unittest.TestCase):
         result = self.run_version_block("printf 'Icarus Verilog test version'\n")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout, "VERSION=Icarus Verilog test version\n")
+
+
+class FollowupLauncherTests(unittest.TestCase):
+    def test_wrapper_delegates_only_to_fresh_r2_with_same_resources(self):
+        wrapper = ROOT / "nscc" / "run_formal_repair_followup.pbs"
+        source = wrapper.read_text()
+        for line in ("#PBS -P personal-dave0015", "#PBS -q normal",
+                     "#PBS -l select=1:ncpus=16:ngpus=1:mem=110gb",
+                     "#PBS -l walltime=02:00:00"):
+            self.assertIn(line, source)
+        with tempfile.TemporaryDirectory() as temp:
+            nscc = Path(temp) / "nscc"
+            nscc.mkdir()
+            (nscc / "run_formal_repair_poc.pbs").write_text(
+                'printf "RUN_ID=%s\\n" "$FORMAL_REPAIR_RUN_ID"\n'
+            )
+            result = subprocess.run(["/bin/bash", str(wrapper)],
+                env=dict(os.environ, PBS_O_WORKDIR=temp), capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout, "RUN_ID=qwen25coder7b-t0-poc-r2\n")
+
+    def test_shared_launcher_pins_schema_to_registered_run_id(self):
+        source = (ROOT / "nscc" / "run_formal_repair_poc.pbs").read_text()
+        start = source.index('case "$RUN_ID" in')
+        block = source[start:source.index("esac", start) + len("esac")]
+        for rid, schema in (("qwen25coder7b-t0-poc-r1", "formal_repair_poc/v1"),
+                            ("qwen25coder7b-t0-poc-r2", "formal_repair_poc/v2"),
+                            ("unregistered-run", None)):
+            with self.subTest(rid):
+                script = ("set -euo pipefail\n"
+                          "fail() { printf '%s\\n' \"$*\" >&2; exit 2; }\n"
+                          + block + '\nprintf "%s\\n" "$EXPECTED_RECORD_SCHEMA"\n')
+                result = subprocess.run(["/bin/bash", "-c", script],
+                    env=dict(os.environ, RUN_ID=rid), capture_output=True, text=True, timeout=10)
+                self.assertEqual(result.returncode, 0 if schema else 2, result.stderr)
+                if schema:
+                    self.assertEqual(result.stdout.strip(), schema)
+                else:
+                    self.assertIn("outside the two registered pilot scopes", result.stderr)

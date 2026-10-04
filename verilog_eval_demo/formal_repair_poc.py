@@ -16,8 +16,9 @@ docs/formal_repair_poc_plan.md.
 ISOLATION
 ---------
 The golden RTL is passed ONLY to check_equivalence(). A prompt is built from
-exactly three things -- the module name (to preserve the interface), the latest
-candidate RTL, and the latest bounded verifier feedback -- so it cannot carry the
+four things -- the module name, a fixed interface contract derived from the
+starting mutant's elaboration, the latest candidate RTL, and bounded verifier feedback.
+The contract contains only ports and parameters, not behaviour. Prompts cannot carry the
 golden source, the mutation ID/category/description/rationale, or the original
 edit. Every prompt is additionally checked against those strings before any
 model call, and candidate paths are scrubbed out of compiler messages (paths
@@ -44,7 +45,7 @@ The seed does NOT include the run ID, so a deliberately repeated run reuses the
 same seeds and isolates model/server variation.
 
     python3 verilog_eval_demo/formal_repair_poc.py                          # dry run
-    python3 verilog_eval_demo/formal_repair_poc.py --live --run-id <id>     # not yet authorized
+    python3 verilog_eval_demo/formal_repair_poc.py --live --run-id <fresh-id>  # NSCC only
 """
 from __future__ import annotations
 
@@ -85,7 +86,9 @@ DRYRUN_DIR = "dryrun"                                    # under WORK; reserved 
 RUN_ID_RE = re.compile(r"[A-Za-z0-9_.-]{1,64}")
 RESERVED_RUN_IDS = frozenset({".", "..", DRYRUN_DIR})
 
-SCHEMA = "formal_repair_poc/v1"
+SCHEMA = "formal_repair_poc/v2"
+PROMPT_VERSION = "fixed-starting-interface/v1"
+POLICY_VERSION = "bounded-interface-retry/v1"
 SEED_NAMESPACE = "formal-repair-poc/v1"
 SEED_FORMULA = ("int(sha256('formal-repair-poc/v1 | <mutation ID> | <model name> | <trial ID> "
                 "| <attempt>').hexdigest()[:8], 16) & 0x7FFFFFFF  (run ID deliberately excluded)")
@@ -102,22 +105,23 @@ REPAIR_BUDGET_EXHAUSTED = "REPAIR_BUDGET_EXHAUSTED"
 MODEL_OUTPUT_INVALID = "MODEL_OUTPUT_INVALID"
 VERIFIER_UNKNOWN = "VERIFIER_UNKNOWN"
 TERMINAL_REASONS = (SOLVED, REPAIR_BUDGET_EXHAUSTED, MODEL_OUTPUT_INVALID, VERIFIER_UNKNOWN)
-# A candidate that changes the interface or parameters broke the prompt's
-# preserve-interface requirement: that is invalid model output, not a verifier gap.
-INTERFACE_VIOLATIONS = frozenset({"interface_mismatch", "parameter_mismatch"})
+# D-64: only interface mismatches are retryable, within the SAME total attempt cap.
+# Parameter mismatches and other UNKNOWNs retain their previous terminal behaviour.
+RETRYABLE_INTERFACE_REASON = "interface_mismatch"
 
-# Trajectory schema (formal_repair_poc/v1). One "attempt" record per attempt
+# Trajectory schema (formal_repair_poc/v2). One "attempt" record per attempt
 # (attempt 0 = the starting mutant), then one "terminal" record per trial.
 ATTEMPT_FIELDS = frozenset({
     "schema", "record_type", "run_id", "mutation_id", "mutation_key", "module", "top",
     "golden_sha256", "start_mutant_sha256", "trial_id", "attempt", "action", "seed",
     "model", "prompt_sha256", "prompt_chars", "response_sha256", "candidate",
-    "compile", "formal", "telemetry", "artifact_dir", "timestamp",
+    "compile", "formal", "telemetry", "artifact_dir", "timestamp", "interface_contract_sha256",
 })
 TERMINAL_FIELDS = frozenset({
     "schema", "record_type", "run_id", "mutation_id", "mutation_key", "module", "golden_sha256",
     "start_mutant_sha256", "trial_id", "model", "terminal_reason", "total_attempts",
     "solved_at_attempt", "total_input_tokens", "total_output_tokens", "timestamp",
+    "interface_contract_sha256",
 })
 
 
@@ -238,17 +242,71 @@ def format_feedback(compile_result: dict, formal: dict | None) -> str:
         for port in sorted(cx["yosys_gold_outputs"]):
             out.append(f"  {port}: expected {cx['yosys_gold_outputs'][port]}, "
                        f"your design gives {cx['yosys_gate_outputs'].get(port)}")
+    elif formal and formal["reason"] == RETRYABLE_INTERFACE_REASON:
+        out += ["Interface check: FAILED (interface_mismatch).",
+                "Restore the fixed starting-module interface shown in the prompt, including",
+                "the exact bit indices. Do not adopt the changed current candidate's interface.",
+                "The equivalence proof was not run; functional correctness is still unknown."]
+        if formal.get("error"):
+            # This verifier diagnostic contains port metadata, not source or paths.
+            out.append("Interface diagnostic: " + formal["error"])
     return bound_feedback("\n".join(out))
+
+
+def make_interface_contract(initial_formal: dict) -> dict:
+    """Freeze ONLY the confirmed starting mutant's port/parameter metadata.
+
+    Never use reference metadata or re-derive this from a model-generated candidate.
+    A missing contract refuses the trial rather than silently weakening the prompt.
+    """
+    if (initial_formal.get("result") != FE.COUNTEREXAMPLE
+            or initial_formal.get("replay_confirmed") is not True):
+        raise ValueError("interface contract requires a confirmed starting counterexample")
+    ports = initial_formal.get("candidate_interface")
+    params = initial_formal.get("candidate_parameters")
+    if not isinstance(ports, dict) or not ports or not isinstance(params, dict):
+        raise ValueError("starting mutant has no port/parameter contract metadata")
+    for name, port in ports.items():
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_$]*", name):
+            raise ValueError(f"unsupported port identifier in fixed contract: {name!r}")
+        if (not isinstance(port, dict)
+                or set(port) != {"direction", "width", "offset", "upto", "signed"}
+                or port["direction"] not in {"input", "output", "inout"}
+                or not isinstance(port["width"], int) or port["width"] < 1
+                or not isinstance(port["offset"], int)
+                or port["upto"] not in (0, 1) or port["signed"] not in (0, 1)):
+            raise ValueError(f"invalid fixed interface metadata for {name!r}")
+    # Copy and canonicalise: later verdicts cannot mutate the starting contract.
+    return json.loads(json.dumps({"source": "starting_mutant_elaboration",
+                                  "parameters": params, "ports": ports}, sort_keys=True))
+
+
+def describe_interface_contract(contract: dict) -> str:
+    """Human-readable exact ranges at the audited parameter configuration."""
+    lines = ["Parameters: " + json.dumps(contract["parameters"], sort_keys=True),
+             "Port declarations at that parameter configuration:", "```verilog"]
+    for name, port in sorted(contract["ports"].items()):
+        low, high = port["offset"], port["offset"] + port["width"] - 1
+        left, right = (low, high) if port["upto"] else (high, low)
+        extent = "" if port["width"] == 1 and low == 0 else f" [{left}:{right}]"
+        signed = " signed" if port["signed"] else ""
+        lines.append(f"{port['direction']}{signed}{extent} {name};")
+    return "\n".join(lines + ["```"])
 
 
 PROMPT_TEMPLATE = """\
 You are repairing a Verilog module that fails a formal equivalence check.
 
 Requirements:
-- Keep the module name `{top}` and its exact interface: the same ports, directions, widths
-  and parameters. Change only the logic needed to fix the behaviour.
+- Keep the module name `{top}` and the fixed ORIGINAL interface below: the same ports,
+  directions, widths, bit indices, signedness and parameters. Change only the logic needed
+  to fix the behaviour. Equal width does not make different index ranges interchangeable.
+- The fixed interface remains authoritative even if the current candidate changed it.
 - Return ONLY the complete corrected Verilog module, from `module` to `endmodule`, in one
   ```verilog code block, with no explanation.
+
+Fixed interface from the original starting module (unchanged across attempts):
+{interface_contract}
 
 Current candidate:
 ```verilog
@@ -260,10 +318,10 @@ Latest verifier feedback:
 """
 
 
-def build_prompt(top: str, candidate_rtl: str, feedback: str) -> str:
-    """The prompt's only inputs are these three arguments -- by construction it cannot
-    see the golden RTL or any mutation metadata."""
-    return PROMPT_TEMPLATE.format(top=top, candidate=candidate_rtl.strip(), feedback=feedback)
+def build_prompt(top: str, candidate_rtl: str, feedback: str, *, interface_contract: dict) -> str:
+    """Four explicit inputs; no golden source, mutation metadata or repair answer."""
+    return PROMPT_TEMPLATE.format(top=top, candidate=candidate_rtl.strip(), feedback=feedback,
+                                  interface_contract=describe_interface_contract(interface_contract))
 
 
 def assert_isolated(prompt: str, secrets) -> None:
@@ -299,7 +357,9 @@ def _formal_summary(v) -> dict:
             "counterexample": v.counterexample, "replay": v.replay,
             "replay_confirmed": v.is_confirmed_counterexample,
             "output_bits_compared": v.output_bits_compared,
-            "tool": v.tool, "elapsed_s": v.elapsed_s}
+            "tool": v.tool, "elapsed_s": v.elapsed_s,
+            "candidate_interface": v.candidate_interface,
+            "candidate_parameters": (v.params_elaborated or {}).get("candidate")}
 
 
 # ---------------------------------------------------------------- the model
@@ -367,11 +427,15 @@ def run_trial(start: MutantStart, client, trial_id: int, workdir: pathlib.Path, 
     cand0 = adir / "candidate.v"
     cand0.write_text(latest_rtl)
     comp, formal = judge(cand0, adir)
-    attempt_record(0, ACTION_INITIAL, None, None, None, latest_rtl, comp, formal, None, adir)
     if not (comp["passed"] and formal and formal["result"] == FE.COUNTEREXAMPLE
             and formal["replay_confirmed"]):
         raise RuntimeError(f"{start.mutation_id}: starting mutant is no longer a confirmed "
                            f"counterexample ({formal and formal['result']})")
+    interface_contract = make_interface_contract(formal)
+    contract_bytes = json.dumps(interface_contract, sort_keys=True, separators=(",", ":")).encode()
+    base["interface_contract_sha256"] = hashlib.sha256(contract_bytes).hexdigest()
+    (tdir / "interface_contract.json").write_text(json.dumps(interface_contract, indent=2, sort_keys=True))
+    attempt_record(0, ACTION_INITIAL, None, None, None, latest_rtl, comp, formal, None, adir)
     latest_fb = format_feedback(comp, formal)
 
     terminal, solved_at, attempts = None, None, 0
@@ -379,7 +443,7 @@ def run_trial(start: MutantStart, client, trial_id: int, workdir: pathlib.Path, 
         attempts = attempt
         adir = tdir / f"attempt{attempt}"
         adir.mkdir(parents=True)
-        prompt = build_prompt(start.top, latest_rtl, latest_fb)
+        prompt = build_prompt(start.top, latest_rtl, latest_fb, interface_contract=interface_contract)
         # Attempt 1 is built only from the recorded mutant, so the original code must be
         # absent. Later prompts carry the model's own output, which may legitimately
         # re-derive it; only golden RTL and mutation metadata stay forbidden there.
@@ -404,7 +468,13 @@ def run_trial(start: MutantStart, client, trial_id: int, workdir: pathlib.Path, 
             terminal, solved_at = SOLVED, attempt
             break
         if formal and formal["result"] == FE.UNKNOWN:
-            terminal = (MODEL_OUTPUT_INVALID if formal["reason"] in INTERFACE_VIOLATIONS
+            if formal["reason"] == RETRYABLE_INTERFACE_REASON:
+                if attempt == max_attempts:
+                    terminal = MODEL_OUTPUT_INVALID
+                    break
+                latest_rtl, latest_fb = rtl, format_feedback(comp, formal)
+                continue
+            terminal = (MODEL_OUTPUT_INVALID if formal["reason"] == "parameter_mismatch"
                         else VERIFIER_UNKNOWN)
             break
         latest_rtl, latest_fb = rtl, format_feedback(comp, formal)   # compile failure or cex
@@ -434,7 +504,9 @@ def dry_run(starts: list[MutantStart], workdir: pathlib.Path, model: str) -> lis
         v = FE.check_equivalence(s.golden_path, cand, s.top, None, adir / "verify",
                                  expected_parameters=s.params)
         formal = _formal_summary(v)
-        prompt = build_prompt(s.top, cand.read_text(), format_feedback(comp, formal))
+        contract = make_interface_contract(formal)
+        prompt = build_prompt(s.top, cand.read_text(), format_feedback(comp, formal),
+                              interface_contract=contract)
         assert_isolated(prompt, s.secrets + s.original_code)
         (adir / "prompt_attempt1.txt").write_text(prompt)
         out.append({"mutation_id": s.mutation_id, "start_verified": v.is_confirmed_counterexample,
@@ -475,7 +547,7 @@ def build_run_config(run_id: str, starts: list[MutantStart], *, model: str, temp
     """Compact provenance for one live run. Hashes and settings only -- never golden RTL,
     prompts, responses or candidate source."""
     return {
-        "schema": "formal_repair_poc/config/v1",
+        "schema": "formal_repair_poc/config/v2",
         "run_id": run_id,
         "created_at": _now(),
         "record_schema": SCHEMA,
@@ -487,14 +559,23 @@ def build_run_config(run_id: str, starts: list[MutantStart], *, model: str, temp
         "model": {"name": model, "temperature": temperature, "num_predict": num_predict,
                   "endpoint": OLLAMA_URL},
         "policy": {
+            "version": POLICY_VERSION,
             "note": "temporary trajectory-collection cap; not a stopping policy or baseline",
             "action": ACTION_REVISE, "max_repair_attempts": MAX_REPAIR_ATTEMPTS,
             "terminal_reasons": list(TERMINAL_REASONS),
             "stop_on": "EQUIVALENT (SOLVED)",
             "compile_failure": "consumes an attempt; compiler feedback drives the next attempt",
-            "interface_or_parameter_change": "MODEL_OUTPUT_INVALID",
+            "interface_mismatch": "consumes an attempt; diagnostic drives retry within total cap; "
+                                  "MODEL_OUTPUT_INVALID if final attempt is still mismatched",
+            "parameter_mismatch": "MODEL_OUTPUT_INVALID (terminal)",
+            "unextractable_output": "MODEL_OUTPUT_INVALID (terminal)",
             "other_verifier_unknown": "VERIFIER_UNKNOWN",
         },
+        "prompt": {"version": PROMPT_VERSION,
+                   "fixed_interface_source": "starting mutant's attempt-0 candidate metadata only",
+                   "contract_artifact": "<mutation_id>/trial<k>/interface_contract.json",
+                   "contract_hash_field": "interface_contract_sha256",
+                   "ranges": "exact elaborated ranges at the shipped parameter configuration"},
         "seed": {"namespace": SEED_NAMESPACE, "formula": SEED_FORMULA, "includes_run_id": False},
         "verifier": {"module": "formal_equivalence.check_equivalence", "flow": FE.FLOW,
                      "yosys": tools.get("yosys"), "iverilog": tools.get("iverilog"),

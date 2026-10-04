@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N formal-repair-r2
+#PBS -P personal-dave0015
+#PBS -q normal
+#PBS -l select=1:ncpus=16:ngpus=1:mem=110gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+
+# D-64: ONE four-mutant feasibility follow-up, not submitted automatically.
+# The shared runner retains every provenance, pinned-input, formal-gate and model check.
+# r1 is preserved; r2 requires v2 records and gets new exclusive output directories.
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?submit from the repository root}"
+export FORMAL_REPAIR_RUN_ID="qwen25coder7b-t0-poc-r2"
+exec /bin/bash nscc/run_formal_repair_poc.pbs
