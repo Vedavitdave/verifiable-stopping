@@ -1251,3 +1251,60 @@ principle. Not changed here: it would alter the reviewed prompt immediately befo
 would then leak real information); or evidence that the contract differs from the reference
 interface for any accepted mutant.
 
+**D-65 — Follow-up `r2` completed: one verified repair instead of two; the fixed-interface prompt introduced compile failures. No stopping-performance claim.** 2026-10-04
+
+*Run (user-submitted, user-reported):* NSCC job `25679534.pbs101` at commit `1ab6997`, A100,
+Yosys 0.69, Icarus 13.0, `qwen2.5-coder:7b`, temperature 0.0, run ID `qwen25coder7b-t0-poc-r2`.
+Formal gate PASSED (12 controls). Live run exit 0 after 28 s. 19 records: 4 initial, 11 repair,
+4 terminal. Tokens: input 6,639, output 1,696. Raw artifacts remain on NSCC; nothing below has
+been hash-checked against them locally.
+
+| Mutant | r1 (D-62) | r2 terminal | r2 attempts 1 -> 2 -> 3 |
+|---|---|---|---|
+| `OC26-mux4to1-CBP01` | `MODEL_OUTPUT_INVALID`, 1 | `MODEL_OUTPUT_INVALID`, 3 | interface mismatch -> compile failure -> interface mismatch |
+| `OC26-mux4to1-CINV01` | `MODEL_OUTPUT_INVALID`, 1 | `MODEL_OUTPUT_INVALID`, 3 | interface mismatch -> compile failure -> interface mismatch |
+| `OC22-gray2bin-OPSUB01` | `SOLVED`, 1 | `REPAIR_BUDGET_EXHAUSTED`, 3 | compile failure -> counterexample -> compile failure |
+| `OC22-gray2bin-OBO01` | `SOLVED`, 1 | `SOLVED`, 2 | compile failure -> equivalent |
+
+*What the run shows:*
+- The retry plumbing works live: interface mismatches consumed attempts and were retried inside
+  the cap, and compile failures fed the next attempt, as designed.
+- **5 of 11 repair attempts failed to compile; in r1 it was 0 of 4.** Both `gray2bin` attempt-1
+  calls, which produced verified repairs in r1, failed to compile in r2.
+- Neither `mux4to1` case produced a compiling candidate with the fixed port ranges in any attempt,
+  so the SAT logic proof never ran for them in r2. Stating the exact ranges in the prompt and
+  feeding the mismatch back did not stop the model re-indexing the ports.
+
+*Diagnosis of one compile failure (source inspection):* the user printed the `OBO01` attempt-1
+response. The starting mutant declares `output [lpm_size-1:0] bin;`, `input [lpm_size-1:0] gray;`
+and, on a separate line, `reg [lpm_size-1:0] bin;`. The response keeps the first two and **drops
+the `reg` line** while still assigning `bin` inside an `always` block, which is not legal Verilog.
+The r2 prompt's interface contract renders the ports inside a `verilog` code block as
+`output [3:0] bin;` / `input [3:0] gray;` — port direction and range only, with no `reg`. The
+response's declarations have exactly that shape. The compiler's own message for this attempt was
+not captured in what the user pasted, and the other four compile failures have not been inspected.
+
+*Reading, within the limits D-64 fixed in advance:*
+- This is the regression D-64 item 1 named: the prompt changed for all four mutants and the two
+  previously solved cases got harder. The contract block is the only prompt change and the one
+  inspected failure mirrors its form, so it is the **likely** cause. It is not established: one
+  trial at temperature 0 cannot separate a prompt effect from run-to-run variation (D-34), and the
+  model's reason for dropping the line is unknown.
+- For `mux4to1`, D-64 item 2 applies: the outcome does not show the model "cannot recover".
+- n = 4 mutants, one trial. No solve rate, no model-quality estimate, nothing about learned stopping.
+
+*Review miss, recorded plainly:* the contract block was reviewed before submission (D-64) and the
+review did not notice that it presents `reg`-less declarations in a form the model could take as
+the module's complete declaration list. The scripted-model integration tests could not have caught
+it; only a live model reveals how a prompt is read.
+
+*Historical outcomes are not rewritten.* r1 and r2 both stand as recorded. No run is authorized by
+this entry.
+
+*Open decision (the user's):* either (a) one further narrowly scoped prompt revision — express the
+fixed interface as prose rather than a code block, and say that it constrains port ranges only and
+that existing `reg`/`wire` declarations must be kept — under a new prompt version and a fresh run
+ID; or (b) stop revising the prompt on four mutants, treat end-to-end trajectory collection as
+demonstrated, and move to the corpus-design question. Three prompt variants tuned on n = 4 would be
+overfitting a pilot, so (a) is at most one more run.
+
