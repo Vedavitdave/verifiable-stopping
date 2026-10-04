@@ -1095,3 +1095,47 @@ change was 301 passing unittest tests. Actual post-change results are recorded i
 live formal gate now passes. No new GPU job has been submitted. Readiness needs no
 repeat CPU lookup diagnostic solely for this logging correction; the existing formal
 gate remains the runtime acceptance check in the explicitly approved narrow retry.
+
+**D-62 — User-submitted narrow NSCC repair-pilot retry completed; two verified repairs, two invalid outputs, no stopping-performance claim.** 2026-10-04
+
+*Submission and scope:* after CPU job `25679008.pbs101` passed readiness, the user pulled
+`3f10e66`, reported an empty active-job listing, confirmed both run-ID directories absent,
+and manually submitted the existing D-52 runner once as `25679126.pbs101`. This records the
+human-executed narrow retry after D-53's evidence review, not an automatic retry or broader
+experiment. Run ID, four mutants, one trial each, model, temperature and three-repair cap
+were unchanged. No additional live run is authorized.
+
+*Evidence:* the user's pasted job stdout reports a clean checkout at
+`3f10e66d2d05616428c8f49c0105cf14b0a935e2`, host `x1000c0s2b0n0`, A100-SXM4-40GB,
+Python 3.11.15, Icarus 13.0 and the isolated Yosys build recorded in D-59. All four starting
+input hashes passed. The NSCC formal gate produced twelve records, repeat-consistent verdicts
+and `GATE: PASSED` before model calls. Ollama listed `qwen2.5-coder:7b` with model ID
+`dae161e27b0e`; the version command reported client 0.33.1 as a warning, not an independently
+verified server version. Live execution ran from 15:42:05 to 15:42:24 +08, exited 0, and
+reported 19 seconds.
+
+*Outcomes:* both `gray2bin` mutants (`OPSUB01`, `OBO01`) were `SOLVED` on the first repair.
+Both `mux4to1` mutants (`CBP01`, `CINV01`) terminated `MODEL_OUTPUT_INVALID` on the first
+repair. There were four model calls, 1,849 input tokens and 626 output tokens (2,475 combined).
+Twelve JSONL records comprise four known-mutant attempt-0 records, four model-attempt-1
+records and four terminals. The initial records do not represent extra model calls.
+
+*Evidence boundary:* the pasted stdout is user-reported evidence. The raw `config.json`,
+`trajectories.jsonl`, prompts/responses and formal logs remain on NSCC and have not yet been
+copied to or audited from this local checkout. The existing gate covers only the validated
+two small combinational modules and their shipped configurations, not sequential RTL or
+general tool equivalence. The invalid-output cause is not inferable from this summary:
+the code uses that terminal label for extraction/name failure and forbidden interface or
+parameter changes. Diagnose from records/responses before attributing the cause or changing
+the policy. Exit 0 means the harness completed, not that all repairs were correct.
+
+*Research interpretation:* this shows the live generation, formal verification and trajectory
+logging path executing on NSCC, with two verified repairs. Four selected mutants of two tiny
+modules are not a solve-rate benchmark or evidence of useful learned stopping. Every trial
+ended at its first repair, so no multi-repair continuation benefit was demonstrated. Do not
+use these outcomes to select a learned model or make a statistical improvement claim.
+
+*Next action:* inspect invalid records/responses read-only and preserve/retrieve raw artifacts.
+Do not overwrite or rerun this run ID. Any new live run or policy change needs a new scoped
+decision. Corpus-scale collection and training have not started; the small stopping-effectiveness
+evaluation requested by Yan Rui is still required before training.

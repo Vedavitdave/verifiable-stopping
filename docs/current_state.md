@@ -3,7 +3,7 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-10-04 · **NSCC compute-node tool readiness and Yosys startup CONFIRMED by CPU job `25679008.pbs101` (user-reported, D-60); Icarus version-logging crash fixed locally (D-61); live formal gate and repair run still pending** ·
+**Updated:** 2026-10-04 · **First live formal-repair pilot completed on NSCC/A100 as `25679126.pbs101` (user-reported, D-62): formal gate 12/12 passed, 2 verified repairs and 2 invalid outputs; invalid-output diagnosis and raw-artifact retrieval pending** ·
 **policy frozen** (D-33) · **k=3 evaluation protocol adopted (D-43)** ·
 **generation cap applied, schema bumped to v3 (D-44)** · **Prob089 recovery COMPLETE, confirmed
 against the live model (D-45)** · **`baseline-v1` is an annotated tag, pushed to `origin`** ·
@@ -27,10 +27,11 @@ AUTHORIZED and tested (D-51). Fixed temporary cap of 3 repair attempts; immutabl
 directories keyed by `--run-id`** · **exactly ONE live feasibility pilot pre-registered (D-52):
 on NSCC/A100 via `nscc/run_formal_repair_poc.pbs`, run ID `qwen25coder7b-t0-poc-r1`, 4 mutants ×
 1 trial, `qwen2.5-coder:7b`, temperature 0.0; NSCC tools validated by the formal gate in the same
-job before any call. Submitted once as `25637270.pbs101`; it FAILED at preflight step 1 ("not
-inside a git checkout") with zero model calls and no output (D-53). It is not a model-quality or
-stopping-policy estimate, and
-no second run is authorized. Corpus collection and training remain UNAUTHORIZED**
+job before any call. Original submission `25637270.pbs101` failed before any model call (D-53).
+After environment fixes and readiness review, the user submitted one narrow retry as
+`25679126.pbs101` at `3f10e66`; it exited 0 with four model calls (D-62). It is not a model-quality
+or stopping-policy estimate. No additional live run is authorized. Corpus-scale collection and
+training remain UNAUTHORIZED**
 **Trajectory schema v3 (telemetry-only bump from v2; sampling/seed scheme unchanged) · seed
 scheme v2 · 232 tests passing · harness validated**
 
@@ -165,6 +166,13 @@ results/formal_poc/             records.jsonl            (12 PoC records; fixtur
 - **Formal-repair harness dry run (D-51)** — `python3 verilog_eval_demo/formal_repair_poc.py` →
   4/4 starting mutants validated and re-verified; attempt-1 prompts built and isolation-checked.
   No model call and no trajectory record.
+- **First live formal-repair pilot (user-reported, D-62):** NSCC job `25679126.pbs101`, clean
+  commit `3f10e66d2d05616428c8f49c0105cf14b0a935e2`, A100 40 GB. Formal gate 12/12 passed;
+  live run exited 0 after 19 s. Four repair calls: both `gray2bin` mutants solved at attempt 1;
+  both `mux4to1` mutants terminated `MODEL_OUTPUT_INVALID` at attempt 1. Input/output tokens
+  1,849/626. Twelve trajectory records: four initial-mutant records, four model-attempt records,
+  four terminals. The pasted job summary is evidence; raw configuration/trajectories and response
+  files remain on NSCC and have not yet been independently inspected or copied here.
 - **Mutation pilot (D-50)** — `python3 verilog_eval_demo/mutation_poc.py` → 4/4 accepted, each a
   replay-confirmed `COUNTEREXAMPLE`; see "Narrow combinational mutation pilot" below.
 - **Formal-equivalence PoC (D-48)** — `python3 verilog_eval_demo/formal_poc.py --runs 2` → 12/12
@@ -480,7 +488,8 @@ This is a trajectory-collection cap, not the learned stopping policy or a baseli
 - Every record carries `run_id`.
 - Seeds exclude the run ID, so repeated runs isolate model/server variation.
 
-**Status:** no live model call has been made, and no trajectory record exists.
+**Status:** one live feasibility run completed (user-reported, D-62); four model calls and
+twelve records were written on NSCC. Raw artifacts are not yet copied to this local checkout.
 
 **First live pilot pre-registered (D-52), on NSCC/A100 only:**
 - job `nscc/run_formal_repair_poc.pbs` (1 GPU, 16 CPUs, 110 GB, 2 h);
@@ -497,7 +506,7 @@ Before any LLM call the job fails closed on:
   working tree);
 - the model not being installed.
 
-**Submitted once, failed at preflight, zero model calls (D-53):**
+**Original submission failed before any model call (D-53); environment-remedy history:**
 - Job `25637270.pbs101` stopped at step 1 with `PREFLIGHT FAILED: not inside a git checkout`.
 - That was before `module load`, any output directory, the formal gate, or `ollama serve`, so
   nothing was created for run ID `qwen25coder7b-t0-poc-r1`.
@@ -530,32 +539,43 @@ Before any LLM call the job fails closed on:
   `iverilog -V | head -n 1` under `pipefail`. The runner now captures the full output and then
   selects the first line with Bash; a failed version command still refuses preflight.
   Three executable-block regression tests and a real local Icarus check cover the fix.
-- **Immediate next step:** pull the corrected launcher, confirm there is no active duplicate job
-  and both run-ID directories remain absent, then explicitly decide on the one D-52 pilot
-  retry. The existing 12-control formal gate must still pass before any model call.
-  No new GPU job submitted.
+- **One narrow retry completed (user-reported, D-62):** after pulling `3f10e66`, the user
+  confirmed no active jobs and both run-ID directories absent, then submitted
+  `25679126.pbs101`. All input hashes passed and the NSCC formal gate passed 12/12 before the
+  model ran. The selected model was present (`qwen2.5-coder:7b`, reported model ID
+  `dae161e27b0e`). Live execution exited 0 after 19 s on an A100-SXM4-40GB.
 
-**Any retry needs an explicit decision.** No second run is authorized. Local work stays dry-run
-and testing only.
+**Live outcomes (one trial per mutant):**
+- `OC26-mux4to1-CBP01`: `MODEL_OUTPUT_INVALID`, one repair call;
+- `OC26-mux4to1-CINV01`: `MODEL_OUTPUT_INVALID`, one repair call;
+- `OC22-gray2bin-OPSUB01`: `SOLVED`, first repair;
+- `OC22-gray2bin-OBO01`: `SOLVED`, first repair.
+
+The summary reports 1,849 input tokens, 626 output tokens and twelve JSONL records (eight
+attempt records include the four starting mutants; there were only four model calls).
+Remote outputs are `results/formal_repair_poc/qwen25coder7b-t0-poc-r1/{config.json,trajectories.jsonl}`;
+prompts, responses and verification artifacts are under the matching `external_sources/` directory.
+These files have not yet been copied locally. `MODEL_OUTPUT_INVALID` can mean extraction/name
+failure or a forbidden interface/parameter change; the exact reason is not established by this
+summary. Do not treat these two outcomes as formally disproven repairs or infer a learned-stop
+benefit. No trajectory used multiple repair calls, so useful continuation-value evidence remains
+unshown. The tiny, deliberately selected pilot is not a performance estimate.
+
+**Immediate next step:** inspect the invalid-output records and responses read-only, preserve
+all run artifacts and retrieve the raw evidence. No automatic resubmission, output overwrite,
+policy change, corpus-scale collection or model training is authorized by this result.
 
 **Known risk:** the starting mutants keep the OpenCores file header, a public-source
 contamination risk. Not mitigated.
 
 ## Other decisions requiring user input
 
-1. **Decide on one live-pilot retry after compute-node readiness (D-60):**
-   1. CPU job `25679008.pbs101` confirmed tool lookup, clean tracked checkout and Yosys startup;
-      preserve `vlsi` and the isolated tool environment;
-   2. pull the D-61 launcher correction into `~/verifiable-stopping-formal-pilot`;
-   3. check for active duplicate jobs and confirm both run-ID directories remain absent;
-   4. explicitly decide on one retry with unchanged run ID `qwen25coder7b-t0-poc-r1`, four
-      mutants, one trial each and a maximum of three repair attempts each (12 model calls).
-      The formal gate and model-presence check remain mandatory before any repair call.
-
-   **A live retry remains unauthorized.**
-
-   Any other live run, widening the mutation pilot, or sequential-module equivalence needs review
-   and a new decision.
+1. **Resolve the two invalid outputs before any new live experiment (D-62):** inspect extraction,
+   interface and parameter diagnostics, together with the actual model responses. Decide on any
+   correction only after the cause is known. Preserve the completed run and never reuse its ID.
+   Any additional live run, policy change, widening of the mutation pilot or sequential-module
+   equivalence needs review and a new decision. Stopping effectiveness still needs a small
+   controlled evaluation before training; this feasibility run does not measure it.
 2. **Per-role models** — ACE-RTL uses a stronger Reflector than Generator.
    `role_model_map` already supports it; currently both are the 7B.
 
@@ -598,17 +618,13 @@ contamination risk. Not mitigated.
    as replay-confirmed counterexamples (`docs/mutation_pilot_plan.md`).
 4c. ~~Formal-repair harness (dry run).~~ **Authorized and tested (D-51)**
    (`docs/formal_repair_poc_plan.md`).
-4d. **D-52 live pilot: submitted once as `25637270.pbs101`, FAILED at preflight step 1 with zero
-   model calls (D-53). D-54's PATH explanation is refuted: git is not usable in the default
-   compute-node environment, and Miniforge/`vlsi` does not provide it either.** **Immediate next
-   step (D-60/D-61):** compute-node readiness and Yosys startup passed in CPU job
-   `25679008.pbs101`. Pull the version-logging correction, check active jobs and unused run-ID
-   directories, then review the one narrow live retry. Formal compatibility remains untested
-   on NSCC and must pass the existing gate within the live job.
-   **A live retry remains unauthorized;**
-   nothing is retried automatically.
+4d. **First live feasibility pilot completed (user-reported, D-62):** original submission
+   `25637270.pbs101` failed before model calls; reviewed retry `25679126.pbs101` at `3f10e66`
+   passed the NSCC formal gate and exited 0. Two verified repairs, two invalid outputs,
+   four repair calls, 19 s live execution. **Immediate next step:** inspect invalid-output
+   records/responses and retrieve the raw artifacts. No further live retry is authorized.
 
-   Still no synthetic corpus collection or model training.
+   Still no corpus-scale collection, learned stopping controller or model training.
 5. **Build the training corpus** per D-46/D-47 and `docs/learned_stopping_evaluation_protocol.md`
    §1, once a further explicit decision authorizes moving past feasibility screening: the
    selected golden-RTL source (the 20-module OpenCores pilot set) plus a controlled
