@@ -12,12 +12,12 @@
 #
 # It makes NO Ollama or model call, NO formal-verification call, NO mutation or trajectory
 # work, requests no GPU, installs nothing, loads only git/2.39.2 and miniforge3/25.3.1, and
-# writes no tracked file. Every git command is read-only (GIT_OPTIONAL_LOCKS=0). Tool checks
-# for yosys/iverilog/vvp/ollama are `command -v` lookups only -- nothing is executed.
+# writes no tracked file. Every git command is read-only (GIT_OPTIONAL_LOCKS=0). Tool discovery
+# uses `command -v`; Yosys also runs `-V` once to check binary startup, never a design/proof.
 # D-58's separate Yosys environment supplies only an appended bin directory; vlsi stays active.
 #
 # Exit 0 only if both modules and vlsi load, Git works before and after conda,
-# the tracked checkout is clean, and all required runner tools resolve on PATH.
+# the tracked checkout is clean, all required runner tools resolve, and Yosys starts with `-V`.
 #
 # Submit from the pilot checkout's root:
 #   cd ~/verifiable-stopping-formal-pilot && qsub nscc/diag_git_env.pbs
@@ -179,6 +179,13 @@ if [ "$(command -v yosys)" != "$YOSYS_BIN_DIR/yosys" ]; then
   echo "DIAGNOSTIC: FAILED -- yosys does not resolve to the selected D-58 tool environment"
   exit 1
 fi
-echo "DIAGNOSTIC: READY -- clean checkout and all required runner tools found"
-echo "Tool lookup does not validate formal proofs or model weights; the live gate still must pass."
+YOSYS_VERSION="$(yosys -V 2>&1)"
+YOSYS_VERSION_RC=$?
+printf 'yosys -V (exit %s): %s\n' "$YOSYS_VERSION_RC" "$YOSYS_VERSION"
+if [ "$YOSYS_VERSION_RC" -ne 0 ]; then
+  echo "DIAGNOSTIC: FAILED -- selected Yosys binary cannot start on this compute node"
+  exit 1
+fi
+echo "DIAGNOSTIC: READY -- clean checkout, all required tools found, Yosys startup passed"
+echo "Startup/lookup checks do not validate formal proofs or model weights; the live gate still must pass."
 exit 0

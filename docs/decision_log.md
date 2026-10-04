@@ -1024,3 +1024,31 @@ checks establishes that the isolated Linux package can run on NSCC; that remains
 *What would overturn this:* the package cannot solve for NSCC's platform, Yosys cannot run
 without changing `vlsi`, or the formal gate fails. Report that evidence and select a new pinned
 route rather than relax the verifier gate or silently change package versions.
+
+**D-59 — Isolated Yosys installation completed and login-node startup reported; verify compute-node startup before the live pilot.** 2026-10-04
+
+*Evidence reported by the user:* the D-58 dry-run solved for the specified new prefix and
+exact Yosys version/build, with all packages listed as NEW (74.8 MB of downloads). The user
+then ran the installation and reported preparation, verification and execution of the conda
+transaction as `done`. Calling the isolated binary by absolute path on the NSCC login node
+returned this version string:
+
+```text
+Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]
+```
+
+This records the package's reported build provenance, not the state of the research Git
+checkout. It does not imply exact binary parity with the Homebrew tool or formal correctness.
+The previous `vlsi` environment was not the target of this conda transaction.
+
+*Next confirmation:* keep the existing CPU diagnostic and add one selected-binary `yosys -V`
+startup check after all path/checkout checks. Nonzero exit refuses readiness and prints the
+error; successful startup is reported alongside `DIAGNOSTIC: READY`. This executes no design
+or proof, makes no model call, and preserves the existing live 12-control formal gate.
+
+*Status:* compute-node startup and formal compatibility remain pending. No new GPU pilot,
+corpus collection or training is authorized by this entry. D-53's live-retry review remains.
+
+*Local checks:* PBS syntax and diff checks pass; all 301 unittest tests pass. Smoke tests of
+the diagnostic's startup block confirm that nonzero `yosys -V` refuses readiness and exit 0
+records its version before readiness. These are not NSCC compute-node evidence.

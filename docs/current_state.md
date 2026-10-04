@@ -3,7 +3,7 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-10-04 · **NSCC Git-module fix CONFIRMED on a compute node (D-57); isolated Yosys setup prepared, installation and validation pending (D-58)** ·
+**Updated:** 2026-10-04 · **NSCC Git-module fix CONFIRMED on a compute node (D-57); isolated Yosys installed and starts on the login node (D-59); compute-node startup and formal gate pending** ·
 **policy frozen** (D-33) · **k=3 evaluation protocol adopted (D-43)** ·
 **generation cap applied, schema bumped to v3 (D-44)** · **Prob089 recovery COMPLETE, confirmed
 against the live model (D-45)** · **`baseline-v1` is an annotated tag, pushed to `origin`** ·
@@ -517,12 +517,14 @@ Before any LLM call the job fails closed on:
   at `/home/users/ntu/dave0015/.conda/envs/ureca-yosys-069`, not an update to `vlsi`.
   Both PBS scripts append that environment's `bin` directory without activating it; the
   existing Python/Icarus selection is preserved and a shadowing Yosys is refused.
-- **Immediate next step:** preview the isolated conda installation with `--dry-run`, then
-  install if its plan is acceptable and the target directory does not already exist. Installation
-  has not been reported as complete. Pull this revision and run the CPU diagnostic once after
-  installation; require `DIAGNOSTIC: READY`. The Linux package shares the laptop's release
-  number, not its exact build. Record the actual `yosys -V` before formal judging; the 12-control
-  formal gate on NSCC's tools must still pass before any model call. No new GPU job submitted.
+- **Installed and starts on the login node (user-reported, D-59):** the reviewed dry-run
+  selected the new environment only; the conda transaction completed. Running its absolute-path
+  `yosys -V` printed `Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU ...)` (full literal
+  string in D-59). This is a different build from the laptop's Homebrew binary.
+- **Immediate next step:** pull this revision and submit the CPU diagnostic once. It now also
+  runs the selected Yosys binary's `-V` to check compute-node startup, with no input design or
+  formal call. Require `DIAGNOSTIC: READY`. The 12-control formal gate on NSCC's tools must
+  still pass before any model call. No new GPU job submitted.
 
 **Any retry needs an explicit decision.** No second run is authorized. Local work stays dry-run
 and testing only.
@@ -532,10 +534,10 @@ contamination risk. Not mitigated.
 
 ## Other decisions requiring user input
 
-1. **Finish the isolated NSCC Yosys setup (D-58; Git fix confirmed, D-57):**
-   1. preview and install the exact conda package in a new `ureca-yosys-069` tool environment,
-      preserving `vlsi`; do not replace an existing environment;
-   2. pull the runner and CPU diagnostic into the clean
+1. **Confirm the installed NSCC Yosys setup on a compute node (D-59):**
+   1. the isolated installation is complete on the login node; preserve `vlsi` and the
+      selected tool environment;
+   2. pull the runner and updated CPU diagnostic into the clean
       `~/verifiable-stopping-formal-pilot` checkout and confirm tool readiness on a compute node;
    3. require `DIAGNOSTIC: READY`, record the actual Yosys version and retain the live formal gate;
    4. then record the evidence and explicitly decide on the one live-pilot retry and reuse of
@@ -590,8 +592,9 @@ contamination risk. Not mitigated.
 4d. **D-52 live pilot: submitted once as `25637270.pbs101`, FAILED at preflight step 1 with zero
    model calls (D-53). D-54's PATH explanation is refuted: git is not usable in the default
    compute-node environment, and Miniforge/`vlsi` does not provide it either.** **Immediate next
-   step (D-58):** install the selected isolated Yosys package and confirm compute-node tool
-   readiness; the Git-module remedy is already confirmed by job `25678829.pbs101` (D-57).
+   step (D-59):** pull and run the CPU diagnostic to confirm compute-node tool readiness and
+   Yosys startup; its isolated installation and login-node startup are complete. The Git-module
+   remedy is already confirmed by job `25678829.pbs101` (D-57).
    **A live retry remains unauthorized;**
    nothing is retried automatically.
 
