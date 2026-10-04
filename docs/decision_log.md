@@ -1308,3 +1308,59 @@ ID; or (b) stop revising the prompt on four mutants, treat end-to-end trajectory
 demonstrated, and move to the corpus-design question. Three prompt variants tuned on n = 4 would be
 overfitting a pilot, so (a) is at most one more run.
 
+**D-66 — One final prompt revision `r3` prepared: the fixed interface as prose, and mismatch feedback built from the contract. Not submitted. No `r4`.** 2026-10-04
+
+*Authorization, stated exactly:* D-65 put two options to the user — (a) one more narrowly scoped
+prompt revision, or (b) stop revising and move to corpus design — with (a) recommended. The user
+replied "what next" without naming an option. Preparation of (a) proceeded on that basis. It is
+preparation only: nothing is copied to NSCC or submitted, and submitting `r3` remains the user's
+explicit step. If the user prefers (b), this commit is simply not run.
+
+*What changed (`verilog_eval_demo/formal_repair_poc.py`, prompt `fixed-starting-interface/v2`):*
+- **The contract is prose, not a code block.** D-65: `output [3:0] bin;` lines inside a `verilog`
+  block read as the module's complete declaration list, and a live response reproduced that shape
+  and dropped a needed `reg`. Ports are now listed as `- bin: output, 4 bits, bit indices [3:0]`,
+  followed by a sentence saying the list fixes ports only, is not the declaration list, that
+  `reg`/`wire` lines must be kept, and that a parameterised range is fine when it evaluates to the
+  stated indices. The requirements block says the same.
+- **Interface-mismatch feedback is a per-port diff of the candidate against the fixed contract**
+  (`describe_interface_violation`), e.g. `- i0: required input, 4 bits, bit indices [4:1]; your
+  candidate declares input, 4 bits, bit indices [3:0]`, plus missing and extra ports. The verifier's
+  own error string is no longer placed in any prompt. **This closes the D-64 isolation exception:**
+  no reference-derived value now reaches a prompt, even in principle.
+- Unchanged: the contract's source (starting mutant's attempt-0 elaboration only), the retry
+  policy `bounded-interface-retry/v1`, the cap of 3, record schema `formal_repair_poc/v2`, the seed
+  formula, and the verifier.
+
+*Launcher:* `nscc/run_formal_repair_r3.pbs` sets run ID `qwen25coder7b-t0-poc-r3` and delegates to
+the shared launcher. Because r2 and r3 share a record schema but not a prompt, the shared launcher
+now also pins the **prompt version** to the run ID (r2 -> v1, r3 -> v2) and refuses a mismatch. r1
+and r2 results are preserved.
+
+*Verification:* full suite 315 passed, 15 skipped where yosys/iverilog are absent. Against real
+tools (Yosys 0.33, Icarus 12.0 — older than NSCC's 0.69 / 13.0): `test_formal_repair_poc.py` 53
+tests, 0 skipped, passing. Additionally the real pilot inputs were exercised: the pinned `mux4to1`
+reference and the `CBP01` mutant give a replay-confirmed counterexample; the contract derived from
+the mutant lists `i0`-`i3` and `z` at `[4:1]`; a candidate re-indexed to `[WID-1:0]`, as the live
+model produced, is rejected `interface_mismatch` and yields the five-line per-port diff with no
+reference text. A scripted model, again: plumbing, not live recovery.
+
+*How r3 must be read — fixed before it runs:*
+1. **r3 changes two things relative to r2** (contract rendering, mismatch feedback). They cannot be
+   separated by this run and no attempt will be made to.
+2. **The comparison that matters is with r1, on `gray2bin`.** r1 solved both at attempt 1 with no
+   interface contract at all. If either `gray2bin` attempt-1 call again fails to compile, the
+   interface contract is costing more than it buys for this model and the r1 prompt (with the retry
+   policy) becomes the default for corpus work.
+3. **`mux4to1` remains the hard case.** If the ports are still re-indexed with the difference
+   spelled out per port, that is a property of this model on this module, recorded as such. D-64
+   item 2 still applies: an unsolved outcome is ambiguous between "cannot recover" and "three
+   attempts is too few".
+4. **n = 4 mutants, one trial, temperature 0** (D-34: not bit-deterministic). No solve rate, no
+   model-quality estimate, nothing about learned stopping.
+
+*Stop rule:* **there is no `r4`.** Whatever r3 shows, prompt revision on these four mutants ends
+here; a third variant tuned on n = 4 would be fitting a pilot. The prompt for corpus work is then
+chosen from the r1/r2/r3 record with that limitation stated, and the next work item is corpus
+design.
+

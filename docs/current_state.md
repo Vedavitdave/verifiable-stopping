@@ -3,7 +3,7 @@
 **Single source of truth for where the project stands. Replace stale content here
 rather than appending history** — durable decisions live in `docs/decision_log.md`.
 
-**Updated:** 2026-10-04 · **First live formal-repair pilot completed on NSCC/A100 as `25679126.pbs101` (user-reported, D-62): formal gate 12/12 passed, 2 verified repairs and 2 invalid outputs; both invalid outputs diagnosed as changed port indexing with original bugs retained by code inspection (D-63)** · **Follow-up `r2` COMPLETED on NSCC as `25679534.pbs101` at `1ab6997` (user-reported, D-65): formal gate 12/12, exit 0, 11 repair attempts — 1 verified repair (r1 had 2); both `mux4to1` cases `MODEL_OUTPUT_INVALID` after 3 attempts with the port ranges never kept; 5 of 11 repair attempts failed to compile (r1: 0 of 4). One inspected failure drops a `reg` declaration in the same shape as the D-64 interface-contract block, the likely but unconfirmed cause. Retry plumbing works live. OPEN DECISION: one more narrowly scoped prompt revision, or stop revising on four mutants and move to corpus design (D-65)** ·
+**Updated:** 2026-10-04 · **First live formal-repair pilot completed on NSCC/A100 as `25679126.pbs101` (user-reported, D-62): formal gate 12/12 passed, 2 verified repairs and 2 invalid outputs; both invalid outputs diagnosed as changed port indexing with original bugs retained by code inspection (D-63)** · **Follow-up `r2` COMPLETED on NSCC as `25679534.pbs101` at `1ab6997` (user-reported, D-65): formal gate 12/12, exit 0, 11 repair attempts — 1 verified repair (r1 had 2); both `mux4to1` cases `MODEL_OUTPUT_INVALID` after 3 attempts with the port ranges never kept; 5 of 11 repair attempts failed to compile (r1: 0 of 4). One inspected failure drops a `reg` declaration in the same shape as the D-64 interface-contract block, the likely but unconfirmed cause. Retry plumbing works live. (D-65)** · **ONE final prompt revision PREPARED, NOT SUBMITTED (D-66): run ID `qwen25coder7b-t0-poc-r3` via `nscc/run_formal_repair_r3.pbs`, prompt `fixed-starting-interface/v2` — the fixed interface as a prose port list that says it is not the declaration list and that `reg`/`wire` lines must be kept; interface-mismatch feedback as a per-port diff against the contract, which closes the D-64 isolation exception. Retry policy, cap, schema, seeds and verifier unchanged. Read r3 per D-66; the key comparison is `gray2bin` against r1. STOP RULE: no `r4` — after r3, prompt revision on these four mutants ends and the next item is corpus design** ·
 **policy frozen** (D-33) · **k=3 evaluation protocol adopted (D-43)** ·
 **generation cap applied, schema bumped to v3 (D-44)** · **Prob089 recovery COMPLETE, confirmed
 against the live model (D-45)** · **`baseline-v1` is an annotated tag, pushed to `origin`** ·
@@ -30,8 +30,9 @@ on NSCC/A100 via `nscc/run_formal_repair_poc.pbs`, run ID `qwen25coder7b-t0-poc-
 job before any call. Original submission `25637270.pbs101` failed before any model call (D-53).
 After environment fixes and readiness review, the user submitted one narrow retry as
 `25679126.pbs101` at `3f10e66`; it exited 0 with four model calls (D-62). It is not a model-quality
-or stopping-policy estimate. The D-64 follow-up `r2` has since run (D-65). No further live run is
-authorized. Corpus-scale collection and training remain UNAUTHORIZED**
+or stopping-policy estimate. The D-64 follow-up `r2` has since run (D-65). Exactly one further run is
+prepared — the D-66 revision `r3`, at most 12 model calls — and it is submitted by the user, not
+automatically. Corpus-scale collection and training remain UNAUTHORIZED**
 **Trajectory schema v3 (telemetry-only bump from v2; sampling/seed scheme unchanged) · seed
 scheme v2 · 232 tests passing · harness validated**
 

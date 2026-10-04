@@ -207,8 +207,17 @@ class FixedContractTest(Fixture):
         contract = RP.make_interface_contract(initial)
         description = RP.describe_interface_contract(contract)
         self.assertIn('Parameters: {"WID": 4}', description)
-        self.assertIn("input [4:1] a;", description)
+        self.assertIn("- a: input, 4 bits, bit indices [4:1]", description)
         self.assertNotIn("[3:0]", description)
+
+    def test_contract_is_prose_and_says_it_is_not_a_declaration_list(self):
+        # D-65/D-66: a reg-less `output [3:0] bin;` code block read as the full declaration list.
+        description = RP.describe_interface_contract(RP.make_interface_contract(RP._formal_summary(_cex())))
+        self.assertNotIn("```", description)
+        self.assertNotRegex(description, r"(?m)^(input|output|inout)\b.*;\s*$")
+        self.assertIn("not the module's declaration list", description)
+        self.assertIn("`reg` or `wire`", description)
+        self.assertIn("- y: output, 1 bit", description)
 
     def test_contract_copy_cannot_drift_with_later_metadata(self):
         initial = RP._formal_summary(_cex())
@@ -228,7 +237,7 @@ class FixedContractTest(Fixture):
     def test_signed_ascending_range_is_rendered_without_reversing_it(self):
         initial = RP._formal_summary(_cex())
         initial["candidate_interface"]["a"].update(width=4, offset=1, upto=1, signed=1)
-        self.assertIn("input signed [1:4] a;",
+        self.assertIn("- a: input signed, 4 bits, bit indices [1:4]",
                       RP.describe_interface_contract(RP.make_interface_contract(initial)))
 
     def test_fixed_contract_survives_interface_drift_and_uses_no_reference_metadata(self):
@@ -240,9 +249,12 @@ class FixedContractTest(Fixture):
         for call in client.calls:
             fixed = call["prompt"].split("Fixed interface from the original starting module", 1)[1]
             fixed = fixed.split("Current candidate:", 1)[0]
-            self.assertIn("input [1:0] a;", fixed)
+            self.assertIn("- a: input, 2 bits, bit indices [1:0]", fixed)
             self.assertNotIn("[2:1]", fixed)
             self.assertNotIn("REFERENCE_ONLY_SECRET", call["prompt"])
+        retry_feedback = client.calls[1]["prompt"].split("Latest verifier feedback:", 1)[1]
+        self.assertIn("- a: required input, 2 bits, bit indices [1:0]; your candidate declares "
+                      "input, 2 bits, bit indices [2:1]", retry_feedback)
         self.assertIn("input [2:1] a", client.calls[1]["prompt"].split("Current candidate:", 1)[1])
         rejected_path = pathlib.Path(recs[1]["artifact_dir"]) / "candidate.v"
         self.assertEqual(rejected_path.read_text(), RP.extract_candidate(invalid, "m"))
@@ -252,12 +264,37 @@ class FixedContractTest(Fixture):
         self.assertTrue(all(r["interface_contract_sha256"] == _sha(canonical) for r in recs))
 
     def test_interface_feedback_keeps_existing_output_caps(self):
+        contract = RP.make_interface_contract(RP._formal_summary(_cex()))
         formal = RP._formal_summary(_cex(FE.UNKNOWN, "interface_mismatch"))
-        formal["error"] = "port mismatch\n" * 500
-        feedback = RP.format_feedback({"passed": True, "stderr": ""}, formal)
+        extra = {"direction": "input", "width": 1, "offset": 0, "upto": 0, "signed": 0}
+        formal["candidate_interface"].update({f"extra_port_{i}": dict(extra) for i in range(500)})
+        feedback = RP.format_feedback({"passed": True, "stderr": ""}, formal, interface_contract=contract)
         self.assertIn("Interface check: FAILED", feedback)
         self.assertIn("...[truncated]", feedback)
         self.assertLessEqual(len(feedback), RP.VERIFIER_OUTPUT_CHAR_CAP + 20)
+
+    def test_interface_feedback_never_quotes_the_verifier_error_string(self):
+        # The verifier's error quotes the REFERENCE's port metadata (D-64 exception, closed by D-66).
+        contract = RP.make_interface_contract(RP._formal_summary(_cex()))
+        formal = RP._formal_summary(_cex(FE.UNKNOWN, "interface_mismatch"))
+        formal["error"] = "reference {'REFERENCE_ONLY_SECRET': 1} != candidate {...}"
+        formal["candidate_interface"]["a"]["offset"] = 1
+        for kwargs in ({"interface_contract": contract}, {}):
+            feedback = RP.format_feedback({"passed": True, "stderr": ""}, formal, **kwargs)
+            self.assertIn("Interface check: FAILED", feedback)
+            self.assertNotIn("REFERENCE_ONLY_SECRET", feedback)
+            self.assertNotIn("reference", feedback.lower())
+        with_contract = RP.format_feedback({"passed": True, "stderr": ""}, formal, interface_contract=contract)
+        self.assertIn("your candidate declares input, 2 bits, bit indices [2:1]", with_contract)
+
+    def test_interface_violation_lists_missing_and_extra_ports(self):
+        contract = RP.make_interface_contract(RP._formal_summary(_cex()))
+        cand = {"y": dict(contract["ports"]["y"]),
+                "b": {"direction": "input", "width": 1, "offset": 0, "upto": 0, "signed": 0}}
+        lines = RP.describe_interface_violation(contract, cand)
+        self.assertIn("- a: required input, 2 bits, bit indices [1:0]; your candidate has no such port", lines)
+        self.assertIn("- b: not part of the fixed interface; remove this port", lines)
+        self.assertEqual(RP.describe_interface_violation(contract, None), [])
 
 
 class SeedTest(unittest.TestCase):
@@ -313,7 +350,7 @@ class TerminalRuleTest(Fixture):
         self.assertEqual(len(client.calls), 2)
         self.assertIn("Interface check: FAILED", client.calls[1]["prompt"])
         self.assertIn("functional correctness is still unknown", client.calls[1]["prompt"])
-        self.assertIn("Interface diagnostic: scripted", client.calls[1]["prompt"])
+        self.assertNotIn("scripted", client.calls[1]["prompt"])      # verifier error string stays out
         # The rejected attempt remains UNKNOWN with its original reason, never relabelled PASS/FAIL.
         self.assertEqual((recs[1]["formal"]["result"], recs[1]["formal"]["reason"]),
                          (FE.UNKNOWN, "interface_mismatch"))
@@ -642,8 +679,11 @@ class EndToEndMockModelTest(Fixture):
         self.assertTrue(attempts[2]["formal"]["replay_confirmed"])
         self.assertEqual((recs[-1]["terminal_reason"], recs[-1]["solved_at_attempt"]), (RP.SOLVED, 3))
         self.assertEqual(len(client.calls), 3)
-        self.assertIn("Interface diagnostic:", client.calls[1]["prompt"])
-        self.assertIn("input [2:1] a;", client.calls[1]["prompt"])
+        retry = client.calls[1]["prompt"]
+        self.assertIn("- a: input, 2 bits, bit indices [2:1]", retry)            # fixed contract
+        self.assertIn("Differences from the fixed interface:", retry)
+        self.assertIn("your candidate declares input, 2 bits, bit indices [1:0]", retry)
+        self.assertNotIn("reference {", retry)                                   # real verifier text
 
 
 if __name__ == "__main__":

@@ -87,7 +87,7 @@ RUN_ID_RE = re.compile(r"[A-Za-z0-9_.-]{1,64}")
 RESERVED_RUN_IDS = frozenset({".", "..", DRYRUN_DIR})
 
 SCHEMA = "formal_repair_poc/v2"
-PROMPT_VERSION = "fixed-starting-interface/v1"
+PROMPT_VERSION = "fixed-starting-interface/v2"
 POLICY_VERSION = "bounded-interface-retry/v1"
 SEED_NAMESPACE = "formal-repair-poc/v1"
 SEED_FORMULA = ("int(sha256('formal-repair-poc/v1 | <mutation ID> | <model name> | <trial ID> "
@@ -227,9 +227,14 @@ def bound_feedback(text: str) -> str:
     return text
 
 
-def format_feedback(compile_result: dict, formal: dict | None) -> str:
+def format_feedback(compile_result: dict, formal: dict | None, *,
+                    interface_contract: dict | None = None) -> str:
     """Verifier feedback for the prompt: compile outcome, then the formal outcome with
-    the counterexample if there is one. Contains no file paths and no golden RTL."""
+    the counterexample if there is one. Contains no file paths and no golden RTL.
+
+    D-66: an interface mismatch is described by comparing the candidate's ports with the
+    fixed starting-module contract. The verifier's own error string quotes the REFERENCE's
+    port metadata, so it is never placed in a prompt."""
     if not compile_result["passed"]:
         return bound_feedback("Compile: FAILED (iverilog)\n" + (compile_result["stderr"] or ""))
     out = ["Compile: OK"]
@@ -243,13 +248,15 @@ def format_feedback(compile_result: dict, formal: dict | None) -> str:
             out.append(f"  {port}: expected {cx['yosys_gold_outputs'][port]}, "
                        f"your design gives {cx['yosys_gate_outputs'].get(port)}")
     elif formal and formal["reason"] == RETRYABLE_INTERFACE_REASON:
-        out += ["Interface check: FAILED (interface_mismatch).",
-                "Restore the fixed starting-module interface shown in the prompt, including",
+        out.append("Interface check: FAILED (interface_mismatch).")
+        diff = (describe_interface_violation(interface_contract, formal.get("candidate_interface"))
+                if interface_contract else [])
+        if diff:
+            out.append("Differences from the fixed interface:")
+            out += diff
+        out += ["Restore the fixed starting-module interface shown in the prompt, including",
                 "the exact bit indices. Do not adopt the changed current candidate's interface.",
                 "The equivalence proof was not run; functional correctness is still unknown."]
-        if formal.get("error"):
-            # This verifier diagnostic contains port metadata, not source or paths.
-            out.append("Interface diagnostic: " + formal["error"])
     return bound_feedback("\n".join(out))
 
 
@@ -281,17 +288,53 @@ def make_interface_contract(initial_formal: dict) -> dict:
                                   "parameters": params, "ports": ports}, sort_keys=True))
 
 
+def _port_text(port: dict) -> str:
+    """One port's direction, width and exact bit indices as prose, e.g.
+    'input, 4 bits, bit indices [4:1]'. Deliberately NOT a Verilog declaration (D-66)."""
+    low, high = port["offset"], port["offset"] + port["width"] - 1
+    left, right = (low, high) if port["upto"] else (high, low)
+    text = port["direction"] + (" signed" if port["signed"] else "")
+    if port["width"] == 1 and low == 0:
+        return text + ", 1 bit"
+    bits = "1 bit" if port["width"] == 1 else f"{port['width']} bits"
+    return f"{text}, {bits}, bit indices [{left}:{right}]"
+
+
 def describe_interface_contract(contract: dict) -> str:
-    """Human-readable exact ranges at the audited parameter configuration."""
+    """The fixed ports as a prose list at the audited parameter configuration.
+
+    D-65 found that rendering these as `output [3:0] bin;` lines inside a verilog code
+    block read like the module's complete declaration list: a live response reproduced
+    that shape and dropped a needed `reg` line. So this is prose, and it says what it is not."""
     lines = ["Parameters: " + json.dumps(contract["parameters"], sort_keys=True),
-             "Port declarations at that parameter configuration:", "```verilog"]
-    for name, port in sorted(contract["ports"].items()):
-        low, high = port["offset"], port["offset"] + port["width"] - 1
-        left, right = (low, high) if port["upto"] else (high, low)
-        extent = "" if port["width"] == 1 and low == 0 else f" [{left}:{right}]"
-        signed = " signed" if port["signed"] else ""
-        lines.append(f"{port['direction']}{signed}{extent} {name};")
-    return "\n".join(lines + ["```"])
+             "Ports at that parameter configuration:"]
+    lines += [f"- {name}: {_port_text(port)}" for name, port in sorted(contract["ports"].items())]
+    lines += ["This list fixes the ports only. It is not the module's declaration list: keep every",
+              "other declaration the module needs, such as `reg` or `wire` lines for ports assigned",
+              "in `always` blocks. A range written with a parameter is fine when it evaluates to the",
+              "bit indices above."]
+    return "\n".join(lines)
+
+
+def describe_interface_violation(contract: dict, candidate_ports) -> list[str]:
+    """Per-port differences between a candidate and the fixed contract. Built from the
+    contract and the candidate's own elaboration only -- no reference-derived value."""
+    if not isinstance(candidate_ports, dict):
+        return []
+    want, out = contract["ports"], []
+    for name in sorted(want):
+        got = candidate_ports.get(name)
+        if not isinstance(got, dict):
+            out.append(f"- {name}: required {_port_text(want[name])}; your candidate has no such port")
+        elif got != want[name]:
+            try:
+                shown = _port_text(got)
+            except (KeyError, TypeError):
+                shown = "a different declaration"
+            out.append(f"- {name}: required {_port_text(want[name])}; your candidate declares {shown}")
+    for name in sorted(set(candidate_ports) - set(want)):
+        out.append(f"- {name}: not part of the fixed interface; remove this port")
+    return out
 
 
 PROMPT_TEMPLATE = """\
@@ -302,6 +345,8 @@ Requirements:
   directions, widths, bit indices, signedness and parameters. Change only the logic needed
   to fix the behaviour. Equal width does not make different index ranges interchangeable.
 - The fixed interface remains authoritative even if the current candidate changed it.
+- Keep every declaration the module needs that is not a port range, such as `reg` or `wire`
+  lines. The interface list below describes the ports; it is not code to copy.
 - Return ONLY the complete corrected Verilog module, from `module` to `endmodule`, in one
   ```verilog code block, with no explanation.
 
@@ -472,7 +517,8 @@ def run_trial(start: MutantStart, client, trial_id: int, workdir: pathlib.Path, 
                 if attempt == max_attempts:
                     terminal = MODEL_OUTPUT_INVALID
                     break
-                latest_rtl, latest_fb = rtl, format_feedback(comp, formal)
+                latest_rtl = rtl
+                latest_fb = format_feedback(comp, formal, interface_contract=interface_contract)
                 continue
             terminal = (MODEL_OUTPUT_INVALID if formal["reason"] == "parameter_mismatch"
                         else VERIFIER_UNKNOWN)
@@ -575,7 +621,10 @@ def build_run_config(run_id: str, starts: list[MutantStart], *, model: str, temp
                    "fixed_interface_source": "starting mutant's attempt-0 candidate metadata only",
                    "contract_artifact": "<mutation_id>/trial<k>/interface_contract.json",
                    "contract_hash_field": "interface_contract_sha256",
-                   "ranges": "exact elaborated ranges at the shipped parameter configuration"},
+                   "ranges": "exact elaborated ranges at the shipped parameter configuration",
+                   "rendering": "prose port list, not a Verilog code block (D-66)",
+                   "mismatch_feedback": "per-port diff of candidate vs fixed contract; the "
+                                        "verifier's reference-quoting error string is never used"},
         "seed": {"namespace": SEED_NAMESPACE, "formula": SEED_FORMULA, "includes_run_id": False},
         "verifier": {"module": "formal_equivalence.check_equivalence", "flow": FE.FLOW,
                      "yosys": tools.get("yosys"), "iverilog": tools.get("iverilog"),

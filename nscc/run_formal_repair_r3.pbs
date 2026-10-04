@@ -1,0 +1,16 @@
+#!/bin/bash
+#PBS -N formal-repair-r3
+#PBS -P personal-dave0015
+#PBS -q normal
+#PBS -l select=1:ncpus=16:ngpus=1:mem=110gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+
+# D-66: ONE final four-mutant prompt revision, not submitted automatically.
+# The shared runner retains every provenance, pinned-input, formal-gate and model check.
+# r1 and r2 are preserved; r3 requires v2 records and prompt fixed-starting-interface/v2,
+# and gets new exclusive output directories. No r4 is planned whatever r3 shows.
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?submit from the repository root}"
+export FORMAL_REPAIR_RUN_ID="qwen25coder7b-t0-poc-r3"
+exec /bin/bash nscc/run_formal_repair_poc.pbs

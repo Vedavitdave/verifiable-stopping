@@ -7,8 +7,10 @@
 #PBS -j oe
 
 # Shared fail-closed launcher. D-52's historical default r1 requires record schema v1.
-# D-64's ONE prepared follow-up uses run_formal_repair_followup.pbs, which selects r2/v2.
-# Both scopes: four D-50 mutants, one trial each, qwen2.5-coder:7b, temperature 0.0,
+# D-64's follow-up (run_formal_repair_followup.pbs) selected r2/v2 and has run (D-65).
+# D-66's ONE prepared final revision uses run_formal_repair_r3.pbs, which selects r3/v2 and
+# requires prompt fixed-starting-interface/v2.
+# All scopes: four D-50 mutants, one trial each, qwen2.5-coder:7b, temperature 0.0,
 # at most 3 TOTAL repair attempts (at most 12 model calls). No automatic job retries,
 # extra trials, corpus collection, training, or stopping-performance claim.
 #
@@ -29,7 +31,7 @@
 #
 # Submit from the repository root (see docs/formal_repair_poc_plan.md for what must be
 # copied to NSCC first):
-#   qsub nscc/run_formal_repair_followup.pbs   # D-64, once, after submission review
+#   qsub nscc/run_formal_repair_r3.pbs   # D-66, once, after submission review
 
 set -euo pipefail
 
@@ -60,7 +62,14 @@ fail() { echo "PREFLIGHT FAILED: $*" >&2; exit 2; }
 case "$RUN_ID" in
   qwen25coder7b-t0-poc-r1) EXPECTED_RECORD_SCHEMA="formal_repair_poc/v1" ;;
   qwen25coder7b-t0-poc-r2) EXPECTED_RECORD_SCHEMA="formal_repair_poc/v2" ;;
-  *) fail "run ID is outside the two registered pilot scopes: $RUN_ID" ;;
+  qwen25coder7b-t0-poc-r3) EXPECTED_RECORD_SCHEMA="formal_repair_poc/v2" ;;
+  *) fail "run ID is outside the registered pilot scopes: $RUN_ID" ;;
+esac
+# r2 and r3 share a record schema but not a prompt, so the prompt version is pinned as well.
+case "$RUN_ID" in
+  qwen25coder7b-t0-poc-r2) EXPECTED_PROMPT_VERSION="fixed-starting-interface/v1" ;;
+  qwen25coder7b-t0-poc-r3) EXPECTED_PROMPT_VERSION="fixed-starting-interface/v2" ;;
+  *) EXPECTED_PROMPT_VERSION="" ;;
 esac
 
 # Git is an explicit NSCC module, not supplied by the system or the vlsi environment.
@@ -128,13 +137,16 @@ for d in "results/formal_repair_poc/$RUN_ID" "external_sources/formal_repair_poc
 done
 
 # --- 4. gitignored inputs with the committed bytes ------------------------------------------
-python3 - "$EXPECTED_RECORD_SCHEMA" <<'PY' || fail "record schema or pinned golden/mutant input check failed"
+python3 - "$EXPECTED_RECORD_SCHEMA" "$EXPECTED_PROMPT_VERSION" <<'PY' || fail "record schema or pinned golden/mutant input check failed"
 import sys
 sys.path.insert(0, "verilog_eval_demo")
 import formal_repair_poc as RP
 if RP.SCHEMA != sys.argv[1]:
     raise SystemExit(f"record schema mismatch: launcher expects {sys.argv[1]}, code uses {RP.SCHEMA}; "
                      "use the matching follow-up launcher, not the historical r1 launcher")
+if sys.argv[2] and RP.PROMPT_VERSION != sys.argv[2]:
+    raise SystemExit(f"prompt version mismatch: launcher expects {sys.argv[2]}, code uses "
+                     f"{RP.PROMPT_VERSION}; this run ID is registered for a different prompt")
 print(f"record schema: {RP.SCHEMA}; prompt: {RP.PROMPT_VERSION}; policy: {RP.POLICY_VERSION}")
 starts = RP.load_accepted_mutations(RP.MUTATION_RECORDS, RP.ROOT)
 assert len(starts) == 4, f"expected 4 accepted mutants, found {len(starts)}"
