@@ -1475,3 +1475,38 @@ here on, totals are stated with both parts.
 *Not done, not authorized:* Stage 2's report, part E (live matched comparison and live probe), the
 freeze, and the full-benchmark baseline.
 
+**D-70 — Stage 2 replay on the development problems: a five-candidate cap saves 42.7% of tokens for 3 of 66 solves; the simple-rule frontier, not only `baseline-v1`, is what a learned rule must beat.** 2026-10-04
+*Authorization:* the user asked for the next step after D-69 ("next step"). Read-only analysis of
+runs already on disk; no model call, no GPU time.
+
+*Result* (`docs/stopping_replay_results.md`), four runs of the frozen condition on the 30 calibration
+problems, pooled: the baseline solved 66/120 for 1,462,432 tokens, **85.2% of them on problem-runs
+never solved**; 63 of 66 solves arrived within five candidates.
+
+| Rule | Solved | Tokens saved | Solves lost |
+|---|---|---|---|
+| baseline (5 non-improving) | 66/120 | — | — |
+| 4 non-improving | 64/120 | 24.8% | 2 |
+| at most 5 candidates | 63/120 | 42.7% | 3 |
+| 3 non-improving | 58/120 | 39.0% | 8 |
+| at most 3 candidates | 54/120 | 65.7% | 12 |
+
+What the baseline spent beyond the fifth candidate, 625,184 tokens, bought 3 solves — about 208,000
+tokens each, against 13,290 per solve up to that point. Under the five-candidate cap the runs solve
+16, 15, 16, 16 against the baseline's own 17, 17, 16, 16, i.e. a loss the size of its run-to-run
+variation (D-38).
+
+*Consequence for the project:* on these runs a plain candidate cap saves more and loses fewer solves
+than the stricter improvement-aware rules. A learned stop rule therefore has to beat the
+**simple-rule frontier**, and the simple rules are to be carried as comparison arms of their own in
+the eventual evaluation, alongside `baseline-v1`.
+
+*What this is not:* an evaluation result. These are the development problems; the four runs share
+problems and base seed, so no significance is claimed; choosing a rule from this table is tuning on
+it and needs live confirmation on other problems with three matched repeats (D-43). Replay cannot
+test continuing past the baseline's own stop: all 54 of the baseline's unsuccessful stops are marked
+"needs a live probe", which is not built.
+
+*Not done, not authorized:* part E (live comparison and probe), the freeze, the full-benchmark
+baseline.
+
