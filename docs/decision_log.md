@@ -1430,3 +1430,48 @@ only suite the harness runs today.
 *What does not change:* `baseline-v1`, the k = 3 protocol (D-43), and D-46's rule that VerilogEval,
 CVDP and ResBench are never training sources.
 
+**D-69 — Stage 1 of the stopping-evaluation setup built: metrics, replay, recovery check and prediction scoring; the replay engine reproduces every recorded baseline stop.** 2026-10-04
+*Authorization:* the user approved building after reviewing `docs/stopping_evaluation_setup_plan.md`
+("ok lets build"), following D-68. Scope taken: Stage 1 only.
+
+*Built:* `verilog_eval_demo/stopping_eval.py` — read-only; it calls no model, runs no verifier and
+writes into no results directory.
+- **A. Metrics:** verified solves, total tokens including unsolved problems, pooled tokens per
+  verified solve, terminal-reason counts, and a paired comparison naming the baseline solves lost.
+- **B. Replay:** applies a stopping rule to a completed run. The rule is consulted after each
+  non-passing candidate and receives only the candidates evaluated so far. A rule more permissive
+  than the reference's own saturation setting is refused, because replay cannot evaluate continuing
+  past where the reference stopped. Rules provided: `saturation(n)`, `fixed_budget(n)`,
+  `stop_on_duplicate`, and `reference`.
+- **C. Recovery check:** for each unsuccessful stop, what the reference's recorded continuation did —
+  recovered (with the candidates and tokens it took), not recovered within the recorded
+  continuation, or *needs a live probe* where the stop coincides with the reference's own end. The
+  live probe itself is not built; it needs the harness and belongs with part E.
+- **D. Prediction scoring:** Brier score beside the always-base-rate and always-zero floors, and a
+  reliability table. Decision states are labelled by the observed continuation of the run that
+  produced them.
+
+*Verification:* `tests/test_stopping_eval.py`, 18 tests against a four-problem hand-made run whose
+answers are worked out by hand in the test file's header — tokens, stops, lost solves, recovery
+costs, labels, and known predictors (oracle 0.0, base rate 0.16, confidently wrong 1.0). Full suite
+333 passed, 15 skipped.
+
+*Self-check on real data:* replaying each run's own `saturation(5)` rule reproduced **every**
+recorded stop, solve, candidate count and token total on all six 30-problem runs on disk (the four
+frozen-condition runs and the threshold-1 and threshold-3 arms; 180 problem-runs). This is the
+Stage 2 gate, met early as verification of Stage 1. **The Stage 2 replay report — the token/solve
+trade-off for the simple rules — has not been produced.**
+
+*Finding — earlier token totals omit some calls.* Every token total reported so far (D-33, D-38,
+D-42 and their documents) summed model calls on evaluated candidates only. Generation calls made
+after the last evaluated candidate that never yielded a novel one — recorded in the terminal
+record's `failed_generation` — were not counted. Measured: **3,148 to 8,242 tokens per run, 0.8% to
+2.7%**. The evaluator counts them and reports the two parts separately; its "evaluated candidates"
+figure matches each previously published total exactly (358,433; 375,884; 347,547; 357,811;
+355,304; 299,417). Including them does not change the threshold ordering of D-33 (tokens per solve
+23,897 / 21,568 / 18,096 for thresholds 1 / 2 / 3). Historical documents are not rewritten; from
+here on, totals are stated with both parts.
+
+*Not done, not authorized:* Stage 2's report, part E (live matched comparison and live probe), the
+freeze, and the full-benchmark baseline.
+

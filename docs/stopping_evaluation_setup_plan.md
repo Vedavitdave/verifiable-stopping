@@ -1,7 +1,9 @@
 # Stopping-evaluation setup — short plan
 
-**Status: DRAFT for review, 2026-10-04. Nothing here is built or authorized.** This comes *before*
-the training-corpus work in `docs/corpus_design_plan.md`.
+**Status, 2026-10-04: Stage 1 BUILT (D-69) on the user's go-ahead — parts A-D in
+`verilog_eval_demo/stopping_eval.py`, tested against a hand-made run with hand-worked answers.
+Stages 2-6 are not started and each still needs its own decision.** This comes *before* the
+training-corpus work in `docs/corpus_design_plan.md`.
 
 ## 1. Direction this follows
 
@@ -66,8 +68,8 @@ The 30 calibration problems (`subset30.json`), using runs already on disk — no
 
 | Stage | What | Needs | Gate |
 |---|---|---|---|
-| 1 | Build parts A-D; test each on hand-made example runs with known answers | laptop | every part returns the known answer |
-| 2 | Replay the §4 rules over the 4 reference runs | laptop | the §4 self-check passes on all 4 runs |
+| 1 | Build parts A-D; test each on hand-made example runs with known answers — **DONE (D-69)**; the live half of part C (the probe for stops with no recorded continuation) waits for part E | laptop | every part returns the known answer — **met** |
+| 2 | Replay the §4 rules over the 4 reference runs | laptop | the §4 self-check passes on all 4 runs — **already met** while verifying Stage 1 (D-69); the replay report itself has not been produced |
 | 3 | Build part E against a scripted model | laptop | matched-seed, three-repeat run completes end to end |
 | 4 | **Freeze the setup** (tagged) | — | after this, no metric definition changes |
 | 5 | **Full-benchmark baseline**: `baseline-v1` through the frozen setup, three matched repeats | NSCC A100 | this is the baseline every later method is compared with |
