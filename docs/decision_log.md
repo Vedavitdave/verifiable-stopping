@@ -1364,3 +1364,50 @@ here; a third variant tuned on n = 4 would be fitting a pilot. The prompt for co
 chosen from the r1/r2/r3 record with that limitation stated, and the next work item is corpus
 design.
 
+**D-67 — Final revision `r3` completed: both `gray2bin` repairs verified at attempt 1 again; both `mux4to1` cases reached the logic proof and stayed wrong. Prompt revision on these four mutants ends.** 2026-10-04
+
+*Run (user-submitted, user-reported):* NSCC job `25679760.pbs101` at commit `117921e`, run ID
+`qwen25coder7b-t0-poc-r3`, prompt `fixed-starting-interface/v2`, `qwen2.5-coder:7b`, temperature
+0.0. 16 records: 4 initial, 8 repair, 4 terminal. Tokens: input 5,863, output 1,412. **The user's
+paste began partway through the end-of-job summary, so the formal-gate line and the live-run exit
+code for this job have not been seen**; the presence of a complete summary and four terminal records
+is consistent with a normal exit but does not establish it. Raw artifacts remain on NSCC.
+
+| Mutant | r1 | r2 | r3 terminal | r3 attempts 1 -> 2 -> 3 |
+|---|---|---|---|---|
+| `OC22-gray2bin-OPSUB01` | `SOLVED`, 1 | `REPAIR_BUDGET_EXHAUSTED`, 3 | `SOLVED`, 1 | equivalent |
+| `OC22-gray2bin-OBO01` | `SOLVED`, 1 | `SOLVED`, 2 | `SOLVED`, 1 | equivalent |
+| `OC26-mux4to1-CBP01` | `MODEL_OUTPUT_INVALID`, 1 | `MODEL_OUTPUT_INVALID`, 3 | `REPAIR_BUDGET_EXHAUSTED`, 3 | interface mismatch -> counterexample -> counterexample |
+| `OC26-mux4to1-CINV01` | `MODEL_OUTPUT_INVALID`, 1 | `MODEL_OUTPUT_INVALID`, 3 | `REPAIR_BUDGET_EXHAUSTED`, 3 | counterexample -> interface mismatch -> counterexample |
+
+*Read against D-66, as fixed in advance:*
+- **Item 2, the `gray2bin` test: met.** Both attempt-1 calls compiled and were proven equivalent,
+  as in r1. **0 of 8 r3 repair attempts failed to compile** (r2: 5 of 11; r1: 0 of 4). The prose
+  contract does not reproduce the r2 regression in this run.
+- **Item 3, `mux4to1`:** the fixed port ranges were kept in 4 of 6 attempts (r2: 0 of 6 compiling
+  candidates kept them), so for the first time since attempt 0 the SAT proof ran on model output
+  for these mutants — four times — and returned a counterexample each time. The model now mostly
+  keeps the interface and still does not repair either bug within three attempts. Per D-64 item 2
+  this remains ambiguous between "cannot recover" and "three attempts is too few"; what r3 removes
+  is the earlier uncertainty about whether the interface guard was hiding correct repairs. It was not,
+  in these attempts.
+- **Item 1:** r3 changed contract rendering and mismatch feedback together; nothing here says
+  which mattered.
+- **Item 4:** n = 4 mutants, one trial, temperature 0 (D-34). No solve rate, no model-quality
+  estimate, nothing about learned stopping. The r2 -> r3 difference is one observation per prompt.
+
+*Decision:* the D-66 stop rule applies — **no `r4`**. Prompt `fixed-starting-interface/v2` with
+policy `bounded-interface-retry/v1` is the working default for corpus design: it is the only variant
+that both retries interface drift and did not break compilation, and it carries no reference-derived
+text. That choice rests on four mutants and one trial each and is to be re-examined on the first
+larger batch rather than treated as validated.
+
+*What the three pilots established, and nothing more:* the NSCC pipeline — pinned inputs, formal
+gate, live model, strict verifier, retries, immutable per-run records — runs end to end; and the
+four mutants split into two the model repairs immediately and two it does not repair in three
+attempts. A corpus needs both kinds of trajectory.
+
+*Next:* corpus design (D-46/D-47): how many modules and mutants, which mutation operators, the
+held-out problem split, and the attempt cap. Not started. Corpus-scale collection and training
+remain unauthorized.
+
