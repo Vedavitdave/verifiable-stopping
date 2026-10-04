@@ -4,6 +4,9 @@
 engine, corpus, trajectory collection or model training exists or may be started on the strength of
 this draft. Each stage in §7 needs its own explicit decision.
 
+**Order (D-68):** the stopping-evaluation setup in `docs/stopping_evaluation_setup_plan.md` is built
+and frozen first. This corpus is the later, training-data step.
+
 ## 1. What v0 is for
 
 The learned stopping model needs recorded repair attempts with a trustworthy label. D-46 fixed where

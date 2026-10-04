@@ -1411,3 +1411,22 @@ attempts. A corpus needs both kinds of trajectory.
 held-out problem split, and the attempt cap. Not started. Corpus-scale collection and training
 remain unauthorized.
 
+**D-68 — Supervisor direction: build the full measuring setup first, shake it out on the 30 calibration problems, freeze it, then run the full benchmark through it for the baseline.** 2026-10-04
+Direction from Yan Rui, reported by the user from messages dated 2026-10-02 and 2026-10-04:
+- the measuring setup is built **before** any model is trained, and must be built **full scale** —
+  only the set of problems it is exercised on may be reduced;
+- the reduced subset is for shaking out the whole evaluation harness; **after it is frozen, the full
+  benchmark is run through it to obtain the baseline**;
+- the 30 VerilogEval calibration problems (`subset30.json`) may serve as that reduced subset. They
+  are already excluded from the final learned-model evaluation set (protocol §2.1), and this use is
+  development of the evaluator and replay of simple stopping rules — not model training.
+*Consequence for ordering:* the stopping-evaluation setup (`docs/stopping_evaluation_setup_plan.md`,
+DRAFT) precedes the training-corpus work (`docs/corpus_design_plan.md`, DRAFT). Neither is
+authorized to be built by this entry; it records direction and order.
+*Scope first:* the learned controller changes **stopping only**, with escalation unchanged, so its
+effect can be isolated (user's stated plan; not contradicted by the supervisor).
+*Assumption recorded, not confirmed:* "full benchmark" is read as all 156 VerilogEval problems, the
+only suite the harness runs today.
+*What does not change:* `baseline-v1`, the k = 3 protocol (D-43), and D-46's rule that VerilogEval,
+CVDP and ResBench are never training sources.
+
