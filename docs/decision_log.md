@@ -1546,3 +1546,38 @@ baseline run, i.e. 35-50 minutes on the A100.
 
 *Not done, not authorized:* the live two-rule comparison (part E), the freeze, the full-benchmark
 baseline, corpus collection, training.
+
+**D-72 — Long reference run COMPLETED on the development problems (first repeat): 2 of the baseline's 12 give-ups solve later, for 32,474 tokens; the other continuations cost 423,058 tokens without a solve.** 2026-10-04
+*Run:* NSCC job `25680423.pbs101` at `9bd19a6`, `nscc/run_ace_longrun.pbs`, one repeat, 1,522 s, clean end (user-reported). Output `results/ace/longrun/longrun_20261004T181353_seed0_reset2/rep_1` on NSCC.
+
+*Result* (`docs/stopping_longrun_results.md`): long run 20/30 solved, 792,445 tokens, 258 candidates; baseline cut 18/30, 336,913 tokens, 127 candidates. Late solves: `Prob075_counter_2bc` (stop at 6, solved at 7, 1,000 tokens) and `Prob079_fsm3onehot` (stop at 7, solved at 18, 31,474 tokens); 9 still unsolved at the cap; 1 with nothing recorded after.
+
+*What this is not:* an evaluation result. Development problems, one repeat.
+
+**D-73 — Supervisor direction: baseline runs are recorded as long runs.** 2026-10-04
+*Direction:* Yan Rui, 2026-10-04 17:55 SGT, in reply to the user's description ("for the baseline runs i let the agent keep going past where it would normally give up (up to the 20-try cap), so we can see what stopping early would have missed"): "Yup can", "Build it out and let it run", "Then in the meantime do ur lit reviews see all the SOTAs in this area and how they do the evaluations".
+
+*Consequence:* the open question "record the full-benchmark baseline as long runs too?" is answered yes. The D-68 order (shake out on the 30 problems, freeze, then the full benchmark) is unchanged. A first-pass literature review of how current work evaluates stopping was started the same day.
+
+*Not authorized by this entry:* starting any remaining stage.
+
+**D-74 — Three further repeats of the long reference run: authorized, one submission cancelled by mistake, then COMPLETED. Pooled over four runs: 9 of 49 give-ups solve later for 167,468 tokens; 36 never solve and cost 1,673,117.** 2026-10-04
+*Authorization:* the user ("ok lets submit"), after the first report was read.
+
+*Jobs:* `25681159.pbs101` (`qsub -v REPEATS=3`) was cancelled by the user by mistake after about 7 minutes; its partial output folder is not a result and has not been inspected. Resubmitted as `25681205.pbs101`: three repeats, 4,691 s, clean end, output `results/ace/longrun/longrun_20261004T195108_seed0_reset2/rep_{1,2,3}`.
+
+*Result* (`docs/stopping_longrun_results.md`): every long run solved 20/30 and ended the same way (20 pass, 9 hard cap, 1 action exhaustion). Baseline cuts 18, 18, 17, 18. Pooled over the four runs: long runs 80/120 for 3,238,237 tokens; baseline cut 71/120 for 1,397,652; 56.8% of long-run tokens are spent after the baseline's stop. `Prob075` and `Prob079` recover in all four runs; `Prob028` in one. saturation(6) reaches 75/120 for 15.7% more tokens; a cap of 5 candidates reaches 59/120 for 32.1% fewer.
+
+*What this is not:* an evaluation result. The four runs share problems and base seed; no significance is claimed; no rule is selected.
+
+**D-75 — The September reference runs (schema v2) and the current runs (schema v3) are NOT comparable: first candidates differ systematically. The claim that they remain policy-comparable is withdrawn.** 2026-10-04
+*Trigger:* a cap of 5 candidates lost 3 of 66 solves in D-70 but 12 of 71 on the long runs.
+
+*Evidence* (read-only queries on NSCC, run by the user): comparing September `repeatability/…/rep_1` with `longrun_20261004T195108/rep_1`, candidate code diverges on 16 of 30 problems, on four at the first candidate. For `Prob100`, `Prob102` and `Prob139`, all six September runs on disk share one first-candidate hash and all four long runs share another. For `Prob149`, September gives two hashes and the long runs a third. `Prob100` candidate 1: same model, seed 607718075, temperature 0.0, 272 input tokens in both; 285 output tokens then, 286 now. Both job logs report Ollama 0.33.1.
+
+*Reading:* candidates are counted consistently, so the evaluator is not at fault. The outputs changed between schema v2 and v3. The D-44 generation cap is the known change in the request and the likely cause; this is not shown.
+
+*Consequences:* (1) `current_state.md`'s statement that v2 and v3 runs remain policy-comparable is withdrawn. (2) D-33 (threshold calibration), D-38 (noise floor) and D-70 (replay table) describe the system before the `baseline-v1` tag; the long runs of D-72 and D-74 are the first measurements of the tagged baseline. Those earlier entries are not rewritten. (3) Old and new runs are not pooled; the long runs are the reference from here on. (4) Whether the D-38 noise floor still holds for the current system is unmeasured.
+
+*Not done, not authorized:* a controlled test of the cause (needs model calls), re-measuring the noise floor, the live two-rule comparison, the freeze, the full-benchmark baseline, corpus collection, training.
+
