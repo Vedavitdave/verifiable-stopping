@@ -57,11 +57,14 @@ ITERATION_REQUIRED = frozenset({
 })
 
 # Reflection runs only when a candidate failed, so these are conditional.
+# The formal-gate fields appear ONLY in runs with a success gate (GATE_* below); an
+# ungated (default VerilogEval) record never carries them.
 ITERATION_OPTIONAL = frozenset({
     "reflection", "reflection_parse_ok", "reflection_raw", "reflection_error",
     "reflection_contained_code", "reflection_call", "reflection_prompt_chars",
     "reflection_fields_supplied", "context_delta_reflection",
     "reflection_seed_provenance",
+    "sim_pass", "formal_gate",
 })
 
 TERMINAL_REQUIRED = frozenset({
@@ -74,7 +77,38 @@ TERMINAL_REQUIRED = frozenset({
     "duplicate_generations", "diversity_retries", "action_exhausted",
     "failed_generation", "context_final",
 })
-TERMINAL_OPTIONAL = frozenset()
+TERMINAL_OPTIONAL = frozenset({"formal_gate", "task_identity"})   # gated / external-task runs only
+
+# ---- External-task identity (runs with --problems-dir only). The default VerilogEval
+# path never writes it and keeps context.dataset = "verilog-eval-spec-to-rtl".
+TASK_IDENTITY_VERSION = "task_identity/v1"
+TASK_IDENTITY_REQUIRED = frozenset({"identity_version", "dataset", "packaged", "task_id"})
+TASK_IDENTITY_PACKAGED = frozenset({
+    "source", "project", "oc_id", "package_schema", "package_version", "packager",
+    "manifest_sha256", "spec_sha256", "source_sha256", "prompt_sha256",
+})
+
+# ---- Formal success gate (formal-gated combinational pilot), versioned on its own.
+# Adding these optional fields does not change VERSION: ungated runs write exactly the
+# v3 records they always did (tests/fixtures/default_path_golden.json pins this).
+# Gated iteration records carry `sim_pass` (the raw Icarus verdict) and `formal_gate`
+# (dict below); their `pass` field is the GATED verdict (Icarus PASS and Yosys
+# EQUIVALENT). Changing any set below means bumping GATE_CONTRACT_VERSION.
+GATE_CONTRACT_VERSION = "formal_gate/v1"
+GATE_ITERATION_FIELDS = frozenset({"sim_pass", "formal_gate"})
+GATE_TERMINAL_FIELDS = frozenset({"formal_gate"})
+GATE_ITERATION_REQUIRED = frozenset({
+    "contract", "decision", "sim_pass", "icarus_metric", "formal", "notice_policy",
+    "notice_sha256", "notice_applied", "halt_reason",
+})
+GATE_FORMAL_REQUIRED = frozenset({
+    "result", "class", "reason", "error", "elapsed_s", "counterexample",
+    "replay_confirmed", "tool",
+})
+GATE_TERMINAL_REQUIRED = frozenset({
+    "contract", "decisions", "halt_reason", "success_definition", "notice_policy",
+    "notice_sha256",
+})
 
 CONTEXT_REQUIRED = frozenset({
     "schema_version", "problem_id", "run_id", "seed", "dataset", "role_model_map",

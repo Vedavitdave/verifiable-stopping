@@ -1,0 +1,87 @@
+{
+  "batch": "pilot_batch_a",
+  "bundle": {
+    "path": "external_sources/transfer/pilot_batch_a_inputs.tar",
+    "sha256": "bc3a68e3bd5e391486ebdb6e30ff81f177f683adb325695292a82fad5446ce55"
+  },
+  "inputs": {
+    "external_sources/opencores_pilot/OC-02_bitscan/bitscan.v": "188f2b38821f52cc42af5680d4e2a7c0731eacd7974f1e1c8255f76bfef62c41",
+    "external_sources/opencores_pilot/OC-22_gray2bin/gray2bin.v": "81a28a217f587c82c0cb04c7a1dc34ca7e43ae6bb67101ad78f5761331055e09",
+    "external_sources/opencores_pilot/OC-26_mux4to1/mux4to1.v": "43130abcca24607a3a063bcb96cb1bfe21c2acffc3ac187afdb31a3d8e965af5",
+    "external_sources/task_packages/v2/oc02_bitscan_gate.json": "4c628759caed3cd029900b3fae65e7bc48bf9f446b0a5545971d2e6f4bdd16d9",
+    "external_sources/task_packages/v2/oc02_bitscan_package.json": "c991b1f2bf67a6e177ae692fa33d006343861f3a17cf42dc6ca3bf0765fee966",
+    "external_sources/task_packages/v2/oc02_bitscan_prompt.txt": "b8f11efa4ffab4bea78d6e69195518d728356b53ca4134e1ad40b0cac580c5d2",
+    "external_sources/task_packages/v2/oc02_bitscan_ref.sv": "951b2cb34e05a3cfab9901ee6befcf1600293413902b940ec1cc625021ed9de9",
+    "external_sources/task_packages/v2/oc02_bitscan_test.sv": "1817787ca904c7feea7632e6b39740f7bb3ddbc07490c68d98d517fb98c84af2",
+    "external_sources/task_packages/v2/oc22_gray2bin_gate.json": "4c628759caed3cd029900b3fae65e7bc48bf9f446b0a5545971d2e6f4bdd16d9",
+    "external_sources/task_packages/v2/oc22_gray2bin_package.json": "dd5d9e3561d62f153a4c5e429687c825e6f8f544d9129b22943fd09d1b0de736",
+    "external_sources/task_packages/v2/oc22_gray2bin_prompt.txt": "97771f3b943fed287566f844a4d87c04c31b711571ac5395c9b9c54041f8a2f1",
+    "external_sources/task_packages/v2/oc22_gray2bin_ref.sv": "8670af20e1074f6467e63c1ebe552021d69713040b51cb3d632eb0a829f70e8d",
+    "external_sources/task_packages/v2/oc22_gray2bin_test.sv": "ce794aeb147b43b5e90bfb25e35b64127179dc858104422ffbe7769584f682dd",
+    "external_sources/task_packages/v2/oc26_mux4to1_gate.json": "4c628759caed3cd029900b3fae65e7bc48bf9f446b0a5545971d2e6f4bdd16d9",
+    "external_sources/task_packages/v2/oc26_mux4to1_package.json": "a1f28d621cb8d81dc7cc6b91b6a1b69c06154927feda5eacb3c91a3df54112a8",
+    "external_sources/task_packages/v2/oc26_mux4to1_prompt.txt": "70b5bf71b16ecbc237a586ba35760f1fd1c39b4051ca2265579a14109a761033",
+    "external_sources/task_packages/v2/oc26_mux4to1_ref.sv": "ccc2dd62dc150e9d41b204e22f2da19d3ed2266397e7303f6c8ae2643b2b220a",
+    "external_sources/task_packages/v2/oc26_mux4to1_test.sv": "5d630486d1ca9e266d255a6cd6a5acdc51283c040a52319a9d20063d162f7e95"
+  },
+  "package_dir": "external_sources/task_packages/v2",
+  "package_version": "v2",
+  "packager": "task_packager/v2",
+  "schema": "pilot_batch_lock/v1",
+  "tasks": {
+    "oc02_bitscan": {
+      "files": {
+        "oc02_bitscan_gate.json": "4c628759caed3cd029900b3fae65e7bc48bf9f446b0a5545971d2e6f4bdd16d9",
+        "oc02_bitscan_prompt.txt": "b8f11efa4ffab4bea78d6e69195518d728356b53ca4134e1ad40b0cac580c5d2",
+        "oc02_bitscan_ref.sv": "951b2cb34e05a3cfab9901ee6befcf1600293413902b940ec1cc625021ed9de9",
+        "oc02_bitscan_test.sv": "1817787ca904c7feea7632e6b39740f7bb3ddbc07490c68d98d517fb98c84af2"
+      },
+      "formal_available_at_evaluation": true,
+      "manifest_sha256": "c991b1f2bf67a6e177ae692fa33d006343861f3a17cf42dc6ca3bf0765fee966",
+      "project_id": "priority_encoder",
+      "prompt_sha256": "b8f11efa4ffab4bea78d6e69195518d728356b53ca4134e1ad40b0cac580c5d2",
+      "source": "OpenCores",
+      "source_sha256": "188f2b38821f52cc42af5680d4e2a7c0731eacd7974f1e1c8255f76bfef62c41",
+      "spec_sha256": "331fd12949e4ef83bb90c435544f1ca68333c92ace2e922a34e6cd87228cec36",
+      "test_mode": "uniform_random",
+      "vectors": 512,
+      "vectors_sha256": "a47b3b2ec72d0617c8f171a45c33020c2121a7237d41ef5fe425af0049026461"
+    },
+    "oc22_gray2bin": {
+      "files": {
+        "oc22_gray2bin_gate.json": "4c628759caed3cd029900b3fae65e7bc48bf9f446b0a5545971d2e6f4bdd16d9",
+        "oc22_gray2bin_prompt.txt": "97771f3b943fed287566f844a4d87c04c31b711571ac5395c9b9c54041f8a2f1",
+        "oc22_gray2bin_ref.sv": "8670af20e1074f6467e63c1ebe552021d69713040b51cb3d632eb0a829f70e8d",
+        "oc22_gray2bin_test.sv": "ce794aeb147b43b5e90bfb25e35b64127179dc858104422ffbe7769584f682dd"
+      },
+      "formal_available_at_evaluation": true,
+      "manifest_sha256": "dd5d9e3561d62f153a4c5e429687c825e6f8f544d9129b22943fd09d1b0de736",
+      "project_id": "cdc_ufifo",
+      "prompt_sha256": "97771f3b943fed287566f844a4d87c04c31b711571ac5395c9b9c54041f8a2f1",
+      "source": "OpenCores",
+      "source_sha256": "81a28a217f587c82c0cb04c7a1dc34ca7e43ae6bb67101ad78f5761331055e09",
+      "spec_sha256": "778680f48d2e9f76f8facb3c357fe57fe251a80361d5d88f8d90da2053b37d99",
+      "test_mode": "every_input",
+      "vectors": 16,
+      "vectors_sha256": "c9e33bc2186d0ffa09e3cb6fcbe20a3a21eb8d56d88d7a6eef6570bf29959b69"
+    },
+    "oc26_mux4to1": {
+      "files": {
+        "oc26_mux4to1_gate.json": "4c628759caed3cd029900b3fae65e7bc48bf9f446b0a5545971d2e6f4bdd16d9",
+        "oc26_mux4to1_prompt.txt": "70b5bf71b16ecbc237a586ba35760f1fd1c39b4051ca2265579a14109a761033",
+        "oc26_mux4to1_ref.sv": "ccc2dd62dc150e9d41b204e22f2da19d3ed2266397e7303f6c8ae2643b2b220a",
+        "oc26_mux4to1_test.sv": "5d630486d1ca9e266d255a6cd6a5acdc51283c040a52319a9d20063d162f7e95"
+      },
+      "formal_available_at_evaluation": true,
+      "manifest_sha256": "a1f28d621cb8d81dc7cc6b91b6a1b69c06154927feda5eacb3c91a3df54112a8",
+      "project_id": "psg16",
+      "prompt_sha256": "70b5bf71b16ecbc237a586ba35760f1fd1c39b4051ca2265579a14109a761033",
+      "source": "OpenCores",
+      "source_sha256": "43130abcca24607a3a063bcb96cb1bfe21c2acffc3ac187afdb31a3d8e965af5",
+      "spec_sha256": "b9b08ad1e8a8835db282b8a35950a3a1d4f90dc12501f3bbbd39fff3789c5ea8",
+      "test_mode": "uniform_random",
+      "vectors": 512,
+      "vectors_sha256": "630dcb559103db5e7877ed455d8143f7f9908ee8258eae1d00067aa109be4c4b"
+    }
+  }
+}

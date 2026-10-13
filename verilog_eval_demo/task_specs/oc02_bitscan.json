@@ -1,0 +1,133 @@
+{
+  "schema": "task_spec/v1",
+  "task_id": "oc02_bitscan",
+  "provenance": {
+    "source": "OpenCores",
+    "project": "priority_encoder",
+    "project_url": "https://opencores.org/projects/priority_encoder",
+    "oc_id": "OC-02",
+    "upstream_file": "bitscan.v, trunk Rev 2 (2015-09-10; subdirectory not recorded in the screening manifest)",
+    "local_file": "external_sources/opencores_pilot/OC-02_bitscan/bitscan.v",
+    "source_sha256": "188f2b38821f52cc42af5680d4e2a7c0731eacd7974f1e1c8255f76bfef62c41",
+    "license": "LGPL, declared on the project overview page; the file has no licence header",
+    "screening_record": "docs/opencores_pilot_manifest.md (OC-02)",
+    "checker_audit": "none: not in audit-r1; this package validation is its first checker check",
+    "prior_use": "none known (screened only)"
+  },
+  "reference": {
+    "top": "bitscan",
+    "parameters": {
+      "WIDTH": 16
+    },
+    "core_module_name": "pkg_oc02_bitscan_core",
+    "wrapper_note": "RefModule exposes the same zero-based ports as the source and fixes WIDTH=16 (the shipped default) explicitly."
+  },
+  "interface": [
+    {
+      "name": "in",
+      "direction": "input",
+      "width": 16
+    },
+    {
+      "name": "out",
+      "direction": "output",
+      "width": 16
+    }
+  ],
+  "description": "This circuit finds the most significant 1 bit of its input. It is purely combinational: the output depends only on the current input. If in is not 0, out has exactly one bit set to 1, at the same position as the highest-numbered bit of in that is 1, and every other bit of out is 0. If in is 0, every bit of out is 0. For example, in 0000000000101100 gives out 0000000000100000, and in 1000000000000001 gives out 1000000000000000.",
+  "test": {
+    "max_random_vectors": 512,
+    "rule": "min(512, 2^input_bits) vectors: every input in order if that is all of them, else 512 uniform random vectors",
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+  },
+  "gate": {
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120,
+    "expected_parameters": {}
+  },
+  "formal_available_at_evaluation": true,
+  "validation_candidates": [
+    {
+      "id": "P1",
+      "expect": "correct",
+      "kind": "semantic_rewrite",
+      "description": "ascending loop, last set bit wins",
+      "code": "module TopModule(input [15:0] in, output reg [15:0] out);\n  integer k;\n  always @* begin\n    out = 16'd0;\n    for (k = 0; k < 16; k = k + 1)\n      if (in[k]) out = 16'd1 << (k);\n  end\nendmodule\n"
+    },
+    {
+      "id": "W1",
+      "expect": "wrong",
+      "kind": "lowest_instead_of_highest",
+      "description": "isolates the lowest set bit",
+      "code": "module TopModule(input [15:0] in, output [15:0] out);\n  assign out = in & (~in + 16'd1);\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_inputs": 65519,
+        "share": 0.9997406005859375,
+        "miss_prob_pinned_test": 0.0,
+        "basis": "Python model of reference and candidate over every input, computed before any tool run"
+      }
+    },
+    {
+      "id": "W2",
+      "expect": "wrong",
+      "kind": "zero_input_case",
+      "description": "in = 0 gives bit 15 set instead of all zeros",
+      "code": "module TopModule(input [15:0] in, output reg [15:0] out);\n  integer k;\n  always @* begin\n    out = 16'h8000;\n    for (k = 0; k < 16; k = k + 1)\n      if (in[k]) out = 16'd1 << (k);\n  end\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_inputs": 1,
+        "share": 1.52587890625e-05,
+        "miss_prob_pinned_test": 0.992217879118846,
+        "basis": "Python model of reference and candidate over every input, computed before any tool run"
+      }
+    },
+    {
+      "id": "W3",
+      "expect": "wrong",
+      "kind": "loop_bound_low",
+      "description": "never looks at bit 0",
+      "code": "module TopModule(input [15:0] in, output reg [15:0] out);\n  integer k;\n  always @* begin\n    out = 16'd0;\n    for (k = 1; k < 16; k = k + 1)\n      if (in[k]) out = 16'd1 << (k);\n  end\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_inputs": 1,
+        "share": 1.52587890625e-05,
+        "miss_prob_pinned_test": 0.992217879118846,
+        "basis": "Python model of reference and candidate over every input, computed before any tool run"
+      }
+    },
+    {
+      "id": "W4",
+      "expect": "wrong",
+      "kind": "partial_range",
+      "description": "scans only bits 8-15; 0 if they are all 0",
+      "code": "module TopModule(input [15:0] in, output reg [15:0] out);\n  integer k;\n  always @* begin\n    out = 16'd0;\n    for (k = 8; k < 16; k = k + 1)\n      if (in[k]) out = 16'd1 << (k);\n  end\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_inputs": 255,
+        "share": 0.0038909912109375,
+        "miss_prob_pinned_test": 0.13586773880323383,
+        "basis": "Python model of reference and candidate over every input, computed before any tool run"
+      }
+    },
+    {
+      "id": "W5",
+      "expect": "wrong",
+      "kind": "bit_order",
+      "description": "marks position 15-k instead of k",
+      "code": "module TopModule(input [15:0] in, output reg [15:0] out);\n  integer k;\n  always @* begin\n    out = 16'd0;\n    for (k = 0; k < 16; k = k + 1)\n      if (in[k]) out = 16'd1 << (15 - k);\n  end\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_inputs": 65535,
+        "share": 0.9999847412109375,
+        "miss_prob_pinned_test": 0.0,
+        "basis": "Python model of reference and candidate over every input, computed before any tool run"
+      }
+    }
+  ],
+  "description_audit": {
+    "ai_reviews": [],
+    "human_review": {
+      "status": "pending",
+      "reviewer": null,
+      "date": null
+    },
+    "scope": "behaviour specified for binary (0/1) inputs only"
+  },
+  "validation_note": "Candidates and their predicted exposure were fixed before the package was built or any tool run. Bugs are injected for validation only; collection starts from the description."
+}

@@ -54,10 +54,12 @@ from ace.context import AgentContext                # noqa: E402
 from ace.coordinator import (                          # noqa: E402
     TOP_ACTION_EXHAUSTED, Coordinator, LadderPolicy,
 )
-from ace.metrics import metric_from_verify          # noqa: E402
+from ace.metrics import Metric, Tier, metric_from_verify  # noqa: E402
 from ace.reflector import reflect                   # noqa: E402
+from ace.schema import TASK_IDENTITY_VERSION  # noqa: E402
 from ace.schema import VERSION as TRAJECTORY_SCHEMA_VERSION  # noqa: E402
 from ace.seeds import SEED_SCHEME_VERSION, SeedBook  # noqa: E402
+import formal_gate as FG                             # noqa: E402  (used only with a success gate)
 
 PROB_DIR = HERE / "problems"
 DEFAULT_OUT_ROOT = HERE.parent / "results" / "ace"
@@ -67,10 +69,48 @@ def new_run_id() -> str:
     return f"{_dt.datetime.now().strftime('%Y%m%dT%H%M%S')}-{uuid.uuid4().hex[:8]}"
 
 
-def problem_paths(problem_id: str) -> tuple[pathlib.Path, pathlib.Path, pathlib.Path]:
-    return (PROB_DIR / f"{problem_id}_prompt.txt",
-            PROB_DIR / f"{problem_id}_test.sv",
-            PROB_DIR / f"{problem_id}_ref.sv")
+def problem_paths(problem_id: str, problems_dir: Optional[pathlib.Path] = None
+                  ) -> tuple[pathlib.Path, pathlib.Path, pathlib.Path]:
+    d = PROB_DIR if problems_dir is None else pathlib.Path(problems_dir)
+    return (d / f"{problem_id}_prompt.txt",
+            d / f"{problem_id}_test.sv",
+            d / f"{problem_id}_ref.sv")
+
+
+class TaskIdentityError(RuntimeError):
+    """An external task whose package does not match its own manifest: refused before any model call."""
+
+
+def external_task_identity(problem_id: str, problems_dir) -> Optional[dict]:
+    """The dataset/source identity of a task read from a --problems-dir.
+
+    None for the VerilogEval problem directory (the default path keeps its records).
+    A packaged task (<id>_package.json beside it) must match its manifest byte for byte;
+    its dataset label is external:<source>/<project>/<task_id>. A directory without a
+    manifest is labelled external:unpackaged/<dir>/<id>, never as VerilogEval."""
+    import hashlib
+    d = pathlib.Path(problems_dir)
+    if d.resolve() == PROB_DIR.resolve():
+        return None
+    mpath = d / f"{problem_id}_package.json"
+    if not mpath.is_file():
+        return {"identity_version": TASK_IDENTITY_VERSION, "packaged": False, "task_id": problem_id,
+                "dataset": f"external:unpackaged/{d.name}/{problem_id}"}
+    raw = mpath.read_bytes()
+    m = json.loads(raw)
+    if m.get("task_id") != problem_id:
+        raise TaskIdentityError(f"{mpath}: manifest task_id {m.get('task_id')!r} != {problem_id!r}")
+    for name, want in m["files"].items():
+        if hashlib.sha256((d / name).read_bytes()).hexdigest() != want:
+            raise TaskIdentityError(f"{d / name}: differs from its package manifest")
+    prov = m["provenance"]
+    return {"identity_version": TASK_IDENTITY_VERSION, "packaged": True, "task_id": problem_id,
+            "dataset": f"external:{prov['source']}/{prov['project']}/{problem_id}",
+            "source": prov["source"], "project": prov["project"], "oc_id": prov.get("oc_id"),
+            "package_schema": m["schema"], "package_version": m["package_version"],
+            "packager": m["packager"], "manifest_sha256": hashlib.sha256(raw).hexdigest(),
+            "spec_sha256": m["spec"]["sha256"], "source_sha256": prov["source_sha256"],
+            "prompt_sha256": m["files"][f"{problem_id}_prompt.txt"]}
 
 
 def run_problem(
@@ -81,9 +121,20 @@ def run_problem(
     seed: int,
     temperature: float,
     coordinator_factory,
+    success_gate=None,
+    problems_dir: Optional[pathlib.Path] = None,
 ) -> dict:
-    """One problem, one run. Returns a summary; writes trajectory.jsonl incrementally."""
-    prompt_path, test_path, ref_path = problem_paths(problem_id)
+    """One problem, one run. Returns a summary; writes trajectory.jsonl incrementally.
+
+    success_gate  None (default): the VerilogEval path, byte-for-byte unchanged.
+                  A formal_gate.FormalGate: the formal-gated pilot (formal_gate/v1) --
+                  Yosys runs on every compiled candidate and success needs Icarus PASS
+                  and Yosys EQUIVALENT on the same candidate (see formal_gate.py).
+    """
+    if problems_dir is None:
+        prompt_path, test_path, ref_path = problem_paths(problem_id)
+    else:
+        prompt_path, test_path, ref_path = problem_paths(problem_id, problems_dir)
     spec = prompt_path.read_text()
     interface = extract_interface(spec) or "(interface not machine-extracted -- see specification above)"
 
@@ -91,11 +142,27 @@ def run_problem(
     cand_dir = prob_dir / "candidates"
     cand_dir.mkdir(parents=True, exist_ok=False)     # never overwrite an existing run
     traj_path = prob_dir / "trajectory.jsonl"
+    identity = external_task_identity(problem_id, problems_dir) if problems_dir is not None else None
+    if identity is not None:
+        (prob_dir / "task_identity.json").write_text(json.dumps(identity, indent=2) + "\n")
+    gate_decisions: dict[str, int] = {}
+    gate_halt: Optional[str] = None
+    if success_gate is not None:
+        # Before any model call: reference vs itself must pass Icarus on the task's own
+        # testbench and be EQUIVALENT under Yosys. Otherwise the task is refused.
+        pre = prob_dir / "gate_preflight"
+        ref_as_cand = success_gate.candidate_form_reference(pre / "icarus_src")
+        v = compile_and_simulate(ref_as_cand, test_path, ref_path, pre / "icarus_sim")
+        if not v.get("passed"):
+            raise FG.GateError("preflight failed: the reference does not pass its own testbench")
+        success_gate.preflight(pre)
+        (prob_dir / "gate_config.json").write_text(json.dumps(success_gate.config(), indent=2) + "\n")
 
     ctx = AgentContext(
         problem_id=problem_id, run_id=run_id, seed=seed,
         spec=spec, interface=interface, base_seed=seed,
         role_model_map={"generator": MODEL, "reflector": MODEL},
+        **({"dataset": identity["dataset"]} if identity is not None else {}),
     )
     # Seeds derive from per-action invocation counters, never from the iteration
     # number: two policies reaching the same numbered invocation of the same action
@@ -275,6 +342,20 @@ def run_problem(
 
             bounded, raw_chars, bounded_chars = _bounded_verifier_output(verify)
             metric = metric_from_verify(verify)
+            loop_verify, gate = verify, None
+            if success_gate is not None:
+                formal_result = (success_gate.check(cand_path, cand_dir / f"iter_{iteration:03d}_formal")
+                                 if verify["compile_ok"] else None)
+                gate = FG.adjudicate(verify, formal_result)
+                loop_verify = gate.verify_for_loop
+                gate_decisions[gate.decision] = gate_decisions.get(gate.decision, 0) + 1
+                icarus_metric = metric.to_dict()
+                if verify["passed"] and not loop_verify["passed"]:
+                    # Icarus PASS not accepted: no usable mismatch fraction for progress.
+                    metric = Metric(tier=Tier.FUNCTIONAL)
+                if gate.notice_applied:
+                    bounded = FG.feedback_with_notice(bounded, verify)
+                    bounded_chars = len(bounded)
 
             record.update({
                 "compile_ok": verify["compile_ok"],
@@ -283,23 +364,27 @@ def run_problem(
                 "sim_ran": verify["sim_ran"], "sim_timed_out": verify["sim_timed_out"],
                 "sim_output": verify["sim_output"],                   # RAW, stored in full
                 "sim_latency_s": verify["sim_latency_s"],
-                "pass": verify["passed"],
+                "pass": loop_verify["passed"],
                 "mismatches": verify["mismatches"], "mismatch_total": verify["mismatch_total"],
                 "verifier_output_bounded": bounded,                   # what may enter a prompt
                 "verifier_output_raw_chars": raw_chars,
                 "verifier_output_bounded_chars": bounded_chars,
                 "metric": metric.to_dict(),
             })
+            if gate is not None:
+                record["sim_pass"] = bool(verify["passed"])
+                record["formal_gate"] = FG.iteration_record(gate, verify, formal_result, icarus_metric)
 
             delta_eval = coord.observe_evaluation(
                 action=decision.action, candidate=code, candidate_path=str(cand_path),
-                verify_result=verify, metric=metric, bounded_verifier_output=bounded,
+                verify_result=loop_verify, metric=metric, bounded_verifier_output=bounded,
                 hash_exact=h_exact, hash_norm=h_norm,
             )
             record["context_delta_evaluation"] = delta_eval.to_dict()
 
+            halted = gate is not None and gate.halt_reason is not None
             # ---------------------------------------------------------- REFLECTOR
-            if not verify["passed"]:
+            if not loop_verify["passed"] and not halted:
                 rr = reflect(ctx, seeds=seedbook)
                 record.update(rr.to_log())
                 delta_ref = coord.observe_reflection(rr.reflection)
@@ -308,10 +393,22 @@ def run_problem(
             record["context_after"] = ctx.to_log()
             traj.write(json.dumps(record) + "\n"); traj.flush()
 
-            if verify["passed"]:
+            if halted:
+                # Unresolved success evidence or a checker disagreement: neither success
+                # nor ordinary failure. Stop and leave it for investigation.
+                termination_reason = gate_halt = gate.halt_reason
+                break
+            if loop_verify["passed"]:
                 termination_reason = "verifier_pass"
                 break
 
+        gate_terminal = {}
+        if success_gate is not None:
+            gate_terminal = {"formal_gate": {
+                "contract": FG.GATE_CONTRACT_VERSION, "decisions": gate_decisions,
+                "halt_reason": gate_halt,
+                "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
+                "notice_policy": FG.NOTICE_POLICY_VERSION, "notice_sha256": FG.NOTICE_SHA256}}
         # A terminal record, so trajectory.jsonl alone says why the run ended.
         # Iteration records carry termination_reason=None by construction: at the
         # moment one is written the Coordinator decided to ACT, not to stop. Without
@@ -341,6 +438,8 @@ def run_problem(
             "attempted_candidates": len(ctx.seen_norm_hashes),
             "distinct_normalised_candidates": len(set(ctx.seen_norm_hashes)),
             "context_final": ctx.to_log(),
+            **gate_terminal,
+            **({"task_identity": identity} if identity is not None else {}),
         }) + "\n")
         traj.flush()
 
@@ -376,6 +475,11 @@ def parse_args(argv=None):
     p.add_argument("--no-reason-rung", action="store_true")
     p.add_argument("--out-root", type=pathlib.Path, default=DEFAULT_OUT_ROOT)
     p.add_argument("--run-id", default=None)
+    p.add_argument("--problems-dir", type=pathlib.Path, default=None,
+                   help="directory of <id>_prompt.txt/_test.sv/_ref.sv triples (default: VerilogEval)")
+    p.add_argument("--success-gate", choices=("none", "formal"), default="none",
+                   help="formal: formal-gated combinational pilot (formal_gate/v1); "
+                        "needs <id>_gate.json beside each task")
     p.add_argument("--dry-run", action="store_true",
                    help="print the resolved configuration and problem list, call no model")
     return p.parse_args(argv)
@@ -412,6 +516,16 @@ def main(argv=None) -> int:
                 "model": MODEL, "problems": ids,
                 "seed_scheme_version": SEED_SCHEME_VERSION,
                 "trajectory_schema_version": TRAJECTORY_SCHEMA_VERSION})
+    if args.problems_dir is not None:
+        cfg["problems_dir"] = str(args.problems_dir)
+    if args.success_gate == "formal":
+        cfg["success_gate"] = {
+            "contract": FG.GATE_CONTRACT_VERSION,
+            "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
+            "formal_runs_on": "every compiled candidate",
+            "notice_policy": FG.NOTICE_POLICY_VERSION, "notice_text": FG.NOTICE_TEXT,
+            "notice_sha256": FG.NOTICE_SHA256,
+            "per_task_settings": "<problem>/gate_config.json"}
 
     print(f"ACE harness | run {run_id} | {len(ids)} problem(s)")
     print(json.dumps(cfg, indent=2))
@@ -425,8 +539,15 @@ def main(argv=None) -> int:
     summaries = []
     for pid in ids:
         try:
+            extra = {}
+            if args.problems_dir is not None:
+                extra["problems_dir"] = args.problems_dir
+            if args.success_gate == "formal":
+                _, _, ref = problem_paths(pid, args.problems_dir)
+                extra["success_gate"] = FG.FormalGate(FG.TaskGateSpec.load(
+                    ref.parent / f"{pid}_gate.json", ref))
             s = run_problem(pid, run_dir=run_dir, run_id=run_id, seed=args.seed,
-                            temperature=args.temperature, coordinator_factory=factory)
+                            temperature=args.temperature, coordinator_factory=factory, **extra)
         except Exception as exc:                     # one bad problem must not kill the batch
             s = {"problem_id": pid, "error": str(exc),
                  "traceback": traceback.format_exc(limit=4), "solved": False}

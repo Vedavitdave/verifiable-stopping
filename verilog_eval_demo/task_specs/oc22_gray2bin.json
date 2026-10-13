@@ -1,0 +1,120 @@
+{
+  "schema": "task_spec/v1",
+  "task_id": "oc22_gray2bin",
+  "provenance": {
+    "source": "OpenCores",
+    "project": "cdc_ufifo",
+    "project_url": "https://opencores.org/projects/cdc_ufifo",
+    "oc_id": "OC-22",
+    "upstream_file": "gray2bin.v, trunk Rev 2 (subdirectory not recorded in the screening manifest)",
+    "local_file": "external_sources/opencores_pilot/OC-22_gray2bin/gray2bin.v",
+    "source_sha256": "81a28a217f587c82c0cb04c7a1dc34ca7e43ae6bb67101ad78f5761331055e09",
+    "license": "BSD, declared on the project overview page; the file has no header",
+    "screening_record": "docs/opencores_pilot_manifest.md (OC-22)",
+    "checker_audit": "results/checker_audit/audit-r1 (formal + exhaustive Icarus agreed on this module's controls and mutants)",
+    "prior_use": "formal PoC controls (D-48/D-49), mutation pilot (D-50) and formal-repair runs r1-r3 (D-62..D-67); its OPSUB01/OBO01 mutants and audit fixtures are NOT part of this task"
+  },
+  "reference": {
+    "top": "gray2bin",
+    "parameters": {
+      "lpm_size": 4
+    },
+    "core_module_name": "pkg_oc22_gray2bin_core",
+    "wrapper_note": "RefModule exposes the same zero-based ports as the source and fixes lpm_size=4 (the shipped default) explicitly."
+  },
+  "interface": [
+    {
+      "name": "gray",
+      "direction": "input",
+      "width": 4
+    },
+    {
+      "name": "bin",
+      "direction": "output",
+      "width": 4
+    }
+  ],
+  "description": "This is a Gray-code-to-binary converter. It is purely combinational: the output depends only on the current input. gray is a 4-bit value in standard reflected binary Gray code, and bin is the 4-bit binary number that this Gray code represents. Equivalently, bit k of bin is the XOR of gray bits k through 3: bit 3 of bin equals bit 3 of gray, and each lower bit of bin equals the next higher bit of bin XOR the bit of gray at the same position. For example, gray 0110 gives bin 0100, and gray 1000 gives bin 1111.",
+  "test": {
+    "max_random_vectors": 512,
+    "rule": "min(512, 2^input_bits) vectors: every input in order if that is all of them, else 512 uniform random vectors",
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+  },
+  "gate": {
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120,
+    "expected_parameters": {}
+  },
+  "formal_available_at_evaluation": true,
+  "validation_candidates": [
+    {
+      "id": "P1",
+      "expect": "correct",
+      "kind": "semantic_rewrite",
+      "description": "MSB-first XOR chain",
+      "code": "module TopModule(input [3:0] gray, output [3:0] bin);\n  assign bin[3] = gray[3];\n  assign bin[2] = bin[3] ^ gray[2];\n  assign bin[1] = bin[2] ^ gray[1];\n  assign bin[0] = bin[1] ^ gray[0];\nendmodule\n"
+    },
+    {
+      "id": "W1",
+      "expect": "wrong",
+      "kind": "wrong_direction_conversion",
+      "description": "binary-to-Gray instead of Gray-to-binary",
+      "code": "module TopModule(input [3:0] gray, output [3:0] bin);\n  assign bin = gray ^ (gray >> 1);\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_inputs": 12,
+        "share": 0.75,
+        "miss_prob_pinned_test": 0.0,
+        "basis": "Python model of reference and candidate over every input, computed before any tool run"
+      }
+    },
+    {
+      "id": "W2",
+      "expect": "wrong",
+      "kind": "parity_from_wrong_end",
+      "description": "bit k is the XOR of gray bits 0 through k",
+      "code": "module TopModule(input [3:0] gray, output [3:0] bin);\n  assign bin[0] = gray[0];\n  assign bin[1] = gray[1] ^ gray[0];\n  assign bin[2] = gray[2] ^ gray[1] ^ gray[0];\n  assign bin[3] = ^gray;\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_inputs": 15,
+        "share": 0.9375,
+        "miss_prob_pinned_test": 0.0,
+        "basis": "Python model of reference and candidate over every input, computed before any tool run"
+      }
+    },
+    {
+      "id": "W3",
+      "expect": "wrong",
+      "kind": "identity",
+      "description": "output copies the input",
+      "code": "module TopModule(input [3:0] gray, output [3:0] bin);\n  assign bin = gray;\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_inputs": 14,
+        "share": 0.875,
+        "miss_prob_pinned_test": 0.0,
+        "basis": "Python model of reference and candidate over every input, computed before any tool run"
+      }
+    },
+    {
+      "id": "W4",
+      "expect": "wrong",
+      "kind": "dropped_term",
+      "description": "bit 0 ignores gray bit 0",
+      "code": "module TopModule(input [3:0] gray, output [3:0] bin);\n  assign bin[3] = gray[3];\n  assign bin[2] = bin[3] ^ gray[2];\n  assign bin[1] = bin[2] ^ gray[1];\n  assign bin[0] = bin[1];\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_inputs": 8,
+        "share": 0.5,
+        "miss_prob_pinned_test": 0.0,
+        "basis": "Python model of reference and candidate over every input, computed before any tool run"
+      }
+    }
+  ],
+  "description_audit": {
+    "ai_reviews": [],
+    "human_review": {
+      "status": "pending",
+      "reviewer": null,
+      "date": null
+    },
+    "scope": "behaviour specified for binary (0/1) inputs only"
+  },
+  "validation_note": "Candidates and their predicted exposure were fixed before the package was built or any tool run. Bugs are injected for validation only; collection starts from the description."
+}

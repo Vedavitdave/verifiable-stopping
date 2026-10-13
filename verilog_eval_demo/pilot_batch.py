@@ -1,0 +1,701 @@
+"""Pipeline-validation batch A: three packaged combinational tasks x seeds 0, 1, 2 = nine
+formal-gated ACE runs. This validates the pipeline; it is NOT a GBT dataset and NOT an
+evaluation result.
+
+Subcommands (all fail closed; nothing is ever overwritten):
+
+  lock       (laptop)  pin every package file, the pinned sources and the transfer bundle in the
+                       TRACKED lock file task_specs/pilot_batch_a.lock.json
+  bundle     (laptop)  write the deterministic transfer tar of the gitignored inputs
+  unbundle   (NSCC)    check the tar against the lock, extract only the expected files
+  preflight  (job)     git state, lock, rebuild, description reviews, tool/model versions,
+                       harness settings, and a full real-tool package validation per task;
+                       creates the batch root and writes preflight.json
+  run        (job)     one seed: run_ace_loop with the fixed policy into <batch>/seed_<s>
+  report     (job/laptop) outcomes, tokens, checker time, formal rejections, unresolved runs,
+                       and dataset-adapter validation (no model fitting)
+
+The fixed policy (formal-gated ACE, baseline-v1 ladder, give-up off) lives in POLICY below and
+is not parameterised.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import io
+import json
+import pathlib
+import platform
+import re
+import subprocess
+import sys
+import tarfile
+import urllib.request
+
+HERE = pathlib.Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import task_packager as TP                               # noqa: E402
+
+ROOT = TP.ROOT
+BATCH_SCHEMA = "pilot_batch/v1"
+BATCH_NAME = "pilot_batch_a"
+TASKS = ("oc26_mux4to1", "oc22_gray2bin", "oc02_bitscan")
+SEEDS = (0, 1, 2)
+PACKAGE_DIR = TP.PACKAGE_ROOT                            # external_sources/task_packages/v2
+LOCK_PATH = HERE / "task_specs" / "pilot_batch_a.lock.json"
+REVIEWS_PATH = HERE / "task_specs" / "description_reviews.json"
+BUNDLE_PATH = ROOT / "external_sources" / "transfer" / "pilot_batch_a_inputs.tar"
+RESULTS_ROOT = ROOT / "results" / "ace" / BATCH_NAME
+MODEL = "qwen2.5-coder:7b"
+NUM_PREDICT = 2048
+POLICY = {
+    "success_gate": "formal",
+    "termination": "fixed", "termination_n": 20, "hard_cap": 20,
+    "reset_after_no_improvement": 2, "reason_rung": True,
+    "temperature": 0.0, "model": MODEL, "num_predict": NUM_PREDICT,
+    "policy_id": "baseline-v1-ladder/give-up-off/formal-gate",
+}
+# NSCC versions recorded in D-59/D-62/D-74 (Yosys tool env D-58). A mismatch fails preflight.
+EXPECTED_VERSIONS = {"python": "3.11.", "iverilog": "Icarus Verilog version 13.0",
+                     "yosys": "Yosys 0.69", "ollama": "0.33.1"}
+OLLAMA_API = "http://127.0.0.1:11434"
+
+
+class BatchError(RuntimeError):
+    pass
+
+
+def sha256_bytes(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def sha256_file(p) -> str:
+    return sha256_bytes(pathlib.Path(p).read_bytes())
+
+
+def _write_new(path: pathlib.Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x") as fh:
+        fh.write(text)
+
+
+def _dump(obj) -> str:
+    return json.dumps(obj, indent=2, sort_keys=True, allow_nan=False) + "\n"
+
+
+# ------------------------------------------------------------------ inputs and lock
+
+def input_files(pkg_dir=PACKAGE_DIR, root=ROOT, tasks=TASKS) -> dict:
+    """Repo-relative path -> absolute path for every gitignored input of the batch."""
+    pkg_dir, root = pathlib.Path(pkg_dir), pathlib.Path(root)
+    out = {}
+    for tid in tasks:
+        spec = TP.load_spec(HERE / "task_specs" / f"{tid}.json")
+        src = root / spec["provenance"]["local_file"]
+        out[str(src.relative_to(root))] = src
+        for suffix in ("prompt.txt", "ref.sv", "test.sv", "gate.json", "package.json"):
+            p = pkg_dir / f"{tid}_{suffix}"
+            out[str(p.relative_to(root))] = p
+    return dict(sorted(out.items()))
+
+
+def bundle_bytes(files: dict) -> bytes:
+    """Deterministic tar: sorted names, fixed mode/owner/mtime, regular files only."""
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w", format=tarfile.USTAR_FORMAT) as tar:
+        for rel, p in sorted(files.items()):
+            data = pathlib.Path(p).read_bytes()
+            info = tarfile.TarInfo(rel)
+            info.size, info.mode, info.mtime = len(data), 0o644, 0
+            info.uid = info.gid = 0
+            info.uname = info.gname = ""
+            tar.addfile(info, io.BytesIO(data))
+    return buf.getvalue()
+
+
+def make_lock(pkg_dir=PACKAGE_DIR, root=ROOT, tasks=TASKS) -> dict:
+    pkg_dir = pathlib.Path(pkg_dir)
+    tasks_out = {}
+    for tid in tasks:
+        m = TP.verify(pkg_dir, tid)                       # package files match their manifest
+        tasks_out[tid] = {"manifest_sha256": sha256_file(pkg_dir / f"{tid}_package.json"),
+                          "files": m["files"], "spec_sha256": m["spec"]["sha256"],
+                          "source_sha256": m["provenance"]["source_sha256"],
+                          "prompt_sha256": m["files"][f"{tid}_prompt.txt"],
+                          "test_mode": m["test"]["mode"], "vectors": m["test"]["vectors"],
+                          "vectors_sha256": m["test"]["vectors_sha256"],
+                          "formal_available_at_evaluation": m["formal_available_at_evaluation"],
+                          "project_id": m["provenance"]["project"], "source": m["provenance"]["source"]}
+    files = input_files(pkg_dir, root, tasks)
+    return {"schema": "pilot_batch_lock/v1", "batch": BATCH_NAME,
+            "package_version": TP.PACKAGE_VERSION, "packager": TP.PACKAGER_VERSION,
+            "package_dir": str(pkg_dir.relative_to(root)), "tasks": tasks_out,
+            "inputs": {rel: sha256_file(p) for rel, p in files.items()},
+            "bundle": {"path": str(BUNDLE_PATH.relative_to(ROOT)),
+                       "sha256": sha256_bytes(bundle_bytes(files))}}
+
+
+def load_lock(path=LOCK_PATH) -> dict:
+    lock = json.loads(pathlib.Path(path).read_text())
+    if lock.get("schema") != "pilot_batch_lock/v1" or sorted(lock["tasks"]) != sorted(TASKS):
+        raise BatchError(f"{path}: not the pilot batch A lock")
+    return lock
+
+
+def check_inputs(lock: dict, root=ROOT) -> dict:
+    """Every gitignored input present with the locked bytes."""
+    root = pathlib.Path(root)
+    bad = {rel: ("missing" if not (root / rel).is_file() else "sha256 differs")
+           for rel, h in lock["inputs"].items()
+           if not (root / rel).is_file() or sha256_file(root / rel) != h}
+    if bad:
+        raise BatchError(f"gitignored inputs differ from the lock: {bad}")
+    return {"files_checked": len(lock["inputs"])}
+
+
+def check_rebuild(lock: dict, workdir: pathlib.Path) -> dict:
+    """Rebuild every package from its tracked spec and pinned source; must equal the lock."""
+    out = {}
+    for tid, t in lock["tasks"].items():
+        m = TP.build(HERE / "task_specs" / f"{tid}.json", workdir / tid)
+        if m["files"] != t["files"]:
+            raise BatchError(f"{tid}: rebuilt package differs from the lock")
+        if sha256_file(workdir / tid / f"{tid}_package.json") != t["manifest_sha256"]:
+            raise BatchError(f"{tid}: rebuilt manifest differs from the lock")
+        out[tid] = "identical"
+    return out
+
+
+def unbundle(bundle_path=BUNDLE_PATH, lock_path=LOCK_PATH, root=ROOT) -> dict:
+    lock, root = load_lock(lock_path), pathlib.Path(root)
+    data = pathlib.Path(bundle_path).read_bytes()
+    if sha256_bytes(data) != lock["bundle"]["sha256"]:
+        raise BatchError("bundle sha256 differs from the lock")
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r") as tar:
+        members = tar.getmembers()
+        names = [m.name for m in members]
+        if sorted(names) != sorted(lock["inputs"]) or any(not m.isfile() for m in members):
+            raise BatchError("bundle members differ from the locked input list")
+        for m in members:
+            body = tar.extractfile(m).read()
+            if sha256_bytes(body) != lock["inputs"][m.name]:
+                raise BatchError(f"{m.name}: bundled bytes differ from the lock")
+            dst = root / m.name
+            if dst.exists():
+                if dst.read_bytes() != body:
+                    raise BatchError(f"{dst} exists with different content; not overwritten")
+                continue
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(body)
+    return check_inputs(lock, root)
+
+
+# ------------------------------------------------------------------ reviews
+
+def check_reviews(lock: dict, path=REVIEWS_PATH) -> dict:
+    """Each task's exact prompt must carry an approving review for this batch. AI technical
+    reviews are accepted for the pilot but reported as such, never as human certification."""
+    revs = json.loads(pathlib.Path(path).read_text())["reviews"]
+    out = {}
+    for tid, t in lock["tasks"].items():
+        ok = [r for r in revs if r["task_id"] == tid and r["prompt_sha256"] == t["prompt_sha256"]
+              and r["verdict"] == "approved" and BATCH_NAME in r["approved_for"]]
+        if not ok:
+            raise BatchError(f"{tid}: no approving review of prompt {t['prompt_sha256'][:12]} for {BATCH_NAME}")
+        out[tid] = sorted({r["kind"] for r in ok})
+    return out
+
+
+# ------------------------------------------------------------------ environment
+
+def _first_line(cmd) -> str:
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    text = (r.stdout or "") + (r.stderr or "")
+    if r.returncode != 0 and not text.strip():
+        raise BatchError(f"{cmd[0]} failed (exit {r.returncode})")
+    return text.strip().splitlines()[0] if text.strip() else ""
+
+
+def tool_versions() -> dict:
+    return {"python": platform.python_version(),
+            "iverilog": _first_line(["iverilog", "-V"]),
+            "vvp": _first_line(["vvp", "-V"]),
+            "yosys": _first_line(["yosys", "-V"])}
+
+
+def ollama_state(api=OLLAMA_API) -> dict:
+    def get(path):
+        with urllib.request.urlopen(api + path, timeout=10) as r:
+            return json.loads(r.read().decode())
+    ver = get("/api/version").get("version")
+    models = {m["name"]: m for m in get("/api/tags").get("models", [])}
+    m = models.get(MODEL)
+    return {"ollama": ver, "model": MODEL, "model_present": m is not None,
+            "model_digest": m.get("digest") if m else None,
+            "model_details": m.get("details") if m else None}
+
+
+def harness_settings() -> dict:
+    import verilog_pipeline as VP
+    return {"model": VP.MODEL, "num_predict": VP.MAX_OUTPUT_TOKENS, "ollama_url": VP.OLLAMA_URL}
+
+
+def check_environment(versions: dict, oll: dict, harness: dict, expect_digest=None) -> list:
+    problems = []
+    for k, want in EXPECTED_VERSIONS.items():
+        have = oll.get("ollama") if k == "ollama" else versions.get(k)
+        if not have or (not str(have).startswith(want) and want not in str(have)):
+            problems.append(f"{k}: expected {want!r}, found {have!r}")
+    if not oll.get("model_present"):
+        problems.append(f"model {MODEL} not installed in Ollama")
+    norm = lambda d: str(d or "").removeprefix("sha256:")                     # noqa: E731
+    if expect_digest and norm(oll.get("model_digest")) != norm(expect_digest):
+        problems.append(f"model digest {oll.get('model_digest')} != expected {expect_digest}")
+    if harness["model"] != MODEL:
+        problems.append(f"harness model {harness['model']} != {MODEL} (is URECA_MODEL set?)")
+    if harness["num_predict"] != NUM_PREDICT:
+        problems.append(f"harness num_predict {harness['num_predict']} != {NUM_PREDICT}")
+    if not harness["ollama_url"].startswith(("http://localhost:11434", "http://127.0.0.1:11434")):
+        problems.append(f"harness Ollama URL {harness['ollama_url']} is not the local server")
+    return problems
+
+
+def git_state(root=ROOT) -> dict:
+    def g(*a):
+        r = subprocess.run(["git", *a], cwd=root, capture_output=True, text=True)
+        if r.returncode != 0:
+            raise BatchError(f"git {' '.join(a)} failed: {r.stderr.strip()}")
+        return r.stdout.strip()
+    return {"head": g("rev-parse", "HEAD"),
+            "tracked_changes": [l for l in g("status", "--porcelain", "--untracked-files=no").splitlines() if l]}
+
+
+# ------------------------------------------------------------------ code pin
+
+CODE_DIRS = ("verilog_eval_demo", "nscc")            # sys.path[0] is the script directory
+CODE_SUFFIXES = (".py", ".pyc", ".pyd", ".so", ".pbs", ".sh")
+PBS_SCRIPT = "nscc/run_pilot_batch_a.pbs"
+# Everything the job executes in this process: loaded before the integrity check so the
+# check sees every project module actually imported.
+BATCH_MODULES = ("run_ace_loop", "run_escalation_loop", "verilog_pipeline", "formal_gate",
+                 "formal_equivalence", "diff_sim", "task_packager", "package_validation",
+                 "stopping_dataset", "gbt_stopping", "ace.actions", "ace.reflector",
+                 "ace.coordinator", "ace.termination", "ace.context", "ace.schema",
+                 "ace.trajectory", "ace.seeds", "ace.metrics", "ace._reuse")
+
+
+def _git(root, *a) -> str:
+    r = subprocess.run(["git", *a], cwd=root, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise BatchError(f"git {' '.join(a)} failed: {r.stderr.strip()}")
+    return r.stdout
+
+
+def import_batch_modules() -> None:
+    import importlib
+    for m in BATCH_MODULES:
+        importlib.import_module(m)
+
+
+def loaded_project_files(root=ROOT) -> list:
+    """Repo-relative paths of every module loaded in this process that lives in the repo."""
+    root = pathlib.Path(root).resolve()
+    out = set()
+    for mod in list(sys.modules.values()):
+        f = getattr(mod, "__file__", None)
+        if not f:
+            continue
+        p = pathlib.Path(f).resolve()
+        if root in p.parents and p.is_file():
+            out.add(str(p.relative_to(root)))
+    return sorted(out)
+
+
+def code_integrity(expected_commit, root=ROOT, files=None) -> dict:
+    """The reviewed code, exactly: HEAD is the expected commit; every executed project file
+    (loaded modules + the PBS script) is tracked and unmodified; and no untracked or ignored
+    code file sits in a directory Python or PBS executes from (it could shadow a module)."""
+    if not re.fullmatch(r"[0-9a-f]{40}", expected_commit or ""):
+        raise BatchError("expected commit must be the full 40-character SHA of the reviewed commit")
+    head = _git(root, "rev-parse", "HEAD").strip()
+    if head != expected_commit:
+        raise BatchError(f"HEAD {head} is not the reviewed commit {expected_commit}")
+    files = sorted(set(files if files is not None else loaded_project_files(root)) | {PBS_SCRIPT})
+    tracked = set(_git(root, "ls-files", "-z").split("\0")) - {""}
+    untracked = [f for f in files if f not in tracked]
+    if untracked:
+        raise BatchError(f"executed code is not tracked: {untracked}")
+    changed = [l for l in _git(root, "status", "--porcelain", "--untracked-files=no", "--", *files).splitlines() if l]
+    if changed:
+        raise BatchError(f"executed code differs from the commit: {changed}")
+    stray = []
+    for flags in (("--others", "--exclude-standard"), ("--others", "--ignored", "--exclude-standard")):
+        for f in _git(root, "ls-files", *flags, "--", *CODE_DIRS).splitlines():
+            if f.endswith(CODE_SUFFIXES) and "__pycache__/" not in f:
+                stray.append(f)
+    if stray:
+        raise BatchError(f"untracked or ignored code in {CODE_DIRS}: {sorted(set(stray))}")
+    blobs = _git(root, "ls-files", "-s", "--", *files)
+    return {"expected_commit": expected_commit, "head": head, "files_checked": len(files),
+            "files_blob_sha256": sha256_bytes(blobs.encode()), "files": files}
+
+
+# ------------------------------------------------------------------ preflight
+
+def preflight(batch_root, *, expected_commit, expect_digest, lock_path=LOCK_PATH, reviews_path=REVIEWS_PATH,
+              pkg_dir=PACKAGE_DIR, root=ROOT, allow_dirty=False, env_probe=None, validate_fn=None,
+              code_check=None) -> dict:
+    """Everything that must hold before the first model call. Writes <batch>/preflight.json.
+    The reviewed commit and the model digest are both required. `env_probe`, `validate_fn`
+    and `code_check` exist only so the offline tests can replace real tools and git."""
+    batch_root = pathlib.Path(batch_root)
+    batch_root.mkdir(parents=True, exist_ok=False)       # a batch ID is used once
+    rep = {"schema": BATCH_SCHEMA, "batch_root": str(batch_root), "policy": POLICY,
+           "tasks": list(TASKS), "seeds": list(SEEDS), "checks": {}, "problems": []}
+    ck = rep["checks"]
+
+    def step(name, fn):
+        try:
+            ck[name] = fn()
+        except Exception as e:                            # recorded, then the whole preflight fails
+            ck[name] = {"error": f"{type(e).__name__}: {e}"}
+            rep["problems"].append(f"{name}: {e}")
+
+    git = git_state(root)
+    ck["git"] = git
+    if git["tracked_changes"] and not allow_dirty:
+        rep["problems"].append("tracked checkout is not clean")
+    rep["expected_commit"], rep["expected_model_digest"] = expected_commit, expect_digest
+    if not expect_digest:
+        rep["problems"].append("model digest not pinned (pass the reviewed digest)")
+    import_batch_modules()
+    step("code", code_check or (lambda: code_integrity(expected_commit, root)))
+    lock = load_lock(lock_path)
+    ck["lock"] = {"sha256": sha256_file(lock_path), "bundle_sha256": lock["bundle"]["sha256"]}
+    step("inputs", lambda: check_inputs(lock, root))
+    step("rebuild", lambda: check_rebuild(lock, batch_root / "preflight" / "rebuild"))
+    step("reviews", lambda: check_reviews(lock, reviews_path))
+    env = (env_probe or (lambda: (tool_versions(), ollama_state(), harness_settings())))()
+    ck["tools"], ck["ollama"], ck["harness"] = env
+    rep["problems"] += check_environment(*env, expect_digest=expect_digest)
+
+    def validate_all():
+        import package_validation as PV
+        fn = validate_fn or PV.validate
+        out = {}
+        for tid in TASKS:
+            r = fn(HERE / "task_specs" / f"{tid}.json", pathlib.Path(pkg_dir),
+                   batch_root / "preflight" / f"validate_{tid}")
+            out[tid] = r["summary"]
+            if not r["summary"]["all_checks_passed"]:
+                raise BatchError(f"{tid}: package validation failed on these tools: {r['summary']}")
+        return out
+    if not rep["problems"]:
+        step("package_validation", validate_all)
+    rep["passed"] = not rep["problems"]
+    _write_new(batch_root / "preflight.json", _dump(rep))
+    return rep
+
+
+# ------------------------------------------------------------------ run one seed
+
+def run_argv(batch_root, seed: int, pkg_dir=PACKAGE_DIR) -> list:
+    p = POLICY
+    return ["--problems", *TASKS, "--problems-dir", str(pkg_dir),
+            "--success-gate", p["success_gate"], "--seed", str(seed),
+            "--temperature", str(p["temperature"]), "--termination", p["termination"],
+            "--termination-n", str(p["termination_n"]), "--hard-cap", str(p["hard_cap"]),
+            "--reset-after-no-improvement", str(p["reset_after_no_improvement"]),
+            "--out-root", str(batch_root), "--run-id", f"seed_{seed}"]
+
+
+def run_seed(batch_root, seed: int, *, expected_commit, pkg_dir=PACKAGE_DIR, root=ROOT, code_check=None) -> int:
+    batch_root = pathlib.Path(batch_root)
+    if seed not in SEEDS:
+        raise BatchError(f"seed {seed} is not in {SEEDS}")
+    pre = json.loads((batch_root / "preflight.json").read_text())
+    if not pre.get("passed"):
+        raise BatchError("preflight did not pass; no run")
+    if pre.get("expected_commit") != expected_commit:
+        raise BatchError("expected commit differs from the one the preflight checked")
+    if (batch_root / f"seed_{seed}").exists():
+        raise BatchError(f"seed_{seed} already exists; runs never append")
+    import_batch_modules()
+    import run_ace_loop
+    (code_check or (lambda: code_integrity(expected_commit, root)))()   # again, just before the model
+    return run_ace_loop.main(run_argv(batch_root, seed, pkg_dir))
+
+
+# ------------------------------------------------------------------ report
+
+def _call_tokens(c) -> int:
+    return 0 if not c else (c.get("input_tokens") or 0) + (c.get("output_tokens") or 0)
+
+
+def _call_wall(c) -> float:
+    return 0.0 if not c else float(c.get("wall_latency_s") or 0.0)
+
+
+def _expected_config(seed: int, pkg_dir) -> dict:
+    return {"seed": seed, "temperature": POLICY["temperature"], "model": MODEL, "problems": list(TASKS),
+            "problems_dir": str(pkg_dir)}
+
+
+def identity_problems(traj: pathlib.Path, tid: str, lock: dict) -> list:
+    """The run must carry the locked external-task identity, never the VerilogEval label."""
+    from ace import trajectory as TRAJ
+    term = TRAJ.terminal(traj) or {}
+    ident, t = term.get("task_identity"), lock["tasks"][tid]
+    want = f"external:{t['source']}/{t['project_id']}/{tid}"
+    if not ident:
+        return [f"{traj}: no task identity recorded"]
+    out = []
+    if ident.get("dataset") != want or (term.get("context_final") or {}).get("dataset") != want:
+        out.append(f"{traj}: dataset {ident.get('dataset')!r} / context "
+                   f"{(term.get('context_final') or {}).get('dataset')!r}, expected {want!r}")
+    if ident.get("manifest_sha256") != t["manifest_sha256"]:
+        out.append(f"{traj}: package manifest differs from the lock")
+    return out
+
+
+def run_outcome(traj: pathlib.Path) -> dict:
+    from ace import trajectory as TRAJ
+    recs, term = TRAJ.iterations(traj), TRAJ.terminal(traj)
+    calls = [c for r in recs for c in (r.get("generation_calls") or [])]
+    calls += [r.get("reflection_call") for r in recs if r.get("reflection_call")]
+    failed = (term or {}).get("failed_generation") or {}
+    calls += failed.get("generation_calls") or []
+    decisions, formal_results, notices = {}, {}, 0
+    for r in recs:
+        g = r.get("formal_gate") or {}
+        decisions[g.get("decision", "MISSING")] = decisions.get(g.get("decision", "MISSING"), 0) + 1
+        f = (g.get("formal") or {}).get("result") or "NOT_RUN"
+        formal_results[f] = formal_results.get(f, 0) + 1
+        notices += bool(g.get("notice_applied"))
+    first_sim_pass = next((r["iteration"] for r in recs if r.get("sim_pass")), None)
+    halt = ((term or {}).get("formal_gate") or {}).get("halt_reason")
+    reason = (term or {}).get("termination_reason")
+    status = ("interrupted" if term is None else "solved" if term.get("solved")
+              else "unresolved" if halt else "cap" if str(reason).startswith("hard_safety_cap")
+              else "action_exhausted" if term.get("action_exhausted") else "other")
+    return {"status": status, "termination_reason": reason, "halt_reason": halt,
+            "candidates": len(recs), "solved_at": recs[-1]["iteration"] if status == "solved" else None,
+            "first_icarus_pass_at": first_sim_pass,
+            "gate_decisions": decisions, "formal_results": formal_results,
+            "formal_rejections": decisions.get("formal_reject", 0), "notices": notices,
+            "compile_failures": sum(not r.get("compile_ok") for r in recs),
+            "model_calls": len(calls), "tokens": sum(_call_tokens(c) for c in calls),
+            "input_tokens": sum((c.get("input_tokens") or 0) for c in calls),
+            "output_tokens": sum((c.get("output_tokens") or 0) for c in calls),
+            "truncated_calls": sum(c.get("done_reason") == "length" for c in calls),
+            "model_wall_s": round(sum(_call_wall(c) for c in calls), 3),
+            "icarus_s": round(sum((r.get("compile_latency_s") or 0) + (r.get("sim_latency_s") or 0)
+                                  for r in recs), 3),
+            "formal_s": round(sum(((r.get("formal_gate") or {}).get("formal") or {}).get("elapsed_s") or 0
+                                  for r in recs), 3)}
+
+
+def adapter_manifest(lock: dict) -> dict:
+    return {"contract": {"policy_id": POLICY["policy_id"],
+                         "checker_contract_id": f"{lock['packager']}+formal_gate/v1",
+                         "cap": POLICY["hard_cap"], "success_definition": "icarus_and_formal"},
+            "tasks": {tid: {"task_id": tid, "project_id": t["project_id"], "source": t["source"],
+                            "formal_available_at_evaluation": t["formal_available_at_evaluation"]}
+                      for tid, t in lock["tasks"].items()}}
+
+
+def validate_adapter(seed_dirs: list, lock: dict, outcomes: dict) -> dict:
+    """Build the dataset (no fitting) and check it against the trajectories."""
+    import gbt_stopping as GB
+    import stopping_dataset as SD
+    data = SD.build(seed_dirs, adapter_manifest(lock))
+    rows, problems = data["rows"], []
+    names = set(GB.ARMS["history_sim_formal"])
+    for r in rows:
+        if r["label"] not in (0, 1, None) or (r["label"] is None) != bool(r["censor_reason"]):
+            problems.append(f"{r['run_id']} state {r['state_index']}: label/censor mismatch")
+        missing = names - set(r["features"])
+        if missing:
+            problems.append(f"{r['run_id']}: missing features {sorted(missing)}")
+        bad = [k for k in names if isinstance(r["features"].get(k), float) and r["features"][k] != r["features"][k]]
+        if bad:
+            problems.append(f"{r['run_id']}: NaN features {bad}")
+    by_run = {}
+    for r in rows:
+        by_run.setdefault(r["run_id"], []).append(r)
+    for s in data["runs"]:
+        o = outcomes.get(s["run_id"])
+        if o is None:
+            problems.append(f"{s['run_id']}: adapted but no outcome")
+            continue
+        labels = {r["label"] for r in by_run.get(s["run_id"], [])}
+        if o["status"] == "solved" and labels - {1}:
+            problems.append(f"{s['run_id']}: solved run has non-1 labels {labels}")
+        if o["status"] != "solved" and 1 in labels:
+            problems.append(f"{s['run_id']}: unsolved run has a label 1")
+        if o["status"] == "unresolved" and labels - {None}:
+            problems.append(f"{s['run_id']}: gate-halted run has labelled states")
+        if s["cost"]["model_tokens"] != o["tokens"]:
+            problems.append(f"{s['run_id']}: adapter tokens {s['cost']['model_tokens']} != {o['tokens']}")
+    rejects = sum(o["formal_rejections"] for o in outcomes.values())
+    if data["disagreement_counts"].get("icarus_pass_formal_counterexample", 0) != rejects:
+        problems.append("adapter disagreement count differs from trajectory formal rejections")
+    if len(data["runs"]) != len(outcomes):
+        problems.append(f"adapter saw {len(data['runs'])} runs, trajectories {len(outcomes)}")
+    censor = {}
+    for r in rows:
+        if r["censor_reason"]:
+            censor[r["censor_reason"]] = censor.get(r["censor_reason"], 0) + 1
+    return {"ok": not problems, "problems": problems, "rows": len(rows),
+            "labelled": data["labelled_states"], "censored": data["censored_states"],
+            "label_counts": {str(k): sum(r["label"] == k for r in rows) for k in (0, 1)},
+            "censor_reasons": censor, "terminal_counts": data["terminal_counts"],
+            "disagreement_counts": data["disagreement_counts"],
+            "note": "pipeline validation only; no model was fitted"}, data
+
+
+def report(batch_root, *, lock_path=LOCK_PATH, pkg_dir=PACKAGE_DIR) -> dict:
+    batch_root = pathlib.Path(batch_root)
+    lock = load_lock(lock_path)
+    pre = json.loads((batch_root / "preflight.json").read_text())
+    rep = {"schema": BATCH_SCHEMA, "batch_root": str(batch_root), "preflight_passed": pre.get("passed"),
+           "git_head": pre["checks"].get("git", {}).get("head"), "tools": pre["checks"].get("tools"),
+           "ollama": pre["checks"].get("ollama"), "policy": POLICY, "runs": {}, "config_problems": [],
+           "missing_runs": [], "errors": [], "identity_problems": [],
+           "expected_commit": pre.get("expected_commit"), "model_digest": pre.get("expected_model_digest")}
+    seed_dirs = []
+    for seed in SEEDS:
+        sd = batch_root / f"seed_{seed}"
+        if not sd.is_dir():
+            rep["missing_runs"] += [f"seed_{seed}/{t}" for t in TASKS]
+            continue
+        seed_dirs.append(sd)
+        cfg = json.loads((sd / "config.json").read_text())
+        for k, v in _expected_config(seed, pkg_dir).items():
+            if cfg.get(k) != v:
+                rep["config_problems"].append(f"seed_{seed}: config {k}={cfg.get(k)!r}, expected {v!r}")
+        if (cfg.get("success_gate") or {}).get("contract") != "formal_gate/v1":
+            rep["config_problems"].append(f"seed_{seed}: not formal-gated")
+        summ = sd / "summary.json"
+        for s in (json.loads(summ.read_text()) if summ.exists() else []):
+            if s.get("error"):
+                rep["errors"].append({"run": f"seed_{seed}/{s['problem_id']}", "error": s["error"]})
+        for tid in TASKS:
+            traj = sd / tid / "trajectory.jsonl"
+            if traj.exists():
+                rep["runs"][f"seed_{seed}/{tid}"] = run_outcome(traj)
+                rep["identity_problems"] += identity_problems(traj, tid, lock)
+            else:
+                rep["missing_runs"].append(f"seed_{seed}/{tid}")
+    outs = rep["runs"].values()
+    tot = lambda k: sum(o[k] for o in outs)                                  # noqa: E731
+    rep["totals"] = {"runs_recorded": len(rep["runs"]), "runs_expected": len(TASKS) * len(SEEDS),
+                     "status": {s: sum(o["status"] == s for o in outs) for s in
+                                ("solved", "cap", "action_exhausted", "unresolved", "interrupted", "other")},
+                     "candidates": tot("candidates") if outs else 0,
+                     "formal_rejections": tot("formal_rejections") if outs else 0,
+                     "runs_with_formal_rejection": sum(o["formal_rejections"] > 0 for o in outs),
+                     "tokens": tot("tokens") if outs else 0,
+                     "model_wall_s": round(tot("model_wall_s"), 1) if outs else 0,
+                     "icarus_s": round(tot("icarus_s"), 2) if outs else 0,
+                     "formal_s": round(tot("formal_s"), 2) if outs else 0,
+                     "truncated_calls": tot("truncated_calls") if outs else 0}
+    rep["unresolved_runs"] = {k: o["halt_reason"] for k, o in rep["runs"].items() if o["status"] == "unresolved"}
+    try:
+        rep["adapter"], data = validate_adapter(seed_dirs, lock, rep["runs"]) if seed_dirs else ({"ok": False, "problems": ["no runs"]}, None)
+        if data is not None:
+            _write_new(batch_root / "report" / "adapter_dataset.json", json.dumps(data, indent=1, allow_nan=False) + "\n")
+    except Exception as e:
+        rep["adapter"] = {"ok": False, "problems": [f"{type(e).__name__}: {e}"]}
+    rep["pipeline_ok"] = bool(rep["preflight_passed"] and not rep["missing_runs"] and not rep["errors"]
+                              and not rep["identity_problems"]
+                              and not rep["config_problems"] and rep["adapter"]["ok"]
+                              and rep["totals"]["status"]["interrupted"] == 0)
+    rep["scope"] = ("Pipeline validation of 3 small tasks x 3 seeds. Seeds share early candidates at "
+                    "temperature 0. Not a GBT dataset and not an evaluation result.")
+    _write_new(batch_root / "report" / "report.json", _dump(rep))
+    _write_new(batch_root / "report" / "report.md", render_md(rep))
+    return rep
+
+
+def render_md(rep: dict) -> str:
+    L = [f"# Pilot batch A report", "", f"`{rep['batch_root']}` · git `{(rep['git_head'] or '')[:12]}` · "
+         f"pipeline ok: **{rep['pipeline_ok']}**", "", rep["scope"], "",
+         "| Run | Status | Cands | Solved at | 1st Icarus pass | Formal rejects | Tokens | Icarus s | Formal s | Model s |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
+    for k, o in sorted(rep["runs"].items()):
+        L.append(f"| {k} | {o['status']}{' (' + o['halt_reason'] + ')' if o['halt_reason'] else ''} | "
+                 f"{o['candidates']} | {o['solved_at'] or '-'} | {o['first_icarus_pass_at'] or '-'} | "
+                 f"{o['formal_rejections']} | {o['tokens']:,} | {o['icarus_s']} | {o['formal_s']} | {o['model_wall_s']} |")
+    t = rep["totals"]
+    L += ["", f"**Totals:** {t['runs_recorded']}/{t['runs_expected']} runs; status {t['status']}; "
+          f"{t['candidates']} candidates; {t['formal_rejections']} formal rejections in "
+          f"{t['runs_with_formal_rejection']} runs; {t['tokens']:,} tokens; model {t['model_wall_s']} s; "
+          f"Icarus {t['icarus_s']} s; Yosys {t['formal_s']} s; truncated calls {t['truncated_calls']}.", "",
+          f"**Unresolved (gate halts):** {rep['unresolved_runs'] or 'none'}  ",
+          f"**Missing runs:** {rep['missing_runs'] or 'none'}  ",
+          f"**Errors:** {rep['errors'] or 'none'}  ",
+          f"**Task identity problems:** {rep['identity_problems'] or 'none'}  ",
+          f"**Config problems:** {rep['config_problems'] or 'none'}", "",
+          "## Dataset adapter (no fitting)", "", "```", json.dumps(rep["adapter"], indent=1), "```", ""]
+    return "\n".join(L)
+
+
+# ------------------------------------------------------------------ CLI
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("lock")
+    sub.add_parser("bundle")
+    sub.add_parser("unbundle")
+    p = sub.add_parser("preflight")
+    p.add_argument("--batch-root", type=pathlib.Path, required=True)
+    p.add_argument("--expected-commit", required=True)
+    p.add_argument("--expect-model-digest", required=True)
+    p = sub.add_parser("run")
+    p.add_argument("--batch-root", type=pathlib.Path, required=True)
+    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--expected-commit", required=True)
+    p = sub.add_parser("report")
+    p.add_argument("--batch-root", type=pathlib.Path, required=True)
+    a = ap.parse_args(argv)
+
+    if a.cmd == "lock":
+        lock = make_lock()
+        text = _dump(lock)
+        if LOCK_PATH.exists() and LOCK_PATH.read_text() != text:
+            raise BatchError(f"{LOCK_PATH} exists with different content; a new batch needs a new lock")
+        LOCK_PATH.write_text(text)
+        print(f"lock written: {LOCK_PATH} (bundle sha256 {lock['bundle']['sha256']})")
+    elif a.cmd == "bundle":
+        lock = load_lock()
+        check_inputs(lock)
+        data = bundle_bytes(input_files())
+        if sha256_bytes(data) != lock["bundle"]["sha256"]:
+            raise BatchError("bundle differs from the lock")
+        if BUNDLE_PATH.exists() and BUNDLE_PATH.read_bytes() != data:
+            raise BatchError(f"{BUNDLE_PATH} exists with different content")
+        BUNDLE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        BUNDLE_PATH.write_bytes(data)
+        print(f"{BUNDLE_PATH}  sha256 {sha256_bytes(data)}  ({len(lock['inputs'])} files)")
+    elif a.cmd == "unbundle":
+        print(json.dumps(unbundle(), indent=1))
+    elif a.cmd == "preflight":
+        rep = preflight(a.batch_root, expected_commit=a.expected_commit, expect_digest=a.expect_model_digest)
+        print(json.dumps({"passed": rep["passed"], "problems": rep["problems"],
+                          "tools": rep["checks"].get("tools"), "ollama": rep["checks"].get("ollama")}, indent=1))
+        return 0 if rep["passed"] else 2
+    elif a.cmd == "run":
+        return run_seed(a.batch_root, a.seed, expected_commit=a.expected_commit)
+    elif a.cmd == "report":
+        rep = report(a.batch_root)
+        print((a.batch_root / "report" / "report.md").read_text())
+        return 0 if rep["pipeline_ok"] else 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

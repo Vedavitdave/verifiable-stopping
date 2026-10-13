@@ -592,6 +592,36 @@ contamination risk. Not mitigated.
 2. **Per-role models** — ACE-RTL uses a stronger Reflector than Generator.
    `role_model_map` already supports it; currently both are the 7B.
 
+## Formal-gated combinational pilot IMPLEMENTED (D-80); checker audit RUN (D-77)
+
+- **Contract (pilot, not frozen):** Icarus on the task's pinned sampled testbench gives feedback and
+  measurements; **success = Icarus PASS and Yosys EQUIVALENT on the same candidate**; Yosys runs on every
+  compiled candidate; an Icarus pass rejected by Yosys gets fixed notice `formal-reject-notice/v1` and the
+  run continues; unresolved Icarus passes and checker disagreements halt the run.
+- **Built:** `formal_gate.py`; `run_ace_loop --success-gate formal --problems-dir ...` (default path
+  unchanged, proven against a golden fixture from the unmodified code); gate record contract
+  `formal_gate/v1` (schema VERSION still 3); guarded progress rule in `ace/context.py`; adapter
+  `stopping_dataset` v3 (`success_definition` explicit). `docs/formal_gate_proposal.md` §11.
+- **Tests (Mac, real tools; user-reported, run by Codex):** 18/18 formal-gate tests passed, none skipped,
+  including the real Yosys/Icarus gate test; 39/39 package tests passed with no skips; all three v2 package
+  validations passed; full suite 505 tests, no failures, one skip (scikit-learn absent). The gate has run
+  with real tools on the Mac; it has not yet run with a live model or on NSCC.
+- **Checker audit `audit-r1`:** exhaustive Icarus and Yosys agree on all 10 pairs (`docs/checker_audit.md`).
+- **Task packages v2 (D-81, D-82, `docs/task_packager.md`):** `oc26_mux4to1`, `oc22_gray2bin`,
+  `oc02_bitscan` in gitignored `external_sources/task_packages/v2/`; shared binary-input scope in every prompt.
+  all three v2 packages passed real-tool validation on the Mac (`results/task_packages/*_v2_validation_r1.json`).
+  Description review: see D-83/D-84 (AI technical review authorises the pilot).
+- **Real-tool validation DONE (laptop, Codex, user-reported):** 39/39 package tests, no skips; all three v2
+  packages passed; bitscan W2/W3 passed sampled Icarus and were caught by Yosys. Codex approved the three
+  descriptions for this pilot (AI technical review, not human certification; `task_specs/description_reviews.json`).
+- **Pilot batch A PREPARED, NOT SUBMITTED (D-83, `docs/pilot_batch_a.md`):** 3 tasks x seeds 0-2 = 9
+  formal-gated runs via `nscc/run_pilot_batch_a.pbs`; lock, transfer bundle, preflight, report and adapter
+  validation built; scripted nine-run batch passes offline. Needs: review, commit and push, transfer, then
+  `qsub -v BATCH_ID=pilot-a-r1,EXPECTED_COMMIT=<sha>,EXPECT_MODEL_DIGEST=<digest> nscc/run_pilot_batch_a.pbs`
+  (D-84: records carry the external task identity; reviewed commit and model digest required). Pipeline
+  validation only; not a GBT dataset.
+  Nothing collected or fitted.
+
 ## Exact recommended next step
 
 1. ~~Tag `baseline-v1` and push it.~~ **Done** — `baseline-v1` and `legacy-fixed-ladder` are both

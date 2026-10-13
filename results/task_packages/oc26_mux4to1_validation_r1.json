@@ -1,0 +1,253 @@
+{
+  "checks": {
+    "candidates": [
+      {
+        "exhaustive_distinguishing_share": 0.0,
+        "exhaustive_seconds": 0.659,
+        "expect": "correct",
+        "formal": "EQUIVALENT",
+        "formal_class": "equivalent",
+        "formal_reason": null,
+        "formal_seconds": 0.025,
+        "id": "P1",
+        "implied_miss_probability_pinned_random": 1.0,
+        "kind": "semantic_rewrite",
+        "ok": true,
+        "sampled_icarus_passed": true,
+        "sampled_mismatches": 0,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 512,
+        "sampled_seconds": 0.017
+      },
+      {
+        "exhaustive_distinguishing_share": 0.234375,
+        "exhaustive_seconds": 0.801,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.051,
+        "id": "W1",
+        "implied_miss_probability_pinned_random": 4.132818137957285e-60,
+        "kind": "select_swap",
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 130,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 512,
+        "sampled_seconds": 0.018
+      },
+      {
+        "exhaustive_distinguishing_share": 0.9375,
+        "exhaustive_seconds": 0.916,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.051,
+        "id": "W2",
+        "implied_miss_probability_pinned_random": 0.0,
+        "kind": "enable_inverted",
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 478,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 512,
+        "sampled_seconds": 0.018
+      },
+      {
+        "exhaustive_distinguishing_share": 0.1171875,
+        "exhaustive_seconds": 0.692,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.052,
+        "id": "W3",
+        "implied_miss_probability_pinned_random": 1.9260102932104123e-28,
+        "kind": "wrong_case_target",
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 69,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 512,
+        "sampled_seconds": 0.017
+      },
+      {
+        "exhaustive_distinguishing_share": 0.375,
+        "exhaustive_seconds": 0.761,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.056,
+        "id": "W4",
+        "implied_miss_probability_pinned_random": 3.094346047382578e-105,
+        "kind": "bit_order",
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 201,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 512,
+        "sampled_seconds": 0.018
+      },
+      {
+        "exhaustive_distinguishing_share": 0.4375,
+        "exhaustive_seconds": 0.763,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.05,
+        "id": "W5",
+        "implied_miss_probability_pinned_random": 1.1554035912766488e-128,
+        "kind": "partial_enable",
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 192,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 512,
+        "sampled_seconds": 0.017
+      }
+    ],
+    "gate_preflight": {
+      "class": "equivalent",
+      "ok": true,
+      "reason": null,
+      "result": "EQUIVALENT"
+    },
+    "integrity": {
+      "hashes_match": true,
+      "rebuild_identical": true
+    },
+    "reference_self": {
+      "icarus_passed": true,
+      "mismatches": 0,
+      "ok": true,
+      "samples": 512,
+      "x_ref_samples": 0
+    },
+    "scripted_gated_run": {
+      "decisions": [
+        "continue_fail",
+        "formal_reject",
+        "accept"
+      ],
+      "expectations": {
+        "decisions": true,
+        "diagnostic": true,
+        "disagreement_reported": true,
+        "features_state1": true,
+        "features_state2": true,
+        "labels": true,
+        "notice_on_reject_only": true,
+        "reject_not_progress": true,
+        "sim_pass_per_candidate": true,
+        "terminal": true
+      },
+      "features": [
+        {
+          "best_mismatch_fraction_so_far": 0.25390625,
+          "candidate_index": 1,
+          "candidate_lines": 11,
+          "compile_failures_so_far": 0,
+          "cumulative_tokens": 300,
+          "current_rung": 0,
+          "distinct_actions_so_far": 1,
+          "duplicate_generations_so_far": 0,
+          "formal_cex_output_bit_fraction": 0.25,
+          "formal_reject_last": 0,
+          "formal_rejects_so_far": 0,
+          "formal_unknown_last": 0,
+          "highest_rung_so_far": 0,
+          "last_compiled": 1,
+          "last_edit_fraction": null,
+          "last_step_tokens": 300,
+          "min_novelty": null,
+          "mismatch_fraction_change": null,
+          "no_improvement_streak": 0,
+          "remaining_budget": 19,
+          "sim_first_mismatch_index": 1,
+          "sim_mismatch_fraction": 0.25390625,
+          "sim_outputs_mismatching_fraction": 1.0,
+          "sim_pass_last": 0,
+          "sim_unknown": 0,
+          "truncated_generations_so_far": 0
+        },
+        {
+          "best_mismatch_fraction_so_far": 0.25390625,
+          "candidate_index": 2,
+          "candidate_lines": 11,
+          "compile_failures_so_far": 0,
+          "cumulative_tokens": 600,
+          "current_rung": 0,
+          "distinct_actions_so_far": 2,
+          "duplicate_generations_so_far": 0,
+          "formal_cex_output_bit_fraction": 0.25,
+          "formal_reject_last": 1,
+          "formal_rejects_so_far": 1,
+          "formal_unknown_last": 0,
+          "highest_rung_so_far": 0,
+          "last_compiled": 1,
+          "last_edit_fraction": 0.6805555555555556,
+          "last_step_tokens": 300,
+          "min_novelty": 0.6805555555555556,
+          "mismatch_fraction_change": null,
+          "no_improvement_streak": 1,
+          "remaining_budget": 18,
+          "sim_first_mismatch_index": null,
+          "sim_mismatch_fraction": null,
+          "sim_outputs_mismatching_fraction": 0.0,
+          "sim_pass_last": 1,
+          "sim_unknown": 0,
+          "truncated_generations_so_far": 0
+        }
+      ],
+      "formal_seconds": [
+        0.055,
+        0.054,
+        0.025
+      ],
+      "icarus_seconds": [
+        0.0172,
+        0.0174,
+        0.0169
+      ],
+      "labels": [
+        1,
+        1
+      ],
+      "ok": true,
+      "rare_input": "0000000000000000000",
+      "run_dir": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/task_validation/oc26_mux4to1_20261012T184929/scripted/run"
+    }
+  },
+  "package": {
+    "files": {
+      "oc26_mux4to1_gate.json": "4c628759caed3cd029900b3fae65e7bc48bf9f446b0a5545971d2e6f4bdd16d9",
+      "oc26_mux4to1_prompt.txt": "6620a350b7b531f887c6150f9d0963dc203c8ecda4e7dbc67f9b6ddcba2c7e5b",
+      "oc26_mux4to1_ref.sv": "327467d126a1266bbc18c202a0c9b5dc85b43a8187e126f4c5084ff27075f8ef",
+      "oc26_mux4to1_test.sv": "1ebf8110df84afc797bec26077bb38ca0299066c44fe7fec0c56de64eb72aacb"
+    },
+    "test": {
+      "input_bits": 19,
+      "mode": "uniform_random",
+      "seed": 1731749186,
+      "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+      "share_of_input_space": 0.0009765625,
+      "vectors": 512,
+      "vectors_sha256": "630dcb559103db5e7877ed455d8143f7f9908ee8258eae1d00067aa109be4c4b"
+    }
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "candidates_ok": "6/6",
+    "gate_preflight": true,
+    "integrity": true,
+    "reference_self": true,
+    "sampled_test_missed": [],
+    "scripted_gated_run": true
+  },
+  "task_id": "oc26_mux4to1",
+  "work_dir": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/task_validation/oc26_mux4to1_20261012T184929"
+}

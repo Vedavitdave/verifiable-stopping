@@ -1,0 +1,145 @@
+{
+  "schema": "checker_audit/v1",
+  "run_id": "audit-r1",
+  "started": "2026-10-12T09:31:51+00:00",
+  "git_commit": "1f586589bdd66c03bad10ee1c99bae3e6cfd79ac",
+  "git_tracked_changes": "M docs/corpus_design_plan.md\n M docs/current_state.md\n M docs/decision_log.md",
+  "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "tools": {
+    "yosys": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)",
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)"
+  },
+  "budgets": [
+    4,
+    16,
+    64,
+    256
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "exhaustive_limit_bits": 20,
+  "formal_timeouts_s": {
+    "solver": 60,
+    "wall": 120
+  },
+  "sim_timeouts_s": {
+    "compile": 60,
+    "sim": 120
+  },
+  "pairs": [
+    {
+      "pair_id": "mux4to1:positive_identical",
+      "source": "formal_poc_control",
+      "expected": "EQUIVALENT",
+      "expected_basis": "byte identity with the reference",
+      "candidate": {
+        "path": "external_sources/formal_poc/fixtures/OC-26_mux4to1/positive_identical_copy_mux4to1.v",
+        "sha256": "43130abcca24607a3a063bcb96cb1bfe21c2acffc3ac187afdb31a3d8e965af5"
+      },
+      "same_bytes_as": null
+    },
+    {
+      "pair_id": "mux4to1:positive_semantic",
+      "source": "formal_poc_control",
+      "expected": "EQUIVALENT",
+      "expected_basis": "exhaustive iverilog comparison (formal PoC pre-check)",
+      "candidate": {
+        "path": "external_sources/formal_poc/fixtures/OC-26_mux4to1/positive_semantic_rewrite_mux4to1.v",
+        "sha256": "20f148061d227a61e9f55f810c603bb1c81e37c8022eb25e86e1019ff993389a"
+      },
+      "same_bytes_as": null
+    },
+    {
+      "pair_id": "mux4to1:negative",
+      "source": "formal_poc_control",
+      "expected": "COUNTEREXAMPLE",
+      "expected_basis": "hand-derived distinguishing witness (formal PoC pre-check)",
+      "candidate": {
+        "path": "external_sources/formal_poc/fixtures/OC-26_mux4to1/negative_fixture_mux4to1.v",
+        "sha256": "4cd207cef6e278aae59cf92ce780bb93520d96ec791da4e474ba3929197b8969"
+      },
+      "same_bytes_as": null
+    },
+    {
+      "pair_id": "gray2bin:positive_identical",
+      "source": "formal_poc_control",
+      "expected": "EQUIVALENT",
+      "expected_basis": "byte identity with the reference",
+      "candidate": {
+        "path": "external_sources/formal_poc/fixtures/OC-22_gray2bin/positive_identical_copy_gray2bin.v",
+        "sha256": "81a28a217f587c82c0cb04c7a1dc34ca7e43ae6bb67101ad78f5761331055e09"
+      },
+      "same_bytes_as": null
+    },
+    {
+      "pair_id": "gray2bin:positive_semantic",
+      "source": "formal_poc_control",
+      "expected": "EQUIVALENT",
+      "expected_basis": "exhaustive iverilog comparison (formal PoC pre-check)",
+      "candidate": {
+        "path": "external_sources/formal_poc/fixtures/OC-22_gray2bin/positive_semantic_rewrite_gray2bin.v",
+        "sha256": "2eee63dbf6d7e7a348dc2adaa558a1e1d8caa59b8aabf0baaa6181327909c2c2"
+      },
+      "same_bytes_as": null
+    },
+    {
+      "pair_id": "gray2bin:negative",
+      "source": "formal_poc_control",
+      "expected": "COUNTEREXAMPLE",
+      "expected_basis": "hand-derived distinguishing witness (formal PoC pre-check)",
+      "candidate": {
+        "path": "external_sources/formal_poc/fixtures/OC-22_gray2bin/negative_fixture_gray2bin.v",
+        "sha256": "58939dc013e1fcc1a452bd845d55b5df43b765c11f75abc3c04c142332067e66"
+      },
+      "same_bytes_as": null
+    },
+    {
+      "pair_id": "mux4to1:OC26-mux4to1-CBP01",
+      "source": "accepted_mutant",
+      "expected": "COUNTEREXAMPLE",
+      "expected_basis": "earlier Yosys verdict with confirmed Icarus replay (mutation pilot)",
+      "candidate": {
+        "path": "external_sources/mutation_poc/candidates/OC26-mux4to1-CBP01.v",
+        "sha256": "4cd207cef6e278aae59cf92ce780bb93520d96ec791da4e474ba3929197b8969"
+      },
+      "same_bytes_as": "mux4to1:negative"
+    },
+    {
+      "pair_id": "mux4to1:OC26-mux4to1-CINV01",
+      "source": "accepted_mutant",
+      "expected": "COUNTEREXAMPLE",
+      "expected_basis": "earlier Yosys verdict with confirmed Icarus replay (mutation pilot)",
+      "candidate": {
+        "path": "external_sources/mutation_poc/candidates/OC26-mux4to1-CINV01.v",
+        "sha256": "c64f015da7ad4904b5cd82cd197e336b59819faaff0a6b8cc3533688d38e2d98"
+      },
+      "same_bytes_as": null
+    },
+    {
+      "pair_id": "gray2bin:OC22-gray2bin-OPSUB01",
+      "source": "accepted_mutant",
+      "expected": "COUNTEREXAMPLE",
+      "expected_basis": "earlier Yosys verdict with confirmed Icarus replay (mutation pilot)",
+      "candidate": {
+        "path": "external_sources/mutation_poc/candidates/OC22-gray2bin-OPSUB01.v",
+        "sha256": "58939dc013e1fcc1a452bd845d55b5df43b765c11f75abc3c04c142332067e66"
+      },
+      "same_bytes_as": "gray2bin:negative"
+    },
+    {
+      "pair_id": "gray2bin:OC22-gray2bin-OBO01",
+      "source": "accepted_mutant",
+      "expected": "COUNTEREXAMPLE",
+      "expected_basis": "earlier Yosys verdict with confirmed Icarus replay (mutation pilot)",
+      "candidate": {
+        "path": "external_sources/mutation_poc/candidates/OC22-gray2bin-OBO01.v",
+        "sha256": "a7aa26498ff7d6333e9121fc5d788f7b22f0a87d414712d419dc1102a2384ac4"
+      },
+      "same_bytes_as": null
+    }
+  ]
+}

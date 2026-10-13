@@ -1,0 +1,67 @@
+{
+  "schema": "description_review/v1",
+  "rule": "A review applies only to the exact prompt bytes (prompt_sha256). AI technical reviews may approve a task for a named pipeline-validation batch; they never count as independent human certification.",
+  "reviews": [
+    {
+      "task_id": "oc26_mux4to1",
+      "package_version": "v1",
+      "prompt_sha256": "6620a350b7b531f887c6150f9d0963dc203c8ecda4e7dbc67f9b6ddcba2c7e5b",
+      "kind": "ai_technical_review",
+      "reviewer": "Codex (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-13",
+      "scope": "v1 prompt against the source: ambiguity and agreement with the reference",
+      "finding": "behaviour unambiguous for binary inputs; matches the reference",
+      "verdict": "no verdict recorded for a batch",
+      "approved_for": []
+    },
+    {
+      "task_id": "oc26_mux4to1",
+      "package_version": "v2",
+      "prompt_sha256": "70b5bf71b16ecbc237a586ba35760f1fd1c39b4051ca2265579a14109a761033",
+      "kind": "ai_technical_review",
+      "reviewer": "Codex (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-13",
+      "scope": "v2 prompt against its reference: interface, completeness for binary inputs, agreement with the reference",
+      "finding": "approved for this pilot (user-reported outcome of the Codex review)",
+      "verdict": "approved",
+      "approved_for": [
+        "pilot_batch_a"
+      ],
+      "status_note": "AI technical review at the user's request; NOT independent human certification"
+    },
+    {
+      "task_id": "oc22_gray2bin",
+      "package_version": "v2",
+      "prompt_sha256": "97771f3b943fed287566f844a4d87c04c31b711571ac5395c9b9c54041f8a2f1",
+      "kind": "ai_technical_review",
+      "reviewer": "Codex (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-13",
+      "scope": "v2 prompt against its reference: interface, completeness for binary inputs, agreement with the reference",
+      "finding": "approved for this pilot (user-reported outcome of the Codex review)",
+      "verdict": "approved",
+      "approved_for": [
+        "pilot_batch_a"
+      ],
+      "status_note": "AI technical review at the user's request; NOT independent human certification"
+    },
+    {
+      "task_id": "oc02_bitscan",
+      "package_version": "v2",
+      "prompt_sha256": "b8f11efa4ffab4bea78d6e69195518d728356b53ca4134e1ad40b0cac580c5d2",
+      "kind": "ai_technical_review",
+      "reviewer": "Codex (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-13",
+      "scope": "v2 prompt against its reference: interface, completeness for binary inputs, agreement with the reference",
+      "finding": "approved for this pilot (user-reported outcome of the Codex review)",
+      "verdict": "approved",
+      "approved_for": [
+        "pilot_batch_a"
+      ],
+      "status_note": "AI technical review at the user's request; NOT independent human certification"
+    }
+  ]
+}

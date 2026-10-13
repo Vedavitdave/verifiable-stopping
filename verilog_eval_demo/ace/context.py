@@ -78,6 +78,11 @@ class ContextDelta:
         return dataclasses.asdict(self)
 
 
+# Value of verify_result["formal_gate"] for an Icarus pass rejected by the formal gate
+# (formal_gate.FORMAL_REJECT); only gated runs ever set the key.
+FORMAL_REJECT_GATE = "formal_reject"
+
+
 def failure_signature(verify_result: Optional[dict]) -> str:
     """A compact, comparable description of HOW this candidate failed.
 
@@ -88,6 +93,9 @@ def failure_signature(verify_result: Optional[dict]) -> str:
     """
     if verify_result is None:
         return "none"
+    # Formal-gated pilot only: an Icarus pass that Yosys rejected has its own signature.
+    if verify_result.get("formal_gate") == FORMAL_REJECT_GATE:
+        return "formal_reject"
     if verify_result.get("passed"):
         return "pass"
 
@@ -252,6 +260,16 @@ class AgentContext:
         self.improvement_from_best = cmp_best.name
 
         improved = cmp_best is Comparison.BETTER or self.best_metric is None
+        # Formal-gated pilot only: an Icarus pass that Yosys rejected is NOT progress.
+        # Zero sampled mismatches says nothing reliable about formal correctness, so it
+        # never becomes the best candidate, never resets the streak and never confirms
+        # a pending hypothesis. Inert in ungated runs (the key is absent).
+        formal_reject = verify_result.get("formal_gate") == FORMAL_REJECT_GATE
+        if formal_reject:
+            improved = False
+            cmp_prev = Comparison.INCOMPARABLE
+            self.improvement_from_previous = "FORMAL_REJECT"
+            self.improvement_from_best = "FORMAL_REJECT"
         if improved:
             self.best_metric = better_of(self.best_metric, metric)
             if self.best_metric is metric:
@@ -261,7 +279,8 @@ class AgentContext:
         else:
             # INCOMPARABLE and EQUAL both count as no measurable improvement.
             self.no_improvement_streak += 1
-            d.note(f"no measurable improvement vs best ({cmp_best.name}), "
+            d.note(f"no measurable improvement vs best "
+                   f"({'FORMAL_REJECT' if formal_reject else cmp_best.name}), "
                    f"streak {self.no_improvement_streak}")
 
         # -- failure signature ---------------------------------------------------

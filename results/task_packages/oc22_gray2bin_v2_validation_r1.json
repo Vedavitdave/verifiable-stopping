@@ -1,0 +1,202 @@
+{
+  "checks": {
+    "candidates": [
+      {
+        "exhaustive_distinguishing_share": 0.0,
+        "exhaustive_seconds": 0.015,
+        "expect": "correct",
+        "formal": "EQUIVALENT",
+        "formal_class": "equivalent",
+        "formal_reason": null,
+        "formal_seconds": 0.026,
+        "id": "P1",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "semantic_rewrite",
+        "ok": true,
+        "sampled_icarus_passed": true,
+        "sampled_mismatches": 0,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 16,
+        "sampled_seconds": 0.015
+      },
+      {
+        "exhaustive_distinguishing_share": 0.75,
+        "exhaustive_seconds": 0.013,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.052,
+        "id": "W1",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "wrong_direction_conversion",
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 12,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 16,
+        "sampled_seconds": 0.014
+      },
+      {
+        "exhaustive_distinguishing_share": 0.9375,
+        "exhaustive_seconds": 0.014,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.052,
+        "id": "W2",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "parity_from_wrong_end",
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 15,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 16,
+        "sampled_seconds": 0.013
+      },
+      {
+        "exhaustive_distinguishing_share": 0.875,
+        "exhaustive_seconds": 0.019,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.05,
+        "id": "W3",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "identity",
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 14,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 16,
+        "sampled_seconds": 0.013
+      },
+      {
+        "exhaustive_distinguishing_share": 0.5,
+        "exhaustive_seconds": 0.018,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.05,
+        "id": "W4",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "dropped_term",
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 8,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 16,
+        "sampled_seconds": 0.014
+      }
+    ],
+    "gate_preflight": {
+      "class": "equivalent",
+      "ok": true,
+      "reason": null,
+      "result": "EQUIVALENT"
+    },
+    "integrity": {
+      "hashes_match": true,
+      "rebuild_identical": true
+    },
+    "reference_self": {
+      "icarus_passed": true,
+      "mismatches": 0,
+      "ok": true,
+      "samples": 16,
+      "x_ref_samples": 0
+    },
+    "scripted_gated_run": {
+      "decisions": [
+        "continue_fail",
+        "accept"
+      ],
+      "expectations": {
+        "decisions": true,
+        "diagnostic": true,
+        "features_state1": true,
+        "labels": true,
+        "no_disagreement": true,
+        "no_notice": true,
+        "sim_pass_per_candidate": true,
+        "terminal": true
+      },
+      "features": [
+        {
+          "best_mismatch_fraction_so_far": 0.75,
+          "candidate_index": 1,
+          "candidate_lines": 3,
+          "compile_failures_so_far": 0,
+          "cumulative_tokens": 300,
+          "current_rung": 0,
+          "distinct_actions_so_far": 1,
+          "duplicate_generations_so_far": 0,
+          "formal_cex_output_bit_fraction": 0.25,
+          "formal_reject_last": 0,
+          "formal_rejects_so_far": 0,
+          "formal_unknown_last": 0,
+          "highest_rung_so_far": 0,
+          "last_compiled": 1,
+          "last_edit_fraction": null,
+          "last_step_tokens": 300,
+          "min_novelty": null,
+          "mismatch_fraction_change": null,
+          "no_improvement_streak": 0,
+          "remaining_budget": 19,
+          "sim_first_mismatch_index": 4,
+          "sim_mismatch_fraction": 0.75,
+          "sim_outputs_mismatching_fraction": 1.0,
+          "sim_pass_last": 0,
+          "sim_unknown": 0,
+          "truncated_generations_so_far": 0
+        }
+      ],
+      "formal_reject_step": "not possible: the pinned test covers every input",
+      "formal_seconds": [
+        0.051,
+        0.026
+      ],
+      "icarus_seconds": [
+        0.0143,
+        0.0146
+      ],
+      "labels": [
+        1
+      ],
+      "ok": true,
+      "rare_input": null,
+      "run_dir": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/task_validation/oc22_gray2bin_20261013T154234/scripted/run"
+    }
+  },
+  "package": {
+    "files": {
+      "oc22_gray2bin_gate.json": "4c628759caed3cd029900b3fae65e7bc48bf9f446b0a5545971d2e6f4bdd16d9",
+      "oc22_gray2bin_prompt.txt": "97771f3b943fed287566f844a4d87c04c31b711571ac5395c9b9c54041f8a2f1",
+      "oc22_gray2bin_ref.sv": "8670af20e1074f6467e63c1ebe552021d69713040b51cb3d632eb0a829f70e8d",
+      "oc22_gray2bin_test.sv": "ce794aeb147b43b5e90bfb25e35b64127179dc858104422ffbe7769584f682dd"
+    },
+    "test": {
+      "input_bits": 4,
+      "mode": "every_input",
+      "seed": 2529133350,
+      "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+      "share_of_input_space": 1.0,
+      "vectors": 16,
+      "vectors_sha256": "c9e33bc2186d0ffa09e3cb6fcbe20a3a21eb8d56d88d7a6eef6570bf29959b69"
+    }
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "candidates_ok": "5/5",
+    "gate_preflight": true,
+    "integrity": true,
+    "reference_self": true,
+    "sampled_test_missed": [],
+    "scripted_gated_run": true
+  },
+  "task_id": "oc22_gray2bin",
+  "work_dir": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/task_validation/oc22_gray2bin_20261013T154234"
+}
