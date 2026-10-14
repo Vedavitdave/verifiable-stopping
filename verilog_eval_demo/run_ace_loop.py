@@ -330,20 +330,38 @@ def run_problem(
             })
 
             # ----------------------------------------------------------- VERIFIER
+            # formal_gate/v2 only: the restricted-language pilot contract is checked first.
+            # A positively identified violation is NOT simulated or proved, and the candidate
+            # is never rewritten; without a language contract this list is always empty.
+            violations = success_gate.language_violations(code) if success_gate is not None else []
             sim_path = cand_dir / f"iter_{iteration:03d}_sim"
-            try:
-                verify = compile_and_simulate(cand_path, test_path, ref_path, sim_path)
-            except Exception as exc:
-                record["error"] = f"verifier_failed: {exc}"
-                record["traceback"] = traceback.format_exc(limit=4)
-                traj.write(json.dumps(record) + "\n"); traj.flush()
-                termination_reason = "verifier_failed"
-                break
+            if violations:
+                verify = {"compile_ok": False, "compile_output": "", "compile_latency_s": 0.0,
+                          "sim_ran": False, "sim_timed_out": False, "sim_output": "",
+                          "sim_latency_s": 0.0, "passed": False, "mismatches": None,
+                          "mismatch_total": None}
+            else:
+                try:
+                    verify = compile_and_simulate(cand_path, test_path, ref_path, sim_path)
+                except Exception as exc:
+                    record["error"] = f"verifier_failed: {exc}"
+                    record["traceback"] = traceback.format_exc(limit=4)
+                    traj.write(json.dumps(record) + "\n"); traj.flush()
+                    termination_reason = "verifier_failed"
+                    break
 
             bounded, raw_chars, bounded_chars = _bounded_verifier_output(verify)
             metric = metric_from_verify(verify)
-            loop_verify, gate = verify, None
-            if success_gate is not None:
+            loop_verify, gate, language = verify, None, None
+            if success_gate is not None and violations:
+                formal_result, icarus_metric = None, None
+                gate = FG.language_outcome(verify, violations)
+                loop_verify = gate.verify_for_loop
+                gate_decisions[gate.decision] = gate_decisions.get(gate.decision, 0) + 1
+                language = FG.language_record(violations)
+                bounded = language["notice_text"]           # factual compatibility feedback
+                bounded_chars = len(bounded)
+            elif success_gate is not None:
                 formal_result = (success_gate.check(cand_path, cand_dir / f"iter_{iteration:03d}_formal")
                                  if verify["compile_ok"] else None)
                 gate = FG.adjudicate(verify, formal_result)
@@ -373,7 +391,9 @@ def run_problem(
             })
             if gate is not None:
                 record["sim_pass"] = bool(verify["passed"])
-                record["formal_gate"] = FG.iteration_record(gate, verify, formal_result, icarus_metric)
+                record["formal_gate"] = FG.iteration_record(gate, verify, formal_result, icarus_metric,
+                                                            contract=success_gate.contract,
+                                                            language=language)
 
             delta_eval = coord.observe_evaluation(
                 action=decision.action, candidate=code, candidate_path=str(cand_path),
@@ -405,10 +425,15 @@ def run_problem(
         gate_terminal = {}
         if success_gate is not None:
             gate_terminal = {"formal_gate": {
-                "contract": FG.GATE_CONTRACT_VERSION, "decisions": gate_decisions,
+                "contract": success_gate.contract, "decisions": gate_decisions,
                 "halt_reason": gate_halt,
                 "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
                 "notice_policy": FG.NOTICE_POLICY_VERSION, "notice_sha256": FG.NOTICE_SHA256}}
+            if success_gate.contract == FG.GATE_CONTRACT_V2:
+                gate_terminal["formal_gate"].update({
+                    "language_contract": success_gate.spec.language_contract,
+                    "language_notice_policy": FG.LC.NOTICE_POLICY_VERSION,
+                    "language_notice_sha256": FG.LC.NOTICE_SHA256})
         # A terminal record, so trajectory.jsonl alone says why the run ended.
         # Iteration records carry termination_reason=None by construction: at the
         # moment one is written the Coordinator decided to ACT, not to stop. Without
@@ -519,13 +544,31 @@ def main(argv=None) -> int:
     if args.problems_dir is not None:
         cfg["problems_dir"] = str(args.problems_dir)
     if args.success_gate == "formal":
+        # One gate contract per run: every task's gate settings must agree on the language
+        # contract (none -> formal_gate/v1, rtl_language/v1 -> formal_gate/v2).
+        langs = set()
+        for pid in ids:
+            _, _, ref = problem_paths(pid, args.problems_dir)
+            try:
+                langs.add(FG.TaskGateSpec.load(ref.parent / f"{pid}_gate.json", ref).language_contract)
+            except Exception as exc:
+                print(f"refusing: cannot read gate settings for {pid}: {exc}", file=sys.stderr)
+                return 2
+        if len(langs) != 1:
+            print(f"refusing: tasks disagree on the language contract: {sorted(map(str, langs))}",
+                  file=sys.stderr)
+            return 2
+        lang = langs.pop()
         cfg["success_gate"] = {
-            "contract": FG.GATE_CONTRACT_VERSION,
+            "contract": FG.GATE_CONTRACT_V2 if lang else FG.GATE_CONTRACT_VERSION,
             "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
             "formal_runs_on": "every compiled candidate",
             "notice_policy": FG.NOTICE_POLICY_VERSION, "notice_text": FG.NOTICE_TEXT,
             "notice_sha256": FG.NOTICE_SHA256,
             "per_task_settings": "<problem>/gate_config.json"}
+        if lang:
+            cfg["success_gate"]["language_contract"] = FG.LC.describe()
+            cfg["success_gate"]["language_notice_template"] = FG.LC.NOTICE_TEMPLATE
 
     print(f"ACE harness | run {run_id} | {len(ids)} problem(s)")
     print(json.dumps(cfg, indent=2))

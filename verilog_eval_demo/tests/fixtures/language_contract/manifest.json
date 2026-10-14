@@ -1,0 +1,135 @@
+{
+  "files": {
+    "bitscan_break_reconstructed.v": {
+      "role": "reconstructed_break_candidate",
+      "sha256": "be773349a9e548312ae0145920af862104d680e3b81706036973ba782739f9bb"
+    },
+    "bitscan_nobreak_control.v": {
+      "role": "control",
+      "sha256": "7edb9118c289e0d82356b7e45b7b27e3862ab3a783cc22b832822414342db969"
+    },
+    "pilot_a_r1/seed0_iter004_break.v": {
+      "copied": "byte-for-byte with cp; never edited",
+      "occurrences": [
+        {
+          "iteration": 4,
+          "run": "seed_0/oc02_bitscan"
+        }
+      ],
+      "recorded_candidate_hash": "82de17142fbda87b9596723ca69a133b461a65e1064350ceecaa6a165617188e",
+      "recorded_gate_decision": "halt_unresolved",
+      "recorded_icarus_pinned_pass": true,
+      "recorded_yosys_error": "Can't resolve task name `\\break'",
+      "role": "pilot_break_candidate",
+      "sha256": "82de17142fbda87b9596723ca69a133b461a65e1064350ceecaa6a165617188e",
+      "source": "results/ace/pilot_batch_a/pilot-a-r1/seed_0/oc02_bitscan/candidates/iter_004.v"
+    },
+    "pilot_a_r1/seed1_iter002_break.v": {
+      "copied": "byte-for-byte with cp; never edited",
+      "occurrences": [
+        {
+          "iteration": 2,
+          "run": "seed_1/oc02_bitscan"
+        }
+      ],
+      "recorded_candidate_hash": "daad4e112e8dbef8d951e0185896e6a54f1b067d89d5fca8a1647733e7b56124",
+      "recorded_gate_decision": "halt_unresolved",
+      "recorded_icarus_pinned_pass": true,
+      "recorded_yosys_error": "Can't resolve task name `\\break'",
+      "role": "pilot_break_candidate",
+      "sha256": "daad4e112e8dbef8d951e0185896e6a54f1b067d89d5fca8a1647733e7b56124",
+      "source": "results/ace/pilot_batch_a/pilot-a-r1/seed_1/oc02_bitscan/candidates/iter_002.v"
+    },
+    "pilot_a_r1/seed2_iter002_break.v": {
+      "copied": "byte-for-byte with cp; never edited",
+      "occurrences": [
+        {
+          "iteration": 2,
+          "run": "seed_2/oc02_bitscan"
+        }
+      ],
+      "recorded_candidate_hash": "8ebe2c7f24f40a826fdc5b7c89e014fc9818c8fb217374d9374a921aba31577c",
+      "recorded_gate_decision": "halt_unresolved",
+      "recorded_icarus_pinned_pass": true,
+      "recorded_yosys_error": "Can't resolve task name `\\break'",
+      "role": "pilot_break_candidate",
+      "sha256": "8ebe2c7f24f40a826fdc5b7c89e014fc9818c8fb217374d9374a921aba31577c",
+      "source": "results/ace/pilot_batch_a/pilot-a-r1/seed_2/oc02_bitscan/candidates/iter_002.v"
+    },
+    "pilot_a_r1/seeds012_iter001_clog2.v": {
+      "copied": "byte-for-byte with cp; never edited",
+      "occurrences": [
+        {
+          "iteration": 1,
+          "run": "seed_0/oc02_bitscan"
+        },
+        {
+          "iteration": 1,
+          "run": "seed_1/oc02_bitscan"
+        },
+        {
+          "iteration": 1,
+          "run": "seed_2/oc02_bitscan"
+        }
+      ],
+      "recorded_candidate_hash": "974b1a83747128ef56f86673c888fe5be4b71de426220bf56504eb87b7e4d12b",
+      "recorded_gate_decision": "continue_fail",
+      "recorded_icarus_pinned_pass": false,
+      "recorded_yosys_error": "Failed to evaluate system function `\\$clog2' with non-constant value",
+      "role": "pilot_clog2_candidate",
+      "sha256": "974b1a83747128ef56f86673c888fe5be4b71de426220bf56504eb87b7e4d12b",
+      "source": "results/ace/pilot_batch_a/pilot-a-r1/seed_{0,1,2}/oc02_bitscan/candidates/iter_001.v"
+    },
+    "probe/always_comb_logic.v": {
+      "role": "construct_probe",
+      "sha256": "cffc6b4f992877981e8c850e12717bfc2c2385e919af8e2ffc15e73662949c17"
+    },
+    "probe/break.v": {
+      "role": "construct_probe",
+      "sha256": "853e4736f831941462566de45b6b0f7e14055d10316e1bc8fc54810916cb5fc7"
+    },
+    "probe/casez.v": {
+      "role": "construct_probe",
+      "sha256": "3de4d791705055acc2410954d4733631501a7136989f73d477a482f20fab1434"
+    },
+    "probe/continue.v": {
+      "role": "construct_probe",
+      "sha256": "e68c2aecc330900bcb8c38d628f95c80731890d79be69a92272425fa0fbf23ea"
+    },
+    "probe/function_plain.v": {
+      "role": "construct_probe",
+      "sha256": "4d30a10a80139ee6d0b1ffbe89ba2c0d000730f5c08bc749f895fb5d357cf026"
+    },
+    "probe/function_return.v": {
+      "role": "construct_probe",
+      "sha256": "658996b3843837c8dc4bcd57f6ab6d275d85ced72eff6e6cff5161e3ee239d76"
+    },
+    "probe/generate_for.v": {
+      "role": "construct_probe",
+      "sha256": "89c0f1a1e64c254c31aa9b6a6d05d673dfbe01536e4f742336900039a9eb6cbb"
+    },
+    "probe/initial_block.v": {
+      "role": "construct_probe",
+      "sha256": "467319faacab0d7ecd79b325673ba2f6928ae0df284b0bf2eeff0bc7e5398c56"
+    },
+    "probe/int_loop_increment.v": {
+      "role": "construct_probe",
+      "sha256": "f7e231faedc46e2c797700823869e4a24dbb2811c43f84d419693ecfb64b398d"
+    },
+    "probe/system_task.v": {
+      "role": "construct_probe",
+      "sha256": "9abbe0c21fd12c0c57a878edd289dc9935a50e8c4b06efa66732d487bdeea092"
+    },
+    "probe/unique_case.v": {
+      "role": "construct_probe",
+      "sha256": "90e1e21374fc9178532e0b8d79bba75072c8c2c8f2006dc9a2ddfe2bae613d95"
+    },
+    "probe/while_loop.v": {
+      "role": "construct_probe",
+      "sha256": "80caf52d241bbb035d96b175617f3d10079ff81e570e22889519ad4568a9fee7"
+    }
+  },
+  "origin": "reconstructed and probe fixtures written 2026-10-14 for D-86 (not pilot candidates); pilot_a_r1/ holds real pilot candidates",
+  "pilot_candidates": "pilot_a_r1/: real pilot-a-r1 bitscan candidates, copied byte-for-byte, sha256 equal to the candidate_hash recorded in the trajectories",
+  "schema": "language_contract_fixtures/v1"
+}

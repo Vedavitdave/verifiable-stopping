@@ -1,0 +1,41 @@
+=== language probe nscc_r1: 2026-10-14T11:06:55+08:00 on asp2a-login-ntu02 in /home/users/ntu/dave0015/language-probe-r1 ===
+verilog_eval_demo/language_probe.py: OK
+nscc/run_language_probe.sh: OK
+verilog_eval_demo/tests/fixtures/language_contract/manifest.json: OK
+verilog_eval_demo/tests/fixtures/language_contract/probe/always_comb_logic.v: OK
+verilog_eval_demo/tests/fixtures/language_contract/probe/break.v: OK
+verilog_eval_demo/tests/fixtures/language_contract/probe/casez.v: OK
+verilog_eval_demo/tests/fixtures/language_contract/probe/continue.v: OK
+verilog_eval_demo/tests/fixtures/language_contract/probe/function_plain.v: OK
+verilog_eval_demo/tests/fixtures/language_contract/probe/function_return.v: OK
+verilog_eval_demo/tests/fixtures/language_contract/probe/generate_for.v: OK
+verilog_eval_demo/tests/fixtures/language_contract/probe/initial_block.v: OK
+verilog_eval_demo/tests/fixtures/language_contract/probe/int_loop_increment.v: OK
+verilog_eval_demo/tests/fixtures/language_contract/probe/system_task.v: OK
+verilog_eval_demo/tests/fixtures/language_contract/probe/unique_case.v: OK
+verilog_eval_demo/tests/fixtures/language_contract/probe/while_loop.v: OK
+conda env: vlsi
+python3: /home/users/ntu/dave0015/.conda/envs/vlsi/bin/python3
+iverilog: /home/users/ntu/dave0015/.conda/envs/vlsi/bin/iverilog
+vvp: /home/users/ntu/dave0015/.conda/envs/vlsi/bin/vvp
+yosys: /home/users/ntu/dave0015/.conda/envs/ureca-yosys-069/bin/yosys
+Python 3.11.15
+Icarus Verilog version 13.0 (stable) (v13_0)
+Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]
+=== probe ===
+asp2a-login-ntu02 | Icarus Verilog version 13.0 (stable) (v13_0) | Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]
+always_comb_logic      both         
+break                  icarus_only  /home/users/ntu/dave0015/language-probe-r1/verilog_eval_demo/tests/fixtures/language_contract/probe/break.v:5: ERROR: Can't resolve task name `\break'.
+casez                  both         
+continue               icarus_only  /home/users/ntu/dave0015/language-probe-r1/verilog_eval_demo/tests/fixtures/language_contract/probe/continue.v:5: ERROR: Can't resolve task name `\continue'.
+function_plain         both         
+function_return        icarus_only  /home/users/ntu/dave0015/language-probe-r1/verilog_eval_demo/tests/fixtures/language_contract/probe/function_return.v:7: ERROR: syntax error, unexpected TOK_ID
+generate_for           both         
+initial_block          both         
+int_loop_increment     both         
+system_task            both         
+unique_case            both         
+while_loop             icarus_only  /home/users/ntu/dave0015/language-probe-r1/verilog_eval_demo/tests/fixtures/language_contract/probe/while_loop.v:5: ERROR: While loops are only allowed in constant functions!
+report: results/language_contract/probe_nscc_r1.json  sha256 04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76
+=== done: 2026-10-14T11:07:22+08:00 ===
+04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76  results/language_contract/probe_nscc_r1.json

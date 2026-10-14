@@ -81,6 +81,8 @@ class ContextDelta:
 # Value of verify_result["formal_gate"] for an Icarus pass rejected by the formal gate
 # (formal_gate.FORMAL_REJECT); only gated runs ever set the key.
 FORMAL_REJECT_GATE = "formal_reject"
+# formal_gate/v2 only: a candidate with constructs the pilot's language contract prohibits.
+LANGUAGE_REJECT_GATE = "language_reject"
 
 
 def failure_signature(verify_result: Optional[dict]) -> str:
@@ -96,6 +98,8 @@ def failure_signature(verify_result: Optional[dict]) -> str:
     # Formal-gated pilot only: an Icarus pass that Yosys rejected has its own signature.
     if verify_result.get("formal_gate") == FORMAL_REJECT_GATE:
         return "formal_reject"
+    if verify_result.get("formal_gate") == LANGUAGE_REJECT_GATE:
+        return "language_reject"
     if verify_result.get("passed"):
         return "pass"
 
@@ -265,11 +269,14 @@ class AgentContext:
         # never becomes the best candidate, never resets the streak and never confirms
         # a pending hypothesis. Inert in ungated runs (the key is absent).
         formal_reject = verify_result.get("formal_gate") == FORMAL_REJECT_GATE
-        if formal_reject:
+        language_reject = verify_result.get("formal_gate") == LANGUAGE_REJECT_GATE
+        if formal_reject or language_reject:
+            # Neither is progress: never best, streak +1, no hypothesis confirmed.
+            label = "FORMAL_REJECT" if formal_reject else "LANGUAGE_REJECT"
             improved = False
             cmp_prev = Comparison.INCOMPARABLE
-            self.improvement_from_previous = "FORMAL_REJECT"
-            self.improvement_from_best = "FORMAL_REJECT"
+            self.improvement_from_previous = label
+            self.improvement_from_best = label
         if improved:
             self.best_metric = better_of(self.best_metric, metric)
             if self.best_metric is metric:
@@ -280,7 +287,7 @@ class AgentContext:
             # INCOMPARABLE and EQUAL both count as no measurable improvement.
             self.no_improvement_streak += 1
             d.note(f"no measurable improvement vs best "
-                   f"({'FORMAL_REJECT' if formal_reject else cmp_best.name}), "
+                   f"({self.improvement_from_best if (formal_reject or language_reject) else cmp_best.name}), "
                    f"streak {self.no_improvement_streak}")
 
         # -- failure signature ---------------------------------------------------

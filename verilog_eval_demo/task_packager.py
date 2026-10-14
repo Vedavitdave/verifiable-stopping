@@ -31,7 +31,8 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import diff_sim as DS                                    # noqa: E402
-from ace.schema import GATE_CONTRACT_VERSION             # noqa: E402
+from ace.schema import GATE_CONTRACT_V2, GATE_CONTRACT_VERSION   # noqa: E402
+import language_contract as LC                           # noqa: E402
 from verilog_pipeline import extract_interface           # noqa: E402
 
 ROOT = HERE.parent
@@ -58,6 +59,31 @@ PROMPT_HEAD = ("I would like you to implement a module named TopModule with the 
                "specified. Multi-bit ports are declared with zero-based ranges [N-1:0].\n"
                "Do not declare parameters. Every input is a binary value (0 or 1, never\n"
                "X or Z); the behaviour below is specified only for such inputs.\n\n")
+
+# Package versions. v2 (default) is what pilot_batch_a ran and stays byte-identical; v3 adds
+# the restricted-language pilot contract (rtl_language/v1): one prompt paragraph, a
+# `language_contract` gate setting (-> formal_gate/v2) and the contract in the manifest.
+SUCCESS_CONTRACT_V3 = dict(SUCCESS_CONTRACT, gate_contract=GATE_CONTRACT_V2,
+                           language_contract=LC.CONTRACT_VERSION,
+                           language_rule=("a candidate with a construct the pilot language contract "
+                                          "prohibits is not simulated or proved; it consumes an "
+                                          "attempt and is never success or progress"))
+VERSIONS = {
+    "v2": {"packager": "task_packager/v2", "prompt_head": PROMPT_HEAD, "language_contract": None,
+           "success_contract": SUCCESS_CONTRACT},
+    "v3": {"packager": "task_packager/v3", "prompt_head": PROMPT_HEAD + LC.PROMPT_RESTRICTION + "\n",
+           "language_contract": LC.CONTRACT_VERSION, "success_contract": SUCCESS_CONTRACT_V3},
+}
+
+
+def package_root(version: str = PACKAGE_VERSION) -> pathlib.Path:
+    return ROOT / "external_sources" / "task_packages" / version
+
+
+def _v(version: str) -> dict:
+    if version not in VERSIONS:
+        raise PackageError(f"unknown package version {version!r}")
+    return VERSIONS[version]
 
 
 class PackageError(RuntimeError):
@@ -113,42 +139,45 @@ def _ports_decl(iface: DS.Interface) -> str:
     return ", ".join(out)
 
 
-def build_prompt(spec: dict) -> str:
+def build_prompt(spec: dict, version: str = PACKAGE_VERSION) -> str:
     lines = []
     for p in interface_of(spec).ports:
         width = f" ({p.width} bits)" if p.width > 1 else ""
         lines.append(f" - {p.direction:<6} {p.name}{width}")
     body = "\n".join(lines)
-    return PROMPT_HEAD + body + "\n\n" + spec["description"].strip() + "\n"
+    return _v(version)["prompt_head"] + body + "\n\n" + spec["description"].strip() + "\n"
 
 
-def build_reference(spec: dict, source_text: str) -> str:
+def build_reference(spec: dict, source_text: str, version: str = PACKAGE_VERSION) -> str:
     ref = spec["reference"]
     core = DS.rename_top(source_text, ref["top"], ref["core_module_name"])
     iface = interface_of(spec)
     params = ref.get("parameters") or {}
     pov = (" #(" + ", ".join(f".{k}({v})" for k, v in sorted(params.items())) + ")") if params else ""
     conns = ", ".join(f".{p.name}({p.name})" for p in iface.ports)
-    wrapper = (f"\n// ---- task package {PACKAGER_VERSION}: zero-based wrapper around the unmodified source above\n"
+    wrapper = (f"\n// ---- task package {_v(version)['packager']}: zero-based wrapper around the unmodified source above\n"
                f"module RefModule({_ports_decl(iface)});\n"
                f"  {ref['core_module_name']}{pov} core ({conns});\n"
                "endmodule\n")
     return core.rstrip("\n") + "\n" + wrapper
 
 
-def build_test(spec: dict, vectors: list) -> str:
+def build_test(spec: dict, vectors: list, version: str = PACKAGE_VERSION) -> str:
     iface = interface_of(spec)
-    head = (f"// task package {PACKAGER_VERSION}: {spec['task_id']}, {len(vectors)} vectors, "
+    head = (f"// task package {_v(version)['packager']}: {spec['task_id']}, {len(vectors)} vectors, "
             f"seed {test_seed(spec['task_id'])}, vectors sha256 {DS.vectors_sha256(vectors)}\n")
     return head + DS.build_testbench(iface, "RefModule", "TopModule", len(vectors),
                                      module_name="tb", vectors=vectors)
 
 
-def build_gate(spec: dict) -> dict:
+def build_gate(spec: dict, version: str = PACKAGE_VERSION) -> dict:
     g = spec["gate"]
-    return {"reference_top": "RefModule", "candidate_top": "TopModule",
-            "expected_parameters": g.get("expected_parameters", {}),
-            "solver_timeout_s": g.get("solver_timeout_s", 60), "wall_timeout_s": g.get("wall_timeout_s", 120)}
+    out = {"reference_top": "RefModule", "candidate_top": "TopModule",
+           "expected_parameters": g.get("expected_parameters", {}),
+           "solver_timeout_s": g.get("solver_timeout_s", 60), "wall_timeout_s": g.get("wall_timeout_s", 120)}
+    if _v(version)["language_contract"]:
+        out["language_contract"] = _v(version)["language_contract"]
+    return out
 
 
 # ---------------------------------------------------------------- description audit (automated part)
@@ -173,8 +202,9 @@ def audit_description(spec: dict, source_text: str) -> dict:
 
 # ---------------------------------------------------------------- build
 
-def build(spec_path, out_dir=None, root=ROOT) -> dict:
+def build(spec_path, out_dir=None, root=ROOT, version: str = PACKAGE_VERSION) -> dict:
     """Write the package; return its manifest. Deterministic and immutable."""
+    V = _v(version)
     spec = load_spec(spec_path)
     tid = spec["task_id"]
     prov = spec["provenance"]
@@ -189,15 +219,15 @@ def build(spec_path, out_dir=None, root=ROOT) -> dict:
         raise PackageError(f"description audit failed: {audit}")
     vectors, mode, seed = test_vectors(spec)
     files = {
-        f"{tid}_prompt.txt": build_prompt(spec),
-        f"{tid}_ref.sv": build_reference(spec, source_text),
-        f"{tid}_test.sv": build_test(spec, vectors),
-        f"{tid}_gate.json": json.dumps(build_gate(spec), indent=2, sort_keys=True) + "\n",
+        f"{tid}_prompt.txt": build_prompt(spec, version),
+        f"{tid}_ref.sv": build_reference(spec, source_text, version),
+        f"{tid}_test.sv": build_test(spec, vectors, version),
+        f"{tid}_gate.json": json.dumps(build_gate(spec, version), indent=2, sort_keys=True) + "\n",
     }
     if extract_interface(files[f"{tid}_prompt.txt"]) is None:
         raise PackageError("the harness cannot extract the interface from the prompt")
     manifest = {
-        "schema": PACKAGE_SCHEMA, "packager": PACKAGER_VERSION, "package_version": PACKAGE_VERSION,
+        "schema": PACKAGE_SCHEMA, "packager": V["packager"], "package_version": version,
         "task_id": tid, "problem_id": tid,
         "spec": {"file": pathlib.Path(spec_path).name, "sha256": sha256_file(spec_path)},
         "provenance": prov,
@@ -207,15 +237,17 @@ def build(spec_path, out_dir=None, root=ROOT) -> dict:
                  "seed_rule": spec["test"].get("seed_rule"), "vectors_sha256": DS.vectors_sha256(vectors),
                  "input_bits": interface_of(spec).input_bits,
                  "share_of_input_space": len(set(vectors)) / (1 << interface_of(spec).input_bits)},
-        "gate": build_gate(spec),
-        "success_contract": SUCCESS_CONTRACT,
+        "gate": build_gate(spec, version),
+        "success_contract": V["success_contract"],
         "formal_available_at_evaluation": bool(spec.get("formal_available_at_evaluation", False)),
         "description_audit": {"automated": audit, "reviews": spec.get("description_audit")},
         "files": {name: sha256_bytes(text.encode()) for name, text in sorted(files.items())},
     }
+    if V["language_contract"]:
+        manifest["language_contract"] = LC.describe()
     files[f"{tid}_package.json"] = json.dumps(manifest, indent=2, sort_keys=True) + "\n"
 
-    out = pathlib.Path(out_dir) if out_dir else PACKAGE_ROOT
+    out = pathlib.Path(out_dir) if out_dir else package_root(version)
     out.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():
         p = out / name
@@ -245,11 +277,12 @@ def main(argv=None) -> int:
     ap.add_argument("mode", choices=["build", "validate"])
     ap.add_argument("spec", type=pathlib.Path)
     ap.add_argument("--out", type=pathlib.Path, default=None)
+    ap.add_argument("--package-version", choices=sorted(VERSIONS), default=PACKAGE_VERSION)
     ap.add_argument("--report", type=pathlib.Path, default=None,
                     help="validate: where to write the JSON report (refuses to overwrite)")
     a = ap.parse_args(argv)
-    m = build(a.spec, a.out)
-    out = a.out or PACKAGE_ROOT
+    m = build(a.spec, a.out, version=a.package_version)
+    out = a.out or package_root(a.package_version)
     print(f"package {m['task_id']}: {len(m['files']) + 1} files (incl. manifest) -> {out}")
     if a.mode == "build":
         return 0

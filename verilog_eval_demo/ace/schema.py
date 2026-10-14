@@ -110,6 +110,19 @@ GATE_TERMINAL_REQUIRED = frozenset({
     "notice_sha256",
 })
 
+# formal_gate/v2 = v1 + the restricted-language pilot contract (language_contract.py,
+# rtl_language/v1). Written only for tasks whose gate settings name a language contract;
+# runs without one keep writing exactly the v1 records above.
+GATE_CONTRACT_V2 = "formal_gate/v2"
+GATE_CONTRACT_VERSIONS = (GATE_CONTRACT_VERSION, GATE_CONTRACT_V2)
+GATE_ITERATION_REQUIRED_V2 = GATE_ITERATION_REQUIRED | {"language"}
+GATE_LANGUAGE_REQUIRED = frozenset({
+    "contract", "violations", "notice_policy", "notice_sha256", "notice_text",
+})
+GATE_TERMINAL_REQUIRED_V2 = GATE_TERMINAL_REQUIRED | {
+    "language_contract", "language_notice_policy", "language_notice_sha256",
+}
+
 CONTEXT_REQUIRED = frozenset({
     "schema_version", "problem_id", "run_id", "seed", "dataset", "role_model_map",
     "base_seed", "seed_scheme_version", "action_invocations",

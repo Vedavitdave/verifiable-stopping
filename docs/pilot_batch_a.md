@@ -54,6 +54,8 @@ On the NSCC login node:
 ssh dave0015@aspire2antu.nscc.sg 'bash -l' <<'EOF'
 cd ~/verifiable-stopping
 module load git/2.39.2 && git pull --ff-only && git rev-parse HEAD     # must equal the pushed commit
+# NOTE (D-91): the pilot-a-r1 checkout ~/verifiable-stopping-pilot-a was actually cloned from
+# ~/ureca-pilot-a.bundle; later updates use a Git bundle (docs/pilot_batch_a2.md section 6), not git pull.
 module load miniforge3/25.3.1 && source "$(conda info --base)/etc/profile.d/conda.sh" && conda activate vlsi
 python3 verilog_eval_demo/pilot_batch.py unbundle                       # checks tar + every file vs the lock
 git status --porcelain --untracked-files=no                             # must print nothing

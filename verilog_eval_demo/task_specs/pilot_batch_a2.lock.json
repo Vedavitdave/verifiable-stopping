@@ -1,0 +1,90 @@
+{
+  "batch": "pilot_batch_a2",
+  "bundle": {
+    "path": "external_sources/transfer/pilot_batch_a2_inputs.tar",
+    "sha256": "974b8a083d65014981e31c23503c5e311b05804280d9a1eb3620bbd61de0b01a"
+  },
+  "inputs": {
+    "external_sources/opencores_pilot/OC-02_bitscan/bitscan.v": "188f2b38821f52cc42af5680d4e2a7c0731eacd7974f1e1c8255f76bfef62c41",
+    "external_sources/opencores_pilot/OC-22_gray2bin/gray2bin.v": "81a28a217f587c82c0cb04c7a1dc34ca7e43ae6bb67101ad78f5761331055e09",
+    "external_sources/opencores_pilot/OC-26_mux4to1/mux4to1.v": "43130abcca24607a3a063bcb96cb1bfe21c2acffc3ac187afdb31a3d8e965af5",
+    "external_sources/task_packages/v3/oc02_bitscan_gate.json": "878d7aec1a170f7a6ebe67bddd0a73e38fb8088fd01d3a3d9f9de27a9573575c",
+    "external_sources/task_packages/v3/oc02_bitscan_package.json": "2dec6fcd65e13fd20b4fd97c6b5e9902824dc626357997946e889957aed145b8",
+    "external_sources/task_packages/v3/oc02_bitscan_prompt.txt": "2ccd92e5b84b44abb1a416b8e2f829d72703d2997c086cbcf54f5a77069b4f68",
+    "external_sources/task_packages/v3/oc02_bitscan_ref.sv": "eaa59456f78109e503e7acaa0e17d13ae265b594af8a158b316f972f45f7fc2c",
+    "external_sources/task_packages/v3/oc02_bitscan_test.sv": "1048e4b783cd34d1a7549d1a127165d95316861c60f3007a82eb89864fc7f83f",
+    "external_sources/task_packages/v3/oc22_gray2bin_gate.json": "878d7aec1a170f7a6ebe67bddd0a73e38fb8088fd01d3a3d9f9de27a9573575c",
+    "external_sources/task_packages/v3/oc22_gray2bin_package.json": "250c0df3bfb1d0802314c77ba8596a724afa9162d545c0ee2c44b2e75046b009",
+    "external_sources/task_packages/v3/oc22_gray2bin_prompt.txt": "afa4000847db478a778a63ae79a651bce99340f79f84045f46dc701295fd4376",
+    "external_sources/task_packages/v3/oc22_gray2bin_ref.sv": "de5de734f3d6775276f03d292b6a5bb5295587ad74757fa8ead277543df16263",
+    "external_sources/task_packages/v3/oc22_gray2bin_test.sv": "4434961c0d25bba021351819ef43d611d311bc43ac17ddca76071a4cd21af160",
+    "external_sources/task_packages/v3/oc26_mux4to1_gate.json": "878d7aec1a170f7a6ebe67bddd0a73e38fb8088fd01d3a3d9f9de27a9573575c",
+    "external_sources/task_packages/v3/oc26_mux4to1_package.json": "4e296828fcefccaef2bfdd303cdc3b3eeb9b8ebb0932a6e7c6ce65018cc48714",
+    "external_sources/task_packages/v3/oc26_mux4to1_prompt.txt": "3ea635638fdda0b838305d8f566233c6c901245fc6f6e234280b78613928a53b",
+    "external_sources/task_packages/v3/oc26_mux4to1_ref.sv": "a820fa2bc60d59a14a1645d1b6ae87ba9348c56fc3b85f5f57e8269fe0a15c6f",
+    "external_sources/task_packages/v3/oc26_mux4to1_test.sv": "3d1073e5ea53e6c82c6c3fa0809d69f7d8c413235095f38f51099a35f79aa1ee"
+  },
+  "package_dir": "external_sources/task_packages/v3",
+  "package_version": "v3",
+  "packager": "task_packager/v3",
+  "schema": "pilot_batch_lock/v1",
+  "tasks": {
+    "oc02_bitscan": {
+      "files": {
+        "oc02_bitscan_gate.json": "878d7aec1a170f7a6ebe67bddd0a73e38fb8088fd01d3a3d9f9de27a9573575c",
+        "oc02_bitscan_prompt.txt": "2ccd92e5b84b44abb1a416b8e2f829d72703d2997c086cbcf54f5a77069b4f68",
+        "oc02_bitscan_ref.sv": "eaa59456f78109e503e7acaa0e17d13ae265b594af8a158b316f972f45f7fc2c",
+        "oc02_bitscan_test.sv": "1048e4b783cd34d1a7549d1a127165d95316861c60f3007a82eb89864fc7f83f"
+      },
+      "formal_available_at_evaluation": true,
+      "language_contract": "rtl_language/v1",
+      "manifest_sha256": "2dec6fcd65e13fd20b4fd97c6b5e9902824dc626357997946e889957aed145b8",
+      "project_id": "priority_encoder",
+      "prompt_sha256": "2ccd92e5b84b44abb1a416b8e2f829d72703d2997c086cbcf54f5a77069b4f68",
+      "source": "OpenCores",
+      "source_sha256": "188f2b38821f52cc42af5680d4e2a7c0731eacd7974f1e1c8255f76bfef62c41",
+      "spec_sha256": "331fd12949e4ef83bb90c435544f1ca68333c92ace2e922a34e6cd87228cec36",
+      "test_mode": "uniform_random",
+      "vectors": 512,
+      "vectors_sha256": "a47b3b2ec72d0617c8f171a45c33020c2121a7237d41ef5fe425af0049026461"
+    },
+    "oc22_gray2bin": {
+      "files": {
+        "oc22_gray2bin_gate.json": "878d7aec1a170f7a6ebe67bddd0a73e38fb8088fd01d3a3d9f9de27a9573575c",
+        "oc22_gray2bin_prompt.txt": "afa4000847db478a778a63ae79a651bce99340f79f84045f46dc701295fd4376",
+        "oc22_gray2bin_ref.sv": "de5de734f3d6775276f03d292b6a5bb5295587ad74757fa8ead277543df16263",
+        "oc22_gray2bin_test.sv": "4434961c0d25bba021351819ef43d611d311bc43ac17ddca76071a4cd21af160"
+      },
+      "formal_available_at_evaluation": true,
+      "language_contract": "rtl_language/v1",
+      "manifest_sha256": "250c0df3bfb1d0802314c77ba8596a724afa9162d545c0ee2c44b2e75046b009",
+      "project_id": "cdc_ufifo",
+      "prompt_sha256": "afa4000847db478a778a63ae79a651bce99340f79f84045f46dc701295fd4376",
+      "source": "OpenCores",
+      "source_sha256": "81a28a217f587c82c0cb04c7a1dc34ca7e43ae6bb67101ad78f5761331055e09",
+      "spec_sha256": "778680f48d2e9f76f8facb3c357fe57fe251a80361d5d88f8d90da2053b37d99",
+      "test_mode": "every_input",
+      "vectors": 16,
+      "vectors_sha256": "c9e33bc2186d0ffa09e3cb6fcbe20a3a21eb8d56d88d7a6eef6570bf29959b69"
+    },
+    "oc26_mux4to1": {
+      "files": {
+        "oc26_mux4to1_gate.json": "878d7aec1a170f7a6ebe67bddd0a73e38fb8088fd01d3a3d9f9de27a9573575c",
+        "oc26_mux4to1_prompt.txt": "3ea635638fdda0b838305d8f566233c6c901245fc6f6e234280b78613928a53b",
+        "oc26_mux4to1_ref.sv": "a820fa2bc60d59a14a1645d1b6ae87ba9348c56fc3b85f5f57e8269fe0a15c6f",
+        "oc26_mux4to1_test.sv": "3d1073e5ea53e6c82c6c3fa0809d69f7d8c413235095f38f51099a35f79aa1ee"
+      },
+      "formal_available_at_evaluation": true,
+      "language_contract": "rtl_language/v1",
+      "manifest_sha256": "4e296828fcefccaef2bfdd303cdc3b3eeb9b8ebb0932a6e7c6ce65018cc48714",
+      "project_id": "psg16",
+      "prompt_sha256": "3ea635638fdda0b838305d8f566233c6c901245fc6f6e234280b78613928a53b",
+      "source": "OpenCores",
+      "source_sha256": "43130abcca24607a3a063bcb96cb1bfe21c2acffc3ac187afdb31a3d8e965af5",
+      "spec_sha256": "b9b08ad1e8a8835db282b8a35950a3a1d4f90dc12501f3bbbd39fff3789c5ea8",
+      "test_mode": "uniform_random",
+      "vectors": 512,
+      "vectors_sha256": "630dcb559103db5e7877ed455d8143f7f9908ee8258eae1d00067aa109be4c4b"
+    }
+  }
+}

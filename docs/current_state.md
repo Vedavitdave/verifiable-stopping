@@ -622,6 +622,24 @@ contamination risk. Not mitigated.
   validation only; not a GBT dataset.
   Nothing collected or fitted.
 
+- **pilot-a-r1 RUN (user-reported); bitscan incompatibility DIAGNOSED (D-86, proposal for review):** the
+  three unresolved runs had Icarus-passing bitscan candidates using SystemVerilog `break`, which Yosys cannot
+  elaborate; censored `success_gate_unresolved`, preserved, not relabelled. Results directory not yet on the
+  Mac. Proposed: language contract + `language_reject` (gate v2), package v3, batch `pilot_batch_a2`;
+  `docs/language_contract_proposal.md` (tightened in D-87: lint is the only source of language feedback;
+  unexplained Yosys failures stay unresolved; policy exclusions beyond the probe). Mac probe done; NSCC probe
+  pending.
+- **pilot-a-r1 RESULTS RECORDED (D-88, `docs/pilot_batch_a_results_r1.md`):** mux4to1 3/3 proved at candidate 1;
+  gray2bin 1/3 solved, 2 action-exhausted; bitscan 3/3 censored (`break`); 0 formal rejections; 56k tokens.
+  Real candidates pinned as fixtures; causes in `results/ace/pilot_batch_a/diagnostics/pilot-a-r1/`; batch unchanged.
+- **Pilot language restriction APPROVED; NSCC probe and Git evidence list PREPARED (D-89, `docs/pilot_a_r1_evidence.md`):**
+  NSCC probe DONE (12/12 verdicts match the Mac).
+- **Restricted-language contract IMPLEMENTED; pilot_batch_a2 PREPARED, NOT SUBMITTED (D-90, `docs/pilot_batch_a2.md`):**
+  `rtl_language/v1` + `formal_gate/v2` + package v3; language rejects consume an attempt, get a factual notice,
+  are never progress or functional failures; unexplained tool errors still halt. Suite 538 run, 33 skipped, OK.
+  v3 reviews recorded and Mac real-tool tests passed (D-91). Needs: two commits (C1 code, 48 paths -> NSCC; C2 A1 evidence, 54 paths, no candidate sources, D-92),
+  bundle transfer with `nscc/update_pilot_checkout.sh` (not git pull), then `pilot-a2-r1`.
+
 ## Exact recommended next step
 
 1. ~~Tag `baseline-v1` and push it.~~ **Done** — `baseline-v1` and `legacy-fixed-ladder` are both

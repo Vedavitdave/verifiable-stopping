@@ -15,6 +15,10 @@ Subcommands (all fail closed; nothing is ever overwritten):
   report     (job/laptop) outcomes, tokens, checker time, formal rejections, unresolved runs,
                        and dataset-adapter validation (no model fitting)
 
+Batches (`--batch`, default pilot_batch_a): pilot_batch_a = package v2, formal_gate/v1 (ran as
+pilot-a-r1; unchanged); pilot_batch_a2 = package v3, formal_gate/v2 with the restricted-language
+pilot contract rtl_language/v1. See BATCHES.
+
 The fixed policy (formal-gated ACE, baseline-v1 ladder, give-up off) lives in POLICY below and
 is not parameterised.
 """
@@ -63,6 +67,45 @@ EXPECTED_VERSIONS = {"python": "3.11.", "iverilog": "Icarus Verilog version 13.0
 OLLAMA_API = "http://127.0.0.1:11434"
 
 
+class BatchConfig:
+    """One pipeline-validation batch: its package version, gate contract, lock, bundle, results
+    tree and policy. pilot_batch_a (package v2, formal_gate/v1) is the default and unchanged;
+    pilot_batch_a2 adds the restricted-language pilot contract (package v3, formal_gate/v2)."""
+
+    def __init__(self, name, package_version, gate_contract, language_contract, policy_id,
+                 pbs_script, id_prefix):
+        self.name = name
+        self.package_version = package_version
+        self.gate_contract = gate_contract
+        self.language_contract = language_contract
+        self.package_dir = TP.package_root(package_version)
+        self.lock_path = HERE / "task_specs" / f"{name}.lock.json"
+        self.bundle_path = ROOT / "external_sources" / "transfer" / f"{name}_inputs.tar"
+        self.results_root = ROOT / "results" / "ace" / name
+        self.policy = dict(POLICY, policy_id=policy_id)
+        self.pbs_script = pbs_script
+        self.id_prefix = id_prefix
+
+
+BATCHES = {
+    "pilot_batch_a": BatchConfig("pilot_batch_a", "v2", "formal_gate/v1", None,
+                                 POLICY["policy_id"], "nscc/run_pilot_batch_a.pbs", "pilot-a-r"),
+    "pilot_batch_a2": BatchConfig("pilot_batch_a2", "v3", "formal_gate/v2", "rtl_language/v1",
+                                  "baseline-v1-ladder/give-up-off/formal-gate-v2+rtl_language-v1",
+                                  "nscc/run_pilot_batch_a2.pbs", "pilot-a2-r"),
+}
+CFG = BATCHES["pilot_batch_a"]
+
+
+def use(name: str) -> BatchConfig:
+    """Select the batch every function below refers to by default."""
+    global CFG
+    if name not in BATCHES:
+        raise BatchError(f"unknown batch {name!r}")
+    CFG = BATCHES[name]
+    return CFG
+
+
 class BatchError(RuntimeError):
     pass
 
@@ -87,9 +130,9 @@ def _dump(obj) -> str:
 
 # ------------------------------------------------------------------ inputs and lock
 
-def input_files(pkg_dir=PACKAGE_DIR, root=ROOT, tasks=TASKS) -> dict:
+def input_files(pkg_dir=None, root=ROOT, tasks=TASKS) -> dict:
     """Repo-relative path -> absolute path for every gitignored input of the batch."""
-    pkg_dir, root = pathlib.Path(pkg_dir), pathlib.Path(root)
+    pkg_dir, root = pathlib.Path(pkg_dir or CFG.package_dir), pathlib.Path(root)
     out = {}
     for tid in tasks:
         spec = TP.load_spec(HERE / "task_specs" / f"{tid}.json")
@@ -115,8 +158,8 @@ def bundle_bytes(files: dict) -> bytes:
     return buf.getvalue()
 
 
-def make_lock(pkg_dir=PACKAGE_DIR, root=ROOT, tasks=TASKS) -> dict:
-    pkg_dir = pathlib.Path(pkg_dir)
+def make_lock(pkg_dir=None, root=ROOT, tasks=TASKS) -> dict:
+    pkg_dir = pathlib.Path(pkg_dir or CFG.package_dir)
     tasks_out = {}
     for tid in tasks:
         m = TP.verify(pkg_dir, tid)                       # package files match their manifest
@@ -128,19 +171,27 @@ def make_lock(pkg_dir=PACKAGE_DIR, root=ROOT, tasks=TASKS) -> dict:
                           "vectors_sha256": m["test"]["vectors_sha256"],
                           "formal_available_at_evaluation": m["formal_available_at_evaluation"],
                           "project_id": m["provenance"]["project"], "source": m["provenance"]["source"]}
+        if m["package_version"] != CFG.package_version:
+            raise BatchError(f"{tid}: package {m['package_version']} is not {CFG.name}'s {CFG.package_version}")
+        if CFG.language_contract:
+            if m["gate"].get("language_contract") != CFG.language_contract:
+                raise BatchError(f"{tid}: package gate does not name {CFG.language_contract}")
+            tasks_out[tid]["language_contract"] = CFG.language_contract
     files = input_files(pkg_dir, root, tasks)
-    return {"schema": "pilot_batch_lock/v1", "batch": BATCH_NAME,
-            "package_version": TP.PACKAGE_VERSION, "packager": TP.PACKAGER_VERSION,
+    return {"schema": "pilot_batch_lock/v1", "batch": CFG.name,
+            "package_version": CFG.package_version, "packager": TP.VERSIONS[CFG.package_version]["packager"],
             "package_dir": str(pkg_dir.relative_to(root)), "tasks": tasks_out,
             "inputs": {rel: sha256_file(p) for rel, p in files.items()},
-            "bundle": {"path": str(BUNDLE_PATH.relative_to(ROOT)),
+            "bundle": {"path": str(CFG.bundle_path.relative_to(ROOT)),
                        "sha256": sha256_bytes(bundle_bytes(files))}}
 
 
-def load_lock(path=LOCK_PATH) -> dict:
+def load_lock(path=None) -> dict:
+    path = path or CFG.lock_path
     lock = json.loads(pathlib.Path(path).read_text())
-    if lock.get("schema") != "pilot_batch_lock/v1" or sorted(lock["tasks"]) != sorted(TASKS):
-        raise BatchError(f"{path}: not the pilot batch A lock")
+    if (lock.get("schema") != "pilot_batch_lock/v1" or sorted(lock["tasks"]) != sorted(TASKS)
+            or lock.get("batch") != CFG.name):
+        raise BatchError(f"{path}: not the {CFG.name} lock")
     return lock
 
 
@@ -159,7 +210,7 @@ def check_rebuild(lock: dict, workdir: pathlib.Path) -> dict:
     """Rebuild every package from its tracked spec and pinned source; must equal the lock."""
     out = {}
     for tid, t in lock["tasks"].items():
-        m = TP.build(HERE / "task_specs" / f"{tid}.json", workdir / tid)
+        m = TP.build(HERE / "task_specs" / f"{tid}.json", workdir / tid, version=lock["package_version"])
         if m["files"] != t["files"]:
             raise BatchError(f"{tid}: rebuilt package differs from the lock")
         if sha256_file(workdir / tid / f"{tid}_package.json") != t["manifest_sha256"]:
@@ -168,8 +219,9 @@ def check_rebuild(lock: dict, workdir: pathlib.Path) -> dict:
     return out
 
 
-def unbundle(bundle_path=BUNDLE_PATH, lock_path=LOCK_PATH, root=ROOT) -> dict:
+def unbundle(bundle_path=None, lock_path=None, root=ROOT) -> dict:
     lock, root = load_lock(lock_path), pathlib.Path(root)
+    bundle_path = bundle_path or CFG.bundle_path
     data = pathlib.Path(bundle_path).read_bytes()
     if sha256_bytes(data) != lock["bundle"]["sha256"]:
         raise BatchError("bundle sha256 differs from the lock")
@@ -201,9 +253,9 @@ def check_reviews(lock: dict, path=REVIEWS_PATH) -> dict:
     out = {}
     for tid, t in lock["tasks"].items():
         ok = [r for r in revs if r["task_id"] == tid and r["prompt_sha256"] == t["prompt_sha256"]
-              and r["verdict"] == "approved" and BATCH_NAME in r["approved_for"]]
+              and r["verdict"] == "approved" and CFG.name in r["approved_for"]]
         if not ok:
-            raise BatchError(f"{tid}: no approving review of prompt {t['prompt_sha256'][:12]} for {BATCH_NAME}")
+            raise BatchError(f"{tid}: no approving review of prompt {t['prompt_sha256'][:12]} for {CFG.name}")
         out[tid] = sorted({r["kind"] for r in ok})
     return out
 
@@ -283,7 +335,8 @@ BATCH_MODULES = ("run_ace_loop", "run_escalation_loop", "verilog_pipeline", "for
                  "formal_equivalence", "diff_sim", "task_packager", "package_validation",
                  "stopping_dataset", "gbt_stopping", "ace.actions", "ace.reflector",
                  "ace.coordinator", "ace.termination", "ace.context", "ace.schema",
-                 "ace.trajectory", "ace.seeds", "ace.metrics", "ace._reuse")
+                 "ace.trajectory", "ace.seeds", "ace.metrics", "ace._reuse",
+                 "language_contract", "language_probe", "pilot_diagnostics")
 
 
 def _git(root, *a) -> str:
@@ -322,7 +375,7 @@ def code_integrity(expected_commit, root=ROOT, files=None) -> dict:
     head = _git(root, "rev-parse", "HEAD").strip()
     if head != expected_commit:
         raise BatchError(f"HEAD {head} is not the reviewed commit {expected_commit}")
-    files = sorted(set(files if files is not None else loaded_project_files(root)) | {PBS_SCRIPT})
+    files = sorted(set(files if files is not None else loaded_project_files(root)) | {CFG.pbs_script})
     tracked = set(_git(root, "ls-files", "-z").split("\0")) - {""}
     untracked = [f for f in files if f not in tracked]
     if untracked:
@@ -344,15 +397,35 @@ def code_integrity(expected_commit, root=ROOT, files=None) -> dict:
 
 # ------------------------------------------------------------------ preflight
 
-def preflight(batch_root, *, expected_commit, expect_digest, lock_path=LOCK_PATH, reviews_path=REVIEWS_PATH,
-              pkg_dir=PACKAGE_DIR, root=ROOT, allow_dirty=False, env_probe=None, validate_fn=None,
-              code_check=None) -> dict:
+def check_language_probe(probe_fn=None) -> dict:
+    """formal_gate/v2 batches: the construct probe on THESE tools must reproduce the frozen
+    verdicts (language_contract.EXPECTED_PROBE_VERDICTS); any difference refuses the batch."""
+    import language_contract as LC
+    import language_probe as LP
+    rep = (probe_fn or LP.probe)()
+    got = {k: v["verdict"] for k, v in rep["constructs"].items()}
+    if got != LC.EXPECTED_PROBE_VERDICTS:
+        diff = {k: (LC.EXPECTED_PROBE_VERDICTS.get(k), got.get(k))
+                for k in set(got) | set(LC.EXPECTED_PROBE_VERDICTS)
+                if got.get(k) != LC.EXPECTED_PROBE_VERDICTS.get(k)}
+        raise BatchError(f"language probe differs from the frozen contract: {diff}")
+    return {"verdicts_match": True, "probe_script_sha256": rep.get("probe_script_sha256"),
+            "fixture_manifest_sha256": rep.get("fixture_manifest_sha256"),
+            "versions": (rep.get("environment") or {}).get("versions")}
+
+
+def preflight(batch_root, *, expected_commit, expect_digest, lock_path=None, reviews_path=REVIEWS_PATH,
+              pkg_dir=None, root=ROOT, allow_dirty=False, env_probe=None, validate_fn=None,
+              code_check=None, probe_fn=None) -> dict:
     """Everything that must hold before the first model call. Writes <batch>/preflight.json.
     The reviewed commit and the model digest are both required. `env_probe`, `validate_fn`
     and `code_check` exist only so the offline tests can replace real tools and git."""
+    lock_path, pkg_dir = lock_path or CFG.lock_path, pkg_dir or CFG.package_dir
     batch_root = pathlib.Path(batch_root)
     batch_root.mkdir(parents=True, exist_ok=False)       # a batch ID is used once
-    rep = {"schema": BATCH_SCHEMA, "batch_root": str(batch_root), "policy": POLICY,
+    rep = {"schema": BATCH_SCHEMA, "batch": CFG.name, "batch_root": str(batch_root), "policy": CFG.policy,
+           "package_version": CFG.package_version, "gate_contract": CFG.gate_contract,
+           "language_contract": CFG.language_contract,
            "tasks": list(TASKS), "seeds": list(SEEDS), "checks": {}, "problems": []}
     ck = rep["checks"]
 
@@ -377,6 +450,8 @@ def preflight(batch_root, *, expected_commit, expect_digest, lock_path=LOCK_PATH
     step("inputs", lambda: check_inputs(lock, root))
     step("rebuild", lambda: check_rebuild(lock, batch_root / "preflight" / "rebuild"))
     step("reviews", lambda: check_reviews(lock, reviews_path))
+    if CFG.language_contract:
+        step("language_probe", lambda: check_language_probe(probe_fn))
     env = (env_probe or (lambda: (tool_versions(), ollama_state(), harness_settings())))()
     ck["tools"], ck["ollama"], ck["harness"] = env
     rep["problems"] += check_environment(*env, expect_digest=expect_digest)
@@ -401,8 +476,8 @@ def preflight(batch_root, *, expected_commit, expect_digest, lock_path=LOCK_PATH
 
 # ------------------------------------------------------------------ run one seed
 
-def run_argv(batch_root, seed: int, pkg_dir=PACKAGE_DIR) -> list:
-    p = POLICY
+def run_argv(batch_root, seed: int, pkg_dir=None) -> list:
+    p, pkg_dir = CFG.policy, pkg_dir or CFG.package_dir
     return ["--problems", *TASKS, "--problems-dir", str(pkg_dir),
             "--success-gate", p["success_gate"], "--seed", str(seed),
             "--temperature", str(p["temperature"]), "--termination", p["termination"],
@@ -411,13 +486,15 @@ def run_argv(batch_root, seed: int, pkg_dir=PACKAGE_DIR) -> list:
             "--out-root", str(batch_root), "--run-id", f"seed_{seed}"]
 
 
-def run_seed(batch_root, seed: int, *, expected_commit, pkg_dir=PACKAGE_DIR, root=ROOT, code_check=None) -> int:
+def run_seed(batch_root, seed: int, *, expected_commit, pkg_dir=None, root=ROOT, code_check=None) -> int:
     batch_root = pathlib.Path(batch_root)
     if seed not in SEEDS:
         raise BatchError(f"seed {seed} is not in {SEEDS}")
     pre = json.loads((batch_root / "preflight.json").read_text())
     if not pre.get("passed"):
         raise BatchError("preflight did not pass; no run")
+    if pre.get("batch", "pilot_batch_a") != CFG.name:
+        raise BatchError(f"preflight was for {pre.get('batch')}, not {CFG.name}")
     if pre.get("expected_commit") != expected_commit:
         raise BatchError("expected commit differs from the one the preflight checked")
     if (batch_root / f"seed_{seed}").exists():
@@ -439,7 +516,7 @@ def _call_wall(c) -> float:
 
 
 def _expected_config(seed: int, pkg_dir) -> dict:
-    return {"seed": seed, "temperature": POLICY["temperature"], "model": MODEL, "problems": list(TASKS),
+    return {"seed": seed, "temperature": CFG.policy["temperature"], "model": MODEL, "problems": list(TASKS),
             "problems_dir": str(pkg_dir)}
 
 
@@ -485,7 +562,13 @@ def run_outcome(traj: pathlib.Path) -> dict:
             "first_icarus_pass_at": first_sim_pass,
             "gate_decisions": decisions, "formal_results": formal_results,
             "formal_rejections": decisions.get("formal_reject", 0), "notices": notices,
-            "compile_failures": sum(not r.get("compile_ok") for r in recs),
+            "language_rejections": decisions.get("language_reject", 0),
+            "language_constructs": sorted({v["construct"] for r in recs
+                                           for v in (((r.get("formal_gate") or {}).get("language") or {})
+                                                     .get("violations") or [])}),
+            "compile_failures": sum(not r.get("compile_ok") and
+                                    (r.get("formal_gate") or {}).get("decision") != "language_reject"
+                                    for r in recs),
             "model_calls": len(calls), "tokens": sum(_call_tokens(c) for c in calls),
             "input_tokens": sum((c.get("input_tokens") or 0) for c in calls),
             "output_tokens": sum((c.get("output_tokens") or 0) for c in calls),
@@ -498,9 +581,9 @@ def run_outcome(traj: pathlib.Path) -> dict:
 
 
 def adapter_manifest(lock: dict) -> dict:
-    return {"contract": {"policy_id": POLICY["policy_id"],
-                         "checker_contract_id": f"{lock['packager']}+formal_gate/v1",
-                         "cap": POLICY["hard_cap"], "success_definition": "icarus_and_formal"},
+    return {"contract": {"policy_id": CFG.policy["policy_id"],
+                         "checker_contract_id": f"{lock['packager']}+{CFG.gate_contract}",
+                         "cap": CFG.policy["hard_cap"], "success_definition": "icarus_and_formal"},
             "tasks": {tid: {"task_id": tid, "project_id": t["project_id"], "source": t["source"],
                             "formal_available_at_evaluation": t["formal_available_at_evaluation"]}
                       for tid, t in lock["tasks"].items()}}
@@ -556,13 +639,15 @@ def validate_adapter(seed_dirs: list, lock: dict, outcomes: dict) -> dict:
             "note": "pipeline validation only; no model was fitted"}, data
 
 
-def report(batch_root, *, lock_path=LOCK_PATH, pkg_dir=PACKAGE_DIR) -> dict:
+def report(batch_root, *, lock_path=None, pkg_dir=None) -> dict:
+    pkg_dir = pkg_dir or CFG.package_dir
     batch_root = pathlib.Path(batch_root)
     lock = load_lock(lock_path)
     pre = json.loads((batch_root / "preflight.json").read_text())
     rep = {"schema": BATCH_SCHEMA, "batch_root": str(batch_root), "preflight_passed": pre.get("passed"),
            "git_head": pre["checks"].get("git", {}).get("head"), "tools": pre["checks"].get("tools"),
-           "ollama": pre["checks"].get("ollama"), "policy": POLICY, "runs": {}, "config_problems": [],
+           "batch": CFG.name, "gate_contract": CFG.gate_contract, "language_contract": CFG.language_contract,
+           "ollama": pre["checks"].get("ollama"), "policy": CFG.policy, "runs": {}, "config_problems": [],
            "missing_runs": [], "errors": [], "identity_problems": [],
            "expected_commit": pre.get("expected_commit"), "model_digest": pre.get("expected_model_digest")}
     seed_dirs = []
@@ -576,8 +661,8 @@ def report(batch_root, *, lock_path=LOCK_PATH, pkg_dir=PACKAGE_DIR) -> dict:
         for k, v in _expected_config(seed, pkg_dir).items():
             if cfg.get(k) != v:
                 rep["config_problems"].append(f"seed_{seed}: config {k}={cfg.get(k)!r}, expected {v!r}")
-        if (cfg.get("success_gate") or {}).get("contract") != "formal_gate/v1":
-            rep["config_problems"].append(f"seed_{seed}: not formal-gated")
+        if (cfg.get("success_gate") or {}).get("contract") != CFG.gate_contract:
+            rep["config_problems"].append(f"seed_{seed}: gate contract is not {CFG.gate_contract}")
         summ = sd / "summary.json"
         for s in (json.loads(summ.read_text()) if summ.exists() else []):
             if s.get("error"):
@@ -597,6 +682,8 @@ def report(batch_root, *, lock_path=LOCK_PATH, pkg_dir=PACKAGE_DIR) -> dict:
                      "candidates": tot("candidates") if outs else 0,
                      "formal_rejections": tot("formal_rejections") if outs else 0,
                      "runs_with_formal_rejection": sum(o["formal_rejections"] > 0 for o in outs),
+                     "language_rejections": tot("language_rejections") if outs else 0,
+                     "runs_with_language_rejection": sum(o["language_rejections"] > 0 for o in outs),
                      "tokens": tot("tokens") if outs else 0,
                      "model_wall_s": round(tot("model_wall_s"), 1) if outs else 0,
                      "icarus_s": round(tot("icarus_s"), 2) if outs else 0,
@@ -621,17 +708,20 @@ def report(batch_root, *, lock_path=LOCK_PATH, pkg_dir=PACKAGE_DIR) -> dict:
 
 
 def render_md(rep: dict) -> str:
-    L = [f"# Pilot batch A report", "", f"`{rep['batch_root']}` · git `{(rep['git_head'] or '')[:12]}` · "
+    L = [f"# {rep.get('batch', 'pilot_batch_a')} report", "", f"`{rep['batch_root']}` · git `{(rep['git_head'] or '')[:12]}` · "
          f"pipeline ok: **{rep['pipeline_ok']}**", "", rep["scope"], "",
-         "| Run | Status | Cands | Solved at | 1st Icarus pass | Formal rejects | Tokens | Icarus s | Formal s | Model s |",
-         "|---|---|---|---|---|---|---|---|---|---|"]
+         "| Run | Status | Cands | Solved at | 1st Icarus pass | Language rejects | Formal rejects | Tokens | Icarus s | Formal s | Model s |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
     for k, o in sorted(rep["runs"].items()):
         L.append(f"| {k} | {o['status']}{' (' + o['halt_reason'] + ')' if o['halt_reason'] else ''} | "
                  f"{o['candidates']} | {o['solved_at'] or '-'} | {o['first_icarus_pass_at'] or '-'} | "
+                 f"{o.get('language_rejections', 0)}{' ' + ','.join(o.get('language_constructs') or []) if o.get('language_constructs') else ''} | "
                  f"{o['formal_rejections']} | {o['tokens']:,} | {o['icarus_s']} | {o['formal_s']} | {o['model_wall_s']} |")
     t = rep["totals"]
     L += ["", f"**Totals:** {t['runs_recorded']}/{t['runs_expected']} runs; status {t['status']}; "
-          f"{t['candidates']} candidates; {t['formal_rejections']} formal rejections in "
+          f"{t['candidates']} candidates; {t.get('language_rejections', 0)} language rejections "
+          f"(pilot restriction, not functional failures) in {t.get('runs_with_language_rejection', 0)} runs; "
+          f"{t['formal_rejections']} formal rejections in "
           f"{t['runs_with_formal_rejection']} runs; {t['tokens']:,} tokens; model {t['model_wall_s']} s; "
           f"Icarus {t['icarus_s']} s; Yosys {t['formal_s']} s; truncated calls {t['truncated_calls']}.", "",
           f"**Unresolved (gate halts):** {rep['unresolved_runs'] or 'none'}  ",
@@ -647,6 +737,8 @@ def render_md(rep: dict) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--batch", choices=sorted(BATCHES), default="pilot_batch_a",
+                    help="which batch (default pilot_batch_a, the batch that ran as pilot-a-r1)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("lock")
     sub.add_parser("bundle")
@@ -662,25 +754,27 @@ def main(argv=None) -> int:
     p = sub.add_parser("report")
     p.add_argument("--batch-root", type=pathlib.Path, required=True)
     a = ap.parse_args(argv)
+    use(a.batch)
 
     if a.cmd == "lock":
         lock = make_lock()
         text = _dump(lock)
-        if LOCK_PATH.exists() and LOCK_PATH.read_text() != text:
-            raise BatchError(f"{LOCK_PATH} exists with different content; a new batch needs a new lock")
-        LOCK_PATH.write_text(text)
-        print(f"lock written: {LOCK_PATH} (bundle sha256 {lock['bundle']['sha256']})")
+        if CFG.lock_path.exists() and CFG.lock_path.read_text() != text:
+            raise BatchError(f"{CFG.lock_path} exists with different content; a new batch needs a new lock")
+        CFG.lock_path.write_text(text)
+        print(f"lock written: {CFG.lock_path} (bundle sha256 {lock['bundle']['sha256']})")
     elif a.cmd == "bundle":
         lock = load_lock()
         check_inputs(lock)
         data = bundle_bytes(input_files())
         if sha256_bytes(data) != lock["bundle"]["sha256"]:
             raise BatchError("bundle differs from the lock")
-        if BUNDLE_PATH.exists() and BUNDLE_PATH.read_bytes() != data:
-            raise BatchError(f"{BUNDLE_PATH} exists with different content")
-        BUNDLE_PATH.parent.mkdir(parents=True, exist_ok=True)
-        BUNDLE_PATH.write_bytes(data)
-        print(f"{BUNDLE_PATH}  sha256 {sha256_bytes(data)}  ({len(lock['inputs'])} files)")
+        bp = CFG.bundle_path
+        if bp.exists() and bp.read_bytes() != data:
+            raise BatchError(f"{bp} exists with different content")
+        bp.parent.mkdir(parents=True, exist_ok=True)
+        bp.write_bytes(data)
+        print(f"{bp}  sha256 {sha256_bytes(data)}  ({len(lock['inputs'])} files)")
     elif a.cmd == "unbundle":
         print(json.dumps(unbundle(), indent=1))
     elif a.cmd == "preflight":

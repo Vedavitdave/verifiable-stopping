@@ -62,6 +62,132 @@
         "pilot_batch_a"
       ],
       "status_note": "AI technical review at the user's request; NOT independent human certification"
+    },
+    {
+      "task_id": "oc02_bitscan",
+      "package_version": "v3",
+      "prompt_sha256": "2ccd92e5b84b44abb1a416b8e2f829d72703d2997c086cbcf54f5a77069b4f68",
+      "kind": "review_requested",
+      "reviewer": null,
+      "requested_by": "user",
+      "date": "2026-10-14",
+      "scope": "v3 prompt: the v2 prompt plus the shared pilot language-restriction paragraph",
+      "change_from_v2": {
+        "added_lines": [
+          " For this pilot, use synthesizable Verilog without break, continue, return or while",
+          " statements, initial blocks, delays, fork/join, wait, force/release, or any system task or",
+          " function (any name beginning with $, such as $display or $clog2). These are restrictions",
+          " of this pilot's checking setup.",
+          " "
+        ],
+        "removed_lines": 0,
+        "description_text": "unchanged"
+      },
+      "finding": null,
+      "verdict": "pending",
+      "approved_for": [],
+      "status_note": "PENDING: needs an approving review (an AI technical review is acceptable for this pilot, attributed as such) before pilot_batch_a2 preflight can pass"
+    },
+    {
+      "task_id": "oc22_gray2bin",
+      "package_version": "v3",
+      "prompt_sha256": "afa4000847db478a778a63ae79a651bce99340f79f84045f46dc701295fd4376",
+      "kind": "review_requested",
+      "reviewer": null,
+      "requested_by": "user",
+      "date": "2026-10-14",
+      "scope": "v3 prompt: the v2 prompt plus the shared pilot language-restriction paragraph",
+      "change_from_v2": {
+        "added_lines": [
+          " For this pilot, use synthesizable Verilog without break, continue, return or while",
+          " statements, initial blocks, delays, fork/join, wait, force/release, or any system task or",
+          " function (any name beginning with $, such as $display or $clog2). These are restrictions",
+          " of this pilot's checking setup.",
+          " "
+        ],
+        "removed_lines": 0,
+        "description_text": "unchanged"
+      },
+      "finding": null,
+      "verdict": "pending",
+      "approved_for": [],
+      "status_note": "PENDING: needs an approving review (an AI technical review is acceptable for this pilot, attributed as such) before pilot_batch_a2 preflight can pass"
+    },
+    {
+      "task_id": "oc26_mux4to1",
+      "package_version": "v3",
+      "prompt_sha256": "3ea635638fdda0b838305d8f566233c6c901245fc6f6e234280b78613928a53b",
+      "kind": "review_requested",
+      "reviewer": null,
+      "requested_by": "user",
+      "date": "2026-10-14",
+      "scope": "v3 prompt: the v2 prompt plus the shared pilot language-restriction paragraph",
+      "change_from_v2": {
+        "added_lines": [
+          " ",
+          " For this pilot, use synthesizable Verilog without break, continue, return or while",
+          " statements, initial blocks, delays, fork/join, wait, force/release, or any system task or",
+          " function (any name beginning with $, such as $display or $clog2). These are restrictions",
+          " of this pilot's checking setup."
+        ],
+        "removed_lines": 0,
+        "description_text": "unchanged"
+      },
+      "finding": null,
+      "verdict": "pending",
+      "approved_for": [],
+      "status_note": "PENDING: needs an approving review (an AI technical review is acceptable for this pilot, attributed as such) before pilot_batch_a2 preflight can pass"
+    },
+    {
+      "task_id": "oc02_bitscan",
+      "package_version": "v3",
+      "prompt_sha256": "2ccd92e5b84b44abb1a416b8e2f829d72703d2997c086cbcf54f5a77069b4f68",
+      "kind": "ai_technical_review",
+      "reviewer": "Codex (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-14",
+      "scope": "v3 prompt vs the reviewed v2 prompt: only the shared pilot language-restriction paragraph was added",
+      "finding": "approved for this pilot (user-reported outcome of the Codex review); Codex also ran the language-gate/contract tests on the Mac, including real-tool v3 package validation, successfully",
+      "verdict": "approved",
+      "approved_for": [
+        "pilot_batch_a2"
+      ],
+      "answers_request_dated": "2026-10-14",
+      "status_note": "AI technical review at the user's request; NOT independent human certification"
+    },
+    {
+      "task_id": "oc22_gray2bin",
+      "package_version": "v3",
+      "prompt_sha256": "afa4000847db478a778a63ae79a651bce99340f79f84045f46dc701295fd4376",
+      "kind": "ai_technical_review",
+      "reviewer": "Codex (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-14",
+      "scope": "v3 prompt vs the reviewed v2 prompt: only the shared pilot language-restriction paragraph was added",
+      "finding": "approved for this pilot (user-reported outcome of the Codex review); Codex also ran the language-gate/contract tests on the Mac, including real-tool v3 package validation, successfully",
+      "verdict": "approved",
+      "approved_for": [
+        "pilot_batch_a2"
+      ],
+      "answers_request_dated": "2026-10-14",
+      "status_note": "AI technical review at the user's request; NOT independent human certification"
+    },
+    {
+      "task_id": "oc26_mux4to1",
+      "package_version": "v3",
+      "prompt_sha256": "3ea635638fdda0b838305d8f566233c6c901245fc6f6e234280b78613928a53b",
+      "kind": "ai_technical_review",
+      "reviewer": "Codex (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-14",
+      "scope": "v3 prompt vs the reviewed v2 prompt: only the shared pilot language-restriction paragraph was added",
+      "finding": "approved for this pilot (user-reported outcome of the Codex review); Codex also ran the language-gate/contract tests on the Mac, including real-tool v3 package validation, successfully",
+      "verdict": "approved",
+      "approved_for": [
+        "pilot_batch_a2"
+      ],
+      "answers_request_dated": "2026-10-14",
+      "status_note": "AI technical review at the user's request; NOT independent human certification"
     }
   ]
 }

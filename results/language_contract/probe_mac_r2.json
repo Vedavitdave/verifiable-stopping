@@ -1,0 +1,208 @@
+{
+  "commands": {
+    "icarus": "iverilog -g2012 -Wall -Winfloop -Wno-timescale -s TopModule -o '<tmp>/a.vvp' '<fixture.v>'",
+    "yosys": "yosys -q -s <tmp>/probe.ys",
+    "yosys_script": "read_verilog -sv <fixture.v>\nhierarchy -check -top TopModule\nproc\nflatten\nopt_clean\n"
+  },
+  "constructs": {
+    "always_comb_logic": {
+      "icarus": {
+        "accepted": true,
+        "error": null,
+        "exit": 0,
+        "warnings": []
+      },
+      "sha256": "cffc6b4f992877981e8c850e12717bfc2c2385e919af8e2ffc15e73662949c17",
+      "verdict": "both",
+      "yosys": {
+        "accepted": true,
+        "error": null,
+        "exit": 0
+      }
+    },
+    "break": {
+      "icarus": {
+        "accepted": true,
+        "error": null,
+        "exit": 0,
+        "warnings": []
+      },
+      "sha256": "853e4736f831941462566de45b6b0f7e14055d10316e1bc8fc54810916cb5fc7",
+      "verdict": "icarus_only",
+      "yosys": {
+        "accepted": false,
+        "error": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/verilog_eval_demo/tests/fixtures/language_contract/probe/break.v:5: ERROR: Can't resolve task name `\\break'.",
+        "exit": 1
+      }
+    },
+    "casez": {
+      "icarus": {
+        "accepted": true,
+        "error": null,
+        "exit": 0,
+        "warnings": []
+      },
+      "sha256": "3de4d791705055acc2410954d4733631501a7136989f73d477a482f20fab1434",
+      "verdict": "both",
+      "yosys": {
+        "accepted": true,
+        "error": null,
+        "exit": 0
+      }
+    },
+    "continue": {
+      "icarus": {
+        "accepted": true,
+        "error": null,
+        "exit": 0,
+        "warnings": []
+      },
+      "sha256": "e68c2aecc330900bcb8c38d628f95c80731890d79be69a92272425fa0fbf23ea",
+      "verdict": "icarus_only",
+      "yosys": {
+        "accepted": false,
+        "error": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/verilog_eval_demo/tests/fixtures/language_contract/probe/continue.v:5: ERROR: Can't resolve task name `\\continue'.",
+        "exit": 1
+      }
+    },
+    "function_plain": {
+      "icarus": {
+        "accepted": true,
+        "error": null,
+        "exit": 0,
+        "warnings": []
+      },
+      "sha256": "4d30a10a80139ee6d0b1ffbe89ba2c0d000730f5c08bc749f895fb5d357cf026",
+      "verdict": "both",
+      "yosys": {
+        "accepted": true,
+        "error": null,
+        "exit": 0
+      }
+    },
+    "function_return": {
+      "icarus": {
+        "accepted": true,
+        "error": null,
+        "exit": 0,
+        "warnings": []
+      },
+      "sha256": "658996b3843837c8dc4bcd57f6ab6d275d85ced72eff6e6cff5161e3ee239d76",
+      "verdict": "icarus_only",
+      "yosys": {
+        "accepted": false,
+        "error": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/verilog_eval_demo/tests/fixtures/language_contract/probe/function_return.v:7: ERROR: syntax error, unexpected TOK_ID",
+        "exit": 1
+      }
+    },
+    "generate_for": {
+      "icarus": {
+        "accepted": true,
+        "error": null,
+        "exit": 0,
+        "warnings": []
+      },
+      "sha256": "89c0f1a1e64c254c31aa9b6a6d05d673dfbe01536e4f742336900039a9eb6cbb",
+      "verdict": "both",
+      "yosys": {
+        "accepted": true,
+        "error": null,
+        "exit": 0
+      }
+    },
+    "initial_block": {
+      "icarus": {
+        "accepted": true,
+        "error": null,
+        "exit": 0,
+        "warnings": []
+      },
+      "sha256": "467319faacab0d7ecd79b325673ba2f6928ae0df284b0bf2eeff0bc7e5398c56",
+      "verdict": "both",
+      "yosys": {
+        "accepted": true,
+        "error": null,
+        "exit": 0
+      }
+    },
+    "int_loop_increment": {
+      "icarus": {
+        "accepted": true,
+        "error": null,
+        "exit": 0,
+        "warnings": []
+      },
+      "sha256": "f7e231faedc46e2c797700823869e4a24dbb2811c43f84d419693ecfb64b398d",
+      "verdict": "both",
+      "yosys": {
+        "accepted": true,
+        "error": null,
+        "exit": 0
+      }
+    },
+    "system_task": {
+      "icarus": {
+        "accepted": true,
+        "error": null,
+        "exit": 0,
+        "warnings": []
+      },
+      "sha256": "9abbe0c21fd12c0c57a878edd289dc9935a50e8c4b06efa66732d487bdeea092",
+      "verdict": "both",
+      "yosys": {
+        "accepted": true,
+        "error": null,
+        "exit": 0
+      }
+    },
+    "unique_case": {
+      "icarus": {
+        "accepted": true,
+        "error": null,
+        "exit": 0,
+        "warnings": []
+      },
+      "sha256": "90e1e21374fc9178532e0b8d79bba75072c8c2c8f2006dc9a2ddfe2bae613d95",
+      "verdict": "both",
+      "yosys": {
+        "accepted": true,
+        "error": null,
+        "exit": 0
+      }
+    },
+    "while_loop": {
+      "icarus": {
+        "accepted": true,
+        "error": null,
+        "exit": 0,
+        "warnings": []
+      },
+      "sha256": "80caf52d241bbb035d96b175617f3d10079ff81e570e22889519ad4568a9fee7",
+      "verdict": "icarus_only",
+      "yosys": {
+        "accepted": false,
+        "error": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/verilog_eval_demo/tests/fixtures/language_contract/probe/while_loop.v:5: ERROR: While loops are only allowed in constant functions!",
+        "exit": 1
+      }
+    }
+  },
+  "environment": {
+    "conda_env": null,
+    "host": "Vedavits-MacBook-Air.local",
+    "paths": {
+      "iverilog": "/opt/homebrew/bin/iverilog",
+      "vvp": "/opt/homebrew/bin/vvp",
+      "yosys": "/opt/homebrew/bin/yosys"
+    },
+    "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "python_executable": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "versions": {
+      "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+      "yosys": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)"
+    }
+  },
+  "fixture_manifest_sha256": "eaeacb861033f267090cd1657cb93dc6cba4234eb96e626c71401233b41a4546",
+  "probe_script_sha256": "7eddb0f2decbf06e293acecf3a7415a4edeeea68a3094a1f43ddf64049e03b9d",
+  "schema": "language_probe/v2"
+}

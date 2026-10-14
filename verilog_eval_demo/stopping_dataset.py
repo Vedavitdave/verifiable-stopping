@@ -57,9 +57,9 @@ if str(HERE) not in sys.path:
 
 from ace import trajectory as TRAJ                       # noqa: E402
 from ace._reuse import normalize_code                    # noqa: E402
-from ace.schema import GATE_CONTRACT_VERSION             # noqa: E402
+from ace.schema import GATE_CONTRACT_VERSION, GATE_CONTRACT_VERSIONS   # noqa: E402
 
-SCHEMA = "stopping_dataset/v3"
+SCHEMA = "stopping_dataset/v4"
 SUCCESS_GATED = "icarus_and_formal"
 SUCCESS_SIMULATION = "simulation"
 SUCCESS_DEFINITIONS = (SUCCESS_GATED, SUCCESS_SIMULATION)
@@ -72,6 +72,8 @@ VERILOGEVAL_ID = re.compile(r"^Prob\d{3}_")
 EQUIVALENT, COUNTEREXAMPLE, UNKNOWN = "EQUIVALENT", "COUNTEREXAMPLE", "UNKNOWN/TIMEOUT"
 FORMAL_NOT_RUN = "NOT_RUN_COMPILE_FAILURE"
 FORMAL_UNSUPPORTED = "NOT_SUPPORTED"
+FORMAL_NOT_RUN_LANGUAGE = "NOT_RUN_LANGUAGE_REJECT"     # formal_gate/v2: contract violation, no checker ran
+LANGUAGE_REJECT = "language_reject"
 FORMAL_VALUES = frozenset({EQUIVALENT, COUNTEREXAMPLE, UNKNOWN, FORMAL_NOT_RUN, FORMAL_UNSUPPORTED})
 UNSUPPORTED_REASONS = frozenset({"scope_violation"})
 
@@ -84,7 +86,7 @@ HISTORY = ("candidate_index", "remaining_budget", "current_rung", "highest_rung_
            "distinct_actions_so_far", "no_improvement_streak", "compile_failures_so_far",
            "last_compiled", "duplicate_generations_so_far", "truncated_generations_so_far",
            "cumulative_tokens", "last_step_tokens", "last_edit_fraction", "min_novelty",
-           "candidate_lines")
+           "candidate_lines", "language_reject_last", "language_rejects_so_far")
 SIMULATION = ("sim_pass_last", "sim_mismatch_fraction", "best_mismatch_fraction_so_far",
               "mismatch_fraction_change", "sim_outputs_mismatching_fraction",
               "sim_first_mismatch_index", "sim_unknown")
@@ -178,6 +180,8 @@ class Cand:
     cex_output_bit_fraction: Optional[float]
     sim_s: float
     formal_s: Optional[float]
+    language_checked: bool = False         # formal_gate/v2 runs only
+    language_reject: bool = False          # a positively identified contract violation
 
 
 def _sim_outputs(sim_output: Optional[str]) -> tuple:
@@ -222,9 +226,9 @@ def _formal_label(result: Optional[str], reason: Optional[str]) -> Optional[str]
 def _candidate(traj_path, rec, side: Optional[dict], success_definition: str) -> Cand:
     gate = rec.get("formal_gate")
     if success_definition == SUCCESS_GATED:
-        if not gate or gate.get("contract") != GATE_CONTRACT_VERSION:
-            raise AdapterError(f"{traj_path}: iteration {rec['iteration']} has no {GATE_CONTRACT_VERSION} "
-                               "gate record; not a formal-gated run")
+        if not gate or gate.get("contract") not in GATE_CONTRACT_VERSIONS:
+            raise AdapterError(f"{traj_path}: iteration {rec['iteration']} has no formal-gate record "
+                               f"({' or '.join(GATE_CONTRACT_VERSIONS)}); not a formal-gated run")
         if side is not None:
             raise AdapterError("gated runs carry their own formal results; no side file")
     elif gate is not None:
@@ -234,10 +238,16 @@ def _candidate(traj_path, rec, side: Optional[dict], success_definition: str) ->
         sim_pass = bool(gate["sim_pass"])
         raw_metric = gate.get("icarus_metric") or {}
         f = gate.get("formal") or {}
-        formal = FORMAL_NOT_RUN if not compiled else _formal_label(f.get("result"), f.get("reason"))
-        cex, formal_s = f.get("counterexample"), f.get("elapsed_s")
-        success = bool(rec.get("pass")) and gate["decision"] == "accept"
         decision = gate["decision"]
+        language_checked = gate["contract"] != GATE_CONTRACT_VERSION
+        language_reject = decision == LANGUAGE_REJECT
+        if language_reject and not (gate.get("language") or {}).get("violations"):
+            raise AdapterError(f"{traj_path}: iteration {rec['iteration']}: language_reject without "
+                               "identified violations")
+        formal = (FORMAL_NOT_RUN_LANGUAGE if language_reject else FORMAL_NOT_RUN if not compiled
+                  else _formal_label(f.get("result"), f.get("reason")))
+        cex, formal_s = f.get("counterexample"), f.get("elapsed_s")
+        success = bool(rec.get("pass")) and decision == "accept"
     else:
         sim_pass = bool(rec.get("pass"))
         raw_metric = rec.get("metric") or {}
@@ -247,6 +257,7 @@ def _candidate(traj_path, rec, side: Optional[dict], success_definition: str) ->
         formal = side.get("result") if side else None
         cex, formal_s = (side or {}).get("counterexample"), (side or {}).get("elapsed_s")
         success, decision = sim_pass, None
+        language_checked = language_reject = False
     out_frac, first = _sim_outputs(rec.get("sim_output"))
     gens = rec.get("generation_calls") or []
     return Cand(
@@ -262,7 +273,7 @@ def _candidate(traj_path, rec, side: Optional[dict], success_definition: str) ->
         code=_read_code(traj_path, rec), formal=formal, gate_decision=decision,
         cex_output_bit_fraction=_cex_fraction(cex),
         sim_s=float(rec.get("compile_latency_s") or 0) + float(rec.get("sim_latency_s") or 0),
-        formal_s=formal_s)
+        formal_s=formal_s, language_checked=language_checked, language_reject=language_reject)
 
 
 # ---------------------------------------------------------------- features (prefix only)
@@ -286,7 +297,7 @@ def features_at(prefix: list, cap: int) -> dict:
         "highest_rung_so_far": max((c.rung for c in prefix if c.rung is not None), default=None),
         "distinct_actions_so_far": len({c.action for c in prefix if c.action}),
         "no_improvement_streak": cur.no_improvement_streak,
-        "compile_failures_so_far": sum(not c.compiled for c in prefix),
+        "compile_failures_so_far": sum(not c.compiled and not c.language_reject for c in prefix),
         "last_compiled": int(cur.compiled),
         "duplicate_generations_so_far": sum(c.duplicates for c in prefix),
         "truncated_generations_so_far": sum(c.truncations for c in prefix),
@@ -295,6 +306,8 @@ def features_at(prefix: list, cap: int) -> dict:
         "last_edit_fraction": _distance(prev[-1].code, cur.code) if prev and codes_ok else None,
         "min_novelty": min(_distance(c.code, cur.code) for c in prev) if prev and codes_ok else None,
         "candidate_lines": len(cur.code.splitlines()) if cur.code is not None else None,
+        "language_reject_last": int(cur.language_reject) if cur.language_checked else None,
+        "language_rejects_so_far": sum(c.language_reject for c in prefix) if cur.language_checked else None,
         "sim_pass_last": int(cur.sim_pass),
         "sim_mismatch_fraction": cur.mismatch_frac,
         "best_mismatch_fraction_so_far": min(fr) if fr else None,
@@ -338,6 +351,11 @@ def adapt_trajectory(traj_path, task: dict, formal: dict, contract: dict, run_la
     if len(recs) > cap:
         raise AdapterError(f"{traj_path}: {len(recs)} candidates exceed the contract cap {cap}")
     cands = [_candidate(traj_path, r, formal.get((problem_id, r["iteration"])), sdef) for r in recs]
+    contracts = {(r.get("formal_gate") or {}).get("contract") for r in recs}
+    if term is not None and term.get("formal_gate"):
+        contracts.add(term["formal_gate"].get("contract"))
+    if len(contracts) > 1:
+        raise AdapterError(f"{traj_path}: mixed gate contracts in one run: {sorted(map(str, contracts))}")
     if any(c.success for c in cands[:-1]):
         raise AdapterError(f"{traj_path}: a candidate succeeded but the run continued")
     if sdef == SUCCESS_SIMULATION and any(c.sim_pass for c in cands[:-1]):
@@ -431,6 +449,8 @@ def adapt_trajectory(traj_path, task: dict, formal: dict, contract: dict, run_la
                "labelled": sum(r["label"] is not None for r in rows),
                "forced_stop_states_excluded": forced,
                "simulation_unknown_candidates": sum(c.sim_unknown for c in cands),
+               "gate_contract": next(iter(contracts), None),
+               "language_rejects": sum(c.language_reject for c in cands),
                "formal_audit": {"counts": formal_counts, "gate_decisions": decisions,
                                 "final_candidate": cands[-1].formal if cands else None,
                                 "disagreements": disagreements},
@@ -484,7 +504,8 @@ def build(run_dirs: list, manifest, formal_paths: Optional[list] = None) -> dict
             "terminal_counts": terminal_counts,
             "labelled_states": sum(r["label"] is not None for r in rows),
             "censored_states": sum(r["label"] is None for r in rows),
-            "disagreements": disagreements, "disagreement_counts": kinds}
+            "disagreements": disagreements, "disagreement_counts": kinds,
+            "language_rejects": sum(s.get("language_rejects", 0) for s in runs)}
 
 
 def main(argv=None) -> int:

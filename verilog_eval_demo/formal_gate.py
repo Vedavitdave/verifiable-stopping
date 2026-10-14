@@ -44,8 +44,10 @@ if str(HERE) not in sys.path:
 
 import diff_sim as DS                                    # noqa: E402
 import formal_equivalence as FE                          # noqa: E402
+import language_contract as LC                           # noqa: E402
 
-GATE_CONTRACT_VERSION = "formal_gate/v1"
+GATE_CONTRACT_VERSION = "formal_gate/v1"      # gated runs WITHOUT a language contract
+GATE_CONTRACT_V2 = "formal_gate/v2"           # v1 + the restricted-language pilot contract
 
 NOTICE_POLICY_VERSION = "formal-reject-notice/v1"
 NOTICE_TEXT = (
@@ -61,7 +63,9 @@ CONTINUE_FAIL = "continue_fail"
 NOT_RUN = "not_run"
 HALT_UNRESOLVED = "halt_unresolved"
 HALT_DISAGREEMENT = "halt_disagreement"
-DECISIONS = (ACCEPT, FORMAL_REJECT, CONTINUE_FAIL, NOT_RUN, HALT_UNRESOLVED, HALT_DISAGREEMENT)
+LANGUAGE_REJECT = "language_reject"           # v2 only: a positively identified contract violation
+DECISIONS = (ACCEPT, FORMAL_REJECT, CONTINUE_FAIL, NOT_RUN, HALT_UNRESOLVED, HALT_DISAGREEMENT,
+             LANGUAGE_REJECT)
 
 TERMINATION_UNRESOLVED = "success_gate_unresolved"
 TERMINATION_DISAGREEMENT = "checker_disagreement"
@@ -76,8 +80,9 @@ MISMATCH_LINE = re.compile(r"Mismatches:\s*(\d+)\s+in\s+(\d+)\s+samples")
 # The record contract (field sets and version) lives in ace/schema.py with the rest
 # of the trajectory contract; re-exported here for callers.
 from ace.schema import (GATE_CONTRACT_VERSION as _SCHEMA_GATE_VERSION,   # noqa: E402
+                        GATE_CONTRACT_V2 as _SCHEMA_GATE_V2,
                         GATE_FORMAL_REQUIRED, GATE_ITERATION_REQUIRED, GATE_TERMINAL_REQUIRED)
-assert _SCHEMA_GATE_VERSION == GATE_CONTRACT_VERSION
+assert _SCHEMA_GATE_VERSION == GATE_CONTRACT_VERSION and _SCHEMA_GATE_V2 == GATE_CONTRACT_V2
 
 
 class GateError(RuntimeError):
@@ -144,6 +149,26 @@ def adjudicate(verify: dict, formal_result: Optional[dict]) -> Outcome:
     return Outcome(CONTINUE_FAIL, loop_view, fclass)
 
 
+def language_outcome(verify: dict, violations: list) -> Outcome:
+    """formal_gate/v2: the candidate contains constructs this pilot's contract prohibits
+    (language_contract.scan found them; nothing was rewritten). Neither Icarus nor Yosys ran.
+    It is not success, not progress, and not a functional failure: the loop sees a decision of
+    its own, which ace/context.py keeps out of best / streak reset / hypothesis confirmation."""
+    if not violations:
+        raise GateError("language_reject needs at least one identified violation")
+    loop_view = dict(verify)
+    loop_view["passed"] = False
+    loop_view["formal_gate"] = LANGUAGE_REJECT
+    return Outcome(LANGUAGE_REJECT, loop_view, None, notice_applied=True,
+                   notes=[f"{v.construct} at line {v.line}" for v in violations])
+
+
+def language_record(violations: list) -> dict:
+    return {"contract": LC.CONTRACT_VERSION, "violations": [v.to_dict() for v in violations],
+            "notice_policy": LC.NOTICE_POLICY_VERSION, "notice_sha256": LC.NOTICE_SHA256,
+            "notice_text": LC.notice(violations) if violations else None}
+
+
 def feedback_with_notice(bounded: str, verify: dict) -> str:
     """Bounded Icarus feedback plus the fixed notice. Refuses to append the notice
     unless the feedback the agent sees really reports 0 mismatches on N samples, so
@@ -165,12 +190,22 @@ def formal_record(result: Optional[dict]) -> Optional[dict]:
 
 
 def iteration_record(outcome: Outcome, verify: dict, formal_result: Optional[dict],
-                     icarus_metric: dict) -> dict:
-    return {"contract": GATE_CONTRACT_VERSION, "decision": outcome.decision,
-            "icarus_metric": icarus_metric,
-            "sim_pass": bool(verify.get("passed")), "formal": formal_record(formal_result),
-            "notice_policy": NOTICE_POLICY_VERSION, "notice_sha256": NOTICE_SHA256,
-            "notice_applied": outcome.notice_applied, "halt_reason": outcome.halt_reason}
+                     icarus_metric: dict, contract: str = GATE_CONTRACT_VERSION,
+                     language: Optional[dict] = None) -> dict:
+    """`notice_*` describe the formal-reject notice (v1 meaning, unchanged). Under v2 the
+    `language` field is None unless this candidate was a language reject, in which case it
+    carries the violations and the language notice that was shown."""
+    rec = {"contract": contract, "decision": outcome.decision,
+           "icarus_metric": icarus_metric,
+           "sim_pass": bool(verify.get("passed")), "formal": formal_record(formal_result),
+           "notice_policy": NOTICE_POLICY_VERSION, "notice_sha256": NOTICE_SHA256,
+           "notice_applied": outcome.notice_applied and outcome.decision == FORMAL_REJECT,
+           "halt_reason": outcome.halt_reason}
+    if contract == GATE_CONTRACT_V2:
+        rec["language"] = language
+    elif language is not None:
+        raise GateError("a language record needs formal_gate/v2")
+    return rec
 
 
 def reference_as_candidate(text: str, reference_top: str, candidate_top: str) -> str:
@@ -196,22 +231,29 @@ class TaskGateSpec:
     expected_parameters: Optional[dict] = None
     solver_timeout_s: int = FE.DEFAULT_SOLVER_TIMEOUT_S
     wall_timeout_s: float = FE.DEFAULT_WALL_TIMEOUT_S
+    language_contract: Optional[str] = None   # e.g. "rtl_language/v1" (package v3); None = v1 gate
+
+    def __post_init__(self):
+        LC.check_version(self.language_contract)
 
     @classmethod
     def load(cls, path: pathlib.Path, reference_path: pathlib.Path) -> "TaskGateSpec":
         d = json.loads(pathlib.Path(path).read_text())
         allowed = {"reference_top", "candidate_top", "expected_parameters",
-                   "solver_timeout_s", "wall_timeout_s"}
+                   "solver_timeout_s", "wall_timeout_s", "language_contract"}
         extra = set(d) - allowed
         if extra:
             raise GateError(f"{path}: unknown gate settings {sorted(extra)}")
         return cls(reference_path=pathlib.Path(reference_path), **d)
 
     def to_dict(self) -> dict:
-        return {"reference_path": str(self.reference_path), "reference_top": self.reference_top,
-                "candidate_top": self.candidate_top, "expected_parameters": self.expected_parameters,
-                "solver_timeout_s": self.solver_timeout_s, "wall_timeout_s": self.wall_timeout_s,
-                "reference_sha256": FE.sha256(self.reference_path)}
+        d = {"reference_path": str(self.reference_path), "reference_top": self.reference_top,
+             "candidate_top": self.candidate_top, "expected_parameters": self.expected_parameters,
+             "solver_timeout_s": self.solver_timeout_s, "wall_timeout_s": self.wall_timeout_s,
+             "reference_sha256": FE.sha256(self.reference_path)}
+        if self.language_contract is not None:
+            d["language_contract"] = self.language_contract
+        return d
 
 
 class FormalGate:
@@ -268,10 +310,23 @@ class FormalGate:
                             f"({r.get('reason')}); task refused for the gated pilot")
         return self.preflight_result
 
+    @property
+    def contract(self) -> str:
+        return GATE_CONTRACT_V2 if self.spec.language_contract else GATE_CONTRACT_VERSION
+
+    def language_violations(self, code: str) -> list:
+        """Prohibited constructs in the candidate text ([] without a language contract).
+        Read-only: the candidate is never rewritten."""
+        return LC.scan(code) if self.spec.language_contract else []
+
     def config(self) -> dict:
-        return {"contract": GATE_CONTRACT_VERSION,
-                "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
-                "formal_runs_on": "every compiled candidate",
-                "notice_policy": NOTICE_POLICY_VERSION, "notice_text": NOTICE_TEXT,
-                "notice_sha256": NOTICE_SHA256, "task": self.spec.to_dict(),
-                "preflight": self.preflight_result}
+        cfg = {"contract": self.contract,
+               "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
+               "formal_runs_on": "every compiled candidate",
+               "notice_policy": NOTICE_POLICY_VERSION, "notice_text": NOTICE_TEXT,
+               "notice_sha256": NOTICE_SHA256, "task": self.spec.to_dict(),
+               "preflight": self.preflight_result}
+        if self.spec.language_contract:
+            cfg["language_contract"] = LC.describe()
+            cfg["language_check_runs_on"] = "every evaluated candidate, before Icarus"
+        return cfg

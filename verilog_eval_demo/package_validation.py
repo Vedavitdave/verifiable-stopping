@@ -119,7 +119,7 @@ def validate(spec_path, pkg_dir, work_root=None) -> dict:
 
     # 1. integrity + determinism
     m = TP.verify(pkg_dir, tid)
-    rebuilt = TP.build(spec_path, work / "rebuild")
+    rebuilt = TP.build(spec_path, work / "rebuild", version=m["package_version"])
     ck["integrity"] = {"hashes_match": True, "rebuild_identical": rebuilt["files"] == m["files"]}
     rep["package"] = {"files": m["files"], "test": m["test"]}
     iface = TP.interface_of(spec)
@@ -158,9 +158,12 @@ def validate(spec_path, pkg_dir, work_root=None) -> dict:
         miss_p = ((1 - share) ** n) if (share is not None and m["test"]["mode"] == "uniform_random") else None
         fclass = FG.classify_formal(f)
         want_wrong = c["expect"] == "wrong"
+        lang = [v.to_dict() for v in gate.language_violations(c["code"])]
         ok = (fclass == (FG.F_COUNTEREXAMPLE if want_wrong else FG.F_EQUIVALENT)
               and (ex is None or (ex.get("ok") and (share > 0) == want_wrong))
               and (want_wrong or sv["passed"])
+              # under a language contract the correct candidate must itself be permitted
+              and (want_wrong or not lang)
               # an exhaustive pinned test must never pass a wrong candidate
               and not (want_wrong and sv["passed"] and m["test"]["mode"] == "every_input"))
         rows.append({"id": c["id"], "expect": c["expect"], "kind": c["kind"],
@@ -172,6 +175,7 @@ def validate(spec_path, pkg_dir, work_root=None) -> dict:
                      "exhaustive_seconds": ex.get("seconds") if ex else None,
                      "implied_miss_probability_pinned_random": miss_p,
                      "sampled_missed_a_wrong_candidate": want_wrong and sv["passed"],
+                     "language_violations": lang,
                      "ok": bool(ok)})
     ck["candidates"] = rows
 
@@ -215,6 +219,12 @@ def scripted_gated_run(spec: dict, pkg_dir: pathlib.Path, work: pathlib.Path, *,
     else:
         target = None
         script = [wrong, correct]
+    # Package v3 (formal_gate/v2): the run starts with a scripted candidate that violates the
+    # pilot language contract (an `initial` block added to the correct design). It must be
+    # language-rejected without simulation or proof, consume one attempt, and not be progress.
+    language = bool(m.get("language_contract"))
+    if language:
+        script = [correct.replace("endmodule", "  initial begin end\nendmodule", 1)] + script
     gens = list(script)
 
     def fake_gen(prompt, temperature, **kw):
@@ -256,16 +266,35 @@ def scripted_gated_run(spec: dict, pkg_dir: pathlib.Path, work: pathlib.Path, *,
     data = SD.build([run_dir], manifest)
     rows = data["rows"]
     f = [r["features"] for r in rows]
+    lang_expect = {}
+    if language:
+        r0, f0 = recs[0], f[0] if f else {}
+        lang_expect = {
+            "language_reject_first": r0["formal_gate"]["decision"] == FG.LANGUAGE_REJECT,
+            "language_not_simulated": r0["compile_ok"] is False and r0["sim_ran"] is False
+                                      and r0["formal_gate"]["formal"] is None,
+            "language_violation_recorded": [v["construct"] for v in
+                                            r0["formal_gate"]["language"]["violations"]] == ["initial"],
+            "language_notice_shown": r0["verifier_output_bounded"].startswith("LANGUAGE CHECK"),
+            "language_not_progress": r0["context_after"]["improvement_from_best"] == "LANGUAGE_REJECT",
+            "language_features": (f0.get("language_reject_last"), f0.get("language_rejects_so_far")) == (1, 1),
+            "language_label_from_later_success": rows[0]["label"] == 1,
+            "gate_contract_v2": all(r["formal_gate"]["contract"] == FG.GATE_CONTRACT_V2 for r in recs),
+        }
+        recs, f, rows_tail = recs[1:], f[1:], rows[1:]
+        decisions = decisions[1:]
+    else:
+        rows_tail = rows
     if not reject_possible:
         expect = {
             "terminal": term["termination_reason"] == "verifier_pass" and summary["solved"],
             "decisions": decisions == [FG.CONTINUE_FAIL, FG.ACCEPT],
             "sim_pass_per_candidate": [r["sim_pass"] for r in recs] == [False, True],
             "no_notice": [r["formal_gate"]["notice_applied"] for r in recs] == [False, False],
-            "labels": [r["label"] for r in rows] == [1],
+            "labels": [r["label"] for r in rows_tail] == [1],
             "features_state1": len(f) == 1 and f[0]["sim_pass_last"] == 0 and f[0]["formal_reject_last"] == 0
                                and (f[0]["sim_mismatch_fraction"] or 0) > 0,
-            "diagnostic": [r["diagnostic_icarus_pass_later"] for r in rows] == [1],
+            "diagnostic": [r["diagnostic_icarus_pass_later"] for r in rows_tail] == [1],
             "no_disagreement": not data["disagreement_counts"],
         }
     else:
@@ -274,15 +303,17 @@ def scripted_gated_run(spec: dict, pkg_dir: pathlib.Path, work: pathlib.Path, *,
         "decisions": decisions == [FG.CONTINUE_FAIL, FG.FORMAL_REJECT, FG.ACCEPT],
         "sim_pass_per_candidate": [r["sim_pass"] for r in recs] == [False, True, True],
         "notice_on_reject_only": [r["formal_gate"]["notice_applied"] for r in recs] == [False, True, False],
-        "labels": [r["label"] for r in rows] == [1, 1],
+        "labels": [r["label"] for r in rows_tail] == [1, 1],
         "features_state2": len(f) == 2 and (f[1]["sim_pass_last"], f[1]["formal_reject_last"],
                                             f[1]["formal_rejects_so_far"]) == (1, 1, 1),
         "features_state1": len(f) == 2 and f[0]["sim_pass_last"] == 0 and (f[0]["sim_mismatch_fraction"] or 0) > 0,
         "reject_not_progress": recs[1]["context_after"]["improvement_from_best"] == "FORMAL_REJECT",
-        "diagnostic": [r["diagnostic_icarus_pass_later"] for r in rows] == [1, 1],
+        "diagnostic": [r["diagnostic_icarus_pass_later"] for r in rows_tail] == [1, 1],
         "disagreement_reported": data["disagreement_counts"] == {"icarus_pass_formal_counterexample": 1},
     }
+    expect.update(lang_expect)
     return {"ok": all(expect.values()), "expectations": expect, "rare_input": target,
+            "language_reject_step": "exercised" if language else "no language contract",
             "formal_reject_step": "exercised" if reject_possible else
             "not possible: the pinned test covers every input",
             "decisions": decisions, "labels": [r["label"] for r in rows],
