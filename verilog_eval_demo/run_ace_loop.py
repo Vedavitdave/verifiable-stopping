@@ -429,11 +429,15 @@ def run_problem(
                 "halt_reason": gate_halt,
                 "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
                 "notice_policy": FG.NOTICE_POLICY_VERSION, "notice_sha256": FG.NOTICE_SHA256}}
-            if success_gate.contract == FG.GATE_CONTRACT_V2:
+            if success_gate.contract in FG.LANGUAGE_CONTRACTS:
                 gate_terminal["formal_gate"].update({
                     "language_contract": success_gate.spec.language_contract,
                     "language_notice_policy": FG.LC.NOTICE_POLICY_VERSION,
                     "language_notice_sha256": FG.LC.NOTICE_SHA256})
+            if success_gate.contract in FG.CHECKER_CONTRACTS:
+                gate_terminal["formal_gate"].update({
+                    "checker": success_gate.spec.checker_version,
+                    "replay_timeout_s": success_gate.spec.replay_timeout_s})
         # A terminal record, so trajectory.jsonl alone says why the run ended.
         # Iteration records carry termination_reason=None by construction: at the
         # moment one is written the Coordinator decided to ACT, not to stop. Without
@@ -545,22 +549,29 @@ def main(argv=None) -> int:
         cfg["problems_dir"] = str(args.problems_dir)
     if args.success_gate == "formal":
         # One gate contract per run: every task's gate settings must agree on the language
-        # contract (none -> formal_gate/v1, rtl_language/v1 -> formal_gate/v2).
-        langs = set()
+        # contract and the checker (none -> formal_gate/v1, rtl_language/v1 -> formal_gate/v2,
+        # rtl_language/v1 + checker formal_equivalence/v2 -> formal_gate/v3).
+        langs, specs = set(), []
         for pid in ids:
             _, _, ref = problem_paths(pid, args.problems_dir)
             try:
-                langs.add(FG.TaskGateSpec.load(ref.parent / f"{pid}_gate.json", ref).language_contract)
+                spec = FG.TaskGateSpec.load(ref.parent / f"{pid}_gate.json", ref)
             except Exception as exc:
                 print(f"refusing: cannot read gate settings for {pid}: {exc}", file=sys.stderr)
                 return 2
+            specs.append(spec)
+            langs.add(spec.language_contract)
         if len(langs) != 1:
             print(f"refusing: tasks disagree on the language contract: {sorted(map(str, langs))}",
                   file=sys.stderr)
             return 2
+        checkers = {(s.checker_version, s.replay_timeout_s) for s in specs}
+        if len(checkers) != 1:
+            print(f"refusing: tasks disagree on the checker: {sorted(map(str, checkers))}", file=sys.stderr)
+            return 2
         lang = langs.pop()
         cfg["success_gate"] = {
-            "contract": FG.GATE_CONTRACT_V2 if lang else FG.GATE_CONTRACT_VERSION,
+            "contract": FG.contract_for(specs[0]),
             "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
             "formal_runs_on": "every compiled candidate",
             "notice_policy": FG.NOTICE_POLICY_VERSION, "notice_text": FG.NOTICE_TEXT,
@@ -569,6 +580,8 @@ def main(argv=None) -> int:
         if lang:
             cfg["success_gate"]["language_contract"] = FG.LC.describe()
             cfg["success_gate"]["language_notice_template"] = FG.LC.NOTICE_TEMPLATE
+        if specs[0].checker_version:
+            cfg["success_gate"].update(FG.checker_settings(specs[0]))
 
     print(f"ACE harness | run {run_id} | {len(ids)} problem(s)")
     print(json.dumps(cfg, indent=2))

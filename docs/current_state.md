@@ -639,6 +639,43 @@ contamination risk. Not mitigated.
   are never progress or functional failures; unexplained tool errors still halt. Suite 538 run, 33 skipped, OK.
   v3 reviews recorded and Mac real-tool tests passed (D-91). Needs: two commits (C1 code, 48 paths -> NSCC; C2 A1 evidence, 54 paths, no candidate sources, D-92),
   bundle transfer with `nscc/update_pilot_checkout.sh` (not git pull), then `pilot-a2-r1`.
+- **pilot-a2-r1 RUN and REVIEWED (D-93, `docs/pilot_batch_a2_results_r1.md`):** job `25840839.pbs101` at `2d89ee8`:
+  8 solved, 1 cap, 0 unresolved; 31 of 58 candidates were language rejects (bitscan only); 2 formal rejects caught
+  an Icarus coverage gap (bitscan vectors never exercise output bits 0-4); 2 replay timeouts were the candidate
+  replay, not SAT (verdicts stay UNKNOWN). 49 labelled states from 2 tasks / 2 projects; all 19 negatives from one run.
+  Raw batch inventoried (1,206 files) and unchanged. PROPOSED: fixes F1-F5, offline re-check of the 84 recorded
+  candidates, then 40-task packaging and a 40 x 2 collection batch. Next: the Mac replay probe, then review of F1-F5.
+- **Checker v2 / gate v3 / package v4 IMPLEMENTED (D-94, `docs/checker_v2_package_v4.md`):** replay budget (`replay_timeout`),
+  Yosys structural check (`unsupported_structure`, not a functional verdict, no notice), `vector_rule/v1` directed + v3 random
+  vectors, adapter v5 phase/duplicate diagnostics and pooling guard; D-93 counterfactual wording corrected. Offline suite 590/38
+  skipped OK. PENDING on the Mac: real-tool tests and `candidate_recheck.py --recheck-id recheck-d94-r1` over the 84 saved
+  candidates (no model). Then sourcing for the proposed >= 40-task, >= 12-project collection.
+- **recheck-d94-r1 DONE (Mac) and reconciled; source audit r1 and first 10 packages PREPARED (D-95):** recheck 70 unchanged + 14
+  expected; the 2 unexpected gray2bin changes are multiply-driven candidates whose confirmed counterexamples checker v2 withholds by
+  design (`docs/recheck_d94_r1.md`). Source audit: 18 eligible-pending tasks / 11 projects / 2 sources vs targets 40 / 12 (short;
+  nothing relaxed; `docs/source_audit_r1.md`). First 10 tasks specified and packaged (v4); admission checks pending on the Mac.
+  Proposed: 10 x 2 first batch, GBT readiness check (`fit_readiness.py`), isolated scikit-learn venv (`docs/first_collection_plan.md`).
+- **collection_b1 PREPARED, NOT SUBMITTED (D-96, `docs/collection_b1.md`):** 9 Mac-validated tasks x seed 0 under package v4 /
+  formal_gate/v3 / rtl_language/v1, cap 20; lock 4b5f5fcf, bundle 47f899ce; runner `nscc/run_collection_b1.pbs`; AI self-review of
+  descriptions recorded as not independent. ot_ascon_sbox excluded (Yosys ROM inference -> false scope_violation; fix proposed).
+  Launch needs: commits C3 (main + cherry-pick onto pilot-a2-launch as collection-b1-launch) and C4 (main only), bundle transfer with
+  `update_pilot_checkout.sh` (FROM_COMMITS=C1, EXTRA_INVENTORIES=A2), unbundle, qsub.
+- **ROM false-refusal FIXED before launch (D-97, `docs/checker_v3_package_v5.md`); collection_b1 moved to it, NOT SUBMITTED:**
+  checker formal_equivalence/v3 (= v2 with Yosys `proc -norom`), formal_gate/v4, package v5 (= v4 prompts/vectors; only the
+  gate checker differs). v1/v2/v3-gate behaviour and the VerilogEval default unchanged (golden passes). collection_b1 = same 9
+  tasks, seed 0, package v5 / formal_gate/v4; new lock 2f5d07d1, bundle bafea8c2 (D-96 ones superseded, unused, moved to
+  `_to_delete`); reviews still bind (identical prompt bytes). Offline suite 653 / 51 skipped OK. PENDING on the Mac (Codex,
+  `docs/collection_b1.md` §7a): `proc -norom` on Yosys 0.69, real-tool tests, recheck-d97-r1 vs recheck-d94-r1 (prediction 84/84
+  identical), v5 validation of 13 packages incl. ot_ascon_sbox, source-audit tools under v3. ot_ascon_sbox stays out of b1.
+- **Mac evidence for D-97 recorded; update-script root guard fixed (D-98):** 30/30 checker-v3 tests; 13/13 v5 packages (ascon 4/4,
+  validated, NOT added); recheck-d97-r1 84/84 identical to d94-r1, 0 unexpected; PRESENT-SBOX now ok under v3; inventories OK;
+  bundle bafea8c2 reproduced. Mac Yosys is `0.69+post` (143eb14), so NSCC's `-norom` is still to be seen in preflight. The 5
+  `test_update_checkout` failures: `pwd` (logical, /var) vs git top level (physical, /private/var); now compared with `pwd -P`,
+  subdirectories still refused, 12 tests (5 new). Next: Mac rerun of that test file, then commits C3/C4 when authorised.
+- **collection_b1 READY TO COMMIT, NOT SUBMITTED (D-99):** Mac final suite 658 tests, 0 failures, 1 skip. Final lists:
+  C3 55 files (code, tests, specs, docs; no results/) -> main, then cherry-picked as collection-b1-launch for NSCC; C4 83 evidence
+  files -> main only (server logs excluded). Launch path rehearsed on scratch clones: fast-forward from C1 with both batches intact;
+  main-based commit refused. Estimate ~0.15-0.29 M tokens, 10-25 min on one A100. Next: §7 of `docs/collection_b1.md` when authorised.
 
 ## Exact recommended next step
 

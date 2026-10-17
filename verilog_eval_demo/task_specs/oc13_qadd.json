@@ -1,0 +1,111 @@
+{
+  "schema": "task_spec/v1",
+  "task_id": "oc13_qadd",
+  "provenance": {
+    "source": "OpenCores",
+    "project": "verilog_fixed_point_math_library",
+    "project_url": "https://opencores.org/projects/verilog_fixed_point_math_library",
+    "oc_id": "OC-13",
+    "upstream_file": "qadd.v, trunk Rev 4",
+    "local_file": "external_sources/opencores_pilot/OC-13_qadd/qadd.v",
+    "source_sha256": "81f4836e271aa4d8f021d2e9e02ce3963644237e7aa3f2f2216eb7a1cc769a46",
+    "license": "LGPL, declared on the project overview page and in the project's License.txt (consistent)",
+    "screening_record": "docs/opencores_pilot_manifest.md (OC-13); re-screened in docs/source_audit_r1.md"
+  },
+  "reference": {
+    "top": "qadd",
+    "parameters": {
+      "Q": 15,
+      "N": 32
+    },
+    "core_module_name": "pkg_oc13_qadd_core",
+    "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the shipped default parameters explicitly."
+  },
+  "interface": [
+    {
+      "name": "a",
+      "direction": "input",
+      "width": 32
+    },
+    {
+      "name": "b",
+      "direction": "input",
+      "width": 32
+    },
+    {
+      "name": "c",
+      "direction": "output",
+      "width": 32
+    }
+  ],
+  "description": "This circuit adds two numbers held in sign-magnitude form. It is purely combinational: the output depends only on the current inputs. In a, b and c, bit 31 is the sign (0 positive, 1 negative) and bits 30 to 0 are an unsigned magnitude. If a and b have the same sign bit, the magnitude of c is the magnitude of a plus the magnitude of b, keeping only the low 31 bits (any carry out of bit 30 is dropped), and the sign of c is that common sign bit; this applies even when both magnitudes are 0. If the sign bits differ, the magnitude of c is the larger magnitude minus the smaller one. If the two magnitudes are equal, c is 0 with sign bit 0. Otherwise the sign of c is the sign bit of the operand with the larger magnitude. For example, a = 00000005 (hex, +5) and b = 80000003 (-3) give c = 00000002; a = 80000002 (-2) and b = 00000007 (+7) give c = 00000005; a = 00000004 and b = 80000004 give c = 00000000; a = 80000000 and b = 80000000 give c = 80000000.",
+  "test": {
+    "max_random_vectors": 512,
+    "rule": "package v4: vector_rule/v1 directed vectors then 512 seeded random vectors, or every input when 2^input_bits <= 512",
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+  },
+  "gate": {
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120,
+    "expected_parameters": {}
+  },
+  "formal_available_at_evaluation": true,
+  "validation_candidates": [
+    {
+      "id": "P1",
+      "expect": "correct",
+      "kind": "semantic_rewrite",
+      "description": "separate same-sign and different-sign paths",
+      "code": "module TopModule(input [31:0] a, input [31:0] b, output [31:0] c);\n  wire [30:0] ma = a[30:0];\n  wire [30:0] mb = b[30:0];\n  wire same = (a[31] == b[31]);\n  wire [30:0] sum = ma + mb;\n  wire a_big = (ma > mb);\n  wire [30:0] diff = a_big ? (ma - mb) : (mb - ma);\n  wire dsign = a_big ? a[31] : ((ma == mb) ? 1'b0 : b[31]);\n  assign c = same ? {a[31], sum} : {dsign, diff};\nendmodule\n"
+    },
+    {
+      "id": "W1",
+      "expect": "wrong",
+      "kind": "twos_complement_add",
+      "description": "plain 32-bit two's-complement addition",
+      "code": "module TopModule(input [31:0] a, input [31:0] b, output [31:0] c);\n  assign c = a + b;\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.75138,
+        "basis": "200,000 seeded random inputs (estimate), Python models",
+        "v4_vectors_distinguishing": 506,
+        "v3_vectors_distinguishing": 380
+      }
+    },
+    {
+      "id": "W2",
+      "expect": "wrong",
+      "kind": "equal_magnitude_sign",
+      "description": "equal magnitudes with different signs take the sign of b",
+      "code": "module TopModule(input [31:0] a, input [31:0] b, output [31:0] c);\n  wire [30:0] ma = a[30:0];\n  wire [30:0] mb = b[30:0];\n  wire same = (a[31] == b[31]);\n  wire [30:0] sum = ma + mb;\n  wire a_big = (ma > mb);\n  wire [30:0] diff = a_big ? (ma - mb) : (mb - ma);\n  wire dsign = a_big ? a[31] : b[31];\n  assign c = same ? {a[31], sum} : {dsign, diff};\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.0,
+        "basis": "200,000 seeded random inputs (estimate), Python models",
+        "v4_vectors_distinguishing": 2,
+        "v3_vectors_distinguishing": 0
+      }
+    },
+    {
+      "id": "W3",
+      "expect": "wrong",
+      "kind": "carry_into_sign",
+      "description": "same-sign carry out of bit 30 spills into the sign bit",
+      "code": "module TopModule(input [31:0] a, input [31:0] b, output [31:0] c);\n  wire [30:0] ma = a[30:0];\n  wire [30:0] mb = b[30:0];\n  wire same = (a[31] == b[31]);\n  wire [31:0] sum = {a[31], 31'd0} + {1'b0, ma} + {1'b0, mb};\n  wire a_big = (ma > mb);\n  wire [30:0] diff = a_big ? (ma - mb) : (mb - ma);\n  wire dsign = a_big ? a[31] : ((ma == mb) ? 1'b0 : b[31]);\n  assign c = same ? sum : {dsign, diff};\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.24852,
+        "basis": "200,000 seeded random inputs (estimate), Python models",
+        "v4_vectors_distinguishing": 194,
+        "v3_vectors_distinguishing": 133
+      }
+    }
+  ],
+  "description_audit": {
+    "ai_reviews": [],
+    "human_review": {
+      "status": "pending",
+      "reviewer": null,
+      "date": null
+    },
+    "scope": "behaviour specified for binary (0/1) inputs only"
+  },
+  "validation_note": "Candidates and their predicted exposure were fixed before any tool run (D-95). Bugs are injected for validation only; collection starts from the description."
+}

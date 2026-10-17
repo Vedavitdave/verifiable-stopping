@@ -1,0 +1,105 @@
+{
+  "schema": "task_spec/v1",
+  "task_id": "cv32_popcnt",
+  "provenance": {
+    "source": "GitHub",
+    "project": "cv32e40p",
+    "project_url": "https://github.com/openhwgroup/cv32e40p",
+    "commit": "b353438ff469c030c89f6804f3b24a2852880e8b",
+    "audit_id": "CV32-POPCNT",
+    "upstream_file": "rtl/cv32e40p_popcnt.sv",
+    "local_file": "external_sources/source_audit/cv32e40p/b353438ff469/rtl/cv32e40p_popcnt.sv",
+    "source_sha256": "7a2dbeded21929832b40fc8d068b35b7281c75a63c426feed207127d4da08e4e",
+    "license": "SHL-0.51",
+    "license_evidence": "LICENSE + per-file header",
+    "screening_record": "docs/source_audit_r1.md; verilog_eval_demo/task_specs/source_audit/r1_offline.json"
+  },
+  "reference": {
+    "top": "cv32e40p_popcnt",
+    "parameters": {},
+    "core_module_name": "pkg_cv32_popcnt_core",
+    "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the shipped default parameters explicitly."
+  },
+  "interface": [
+    {
+      "name": "in_i",
+      "direction": "input",
+      "width": 32
+    },
+    {
+      "name": "result_o",
+      "direction": "output",
+      "width": 6
+    }
+  ],
+  "description": "This circuit counts the 1 bits of a 32-bit word. It is purely combinational: the output depends only on the current input. result_o is the number of bits of in_i that are 1, from 0 to 32, as an unsigned 6-bit number. For example, in_i = 00000000 (hex) gives 0, in_i = 0000000F gives 4, and in_i = FFFFFFFF gives 32.",
+  "test": {
+    "max_random_vectors": 512,
+    "rule": "package v4: vector_rule/v1 directed vectors then 512 seeded random vectors, or every input when 2^input_bits <= 512",
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+  },
+  "gate": {
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120,
+    "expected_parameters": {}
+  },
+  "formal_available_at_evaluation": true,
+  "validation_candidates": [
+    {
+      "id": "P1",
+      "expect": "correct",
+      "kind": "semantic_rewrite",
+      "description": "accumulate bit by bit",
+      "code": "module TopModule(input [31:0] in_i, output reg [5:0] result_o);\n  integer k;\n  always @(*) begin\n    result_o = 6'd0;\n    for (k = 0; k < 32; k = k + 1)\n      result_o = result_o + in_i[k];\n  end\nendmodule\n"
+    },
+    {
+      "id": "W1",
+      "expect": "wrong",
+      "kind": "half_word",
+      "description": "counts only bits 15 to 0",
+      "code": "module TopModule(input [31:0] in_i, output reg [5:0] result_o);\n  integer k;\n  always @(*) begin\n    result_o = 6'd0;\n    for (k = 0; k < 16; k = k + 1)\n      result_o = result_o + in_i[k];\n  end\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.99999,
+        "basis": "200,000 seeded random inputs (estimate), Python models",
+        "v4_vectors_distinguishing": 574,
+        "v3_vectors_distinguishing": 512
+      }
+    },
+    {
+      "id": "W2",
+      "expect": "wrong",
+      "kind": "narrow_count",
+      "description": "5-bit count: 32 ones wraps to 0",
+      "code": "module TopModule(input [31:0] in_i, output reg [5:0] result_o);\n  integer k;\n  reg [4:0] n;\n  always @(*) begin\n    n = 5'd0;\n    for (k = 0; k < 32; k = k + 1)\n      n = n + in_i[k];\n    result_o = {1'b0, n};\n  end\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.0,
+        "basis": "200,000 seeded random inputs (estimate), Python models",
+        "v4_vectors_distinguishing": 1,
+        "v3_vectors_distinguishing": 0
+      }
+    },
+    {
+      "id": "W3",
+      "expect": "wrong",
+      "kind": "counts_zeros",
+      "description": "counts the 0 bits",
+      "code": "module TopModule(input [31:0] in_i, output reg [5:0] result_o);\n  integer k;\n  always @(*) begin\n    result_o = 6'd0;\n    for (k = 0; k < 32; k = k + 1)\n      result_o = result_o + !in_i[k];\n  end\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.85948,
+        "basis": "200,000 seeded random inputs (estimate), Python models",
+        "v4_vectors_distinguishing": 537,
+        "v3_vectors_distinguishing": 445
+      }
+    }
+  ],
+  "description_audit": {
+    "ai_reviews": [],
+    "human_review": {
+      "status": "pending",
+      "reviewer": null,
+      "date": null
+    },
+    "scope": "behaviour specified for binary (0/1) inputs only"
+  },
+  "validation_note": "Candidates and their predicted exposure were fixed before any tool run (D-95). Bugs are injected for validation only; collection starts from the description."
+}

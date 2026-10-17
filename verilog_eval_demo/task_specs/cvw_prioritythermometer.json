@@ -1,0 +1,107 @@
+{
+  "schema": "task_spec/v1",
+  "task_id": "cvw_prioritythermometer",
+  "provenance": {
+    "source": "GitHub",
+    "project": "cvw",
+    "project_url": "https://github.com/openhwgroup/cvw",
+    "commit": "9f672c914c37f81e03c99b00cdd442d690485f9f",
+    "audit_id": "CVW-PRITHERM",
+    "upstream_file": "src/generic/prioritythermometer.sv",
+    "local_file": "external_sources/source_audit/cvw/9f672c914c37/src/generic/prioritythermometer.sv",
+    "source_sha256": "857f1a169bd0587955b1f5273ac884296d1522e9ccb8393e819d664c131ac5e8",
+    "license": "Apache-2.0 WITH SHL-2.1",
+    "license_evidence": "LICENSE + per-file SPDX header (some files carry only a copyright line; see per-candidate)",
+    "screening_record": "docs/source_audit_r1.md; verilog_eval_demo/task_specs/source_audit/r1_offline.json"
+  },
+  "reference": {
+    "top": "prioritythermometer",
+    "parameters": {
+      "N": 8
+    },
+    "core_module_name": "pkg_cvw_prioritythermometer_core",
+    "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the shipped default parameters explicitly."
+  },
+  "interface": [
+    {
+      "name": "a",
+      "direction": "input",
+      "width": 8
+    },
+    {
+      "name": "y",
+      "direction": "output",
+      "width": 8
+    }
+  ],
+  "description": "This circuit marks the positions below the lowest 1 bit of its input. It is purely combinational: the output depends only on the current input. Bit i of y is 1 exactly when bits 0 through i of a are all 0. So y has 1s in every position strictly below the lowest-numbered 1 bit of a and 0s from that position upward; if a is 0, every bit of y is 1. For example, a = 00101000 gives y = 00000111, a = 00000001 gives y = 00000000, and a = 10000000 gives y = 01111111.",
+  "test": {
+    "max_random_vectors": 512,
+    "rule": "package v4: vector_rule/v1 directed vectors then 512 seeded random vectors, or every input when 2^input_bits <= 512",
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+  },
+  "gate": {
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120,
+    "expected_parameters": {}
+  },
+  "formal_available_at_evaluation": true,
+  "validation_candidates": [
+    {
+      "id": "P1",
+      "expect": "correct",
+      "kind": "semantic_rewrite",
+      "description": "(a - 1) AND NOT a",
+      "code": "module TopModule(input [7:0] a, output [7:0] y);\n  assign y = (a - 8'd1) & ~a;\nendmodule\n"
+    },
+    {
+      "id": "W1",
+      "expect": "wrong",
+      "kind": "includes_lowest_bit",
+      "description": "the mask also covers the lowest set bit",
+      "code": "module TopModule(input [7:0] a, output [7:0] y);\n  assign y = (a - 8'd1) ^ a;\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.996094,
+        "basis": "every input, Python models of reference and candidate",
+        "v4_vectors_distinguishing": 255,
+        "v3_vectors_distinguishing": 255
+      }
+    },
+    {
+      "id": "W2",
+      "expect": "wrong",
+      "kind": "inverted_input",
+      "description": "outputs NOT a",
+      "code": "module TopModule(input [7:0] a, output [7:0] y);\n  assign y = ~a;\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.964844,
+        "basis": "every input, Python models of reference and candidate",
+        "v4_vectors_distinguishing": 247,
+        "v3_vectors_distinguishing": 247
+      }
+    },
+    {
+      "id": "W3",
+      "expect": "wrong",
+      "kind": "off_by_one",
+      "description": "the mask is one position short",
+      "code": "module TopModule(input [7:0] a, output [7:0] y);\n  assign y = ((a - 8'd1) & ~a) >> 1;\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.5,
+        "basis": "every input, Python models of reference and candidate",
+        "v4_vectors_distinguishing": 128,
+        "v3_vectors_distinguishing": 128
+      }
+    }
+  ],
+  "description_audit": {
+    "ai_reviews": [],
+    "human_review": {
+      "status": "pending",
+      "reviewer": null,
+      "date": null
+    },
+    "scope": "behaviour specified for binary (0/1) inputs only"
+  },
+  "validation_note": "Candidates and their predicted exposure were fixed before any tool run (D-95). Bugs are injected for validation only; collection starts from the description."
+}

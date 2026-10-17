@@ -1,0 +1,112 @@
+{
+  "schema": "task_spec/v1",
+  "task_id": "cv32_ff_one",
+  "provenance": {
+    "source": "GitHub",
+    "project": "cv32e40p",
+    "project_url": "https://github.com/openhwgroup/cv32e40p",
+    "commit": "b353438ff469c030c89f6804f3b24a2852880e8b",
+    "audit_id": "CV32-FFONE",
+    "upstream_file": "rtl/cv32e40p_ff_one.sv",
+    "local_file": "external_sources/source_audit/cv32e40p/b353438ff469/rtl/cv32e40p_ff_one.sv",
+    "source_sha256": "6b646e6aa931f8ab56b85ee27549a422450b456270a54d68a4130329823226b6",
+    "license": "SHL-0.51",
+    "license_evidence": "LICENSE + per-file header",
+    "screening_record": "docs/source_audit_r1.md; verilog_eval_demo/task_specs/source_audit/r1_offline.json"
+  },
+  "reference": {
+    "top": "cv32e40p_ff_one",
+    "parameters": {
+      "LEN": 32
+    },
+    "core_module_name": "pkg_cv32_ff_one_core",
+    "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the shipped default parameters explicitly."
+  },
+  "interface": [
+    {
+      "name": "in_i",
+      "direction": "input",
+      "width": 32
+    },
+    {
+      "name": "first_one_o",
+      "direction": "output",
+      "width": 5
+    },
+    {
+      "name": "no_ones_o",
+      "direction": "output",
+      "width": 1
+    }
+  ],
+  "description": "This circuit finds the lowest-numbered 1 bit of a 32-bit word. It is purely combinational: the outputs depend only on the current input. no_ones_o is 1 exactly when every bit of in_i is 0. first_one_o is the position (0 to 31) of the lowest-numbered bit of in_i that is 1. When every bit of in_i is 0, first_one_o is 31. For example, in_i = 00000006 (hex) gives first_one_o = 1 and no_ones_o = 0; in_i = 80000000 gives 31 and 0; in_i = 00000000 gives 31 and 1.",
+  "test": {
+    "max_random_vectors": 512,
+    "rule": "package v4: vector_rule/v1 directed vectors then 512 seeded random vectors, or every input when 2^input_bits <= 512",
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+  },
+  "gate": {
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120,
+    "expected_parameters": {}
+  },
+  "formal_available_at_evaluation": true,
+  "validation_candidates": [
+    {
+      "id": "P1",
+      "expect": "correct",
+      "kind": "semantic_rewrite",
+      "description": "scan from the top, last match wins",
+      "code": "module TopModule(input [31:0] in_i, output reg [4:0] first_one_o, output no_ones_o);\n  integer k;\n  assign no_ones_o = (in_i == 32'd0);\n  always @(*) begin\n    first_one_o = 5'd31;\n    for (k = 31; k >= 0; k = k - 1)\n      if (in_i[k]) first_one_o = k;\n  end\nendmodule\n"
+    },
+    {
+      "id": "W1",
+      "expect": "wrong",
+      "kind": "highest_instead_of_lowest",
+      "description": "position of the highest 1 bit",
+      "code": "module TopModule(input [31:0] in_i, output reg [4:0] first_one_o, output no_ones_o);\n  integer k;\n  assign no_ones_o = (in_i == 32'd0);\n  always @(*) begin\n    first_one_o = 5'd31;\n    for (k = 0; k < 32; k = k + 1)\n      if (in_i[k]) first_one_o = k;\n  end\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 1.0,
+        "basis": "200,000 seeded random inputs (estimate), Python models",
+        "v4_vectors_distinguishing": 573,
+        "v3_vectors_distinguishing": 512
+      }
+    },
+    {
+      "id": "W2",
+      "expect": "wrong",
+      "kind": "zero_input_index",
+      "description": "all-zero input gives position 0",
+      "code": "module TopModule(input [31:0] in_i, output reg [4:0] first_one_o, output no_ones_o);\n  integer k;\n  assign no_ones_o = (in_i == 32'd0);\n  always @(*) begin\n    first_one_o = 5'd0;\n    for (k = 31; k >= 0; k = k - 1)\n      if (in_i[k]) first_one_o = k;\n  end\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.0,
+        "basis": "200,000 seeded random inputs (estimate), Python models",
+        "v4_vectors_distinguishing": 1,
+        "v3_vectors_distinguishing": 0
+      }
+    },
+    {
+      "id": "W3",
+      "expect": "wrong",
+      "kind": "inverted_flag",
+      "description": "no_ones_o is inverted",
+      "code": "module TopModule(input [31:0] in_i, output reg [4:0] first_one_o, output no_ones_o);\n  integer k;\n  assign no_ones_o = (in_i != 32'd0);\n  always @(*) begin\n    first_one_o = 5'd31;\n    for (k = 31; k >= 0; k = k - 1)\n      if (in_i[k]) first_one_o = k;\n  end\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 1.0,
+        "basis": "200,000 seeded random inputs (estimate), Python models",
+        "v4_vectors_distinguishing": 606,
+        "v3_vectors_distinguishing": 512
+      }
+    }
+  ],
+  "description_audit": {
+    "ai_reviews": [],
+    "human_review": {
+      "status": "pending",
+      "reviewer": null,
+      "date": null
+    },
+    "scope": "behaviour specified for binary (0/1) inputs only"
+  },
+  "validation_note": "Candidates and their predicted exposure were fixed before any tool run (D-95). Bugs are injected for validation only; collection starts from the description."
+}
