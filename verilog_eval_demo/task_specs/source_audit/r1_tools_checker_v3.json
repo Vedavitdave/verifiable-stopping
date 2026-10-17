@@ -1,0 +1,811 @@
+{
+ "checker": "formal_equivalence/v3",
+ "failed": [
+  "OC-14",
+  "CC-ONEHOT"
+ ],
+ "ok": [
+  "OC-02",
+  "OC-13",
+  "OC-22",
+  "OC-26",
+  "CVW-BINENC",
+  "CVW-PRIOH",
+  "CVW-PRITHERM",
+  "CVW-APLUSB0",
+  "AXIS-PRIENC",
+  "NYUZI-OH2IDX",
+  "CV32-POPCNT",
+  "CV32-FFONE",
+  "OT-ASCONSBOX",
+  "OT-OHENC",
+  "PRESENT-SBOX",
+  "PRESENT-PERM"
+ ],
+ "rows": [
+  {
+   "id": "OC-02",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$and",
+     "$not",
+     "$sub"
+    ],
+    "elapsed_s": 0.068,
+    "error": "",
+    "interface": {
+     "in": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 16
+     },
+     "out": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 16
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "OC-13",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$add",
+     "$eq",
+     "$gt",
+     "$logic_and",
+     "$logic_not",
+     "$mux",
+     "$not",
+     "$sub"
+    ],
+    "elapsed_s": 0.08,
+    "error": "",
+    "interface": {
+     "a": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     },
+     "b": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     },
+     "c": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "OC-14",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": false,
+   "self_equivalence": {
+    "cells": [
+     "$mul",
+     "$xor"
+    ],
+    "elapsed_s": 0.039,
+    "error": "Yosys check reported {'reference': ['multiple_drivers'], 'candidate': ['multiple_drivers']}; a proof on this netlist is not trusted (unsupported structure, not a proven functional error)",
+    "interface": {
+     "i_multiplicand": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     },
+     "i_multiplier": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     },
+     "o_result": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     },
+     "ovr": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     }
+    },
+    "reason": "unsupported_structure",
+    "result": "UNKNOWN/TIMEOUT",
+    "structure_decisive": [
+     "multiple_drivers"
+    ]
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "OC-22",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$reduce_xor"
+    ],
+    "elapsed_s": 0.04,
+    "error": "",
+    "interface": {
+     "bin": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 4
+     },
+     "gray": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 4
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "OC-26",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$eq",
+     "$logic_not",
+     "$mux",
+     "$pmux"
+    ],
+    "elapsed_s": 0.046,
+    "error": "",
+    "interface": {
+     "e": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i0": {
+      "direction": "input",
+      "offset": 1,
+      "signed": 0,
+      "upto": 0,
+      "width": 4
+     },
+     "i1": {
+      "direction": "input",
+      "offset": 1,
+      "signed": 0,
+      "upto": 0,
+      "width": 4
+     },
+     "i2": {
+      "direction": "input",
+      "offset": 1,
+      "signed": 0,
+      "upto": 0,
+      "width": 4
+     },
+     "i3": {
+      "direction": "input",
+      "offset": 1,
+      "signed": 0,
+      "upto": 0,
+      "width": 4
+     },
+     "s": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 2
+     },
+     "z": {
+      "direction": "output",
+      "offset": 1,
+      "signed": 0,
+      "upto": 0,
+      "width": 4
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "CC-ONEHOT",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": false,
+   "self_equivalence": {
+    "cells": null,
+    "elapsed_s": 0.007,
+    "error": "elaboration of reference failed: /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/source_audit/common_cells/e73baaec2ca6/src/cc_onehot.sv:34: ERROR: Failed to detect width of signal access `\\gen_onehot.sum'!",
+    "interface": null,
+    "reason": "tool_error",
+    "result": "UNKNOWN/TIMEOUT",
+    "structure_decisive": null
+   },
+   "verilogeval_same_interface": null
+  },
+  {
+   "id": "CVW-BINENC",
+   "iverilog": {
+    "exit": 0,
+    "stderr": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/source_audit/cvw/9f672c914c37/src/generic/binencoder.sv:39: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in '+index[31:0]').\n"
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$mux"
+    ],
+    "elapsed_s": 0.05,
+    "error": "",
+    "interface": {
+     "A": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 8
+     },
+     "Y": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 3
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": [
+    {
+     "inputs": [
+      "in"
+     ],
+     "outputs": [
+      "pos"
+     ],
+     "reason": null,
+     "result": "COUNTEREXAMPLE",
+     "verilogeval": "Prob071_always_casez_ref.sv"
+    }
+   ]
+  },
+  {
+   "id": "CVW-PRIOH",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$and",
+     "$logic_not",
+     "$reduce_or"
+    ],
+    "elapsed_s": 0.048,
+    "error": "",
+    "interface": {
+     "a": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 8
+     },
+     "y": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 8
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": [
+    {
+     "inputs": [
+      "in"
+     ],
+     "outputs": [
+      "out"
+     ],
+     "reason": null,
+     "result": "COUNTEREXAMPLE",
+     "verilogeval": "Prob006_vectorr_ref.sv"
+    }
+   ]
+  },
+  {
+   "id": "CVW-PRITHERM",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$and",
+     "$not"
+    ],
+    "elapsed_s": 0.042,
+    "error": "",
+    "interface": {
+     "a": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 8
+     },
+     "y": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 8
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": [
+    {
+     "inputs": [
+      "in"
+     ],
+     "outputs": [
+      "out"
+     ],
+     "reason": null,
+     "result": "COUNTEREXAMPLE",
+     "verilogeval": "Prob006_vectorr_ref.sv"
+    }
+   ]
+  },
+  {
+   "id": "CVW-APLUSB0",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$eq",
+     "$or",
+     "$xor"
+    ],
+    "elapsed_s": 0.043,
+    "error": "",
+    "interface": {
+     "a": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 8
+     },
+     "b": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 8
+     },
+     "zero": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "AXIS-PRIENC",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$mux",
+     "$reduce_or",
+     "$shl"
+    ],
+    "elapsed_s": 0.05,
+    "error": "",
+    "interface": {
+     "input_unencoded": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 4
+     },
+     "output_encoded": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 2
+     },
+     "output_unencoded": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 4
+     },
+     "output_valid": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "NYUZI-OH2IDX",
+   "iverilog": {
+    "exit": 0,
+    "stderr": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/source_audit/NyuziProcessor/ed5c1a50b77a/hardware/core/oh_to_idx.sv:40: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in '+oh_index[31:0]').\n"
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$mux"
+    ],
+    "elapsed_s": 0.049,
+    "error": "",
+    "interface": {
+     "index": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 2
+     },
+     "one_hot": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 4
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": [
+    {
+     "inputs": [
+      "in"
+     ],
+     "outputs": [
+      "pos"
+     ],
+     "reason": null,
+     "result": "COUNTEREXAMPLE",
+     "verilogeval": "Prob112_always_case2_ref.sv"
+    }
+   ]
+  },
+  {
+   "id": "CV32-POPCNT",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$add"
+    ],
+    "elapsed_s": 0.075,
+    "error": "",
+    "interface": {
+     "in_i": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     },
+     "result_o": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 6
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "CV32-FFONE",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$mux",
+     "$not",
+     "$or"
+    ],
+    "elapsed_s": 0.11,
+    "error": "",
+    "interface": {
+     "first_one_o": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 5
+     },
+     "in_i": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     },
+     "no_ones_o": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "OT-ASCONSBOX",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$and",
+     "$not",
+     "$xor"
+    ],
+    "elapsed_s": 0.057,
+    "error": "",
+    "interface": {
+     "state_i": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 5
+     },
+     "state_o": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 5
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "OT-OHENC",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$and",
+     "$eq",
+     "$logic_not"
+    ],
+    "elapsed_s": 0.065,
+    "error": "",
+    "interface": {
+     "en_i": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "in_i": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 5
+     },
+     "out_o": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "PRESENT-SBOX",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$eq",
+     "$logic_not",
+     "$pmux"
+    ],
+    "elapsed_s": 0.051,
+    "error": "",
+    "interface": {
+     "data_i": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 4
+     },
+     "data_o": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 4
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "PRESENT-PERM",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [],
+    "elapsed_s": 0.046,
+    "error": "",
+    "interface": {
+     "data_i": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 64
+     },
+     "data_o": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 64
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  }
+ ],
+ "tool_versions": {
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "yosys": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)"
+ }
+}

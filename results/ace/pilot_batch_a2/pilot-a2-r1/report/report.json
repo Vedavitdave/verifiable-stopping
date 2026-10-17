@@ -1,0 +1,376 @@
+{
+  "adapter": {
+    "censor_reasons": {},
+    "censored": 0,
+    "disagreement_counts": {
+      "icarus_pass_formal_counterexample": 2
+    },
+    "label_counts": {
+      "0": 19,
+      "1": 30
+    },
+    "labelled": 49,
+    "note": "pipeline validation only; no model was fitted",
+    "ok": true,
+    "problems": [],
+    "rows": 49,
+    "terminal_counts": {
+      "cap": 1,
+      "success": 8
+    }
+  },
+  "batch": "pilot_batch_a2",
+  "batch_root": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/pilot_batch_a2/pilot-a2-r1",
+  "config_problems": [],
+  "errors": [],
+  "expected_commit": "2d89ee8fb414c1a5cb7c098f3e8012ae7e2a87ed",
+  "gate_contract": "formal_gate/v2",
+  "git_head": "2d89ee8fb414c1a5cb7c098f3e8012ae7e2a87ed",
+  "identity_problems": [],
+  "language_contract": "rtl_language/v1",
+  "missing_runs": [],
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "ollama": {
+    "model": "qwen2.5-coder:7b",
+    "model_details": {
+      "context_length": 32768,
+      "embedding_length": 3584,
+      "families": [
+        "qwen2"
+      ],
+      "family": "qwen2",
+      "format": "gguf",
+      "parameter_size": "7.6B",
+      "parent_model": "",
+      "quantization_level": "Q4_K_M"
+    },
+    "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "model_present": true,
+    "ollama": "0.33.1"
+  },
+  "pipeline_ok": true,
+  "policy": {
+    "hard_cap": 20,
+    "model": "qwen2.5-coder:7b",
+    "num_predict": 2048,
+    "policy_id": "baseline-v1-ladder/give-up-off/formal-gate-v2+rtl_language-v1",
+    "reason_rung": true,
+    "reset_after_no_improvement": 2,
+    "success_gate": "formal",
+    "temperature": 0.0,
+    "termination": "fixed",
+    "termination_n": 20
+  },
+  "preflight_passed": true,
+  "runs": {
+    "seed_0/oc02_bitscan": {
+      "candidates": 12,
+      "compile_failures": 2,
+      "first_icarus_pass_at": 12,
+      "formal_rejections": 0,
+      "formal_results": {
+        "EQUIVALENT": 1,
+        "NOT_RUN": 11
+      },
+      "formal_s": 0.098,
+      "gate_decisions": {
+        "accept": 1,
+        "language_reject": 9,
+        "not_run": 2
+      },
+      "halt_reason": null,
+      "icarus_s": 0.149,
+      "input_tokens": 22509,
+      "language_constructs": [
+        "$clog2",
+        "break",
+        "while"
+      ],
+      "language_rejections": 9,
+      "model_calls": 30,
+      "model_wall_s": 48.649,
+      "notices": 0,
+      "output_tokens": 6145,
+      "solved_at": 12,
+      "status": "solved",
+      "termination_reason": "verifier_pass",
+      "tokens": 28654,
+      "truncated_calls": 0
+    },
+    "seed_0/oc22_gray2bin": {
+      "candidates": 3,
+      "compile_failures": 0,
+      "first_icarus_pass_at": 3,
+      "formal_rejections": 0,
+      "formal_results": {
+        "COUNTEREXAMPLE": 2,
+        "EQUIVALENT": 1
+      },
+      "formal_s": 0.292,
+      "gate_decisions": {
+        "accept": 1,
+        "continue_fail": 2
+      },
+      "halt_reason": null,
+      "icarus_s": 0.286,
+      "input_tokens": 8797,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 14,
+      "model_wall_s": 24.835,
+      "notices": 0,
+      "output_tokens": 3118,
+      "solved_at": 3,
+      "status": "solved",
+      "termination_reason": "verifier_pass",
+      "tokens": 11915,
+      "truncated_calls": 0
+    },
+    "seed_0/oc26_mux4to1": {
+      "candidates": 1,
+      "compile_failures": 0,
+      "first_icarus_pass_at": 1,
+      "formal_rejections": 0,
+      "formal_results": {
+        "EQUIVALENT": 1
+      },
+      "formal_s": 0.059,
+      "gate_decisions": {
+        "accept": 1
+      },
+      "halt_reason": null,
+      "icarus_s": 0.038,
+      "input_tokens": 358,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 1,
+      "model_wall_s": 13.432,
+      "notices": 0,
+      "output_tokens": 148,
+      "solved_at": 1,
+      "status": "solved",
+      "termination_reason": "verifier_pass",
+      "tokens": 506,
+      "truncated_calls": 0
+    },
+    "seed_1/oc02_bitscan": {
+      "candidates": 20,
+      "compile_failures": 1,
+      "first_icarus_pass_at": 10,
+      "formal_rejections": 2,
+      "formal_results": {
+        "COUNTEREXAMPLE": 3,
+        "NOT_RUN": 15,
+        "UNKNOWN/TIMEOUT": 2
+      },
+      "formal_s": 240.593,
+      "gate_decisions": {
+        "continue_fail": 3,
+        "formal_reject": 2,
+        "language_reject": 14,
+        "not_run": 1
+      },
+      "halt_reason": null,
+      "icarus_s": 0.758,
+      "input_tokens": 44253,
+      "language_constructs": [
+        "$clog2",
+        "$countones",
+        "break",
+        "return",
+        "while"
+      ],
+      "language_rejections": 14,
+      "model_calls": 51,
+      "model_wall_s": 103.473,
+      "notices": 2,
+      "output_tokens": 13181,
+      "solved_at": null,
+      "status": "cap",
+      "termination_reason": "hard_safety_cap(20)",
+      "tokens": 57434,
+      "truncated_calls": 0
+    },
+    "seed_1/oc22_gray2bin": {
+      "candidates": 4,
+      "compile_failures": 0,
+      "first_icarus_pass_at": 4,
+      "formal_rejections": 0,
+      "formal_results": {
+        "COUNTEREXAMPLE": 3,
+        "EQUIVALENT": 1
+      },
+      "formal_s": 0.63,
+      "gate_decisions": {
+        "accept": 1,
+        "continue_fail": 3
+      },
+      "halt_reason": null,
+      "icarus_s": 0.284,
+      "input_tokens": 7850,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 13,
+      "model_wall_s": 18.383,
+      "notices": 0,
+      "output_tokens": 2330,
+      "solved_at": 4,
+      "status": "solved",
+      "termination_reason": "verifier_pass",
+      "tokens": 10180,
+      "truncated_calls": 0
+    },
+    "seed_1/oc26_mux4to1": {
+      "candidates": 1,
+      "compile_failures": 0,
+      "first_icarus_pass_at": 1,
+      "formal_rejections": 0,
+      "formal_results": {
+        "EQUIVALENT": 1
+      },
+      "formal_s": 0.058,
+      "gate_decisions": {
+        "accept": 1
+      },
+      "halt_reason": null,
+      "icarus_s": 0.107,
+      "input_tokens": 358,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 1,
+      "model_wall_s": 1.128,
+      "notices": 0,
+      "output_tokens": 147,
+      "solved_at": 1,
+      "status": "solved",
+      "termination_reason": "verifier_pass",
+      "tokens": 505,
+      "truncated_calls": 0
+    },
+    "seed_2/oc02_bitscan": {
+      "candidates": 12,
+      "compile_failures": 2,
+      "first_icarus_pass_at": 12,
+      "formal_rejections": 0,
+      "formal_results": {
+        "COUNTEREXAMPLE": 1,
+        "EQUIVALENT": 1,
+        "NOT_RUN": 10
+      },
+      "formal_s": 0.179,
+      "gate_decisions": {
+        "accept": 1,
+        "continue_fail": 1,
+        "language_reject": 8,
+        "not_run": 2
+      },
+      "halt_reason": null,
+      "icarus_s": 0.322,
+      "input_tokens": 29081,
+      "language_constructs": [
+        "$clog2",
+        "$countz",
+        "break",
+        "initial",
+        "while"
+      ],
+      "language_rejections": 8,
+      "model_calls": 34,
+      "model_wall_s": 68.752,
+      "notices": 0,
+      "output_tokens": 8775,
+      "solved_at": 12,
+      "status": "solved",
+      "termination_reason": "verifier_pass",
+      "tokens": 37856,
+      "truncated_calls": 0
+    },
+    "seed_2/oc22_gray2bin": {
+      "candidates": 4,
+      "compile_failures": 0,
+      "first_icarus_pass_at": 4,
+      "formal_rejections": 0,
+      "formal_results": {
+        "COUNTEREXAMPLE": 3,
+        "EQUIVALENT": 1
+      },
+      "formal_s": 0.591,
+      "gate_decisions": {
+        "accept": 1,
+        "continue_fail": 3
+      },
+      "halt_reason": null,
+      "icarus_s": 0.265,
+      "input_tokens": 6967,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 10,
+      "model_wall_s": 15.022,
+      "notices": 0,
+      "output_tokens": 1928,
+      "solved_at": 4,
+      "status": "solved",
+      "termination_reason": "verifier_pass",
+      "tokens": 8895,
+      "truncated_calls": 0
+    },
+    "seed_2/oc26_mux4to1": {
+      "candidates": 1,
+      "compile_failures": 0,
+      "first_icarus_pass_at": 1,
+      "formal_rejections": 0,
+      "formal_results": {
+        "EQUIVALENT": 1
+      },
+      "formal_s": 0.058,
+      "gate_decisions": {
+        "accept": 1
+      },
+      "halt_reason": null,
+      "icarus_s": 0.158,
+      "input_tokens": 358,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 1,
+      "model_wall_s": 1.055,
+      "notices": 0,
+      "output_tokens": 147,
+      "solved_at": 1,
+      "status": "solved",
+      "termination_reason": "verifier_pass",
+      "tokens": 505,
+      "truncated_calls": 0
+    }
+  },
+  "schema": "pilot_batch/v1",
+  "scope": "Pipeline validation of 3 small tasks x 3 seeds. Seeds share early candidates at temperature 0. Not a GBT dataset and not an evaluation result.",
+  "tools": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "python": "3.11.15",
+    "vvp": "Icarus Verilog runtime version 13.0 (stable) (v13_0)",
+    "yosys": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]"
+  },
+  "totals": {
+    "candidates": 58,
+    "formal_rejections": 2,
+    "formal_s": 242.56,
+    "icarus_s": 2.37,
+    "language_rejections": 31,
+    "model_wall_s": 294.7,
+    "runs_expected": 9,
+    "runs_recorded": 9,
+    "runs_with_formal_rejection": 1,
+    "runs_with_language_rejection": 3,
+    "status": {
+      "action_exhausted": 0,
+      "cap": 1,
+      "interrupted": 0,
+      "other": 0,
+      "solved": 8,
+      "unresolved": 0
+    },
+    "tokens": 156450,
+    "truncated_calls": 0
+  },
+  "unresolved_runs": {}
+}

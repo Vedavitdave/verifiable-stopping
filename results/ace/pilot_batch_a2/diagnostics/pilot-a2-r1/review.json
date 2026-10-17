@@ -1,0 +1,581 @@
+{
+ "batch": "pilot-a2-r1",
+ "bitscan_model_vs_recorded_gold": {
+  "checked": 6,
+  "mismatches": []
+ },
+ "candidates": {
+  "compile_failure": 5,
+  "evaluated": 22,
+  "language_reject": 31
+ },
+ "coverage": {
+  "oc02_bitscan": {
+   "distinct": 512,
+   "exhaustive": false,
+   "fraction_of_space": 0.007812,
+   "input_bits": 16,
+   "input_space": 65536,
+   "output_bit_set_count": {
+    "-1": 0,
+    "0": 0,
+    "1": 0,
+    "10": 9,
+    "11": 19,
+    "12": 29,
+    "13": 57,
+    "14": 123,
+    "15": 267,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 4
+   },
+   "output_bits_never_set": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "vectors": 512,
+   "zero_input_sampled": false
+  },
+  "oc22_gray2bin": {
+   "distinct": 16,
+   "exhaustive": true,
+   "fraction_of_space": 1.0,
+   "input_bits": 4,
+   "input_space": 16,
+   "vectors": 16
+  },
+  "oc26_mux4to1": {
+   "distinct": 512,
+   "exhaustive": false,
+   "fraction_of_space": 0.000977,
+   "input_bits": 19,
+   "input_space": 524288,
+   "vectors": 512
+  }
+ },
+ "formal_cost": {
+  "formal_checks": 22,
+  "max_s": 120.109,
+  "median_s": 0.123,
+  "total_s": 242.558,
+  "unknown": [
+   {
+    "artifacts": {
+     "available": true,
+     "completed_steps": [
+      "reference_elab.log",
+      "candidate_elab.log",
+      "formal.log",
+      "replay_reference_iverilog.log",
+      "replay_reference_vvp.log",
+      "replay_candidate_iverilog.log"
+     ],
+     "first_missing_step": "replay_candidate_vvp.log",
+     "yosys_formal_script_s": 0.01
+    },
+    "decision": "continue_fail",
+    "elaboration": {
+     "TopModule": {
+      "cells": 0,
+      "constant_outputs": [
+       "out"
+      ]
+     }
+    },
+    "elapsed_s": 120.109,
+    "error": "vvp exceeded the wall-clock budget",
+    "icarus": "FUNCTIONAL",
+    "iteration": 7,
+    "reason": "wall_timeout",
+    "run": "seed_1/oc02_bitscan",
+    "structure": {
+     "assigned_nets": {
+      "out": 17
+     },
+     "multiply_driven": [
+      "out"
+     ],
+     "self_referential": [
+      "out"
+     ]
+    }
+   },
+   {
+    "artifacts": {
+     "available": true,
+     "completed_steps": [
+      "reference_elab.log",
+      "candidate_elab.log",
+      "formal.log",
+      "replay_reference_iverilog.log",
+      "replay_reference_vvp.log",
+      "replay_candidate_iverilog.log"
+     ],
+     "first_missing_step": "replay_candidate_vvp.log",
+     "yosys_formal_script_s": 0.01
+    },
+    "decision": "continue_fail",
+    "elaboration": {
+     "TopModule": {
+      "cells": 0,
+      "constant_outputs": [
+       "out"
+      ]
+     }
+    },
+    "elapsed_s": 120.106,
+    "error": "vvp exceeded the wall-clock budget",
+    "icarus": "FUNCTIONAL",
+    "iteration": 8,
+    "reason": "wall_timeout",
+    "run": "seed_1/oc02_bitscan",
+    "structure": {
+     "assigned_nets": {
+      "out": 17
+     },
+     "multiply_driven": [
+      "out"
+     ],
+     "self_referential": [
+      "out"
+     ]
+    }
+   }
+  ],
+  "unknown_s": 240.215
+ },
+ "inventory_after": {
+  "added": [],
+  "changed": [],
+  "missing": [],
+  "now": 1206,
+  "ok": true,
+  "recorded": 1206
+ },
+ "inventory_before": {
+  "added": [],
+  "changed": [],
+  "missing": [],
+  "now": 1206,
+  "ok": true,
+  "recorded": 1206
+ },
+ "labels": {
+  "censor_reasons": {},
+  "censored": 0,
+  "distinct_feature_vectors": 44,
+  "duplicate_groups_with_conflicting_labels": 2,
+  "duplicate_state_groups": [
+   [
+    [
+     "seed_0/oc02_bitscan",
+     1,
+     1
+    ],
+    [
+     "seed_1/oc02_bitscan",
+     1,
+     0
+    ],
+    [
+     "seed_2/oc02_bitscan",
+     1,
+     1
+    ]
+   ],
+   [
+    [
+     "seed_0/oc02_bitscan",
+     2,
+     1
+    ],
+    [
+     "seed_1/oc02_bitscan",
+     2,
+     0
+    ],
+    [
+     "seed_2/oc02_bitscan",
+     2,
+     1
+    ]
+   ],
+   [
+    [
+     "seed_0/oc22_gray2bin",
+     1,
+     1
+    ],
+    [
+     "seed_1/oc22_gray2bin",
+     1,
+     1
+    ]
+   ]
+  ],
+  "feature_null_counts": {
+   "best_mismatch_fraction_so_far": 27,
+   "formal_cex_output_bit_fraction": 35,
+   "formal_unknown_last": 35,
+   "last_edit_fraction": 6,
+   "min_novelty": 6,
+   "mismatch_fraction_change": 42,
+   "sim_first_mismatch_index": 37,
+   "sim_mismatch_fraction": 37,
+   "sim_outputs_mismatching_fraction": 35
+  },
+  "icarus_only_diagnostic_differs_from_label": [
+   [
+    "seed_1/oc02_bitscan",
+    1
+   ],
+   [
+    "seed_1/oc02_bitscan",
+    2
+   ],
+   [
+    "seed_1/oc02_bitscan",
+    3
+   ],
+   [
+    "seed_1/oc02_bitscan",
+    4
+   ],
+   [
+    "seed_1/oc02_bitscan",
+    5
+   ],
+   [
+    "seed_1/oc02_bitscan",
+    6
+   ],
+   [
+    "seed_1/oc02_bitscan",
+    7
+   ],
+   [
+    "seed_1/oc02_bitscan",
+    8
+   ],
+   [
+    "seed_1/oc02_bitscan",
+    9
+   ],
+   [
+    "seed_1/oc02_bitscan",
+    10
+   ]
+  ],
+  "independent": {
+   "projects": [
+    "cdc_ufifo",
+    "priority_encoder"
+   ],
+   "runs_in_batch": 9,
+   "runs_with_negative_rows": [
+    "seed_1/oc02_bitscan"
+   ],
+   "runs_with_positive_rows": [
+    "seed_0/oc02_bitscan",
+    "seed_0/oc22_gray2bin",
+    "seed_1/oc22_gray2bin",
+    "seed_2/oc02_bitscan",
+    "seed_2/oc22_gray2bin"
+   ],
+   "runs_with_rows": 6,
+   "runs_without_rows": [
+    "seed_0/oc26_mux4to1",
+    "seed_1/oc26_mux4to1",
+    "seed_2/oc26_mux4to1"
+   ],
+   "sources": [
+    "OpenCores"
+   ],
+   "tasks": [
+    "oc02_bitscan",
+    "oc22_gray2bin"
+   ],
+   "tasks_with_negative_rows": [
+    "oc02_bitscan"
+   ]
+  },
+  "labels": {
+   "0": 19,
+   "1": 30
+  },
+  "rows": 49,
+  "rows_per_run": {
+   "seed_0/oc02_bitscan": 11,
+   "seed_0/oc22_gray2bin": 2,
+   "seed_1/oc02_bitscan": 19,
+   "seed_1/oc22_gray2bin": 3,
+   "seed_2/oc02_bitscan": 11,
+   "seed_2/oc22_gray2bin": 3
+  },
+  "weight_by_run": {
+   "seed_0/oc02_bitscan": 0.2683,
+   "seed_0/oc22_gray2bin": 0.25,
+   "seed_1/oc02_bitscan": 0.4634,
+   "seed_1/oc22_gray2bin": 0.375,
+   "seed_2/oc02_bitscan": 0.2683,
+   "seed_2/oc22_gray2bin": 0.375
+  },
+  "weight_by_task": {
+   "oc02_bitscan": 1.0,
+   "oc22_gray2bin": 1.0
+  }
+ },
+ "language": {
+  "candidates_containing": {
+   "$clog2": 5,
+   "$countones": 1,
+   "$countz": 1,
+   "break": 15,
+   "initial": 1,
+   "return": 2,
+   "while": 7
+  },
+  "distinct_candidates": 27,
+  "next_after_reject": {
+   "compile_failure": 4,
+   "evaluated": 3,
+   "language_reject": 23
+  },
+  "next_reject_repeats_a_construct": 5,
+  "per_run": {
+   "seed_0/oc02_bitscan": {
+    "budget_share_language": 0.75,
+    "candidates": 12,
+    "compile_failures": 2,
+    "evaluated": 1,
+    "first_evaluated_iteration": 12,
+    "language_rejects": 9,
+    "language_rejects_after_first_evaluated": 0,
+    "sequence": [
+     "L:$clog2",
+     "L:while",
+     "L:break",
+     "L:break",
+     "L:break",
+     "C",
+     "L:break",
+     "L:while",
+     "L:break",
+     "C",
+     "L:break",
+     "E:accept"
+    ]
+   },
+   "seed_1/oc02_bitscan": {
+    "budget_share_language": 0.7,
+    "candidates": 20,
+    "compile_failures": 1,
+    "evaluated": 5,
+    "first_evaluated_iteration": 7,
+    "language_rejects": 14,
+    "language_rejects_after_first_evaluated": 9,
+    "sequence": [
+     "L:$clog2",
+     "L:while",
+     "L:break",
+     "L:$countones",
+     "C",
+     "L:break",
+     "E:continue_fail",
+     "E:continue_fail",
+     "E:continue_fail",
+     "E:formal_reject",
+     "E:formal_reject",
+     "L:$clog2",
+     "L:while",
+     "L:$clog2",
+     "L:while",
+     "L:break",
+     "L:return",
+     "L:break",
+     "L:return",
+     "L:while"
+    ]
+   },
+   "seed_2/oc02_bitscan": {
+    "budget_share_language": 0.667,
+    "candidates": 12,
+    "compile_failures": 2,
+    "evaluated": 2,
+    "first_evaluated_iteration": 11,
+    "language_rejects": 8,
+    "language_rejects_after_first_evaluated": 0,
+    "sequence": [
+     "L:$clog2",
+     "L:while",
+     "L:$countz",
+     "L:break",
+     "C",
+     "C",
+     "L:break",
+     "L:break+initial",
+     "L:break",
+     "L:break",
+     "E:continue_fail",
+     "E:accept"
+    ]
+   }
+  },
+  "records": 31,
+  "shared_across_runs": {
+   "264156674bcc": [
+    "seed_0/oc02_bitscan",
+    "seed_1/oc02_bitscan",
+    "seed_2/oc02_bitscan"
+   ],
+   "f69e4b24166d": [
+    "seed_0/oc02_bitscan",
+    "seed_1/oc02_bitscan",
+    "seed_2/oc02_bitscan"
+   ]
+  },
+  "violations": 32
+ },
+ "repair": {
+  "evaluated_candidates": 22,
+  "failing_evaluated_candidates": 14,
+  "per_run": {
+   "seed_0/oc02_bitscan": {
+    "evaluated": 1,
+    "evaluated_decisions": [
+     "accept"
+    ],
+    "failing_evaluated": 0,
+    "first_evaluated_accepted": true,
+    "repaired_after_functional_failure": false
+   },
+   "seed_0/oc22_gray2bin": {
+    "evaluated": 3,
+    "evaluated_decisions": [
+     "continue_fail",
+     "continue_fail",
+     "accept"
+    ],
+    "failing_evaluated": 2,
+    "first_evaluated_accepted": false,
+    "repaired_after_functional_failure": true
+   },
+   "seed_0/oc26_mux4to1": {
+    "evaluated": 1,
+    "evaluated_decisions": [
+     "accept"
+    ],
+    "failing_evaluated": 0,
+    "first_evaluated_accepted": true,
+    "repaired_after_functional_failure": false
+   },
+   "seed_1/oc02_bitscan": {
+    "evaluated": 5,
+    "evaluated_decisions": [
+     "continue_fail",
+     "continue_fail",
+     "continue_fail",
+     "formal_reject",
+     "formal_reject"
+    ],
+    "failing_evaluated": 5,
+    "first_evaluated_accepted": false,
+    "repaired_after_functional_failure": false
+   },
+   "seed_1/oc22_gray2bin": {
+    "evaluated": 4,
+    "evaluated_decisions": [
+     "continue_fail",
+     "continue_fail",
+     "continue_fail",
+     "accept"
+    ],
+    "failing_evaluated": 3,
+    "first_evaluated_accepted": false,
+    "repaired_after_functional_failure": true
+   },
+   "seed_1/oc26_mux4to1": {
+    "evaluated": 1,
+    "evaluated_decisions": [
+     "accept"
+    ],
+    "failing_evaluated": 0,
+    "first_evaluated_accepted": true,
+    "repaired_after_functional_failure": false
+   },
+   "seed_2/oc02_bitscan": {
+    "evaluated": 2,
+    "evaluated_decisions": [
+     "continue_fail",
+     "accept"
+    ],
+    "failing_evaluated": 1,
+    "first_evaluated_accepted": false,
+    "repaired_after_functional_failure": true
+   },
+   "seed_2/oc22_gray2bin": {
+    "evaluated": 4,
+    "evaluated_decisions": [
+     "continue_fail",
+     "continue_fail",
+     "continue_fail",
+     "accept"
+    ],
+    "failing_evaluated": 3,
+    "first_evaluated_accepted": false,
+    "repaired_after_functional_failure": true
+   },
+   "seed_2/oc26_mux4to1": {
+    "evaluated": 1,
+    "evaluated_decisions": [
+     "accept"
+    ],
+    "failing_evaluated": 0,
+    "first_evaluated_accepted": true,
+    "repaired_after_functional_failure": false
+   }
+  },
+  "runs_repaired_after_functional_failure": 4,
+  "runs_solved_on_first_evaluated_candidate": 4
+ },
+ "runs": 9,
+ "schema": "pilot_review/v1",
+ "structure_of_formal_rejects": {
+  "seed_1/oc02_bitscan#10": {
+   "assigned_nets": {
+    "msb_pos": 1,
+    "out": 1
+   },
+   "multiply_driven": [],
+   "self_referential": []
+  },
+  "seed_1/oc02_bitscan#11": {
+   "assigned_nets": {
+    "msb_pos": 1,
+    "out": 1
+   },
+   "multiply_driven": [],
+   "self_referential": []
+  }
+ },
+ "terminal": {
+  "seed_0/oc02_bitscan": "verifier_pass",
+  "seed_0/oc22_gray2bin": "verifier_pass",
+  "seed_0/oc26_mux4to1": "verifier_pass",
+  "seed_1/oc02_bitscan": "hard_safety_cap(20)",
+  "seed_1/oc22_gray2bin": "verifier_pass",
+  "seed_1/oc26_mux4to1": "verifier_pass",
+  "seed_2/oc02_bitscan": "verifier_pass",
+  "seed_2/oc22_gray2bin": "verifier_pass",
+  "seed_2/oc26_mux4to1": "verifier_pass"
+ }
+}
