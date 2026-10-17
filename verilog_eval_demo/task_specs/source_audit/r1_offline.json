@@ -1,0 +1,2374 @@
+{
+ "audit": "source-audit-r1",
+ "declared": "2026-10-16, before any tool check; screening list fixed below (43 candidates). Rules: docs/corpus_design_plan.md \u00a71 eligibility 1-8, operationalised in docs/source_audit_r1.md \u00a72.",
+ "rows": [
+  {
+   "defaults": {
+    "LINES": 128
+   },
+   "family": "encoder",
+   "file": "external_sources/opencores_pilot/OC-01_prio_encoder/prio_encoder.v",
+   "function": "priority encoder (wired-OR)",
+   "id": "OC-01",
+   "includes": [],
+   "input_bits": 128,
+   "keyword_hits": [],
+   "license": "see OpenCores screening record",
+   "license_header": [],
+   "logic_lines": 16,
+   "modules_in_file": [
+    "prio_encoder"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.405,
+      "Prob030_popcount255_ref.sv"
+     ],
+     [
+      0.393,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.344,
+      "Prob066_edgecapture_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "1acc3d375a6d61bf553dc5eb533a0975e82e311c863ec2e755b3e795d18e7311",
+   "project": "opencores:priority_encoder",
+   "reasons": [
+    "R5 input-bit bound <= 64",
+    "R7 checker: multiply driven output (unsupported structure)"
+   ],
+   "reference_language_violations": [
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "1acc3d375a6d61bf553dc5eb533a0975e82e311c863ec2e755b3e795d18e7311",
+   "source": "OpenCores",
+   "status": "excluded",
+   "top": "prio_encoder"
+  },
+  {
+   "defaults": {
+    "WIDTH": 16
+   },
+   "family": "encoder",
+   "file": "external_sources/opencores_pilot/OC-02_bitscan/bitscan.v",
+   "function": "isolate highest set bit",
+   "id": "OC-02",
+   "includes": [],
+   "input_bits": 16,
+   "keyword_hits": [],
+   "license": "see OpenCores screening record",
+   "license_header": [],
+   "logic_lines": 16,
+   "modules_in_file": [
+    "bitscan"
+   ],
+   "notes": [
+    "already_packaged_oc02_bitscan"
+   ],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.376,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.358,
+      "Prob093_ece241_2014_q3_ref.sv"
+     ],
+     [
+      0.33,
+      "Prob045_edgedetect2_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "188f2b38821f52cc42af5680d4e2a7c0731eacd7974f1e1c8255f76bfef62c41",
+   "project": "opencores:priority_encoder",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "188f2b38821f52cc42af5680d4e2a7c0731eacd7974f1e1c8255f76bfef62c41",
+   "source": "OpenCores",
+   "status": "eligible_pending_tools",
+   "top": "bitscan"
+  },
+  {
+   "defaults": {
+    "N": 32,
+    "Q": 15
+   },
+   "family": "arithmetic",
+   "file": "external_sources/opencores_pilot/OC-13_qadd/qadd.v",
+   "function": "sign-magnitude fixed-point add",
+   "id": "OC-13",
+   "includes": [],
+   "input_bits": 64,
+   "keyword_hits": [],
+   "license": "see OpenCores screening record",
+   "license_header": [],
+   "logic_lines": 44,
+   "modules_in_file": [
+    "qadd"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.252,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.218,
+      "Prob094_gatesv_ref.sv"
+     ],
+     [
+      0.217,
+      "Prob073_dff16e_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "81f4836e271aa4d8f021d2e9e02ce3963644237e7aa3f2f2216eb7a1cc769a46",
+   "project": "opencores:verilog_fixed_point_math_library",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "81f4836e271aa4d8f021d2e9e02ce3963644237e7aa3f2f2216eb7a1cc769a46",
+   "source": "OpenCores",
+   "status": "eligible_pending_tools",
+   "top": "qadd"
+  },
+  {
+   "defaults": {
+    "N": 32,
+    "Q": 15
+   },
+   "family": "arithmetic",
+   "file": "external_sources/opencores_pilot/OC-14_qmult/qmult.v",
+   "function": "sign-magnitude fixed-point multiply",
+   "id": "OC-14",
+   "includes": [],
+   "input_bits": 64,
+   "keyword_hits": [],
+   "license": "see OpenCores screening record",
+   "license_header": [],
+   "logic_lines": 24,
+   "modules_in_file": [
+    "qmult"
+   ],
+   "notes": [
+    "checker_cost_risk_multiplier_equivalence"
+   ],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.377,
+      "Prob094_gatesv_ref.sv"
+     ],
+     [
+      0.362,
+      "Prob073_dff16e_ref.sv"
+     ],
+     [
+      0.335,
+      "Prob115_shift18_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "ee67511ab736751de9e07f4f371fc99303b5d55f00e7228b3bdf6718ad305faa",
+   "project": "opencores:verilog_fixed_point_math_library",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "ee67511ab736751de9e07f4f371fc99303b5d55f00e7228b3bdf6718ad305faa",
+   "source": "OpenCores",
+   "status": "eligible_pending_tools",
+   "top": "qmult"
+  },
+  {
+   "defaults": {
+    "lpm_size": 4
+   },
+   "family": "code_conversion",
+   "file": "external_sources/opencores_pilot/OC-22_gray2bin/gray2bin.v",
+   "function": "Gray to binary",
+   "id": "OC-22",
+   "includes": [],
+   "input_bits": 4,
+   "keyword_hits": [],
+   "license": "see OpenCores screening record",
+   "license_header": [],
+   "logic_lines": 10,
+   "modules_in_file": [
+    "gray2bin"
+   ],
+   "notes": [
+    "already_packaged_oc22_gray2bin"
+   ],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.463,
+      "Prob030_popcount255_ref.sv"
+     ],
+     [
+      0.46,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.421,
+      "Prob066_edgecapture_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "81a28a217f587c82c0cb04c7a1dc34ca7e43ae6bb67101ad78f5761331055e09",
+   "project": "opencores:cdc_ufifo",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "81a28a217f587c82c0cb04c7a1dc34ca7e43ae6bb67101ad78f5761331055e09",
+   "source": "OpenCores",
+   "status": "eligible_pending_tools",
+   "top": "gray2bin"
+  },
+  {
+   "defaults": {
+    "WID": 4
+   },
+   "family": "mux",
+   "file": "external_sources/opencores_pilot/OC-26_mux4to1/mux4to1.v",
+   "function": "4:1 mux with enable",
+   "id": "OC-26",
+   "includes": [],
+   "input_bits": 19,
+   "keyword_hits": [],
+   "license": "see OpenCores screening record",
+   "license_header": [
+    "GNU General Public License",
+    "GNU Lesser General Public License"
+   ],
+   "logic_lines": 22,
+   "modules_in_file": [
+    "mux4to1"
+   ],
+   "notes": [
+    "already_packaged_oc26_mux4to1"
+   ],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.42,
+      "Prob130_circuit5_ref.sv"
+     ],
+     [
+      0.388,
+      "Prob076_always_case_ref.sv"
+     ],
+     [
+      0.38,
+      "Prob089_ece241_2014_q5a_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "43130abcca24607a3a063bcb96cb1bfe21c2acffc3ac187afdb31a3d8e965af5",
+   "project": "opencores:psg16",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "43130abcca24607a3a063bcb96cb1bfe21c2acffc3ac187afdb31a3d8e965af5",
+   "source": "OpenCores",
+   "status": "eligible_pending_tools",
+   "top": "mux4to1"
+  },
+  {
+   "defaults": {
+    "Width": 1
+   },
+   "family": "code_conversion",
+   "file": "external_sources/source_audit/common_cells/e73baaec2ca6/src/cc_binary_to_gray.sv",
+   "function": "binary to Gray",
+   "id": "CC-B2G",
+   "includes": [],
+   "input_bits": 1,
+   "keyword_hits": [],
+   "license": "SHL-0.51",
+   "license_header": [
+    "licensed under"
+   ],
+   "logic_lines": 10,
+   "modules_in_file": [
+    "cc_binary_to_gray"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.523,
+      "Prob020_mt2015_eq2_ref.sv"
+     ],
+     [
+      0.458,
+      "Prob045_edgedetect2_ref.sv"
+     ],
+     [
+      0.447,
+      "Prob042_vector4_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "1194d14306408bc594cafb3a0c2f5af557644465b661ce3b6738d9f35923d79c",
+   "project": "github:common_cells",
+   "reasons": [
+    "R5 parameters: shipped default is degenerate"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "1194d14306408bc594cafb3a0c2f5af557644465b661ce3b6738d9f35923d79c",
+   "source": "GitHub",
+   "status": "parameter_configured",
+   "top": "cc_binary_to_gray"
+  },
+  {
+   "defaults": {
+    "Width": 1
+   },
+   "family": "code_conversion",
+   "file": "external_sources/source_audit/common_cells/e73baaec2ca6/src/cc_gray_to_binary.sv",
+   "function": "Gray to binary",
+   "id": "CC-G2B",
+   "includes": [],
+   "input_bits": 1,
+   "keyword_hits": [],
+   "license": "SHL-0.51",
+   "license_header": [
+    "licensed under"
+   ],
+   "logic_lines": 9,
+   "modules_in_file": [
+    "cc_gray_to_binary"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.624,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.567,
+      "Prob030_popcount255_ref.sv"
+     ],
+     [
+      0.495,
+      "Prob020_mt2015_eq2_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": true,
+   "packages": [],
+   "pinned_sha256": "af6ea8c7bccc71783330e3f251f91bffb00ce8ec17e7546c9e7b5cbb7535674d",
+   "project": "github:common_cells",
+   "reasons": [
+    "R6 size: 9 logic lines outside 10-150",
+    "R5 parameters: shipped default is degenerate",
+    "duplicate function of an earlier candidate"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "af6ea8c7bccc71783330e3f251f91bffb00ce8ec17e7546c9e7b5cbb7535674d",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "cc_gray_to_binary"
+  },
+  {
+   "defaults": {
+    "Width": 4
+   },
+   "family": "predicate",
+   "file": "external_sources/source_audit/common_cells/e73baaec2ca6/src/cc_onehot.sv",
+   "function": "is exactly one bit set",
+   "id": "CC-ONEHOT",
+   "includes": [],
+   "input_bits": 4,
+   "keyword_hits": [],
+   "license": "SHL-0.51",
+   "license_header": [
+    "licensed under"
+   ],
+   "logic_lines": 24,
+   "modules_in_file": [
+    "cc_onehot"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.3,
+      "Prob144_conwaylife_ref.sv"
+     ],
+     [
+      0.282,
+      "Prob068_countbcd_ref.sv"
+     ],
+     [
+      0.244,
+      "Prob112_always_case2_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "e68efe28e677819cd434a32700733b11cb192c935094750a906ceec2041cf19c",
+   "project": "github:common_cells",
+   "reasons": [],
+   "reference_language_violations": [
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "e68efe28e677819cd434a32700733b11cb192c935094750a906ceec2041cf19c",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "cc_onehot"
+  },
+  {
+   "defaults": {
+    "OnehotWidth": 16
+   },
+   "family": "encoder",
+   "file": "external_sources/source_audit/common_cells/e73baaec2ca6/src/cc_onehot_to_bin.sv",
+   "function": "one-hot to binary",
+   "id": "CC-OH2BIN",
+   "includes": [
+    "common_cells/assertions.svh"
+   ],
+   "input_bits": 16,
+   "keyword_hits": [],
+   "license": "SHL-0.51",
+   "license_header": [
+    "licensed under"
+   ],
+   "logic_lines": 22,
+   "modules_in_file": [
+    "cc_onehot_to_bin"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.336,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.335,
+      "Prob030_popcount255_ref.sv"
+     ],
+     [
+      0.304,
+      "Prob020_mt2015_eq2_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "09e525233b9efce5f322264ef70ce335c64b510dde0e0d9739bec2a5ab2e3b47",
+   "project": "github:common_cells",
+   "reasons": [
+    "R3 dependency: needs an include file"
+   ],
+   "reference_language_violations": [
+    "$clog2",
+    "$onehot0"
+   ],
+   "sequential_constructs": false,
+   "sha256": "09e525233b9efce5f322264ef70ce335c64b510dde0e0d9739bec2a5ab2e3b47",
+   "source": "GitHub",
+   "status": "packager_blocked",
+   "top": "cc_onehot_to_bin"
+  },
+  {
+   "defaults": {
+    "InputWidth": 256
+   },
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/common_cells/e73baaec2ca6/src/cc_popcount.sv",
+   "function": "population count",
+   "id": "CC-POPCOUNT",
+   "includes": [],
+   "input_bits": 256,
+   "keyword_hits": [],
+   "license": "SHL-0.51",
+   "license_header": [
+    "licensed under"
+   ],
+   "logic_lines": 16,
+   "modules_in_file": [
+    "cc_popcount"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.579,
+      "Prob030_popcount255_ref.sv"
+     ],
+     [
+      0.48,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.374,
+      "Prob085_shift4_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "144a713362cfdbc56600b4144612ada00df921dec832e20a68061543f7954f54",
+   "project": "github:common_cells",
+   "reasons": [
+    "R5 input-bit bound <= 64"
+   ],
+   "reference_language_violations": [
+    "$clog2",
+    "$error"
+   ],
+   "sequential_constructs": false,
+   "sha256": "144a713362cfdbc56600b4144612ada00df921dec832e20a68061543f7954f54",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "cc_popcount"
+  },
+  {
+   "defaults": {},
+   "family": "encoder",
+   "file": "external_sources/source_audit/common_cells/e73baaec2ca6/src/cc_lzc.sv",
+   "function": "leading/trailing zero count",
+   "id": "CC-LZC",
+   "includes": [
+    "common_cells/assertions.svh"
+   ],
+   "input_bits": null,
+   "keyword_hits": [],
+   "license": "SHL-0.51",
+   "license_header": [
+    "SPDX-License-Identifier: SHL-0.51",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 66,
+   "modules_in_file": [
+    "cc_lzc"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.163,
+      "Prob144_conwaylife_ref.sv"
+     ],
+     [
+      0.158,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.148,
+      "Prob143_fsm_onehot_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [
+    "cc_pkg"
+   ],
+   "pinned_sha256": "62119065b214b01d98f47d8c2f342e16cae537e3eacfc41bfd5f4b709482f51e",
+   "project": "github:common_cells",
+   "reasons": [
+    "R3 dependency: needs an include file",
+    "R3 dependency: needs a package"
+   ],
+   "reference_language_violations": [
+    "#",
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "62119065b214b01d98f47d8c2f342e16cae537e3eacfc41bfd5f4b709482f51e",
+   "source": "GitHub",
+   "status": "packager_blocked",
+   "top": "cc_lzc"
+  },
+  {
+   "defaults": {
+    "Width": 32
+   },
+   "family": "decoder",
+   "file": "external_sources/source_audit/common_cells/e73baaec2ca6/src/cc_heaviside.sv",
+   "function": "index to thermometer mask",
+   "id": "CC-HEAVISIDE",
+   "includes": [],
+   "input_bits": 5,
+   "keyword_hits": [],
+   "license": "SHL-0.51",
+   "license_header": [
+    "SPDX-License-Identifier: SHL-0.51",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 11,
+   "modules_in_file": [
+    "cc_heaviside"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.403,
+      "Prob020_mt2015_eq2_ref.sv"
+     ],
+     [
+      0.372,
+      "Prob016_m2014_q4j_ref.sv"
+     ],
+     [
+      0.367,
+      "Prob018_mux256to1_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [
+    "cc_pkg"
+   ],
+   "pinned_sha256": "b038923abcfd5f224144297a33ee499985cae152936a0814b8f2f4e8695f92f5",
+   "project": "github:common_cells",
+   "reasons": [
+    "R3 dependency: needs a package"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "b038923abcfd5f224144297a33ee499985cae152936a0814b8f2f4e8695f92f5",
+   "source": "GitHub",
+   "status": "packager_blocked",
+   "top": "cc_heaviside"
+  },
+  {
+   "defaults": {
+    "NumOup": 1
+   },
+   "family": "mux",
+   "file": "external_sources/source_audit/common_cells/e73baaec2ca6/src/cc_stream_demux.sv",
+   "function": "valid/ready demux",
+   "id": "CC-DEMUX",
+   "includes": [],
+   "input_bits": null,
+   "keyword_hits": [],
+   "license": "SHL-0.51",
+   "license_header": [
+    "licensed under"
+   ],
+   "logic_lines": 16,
+   "modules_in_file": [
+    "cc_stream_demux"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.369,
+      "Prob020_mt2015_eq2_ref.sv"
+     ],
+     [
+      0.355,
+      "Prob062_bugs_mux2_ref.sv"
+     ],
+     [
+      0.35,
+      "Prob015_vector1_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "fcc978df2e5a3670f96c62bda592ed2988f9835db36ccd9264f7ddc5217b6656",
+   "project": "github:common_cells",
+   "reasons": [
+    "R5 parameters: shipped default is degenerate"
+   ],
+   "reference_language_violations": [
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "fcc978df2e5a3670f96c62bda592ed2988f9835db36ccd9264f7ddc5217b6656",
+   "source": "GitHub",
+   "status": "parameter_configured",
+   "top": "cc_stream_demux"
+  },
+  {
+   "defaults": {},
+   "family": "code_conversion",
+   "file": "external_sources/source_audit/common_cells/e73baaec2ca6/src/cc_ecc_encode.sv",
+   "function": "SECDED encode",
+   "id": "CC-ECC",
+   "includes": [],
+   "input_bits": null,
+   "keyword_hits": [],
+   "license": "SHL-0.51",
+   "license_header": [
+    "licensed under"
+   ],
+   "logic_lines": 43,
+   "modules_in_file": [
+    "cc_ecc_encode"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.258,
+      "Prob144_conwaylife_ref.sv"
+     ],
+     [
+      0.229,
+      "Prob153_gshare_ref.sv"
+     ],
+     [
+      0.229,
+      "Prob068_countbcd_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [
+    "cc_pkg"
+   ],
+   "pinned_sha256": "9a330ab30b063aed4a67d114e3570362aa207aa9465b3fc80fc172d71c31cf96",
+   "project": "github:common_cells",
+   "reasons": [
+    "R3 dependency: needs a package"
+   ],
+   "reference_language_violations": [
+    "#",
+    "$bits",
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "9a330ab30b063aed4a67d114e3570362aa207aa9465b3fc80fc172d71c31cf96",
+   "source": "GitHub",
+   "status": "packager_blocked",
+   "top": "cc_ecc_encode"
+  },
+  {
+   "defaults": {
+    "N": 8
+   },
+   "family": "encoder",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/generic/binencoder.sv",
+   "function": "index of highest set bit (one-hot to binary)",
+   "id": "CVW-BINENC",
+   "includes": [],
+   "input_bits": 8,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Permission is hereby granted"
+   ],
+   "logic_lines": 11,
+   "modules_in_file": [
+    "binencoder"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.531,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.507,
+      "Prob030_popcount255_ref.sv"
+     ],
+     [
+      0.488,
+      "Prob020_mt2015_eq2_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "388d9c9eb02e45e4640d498e3ab9dde1824f090c926ada33b80a05c7e46fdeac",
+   "project": "github:cvw",
+   "reasons": [],
+   "reference_language_violations": [
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "388d9c9eb02e45e4640d498e3ab9dde1824f090c926ada33b80a05c7e46fdeac",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "binencoder"
+  },
+  {
+   "defaults": {},
+   "family": "decoder",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/generic/decoder.sv",
+   "function": "binary decoder",
+   "id": "CVW-DECODER",
+   "includes": [],
+   "input_bits": null,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Permission is hereby granted"
+   ],
+   "logic_lines": 6,
+   "modules_in_file": [
+    "decoder"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.494,
+      "Prob020_mt2015_eq2_ref.sv"
+     ],
+     [
+      0.481,
+      "Prob018_mux256to1_ref.sv"
+     ],
+     [
+      0.471,
+      "Prob042_vector4_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "a463ce75ee0b75ca1171db099e53f59ed848eddc20d11e7b0bcec812c5da66a2",
+   "project": "github:cvw",
+   "reasons": [
+    "R6 size: 6 logic lines outside 10-150"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "a463ce75ee0b75ca1171db099e53f59ed848eddc20d11e7b0bcec812c5da66a2",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "decoder"
+  },
+  {
+   "defaults": {},
+   "family": "decoder",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/generic/onehotdecoder.sv",
+   "function": "binary to one-hot",
+   "id": "CVW-OHDEC",
+   "includes": [],
+   "input_bits": null,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 9,
+   "modules_in_file": [
+    "onehotdecoder"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.495,
+      "Prob020_mt2015_eq2_ref.sv"
+     ],
+     [
+      0.481,
+      "Prob030_popcount255_ref.sv"
+     ],
+     [
+      0.457,
+      "Prob034_dff8_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "4a63b2d7914c6435110023d3f86d69ce4a53076ec46350975a449bb35c5c337f",
+   "project": "github:cvw",
+   "reasons": [
+    "R6 size: 9 logic lines outside 10-150"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "4a63b2d7914c6435110023d3f86d69ce4a53076ec46350975a449bb35c5c337f",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "onehotdecoder"
+  },
+  {
+   "defaults": {
+    "N": 8
+   },
+   "family": "encoder",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/generic/priorityonehot.sv",
+   "function": "isolate lowest set bit",
+   "id": "CVW-PRIOH",
+   "includes": [],
+   "input_bits": 8,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Permission is hereby granted"
+   ],
+   "logic_lines": 10,
+   "modules_in_file": [
+    "priorityonehot"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.534,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.511,
+      "Prob030_popcount255_ref.sv"
+     ],
+     [
+      0.446,
+      "Prob020_mt2015_eq2_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "62e64a7e1ccd56048534289d28dc9202aa9fdea5055206513bfde79fbe595f7a",
+   "project": "github:cvw",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "62e64a7e1ccd56048534289d28dc9202aa9fdea5055206513bfde79fbe595f7a",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "priorityonehot"
+  },
+  {
+   "defaults": {
+    "N": 8
+   },
+   "family": "encoder",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/generic/prioritythermometer.sv",
+   "function": "mask of bits below the lowest set bit",
+   "id": "CVW-PRITHERM",
+   "includes": [],
+   "input_bits": 8,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Permission is hereby granted"
+   ],
+   "logic_lines": 10,
+   "modules_in_file": [
+    "prioritythermometer"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.542,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.532,
+      "Prob030_popcount255_ref.sv"
+     ],
+     [
+      0.422,
+      "Prob020_mt2015_eq2_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "857f1a169bd0587955b1f5273ac884296d1522e9ccb8393e819d664c131ac5e8",
+   "project": "github:cvw",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "857f1a169bd0587955b1f5273ac884296d1522e9ccb8393e819d664c131ac5e8",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "prioritythermometer"
+  },
+  {
+   "defaults": {
+    "WIDTH": 8
+   },
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/generic/aplusbeq0.sv",
+   "function": "a + b == 0 (mod 2^8) without an adder",
+   "id": "CVW-APLUSB0",
+   "includes": [],
+   "input_bits": 16,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 10,
+   "modules_in_file": [
+    "aplusbeq0"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.446,
+      "Prob033_ece241_2014_q1c_ref.sv"
+     ],
+     [
+      0.436,
+      "Prob020_mt2015_eq2_ref.sv"
+     ],
+     [
+      0.425,
+      "Prob092_gatesv100_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "d7fce983a3517862fef1c6f7716242d9f0236595b3c28aee22400ed8fd9d2261",
+   "project": "github:cvw",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "d7fce983a3517862fef1c6f7716242d9f0236595b3c28aee22400ed8fd9d2261",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "aplusbeq0"
+  },
+  {
+   "defaults": {
+    "WIDTH": 1
+   },
+   "family": "encoder",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/generic/lzc.sv",
+   "function": "leading zero count",
+   "id": "CVW-LZC",
+   "includes": [],
+   "input_bits": 1,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 13,
+   "modules_in_file": [
+    "lzc"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.435,
+      "Prob030_popcount255_ref.sv"
+     ],
+     [
+      0.395,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.382,
+      "Prob020_mt2015_eq2_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "8fffa36419b7802d9351afee1870f84b7601e1e6b4e1f2c10097f8d9f12b00bf",
+   "project": "github:cvw",
+   "reasons": [
+    "R5 parameters: shipped default is degenerate"
+   ],
+   "reference_language_violations": [
+    "$clog2",
+    "while"
+   ],
+   "sequential_constructs": false,
+   "sha256": "8fffa36419b7802d9351afee1870f84b7601e1e6b4e1f2c10097f8d9f12b00bf",
+   "source": "GitHub",
+   "status": "parameter_configured",
+   "top": "lzc"
+  },
+  {
+   "defaults": {
+    "COLS": 2,
+    "ROWS": 8
+   },
+   "family": "reduction",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/generic/or_rows.sv",
+   "function": "OR of array rows",
+   "id": "CVW-ORROWS",
+   "includes": [],
+   "input_bits": 16,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 15,
+   "modules_in_file": [
+    "or_rows"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.372,
+      "Prob094_gatesv_ref.sv"
+     ],
+     [
+      0.339,
+      "Prob079_fsm3onehot_ref.sv"
+     ],
+     [
+      0.33,
+      "Prob023_vector100r_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "c3f72767104477a14a284d341d427b891dc72c68d39658c1ad9cf9e5e5bc1201",
+   "project": "github:cvw",
+   "reasons": [
+    "R5 interface: unpacked array port"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "c3f72767104477a14a284d341d427b891dc72c68d39658c1ad9cf9e5e5bc1201",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "or_rows"
+  },
+  {
+   "defaults": {},
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/generic/csa.sv",
+   "function": "carry-save adder",
+   "id": "CVW-CSA",
+   "includes": [],
+   "input_bits": null,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 8,
+   "modules_in_file": [
+    "csa"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.429,
+      "Prob004_vector2_ref.sv"
+     ],
+     [
+      0.414,
+      "Prob099_m2014_q6c_ref.sv"
+     ],
+     [
+      0.414,
+      "Prob091_2012_q2b_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "59484d6660c37d042af801408cd2b163fe2e3facba1b88dc515b08a7e33f79b3",
+   "project": "github:cvw",
+   "reasons": [
+    "R6 size: 8 logic lines outside 10-150"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "59484d6660c37d042af801408cd2b163fe2e3facba1b88dc515b08a7e33f79b3",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "csa"
+  },
+  {
+   "defaults": {},
+   "family": "mux",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/generic/mux.sv",
+   "function": "muxes (6 modules in one file)",
+   "id": "CVW-MUX",
+   "includes": [],
+   "input_bits": null,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 36,
+   "modules_in_file": [
+    "mux2",
+    "mux3",
+    "mux4",
+    "mux5",
+    "mux6",
+    "mux7"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.195,
+      "Prob094_gatesv_ref.sv"
+     ],
+     [
+      0.19,
+      "Prob153_gshare_ref.sv"
+     ],
+     [
+      0.185,
+      "Prob143_fsm_onehot_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "0aaad11592b1de367406202a4863a760c1e6743fb7b29b208efc473e01496835",
+   "project": "github:cvw",
+   "reasons": [
+    "R5 interface: no unambiguous top"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "0aaad11592b1de367406202a4863a760c1e6743fb7b29b208efc473e01496835",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "mux4"
+  },
+  {
+   "defaults": {
+    "LSB_HIGH_PRIORITY": 0,
+    "WIDTH": 4
+   },
+   "family": "encoder",
+   "file": "external_sources/source_audit/verilog-axis/48ff7a7e2ef7/rtl/priority_encoder.v",
+   "function": "priority encoder (index, valid, one-hot)",
+   "id": "AXIS-PRIENC",
+   "includes": [],
+   "input_bits": 4,
+   "keyword_hits": [],
+   "license": "MIT",
+   "license_header": [
+    "Permission is hereby granted"
+   ],
+   "logic_lines": 41,
+   "modules_in_file": [
+    "priority_encoder"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.292,
+      "Prob144_conwaylife_ref.sv"
+     ],
+     [
+      0.201,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.196,
+      "Prob153_gshare_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "df28220d95b47df349a72803a9751aad331eb8e1435416e8686d00572a974dd5",
+   "project": "github:verilog-axis",
+   "reasons": [],
+   "reference_language_violations": [
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "df28220d95b47df349a72803a9751aad331eb8e1435416e8686d00572a974dd5",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "priority_encoder"
+  },
+  {
+   "defaults": {
+    "DIRECTION": "LSB0",
+    "NUM_SIGNALS": 4
+   },
+   "family": "encoder",
+   "file": "external_sources/source_audit/NyuziProcessor/ed5c1a50b77a/hardware/core/oh_to_idx.sv",
+   "function": "OR of indices of set bits",
+   "id": "NYUZI-OH2IDX",
+   "includes": [],
+   "input_bits": 4,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License"
+   ],
+   "logic_lines": 21,
+   "modules_in_file": [
+    "oh_to_idx"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.448,
+      "Prob030_popcount255_ref.sv"
+     ],
+     [
+      0.377,
+      "Prob020_mt2015_eq2_ref.sv"
+     ],
+     [
+      0.376,
+      "Prob023_vector100r_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "8ba7d1b8fb3bdf5e5a323a67d2089c9910d5922896265a908d99a29dd14f2cba",
+   "project": "github:NyuziProcessor",
+   "reasons": [],
+   "reference_language_violations": [
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "8ba7d1b8fb3bdf5e5a323a67d2089c9910d5922896265a908d99a29dd14f2cba",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "oh_to_idx"
+  },
+  {
+   "defaults": {
+    "NUM_SIGNALS": 4
+   },
+   "family": "decoder",
+   "file": "external_sources/source_audit/NyuziProcessor/ed5c1a50b77a/hardware/core/idx_to_oh.sv",
+   "function": "index to one-hot",
+   "id": "NYUZI-IDX2OH",
+   "includes": [],
+   "input_bits": 2,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License"
+   ],
+   "logic_lines": 15,
+   "modules_in_file": [
+    "idx_to_oh"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.429,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.403,
+      "Prob020_mt2015_eq2_ref.sv"
+     ],
+     [
+      0.4,
+      "Prob030_popcount255_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "275420e1433ba0aa0807b991e16d307247cbee5560dd45e9792ad86f60dfc197",
+   "project": "github:NyuziProcessor",
+   "reasons": [
+    "R5 parameters: shipped default is degenerate"
+   ],
+   "reference_language_violations": [
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "275420e1433ba0aa0807b991e16d307247cbee5560dd45e9792ad86f60dfc197",
+   "source": "GitHub",
+   "status": "parameter_configured",
+   "top": "idx_to_oh"
+  },
+  {
+   "defaults": {},
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/cv32e40p/b353438ff469/rtl/cv32e40p_popcnt.sv",
+   "function": "32-bit population count",
+   "id": "CV32-POPCNT",
+   "includes": [],
+   "input_bits": 32,
+   "keyword_hits": [],
+   "license": "SHL-0.51",
+   "license_header": [
+    "licensed under"
+   ],
+   "logic_lines": 31,
+   "modules_in_file": [
+    "cv32e40p_popcnt"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.29,
+      "Prob094_gatesv_ref.sv"
+     ],
+     [
+      0.28,
+      "Prob092_gatesv100_ref.sv"
+     ],
+     [
+      0.259,
+      "Prob068_countbcd_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "7a2dbeded21929832b40fc8d068b35b7281c75a63c426feed207127d4da08e4e",
+   "project": "github:cv32e40p",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "7a2dbeded21929832b40fc8d068b35b7281c75a63c426feed207127d4da08e4e",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "cv32e40p_popcnt"
+  },
+  {
+   "defaults": {
+    "LEN": 32
+   },
+   "family": "encoder",
+   "file": "external_sources/source_audit/cv32e40p/b353438ff469/rtl/cv32e40p_ff_one.sv",
+   "function": "index of lowest set bit + none flag",
+   "id": "CV32-FFONE",
+   "includes": [],
+   "input_bits": 32,
+   "keyword_hits": [],
+   "license": "SHL-0.51",
+   "license_header": [
+    "licensed under"
+   ],
+   "logic_lines": 51,
+   "modules_in_file": [
+    "cv32e40p_ff_one"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.2,
+      "Prob144_conwaylife_ref.sv"
+     ],
+     [
+      0.188,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.187,
+      "Prob094_gatesv_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "6b646e6aa931f8ab56b85ee27549a422450b456270a54d68a4130329823226b6",
+   "project": "github:cv32e40p",
+   "reasons": [],
+   "reference_language_violations": [
+    "$clog2",
+    "$unsigned"
+   ],
+   "sequential_constructs": false,
+   "sha256": "6b646e6aa931f8ab56b85ee27549a422450b456270a54d68a4130329823226b6",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "cv32e40p_ff_one"
+  },
+  {
+   "defaults": {},
+   "family": "sbox",
+   "file": "external_sources/source_audit/opentitan/b15eef5da4a3/hw/ip/prim/rtl/prim_ascon_sbox.sv",
+   "function": "Ascon 5-bit S-box",
+   "id": "OT-ASCONSBOX",
+   "includes": [],
+   "input_bits": 5,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0"
+   ],
+   "logic_lines": 26,
+   "modules_in_file": [
+    "prim_ascon_sbox"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.211,
+      "Prob079_fsm3onehot_ref.sv"
+     ],
+     [
+      0.209,
+      "Prob092_gatesv100_ref.sv"
+     ],
+     [
+      0.203,
+      "Prob006_vectorr_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "c2008c23371e4d010f41e06612acb017c2d476bb7fb541a01432fd38c290bcf4",
+   "project": "github:opentitan",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "c2008c23371e4d010f41e06612acb017c2d476bb7fb541a01432fd38c290bcf4",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "prim_ascon_sbox"
+  },
+  {
+   "defaults": {
+    "OneHotWidth": 32
+   },
+   "family": "decoder",
+   "file": "external_sources/source_audit/opentitan/b15eef5da4a3/hw/ip/prim/rtl/prim_onehot_enc.sv",
+   "function": "index to one-hot with enable",
+   "id": "OT-OHENC",
+   "includes": [],
+   "input_bits": 6,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0"
+   ],
+   "logic_lines": 12,
+   "modules_in_file": [
+    "prim_onehot_enc"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.507,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.496,
+      "Prob030_popcount255_ref.sv"
+     ],
+     [
+      0.397,
+      "Prob020_mt2015_eq2_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "e9a65c74e4478063ea00fc3d80eaff214fdbacfe07e91f13f28ceb725e5ad362",
+   "project": "github:opentitan",
+   "reasons": [],
+   "reference_language_violations": [
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "e9a65c74e4478063ea00fc3d80eaff214fdbacfe07e91f13f28ceb725e5ad362",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "prim_onehot_enc"
+  },
+  {
+   "defaults": {},
+   "family": "encoder",
+   "file": "external_sources/source_audit/opentitan/b15eef5da4a3/hw/ip/prim/rtl/prim_leading_one_ppc.sv",
+   "function": "leading-one parallel prefix",
+   "id": "OT-LEADONE",
+   "includes": [],
+   "input_bits": null,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0"
+   ],
+   "logic_lines": 27,
+   "modules_in_file": [
+    "prim_leading_one_ppc"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.338,
+      "Prob092_gatesv100_ref.sv"
+     ],
+     [
+      0.325,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.324,
+      "Prob030_popcount255_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [
+    "prim_util_pkg"
+   ],
+   "pinned_sha256": "5fd9c8bc227da9d599e6f7cdf7acf75214c7e0e776e0e30892be6fc9d71106c9",
+   "project": "github:opentitan",
+   "reasons": [
+    "R3 dependency: needs a package"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "5fd9c8bc227da9d599e6f7cdf7acf75214c7e0e776e0e30892be6fc9d71106c9",
+   "source": "GitHub",
+   "status": "packager_blocked",
+   "top": "prim_leading_one_ppc"
+  },
+  {
+   "defaults": {},
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/basejump_stl/2a740aa0681c/bsg_misc/bsg_popcount.sv",
+   "function": "population count",
+   "id": "BSG-POPCOUNT",
+   "includes": [
+    "bsg_defines.sv"
+   ],
+   "input_bits": null,
+   "keyword_hits": [],
+   "license": "SHL-0.51 (repository LICENSE)",
+   "license_header": [],
+   "logic_lines": 41,
+   "modules_in_file": [
+    "bsg_popcount"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.239,
+      "Prob076_always_case_ref.sv"
+     ],
+     [
+      0.208,
+      "Prob124_rule110_ref.sv"
+     ],
+     [
+      0.204,
+      "Prob112_always_case2_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "f70b6429831bd3ca61f9296cc042b62ed29bac8baae0dd023728572e018e0d30",
+   "project": "github:basejump_stl",
+   "reasons": [
+    "R5 parameters: no shipped default",
+    "R3 dependency: needs an include file",
+    "R1 licence: no per-file licence statement"
+   ],
+   "reference_language_violations": [
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "f70b6429831bd3ca61f9296cc042b62ed29bac8baae0dd023728572e018e0d30",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "bsg_popcount"
+  },
+  {
+   "defaults": {},
+   "family": "encoder",
+   "file": "external_sources/source_audit/basejump_stl/2a740aa0681c/bsg_misc/bsg_counting_leading_zeros.sv",
+   "function": "leading zero count",
+   "id": "BSG-CLZ",
+   "includes": [
+    "bsg_defines.sv"
+   ],
+   "input_bits": null,
+   "keyword_hits": [],
+   "license": "SHL-0.51 (repository LICENSE)",
+   "license_header": [],
+   "logic_lines": 25,
+   "modules_in_file": [
+    "bsg_counting_leading_zeros"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.398,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.387,
+      "Prob030_popcount255_ref.sv"
+     ],
+     [
+      0.293,
+      "Prob045_edgedetect2_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "04e66df21e8651d0234246cace5a27ff85ee14b86bbe9b9af1b5d1755de45166",
+   "project": "github:basejump_stl",
+   "reasons": [
+    "R5 parameters: no shipped default",
+    "R3 dependency: needs an include file",
+    "R3 dependency: needs another module file",
+    "R1 licence: no per-file licence statement"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "04e66df21e8651d0234246cace5a27ff85ee14b86bbe9b9af1b5d1755de45166",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "bsg_counting_leading_zeros"
+  },
+  {
+   "defaults": {},
+   "family": "encoder",
+   "file": "external_sources/source_audit/basejump_stl/2a740aa0681c/bsg_misc/bsg_priority_encode_one_hot_out.sv",
+   "function": "priority one-hot",
+   "id": "BSG-PRIOH",
+   "includes": [
+    "bsg_defines.sv"
+   ],
+   "input_bits": null,
+   "keyword_hits": [],
+   "license": "SHL-0.51 (repository LICENSE)",
+   "license_header": [],
+   "logic_lines": 35,
+   "modules_in_file": [
+    "bsg_priority_encode_one_hot_out"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.343,
+      "Prob115_shift18_ref.sv"
+     ],
+     [
+      0.309,
+      "Prob092_gatesv100_ref.sv"
+     ],
+     [
+      0.286,
+      "Prob033_ece241_2014_q1c_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "5c61edc768dd97835c85973a072b6a0aa15be929a541ed288b1cd65854591094",
+   "project": "github:basejump_stl",
+   "reasons": [
+    "R5 parameters: no shipped default",
+    "R3 dependency: needs an include file",
+    "R3 dependency: needs another module file",
+    "R1 licence: no per-file licence statement"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "5c61edc768dd97835c85973a072b6a0aa15be929a541ed288b1cd65854591094",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "bsg_priority_encode_one_hot_out"
+  },
+  {
+   "defaults": {},
+   "family": "encoder",
+   "file": "external_sources/source_audit/basejump_stl/2a740aa0681c/bsg_misc/bsg_thermometer_count.sv",
+   "function": "thermometer to count",
+   "id": "BSG-THERMCNT",
+   "includes": [
+    "bsg_defines.sv"
+   ],
+   "input_bits": null,
+   "keyword_hits": [],
+   "license": "SHL-0.51 (repository LICENSE)",
+   "license_header": [],
+   "logic_lines": 28,
+   "modules_in_file": [
+    "bsg_thermometer_count"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.332,
+      "Prob105_rotate100_ref.sv"
+     ],
+     [
+      0.275,
+      "Prob115_shift18_ref.sv"
+     ],
+     [
+      0.264,
+      "Prob092_gatesv100_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "f21b0c62964e45d894c489a523f88a59371cbc8a570ee4123c98206ae3a3c422",
+   "project": "github:basejump_stl",
+   "reasons": [
+    "R5 parameters: no shipped default",
+    "R3 dependency: needs an include file",
+    "R3 dependency: needs another module file",
+    "R1 licence: no per-file licence statement"
+   ],
+   "reference_language_violations": [
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "f21b0c62964e45d894c489a523f88a59371cbc8a570ee4123c98206ae3a3c422",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "bsg_thermometer_count"
+  },
+  {
+   "defaults": {},
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/basejump_stl/2a740aa0681c/bsg_misc/bsg_imod_range.sv",
+   "function": "integer modulo",
+   "id": "BSG-IMOD",
+   "includes": [],
+   "input_bits": null,
+   "keyword_hits": [],
+   "license": "SHL-0.51 (repository LICENSE)",
+   "license_header": [],
+   "logic_lines": 36,
+   "modules_in_file": [
+    "bsg_imod_range"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.243,
+      "Prob068_countbcd_ref.sv"
+     ],
+     [
+      0.243,
+      "Prob076_always_case_ref.sv"
+     ],
+     [
+      0.227,
+      "Prob144_conwaylife_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "d4fd48636b8311bc99b35755c1be26af7a2a0dc8e5c93a053a2e629fbcd1f5df",
+   "project": "github:basejump_stl",
+   "reasons": [
+    "R5 parameters: no shipped default",
+    "R1 licence: no per-file licence statement"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "d4fd48636b8311bc99b35755c1be26af7a2a0dc8e5c93a053a2e629fbcd1f5df",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "bsg_imod_range"
+  },
+  {
+   "defaults": {},
+   "family": "sbox",
+   "file": "external_sources/source_audit/present_encryptor/953c39e01b29/rtl/verilog/sbox.v",
+   "function": "PRESENT 4-bit S-box",
+   "id": "PRESENT-SBOX",
+   "includes": [],
+   "input_bits": 4,
+   "keyword_hits": [],
+   "license": "LGPL-2.1-or-later",
+   "license_header": [
+    "GNU Lesser General Public License"
+   ],
+   "logic_lines": 23,
+   "modules_in_file": [
+    "sbox"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.595,
+      "Prob112_always_case2_ref.sv"
+     ],
+     [
+      0.567,
+      "Prob116_m2014_q3_ref.sv"
+     ],
+     [
+      0.567,
+      "Prob113_2012_q1g_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "7f861b3b5a88d92bdf5ba3b5e2f16842ced2eeecd91bfe3f4e31cc17fe07e89e",
+   "project": "opencores:present_encryptor",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "7f861b3b5a88d92bdf5ba3b5e2f16842ced2eeecd91bfe3f4e31cc17fe07e89e",
+   "source": "OpenCores (freecores GitHub mirror)",
+   "status": "eligible_pending_tools",
+   "top": "sbox"
+  },
+  {
+   "defaults": {},
+   "family": "permutation",
+   "file": "external_sources/source_audit/present_encryptor/953c39e01b29/rtl/verilog/permutation.v",
+   "function": "PRESENT 64-bit bit permutation",
+   "id": "PRESENT-PERM",
+   "includes": [],
+   "input_bits": 64,
+   "keyword_hits": [],
+   "license": "LGPL-2.1-or-later",
+   "license_header": [
+    "GNU Lesser General Public License"
+   ],
+   "logic_lines": 68,
+   "modules_in_file": [
+    "permutation"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.147,
+      "Prob143_fsm_onehot_ref.sv"
+     ],
+     [
+      0.125,
+      "Prob097_mux9to1v_ref.sv"
+     ],
+     [
+      0.117,
+      "Prob149_ece241_2013_q4_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "2b986593df4e961fe696f91617543b8280a059315655f7a51d6318e83ba4dd41",
+   "project": "opencores:present_encryptor",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "2b986593df4e961fe696f91617543b8280a059315655f7a51d6318e83ba4dd41",
+   "source": "OpenCores (freecores GitHub mirror)",
+   "status": "eligible_pending_tools",
+   "top": "permutation"
+  },
+  {
+   "defaults": {},
+   "family": "sbox",
+   "file": "external_sources/source_audit/present_encryptor/953c39e01b29/rtl/verilog/substitution.v",
+   "function": "16 parallel S-boxes",
+   "id": "PRESENT-SUBST",
+   "includes": [],
+   "input_bits": 64,
+   "keyword_hits": [],
+   "license": "LGPL-2.1-or-later",
+   "license_header": [
+    "GNU Lesser General Public License"
+   ],
+   "logic_lines": 11,
+   "modules_in_file": [
+    "substitution"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.375,
+      "Prob021_mux256to1v_ref.sv"
+     ],
+     [
+      0.365,
+      "Prob068_countbcd_ref.sv"
+     ],
+     [
+      0.336,
+      "Prob030_popcount255_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "ba5f3d127258319d1c33cd7c18d42b295106a829a5afbd4be1076989452a4122",
+   "project": "opencores:present_encryptor",
+   "reasons": [
+    "R3 dependency: needs another module file"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "ba5f3d127258319d1c33cd7c18d42b295106a829a5afbd4be1076989452a4122",
+   "source": "OpenCores (freecores GitHub mirror)",
+   "status": "packager_blocked",
+   "top": "substitution"
+  },
+  {
+   "defaults": {},
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/adder/9fbe6177fc58/high-speed-adder-128bits-opencore.v",
+   "function": "128-bit adder",
+   "id": "ADDER-128",
+   "includes": [],
+   "input_bits": 256,
+   "keyword_hits": [],
+   "license": "per-file header",
+   "license_header": [],
+   "logic_lines": 93,
+   "modules_in_file": [
+    "adder_128bit"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.101,
+      "Prob144_conwaylife_ref.sv"
+     ],
+     [
+      0.092,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.091,
+      "Prob097_mux9to1v_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "701e6f3cab5b84bf12a71c50195bc74618b83532c6195adb41c01b4572efd0f1",
+   "project": "opencores:adder",
+   "reasons": [
+    "R5 input-bit bound <= 64",
+    "R1 licence: no per-file licence statement"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "701e6f3cab5b84bf12a71c50195bc74618b83532c6195adb41c01b4572efd0f1",
+   "source": "OpenCores (freecores GitHub mirror)",
+   "status": "excluded",
+   "top": "adder_128bit"
+  },
+  {
+   "defaults": {
+    "ADDRESS_WIDTH": 32
+   },
+   "family": "predicate",
+   "file": "external_sources/source_audit/zipcpu/42606d2d6ef5/rtl/core/iscachable.v",
+   "function": "address-range predicate",
+   "id": "ZIP-ISCACHE",
+   "includes": [],
+   "input_bits": 32,
+   "keyword_hits": [],
+   "license": "GPL-3.0-or-later",
+   "license_header": [
+    "GNU General Public License"
+   ],
+   "logic_lines": 22,
+   "modules_in_file": [
+    "iscachable"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.358,
+      "Prob105_rotate100_ref.sv"
+     ],
+     [
+      0.354,
+      "Prob055_conditional_ref.sv"
+     ],
+     [
+      0.318,
+      "Prob075_counter_2bc_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "4423b32aafd994418b211db91da4e1b9593dcd95144fd14a63299535e108a7eb",
+   "project": "github:zipcpu",
+   "reasons": [
+    "R5 parameters: shipped default is degenerate"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "4423b32aafd994418b211db91da4e1b9593dcd95144fd14a63299535e108a7eb",
+   "source": "GitHub",
+   "status": "parameter_configured",
+   "top": "iscachable"
+  }
+ ],
+ "rules": {
+  "keywords": [
+   "hdlbits",
+   "verilog-eval",
+   "verilogeval",
+   "top_module",
+   "topmodule",
+   "homework",
+   "assignment",
+   "ece241",
+   "ece 241",
+   "lab1",
+   "lab2",
+   "lab3"
+  ],
+  "logic_lines": [
+   10,
+   150
+  ],
+  "max_input_bits": 64,
+  "overlap_token_similarity": {
+   "exclude_at_or_above": 0.8,
+   "hand_read_from": 0.6
+  }
+ },
+ "schema": "source_audit_result/v1",
+ "summary": {
+  "by_status": {
+   "eligible_pending_tools": 18,
+   "excluded": 14,
+   "packager_blocked": 6,
+   "parameter_configured": 5
+  },
+  "eligible_projects": 11,
+  "eligible_sources": [
+   "GitHub",
+   "OpenCores"
+  ],
+  "eligible_tasks": 18,
+  "function_families": {
+   "arithmetic": 4,
+   "code_conversion": 1,
+   "decoder": 1,
+   "encoder": 7,
+   "mux": 1,
+   "permutation": 1,
+   "predicate": 1,
+   "sbox": 2
+  },
+  "ids_by_status": {
+   "eligible_pending_tools": [
+    "OC-02",
+    "OC-13",
+    "OC-14",
+    "OC-22",
+    "OC-26",
+    "CC-ONEHOT",
+    "CVW-BINENC",
+    "CVW-PRIOH",
+    "CVW-PRITHERM",
+    "CVW-APLUSB0",
+    "AXIS-PRIENC",
+    "NYUZI-OH2IDX",
+    "CV32-POPCNT",
+    "CV32-FFONE",
+    "OT-ASCONSBOX",
+    "OT-OHENC",
+    "PRESENT-SBOX",
+    "PRESENT-PERM"
+   ],
+   "excluded": [
+    "OC-01",
+    "CC-G2B",
+    "CC-POPCOUNT",
+    "CVW-DECODER",
+    "CVW-OHDEC",
+    "CVW-ORROWS",
+    "CVW-CSA",
+    "CVW-MUX",
+    "BSG-POPCOUNT",
+    "BSG-CLZ",
+    "BSG-PRIOH",
+    "BSG-THERMCNT",
+    "BSG-IMOD",
+    "ADDER-128"
+   ],
+   "packager_blocked": [
+    "CC-OH2BIN",
+    "CC-LZC",
+    "CC-HEAVISIDE",
+    "CC-ECC",
+    "OT-LEADONE",
+    "PRESENT-SUBST"
+   ],
+   "parameter_configured": [
+    "CC-B2G",
+    "CC-DEMUX",
+    "CVW-LZC",
+    "NYUZI-IDX2OH",
+    "ZIP-ISCACHE"
+   ]
+  },
+  "per_project": {
+   "github:NyuziProcessor": [
+    "NYUZI-OH2IDX"
+   ],
+   "github:common_cells": [
+    "CC-ONEHOT"
+   ],
+   "github:cv32e40p": [
+    "CV32-POPCNT",
+    "CV32-FFONE"
+   ],
+   "github:cvw": [
+    "CVW-BINENC",
+    "CVW-PRIOH",
+    "CVW-PRITHERM",
+    "CVW-APLUSB0"
+   ],
+   "github:opentitan": [
+    "OT-ASCONSBOX",
+    "OT-OHENC"
+   ],
+   "github:verilog-axis": [
+    "AXIS-PRIENC"
+   ],
+   "opencores:cdc_ufifo": [
+    "OC-22"
+   ],
+   "opencores:present_encryptor": [
+    "PRESENT-SBOX",
+    "PRESENT-PERM"
+   ],
+   "opencores:priority_encoder": [
+    "OC-02"
+   ],
+   "opencores:psg16": [
+    "OC-26"
+   ],
+   "opencores:verilog_fixed_point_math_library": [
+    "OC-13",
+    "OC-14"
+   ]
+  },
+  "projects_over_cap_4": [],
+  "screened": 43,
+  "shortfall": {
+   "projects": 1,
+   "tasks": 22
+  },
+  "targets": {
+   "max_per_project": 4,
+   "projects": 12,
+   "sources": 2,
+   "tasks": 40
+  }
+ }
+}

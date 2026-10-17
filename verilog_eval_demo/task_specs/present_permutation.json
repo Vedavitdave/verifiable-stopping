@@ -1,0 +1,105 @@
+{
+  "schema": "task_spec/v1",
+  "task_id": "present_permutation",
+  "provenance": {
+    "source": "OpenCores (freecores GitHub mirror)",
+    "project": "present_encryptor",
+    "project_url": "https://github.com/freecores/present_encryptor",
+    "commit": "953c39e01b29e73c39487dc8e14e4f3d62cd23a9",
+    "audit_id": "PRESENT-PERM",
+    "upstream_file": "rtl/verilog/permutation.v",
+    "local_file": "external_sources/source_audit/present_encryptor/953c39e01b29/rtl/verilog/permutation.v",
+    "source_sha256": "2b986593df4e961fe696f91617543b8280a059315655f7a51d6318e83ba4dd41",
+    "license": "LGPL-2.1-or-later",
+    "license_evidence": "per-file OpenCores header; no repository licence file",
+    "screening_record": "docs/source_audit_r1.md; verilog_eval_demo/task_specs/source_audit/r1_offline.json"
+  },
+  "reference": {
+    "top": "permutation",
+    "parameters": {},
+    "core_module_name": "pkg_present_permutation_core",
+    "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the shipped default parameters explicitly."
+  },
+  "interface": [
+    {
+      "name": "data_o",
+      "direction": "output",
+      "width": 64
+    },
+    {
+      "name": "data_i",
+      "direction": "input",
+      "width": 64
+    }
+  ],
+  "description": "This circuit is a fixed rearrangement of the 64 bits of its input. It is purely combinational: the output depends only on the current input. Bit i of data_i is copied to bit P(i) of data_o, where P(i) = (16 * i) mod 63 for i = 0 to 62, and P(63) = 63. Every output bit receives exactly one input bit. For example, bit 1 of data_i goes to bit 16, bit 4 goes to bit 1, bit 62 goes to bit 47, and bits 0 and 63 stay where they are.",
+  "test": {
+    "max_random_vectors": 512,
+    "rule": "package v4: vector_rule/v1 directed vectors then 512 seeded random vectors, or every input when 2^input_bits <= 512",
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+  },
+  "gate": {
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120,
+    "expected_parameters": {}
+  },
+  "formal_available_at_evaluation": true,
+  "validation_candidates": [
+    {
+      "id": "P1",
+      "expect": "correct",
+      "kind": "semantic_rewrite",
+      "description": "generate loop over the rule",
+      "code": "module TopModule(output [63:0] data_o, input [63:0] data_i);\n  genvar g;\n  generate\n    for (g = 0; g < 63; g = g + 1) begin : mv\n      assign data_o[(16 * g) % 63] = data_i[g];\n    end\n  endgenerate\n  assign data_o[63] = data_i[63];\nendmodule\n"
+    },
+    {
+      "id": "W1",
+      "expect": "wrong",
+      "kind": "inverse_permutation",
+      "description": "applies the inverse rearrangement",
+      "code": "module TopModule(output [63:0] data_o, input [63:0] data_i);\n  genvar g;\n  generate\n    for (g = 0; g < 63; g = g + 1) begin : mv\n      assign data_o[g] = data_i[(16 * g) % 63];\n    end\n  endgenerate\n  assign data_o[63] = data_i[63];\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 1.0,
+        "basis": "200,000 seeded random inputs (estimate), Python models",
+        "v4_vectors_distinguishing": 694,
+        "v3_vectors_distinguishing": 512
+      }
+    },
+    {
+      "id": "W2",
+      "expect": "wrong",
+      "kind": "wrong_stride",
+      "description": "stride 4 instead of 16",
+      "code": "module TopModule(output [63:0] data_o, input [63:0] data_i);\n  genvar g;\n  generate\n    for (g = 0; g < 63; g = g + 1) begin : mv\n      assign data_o[(4 * g) % 63] = data_i[g];\n    end\n  endgenerate\n  assign data_o[63] = data_i[63];\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 1.0,
+        "basis": "200,000 seeded random inputs (estimate), Python models",
+        "v4_vectors_distinguishing": 694,
+        "v3_vectors_distinguishing": 512
+      }
+    },
+    {
+      "id": "W3",
+      "expect": "wrong",
+      "kind": "identity",
+      "description": "no rearrangement",
+      "code": "module TopModule(output [63:0] data_o, input [63:0] data_i);\n  assign data_o = data_i;\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 1.0,
+        "basis": "200,000 seeded random inputs (estimate), Python models",
+        "v4_vectors_distinguishing": 694,
+        "v3_vectors_distinguishing": 512
+      }
+    }
+  ],
+  "description_audit": {
+    "ai_reviews": [],
+    "human_review": {
+      "status": "pending",
+      "reviewer": null,
+      "date": null
+    },
+    "scope": "behaviour specified for binary (0/1) inputs only"
+  },
+  "validation_note": "Candidates and their predicted exposure were fixed before any tool run (D-95). Bugs are injected for validation only; collection starts from the description."
+}

@@ -29,6 +29,34 @@ PIPELINE (fail-closed at every step; any failure -> UNKNOWN/TIMEOUT + reason)
                                     not, the verdict is UNKNOWN/TIMEOUT
                                     (replay_mismatch), never COUNTEREXAMPLE.
 
+CHECKER VERSIONS
+  formal_equivalence/v1   the pipeline above; the default, byte-identical to before D-94.
+  formal_equivalence/v2   opt-in (check_equivalence(..., checker=CHECKER_V2, replay_timeout_s=N)):
+                          v1 plus
+    2a. structural check  each side is read, `proc`essed and run through Yosys `check`
+                          (after proc, and again after flatten). A reported multiple /
+                          conflicting driver or logic loop ends the check as
+                          UNKNOWN/TIMEOUT with reason `unsupported_structure`, BEFORE the
+                          proof: Yosys and Icarus can give such a netlist different meanings
+                          (pilot-a2-r1: Yosys tied an output to 0 while Icarus simulated X),
+                          so no proof on it is trusted. This is unsupported structure, not a
+                          proven functional error. The check reports what Yosys `check`
+                          reports; it is not claimed to find every such structure.
+    6a. replay budget     each counterexample replay (compile + run) gets its own deadline,
+                          min(overall deadline, now + replay_timeout_s); running out of it
+                          ends the check as UNKNOWN/TIMEOUT with reason `replay_timeout`
+                          (running out of the overall budget stays `wall_timeout`).
+
+  formal_equivalence/v3   opt-in (checker=CHECKER_V3; D-97): v2 with every Yosys elaboration run as
+                          `proc -norom` instead of `proc`. Plain `proc` includes proc_rom, which turns a
+                          fully defined constant `case` table of >= 8 entries into a ROM
+                          ($meminit/$memrd_v2); the scope guard (correctly, for real memories) treats
+                          $mem* cells as state, so such a purely combinational table was refused as
+                          a scope_violation. With -norom the table stays a decision tree (muxes).
+                          Everything else is unchanged: flip-flops, latches, real memories (arrays
+                          that are written, or initialised) and unsupported structure are still
+                          refused, and replay still confirms every counterexample.
+
 SCOPE: combinational modules, 2-valued semantics (no X/Z), all inputs free and
 unconstrained, every output bit compared, a single SAT query. Sequential designs
 are rejected (scope_violation), not approximated.
@@ -60,7 +88,28 @@ REASON_CODES = frozenset({
     "solver_timeout", "wall_timeout", "tool_error", "interface_mismatch",
     "parameter_mismatch", "scope_violation", "vacuity_guard", "replay_mismatch",
     "fixture_error",
+    "replay_timeout", "unsupported_structure",          # formal_equivalence/v2 only
 })
+
+CHECKER_V1 = "formal_equivalence/v1"
+CHECKER_V2 = "formal_equivalence/v2"
+CHECKER_V3 = "formal_equivalence/v3"        # D-97: v2 + `proc -norom`
+CHECKER_VERSIONS = (CHECKER_V1, CHECKER_V2, CHECKER_V3)
+STRUCTURAL_CHECKERS = (CHECKER_V2, CHECKER_V3)
+
+
+def proc_command(checker: str) -> str:
+    """The Yosys proc invocation a checker version uses (v1/v2: plain `proc`, unchanged)."""
+    return "proc -norom" if checker == CHECKER_V3 else "proc"
+DEFAULT_REPLAY_TIMEOUT_S = 10.0         # v2; the Mac replay probe (D-94) timed out at 10 s
+STRUCTURE_PLACEMENTS = ("after_proc", "after_flatten")
+# Yosys `check` warning texts (matched case-insensitively) -> finding kind.
+STRUCTURE_PATTERNS = (
+    ("multiple_drivers", re.compile(r"multiple conflicting drivers|drivers conflicting|conflicting driver", re.I)),
+    ("logic_loop", re.compile(r"logic loop", re.I)),
+    ("undriven", re.compile(r"used but has no driver|has no driver", re.I)),
+)
+DECISIVE_STRUCTURE = ("multiple_drivers", "logic_loop")
 
 DEFAULT_SOLVER_TIMEOUT_S = 60
 DEFAULT_WALL_TIMEOUT_S = 120
@@ -110,6 +159,8 @@ class EquivalenceResult:
     counterexample: dict | None = None
     replay: dict | None = None
     elapsed_s: float = 0.0
+    checker: str | None = None           # formal_equivalence/v2 only (absent from v1 dicts)
+    structure: dict | None = None        # formal_equivalence/v2 only
 
     @property
     def is_equivalent(self) -> bool:
@@ -122,7 +173,11 @@ class EquivalenceResult:
                 and self.replay.get("confirmed") is True)
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        d = asdict(self)
+        for k in ("checker", "structure"):      # v1 results keep exactly their old keys
+            if d[k] is None:
+                del d[k]
+        return d
 
 
 class Elaboration(NamedTuple):
@@ -211,15 +266,23 @@ def classify_sat_log(stdout: str) -> str:
 
 # ---------------------------------------------------------------- tool calls
 
-def run_tool(cmd: list[str], deadline: float, log: pathlib.Path) -> subprocess.CompletedProcess:
-    """Run one tool inside the caller's wall-clock deadline; the full transcript goes to `log`."""
+def run_tool(cmd: list[str], deadline: float, log: pathlib.Path,
+             timeout_reason: str = "wall_timeout") -> subprocess.CompletedProcess:
+    """Run one tool inside the caller's wall-clock deadline; the full transcript goes to `log`.
+    `timeout_reason` other than the default (v2 replay budget) also writes a log on timeout."""
     remaining = deadline - time.monotonic()
     if remaining <= 0:
-        raise Unresolved("wall_timeout", f"wall-clock budget exhausted before {cmd[0]}")
+        raise Unresolved(timeout_reason, f"wall-clock budget exhausted before {cmd[0]}")
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=remaining)
-    except subprocess.TimeoutExpired:
-        raise Unresolved("wall_timeout", f"{cmd[0]} exceeded the wall-clock budget")
+    except subprocess.TimeoutExpired as e:
+        if timeout_reason != "wall_timeout":
+            out = e.stdout.decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
+            log.write_text(f"$ {' '.join(cmd)}\n--- TIMEOUT after {remaining:.3f} s ({timeout_reason})"
+                           f"\n--- stdout (partial)\n{out[-2000:]}\n")
+        if timeout_reason == "replay_timeout":
+            raise Unresolved(timeout_reason, f"{cmd[0]} exceeded the replay budget")
+        raise Unresolved(timeout_reason, f"{cmd[0]} exceeded the wall-clock budget")
     except OSError as e:
         raise Unresolved("tool_error", f"could not run {cmd[0]}: {e}")
     log.write_text(f"$ {' '.join(cmd)}\n--- exit {proc.returncode}\n--- stdout\n{proc.stdout}"
@@ -232,12 +295,12 @@ def _chparam_lines(top: str, overrides: dict) -> str:
 
 
 def elaborate(src: pathlib.Path, top: str, overrides: dict | None, outdir: pathlib.Path,
-              tag: str, deadline: float) -> Elaboration:
+              tag: str, deadline: float, proc_cmd: str = "proc") -> Elaboration:
     """Elaborate one design alone (overrides applied) and describe it."""
     overrides = overrides or {}
     js = outdir / f"{tag}_elab.json"
     script = (f"read_verilog -sv {src}\n{_chparam_lines(top, overrides)}"
-              f"hierarchy -check -top {top}\nproc\nflatten\nopt_clean\nwrite_json {js}\n")
+              f"hierarchy -check -top {top}\n{proc_cmd}\nflatten\nopt_clean\nwrite_json {js}\n")
     ys = outdir / f"{tag}_elab.ys"
     ys.write_text(script)
     proc = run_tool(["yosys", "-s", str(ys)], deadline, outdir / f"{tag}_elab.log")
@@ -260,7 +323,8 @@ def _tb_declarations(iface: dict, top: str, overrides: dict | None) -> tuple[lis
 
 
 def simulate(src: pathlib.Path, top: str, iface: dict, inputs: dict, outdir: pathlib.Path,
-             tag: str, deadline: float, overrides: dict | None = None) -> dict:
+             tag: str, deadline: float, overrides: dict | None = None,
+             timeout_reason: str = "wall_timeout") -> dict:
     """Drive one input vector into one design under iverilog; return output name -> bits."""
     decl, inst = _tb_declarations(iface, top, overrides)
     show = [f'    $display("OUT {p}=%b", {p});' for p, v in iface.items()
@@ -272,10 +336,10 @@ def simulate(src: pathlib.Path, top: str, iface: dict, inputs: dict, outdir: pat
                   + "\n    $finish;\n  end\nendmodule\n")
     sim = outdir / f"{tag}.vvp"
     proc = run_tool(["iverilog", "-g2012", "-o", str(sim), str(tb), str(src)], deadline,
-                    outdir / f"{tag}_iverilog.log")
+                    outdir / f"{tag}_iverilog.log", timeout_reason)
     if proc.returncode != 0:
         raise Unresolved("tool_error", f"iverilog compile of {tag} failed: {proc.stderr.strip()[-400:]}")
-    proc = run_tool(["vvp", "-n", str(sim)], deadline, outdir / f"{tag}_vvp.log")
+    proc = run_tool(["vvp", "-n", str(sim)], deadline, outdir / f"{tag}_vvp.log", timeout_reason)
     outs = dict(re.findall(r"^OUT (\S+)=([01xz]+)$", proc.stdout, re.M))
     if proc.returncode != 0 or len(outs) != len(show):
         raise Unresolved("tool_error", f"vvp run of {tag} failed or printed no outputs")
@@ -324,6 +388,59 @@ def exhaustive_output_digest(src: pathlib.Path, top: str, iface: dict, outdir: p
             "outputs_sha256": hashlib.sha256("\n".join(lines).encode()).hexdigest()}
 
 
+def parse_structure_log(stdout: str) -> dict:
+    """Findings of Yosys `check`, per placement, from a log whose sections are introduced by
+    `STRUCTURE_PLACEMENT <name>` lines (written by the script's `log` commands)."""
+    out = {p: dict({k: [] for k, _ in STRUCTURE_PATTERNS}, other_warnings=[], problems_reported=None,
+                   reached=False)
+           for p in STRUCTURE_PLACEMENTS}
+    cur = None
+    for line in stdout.splitlines():
+        m = re.match(r"\s*STRUCTURE_PLACEMENT (\S+)\s*$", line)
+        if m:
+            cur = m.group(1) if m.group(1) in out else None
+            if cur:
+                out[cur]["reached"] = True
+            continue
+        if cur is None:
+            continue
+        m = re.search(r"Found and reported (\d+) problems?", line)
+        if m:
+            out[cur]["problems_reported"] = int(m.group(1))
+            continue
+        if "Warning:" not in line:
+            continue
+        text = line.split("Warning:", 1)[1].strip()
+        for kind, pat in STRUCTURE_PATTERNS:
+            if pat.search(text):
+                out[cur][kind].append(text[:300])
+                break
+        else:
+            out[cur]["other_warnings"].append(text[:300])
+    return out
+
+
+def structural_check(src: pathlib.Path, top: str, overrides: dict | None, outdir: pathlib.Path,
+                     tag: str, deadline: float, proc_cmd: str = "proc") -> dict:
+    """formal_equivalence/v2 and v3: Yosys `check` after proc (v3: `proc -norom`) and again
+    after flatten (before any optimisation, which can silently remove conflicting drivers). Returns the parsed findings;
+    `decisive` lists the kinds that make a proof on this netlist untrusted."""
+    script = (f"read_verilog -sv {src}\n{_chparam_lines(top, overrides or {})}"
+              f"hierarchy -check -top {top}\n{proc_cmd}\n"
+              "log STRUCTURE_PLACEMENT after_proc\ncheck\n"
+              "flatten\nlog STRUCTURE_PLACEMENT after_flatten\ncheck\n")
+    ys = outdir / f"{tag}_structure.ys"
+    ys.write_text(script)
+    proc = run_tool(["yosys", "-s", str(ys)], deadline, outdir / f"{tag}_structure.log")
+    if proc.returncode != 0:
+        raise Unresolved("tool_error", f"structural check of {tag} failed: {proc.stderr.strip()[-400:]}")
+    found = parse_structure_log(proc.stdout)
+    if not all(found[p]["reached"] for p in STRUCTURE_PLACEMENTS):
+        raise Unresolved("tool_error", f"structural check of {tag}: the script did not reach every `check`")
+    decisive = sorted({k for p in STRUCTURE_PLACEMENTS for k in DECISIVE_STRUCTURE if found[p][k]})
+    return {"placements": found, "decisive": decisive, "script": script}
+
+
 # ---------------------------------------------------------------- the verifier
 
 def _validate_overrides(overrides: dict | None) -> dict:
@@ -339,7 +456,9 @@ def check_equivalence(reference_path, candidate_path, top_module: str,
                       parameter_overrides: dict | None, output_dir,
                       solver_timeout_s: int = DEFAULT_SOLVER_TIMEOUT_S,
                       wall_timeout_s: float = DEFAULT_WALL_TIMEOUT_S, *,
-                      expected_parameters: dict | None = None) -> EquivalenceResult:
+                      expected_parameters: dict | None = None,
+                      checker: str = CHECKER_V1,
+                      replay_timeout_s: float | None = None) -> EquivalenceResult:
     """Prove `candidate` equivalent to `reference` (both combinational, top `top_module`).
 
     parameter_overrides  applied identically to both sides (Yosys chparam, and the
@@ -348,12 +467,28 @@ def check_equivalence(reference_path, candidate_path, top_module: str,
     expected_parameters  if given, the elaborated parameters of BOTH sides must equal
                          it exactly (e.g. to pin shipped defaults); else parameter_mismatch.
     wall_timeout_s       covers elaboration, proof and replay together.
+    checker              CHECKER_V1 (default, unchanged), CHECKER_V2 (structural check and
+                         a separate replay budget) or CHECKER_V3 (v2 with `proc -norom`; see
+                         the module docstring).
+    replay_timeout_s     CHECKER_V2/V3 only: the budget of each replay, inside wall_timeout_s.
 
     Never raises for a verification outcome: tool failures, timeouts and scope
     violations come back as UNKNOWN/TIMEOUT with a reason. Raises ValueError only
     for caller mistakes (bad overrides, non-empty output_dir).
     """
     overrides = _validate_overrides(parameter_overrides)
+    if checker not in CHECKER_VERSIONS:
+        raise ValueError(f"unknown checker {checker!r}")
+    v2 = checker in STRUCTURAL_CHECKERS          # v2 and v3: structural check + replay budget
+    pc = proc_command(checker)
+    # v1/v2 call elaborate/structural_check exactly as before D-97; only v3 passes proc_cmd.
+    pkw = {} if pc == "proc" else {"proc_cmd": pc}
+    if v2:
+        replay_timeout_s = DEFAULT_REPLAY_TIMEOUT_S if replay_timeout_s is None else replay_timeout_s
+        if not 0 < replay_timeout_s <= wall_timeout_s:
+            raise ValueError(f"replay_timeout_s must be in (0, wall_timeout_s]: {replay_timeout_s}")
+    elif replay_timeout_s is not None:
+        raise ValueError("replay_timeout_s needs checker formal_equivalence/v2 or v3")
     ref, cand = pathlib.Path(reference_path).resolve(), pathlib.Path(candidate_path).resolve()
     outdir = pathlib.Path(output_dir).resolve()
     if outdir.exists() and any(outdir.iterdir()):
@@ -370,6 +505,9 @@ def check_equivalence(reference_path, candidate_path, top_module: str,
         tool={"yosys": None, "iverilog": None, "flow": FLOW},
         timeout_s={"solver": solver_timeout_s, "wall": wall_timeout_s},
         output_dir=str(outdir))
+    if v2:
+        r.checker = checker
+        r.timeout_s["replay"] = replay_timeout_s
     try:
         try:
             r.tool.update(tool_versions())
@@ -378,8 +516,8 @@ def check_equivalence(reference_path, candidate_path, top_module: str,
             raise Unresolved("tool_error", f"{type(e).__name__}: {e}")
 
         # 1-2. Elaborate each side alone; every scope guard passes before any proof.
-        gold = elaborate(ref, top_module, overrides, outdir, "reference", deadline)
-        gate = elaborate(cand, top_module, overrides, outdir, "candidate", deadline)
+        gold = elaborate(ref, top_module, overrides, outdir, "reference", deadline, **pkw)
+        gate = elaborate(cand, top_module, overrides, outdir, "candidate", deadline, **pkw)
         r.commands += [{"cmd": "yosys -s reference_elab.ys", "script": gold.script},
                        {"cmd": "yosys -s candidate_elab.ys", "script": gate.script}]
         r.interface, r.candidate_interface = gold.interface, gate.interface
@@ -404,13 +542,27 @@ def check_equivalence(reference_path, candidate_path, top_module: str,
         if n_out == 0:
             raise Unresolved("vacuity_guard", "module has no output bits to compare")
 
+        # 2a (v2). Structural check of both sides before any proof is trusted.
+        if v2:
+            sref = structural_check(ref, top_module, overrides, outdir, "reference", deadline, **pkw)
+            scand = structural_check(cand, top_module, overrides, outdir, "candidate", deadline, **pkw)
+            r.structure = {"reference": {k: v for k, v in sref.items() if k != "script"},
+                           "candidate": {k: v for k, v in scand.items() if k != "script"}}
+            r.commands += [{"cmd": "yosys -s reference_structure.ys", "script": sref["script"]},
+                           {"cmd": "yosys -s candidate_structure.ys", "script": scand["script"]}]
+            bad = {side: s["decisive"] for side, s in (("reference", sref), ("candidate", scand)) if s["decisive"]}
+            if bad:
+                raise Unresolved("unsupported_structure", f"Yosys check reported {bad}; a proof on "
+                                 "this netlist is not trusted (unsupported structure, not a "
+                                 "proven functional error)")
+
         # 3. Miter + SAT. Every output bit of gold is compared with gate.
         chp = _chparam_lines(top_module, overrides)
         miter_json = outdir / "miter.json"
         script = (
-            f"read_verilog -sv {ref}\n{chp}hierarchy -check -top {top_module}\nproc\nflatten\n"
+            f"read_verilog -sv {ref}\n{chp}hierarchy -check -top {top_module}\n{pc}\nflatten\n"
             f"opt_clean\nrename {top_module} gold\ndesign -stash gold\n"
-            f"read_verilog -sv {cand}\n{chp}hierarchy -check -top {top_module}\nproc\nflatten\n"
+            f"read_verilog -sv {cand}\n{chp}hierarchy -check -top {top_module}\n{pc}\nflatten\n"
             f"opt_clean\nrename {top_module} gate\ndesign -stash gate\n"
             "design -copy-from gold -as gold gold\ndesign -copy-from gate -as gate gate\n"
             "miter -equiv -flatten -make_outputs -make_assert gold gate miter\n"
@@ -451,10 +603,20 @@ def check_equivalence(reference_path, candidate_path, top_module: str,
             }
             # 6. Replay: iverilog must reproduce Yosys's exact gold and gate
             #    outputs, and they must differ -- else this is not a counterexample.
-            got_ref = simulate(ref, top_module, gold.interface, inputs, outdir,
-                               "replay_reference", deadline, overrides)
-            got_cand = simulate(cand, top_module, gold.interface, inputs, outdir,
-                                "replay_candidate", deadline, overrides)
+            if v2:
+                rd = min(deadline, time.monotonic() + replay_timeout_s)
+                why = "replay_timeout" if rd < deadline else "wall_timeout"
+                got_ref = simulate(ref, top_module, gold.interface, inputs, outdir,
+                                   "replay_reference", rd, overrides, why)
+                rd = min(deadline, time.monotonic() + replay_timeout_s)
+                why = "replay_timeout" if rd < deadline else "wall_timeout"
+                got_cand = simulate(cand, top_module, gold.interface, inputs, outdir,
+                                    "replay_candidate", rd, overrides, why)
+            else:
+                got_ref = simulate(ref, top_module, gold.interface, inputs, outdir,
+                                   "replay_reference", deadline, overrides)
+                got_cand = simulate(cand, top_module, gold.interface, inputs, outdir,
+                                    "replay_candidate", deadline, overrides)
             cx = r.counterexample
             r.replay = {"simulator": r.tool["iverilog"],
                         "reference_outputs": got_ref, "candidate_outputs": got_cand,

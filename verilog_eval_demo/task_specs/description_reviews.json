@@ -188,6 +188,168 @@
       ],
       "answers_request_dated": "2026-10-14",
       "status_note": "AI technical review at the user's request; NOT independent human certification"
+    },
+    {
+      "task_id": "oc13_qadd",
+      "package_version": "v4",
+      "prompt_sha256": "e5cc6e7e7a048d13a27531eaa20e82a11951c1a28599e18c262d34f6c5bf729a",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-17",
+      "scope": "v4 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference, worked examples",
+      "method": "(1) read the description against the reference RTL; (2) a Python model written from the description text only was compared with a Python emulation of the reference RTL on 100,000 seeded random inputs + the 884 v4 test vectors: 0 disagreements; (3) all 4 worked examples in the text checked against the reference emulation: 0 wrong; (4) independently of the models, the Mac package validation (results/task_packages/oc13_qadd_v4_validation_r1.json, Codex, user-reported) proved the correct validation candidate P1 formally EQUIVALENT to the real reference and every wrong candidate a confirmed counterexample",
+      "finding": "behaviour fully specified for binary inputs, including the zero / multi-hot / equal-magnitude cases; agrees with the reference; no leakage found by the automated audit",
+      "limitations": "NOT independent: the same AI wrote these descriptions (D-95) and the reference emulation; the emulation is cross-checked only through P1's formal proof against the real reference. NOT human certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b1"
+      ],
+      "status_note": "AI technical self-review at the user's request; NOT independent human certification; an independent (human or other-model) review is still recommended before results are reported"
+    },
+    {
+      "task_id": "cvw_aplusbeq0",
+      "package_version": "v4",
+      "prompt_sha256": "b6a48951f3114ca15485f40f3eeafd68fd4da4319af40a333782bdeae2741d7c",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-17",
+      "scope": "v4 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference, worked examples",
+      "method": "(1) read the description against the reference RTL; (2) a Python model written from the description text only was compared with a Python emulation of the reference RTL on all 65536 inputs: 0 disagreements; (3) all 3 worked examples in the text checked against the reference emulation: 0 wrong; (4) independently of the models, the Mac package validation (results/task_packages/cvw_aplusbeq0_v4_validation_r1.json, Codex, user-reported) proved the correct validation candidate P1 formally EQUIVALENT to the real reference and every wrong candidate a confirmed counterexample",
+      "finding": "behaviour fully specified for binary inputs, including the zero / multi-hot / equal-magnitude cases; agrees with the reference; no leakage found by the automated audit",
+      "limitations": "NOT independent: the same AI wrote these descriptions (D-95) and the reference emulation; the emulation is cross-checked only through P1's formal proof against the real reference. NOT human certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b1"
+      ],
+      "status_note": "AI technical self-review at the user's request; NOT independent human certification; an independent (human or other-model) review is still recommended before results are reported"
+    },
+    {
+      "task_id": "cvw_prioritythermometer",
+      "package_version": "v4",
+      "prompt_sha256": "6a1ea7aeed77ee99ed09765d5b932ea817c7353418974864cf23ca45e6d653ee",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-17",
+      "scope": "v4 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference, worked examples",
+      "method": "(1) read the description against the reference RTL; (2) a Python model written from the description text only was compared with a Python emulation of the reference RTL on all 256 inputs: 0 disagreements; (3) all 3 worked examples in the text checked against the reference emulation: 0 wrong; (4) independently of the models, the Mac package validation (results/task_packages/cvw_prioritythermometer_v4_validation_r1.json, Codex, user-reported) proved the correct validation candidate P1 formally EQUIVALENT to the real reference and every wrong candidate a confirmed counterexample",
+      "finding": "behaviour fully specified for binary inputs, including the zero / multi-hot / equal-magnitude cases; agrees with the reference; no leakage found by the automated audit",
+      "limitations": "NOT independent: the same AI wrote these descriptions (D-95) and the reference emulation; the emulation is cross-checked only through P1's formal proof against the real reference. NOT human certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b1"
+      ],
+      "status_note": "AI technical self-review at the user's request; NOT independent human certification; an independent (human or other-model) review is still recommended before results are reported"
+    },
+    {
+      "task_id": "cv32_popcnt",
+      "package_version": "v4",
+      "prompt_sha256": "0375dc8a7ab198c555ecc847ed0263bec6f1fb21bc90bbf04cc40c8cd7fc9ecb",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-17",
+      "scope": "v4 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference, worked examples",
+      "method": "(1) read the description against the reference RTL; (2) a Python model written from the description text only was compared with a Python emulation of the reference RTL on 100,000 seeded random inputs + the 606 v4 test vectors: 0 disagreements; (3) all 3 worked examples in the text checked against the reference emulation: 0 wrong; (4) independently of the models, the Mac package validation (results/task_packages/cv32_popcnt_v4_validation_r1.json, Codex, user-reported) proved the correct validation candidate P1 formally EQUIVALENT to the real reference and every wrong candidate a confirmed counterexample",
+      "finding": "behaviour fully specified for binary inputs, including the zero / multi-hot / equal-magnitude cases; agrees with the reference; no leakage found by the automated audit",
+      "limitations": "NOT independent: the same AI wrote these descriptions (D-95) and the reference emulation; the emulation is cross-checked only through P1's formal proof against the real reference. NOT human certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b1"
+      ],
+      "status_note": "AI technical self-review at the user's request; NOT independent human certification; an independent (human or other-model) review is still recommended before results are reported"
+    },
+    {
+      "task_id": "cv32_ff_one",
+      "package_version": "v4",
+      "prompt_sha256": "c5e91676b975d92777eee3e23de72e9db4097e8022fa4fec3ccd49ea77271d89",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-17",
+      "scope": "v4 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference, worked examples",
+      "method": "(1) read the description against the reference RTL; (2) a Python model written from the description text only was compared with a Python emulation of the reference RTL on 100,000 seeded random inputs + the 606 v4 test vectors: 0 disagreements; (3) all 3 worked examples in the text checked against the reference emulation: 0 wrong; (4) independently of the models, the Mac package validation (results/task_packages/cv32_ff_one_v4_validation_r1.json, Codex, user-reported) proved the correct validation candidate P1 formally EQUIVALENT to the real reference and every wrong candidate a confirmed counterexample",
+      "finding": "behaviour fully specified for binary inputs, including the zero / multi-hot / equal-magnitude cases; agrees with the reference; no leakage found by the automated audit",
+      "limitations": "NOT independent: the same AI wrote these descriptions (D-95) and the reference emulation; the emulation is cross-checked only through P1's formal proof against the real reference. NOT human certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b1"
+      ],
+      "status_note": "AI technical self-review at the user's request; NOT independent human certification; an independent (human or other-model) review is still recommended before results are reported"
+    },
+    {
+      "task_id": "ot_onehot_enc",
+      "package_version": "v4",
+      "prompt_sha256": "2ff491f514c670f15e8ba407a2fdfd9b00a48c96fbe1a16fdf2aec066cfe5545",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-17",
+      "scope": "v4 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference, worked examples",
+      "method": "(1) read the description against the reference RTL; (2) a Python model written from the description text only was compared with a Python emulation of the reference RTL on all 64 inputs: 0 disagreements; (3) all 34 worked examples in the text checked against the reference emulation: 0 wrong; (4) independently of the models, the Mac package validation (results/task_packages/ot_onehot_enc_v4_validation_r1.json, Codex, user-reported) proved the correct validation candidate P1 formally EQUIVALENT to the real reference and every wrong candidate a confirmed counterexample",
+      "finding": "behaviour fully specified for binary inputs, including the zero / multi-hot / equal-magnitude cases; agrees with the reference; no leakage found by the automated audit",
+      "limitations": "NOT independent: the same AI wrote these descriptions (D-95) and the reference emulation; the emulation is cross-checked only through P1's formal proof against the real reference. NOT human certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b1"
+      ],
+      "status_note": "AI technical self-review at the user's request; NOT independent human certification; an independent (human or other-model) review is still recommended before results are reported"
+    },
+    {
+      "task_id": "present_permutation",
+      "package_version": "v4",
+      "prompt_sha256": "7deff0348ee99225040367ae893a36c3a6833852d9defc260f420e98bed2e4a0",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-17",
+      "scope": "v4 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference, worked examples",
+      "method": "(1) read the description against the reference RTL; (2) a Python model written from the description text only was compared with a Python emulation of the reference RTL on 100,000 seeded random inputs + the 702 v4 test vectors: 0 disagreements; (3) all 5 worked examples in the text checked against the reference emulation: 0 wrong; (4) independently of the models, the Mac package validation (results/task_packages/present_permutation_v4_validation_r1.json, Codex, user-reported) proved the correct validation candidate P1 formally EQUIVALENT to the real reference and every wrong candidate a confirmed counterexample",
+      "finding": "behaviour fully specified for binary inputs, including the zero / multi-hot / equal-magnitude cases; agrees with the reference; no leakage found by the automated audit",
+      "limitations": "NOT independent: the same AI wrote these descriptions (D-95) and the reference emulation; the emulation is cross-checked only through P1's formal proof against the real reference. NOT human certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b1"
+      ],
+      "status_note": "AI technical self-review at the user's request; NOT independent human certification; an independent (human or other-model) review is still recommended before results are reported"
+    },
+    {
+      "task_id": "axis_priority_encoder",
+      "package_version": "v4",
+      "prompt_sha256": "02058b936490f5ecd7b2db4da203db011a4313ba70d7e696c13374bea0412ac7",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-17",
+      "scope": "v4 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference, worked examples",
+      "method": "(1) read the description against the reference RTL; (2) a Python model written from the description text only was compared with a Python emulation of the reference RTL on all 16 inputs: 0 disagreements; (3) all 2 worked examples in the text checked against the reference emulation: 0 wrong; (4) independently of the models, the Mac package validation (results/task_packages/axis_priority_encoder_v4_validation_r1.json, Codex, user-reported) proved the correct validation candidate P1 formally EQUIVALENT to the real reference and every wrong candidate a confirmed counterexample",
+      "finding": "behaviour fully specified for binary inputs, including the zero / multi-hot / equal-magnitude cases; agrees with the reference; no leakage found by the automated audit",
+      "limitations": "NOT independent: the same AI wrote these descriptions (D-95) and the reference emulation; the emulation is cross-checked only through P1's formal proof against the real reference. NOT human certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b1"
+      ],
+      "status_note": "AI technical self-review at the user's request; NOT independent human certification; an independent (human or other-model) review is still recommended before results are reported"
+    },
+    {
+      "task_id": "nyuzi_oh_to_idx",
+      "package_version": "v4",
+      "prompt_sha256": "9b0dfa253e97f4adbbd0c91a3c986bd886dc814d3ab7e9963c7d417a69ae1f25",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-17",
+      "scope": "v4 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference, worked examples",
+      "method": "(1) read the description against the reference RTL; (2) a Python model written from the description text only was compared with a Python emulation of the reference RTL on all 16 inputs: 0 disagreements; (3) all 4 worked examples in the text checked against the reference emulation: 0 wrong; (4) independently of the models, the Mac package validation (results/task_packages/nyuzi_oh_to_idx_v4_validation_r1.json, Codex, user-reported) proved the correct validation candidate P1 formally EQUIVALENT to the real reference and every wrong candidate a confirmed counterexample",
+      "finding": "behaviour fully specified for binary inputs, including the zero / multi-hot / equal-magnitude cases; agrees with the reference; no leakage found by the automated audit",
+      "limitations": "NOT independent: the same AI wrote these descriptions (D-95) and the reference emulation; the emulation is cross-checked only through P1's formal proof against the real reference. NOT human certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b1"
+      ],
+      "status_note": "AI technical self-review at the user's request; NOT independent human certification; an independent (human or other-model) review is still recommended before results are reported"
     }
   ]
 }

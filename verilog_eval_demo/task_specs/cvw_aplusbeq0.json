@@ -1,0 +1,112 @@
+{
+  "schema": "task_spec/v1",
+  "task_id": "cvw_aplusbeq0",
+  "provenance": {
+    "source": "GitHub",
+    "project": "cvw",
+    "project_url": "https://github.com/openhwgroup/cvw",
+    "commit": "9f672c914c37f81e03c99b00cdd442d690485f9f",
+    "audit_id": "CVW-APLUSB0",
+    "upstream_file": "src/generic/aplusbeq0.sv",
+    "local_file": "external_sources/source_audit/cvw/9f672c914c37/src/generic/aplusbeq0.sv",
+    "source_sha256": "d7fce983a3517862fef1c6f7716242d9f0236595b3c28aee22400ed8fd9d2261",
+    "license": "Apache-2.0 WITH SHL-2.1",
+    "license_evidence": "LICENSE + per-file SPDX header (some files carry only a copyright line; see per-candidate)",
+    "screening_record": "docs/source_audit_r1.md; verilog_eval_demo/task_specs/source_audit/r1_offline.json"
+  },
+  "reference": {
+    "top": "aplusbeq0",
+    "parameters": {
+      "WIDTH": 8
+    },
+    "core_module_name": "pkg_cvw_aplusbeq0_core",
+    "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the shipped default parameters explicitly."
+  },
+  "interface": [
+    {
+      "name": "a",
+      "direction": "input",
+      "width": 8
+    },
+    {
+      "name": "b",
+      "direction": "input",
+      "width": 8
+    },
+    {
+      "name": "zero",
+      "direction": "output",
+      "width": 1
+    }
+  ],
+  "description": "This circuit tests whether two 8-bit numbers add up to zero. It is purely combinational: the output depends only on the current inputs. zero is 1 exactly when the 8-bit sum a + b, keeping only its low 8 bits (the carry out of bit 7 is dropped), equals 0; otherwise zero is 0. Equivalently, zero is 1 when b is the two's-complement negation of a modulo 256. For example, a = 00000001 and b = 11111111 give zero = 1; a = 00000000 and b = 00000000 give zero = 1; a = 00000011 and b = 00000011 give zero = 0.",
+  "test": {
+    "max_random_vectors": 512,
+    "rule": "package v4: vector_rule/v1 directed vectors then 512 seeded random vectors, or every input when 2^input_bits <= 512",
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+  },
+  "gate": {
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120,
+    "expected_parameters": {}
+  },
+  "formal_available_at_evaluation": true,
+  "validation_candidates": [
+    {
+      "id": "P1",
+      "expect": "correct",
+      "kind": "semantic_rewrite",
+      "description": "form the 8-bit sum and compare with 0",
+      "code": "module TopModule(input [7:0] a, input [7:0] b, output zero);\n  wire [7:0] s = a + b;\n  assign zero = (s == 8'd0);\nendmodule\n"
+    },
+    {
+      "id": "W1",
+      "expect": "wrong",
+      "kind": "equality_instead_of_negation",
+      "description": "tests a == b",
+      "code": "module TopModule(input [7:0] a, input [7:0] b, output zero);\n  assign zero = (a == b);\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.007751,
+        "basis": "every input, Python models of reference and candidate",
+        "v4_vectors_distinguishing": 5,
+        "v3_vectors_distinguishing": 2
+      }
+    },
+    {
+      "id": "W2",
+      "expect": "wrong",
+      "kind": "carry_kept",
+      "description": "compares the 9-bit sum with 0, so 256 is not zero",
+      "code": "module TopModule(input [7:0] a, input [7:0] b, output zero);\n  wire [8:0] s = a + b;\n  assign zero = (s == 9'd0);\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.003891,
+        "basis": "every input, Python models of reference and candidate",
+        "v4_vectors_distinguishing": 2,
+        "v3_vectors_distinguishing": 0
+      }
+    },
+    {
+      "id": "W3",
+      "expect": "wrong",
+      "kind": "both_zero_only",
+      "description": "1 only when both inputs are 0",
+      "code": "module TopModule(input [7:0] a, input [7:0] b, output zero);\n  assign zero = ~|(a | b);\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.003891,
+        "basis": "every input, Python models of reference and candidate",
+        "v4_vectors_distinguishing": 2,
+        "v3_vectors_distinguishing": 0
+      }
+    }
+  ],
+  "description_audit": {
+    "ai_reviews": [],
+    "human_review": {
+      "status": "pending",
+      "reviewer": null,
+      "date": null
+    },
+    "scope": "behaviour specified for binary (0/1) inputs only"
+  },
+  "validation_note": "Candidates and their predicted exposure were fixed before any tool run (D-95). Bugs are injected for validation only; collection starts from the description."
+}

@@ -73,12 +73,18 @@ class BatchConfig:
     pilot_batch_a2 adds the restricted-language pilot contract (package v3, formal_gate/v2)."""
 
     def __init__(self, name, package_version, gate_contract, language_contract, policy_id,
-                 pbs_script, id_prefix):
+                 pbs_script, id_prefix, tasks=TASKS, seeds=SEEDS, package_dir=None, scope=None,
+                 checker=None):
         self.name = name
         self.package_version = package_version
         self.gate_contract = gate_contract
         self.language_contract = language_contract
-        self.package_dir = TP.package_root(package_version)
+        self.checker = checker                  # formal_gate/v3, v4 batches: the gate's checker version
+        self.tasks = tuple(tasks)
+        self.seeds = tuple(seeds)
+        self.package_dir = pathlib.Path(package_dir) if package_dir else TP.package_root(package_version)
+        self.scope = scope or ("Pipeline validation of 3 small tasks x 3 seeds. Seeds share early candidates at "
+                               "temperature 0. Not a GBT dataset and not an evaluation result.")
         self.lock_path = HERE / "task_specs" / f"{name}.lock.json"
         self.bundle_path = ROOT / "external_sources" / "transfer" / f"{name}_inputs.tar"
         self.results_root = ROOT / "results" / "ace" / name
@@ -93,6 +99,25 @@ BATCHES = {
     "pilot_batch_a2": BatchConfig("pilot_batch_a2", "v3", "formal_gate/v2", "rtl_language/v1",
                                   "baseline-v1-ladder/give-up-off/formal-gate-v2+rtl_language-v1",
                                   "nscc/run_pilot_batch_a2.pbs", "pilot-a2-r"),
+    # D-96: first live collection batch. Nine new external tasks (7 projects, 2 sources); ONE run
+    # per task (seed 0); repeats are decided after the histories are inspected.
+    # D-97 (before any launch): moved from package v4 / formal_gate/v3 / checker v2 to package v5 /
+    # formal_gate/v4 / checker formal_equivalence/v3 (`proc -norom`), because under v2 a correct
+    # constant case-table candidate (>= 8 entries) is refused as a ROM (scope_violation) and the
+    # run halts unresolved. Prompts, references and vectors are byte-identical to v4, so the D-96
+    # reviews still bind. ot_ascon_sbox stays out: adding it is a separate batch decision.
+    "collection_b1": BatchConfig(
+        "collection_b1", "v5", "formal_gate/v4", "rtl_language/v1",
+        "baseline-v1-ladder/give-up-off/formal-gate-v4+rtl_language-v1",
+        "nscc/run_collection_b1.pbs", "collection-b1-r",
+        tasks=("oc13_qadd", "cvw_aplusbeq0", "cvw_prioritythermometer", "cv32_popcnt", "cv32_ff_one",
+               "ot_onehot_enc", "present_permutation", "axis_priority_encoder", "nyuzi_oh_to_idx"),
+        seeds=(0,), package_dir=ROOT / "external_sources" / "task_packages" / "v5_collection_r1",
+        checker="formal_equivalence/v3",
+        scope=("First live collection batch: 9 external combinational tasks from 7 projects and 2 sources, "
+               "one run each (seed 0). Exploratory: decides whether repeats and the next tasks are worth "
+               "running. Not yet a GBT dataset (see docs/first_collection_plan.md readiness criteria) and "
+               "not an evaluation result.")),
 }
 CFG = BATCHES["pilot_batch_a"]
 
@@ -130,9 +155,10 @@ def _dump(obj) -> str:
 
 # ------------------------------------------------------------------ inputs and lock
 
-def input_files(pkg_dir=None, root=ROOT, tasks=TASKS) -> dict:
+def input_files(pkg_dir=None, root=ROOT, tasks=None) -> dict:
     """Repo-relative path -> absolute path for every gitignored input of the batch."""
     pkg_dir, root = pathlib.Path(pkg_dir or CFG.package_dir), pathlib.Path(root)
+    tasks = tasks or CFG.tasks
     out = {}
     for tid in tasks:
         spec = TP.load_spec(HERE / "task_specs" / f"{tid}.json")
@@ -158,8 +184,9 @@ def bundle_bytes(files: dict) -> bytes:
     return buf.getvalue()
 
 
-def make_lock(pkg_dir=None, root=ROOT, tasks=TASKS) -> dict:
+def make_lock(pkg_dir=None, root=ROOT, tasks=None) -> dict:
     pkg_dir = pathlib.Path(pkg_dir or CFG.package_dir)
+    tasks = tasks or CFG.tasks
     tasks_out = {}
     for tid in tasks:
         m = TP.verify(pkg_dir, tid)                       # package files match their manifest
@@ -177,6 +204,11 @@ def make_lock(pkg_dir=None, root=ROOT, tasks=TASKS) -> dict:
             if m["gate"].get("language_contract") != CFG.language_contract:
                 raise BatchError(f"{tid}: package gate does not name {CFG.language_contract}")
             tasks_out[tid]["language_contract"] = CFG.language_contract
+        if CFG.checker:
+            if m["gate"].get("checker_version") != CFG.checker:
+                raise BatchError(f"{tid}: package gate does not name checker {CFG.checker}")
+            tasks_out[tid]["checker"] = CFG.checker
+            tasks_out[tid]["replay_timeout_s"] = m["gate"].get("replay_timeout_s")
     files = input_files(pkg_dir, root, tasks)
     return {"schema": "pilot_batch_lock/v1", "batch": CFG.name,
             "package_version": CFG.package_version, "packager": TP.VERSIONS[CFG.package_version]["packager"],
@@ -189,7 +221,7 @@ def make_lock(pkg_dir=None, root=ROOT, tasks=TASKS) -> dict:
 def load_lock(path=None) -> dict:
     path = path or CFG.lock_path
     lock = json.loads(pathlib.Path(path).read_text())
-    if (lock.get("schema") != "pilot_batch_lock/v1" or sorted(lock["tasks"]) != sorted(TASKS)
+    if (lock.get("schema") != "pilot_batch_lock/v1" or sorted(lock["tasks"]) != sorted(CFG.tasks)
             or lock.get("batch") != CFG.name):
         raise BatchError(f"{path}: not the {CFG.name} lock")
     return lock
@@ -426,7 +458,7 @@ def preflight(batch_root, *, expected_commit, expect_digest, lock_path=None, rev
     rep = {"schema": BATCH_SCHEMA, "batch": CFG.name, "batch_root": str(batch_root), "policy": CFG.policy,
            "package_version": CFG.package_version, "gate_contract": CFG.gate_contract,
            "language_contract": CFG.language_contract,
-           "tasks": list(TASKS), "seeds": list(SEEDS), "checks": {}, "problems": []}
+           "tasks": list(CFG.tasks), "seeds": list(CFG.seeds), "checks": {}, "problems": []}
     ck = rep["checks"]
 
     def step(name, fn):
@@ -460,7 +492,7 @@ def preflight(batch_root, *, expected_commit, expect_digest, lock_path=None, rev
         import package_validation as PV
         fn = validate_fn or PV.validate
         out = {}
-        for tid in TASKS:
+        for tid in CFG.tasks:
             r = fn(HERE / "task_specs" / f"{tid}.json", pathlib.Path(pkg_dir),
                    batch_root / "preflight" / f"validate_{tid}")
             out[tid] = r["summary"]
@@ -478,7 +510,7 @@ def preflight(batch_root, *, expected_commit, expect_digest, lock_path=None, rev
 
 def run_argv(batch_root, seed: int, pkg_dir=None) -> list:
     p, pkg_dir = CFG.policy, pkg_dir or CFG.package_dir
-    return ["--problems", *TASKS, "--problems-dir", str(pkg_dir),
+    return ["--problems", *CFG.tasks, "--problems-dir", str(pkg_dir),
             "--success-gate", p["success_gate"], "--seed", str(seed),
             "--temperature", str(p["temperature"]), "--termination", p["termination"],
             "--termination-n", str(p["termination_n"]), "--hard-cap", str(p["hard_cap"]),
@@ -488,8 +520,8 @@ def run_argv(batch_root, seed: int, pkg_dir=None) -> list:
 
 def run_seed(batch_root, seed: int, *, expected_commit, pkg_dir=None, root=ROOT, code_check=None) -> int:
     batch_root = pathlib.Path(batch_root)
-    if seed not in SEEDS:
-        raise BatchError(f"seed {seed} is not in {SEEDS}")
+    if seed not in CFG.seeds:
+        raise BatchError(f"seed {seed} is not in {CFG.seeds}")
     pre = json.loads((batch_root / "preflight.json").read_text())
     if not pre.get("passed"):
         raise BatchError("preflight did not pass; no run")
@@ -516,7 +548,7 @@ def _call_wall(c) -> float:
 
 
 def _expected_config(seed: int, pkg_dir) -> dict:
-    return {"seed": seed, "temperature": CFG.policy["temperature"], "model": MODEL, "problems": list(TASKS),
+    return {"seed": seed, "temperature": CFG.policy["temperature"], "model": MODEL, "problems": list(CFG.tasks),
             "problems_dir": str(pkg_dir)}
 
 
@@ -636,6 +668,15 @@ def validate_adapter(seed_dirs: list, lock: dict, outcomes: dict) -> dict:
             "label_counts": {str(k): sum(r["label"] == k for r in rows) for k in (0, 1)},
             "censor_reasons": censor, "terminal_counts": data["terminal_counts"],
             "disagreement_counts": data["disagreement_counts"],
+            "phase_counts": data.get("phase_counts"),
+            "duplicate_state_groups": len(data.get("duplicate_state_groups") or []),
+            "duplicate_groups_with_conflicting_labels":
+                sum(g["conflicting_labels"] for g in data.get("duplicate_state_groups") or []),
+            "independent": {"sources": len({r["source"] for r in rows}),
+                            "projects": len({r["project_id"] for r in rows}),
+                            "tasks_with_states": len({r["task_id"] for r in rows}),
+                            "runs_with_states": len({r["run_id"] for r in rows}),
+                            "runs_with_negative_states": len({r["run_id"] for r in rows if r["label"] == 0})},
             "note": "pipeline validation only; no model was fitted"}, data
 
 
@@ -651,10 +692,10 @@ def report(batch_root, *, lock_path=None, pkg_dir=None) -> dict:
            "missing_runs": [], "errors": [], "identity_problems": [],
            "expected_commit": pre.get("expected_commit"), "model_digest": pre.get("expected_model_digest")}
     seed_dirs = []
-    for seed in SEEDS:
+    for seed in CFG.seeds:
         sd = batch_root / f"seed_{seed}"
         if not sd.is_dir():
-            rep["missing_runs"] += [f"seed_{seed}/{t}" for t in TASKS]
+            rep["missing_runs"] += [f"seed_{seed}/{t}" for t in CFG.tasks]
             continue
         seed_dirs.append(sd)
         cfg = json.loads((sd / "config.json").read_text())
@@ -667,7 +708,7 @@ def report(batch_root, *, lock_path=None, pkg_dir=None) -> dict:
         for s in (json.loads(summ.read_text()) if summ.exists() else []):
             if s.get("error"):
                 rep["errors"].append({"run": f"seed_{seed}/{s['problem_id']}", "error": s["error"]})
-        for tid in TASKS:
+        for tid in CFG.tasks:
             traj = sd / tid / "trajectory.jsonl"
             if traj.exists():
                 rep["runs"][f"seed_{seed}/{tid}"] = run_outcome(traj)
@@ -676,7 +717,7 @@ def report(batch_root, *, lock_path=None, pkg_dir=None) -> dict:
                 rep["missing_runs"].append(f"seed_{seed}/{tid}")
     outs = rep["runs"].values()
     tot = lambda k: sum(o[k] for o in outs)                                  # noqa: E731
-    rep["totals"] = {"runs_recorded": len(rep["runs"]), "runs_expected": len(TASKS) * len(SEEDS),
+    rep["totals"] = {"runs_recorded": len(rep["runs"]), "runs_expected": len(CFG.tasks) * len(CFG.seeds),
                      "status": {s: sum(o["status"] == s for o in outs) for s in
                                 ("solved", "cap", "action_exhausted", "unresolved", "interrupted", "other")},
                      "candidates": tot("candidates") if outs else 0,
@@ -700,8 +741,7 @@ def report(batch_root, *, lock_path=None, pkg_dir=None) -> dict:
                               and not rep["identity_problems"]
                               and not rep["config_problems"] and rep["adapter"]["ok"]
                               and rep["totals"]["status"]["interrupted"] == 0)
-    rep["scope"] = ("Pipeline validation of 3 small tasks x 3 seeds. Seeds share early candidates at "
-                    "temperature 0. Not a GBT dataset and not an evaluation result.")
+    rep["scope"] = CFG.scope
     _write_new(batch_root / "report" / "report.json", _dump(rep))
     _write_new(batch_root / "report" / "report.md", render_md(rep))
     return rep

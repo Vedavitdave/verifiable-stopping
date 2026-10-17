@@ -1,0 +1,105 @@
+{
+  "schema": "task_spec/v1",
+  "task_id": "ot_ascon_sbox",
+  "provenance": {
+    "source": "GitHub",
+    "project": "opentitan",
+    "project_url": "https://github.com/lowRISC/opentitan",
+    "commit": "b15eef5da4a30252ffdd556452e18e41d08d2597",
+    "audit_id": "OT-ASCONSBOX",
+    "upstream_file": "hw/ip/prim/rtl/prim_ascon_sbox.sv",
+    "local_file": "external_sources/source_audit/opentitan/b15eef5da4a3/hw/ip/prim/rtl/prim_ascon_sbox.sv",
+    "source_sha256": "c2008c23371e4d010f41e06612acb017c2d476bb7fb541a01432fd38c290bcf4",
+    "license": "Apache-2.0",
+    "license_evidence": "LICENSE + per-file SPDX header",
+    "screening_record": "docs/source_audit_r1.md; verilog_eval_demo/task_specs/source_audit/r1_offline.json"
+  },
+  "reference": {
+    "top": "prim_ascon_sbox",
+    "parameters": {},
+    "core_module_name": "pkg_ot_ascon_sbox_core",
+    "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the shipped default parameters explicitly."
+  },
+  "interface": [
+    {
+      "name": "state_o",
+      "direction": "output",
+      "width": 5
+    },
+    {
+      "name": "state_i",
+      "direction": "input",
+      "width": 5
+    }
+  ],
+  "description": "This circuit is a fixed 5-bit substitution box. It is purely combinational: the output depends only on the current input. Reading state_i and state_o as unsigned numbers (bit 0 is the least significant), state_o is given by this table, written as state_i -> state_o in decimal: 0 -> 4, 1 -> 15, 2 -> 27, 3 -> 1, 4 -> 11, 5 -> 0, 6 -> 23, 7 -> 13, 8 -> 31, 9 -> 28, 10 -> 2, 11 -> 16, 12 -> 18, 13 -> 17, 14 -> 12, 15 -> 30, 16 -> 26, 17 -> 25, 18 -> 20, 19 -> 6, 20 -> 21, 21 -> 22, 22 -> 24, 23 -> 10, 24 -> 5, 25 -> 14, 26 -> 9, 27 -> 19, 28 -> 8, 29 -> 3, 30 -> 7, 31 -> 29.",
+  "test": {
+    "max_random_vectors": 512,
+    "rule": "package v4: vector_rule/v1 directed vectors then 512 seeded random vectors, or every input when 2^input_bits <= 512",
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+  },
+  "gate": {
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120,
+    "expected_parameters": {}
+  },
+  "formal_available_at_evaluation": true,
+  "validation_candidates": [
+    {
+      "id": "P1",
+      "expect": "correct",
+      "kind": "semantic_rewrite",
+      "description": "the table as a case statement",
+      "code": "module TopModule(output reg [4:0] state_o, input [4:0] state_i);\n  always @(*) begin\n    case (state_i)\n      5'd0: state_o = 5'd4;\n      5'd1: state_o = 5'd15;\n      5'd2: state_o = 5'd27;\n      5'd3: state_o = 5'd1;\n      5'd4: state_o = 5'd11;\n      5'd5: state_o = 5'd0;\n      5'd6: state_o = 5'd23;\n      5'd7: state_o = 5'd13;\n      5'd8: state_o = 5'd31;\n      5'd9: state_o = 5'd28;\n      5'd10: state_o = 5'd2;\n      5'd11: state_o = 5'd16;\n      5'd12: state_o = 5'd18;\n      5'd13: state_o = 5'd17;\n      5'd14: state_o = 5'd12;\n      5'd15: state_o = 5'd30;\n      5'd16: state_o = 5'd26;\n      5'd17: state_o = 5'd25;\n      5'd18: state_o = 5'd20;\n      5'd19: state_o = 5'd6;\n      5'd20: state_o = 5'd21;\n      5'd21: state_o = 5'd22;\n      5'd22: state_o = 5'd24;\n      5'd23: state_o = 5'd10;\n      5'd24: state_o = 5'd5;\n      5'd25: state_o = 5'd14;\n      5'd26: state_o = 5'd9;\n      5'd27: state_o = 5'd19;\n      5'd28: state_o = 5'd8;\n      5'd29: state_o = 5'd3;\n      5'd30: state_o = 5'd7;\n      5'd31: state_o = 5'd29;\n      default: state_o = 5'd0;\n    endcase\n  end\nendmodule\n"
+    },
+    {
+      "id": "W1",
+      "expect": "wrong",
+      "kind": "identity",
+      "description": "output copies the input",
+      "code": "module TopModule(output [4:0] state_o, input [4:0] state_i);\n  assign state_o = state_i;\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 1.0,
+        "basis": "every input, Python models of reference and candidate",
+        "v4_vectors_distinguishing": 32,
+        "v3_vectors_distinguishing": 32
+      }
+    },
+    {
+      "id": "W2",
+      "expect": "wrong",
+      "kind": "two_entries_swapped",
+      "description": "the outputs for inputs 7 and 8 are swapped",
+      "code": "module TopModule(output reg [4:0] state_o, input [4:0] state_i);\n  always @(*) begin\n    case (state_i)\n      5'd0: state_o = 5'd4;\n      5'd1: state_o = 5'd15;\n      5'd2: state_o = 5'd27;\n      5'd3: state_o = 5'd1;\n      5'd4: state_o = 5'd11;\n      5'd5: state_o = 5'd0;\n      5'd6: state_o = 5'd23;\n      5'd7: state_o = 5'd31;\n      5'd8: state_o = 5'd13;\n      5'd9: state_o = 5'd28;\n      5'd10: state_o = 5'd2;\n      5'd11: state_o = 5'd16;\n      5'd12: state_o = 5'd18;\n      5'd13: state_o = 5'd17;\n      5'd14: state_o = 5'd12;\n      5'd15: state_o = 5'd30;\n      5'd16: state_o = 5'd26;\n      5'd17: state_o = 5'd25;\n      5'd18: state_o = 5'd20;\n      5'd19: state_o = 5'd6;\n      5'd20: state_o = 5'd21;\n      5'd21: state_o = 5'd22;\n      5'd22: state_o = 5'd24;\n      5'd23: state_o = 5'd10;\n      5'd24: state_o = 5'd5;\n      5'd25: state_o = 5'd14;\n      5'd26: state_o = 5'd9;\n      5'd27: state_o = 5'd19;\n      5'd28: state_o = 5'd8;\n      5'd29: state_o = 5'd3;\n      5'd30: state_o = 5'd7;\n      5'd31: state_o = 5'd29;\n      default: state_o = 5'd0;\n    endcase\n  end\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.0625,
+        "basis": "every input, Python models of reference and candidate",
+        "v4_vectors_distinguishing": 2,
+        "v3_vectors_distinguishing": 2
+      }
+    },
+    {
+      "id": "W3",
+      "expect": "wrong",
+      "kind": "inverted_output",
+      "description": "every output bit inverted",
+      "code": "module TopModule(output [4:0] state_o, input [4:0] state_i);\n  reg [4:0] t;\n  always @(*) begin\n    case (state_i)\n      5'd0: t = 5'd4;\n      5'd1: t = 5'd15;\n      5'd2: t = 5'd27;\n      5'd3: t = 5'd1;\n      5'd4: t = 5'd11;\n      5'd5: t = 5'd0;\n      5'd6: t = 5'd23;\n      5'd7: t = 5'd13;\n      5'd8: t = 5'd31;\n      5'd9: t = 5'd28;\n      5'd10: t = 5'd2;\n      5'd11: t = 5'd16;\n      5'd12: t = 5'd18;\n      5'd13: t = 5'd17;\n      5'd14: t = 5'd12;\n      5'd15: t = 5'd30;\n      5'd16: t = 5'd26;\n      5'd17: t = 5'd25;\n      5'd18: t = 5'd20;\n      5'd19: t = 5'd6;\n      5'd20: t = 5'd21;\n      5'd21: t = 5'd22;\n      5'd22: t = 5'd24;\n      5'd23: t = 5'd10;\n      5'd24: t = 5'd5;\n      5'd25: t = 5'd14;\n      5'd26: t = 5'd9;\n      5'd27: t = 5'd19;\n      5'd28: t = 5'd8;\n      5'd29: t = 5'd3;\n      5'd30: t = 5'd7;\n      5'd31: t = 5'd29;\n      default: t = 5'd0;\n    endcase\n  end\n  assign state_o = ~t;\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 1.0,
+        "basis": "every input, Python models of reference and candidate",
+        "v4_vectors_distinguishing": 32,
+        "v3_vectors_distinguishing": 32
+      }
+    }
+  ],
+  "description_audit": {
+    "ai_reviews": [],
+    "human_review": {
+      "status": "pending",
+      "reviewer": null,
+      "date": null
+    },
+    "scope": "behaviour specified for binary (0/1) inputs only"
+  },
+  "validation_note": "Candidates and their predicted exposure were fixed before any tool run (D-95). Bugs are injected for validation only; collection starts from the description."
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "task_spec/v1",
+  "task_id": "nyuzi_oh_to_idx",
+  "provenance": {
+    "source": "GitHub",
+    "project": "NyuziProcessor",
+    "project_url": "https://github.com/jbush001/NyuziProcessor",
+    "commit": "ed5c1a50b77af80e54800e21bd8b62822c3f496a",
+    "audit_id": "NYUZI-OH2IDX",
+    "upstream_file": "hardware/core/oh_to_idx.sv",
+    "local_file": "external_sources/source_audit/NyuziProcessor/ed5c1a50b77a/hardware/core/oh_to_idx.sv",
+    "source_sha256": "8ba7d1b8fb3bdf5e5a323a67d2089c9910d5922896265a908d99a29dd14f2cba",
+    "license": "Apache-2.0",
+    "license_evidence": "LICENSE + per-file Apache header",
+    "screening_record": "docs/source_audit_r1.md; verilog_eval_demo/task_specs/source_audit/r1_offline.json"
+  },
+  "reference": {
+    "top": "oh_to_idx",
+    "parameters": {
+      "NUM_SIGNALS": 4
+    },
+    "core_module_name": "pkg_nyuzi_oh_to_idx_core",
+    "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the shipped default parameters explicitly."
+  },
+  "interface": [
+    {
+      "name": "one_hot",
+      "direction": "input",
+      "width": 4
+    },
+    {
+      "name": "index",
+      "direction": "output",
+      "width": 2
+    }
+  ],
+  "description": "This circuit encodes a 4-bit one-hot word as a 2-bit position. It is purely combinational: the output depends only on the current input. index is the bitwise OR of the positions (0 to 3, as 2-bit numbers) of all bits of one_hot that are 1, and 0 when no bit is 1. For a word with exactly one bit set this is that bit's position. For example, one_hot = 0100 gives index = 10, one_hot = 0110 gives 1 OR 2 = 11, one_hot = 0011 gives 0 OR 1 = 01, and one_hot = 0000 gives 00.",
+  "test": {
+    "max_random_vectors": 512,
+    "rule": "package v4: vector_rule/v1 directed vectors then 512 seeded random vectors, or every input when 2^input_bits <= 512",
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+  },
+  "gate": {
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120,
+    "expected_parameters": {}
+  },
+  "formal_available_at_evaluation": true,
+  "validation_candidates": [
+    {
+      "id": "P1",
+      "expect": "correct",
+      "kind": "semantic_rewrite",
+      "description": "each index bit is an OR of the inputs whose position has that bit",
+      "code": "module TopModule(input [3:0] one_hot, output [1:0] index);\n  assign index = {one_hot[2] | one_hot[3], one_hot[1] | one_hot[3]};\nendmodule\n"
+    },
+    {
+      "id": "W1",
+      "expect": "wrong",
+      "kind": "priority_encoder",
+      "description": "position of the highest set bit",
+      "code": "module TopModule(input [3:0] one_hot, output [1:0] index);\n  assign index = one_hot[3] ? 2'd3 : one_hot[2] ? 2'd2 : one_hot[1] ? 2'd1 : 2'd0;\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.125,
+        "basis": "every input, Python models of reference and candidate",
+        "v4_vectors_distinguishing": 2,
+        "v3_vectors_distinguishing": 2
+      }
+    },
+    {
+      "id": "W2",
+      "expect": "wrong",
+      "kind": "swapped_bits",
+      "description": "the two index bits are swapped",
+      "code": "module TopModule(input [3:0] one_hot, output [1:0] index);\n  assign index = {one_hot[1] | one_hot[3], one_hot[2] | one_hot[3]};\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.25,
+        "basis": "every input, Python models of reference and candidate",
+        "v4_vectors_distinguishing": 4,
+        "v3_vectors_distinguishing": 4
+      }
+    },
+    {
+      "id": "W3",
+      "expect": "wrong",
+      "kind": "and_instead_of_or",
+      "description": "index bits use AND",
+      "code": "module TopModule(input [3:0] one_hot, output [1:0] index);\n  assign index = {one_hot[2] & one_hot[3], one_hot[1] & one_hot[3]};\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.75,
+        "basis": "every input, Python models of reference and candidate",
+        "v4_vectors_distinguishing": 12,
+        "v3_vectors_distinguishing": 12
+      }
+    }
+  ],
+  "description_audit": {
+    "ai_reviews": [],
+    "human_review": {
+      "status": "pending",
+      "reviewer": null,
+      "date": null
+    },
+    "scope": "behaviour specified for binary (0/1) inputs only"
+  },
+  "validation_note": "Candidates and their predicted exposure were fixed before any tool run (D-95). Bugs are injected for validation only; collection starts from the description."
+}

@@ -38,6 +38,20 @@ CENSORING under icarus_and_formal (audited against the contract)
   counterexample (it cannot be a success either).
 EXCLUDED: the state at the cap itself (no budget left).
 
+DIAGNOSTICS (v5, D-94; never features, never labels): every row carries
+  diagnostics.phase            what the state follows: after_language_reject (getting past the
+                               pilot language restriction), after_compile_failure, or
+                               after_evaluated (a candidate Icarus and Yosys actually checked:
+                               functional-repair evidence)
+  diagnostics.duplicate_group  id shared by rows of the same task with identical features (for
+                               example seeds that share their opening candidates), else None
+and the dataset reports phase_counts and duplicate_state_groups. Labels and features are
+exactly v4's.
+
+POOLING: one build = one collection contract. Runs whose gate contracts differ (formal_gate/v1,
+v2, v3) are refused unless the caller names the reviewed decision that allows pooling them
+(`allow_contract_pooling="D-..."`), which is recorded in the output.
+
 REFUSED: VerilogEval, CVDP, ResBench (evaluation-only), checker-audit pairs, a gated
 contract over ungated records (or the reverse), and a gated record without its gate field.
 """
@@ -59,7 +73,7 @@ from ace import trajectory as TRAJ                       # noqa: E402
 from ace._reuse import normalize_code                    # noqa: E402
 from ace.schema import GATE_CONTRACT_VERSION, GATE_CONTRACT_VERSIONS   # noqa: E402
 
-SCHEMA = "stopping_dataset/v4"
+SCHEMA = "stopping_dataset/v5"
 SUCCESS_GATED = "icarus_and_formal"
 SUCCESS_SIMULATION = "simulation"
 SUCCESS_DEFINITIONS = (SUCCESS_GATED, SUCCESS_SIMULATION)
@@ -75,7 +89,7 @@ FORMAL_UNSUPPORTED = "NOT_SUPPORTED"
 FORMAL_NOT_RUN_LANGUAGE = "NOT_RUN_LANGUAGE_REJECT"     # formal_gate/v2: contract violation, no checker ran
 LANGUAGE_REJECT = "language_reject"
 FORMAL_VALUES = frozenset({EQUIVALENT, COUNTEREXAMPLE, UNKNOWN, FORMAL_NOT_RUN, FORMAL_UNSUPPORTED})
-UNSUPPORTED_REASONS = frozenset({"scope_violation"})
+UNSUPPORTED_REASONS = frozenset({"scope_violation", "unsupported_structure"})   # the latter: formal_gate/v3 only
 
 PASS_REASON = "verifier_pass"
 EXHAUSTION_REASON = "top_action_exhausted_repeat"
@@ -326,6 +340,16 @@ def features_at(prefix: list, cap: int) -> dict:
     return f
 
 
+PHASES = ("after_language_reject", "after_compile_failure", "after_evaluated")
+
+
+def phase_of(c: Cand) -> str:
+    """Diagnostic only: what kind of candidate the state follows."""
+    if c.language_reject:
+        return "after_language_reject"
+    return "after_evaluated" if c.compiled else "after_compile_failure"
+
+
 # ---------------------------------------------------------------- one trajectory
 
 def _could_still_succeed(c: Cand, success_definition: str) -> bool:
@@ -418,7 +442,8 @@ def adapt_trajectory(traj_path, task: dict, formal: dict, contract: dict, run_la
                "success_definition": sdef, "label": label, "censor_reason": why,
                "terminal_class": terminal,
                "formal_available_at_evaluation": bool(task.get("formal_available_at_evaluation", False)),
-               "features": features_at(cands[: i + 1], cap)}
+               "features": features_at(cands[: i + 1], cap),
+               "diagnostics": {"phase": phase_of(c), "duplicate_group": None}}
         if sdef == SUCCESS_GATED:
             row["diagnostic_icarus_pass_later"] = (None if label is None
                                                    else int(any(d.sim_pass for d in later)))
@@ -461,9 +486,31 @@ def adapt_trajectory(traj_path, task: dict, formal: dict, contract: dict, run_la
     return {"rows": rows, "summary": summary}
 
 
-def build(run_dirs: list, manifest, formal_paths: Optional[list] = None) -> dict:
+def duplicate_groups(rows: list) -> list:
+    """Rows of the same task with identical features; sets diagnostics.duplicate_group."""
+    groups = {}
+    for r in rows:
+        key = (r["project_id"], r["task_id"], json.dumps(r["features"], sort_keys=True))
+        groups.setdefault(key, []).append(r)
+    out = []
+    for members in groups.values():
+        if len(members) < 2:
+            continue
+        gid = f"dup-{len(out) + 1:03d}"
+        for r in members:
+            r["diagnostics"]["duplicate_group"] = gid
+        out.append({"group": gid, "task_id": members[0]["task_id"],
+                    "rows": [[r["run_id"], r["state_index"]] for r in members],
+                    "labels": [r["label"] for r in members],
+                    "conflicting_labels": len({r["label"] for r in members}) > 1})
+    return out
+
+
+def build(run_dirs: list, manifest, formal_paths: Optional[list] = None,
+          allow_contract_pooling: Optional[str] = None) -> dict:
     """All trajectories in `run_dirs`. `formal_paths` (simulation contract only): one audit
-    side file or None per run directory."""
+    side file or None per run directory. Runs from different gate contracts are refused unless
+    `allow_contract_pooling` names the reviewed decision that allows it."""
     m = load_manifest(manifest)
     formal_paths = formal_paths if formal_paths is not None else [None] * len(run_dirs)
     if len(run_dirs) != len(formal_paths):
@@ -487,6 +534,10 @@ def build(run_dirs: list, manifest, formal_paths: Optional[list] = None) -> dict
             seen.add(out["summary"]["run_id"])
             rows += out["rows"]
             runs.append(out["summary"])
+    contracts = sorted({str(s["gate_contract"]) for s in runs})
+    if len(contracts) > 1 and not allow_contract_pooling:
+        raise AdapterError(f"runs from different collection contracts {contracts}; pooling them "
+                           "needs a reviewed decision (allow_contract_pooling='D-...')")
     per_task = {}
     for r in rows:
         if r["label"] is not None:
@@ -500,7 +551,17 @@ def build(run_dirs: list, manifest, formal_paths: Optional[list] = None) -> dict
         for d in s["formal_audit"]["disagreements"]:
             disagreements.append({"run_id": s["run_id"], **d})
             kinds[d["kind"]] = kinds.get(d["kind"], 0) + 1
+    dups = duplicate_groups(rows)
+    phase_counts = {}
+    for r in rows:
+        key = f"{r['diagnostics']['phase']}/label={r['label']}"
+        phase_counts[key] = phase_counts.get(key, 0) + 1
     return {"schema": SCHEMA, "contract": m["contract"], "rows": rows, "runs": runs,
+            "gate_contracts": contracts,
+            "contract_pooling": ({"contracts": contracts, "allowed_by": allow_contract_pooling}
+                                 if len(contracts) > 1 else None),
+            "phase_counts": dict(sorted(phase_counts.items())),
+            "duplicate_state_groups": dups,
             "terminal_counts": terminal_counts,
             "labelled_states": sum(r["label"] is not None for r in rows),
             "censored_states": sum(r["label"] is None for r in rows),

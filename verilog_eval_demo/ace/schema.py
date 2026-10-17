@@ -114,7 +114,7 @@ GATE_TERMINAL_REQUIRED = frozenset({
 # rtl_language/v1). Written only for tasks whose gate settings name a language contract;
 # runs without one keep writing exactly the v1 records above.
 GATE_CONTRACT_V2 = "formal_gate/v2"
-GATE_CONTRACT_VERSIONS = (GATE_CONTRACT_VERSION, GATE_CONTRACT_V2)
+GATE_CONTRACT_VERSIONS = (GATE_CONTRACT_VERSION, GATE_CONTRACT_V2, "formal_gate/v3", "formal_gate/v4")
 GATE_ITERATION_REQUIRED_V2 = GATE_ITERATION_REQUIRED | {"language"}
 GATE_LANGUAGE_REQUIRED = frozenset({
     "contract", "violations", "notice_policy", "notice_sha256", "notice_text",
@@ -122,6 +122,22 @@ GATE_LANGUAGE_REQUIRED = frozenset({
 GATE_TERMINAL_REQUIRED_V2 = GATE_TERMINAL_REQUIRED | {
     "language_contract", "language_notice_policy", "language_notice_sha256",
 }
+
+# formal_gate/v3 = v2 + checker formal_equivalence/v2 (D-94): a structural check before the
+# proof and a separate counterexample-replay budget. Written only for tasks whose gate settings
+# name `checker_version: formal_equivalence/v2` (package v4); v1/v2 records are unchanged.
+GATE_CONTRACT_V3 = "formal_gate/v3"
+GATE_ITERATION_REQUIRED_V3 = GATE_ITERATION_REQUIRED_V2
+GATE_FORMAL_REQUIRED_V3 = GATE_FORMAL_REQUIRED | {"checker", "structure"}
+GATE_TERMINAL_REQUIRED_V3 = GATE_TERMINAL_REQUIRED_V2 | {"checker", "replay_timeout_s"}
+
+# formal_gate/v4 = v3 with checker formal_equivalence/v3 (D-97: Yosys `proc -norom`, so constant
+# case tables are not turned into ROM cells and refused as state). Same record fields as v3; a
+# separate contract id so v3 and v4 runs are never pooled silently.
+GATE_CONTRACT_V4 = "formal_gate/v4"
+GATE_ITERATION_REQUIRED_V4 = GATE_ITERATION_REQUIRED_V3
+GATE_FORMAL_REQUIRED_V4 = GATE_FORMAL_REQUIRED_V3
+GATE_TERMINAL_REQUIRED_V4 = GATE_TERMINAL_REQUIRED_V3
 
 CONTEXT_REQUIRED = frozenset({
     "schema_version", "problem_id", "run_id", "seed", "dataset", "role_model_map",

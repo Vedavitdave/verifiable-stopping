@@ -1,0 +1,112 @@
+{
+  "schema": "task_spec/v1",
+  "task_id": "ot_onehot_enc",
+  "provenance": {
+    "source": "GitHub",
+    "project": "opentitan",
+    "project_url": "https://github.com/lowRISC/opentitan",
+    "commit": "b15eef5da4a30252ffdd556452e18e41d08d2597",
+    "audit_id": "OT-OHENC",
+    "upstream_file": "hw/ip/prim/rtl/prim_onehot_enc.sv",
+    "local_file": "external_sources/source_audit/opentitan/b15eef5da4a3/hw/ip/prim/rtl/prim_onehot_enc.sv",
+    "source_sha256": "e9a65c74e4478063ea00fc3d80eaff214fdbacfe07e91f13f28ceb725e5ad362",
+    "license": "Apache-2.0",
+    "license_evidence": "LICENSE + per-file SPDX header",
+    "screening_record": "docs/source_audit_r1.md; verilog_eval_demo/task_specs/source_audit/r1_offline.json"
+  },
+  "reference": {
+    "top": "prim_onehot_enc",
+    "parameters": {
+      "OneHotWidth": 32
+    },
+    "core_module_name": "pkg_ot_onehot_enc_core",
+    "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the shipped default parameters explicitly."
+  },
+  "interface": [
+    {
+      "name": "in_i",
+      "direction": "input",
+      "width": 5
+    },
+    {
+      "name": "en_i",
+      "direction": "input",
+      "width": 1
+    },
+    {
+      "name": "out_o",
+      "direction": "output",
+      "width": 32
+    }
+  ],
+  "description": "This circuit turns a 5-bit position into a 32-bit one-hot word, gated by an enable. It is purely combinational: the output depends only on the current inputs. If en_i is 1, out_o has exactly one bit set to 1, at the position given by in_i (0 to 31), and every other bit is 0. If en_i is 0, every bit of out_o is 0. For example, in_i = 00011 and en_i = 1 give out_o = 00000008 (hex); in_i = 11111 and en_i = 1 give 80000000; any in_i with en_i = 0 gives 00000000.",
+  "test": {
+    "max_random_vectors": 512,
+    "rule": "package v4: vector_rule/v1 directed vectors then 512 seeded random vectors, or every input when 2^input_bits <= 512",
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+  },
+  "gate": {
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120,
+    "expected_parameters": {}
+  },
+  "formal_available_at_evaluation": true,
+  "validation_candidates": [
+    {
+      "id": "P1",
+      "expect": "correct",
+      "kind": "semantic_rewrite",
+      "description": "shift a 1 by in_i when enabled",
+      "code": "module TopModule(input [4:0] in_i, input en_i, output [31:0] out_o);\n  assign out_o = en_i ? (32'd1 << in_i) : 32'd0;\nendmodule\n"
+    },
+    {
+      "id": "W1",
+      "expect": "wrong",
+      "kind": "enable_ignored",
+      "description": "the enable is ignored",
+      "code": "module TopModule(input [4:0] in_i, input en_i, output [31:0] out_o);\n  assign out_o = 32'd1 << in_i;\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.5,
+        "basis": "every input, Python models of reference and candidate",
+        "v4_vectors_distinguishing": 32,
+        "v3_vectors_distinguishing": 32
+      }
+    },
+    {
+      "id": "W2",
+      "expect": "wrong",
+      "kind": "off_by_one_position",
+      "description": "the bit lands one position too high",
+      "code": "module TopModule(input [4:0] in_i, input en_i, output [31:0] out_o);\n  assign out_o = en_i ? (32'd2 << in_i) : 32'd0;\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 0.5,
+        "basis": "every input, Python models of reference and candidate",
+        "v4_vectors_distinguishing": 32,
+        "v3_vectors_distinguishing": 32
+      }
+    },
+    {
+      "id": "W3",
+      "expect": "wrong",
+      "kind": "enable_inverted",
+      "description": "the enable is active low",
+      "code": "module TopModule(input [4:0] in_i, input en_i, output [31:0] out_o);\n  assign out_o = en_i ? 32'd0 : (32'd1 << in_i);\nendmodule\n",
+      "predicted_exposure": {
+        "distinguishing_share": 1.0,
+        "basis": "every input, Python models of reference and candidate",
+        "v4_vectors_distinguishing": 64,
+        "v3_vectors_distinguishing": 64
+      }
+    }
+  ],
+  "description_audit": {
+    "ai_reviews": [],
+    "human_review": {
+      "status": "pending",
+      "reviewer": null,
+      "date": null
+    },
+    "scope": "behaviour specified for binary (0/1) inputs only"
+  },
+  "validation_note": "Candidates and their predicted exposure were fixed before any tool run (D-95). Bugs are injected for validation only; collection starts from the description."
+}

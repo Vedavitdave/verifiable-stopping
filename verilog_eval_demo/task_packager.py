@@ -31,7 +31,8 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import diff_sim as DS                                    # noqa: E402
-from ace.schema import GATE_CONTRACT_V2, GATE_CONTRACT_VERSION   # noqa: E402
+import formal_equivalence as FE                          # noqa: E402
+from ace.schema import GATE_CONTRACT_V2, GATE_CONTRACT_V3, GATE_CONTRACT_V4, GATE_CONTRACT_VERSION  # noqa: E402
 import language_contract as LC                           # noqa: E402
 from verilog_pipeline import extract_interface           # noqa: E402
 
@@ -68,11 +69,39 @@ SUCCESS_CONTRACT_V3 = dict(SUCCESS_CONTRACT, gate_contract=GATE_CONTRACT_V2,
                            language_rule=("a candidate with a construct the pilot language contract "
                                           "prohibits is not simulated or proved; it consumes an "
                                           "attempt and is never success or progress"))
+# v4 (D-94) = v3 prompts and references, unchanged, plus:
+#   - test vectors by VECTOR_RULE_V1 (directed patterns first, then exactly v3's seeded random
+#     vectors) whenever the input space is too large to enumerate within MAX_RANDOM_VECTORS;
+#   - gate settings naming checker formal_equivalence/v2 (-> formal_gate/v3).
+VECTOR_RULE_V1 = "vector_rule/v1"
+MAX_DIRECTED_VECTORS = 4096
+REPLAY_TIMEOUT_V4_S = FE.DEFAULT_REPLAY_TIMEOUT_S
+SUCCESS_CONTRACT_V4 = dict(SUCCESS_CONTRACT_V3, gate_contract=GATE_CONTRACT_V3,
+                           checker=FE.CHECKER_V2,
+                           structural_rule=("a candidate whose netlist Yosys `check` reports with "
+                                            "multiple/conflicting drivers or a logic loop gets formal "
+                                            "result UNKNOWN (unsupported_structure): never success, "
+                                            "never a proven functional failure"),
+                           test_vectors=VECTOR_RULE_V1)
+SUCCESS_CONTRACT_V5 = dict(SUCCESS_CONTRACT_V4, gate_contract=GATE_CONTRACT_V4,
+                           checker=FE.CHECKER_V3,
+                           constant_table_rule=("Yosys elaborates with `proc -norom`, so a constant "
+                                                "case table is checked as combinational logic, not "
+                                                "refused as a ROM; genuine state (flops, latches, "
+                                                "memories) is still refused as out of scope"))
 VERSIONS = {
     "v2": {"packager": "task_packager/v2", "prompt_head": PROMPT_HEAD, "language_contract": None,
            "success_contract": SUCCESS_CONTRACT},
     "v3": {"packager": "task_packager/v3", "prompt_head": PROMPT_HEAD + LC.PROMPT_RESTRICTION + "\n",
            "language_contract": LC.CONTRACT_VERSION, "success_contract": SUCCESS_CONTRACT_V3},
+    "v4": {"packager": "task_packager/v4", "prompt_head": PROMPT_HEAD + LC.PROMPT_RESTRICTION + "\n",
+           "language_contract": LC.CONTRACT_VERSION, "success_contract": SUCCESS_CONTRACT_V4,
+           "vector_rule": VECTOR_RULE_V1, "checker": FE.CHECKER_V2},
+    # v5 (D-97) = v4 byte-for-byte (prompts, references, vectors) except the gate checker:
+    # formal_equivalence/v3 (Yosys `proc -norom`) -> formal_gate/v4.
+    "v5": {"packager": "task_packager/v5", "prompt_head": PROMPT_HEAD + LC.PROMPT_RESTRICTION + "\n",
+           "language_contract": LC.CONTRACT_VERSION, "success_contract": SUCCESS_CONTRACT_V5,
+           "vector_rule": VECTOR_RULE_V1, "checker": FE.CHECKER_V3},
 }
 
 
@@ -120,13 +149,57 @@ def test_seed(task_id: str) -> int:
     return int(hashlib.sha256(task_id.encode()).hexdigest()[:8], 16)
 
 
-def test_vectors(spec: dict) -> tuple:
-    """(vectors, mode, seed). Every input in order if 2^bits <= MAX, else MAX random ones."""
+def test_vectors(spec: dict, version: str = PACKAGE_VERSION) -> tuple:
+    """(vectors, mode, seed). Every input in order if 2^bits <= MAX, else MAX random ones;
+    package v4 puts the VECTOR_RULE_V1 directed patterns in front of the same random ones."""
     iface = interface_of(spec)
     seed = test_seed(spec["task_id"])
     if (1 << iface.input_bits) <= MAX_RANDOM_VECTORS:
         return DS.exhaustive_vectors(iface), "every_input", seed
-    return DS.random_vectors(iface, MAX_RANDOM_VECTORS, seed), "uniform_random", seed
+    rand = DS.random_vectors(iface, MAX_RANDOM_VECTORS, seed)
+    if _v(version).get("vector_rule") == VECTOR_RULE_V1:
+        return directed_vectors(iface) + rand, "directed+uniform_random", seed
+    return rand, "uniform_random", seed
+
+
+def port_patterns(width: int) -> list:
+    """VECTOR_RULE_V1 values for one input port, as ints, in a fixed order without repeats:
+    zero; all ones; each one-hot value (LSB first); each low thermometer 0..01..1 (k ones);
+    each high thermometer 1..10..0 (k zeros)."""
+    ones = (1 << width) - 1
+    vals = [0, ones] + [1 << k for k in range(width)] \
+        + [(1 << k) - 1 for k in range(1, width)] + [ones ^ ((1 << k) - 1) for k in range(1, width)]
+    out, seen = [], set()
+    for v in vals:
+        if v not in seen:
+            seen.add(v)
+            out.append(v)
+    return out
+
+
+def directed_vectors(iface: DS.Interface) -> list:
+    """VECTOR_RULE_V1, shared by every task (decided before any task is seen): the all-zero and
+    all-one input vectors, then for each input port in declared order and each background
+    (every other input all-zero, then all-one), every port_patterns() value. MSB-first
+    concatenation in declared input order, as DS.random_vectors. Duplicates are dropped
+    (first occurrence kept). Refused above MAX_DIRECTED_VECTORS."""
+    ins = iface.inputs
+    w = iface.input_bits
+    vecs = ["0" * w, "1" * w]
+    for i, p in enumerate(ins):
+        for bg in (0, 1):
+            for v in port_patterns(p.width):
+                parts = [format(v, f"0{q.width}b") if j == i else (("1" if bg else "0") * q.width)
+                         for j, q in enumerate(ins)]
+                vecs.append("".join(parts))
+    out, seen = [], set()
+    for v in vecs:
+        if v not in seen:
+            seen.add(v)
+            out.append(v)
+    if len(out) > MAX_DIRECTED_VECTORS:
+        raise PackageError(f"{len(out)} directed vectors exceed {MAX_DIRECTED_VECTORS}")
+    return out
 
 
 # ---------------------------------------------------------------- text generation
@@ -166,6 +239,9 @@ def build_test(spec: dict, vectors: list, version: str = PACKAGE_VERSION) -> str
     iface = interface_of(spec)
     head = (f"// task package {_v(version)['packager']}: {spec['task_id']}, {len(vectors)} vectors, "
             f"seed {test_seed(spec['task_id'])}, vectors sha256 {DS.vectors_sha256(vectors)}\n")
+    if _v(version).get("vector_rule") and (1 << iface.input_bits) > MAX_RANDOM_VECTORS:
+        head += (f"// test vectors: {len(vectors) - MAX_RANDOM_VECTORS} directed ({_v(version)['vector_rule']}) "
+                 f"then {MAX_RANDOM_VECTORS} seeded uniform random\n")
     return head + DS.build_testbench(iface, "RefModule", "TopModule", len(vectors),
                                      module_name="tb", vectors=vectors)
 
@@ -177,6 +253,9 @@ def build_gate(spec: dict, version: str = PACKAGE_VERSION) -> dict:
            "solver_timeout_s": g.get("solver_timeout_s", 60), "wall_timeout_s": g.get("wall_timeout_s", 120)}
     if _v(version)["language_contract"]:
         out["language_contract"] = _v(version)["language_contract"]
+    if _v(version).get("checker"):
+        out["checker_version"] = _v(version)["checker"]
+        out["replay_timeout_s"] = g.get("replay_timeout_s", REPLAY_TIMEOUT_V4_S)
     return out
 
 
@@ -217,7 +296,7 @@ def build(spec_path, out_dir=None, root=ROOT, version: str = PACKAGE_VERSION) ->
     audit = audit_description(spec, source_text)
     if not audit["passed"]:
         raise PackageError(f"description audit failed: {audit}")
-    vectors, mode, seed = test_vectors(spec)
+    vectors, mode, seed = test_vectors(spec, version)
     files = {
         f"{tid}_prompt.txt": build_prompt(spec, version),
         f"{tid}_ref.sv": build_reference(spec, source_text, version),
@@ -245,6 +324,10 @@ def build(spec_path, out_dir=None, root=ROOT, version: str = PACKAGE_VERSION) ->
     }
     if V["language_contract"]:
         manifest["language_contract"] = LC.describe()
+    if V.get("vector_rule"):
+        n_dir = len(vectors) - MAX_RANDOM_VECTORS if mode == "directed+uniform_random" else 0
+        manifest["test"].update({"vector_rule": V["vector_rule"], "directed_vectors": n_dir,
+                                 "random_vectors": len(vectors) - n_dir if mode != "every_input" else 0})
     files[f"{tid}_package.json"] = json.dumps(manifest, indent=2, sort_keys=True) + "\n"
 
     out = pathlib.Path(out_dir) if out_dir else package_root(version)

@@ -205,7 +205,7 @@ def scripted_gated_run(spec: dict, pkg_dir: pathlib.Path, work: pathlib.Path, *,
 
     tid = spec["task_id"]
     m = json.loads((pkg_dir / f"{tid}_package.json").read_text())
-    vectors, _, _ = TP.test_vectors(spec)
+    vectors, _, _ = TP.test_vectors(spec, m.get("package_version", "v2"))
     if DS.vectors_sha256(vectors) != m["test"]["vectors_sha256"]:
         raise TP.PackageError("regenerated vectors differ from the package")
     wrong = next(c for c in spec["validation_candidates"] if c["expect"] == "wrong")["code"]
@@ -258,7 +258,7 @@ def scripted_gated_run(spec: dict, pkg_dir: pathlib.Path, work: pathlib.Path, *,
     recs, term = trajectory.iterations(traj), trajectory.terminal(traj)
     decisions = [r["formal_gate"]["decision"] for r in recs]
     manifest = {"contract": {"policy_id": "baseline-v1-ladder/give-up-off/formal-gate",
-                             "checker_contract_id": f"{m['packager']}+{FG.GATE_CONTRACT_VERSION}",
+                             "checker_contract_id": f"{m['packager']}+{FG.contract_for(spec_gate)}",
                              "cap": 20, "success_definition": SD.SUCCESS_GATED},
                 "tasks": {tid: {"task_id": tid, "project_id": m["provenance"]["project"],
                                 "source": m["provenance"]["source"],
@@ -279,7 +279,7 @@ def scripted_gated_run(spec: dict, pkg_dir: pathlib.Path, work: pathlib.Path, *,
             "language_not_progress": r0["context_after"]["improvement_from_best"] == "LANGUAGE_REJECT",
             "language_features": (f0.get("language_reject_last"), f0.get("language_rejects_so_far")) == (1, 1),
             "language_label_from_later_success": rows[0]["label"] == 1,
-            "gate_contract_v2": all(r["formal_gate"]["contract"] == FG.GATE_CONTRACT_V2 for r in recs),
+            "gate_contract_v2": all(r["formal_gate"]["contract"] == FG.contract_for(spec_gate) for r in recs),
         }
         recs, f, rows_tail = recs[1:], f[1:], rows[1:]
         decisions = decisions[1:]

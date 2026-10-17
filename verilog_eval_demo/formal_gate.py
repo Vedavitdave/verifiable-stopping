@@ -22,6 +22,19 @@ Per candidate (`adjudicate`):
   FAIL / no result  COUNTEREXAMPLE / unknown /     continue_fail       continue (ordinary failure);
                     unsupported                                         Yosys verdict kept as audit
 
+formal_gate/v3 (D-94; package v4 gate settings `checker_version: formal_equivalence/v2`) = v2 with
+checker formal_equivalence/v2: a structural check before the proof (Yosys `check`: multiple or
+conflicting drivers, logic loops -> formal class `unsupported_structure`, which the table above
+treats exactly like `unknown`: an Icarus PASS halts as unresolved, an Icarus FAIL continues as an
+ordinary failure; never a proven functional error, and no structural notice is shown to the agent,
+who sees only the ordinary Icarus feedback) and a separate counterexample-replay budget
+(`replay_timeout_s`, reason `replay_timeout`, also `unknown`).
+
+formal_gate/v4 (D-97; package v5 gate settings `checker_version: formal_equivalence/v3`) = v3 with
+checker formal_equivalence/v3: identical rules, but Yosys elaborates with `proc -norom`, so a
+constant `case` lookup table is checked as combinational logic instead of being converted to a
+ROM and refused as state. Flip-flops, latches and real memories are still refused.
+
 A formally rejected Icarus pass is handed to the loop as NOT passed, with NO usable
 mismatch fraction: it never becomes the best candidate, never counts as improvement,
 never confirms a reflection hypothesis, and adds one to the no-improvement streak
@@ -48,6 +61,10 @@ import language_contract as LC                           # noqa: E402
 
 GATE_CONTRACT_VERSION = "formal_gate/v1"      # gated runs WITHOUT a language contract
 GATE_CONTRACT_V2 = "formal_gate/v2"           # v1 + the restricted-language pilot contract
+GATE_CONTRACT_V3 = "formal_gate/v3"           # v2 + checker formal_equivalence/v2 (D-94)
+GATE_CONTRACT_V4 = "formal_gate/v4"           # v2 + checker formal_equivalence/v3 (D-97: proc -norom)
+LANGUAGE_CONTRACTS = (GATE_CONTRACT_V2, GATE_CONTRACT_V3, GATE_CONTRACT_V4)   # check the language
+CHECKER_CONTRACTS = {GATE_CONTRACT_V3: FE.CHECKER_V2, GATE_CONTRACT_V4: FE.CHECKER_V3}  # gate -> checker
 
 NOTICE_POLICY_VERSION = "formal-reject-notice/v1"
 NOTICE_TEXT = (
@@ -74,15 +91,18 @@ HALT_REASONS = {HALT_UNRESOLVED: TERMINATION_UNRESOLVED, HALT_DISAGREEMENT: TERM
 # Formal classes.
 F_EQUIVALENT, F_COUNTEREXAMPLE = "equivalent", "counterexample"
 F_UNSUPPORTED, F_INTERFACE, F_UNKNOWN = "unsupported", "interface_or_parameter_mismatch", "unknown"
+F_STRUCTURE = "unsupported_structure"   # v3: Yosys `check` reported multiple drivers / a logic loop
 
 MISMATCH_LINE = re.compile(r"Mismatches:\s*(\d+)\s+in\s+(\d+)\s+samples")
 
 # The record contract (field sets and version) lives in ace/schema.py with the rest
 # of the trajectory contract; re-exported here for callers.
 from ace.schema import (GATE_CONTRACT_VERSION as _SCHEMA_GATE_VERSION,   # noqa: E402
-                        GATE_CONTRACT_V2 as _SCHEMA_GATE_V2,
+                        GATE_CONTRACT_V2 as _SCHEMA_GATE_V2, GATE_CONTRACT_V3 as _SCHEMA_GATE_V3,
+                        GATE_CONTRACT_V4 as _SCHEMA_GATE_V4,
                         GATE_FORMAL_REQUIRED, GATE_ITERATION_REQUIRED, GATE_TERMINAL_REQUIRED)
 assert _SCHEMA_GATE_VERSION == GATE_CONTRACT_VERSION and _SCHEMA_GATE_V2 == GATE_CONTRACT_V2
+assert _SCHEMA_GATE_V3 == GATE_CONTRACT_V3 and _SCHEMA_GATE_V4 == GATE_CONTRACT_V4
 
 
 class GateError(RuntimeError):
@@ -102,6 +122,8 @@ def classify_formal(result: Optional[dict]) -> Optional[str]:
         return F_UNSUPPORTED
     if r == FE.UNKNOWN and reason in ("interface_mismatch", "parameter_mismatch"):
         return F_INTERFACE
+    if r == FE.UNKNOWN and reason == "unsupported_structure":
+        return F_STRUCTURE    # never a proven functional error; treated like any other unknown
     return F_UNKNOWN          # timeouts, tool errors, replay mismatch, unconfirmed counterexample
 
 
@@ -201,10 +223,13 @@ def iteration_record(outcome: Outcome, verify: dict, formal_result: Optional[dic
            "notice_policy": NOTICE_POLICY_VERSION, "notice_sha256": NOTICE_SHA256,
            "notice_applied": outcome.notice_applied and outcome.decision == FORMAL_REJECT,
            "halt_reason": outcome.halt_reason}
-    if contract == GATE_CONTRACT_V2:
+    if contract in LANGUAGE_CONTRACTS:
         rec["language"] = language
     elif language is not None:
-        raise GateError("a language record needs formal_gate/v2")
+        raise GateError("a language record needs formal_gate/v2 or v3")
+    if contract in CHECKER_CONTRACTS and rec["formal"] is not None:
+        rec["formal"]["checker"] = (formal_result or {}).get("checker")
+        rec["formal"]["structure"] = (formal_result or {}).get("structure")
     return rec
 
 
@@ -232,15 +257,29 @@ class TaskGateSpec:
     solver_timeout_s: int = FE.DEFAULT_SOLVER_TIMEOUT_S
     wall_timeout_s: float = FE.DEFAULT_WALL_TIMEOUT_S
     language_contract: Optional[str] = None   # e.g. "rtl_language/v1" (package v3); None = v1 gate
+    checker_version: Optional[str] = None     # formal_equivalence/v2 (pkg v4) -> formal_gate/v3;
+                                              # formal_equivalence/v3 (pkg v5) -> formal_gate/v4
+    replay_timeout_s: Optional[float] = None  # checker v2 only
 
     def __post_init__(self):
         LC.check_version(self.language_contract)
+        if self.checker_version is None:
+            if self.replay_timeout_s is not None:
+                raise GateError("replay_timeout_s needs checker_version formal_equivalence/v2 or v3")
+            return
+        if self.checker_version not in CHECKER_CONTRACTS.values():
+            raise GateError(f"unknown checker_version {self.checker_version!r}")
+        if self.language_contract is None:
+            raise GateError("formal_gate/v3 and v4 (checker v2/v3) are defined only with a language contract")
+        if self.replay_timeout_s is None or not 0 < self.replay_timeout_s <= self.wall_timeout_s:
+            raise GateError(f"replay_timeout_s must be in (0, wall_timeout_s]: {self.replay_timeout_s}")
 
     @classmethod
     def load(cls, path: pathlib.Path, reference_path: pathlib.Path) -> "TaskGateSpec":
         d = json.loads(pathlib.Path(path).read_text())
         allowed = {"reference_top", "candidate_top", "expected_parameters",
-                   "solver_timeout_s", "wall_timeout_s", "language_contract"}
+                   "solver_timeout_s", "wall_timeout_s", "language_contract",
+                   "checker_version", "replay_timeout_s"}
         extra = set(d) - allowed
         if extra:
             raise GateError(f"{path}: unknown gate settings {sorted(extra)}")
@@ -253,6 +292,9 @@ class TaskGateSpec:
              "reference_sha256": FE.sha256(self.reference_path)}
         if self.language_contract is not None:
             d["language_contract"] = self.language_contract
+        if self.checker_version is not None:
+            d["checker_version"] = self.checker_version
+            d["replay_timeout_s"] = self.replay_timeout_s
         return d
 
 
@@ -289,9 +331,11 @@ class FormalGate:
         workdir = pathlib.Path(workdir)
         ref = self._reference_copy(workdir / "ref")
         try:
+            extra = ({"checker": self.spec.checker_version, "replay_timeout_s": self.spec.replay_timeout_s}
+                     if self.spec.checker_version else {})
             r = self._check(ref, candidate_path, self.spec.candidate_top, None, workdir / "check",
                             self.spec.solver_timeout_s, self.spec.wall_timeout_s,
-                            expected_parameters=self.spec.expected_parameters)
+                            expected_parameters=self.spec.expected_parameters, **extra)
             return r.to_dict() if hasattr(r, "to_dict") else dict(r)
         except Exception as e:           # a gate failure is unresolved evidence, never a verdict
             return {"result": FE.UNKNOWN, "reason": "tool_error",
@@ -312,7 +356,7 @@ class FormalGate:
 
     @property
     def contract(self) -> str:
-        return GATE_CONTRACT_V2 if self.spec.language_contract else GATE_CONTRACT_VERSION
+        return contract_for(self.spec)
 
     def language_violations(self, code: str) -> list:
         """Prohibited constructs in the candidate text ([] without a language contract).
@@ -329,4 +373,23 @@ class FormalGate:
         if self.spec.language_contract:
             cfg["language_contract"] = LC.describe()
             cfg["language_check_runs_on"] = "every evaluated candidate, before Icarus"
+        if self.spec.checker_version:
+            cfg.update(checker_settings(self.spec))
         return cfg
+
+
+def contract_for(spec: TaskGateSpec) -> str:
+    if spec.checker_version:
+        return next(g for g, c in CHECKER_CONTRACTS.items() if c == spec.checker_version)
+    return GATE_CONTRACT_V2 if spec.language_contract else GATE_CONTRACT_VERSION
+
+
+def checker_settings(spec: TaskGateSpec) -> dict:
+    out = {"checker": spec.checker_version, "replay_timeout_s": spec.replay_timeout_s,
+           "structural_check": "Yosys `check` after proc and after flatten; multiple/conflicting "
+                               "drivers or a logic loop -> UNKNOWN unsupported_structure (not a "
+                               "proven functional error); Icarus feedback to the agent unchanged",
+           "structural_notice": None}
+    if spec.checker_version == FE.CHECKER_V3:     # D-97; checker v2 settings stay byte-identical
+        out["proc"] = FE.proc_command(spec.checker_version)
+    return out
