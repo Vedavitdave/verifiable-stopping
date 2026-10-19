@@ -1,0 +1,129 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "cvw_comparator16",
+ "provenance": {
+  "source": "GitHub",
+  "project": "cvw",
+  "project_url": "https://github.com/openhwgroup/cvw",
+  "commit": "9f672c914c37f81e03c99b00cdd442d690485f9f",
+  "audit_id": "CVW-CMP16",
+  "upstream_file": "src/ieu/comparator.sv",
+  "local_file": "external_sources/source_audit/cvw/9f672c914c37/src/ieu/comparator.sv",
+  "source_sha256": "afabf71d155ec7442f4741c55d966cbf0211d94bd19c479e99b1a2e21f2c1464",
+  "license": "Apache-2.0 WITH SHL-2.1",
+  "license_evidence": "LICENSE + per-file SPDX header",
+  "screening_record": "docs/collection_b2_plan.md; verilog_eval_demo/task_specs/source_audit/r2_offline.json"
+ },
+ "reference": {
+  "top": "comparator",
+  "parameters": {
+   "WIDTH": 16
+  },
+  "core_module_name": "pkg_cvw_comparator16_core",
+  "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the parameters explicitly (declared non-default configuration; see parameter_configuration)"
+ },
+ "interface": [
+  {
+   "name": "a",
+   "direction": "input",
+   "width": 16
+  },
+  {
+   "name": "b",
+   "direction": "input",
+   "width": 16
+  },
+  {
+   "name": "sgnd",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "flags",
+   "direction": "output",
+   "width": 2
+  }
+ ],
+ "description": "This circuit compares two 16-bit numbers a and b. It is purely combinational: the output depends only on the current inputs. flags[1] is 1 exactly when a and b are equal, bit for bit; sgnd has no effect on flags[1]. flags[0] is 1 exactly when a is less than b, where both are read as unsigned numbers when sgnd is 0, and both are read as 16-bit two's-complement signed numbers when sgnd is 1; otherwise flags[0] is 0, so flags[0] is 0 when a equals b. For example, a = 0001, b = FFFF (hex) gives flags = 01 (binary) when sgnd is 0 and flags = 00 when sgnd is 1; a = 8000, b = 0001 gives flags = 00 when sgnd is 0 and flags = 01 when sgnd is 1; a = b = 1234 gives flags = 10.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "package v4/v5: vector_rule/v1 directed vectors then 512 seeded random vectors, or every input when 2^input_bits <= 512",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "parameter_configuration": {
+  "parameters": {
+   "WIDTH": 16
+  },
+  "shipped_default": {
+   "WIDTH": 64
+  },
+  "why": "the shipped WIDTH=64 gives 129 input bits, over the 64-bit bound; 16 is the widest power of two that keeps the inputs within the bound (33 bits) and still exercises both signed and unsigned comparison",
+  "frozen": "2026-10-19, before any model run (D-102)",
+  "task_family_group": "cvw comparator"
+ },
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "signed and unsigned comparisons selected by sgnd",
+   "code": "module TopModule(input [15:0] a, input [15:0] b, input sgnd, output [1:0] flags);\n  wire lt_u = a < b;\n  wire lt_s = (a[15] != b[15]) ? a[15] : lt_u;\n  assign flags = {a == b, sgnd ? lt_s : lt_u};\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "always_unsigned",
+   "description": "sgnd ignored",
+   "code": "module TopModule(input [15:0] a, input [15:0] b, input sgnd, output [1:0] flags);\n  assign flags = {a == b, a < b};\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 0.24856,
+    "basis": "100,000 seeded random inputs (estimate), Python models",
+    "v5_vectors_distinguishing": 203
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "flag_order_swapped",
+   "description": "{lt, eq} instead of {eq, lt}",
+   "code": "module TopModule(input [15:0] a, input [15:0] b, input sgnd, output [1:0] flags);\n  wire [15:0] af = {a[15] ^ sgnd, a[14:0]};\n  wire [15:0] bf = {b[15] ^ sgnd, b[14:0]};\n  assign flags = {af < bf, a == b};\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 0.49818,
+    "basis": "100,000 seeded random inputs (estimate), Python models",
+    "v5_vectors_distinguishing": 347
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "less_or_equal",
+   "description": "flags[0] uses <= instead of <",
+   "code": "module TopModule(input [15:0] a, input [15:0] b, input sgnd, output [1:0] flags);\n  wire [15:0] af = {a[15] ^ sgnd, a[14:0]};\n  wire [15:0] bf = {b[15] ^ sgnd, b[14:0]};\n  assign flags = {a == b, af <= bf};\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 0.0,
+    "basis": "100,000 seeded random inputs (estimate), Python models",
+    "v5_vectors_distinguishing": 4
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "behaviour specified for binary (0/1) inputs only",
+  "scope_check": [
+   "flags[1]: unconditional (sgnd stated to have no effect)",
+   "flags[0]: both readings (sgnd 0 unsigned, sgnd 1 signed) named, plus explicit otherwise and the a == b case"
+  ]
+ },
+ "validation_note": "Candidates and their predicted exposure were fixed before any tool run (D-102). Bugs are injected for validation only; collection starts from the description."
+}

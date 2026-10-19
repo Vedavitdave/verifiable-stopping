@@ -676,6 +676,24 @@ contamination risk. Not mitigated.
   C3 55 files (code, tests, specs, docs; no results/) -> main, then cherry-picked as collection-b1-launch for NSCC; C4 83 evidence
   files -> main only (server logs excluded). Launch path rehearsed on scratch clones: fast-forward from C1 with both batches intact;
   main-based commit refused. Estimate ~0.15-0.29 M tokens, 10-25 min on one A100. Next: §7 of `docs/collection_b1.md` when authorised.
+- **collection-b1-r1 RAN (job 25869811) and REVIEWED (D-100, `docs/collection_b1_results_r1.md`):** 7 solved, 1 cap (qadd), 1
+  censored (prioritythermometer: Yosys cannot unroll a data-dependent loop limit; kept censored). 29 labelled states from 3 runs; GBT
+  not ready (3/6 projects; 2 and 1 runs with positive and negative states, of 10 needed). qadd failures largely from an ambiguous sentence
+  (labels unchanged). Next: Mac loop probe; then decide collection_b2 (10-12 new tasks, same contract) and source audit r2.
+- **collection_b2 PROPOSED; audit r2 screened offline (D-101, `docs/collection_b2_plan.md`):** loop probe on the Mac: only the fully
+  rewritten V3 proves; the `i = 8` exit is read differently by Yosys and Icarus (replay caught it). Audit r2: 18 declared, 8 eligible,
+  4 parameter-configured, 6 excluded. b2 proposal: 12 tasks (arithmetic, comparison, shift, checksum, 2 S-boxes; no encoders).
+  Awaiting decisions on parameter-configured tasks, the ice-chips licence rule and the list; then Mac r2 tools.
+- **collection_b2 FIXED at 6 tasks and PREPARED (D-102):** ot_ascon_sbox, present_sbox, ot_hamming_enc22, ot_hamming_dec22,
+  cvw_clmul, cvw_comparator16 (WIDTH 16 declared). Same contract as b1; cap 4 per project across b1 and b2. Specs, scope-checked
+  descriptions, AI reviews (not independent) and v5 packages are ready. Mac package validation is pending; no runner, lock or bundle yet.
+- **b2 Mac validation: 4/6 passed; Hamming end-label bug FIXED (D-103):** the renamer now also renames `endmodule : <old>`; only the
+  two Hamming packages change, now in `v5_collection_b2_r2` (the old build is kept; all earlier packages are byte-identical, tested).
+  Validation always writes a report. Pending: Mac validation of the two Hamming packages.
+- **collection_b2 LAUNCH-READY, NOT SUBMITTED (D-104, `docs/collection_b2.md`):** all 6 packages are validated on the Mac; the batch
+  settings use b1's exact contract; lock f8394706, bundle a36f2378, runner `nscc/run_collection_b2.pbs`; scripted 6-run test OK.
+  C5 (31 code files) goes to main and collection-b2-launch; C6 (59 evidence files) to main only. The NSCC update was rehearsed with
+  A1, A2 and b1 intact. Next: commits, push, bundle, transfer, update, unbundle, qsub (each authorised).
 
 ## Exact recommended next step
 

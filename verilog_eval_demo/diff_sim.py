@@ -180,13 +180,61 @@ def vectors_sha256(vectors: list) -> str:
 
 # ---------------------------------------------------------------- sources and testbench
 
+def code_mask(text: str) -> list:
+    """True for every character that is Verilog code, False inside // and /* */ comments and
+    "..." strings (with backslash escapes)."""
+    mask, i, n = [True] * len(text), 0, len(text)
+    while i < n:
+        if text.startswith("//", i):
+            j = text.find("\n", i)
+            j = n if j < 0 else j
+        elif text.startswith("/*", i):
+            j = text.find("*/", i + 2)
+            j = n if j < 0 else j + 2
+        elif text[i] == '"':
+            j = i + 1
+            while j < n and text[j] != '"':
+                j += 2 if text[j] == "\\" else 1
+            j = min(j + 1, n)
+        else:
+            i += 1
+            continue
+        for k in range(i, j):
+            mask[k] = False
+        i = j
+    return mask
+
+
+_END = re.compile(r"\bendmodule\b")
+
+
+def relabel_end(text: str, after: int, old: str, new: str, mask: list | None = None) -> str:
+    """D-103: if the first `endmodule` in code after position `after` carries the label `: old`,
+    rename the label to `new`. Unlabelled endings, labels in comments or strings, and labels of
+    another name are left exactly as they are."""
+    mask = code_mask(text) if mask is None else mask
+    for m in _END.finditer(text, after):
+        if not mask[m.start()]:
+            continue
+        lab = re.compile(r"(\s*):(\s*)" + re.escape(old) + r"\b").match(text, m.end())
+        if lab and all(mask[k] for k in range(m.end(), lab.end())):
+            s = lab.end() - len(old)
+            return text[:s] + new + text[lab.end():]
+        return text
+    return text
+
+
 def rename_top(text: str, top: str, new_name: str) -> str:
-    """Rename the declaration `module <top>`; it must occur exactly once."""
+    """Rename the declaration `module <top>`; it must occur exactly once. D-103: a SystemVerilog
+    end label of that module (`endmodule : <top>`) is renamed with it; text without such a label
+    is renamed exactly as before (byte-identical)."""
     pat = re.compile(r"\bmodule(\s+)" + re.escape(top) + r"\b")
-    hits = pat.findall(text)
+    hits = list(pat.finditer(text))
     if len(hits) != 1:
         raise SimUnknown("rename_failed", f"`module {top}` found {len(hits)} times")
-    return pat.sub(lambda m: "module" + m.group(1) + new_name, text)
+    m = hits[0]
+    text = relabel_end(text, m.end(), top, new_name)
+    return text[:m.start()] + "module" + m.group(1) + new_name + text[m.end():]
 
 
 def build_testbench(iface: Interface, ref_mod: str, cand_mod: str, n_vectors: int,

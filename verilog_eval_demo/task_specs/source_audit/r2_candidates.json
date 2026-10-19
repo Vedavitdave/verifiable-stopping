@@ -1,0 +1,312 @@
+{
+ "schema": "source_audit/v1",
+ "audit_id": "source-audit-r2",
+ "declared": "2026-10-19, before any tool check (D-101); 18 candidates fixed below. Aim: function families r1 lacks (arithmetic, comparison, shift, checksum). Rules unchanged from r1 (docs/source_audit_r1.md \u00a72), plus two flags: default_over_input_bound_configured (counted as parameter_configured) and functional_duplicate_of_r1. Screening was a keyword and structure scan of shallow clones (no simulator); candidates were picked from it by hand.",
+ "repos": {
+  "cvw": {
+   "source": "GitHub",
+   "url": "https://github.com/openhwgroup/cvw",
+   "commit": "9f672c914c37f81e03c99b00cdd442d690485f9f",
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_evidence": "LICENSE + per-file SPDX header (some files carry only a copyright line; see per-candidate)"
+  },
+  "opentitan": {
+   "source": "GitHub",
+   "url": "https://github.com/lowRISC/opentitan",
+   "commit": "b15eef5da4a30252ffdd556452e18e41d08d2597",
+   "license": "Apache-2.0",
+   "license_evidence": "LICENSE + per-file SPDX header"
+  },
+  "common_cells": {
+   "source": "GitHub",
+   "url": "https://github.com/pulp-platform/common_cells",
+   "commit": "e73baaec2ca665cd80c3c384e9258e35242b829c",
+   "license": "SHL-0.51",
+   "license_evidence": "LICENSE (Solderpad Hardware License v0.51) + per-file header"
+  },
+  "zipcpu": {
+   "source": "GitHub",
+   "url": "https://github.com/ZipCPU/zipcpu",
+   "commit": "42606d2d6ef55df313772232977621b2d72f0159",
+   "license": "GPL-3.0-or-later",
+   "license_evidence": "per-file header"
+  },
+  "ice-chips-verilog": {
+   "source": "GitHub",
+   "url": "https://github.com/TimRudy/ice-chips-verilog",
+   "commit": "370c1e54f8cf46c0700e4b0901766847ed29428f",
+   "license": "GPL-3.0 (repository LICENSE)",
+   "license_evidence": "LICENSE only; source files carry no per-file licence statement"
+  }
+ },
+ "candidates": [
+  {
+   "id": "CVW-CLMUL",
+   "project": "github:cvw",
+   "repo": "cvw",
+   "path": "src/ieu/bmu/clmul.sv",
+   "top": "clmul",
+   "defaults": {
+    "WIDTH": 32
+   },
+   "input_bits": 64,
+   "function": "carry-less multiply, low half",
+   "family": "arithmetic",
+   "manual_flags": []
+  },
+  {
+   "id": "CVW-CMP16",
+   "project": "github:cvw",
+   "repo": "cvw",
+   "path": "src/ieu/comparator.sv",
+   "top": "comparator",
+   "defaults": {
+    "WIDTH": 16
+   },
+   "input_bits": 33,
+   "function": "equal and signed/unsigned less-than flags",
+   "family": "comparison",
+   "manual_flags": [
+    "default_over_input_bound_configured"
+   ],
+   "note": "shipped WIDTH=64 gives 129 input bits; WIDTH=16 declared"
+  },
+  {
+   "id": "CVW-ADRDEC12",
+   "project": "github:cvw",
+   "repo": "cvw",
+   "path": "src/mmu/adrdec.sv",
+   "top": "adrdec",
+   "defaults": {
+    "PA_BITS": 12
+   },
+   "input_bits": 44,
+   "function": "address base/mask match with access-size check",
+   "family": "comparison",
+   "manual_flags": [
+    "no_parameter_default"
+   ],
+   "note": "PA_BITS has no default; 12 declared"
+  },
+  {
+   "id": "CVW-SHA256SIG",
+   "project": "github:cvw",
+   "repo": "cvw",
+   "path": "src/ieu/sha/sha256.sv",
+   "top": "sha256",
+   "defaults": {},
+   "input_bits": 34,
+   "function": "SHA-256 sigma functions (rotate, shift, xor)",
+   "family": "shift",
+   "manual_flags": []
+  },
+  {
+   "id": "CVW-RESULTSIGN",
+   "project": "github:cvw",
+   "repo": "cvw",
+   "path": "src/fpu/postproc/resultsign.sv",
+   "top": "resultsign",
+   "defaults": {},
+   "input_bits": 14,
+   "function": "floating-point fma result sign selection",
+   "family": "arithmetic",
+   "manual_flags": []
+  },
+  {
+   "id": "CVW-SATCNT2",
+   "project": "github:cvw",
+   "repo": "cvw",
+   "path": "src/ifu/bpred/satCounter2.sv",
+   "top": "satCounter2",
+   "defaults": {},
+   "input_bits": 3,
+   "function": "2-bit saturating counter update",
+   "family": "arithmetic",
+   "manual_flags": []
+  },
+  {
+   "id": "CVW-PACKER",
+   "project": "github:cvw",
+   "repo": "cvw",
+   "path": "src/ieu/kmu/packer.sv",
+   "top": "packer",
+   "defaults": {
+    "WIDTH": 32
+   },
+   "input_bits": 35,
+   "function": "half/byte packing of two operands",
+   "family": "shift",
+   "manual_flags": []
+  },
+  {
+   "id": "CVW-GALOIS8",
+   "project": "github:cvw",
+   "repo": "cvw",
+   "path": "src/ieu/aes/galoismultforward8.sv",
+   "top": "galoismultforward8",
+   "defaults": {},
+   "input_bits": 8,
+   "function": "GF(2^8) multiply by 2 (xtime)",
+   "family": "arithmetic",
+   "manual_flags": []
+  },
+  {
+   "id": "CVW-ENDIAN32",
+   "project": "github:cvw",
+   "repo": "cvw",
+   "path": "src/lsu/endianswap.sv",
+   "top": "endianswap",
+   "defaults": {
+    "LEN": 32
+   },
+   "input_bits": 33,
+   "function": "conditional byte-order swap",
+   "family": "shift",
+   "manual_flags": [
+    "no_parameter_default"
+   ],
+   "note": "LEN has no default; 32 declared"
+  },
+  {
+   "id": "CVW-SUBWW32",
+   "project": "github:cvw",
+   "repo": "cvw",
+   "path": "src/lsu/subwordwrite.sv",
+   "top": "subwordwrite",
+   "defaults": {
+    "LLEN": 32
+   },
+   "input_bits": 35,
+   "function": "store-data replication by access size",
+   "family": "shift",
+   "manual_flags": [
+    "no_parameter_default"
+   ],
+   "note": "LLEN has no default; 32 declared"
+  },
+  {
+   "id": "CVW-POPCNT",
+   "project": "github:cvw",
+   "repo": "cvw",
+   "path": "src/ieu/bmu/popcnt.sv",
+   "top": "popcnt",
+   "defaults": {},
+   "input_bits": null,
+   "function": "population count",
+   "family": "arithmetic",
+   "manual_flags": [
+    "functional_duplicate_of_r1"
+   ],
+   "note": "same function as CV32-POPCNT (collection_b1)"
+  },
+  {
+   "id": "OT-HAMDEC22",
+   "project": "github:opentitan",
+   "repo": "opentitan",
+   "path": "hw/ip/prim/rtl/prim_secded_hamming_22_16_dec.sv",
+   "top": "prim_secded_hamming_22_16_dec",
+   "defaults": {},
+   "input_bits": 22,
+   "function": "Hamming SECDED (22,16) decode: syndrome, single-error correction, error flags",
+   "family": "checksum",
+   "manual_flags": []
+  },
+  {
+   "id": "OT-HAMENC22",
+   "project": "github:opentitan",
+   "repo": "opentitan",
+   "path": "hw/ip/prim/rtl/prim_secded_hamming_22_16_enc.sv",
+   "top": "prim_secded_hamming_22_16_enc",
+   "defaults": {},
+   "input_bits": 16,
+   "function": "Hamming SECDED (22,16) encode",
+   "family": "checksum",
+   "manual_flags": []
+  },
+  {
+   "id": "OT-SECDEC28",
+   "project": "github:opentitan",
+   "repo": "opentitan",
+   "path": "hw/ip/prim/rtl/prim_secded_28_22_dec.sv",
+   "top": "prim_secded_28_22_dec",
+   "defaults": {},
+   "input_bits": 28,
+   "function": "Hamming SECDED (22,16) decode: syndrome, single-error correction, error flags",
+   "family": "checksum",
+   "manual_flags": [],
+   "note": "Hsiao variant; declared with the same function string as OT-HAMDEC22 so the duplicate rule applies"
+  },
+  {
+   "id": "CC-SUBPERHASH",
+   "project": "github:common_cells",
+   "repo": "common_cells",
+   "path": "src/cc_sub_per_hash.sv",
+   "top": "cc_sub_per_hash",
+   "defaults": {
+    "InpWidth": 11,
+    "HashWidth": 5,
+    "NoRounds": 1,
+    "PermuteKey": 299034753,
+    "XorKey": 4094834
+   },
+   "input_bits": 11,
+   "function": "substitution-permutation hash with one-hot output",
+   "family": "checksum",
+   "manual_flags": []
+  },
+  {
+   "id": "ICE-74283",
+   "project": "github:ice-chips-verilog",
+   "repo": "ice-chips-verilog",
+   "path": "source-7400/74283.v",
+   "top": "ttl_74283",
+   "defaults": {
+    "WIDTH": 4,
+    "DELAY_RISE": 0,
+    "DELAY_FALL": 0
+   },
+   "input_bits": 9,
+   "function": "4-bit binary adder with carry in and out",
+   "family": "arithmetic",
+   "manual_flags": [
+    "no_file_license_header"
+   ]
+  },
+  {
+   "id": "ICE-7485",
+   "project": "github:ice-chips-verilog",
+   "repo": "ice-chips-verilog",
+   "path": "source-7400/7485.v",
+   "top": "ttl_7485",
+   "defaults": {
+    "WIDTH_IN": 4,
+    "DELAY_RISE": 0,
+    "DELAY_FALL": 0
+   },
+   "input_bits": 11,
+   "function": "4-bit magnitude comparator with cascade inputs",
+   "family": "comparison",
+   "manual_flags": [
+    "no_file_license_header"
+   ]
+  },
+  {
+   "id": "ICE-74181",
+   "project": "github:ice-chips-verilog",
+   "repo": "ice-chips-verilog",
+   "path": "source-7400/74181.v",
+   "top": "ttl_74181",
+   "defaults": {
+    "WIDTH": 4,
+    "DELAY_RISE": 0,
+    "DELAY_FALL": 0
+   },
+   "input_bits": 14,
+   "function": "4-bit ALU, 74181 function table",
+   "family": "arithmetic",
+   "manual_flags": [
+    "no_file_license_header"
+   ]
+  }
+ ]
+}

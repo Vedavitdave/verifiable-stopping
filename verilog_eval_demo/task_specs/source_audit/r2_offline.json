@@ -1,0 +1,1030 @@
+{
+ "audit": "source-audit-r2",
+ "declared": "2026-10-19, before any tool check (D-101); 18 candidates fixed below. Aim: function families r1 lacks (arithmetic, comparison, shift, checksum). Rules unchanged from r1 (docs/source_audit_r1.md \u00a72), plus two flags: default_over_input_bound_configured (counted as parameter_configured) and functional_duplicate_of_r1. Screening was a keyword and structure scan of shallow clones (no simulator); candidates were picked from it by hand.",
+ "rows": [
+  {
+   "defaults": {
+    "WIDTH": 32
+   },
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/ieu/bmu/clmul.sv",
+   "function": "carry-less multiply, low half",
+   "id": "CVW-CLMUL",
+   "includes": [],
+   "input_bits": 64,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 15,
+   "modules_in_file": [
+    "clmul"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.373,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.353,
+      "Prob030_popcount255_ref.sv"
+     ],
+     [
+      0.328,
+      "Prob068_countbcd_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "9f03a86fe95d85ad33770f4117aa862b6f4b9a1cf3b83f0f6e6661f2f0ec5ea4",
+   "project": "github:cvw",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "9f03a86fe95d85ad33770f4117aa862b6f4b9a1cf3b83f0f6e6661f2f0ec5ea4",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "clmul"
+  },
+  {
+   "defaults": {
+    "WIDTH": 16
+   },
+   "family": "comparison",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/ieu/comparator.sv",
+   "function": "equal and signed/unsigned less-than flags",
+   "id": "CVW-CMP16",
+   "includes": [],
+   "input_bits": 33,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 12,
+   "modules_in_file": [
+    "comparator"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.394,
+      "Prob033_ece241_2014_q1c_ref.sv"
+     ],
+     [
+      0.374,
+      "Prob020_mt2015_eq2_ref.sv"
+     ],
+     [
+      0.368,
+      "Prob130_circuit5_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "afabf71d155ec7442f4741c55d966cbf0211d94bd19c479e99b1a2e21f2c1464",
+   "project": "github:cvw",
+   "reasons": [
+    "R5 parameters: shipped default exceeds the input-bit bound; configured value declared"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "afabf71d155ec7442f4741c55d966cbf0211d94bd19c479e99b1a2e21f2c1464",
+   "source": "GitHub",
+   "status": "parameter_configured",
+   "top": "comparator"
+  },
+  {
+   "defaults": {
+    "PA_BITS": 12
+   },
+   "family": "comparison",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/mmu/adrdec.sv",
+   "function": "address base/mask match with access-size check",
+   "id": "CVW-ADRDEC12",
+   "includes": [],
+   "input_bits": 44,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 15,
+   "modules_in_file": [
+    "adrdec"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.396,
+      "Prob055_conditional_ref.sv"
+     ],
+     [
+      0.388,
+      "Prob044_vectorgates_ref.sv"
+     ],
+     [
+      0.383,
+      "Prob033_ece241_2014_q1c_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "f9ae69e12f7003d8ab576085db676eb8cf78fa4707b8eb8b904c5cf4885c7b79",
+   "project": "github:cvw",
+   "reasons": [
+    "R5 parameters: no shipped default"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "f9ae69e12f7003d8ab576085db676eb8cf78fa4707b8eb8b904c5cf4885c7b79",
+   "source": "GitHub",
+   "status": "parameter_configured",
+   "top": "adrdec"
+  },
+  {
+   "defaults": {},
+   "family": "shift",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/ieu/sha/sha256.sv",
+   "function": "SHA-256 sigma functions (rotate, shift, xor)",
+   "id": "CVW-SHA256SIG",
+   "includes": [],
+   "input_bits": 34,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 24,
+   "modules_in_file": [
+    "sha256"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.244,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.205,
+      "Prob076_always_case_ref.sv"
+     ],
+     [
+      0.205,
+      "Prob079_fsm3onehot_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "850c04c382e7a2411d8032ab481e96a066dd9dd4ee611aba95ae8f3487c05ed6",
+   "project": "github:cvw",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "850c04c382e7a2411d8032ab481e96a066dd9dd4ee611aba95ae8f3487c05ed6",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "sha256"
+  },
+  {
+   "defaults": {},
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/fpu/postproc/resultsign.sv",
+   "function": "floating-point fma result sign selection",
+   "id": "CVW-RESULTSIGN",
+   "includes": [],
+   "input_bits": 14,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 24,
+   "modules_in_file": [
+    "resultsign"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.323,
+      "Prob061_2014_q4a_ref.sv"
+     ],
+     [
+      0.315,
+      "Prob081_7458_ref.sv"
+     ],
+     [
+      0.312,
+      "Prob075_counter_2bc_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "8d772e1f1bea64dc302fa4a0e5f59f83f8ac4a5a0686a0fbec540e3f8ec862b6",
+   "project": "github:cvw",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "8d772e1f1bea64dc302fa4a0e5f59f83f8ac4a5a0686a0fbec540e3f8ec862b6",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "resultsign"
+  },
+  {
+   "defaults": {},
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/ifu/bpred/satCounter2.sv",
+   "function": "2-bit saturating counter update",
+   "id": "CVW-SATCNT2",
+   "includes": [],
+   "input_bits": 3,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 26,
+   "modules_in_file": [
+    "satCounter2"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.448,
+      "Prob126_circuit6_ref.sv"
+     ],
+     [
+      0.44,
+      "Prob071_always_casez_ref.sv"
+     ],
+     [
+      0.4,
+      "Prob114_bugs_case_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "62b789bfb6bc091b2b21f9a31c7a87b760d320b0ee327aef0e12b25efc3095d4",
+   "project": "github:cvw",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "62b789bfb6bc091b2b21f9a31c7a87b760d320b0ee327aef0e12b25efc3095d4",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "satCounter2"
+  },
+  {
+   "defaults": {
+    "WIDTH": 32
+   },
+   "family": "shift",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/ieu/kmu/packer.sv",
+   "function": "half/byte packing of two operands",
+   "id": "CVW-PACKER",
+   "includes": [],
+   "input_bits": 35,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 23,
+   "modules_in_file": [
+    "packer"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.286,
+      "Prob076_always_case_ref.sv"
+     ],
+     [
+      0.282,
+      "Prob073_dff16e_ref.sv"
+     ],
+     [
+      0.279,
+      "Prob064_vector3_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "1bd6429d24bdabce4d191c5ebe15621c8ab6e7f008c071bcc5b40e28e71c1f20",
+   "project": "github:cvw",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "1bd6429d24bdabce4d191c5ebe15621c8ab6e7f008c071bcc5b40e28e71c1f20",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "packer"
+  },
+  {
+   "defaults": {},
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/ieu/aes/galoismultforward8.sv",
+   "function": "GF(2^8) multiply by 2 (xtime)",
+   "id": "CVW-GALOIS8",
+   "includes": [],
+   "input_bits": 8,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 8,
+   "modules_in_file": [
+    "galoismultforward8"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.544,
+      "Prob062_bugs_mux2_ref.sv"
+     ],
+     [
+      0.526,
+      "Prob045_edgedetect2_ref.sv"
+     ],
+     [
+      0.51,
+      "Prob033_ece241_2014_q1c_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "82b8f6443ce9e0bae445fed1c45fcbe11492e6fccbcd8791b2b0155f4fa4366e",
+   "project": "github:cvw",
+   "reasons": [
+    "R6 size: 8 logic lines outside 10-150"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "82b8f6443ce9e0bae445fed1c45fcbe11492e6fccbcd8791b2b0155f4fa4366e",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "galoismultforward8"
+  },
+  {
+   "defaults": {
+    "LEN": 32
+   },
+   "family": "shift",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/lsu/endianswap.sv",
+   "function": "conditional byte-order swap",
+   "id": "CVW-ENDIAN32",
+   "includes": [],
+   "input_bits": 33,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 47,
+   "modules_in_file": [
+    "endianswap"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.262,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.235,
+      "Prob143_fsm_onehot_ref.sv"
+     ],
+     [
+      0.182,
+      "Prob068_countbcd_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "31faaeb9ed0e6522bd8557eeae347bba21c59d25e80d0a62775b10560f88acb7",
+   "project": "github:cvw",
+   "reasons": [
+    "R5 parameters: no shipped default"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "31faaeb9ed0e6522bd8557eeae347bba21c59d25e80d0a62775b10560f88acb7",
+   "source": "GitHub",
+   "status": "parameter_configured",
+   "top": "endianswap"
+  },
+  {
+   "defaults": {
+    "LLEN": 32
+   },
+   "family": "shift",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/lsu/subwordwrite.sv",
+   "function": "store-data replication by access size",
+   "id": "CVW-SUBWW32",
+   "includes": [],
+   "input_bits": 35,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 32,
+   "modules_in_file": [
+    "subwordwrite"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.262,
+      "Prob129_ece241_2013_q8_ref.sv"
+     ],
+     [
+      0.258,
+      "Prob092_gatesv100_ref.sv"
+     ],
+     [
+      0.253,
+      "Prob130_circuit5_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "ad462e853d050e9502425201e9cfe7a3ff6cfbce4401855523011d461d6e2f45",
+   "project": "github:cvw",
+   "reasons": [
+    "R5 parameters: no shipped default"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "ad462e853d050e9502425201e9cfe7a3ff6cfbce4401855523011d461d6e2f45",
+   "source": "GitHub",
+   "status": "parameter_configured",
+   "top": "subwordwrite"
+  },
+  {
+   "defaults": {},
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/cvw/9f672c914c37/src/ieu/bmu/popcnt.sv",
+   "function": "population count",
+   "id": "CVW-POPCNT",
+   "includes": [],
+   "input_bits": null,
+   "keyword_hits": [],
+   "license": "Apache-2.0 WITH SHL-2.1",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0",
+    "Solderpad Hardware License"
+   ],
+   "logic_lines": 13,
+   "modules_in_file": [
+    "popcnt"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.566,
+      "Prob030_popcount255_ref.sv"
+     ],
+     [
+      0.507,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.403,
+      "Prob020_mt2015_eq2_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "51f1a8b49bac640c02c3f50fdb40b60cbdd0df833d9519740149778b787664e0",
+   "project": "github:cvw",
+   "reasons": [
+    "duplicate function of an r1 task"
+   ],
+   "reference_language_violations": [
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "51f1a8b49bac640c02c3f50fdb40b60cbdd0df833d9519740149778b787664e0",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "popcnt"
+  },
+  {
+   "defaults": {},
+   "family": "checksum",
+   "file": "external_sources/source_audit/opentitan/b15eef5da4a3/hw/ip/prim/rtl/prim_secded_hamming_22_16_dec.sv",
+   "function": "Hamming SECDED (22,16) decode: syndrome, single-error correction, error flags",
+   "id": "OT-HAMDEC22",
+   "includes": [],
+   "input_bits": 22,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0"
+   ],
+   "logic_lines": 33,
+   "modules_in_file": [
+    "prim_secded_hamming_22_16_dec"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.238,
+      "Prob148_2013_q2afsm_ref.sv"
+     ],
+     [
+      0.193,
+      "Prob151_review2015_fsm_ref.sv"
+     ],
+     [
+      0.177,
+      "Prob141_count_clock_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "ed611f2143cf73b7ff540807e41ba45cdc03c4c9b94c005c930ed08a4466a3b0",
+   "project": "github:opentitan",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "ed611f2143cf73b7ff540807e41ba45cdc03c4c9b94c005c930ed08a4466a3b0",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "prim_secded_hamming_22_16_dec"
+  },
+  {
+   "defaults": {},
+   "family": "checksum",
+   "file": "external_sources/source_audit/opentitan/b15eef5da4a3/hw/ip/prim/rtl/prim_secded_hamming_22_16_enc.sv",
+   "function": "Hamming SECDED (22,16) encode",
+   "id": "OT-HAMENC22",
+   "includes": [],
+   "input_bits": 16,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0"
+   ],
+   "logic_lines": 14,
+   "modules_in_file": [
+    "prim_secded_hamming_22_16_enc"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.347,
+      "Prob071_always_casez_ref.sv"
+     ],
+     [
+      0.337,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.323,
+      "Prob030_popcount255_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "4a6a3bdd2d466a3fbf9b2d389f0203972291f2b6b9eac089f73b0302bd7fd1a9",
+   "project": "github:opentitan",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "4a6a3bdd2d466a3fbf9b2d389f0203972291f2b6b9eac089f73b0302bd7fd1a9",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "prim_secded_hamming_22_16_enc"
+  },
+  {
+   "defaults": {},
+   "family": "checksum",
+   "file": "external_sources/source_audit/opentitan/b15eef5da4a3/hw/ip/prim/rtl/prim_secded_28_22_dec.sv",
+   "function": "Hamming SECDED (22,16) decode: syndrome, single-error correction, error flags",
+   "id": "OT-SECDEC28",
+   "includes": [],
+   "input_bits": 28,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0"
+   ],
+   "logic_lines": 39,
+   "modules_in_file": [
+    "prim_secded_28_22_dec"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.207,
+      "Prob148_2013_q2afsm_ref.sv"
+     ],
+     [
+      0.207,
+      "Prob143_fsm_onehot_ref.sv"
+     ],
+     [
+      0.171,
+      "Prob151_review2015_fsm_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "bc719bdaaae7a7566528b346b2771b4dd907496a4f5a9b6105c0b12edd090598",
+   "project": "github:opentitan",
+   "reasons": [
+    "duplicate function of OT-HAMDEC22"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "bc719bdaaae7a7566528b346b2771b4dd907496a4f5a9b6105c0b12edd090598",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "prim_secded_28_22_dec"
+  },
+  {
+   "defaults": {
+    "HashWidth": 5,
+    "InpWidth": 11,
+    "NoRounds": 1,
+    "PermuteKey": 299034753,
+    "XorKey": 4094834
+   },
+   "family": "checksum",
+   "file": "external_sources/source_audit/common_cells/e73baaec2ca6/src/cc_sub_per_hash.sv",
+   "function": "substitution-permutation hash with one-hot output",
+   "id": "CC-SUBPERHASH",
+   "includes": [],
+   "input_bits": 11,
+   "keyword_hits": [],
+   "license": "SHL-0.51",
+   "license_header": [
+    "licensed under"
+   ],
+   "logic_lines": 89,
+   "modules_in_file": [
+    "cc_sub_per_hash"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.177,
+      "Prob144_conwaylife_ref.sv"
+     ],
+     [
+      0.141,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.137,
+      "Prob153_gshare_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "bc4d33a0e054c31b8f759e4d009246d201228f35bc46b81791d891b959b4fad1",
+   "project": "github:common_cells",
+   "reasons": [],
+   "reference_language_violations": [
+    "return"
+   ],
+   "sequential_constructs": false,
+   "sha256": "bc4d33a0e054c31b8f759e4d009246d201228f35bc46b81791d891b959b4fad1",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "cc_sub_per_hash"
+  },
+  {
+   "defaults": {
+    "DELAY_FALL": 0,
+    "DELAY_RISE": 0,
+    "WIDTH": 4
+   },
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/ice-chips-verilog/370c1e54f8cf/source-7400/74283.v",
+   "function": "4-bit binary adder with carry in and out",
+   "id": "ICE-74283",
+   "includes": [],
+   "input_bits": 9,
+   "keyword_hits": [],
+   "license": "GPL-3.0 (repository LICENSE)",
+   "license_header": [],
+   "logic_lines": 17,
+   "modules_in_file": [
+    "ttl_74283"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.4,
+      "Prob020_mt2015_eq2_ref.sv"
+     ],
+     [
+      0.373,
+      "Prob084_ece241_2013_q12_ref.sv"
+     ],
+     [
+      0.37,
+      "Prob044_vectorgates_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "b92bdc5741b0a889290945f02a215bf2016cee2a006c5af73cf3e0ea3378e4bb",
+   "project": "github:ice-chips-verilog",
+   "reasons": [
+    "R1 licence: no per-file licence statement"
+   ],
+   "reference_language_violations": [
+    "#"
+   ],
+   "sequential_constructs": false,
+   "sha256": "b92bdc5741b0a889290945f02a215bf2016cee2a006c5af73cf3e0ea3378e4bb",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "ttl_74283"
+  },
+  {
+   "defaults": {
+    "DELAY_FALL": 0,
+    "DELAY_RISE": 0,
+    "WIDTH_IN": 4
+   },
+   "family": "comparison",
+   "file": "external_sources/source_audit/ice-chips-verilog/370c1e54f8cf/source-7400/7485.v",
+   "function": "4-bit magnitude comparator with cascade inputs",
+   "id": "ICE-7485",
+   "includes": [],
+   "input_bits": 11,
+   "keyword_hits": [],
+   "license": "GPL-3.0 (repository LICENSE)",
+   "license_header": [],
+   "logic_lines": 33,
+   "modules_in_file": [
+    "ttl_7485"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.276,
+      "Prob081_7458_ref.sv"
+     ],
+     [
+      0.275,
+      "Prob076_always_case_ref.sv"
+     ],
+     [
+      0.273,
+      "Prob118_history_shift_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "671b7df7260f99350a7ae5eb675484be56129b863c8a6ddc9c277f8a8ca52c42",
+   "project": "github:ice-chips-verilog",
+   "reasons": [
+    "R1 licence: no per-file licence statement"
+   ],
+   "reference_language_violations": [
+    "#"
+   ],
+   "sequential_constructs": false,
+   "sha256": "671b7df7260f99350a7ae5eb675484be56129b863c8a6ddc9c277f8a8ca52c42",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "ttl_7485"
+  },
+  {
+   "defaults": {
+    "DELAY_FALL": 0,
+    "DELAY_RISE": 0,
+    "WIDTH": 4
+   },
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/ice-chips-verilog/370c1e54f8cf/source-7400/74181.v",
+   "function": "4-bit ALU, 74181 function table",
+   "id": "ICE-74181",
+   "includes": [],
+   "input_bits": 14,
+   "keyword_hits": [],
+   "license": "GPL-3.0 (repository LICENSE)",
+   "license_header": [],
+   "logic_lines": 86,
+   "modules_in_file": [
+    "ttl_74181"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.204,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.191,
+      "Prob153_gshare_ref.sv"
+     ],
+     [
+      0.173,
+      "Prob143_fsm_onehot_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "348cbd211eebf8f59a2c17535b1992b6dad2f82901911da6d4a459caa75ea7fa",
+   "project": "github:ice-chips-verilog",
+   "reasons": [
+    "R1 licence: no per-file licence statement"
+   ],
+   "reference_language_violations": [
+    "#"
+   ],
+   "sequential_constructs": false,
+   "sha256": "348cbd211eebf8f59a2c17535b1992b6dad2f82901911da6d4a459caa75ea7fa",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "ttl_74181"
+  }
+ ],
+ "rules": {
+  "keywords": [
+   "hdlbits",
+   "verilog-eval",
+   "verilogeval",
+   "top_module",
+   "topmodule",
+   "homework",
+   "assignment",
+   "ece241",
+   "ece 241",
+   "lab1",
+   "lab2",
+   "lab3"
+  ],
+  "logic_lines": [
+   10,
+   150
+  ],
+  "max_input_bits": 64,
+  "overlap_token_similarity": {
+   "exclude_at_or_above": 0.8,
+   "hand_read_from": 0.6
+  }
+ },
+ "schema": "source_audit_result/v1",
+ "summary": {
+  "by_status": {
+   "eligible_pending_tools": 8,
+   "excluded": 6,
+   "parameter_configured": 4
+  },
+  "eligible_projects": 3,
+  "eligible_sources": [
+   "GitHub"
+  ],
+  "eligible_tasks": 8,
+  "function_families": {
+   "arithmetic": 3,
+   "checksum": 3,
+   "shift": 2
+  },
+  "ids_by_status": {
+   "eligible_pending_tools": [
+    "CVW-CLMUL",
+    "CVW-SHA256SIG",
+    "CVW-RESULTSIGN",
+    "CVW-SATCNT2",
+    "CVW-PACKER",
+    "OT-HAMDEC22",
+    "OT-HAMENC22",
+    "CC-SUBPERHASH"
+   ],
+   "excluded": [
+    "CVW-GALOIS8",
+    "CVW-POPCNT",
+    "OT-SECDEC28",
+    "ICE-74283",
+    "ICE-7485",
+    "ICE-74181"
+   ],
+   "parameter_configured": [
+    "CVW-CMP16",
+    "CVW-ADRDEC12",
+    "CVW-ENDIAN32",
+    "CVW-SUBWW32"
+   ]
+  },
+  "per_project": {
+   "github:common_cells": [
+    "CC-SUBPERHASH"
+   ],
+   "github:cvw": [
+    "CVW-CLMUL",
+    "CVW-SHA256SIG",
+    "CVW-RESULTSIGN",
+    "CVW-SATCNT2",
+    "CVW-PACKER"
+   ],
+   "github:opentitan": [
+    "OT-HAMDEC22",
+    "OT-HAMENC22"
+   ]
+  },
+  "projects_over_cap_4": [
+   "github:cvw"
+  ],
+  "screened": 18,
+  "shortfall": {
+   "projects": 9,
+   "tasks": 32
+  },
+  "targets": {
+   "max_per_project": 4,
+   "projects": 12,
+   "sources": 2,
+   "tasks": 40
+  }
+ }
+}

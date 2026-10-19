@@ -1,0 +1,114 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "cvw_clmul",
+ "provenance": {
+  "source": "GitHub",
+  "project": "cvw",
+  "project_url": "https://github.com/openhwgroup/cvw",
+  "commit": "9f672c914c37f81e03c99b00cdd442d690485f9f",
+  "audit_id": "CVW-CLMUL",
+  "upstream_file": "src/ieu/bmu/clmul.sv",
+  "local_file": "external_sources/source_audit/cvw/9f672c914c37/src/ieu/bmu/clmul.sv",
+  "source_sha256": "9f03a86fe95d85ad33770f4117aa862b6f4b9a1cf3b83f0f6e6661f2f0ec5ea4",
+  "license": "Apache-2.0 WITH SHL-2.1",
+  "license_evidence": "LICENSE + per-file SPDX header",
+  "screening_record": "docs/collection_b2_plan.md; verilog_eval_demo/task_specs/source_audit/r2_offline.json"
+ },
+ "reference": {
+  "top": "clmul",
+  "parameters": {
+   "WIDTH": 32
+  },
+  "core_module_name": "pkg_cvw_clmul_core",
+  "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the parameters explicitly (shipped defaults)."
+ },
+ "interface": [
+  {
+   "name": "X",
+   "direction": "input",
+   "width": 32
+  },
+  {
+   "name": "Y",
+   "direction": "input",
+   "width": 32
+  },
+  {
+   "name": "ClmulResult",
+   "direction": "output",
+   "width": 32
+  }
+ ],
+ "description": "This circuit computes the low 32 bits of the carry-less product of X and Y. It is purely combinational: the output depends only on the current inputs. Carry-less multiplication is long multiplication in which the partial products are combined with XOR instead of addition, so no carries are produced. Exactly: for each i from 0 to 31, ClmulResult[i] is the XOR, over every j from 0 to i, of (X[j] AND Y[i-j]). Bits of the full product above bit 31 are not output. For example, X = 00000003 and Y = 00000003 (hex) give ClmulResult = 00000005, X = 00000005 and Y = 00000003 give 0000000F, and X = 80000000 and Y = 00000002 give 00000000.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "package v4/v5: vector_rule/v1 directed vectors then 512 seeded random vectors, or every input when 2^input_bits <= 512",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "nested loops with constant bounds and a guard",
+   "code": "module TopModule(input [31:0] X, input [31:0] Y, output reg [31:0] ClmulResult);\n  integer i, j;\n  always @(*) begin\n    ClmulResult = 32'b0;\n    for (i = 0; i < 32; i = i + 1)\n      for (j = 0; j < 32; j = j + 1)\n        if (j <= i) ClmulResult[i] = ClmulResult[i] ^ (X[j] & Y[i-j]);\n  end\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "ordinary_multiply",
+   "description": "integer multiplication (carries kept)",
+   "code": "module TopModule(input [31:0] X, input [31:0] Y, output [31:0] ClmulResult);\n  assign ClmulResult = X * Y;\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 1.0,
+    "basis": "100,000 seeded random inputs (estimate), Python models",
+    "v5_vectors_distinguishing": 631
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "or_instead_of_xor",
+   "description": "partial products combined with OR",
+   "code": "module TopModule(input [31:0] X, input [31:0] Y, output reg [31:0] ClmulResult);\n  integer i, j;\n  always @(*) begin\n    ClmulResult = 32'b0;\n    for (i = 0; i < 32; i = i + 1)\n      for (j = 0; j < 32; j = j + 1)\n        if (j <= i) ClmulResult[i] = ClmulResult[i] | (X[j] & Y[i-j]);\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 0.99999,
+    "basis": "100,000 seeded random inputs (estimate), Python models",
+    "v5_vectors_distinguishing": 633
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "first_term_dropped",
+   "description": "the j = 0 term left out",
+   "code": "module TopModule(input [31:0] X, input [31:0] Y, output reg [31:0] ClmulResult);\n  integer i, j;\n  always @(*) begin\n    ClmulResult = 32'b0;\n    for (i = 0; i < 32; i = i + 1)\n      for (j = 1; j < 32; j = j + 1)\n        if (j <= i) ClmulResult[i] = ClmulResult[i] ^ (X[j] & Y[i-j]);\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 0.50139,
+    "basis": "100,000 seeded random inputs (estimate), Python models",
+    "v5_vectors_distinguishing": 368
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "behaviour specified for binary (0/1) inputs only",
+  "scope_check": [
+   "each result bit: exact formula over j from 0 to i",
+   "bits above 31: stated not output",
+   "XOR, not addition: stated twice"
+  ]
+ },
+ "validation_note": "Candidates and their predicted exposure were fixed before any tool run (D-102). Bugs are injected for validation only; collection starts from the description."
+}

@@ -1805,3 +1805,97 @@ The candidate sources stay in the raw batch outside Git (Mac and NSCC), consiste
 - Worst case: 180 candidates, about 0.49 M tokens, about 15 min.
 - Job time: about 10–25 min on one A100 node, walltime 2 h. Checker time is now seconds (2.3 s for the 84 recheck candidates).
 *Next:* the `docs/collection_b1.md` §7 steps: commits, push, bundle, transfer, NSCC update, unbundle, qsub. Each needs explicit authorisation.
+
+**D-100 — collection-b1-r1 reviewed: batch hashed (2,623 files, 64d309e1); prioritythermometer stays censored (Yosys cannot unroll a data-dependent loop limit); qadd failures traced largely to an ambiguous sentence; next batch proposed. No model calls, jobs, installs, fitting, policy changes, staging, commits or pushes.** 2026-10-19
+*Outcome as recorded:* 7 solved, 1 cap, 1 unresolved. 44 states: 29 labelled (10 positive from 2 runs, 19 negative from 1 run), 15 censored; 5 tasks solved at candidate 1. NSCC Yosys is `0.69+ (9f09efcdb, conda-forge)`.
+*Loop limit:*
+- #15 passes Icarus on all 256 inputs, but Yosys refuses the data-dependent `for` limit, so the run is censored under its original contract (unchanged).
+- Scanner over all 136 saved candidates: 6 have data-dependent limits, all in this run.
+- Hypothesis: the `break` ban pushed the model to `i = 8` exits and data-dependent limits.
+- Options A–E are recorded (`docs/collection_b1_results_r1.md` §2). Recommended: keep censoring and keep the contract for the next batch; decide after the Mac probe and the next batch's scan.
+*qadd:*
+- The description matches the reference, but "If the two magnitudes are equal, c is 0" does not say it applies only when the signs differ.
+- 9 of 14 compiled candidates applied it to same-sign inputs (manual reading by Claude).
+- Labels unchanged. The 19 negatives are one correlated run.
+- A clarification was proposed, not applied. The D-96 review method missed this kind of ambiguity.
+*Repairs:* axis_priority_encoder and cv32_ff_one are genuine model errors on clear descriptions.
+*Readiness:* not ready. 3 projects with states (6 needed); positive states from 2 runs and negative from 1 (10 of each needed); 0 projects with both labels (3 needed). Roughly 40–90 more runs are needed at b1 rates.
+*Next batch (proposal):* collection_b2, 10–12 new tasks (tiers A–C from audit r1, adding zipcpu and common_cells), same contract, one run each, plus a description-ambiguity check. Optional separate qadd-clarified diagnostic. Source audit r2 for missing families.
+*Added:* batch inventory, review_d100.json, loop_bounds.py, loop_limit_probe.py, test_collection_b1_review.py (11 tests; 10 pass here, 1 real-tool for the Mac), and the #15 fixture.
+
+**D-101 — Loop-probe results recorded; source audit r2 declared, pinned and screened offline; collection_b2 proposed (12 tasks, no encoders). No model calls, collection, jobs, installs, training, commits or pushes.** 2026-10-19
+*Mac (Codex, user-reported, probe.json read back):*
+- test_collection_b1_review 11/11.
+- Loop probe: all four variants pass Icarus on all 256 inputs. V0 tool_error (non-constant limit); V1 scope_violation ($dlatch/$adlatch: lowest_1_bit_pos unassigned when a == 0); V2 replay_mismatch (Yosys read the `i = 8` exit as no exit: a = ff gives 7f; Icarus did not reproduce); V3 EQUIVALENT.
+- #15 hides three checker problems. Replay prevented a false counterexample.
+- Exhaustive simulation alone would have passed a latch design.
+- The collection-b1-r1 records and labels are unchanged.
+*Audit r2:*
+- 18 candidates declared before checks (`task_specs/source_audit/r2_candidates.json`): cvw, opentitan, common_cells, zipcpu at r1 commits; ice-chips-verilog at 370c1e54.
+- Two flags added to source_audit.py (default_over_input_bound_configured -> parameter_configured; functional_duplicate_of_r1). ice-chips clone mapping added; r1 behaviour and files unchanged (r1_offline 46e30e8f).
+- Offline: 8 eligible pending tools, 4 parameter-configured, 6 excluded. ice-chips 74283/7485/74181 excluded by R1 (no per-file licence).
+- cvw over the 4-per-project cap; shortfall 32 tasks and 9 projects.
+*Proposal (`docs/collection_b2_plan.md`):*
+- 12 tasks: ascon (ready), PRESENT-SBOX, OT-HAMDEC22, OT-HAMENC22, CVW-CLMUL, CVW-RESULTSIGN, CVW-SHA256SIG, CVW-CMP16 (configured), ZIP-ISCACHE (configured), CC-SUBPERHASH (at risk: `return` in the reference), ICE-74283 and ICE-7485 (need an R1 decision).
+- Same contract as b1. A scope check of every description before review.
+- No new packager support needed; dependency packaging proposed for later.
+*Decisions needed:* parameter-configured tasks; the R1 exception for ice-chips; the list itself. Next: Mac `source_audit.py tools --audit r2 --checker formal_equivalence/v3`.
+*Tests:* test_source_audit_r2 (4; offline reproducible) pass here.
+
+**D-102 — collection_b2 fixed at 6 tasks and prepared (specs, descriptions, scope checks, AI reviews, v5 packages); loop-probe wording corrected. Mac validation pending; no runner, lock or bundle yet. No model calls, jobs, installs, fitting, staging, commits or pushes.** 2026-10-19
+*Mac (Codex, user-reported):*
+- test_source_audit_r2 4/4.
+- r2 tools passed for CVW-CLMUL, CVW-SHA256SIG, CVW-RESULTSIGN, CVW-SATCNT2, CVW-PACKER, OT-HAMDEC22, OT-HAMENC22; CC-SUBPERHASH failed.
+- Parameter-configured tasks were not validated by that run.
+*User decisions:* declared non-default parameters allowed (one meaningful configuration per task, frozen before runs, same task-family group); ice-chips stays excluded; the 4-per-project cap is respected without forcing the count.
+*Cap applied across b1 and b2 together, because they pool.*
+*List:* ot_ascon_sbox, present_sbox, ot_hamming_enc22, ot_hamming_dec22, cvw_clmul, cvw_comparator16 (WIDTH 16, frozen with its reason).
+*Dropped:* CC-SUBPERHASH (tools failed); ZIP-ISCACHE (`default_nettype none` needs wrapper support, proposed and not built); SATCNT2 (trivial); PACKER, SHA256SIG and RESULTSIGN (cvw cap; next if the cap is meant per batch).
+*Checks done:*
+- Description models vs reference emulations: 0 disagreements (exhaustive or 100k random, plus decoder corruptions, plus all v5 vectors).
+- Worked examples checked; conditional-rule scope recorded per spec.
+- Six AI reviews appended (not independent).
+- Validation candidates P1 and W1–W3 fixed before tools, all passing the language scan.
+- Packages in `external_sources/task_packages/v5_collection_b2/`; ascon byte-identical to its validated package.
+- test_collection_b2_specs 8 tests (1 real-tool for the Mac); full offline suite 681 run, 53 skipped, OK.
+*Correction:* the loop-probe and b1 #15 statements now say that exhaustive Icarus simulation shows matching observed outputs for the tested setup (one vector order), not absence of internal state (V1 has a latch and passes). Records and labels are unchanged.
+*Next:* Mac package validation (`docs/collection_b2_plan.md` §9); then the b2 batch configuration, lock, bundle and runner (§10).
+
+**D-103 — Module renaming keeps end labels consistent (module_rename/v2); the two Hamming packages regenerated in a new directory; validation always writes a report. No model calls, submissions, installs, fitting, staging, commits or pushes.** 2026-10-19
+*Mac (Codex, user-reported):* b2 validation passed for ot_ascon_sbox, present_sbox, cvw_clmul and cvw_comparator16. ot_hamming_enc22 and ot_hamming_dec22 failed the scripted preflight, with no report written.
+*Cause:* the renamed core kept the source's `endmodule : prim_secded_hamming_22_16_*` label. Yosys and Icarus reject a mismatched end label. The same label reached the gate reference copy and the reference-as-candidate self-check.
+*Fix:*
+- `diff_sim.rename_top` renames the matching `endmodule : <old>` label of the module it renames (code-aware: comments, strings, other modules and non-matching labels untouched). `formal_gate.reference_as_candidate` does the same for its top.
+- Unlabelled text is renamed byte-identically (VerilogEval refs tested; golden passes).
+*Bytes:*
+- Only the two Hamming packages change: `_ref.sv`, plus a manifest record `module_rename/v2`. Package version stays v5, because the gate, prompts and vectors are unchanged and the reviews still bind.
+- Every earlier package directory (v2–v5 and the collection sets) rebuilds byte-identically; tested.
+- The regenerated set is in `v5_collection_b2_r2` (4 packages byte-identical to the validated ones). The failed first build `v5_collection_b2` is kept.
+*Validation:* stage exceptions are recorded as failed checks with errors (`summary.stage_errors`), so a report is always written.
+*Tests:* test_module_rename (16). Full offline suite 697 run, 53 skipped, OK.
+*Next:* Mac validation of the two Hamming packages and the regressions (`docs/collection_b2_plan.md` §11); then the b2 batch configuration (packages from v5_collection_b2_r2), lock, bundle and runner.
+
+**D-104 — collection_b2 launch-ready but NOT submitted: batch settings, lock, bundle and runner; commit lists and messages; launch path rehearsed. No submission, live model calls, installs, GBT fitting, staging, commits or pushes.** 2026-10-19
+*Mac (Codex, user-reported):*
+- 24 targeted tests passed (test_module_rename 16, test_collection_b2_specs 8).
+- ot_hamming_enc22 and ot_hamming_dec22 pass all checks from v5_collection_b2_r2 (4/4 each; `results/task_packages/*_v5_b2r2_validation_r1.json`). Regression packages ot_ascon_sbox, cv32_ff_one and oc13_qadd pass (`*_v5_d103_regression.json`). With the four from D-103, all six b2 packages are validated.
+- Full suite 697 tests, no failures, 1 skip (scikit-learn).
+*Batch:*
+- `pilot_batch.py --batch collection_b2`: 6 tasks, seed 0, packages v5_collection_b2_r2, and exactly b1's contract and policy (tested equal), so b1 and b2 pool.
+- Lock f8394706 (36 inputs); bundle a36f2378.
+- `nscc/run_collection_b2.pbs` is b1's runner with the batch name changed (tested: only comments differ).
+- Reviews bind (6, AI, not independent).
+*Runner test:* test_collection_b2 (6 tests). The scripted 6-run batch through the real loop gives 6/6 solved, 18 candidates and 6 language rejects; formal_gate/v4 records; the checker receives v3 with a 10 s replay budget; adapter phases 6+6; 3 projects.
+*Commits:*
+- C5 code: 31 files (9 modified, 22 new), none under results/; main, then cherry-picked onto collection-b1-launch as collection-b2-launch.
+- C6 evidence: 59 files (collection-b1-r1 report and trajectories, inventory, review, loop probe, nine package validations); main only.
+- Server logs, candidate sources and scratch excluded.
+- Messages in `../commit_msg_d104_c5.txt` and `../commit_msg_d104_c6.txt`.
+*Rehearsal (VM scratch clones):*
+- The cherry-pick is clean. The NSCC-like checkout at e5f0da6 with A1, A2 and b1 untracked fast-forwards to C5′ with all three inventories identical before and after; a rerun is idempotent.
+- A main-based commit is refused (not a fast-forward). Evidence on the launch branch is refused (would overwrite 44 untracked b1 paths).
+- After the update: unbundle 36, lock regenerates, bundle reproduced, packages rebuild identically, 36 tests OK.
+- Three Mac-only package-comparison tests now skip where their directories are absent.
+*Also:* removed the extra blank line at the end of this log.
+*Estimate:* 0.02–0.2 M tokens typical (worst about 0.36 M); 5–20 min on one A100; walltime 2 h.
+*Next:* the `docs/collection_b2.md` §7 steps, each on explicit authorisation.

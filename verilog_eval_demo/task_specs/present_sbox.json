@@ -1,0 +1,105 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "present_sbox",
+ "provenance": {
+  "source": "OpenCores (freecores GitHub mirror)",
+  "project": "present_encryptor",
+  "project_url": "https://github.com/freecores/present_encryptor",
+  "commit": "953c39e01b29e73c39487dc8e14e4f3d62cd23a9",
+  "audit_id": "PRESENT-SBOX",
+  "upstream_file": "rtl/verilog/sbox.v",
+  "local_file": "external_sources/source_audit/present_encryptor/953c39e01b29/rtl/verilog/sbox.v",
+  "source_sha256": "7f861b3b5a88d92bdf5ba3b5e2f16842ced2eeecd91bfe3f4e31cc17fe07e89e",
+  "license": "LGPL-2.1-or-later",
+  "license_evidence": "per-file OpenCores header; no repository licence file",
+  "screening_record": "docs/source_audit_r1.md; verilog_eval_demo/task_specs/source_audit/r1_offline.json"
+ },
+ "reference": {
+  "top": "sbox",
+  "parameters": {},
+  "core_module_name": "pkg_present_sbox_core",
+  "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the parameters explicitly (shipped defaults)."
+ },
+ "interface": [
+  {
+   "name": "data_o",
+   "direction": "output",
+   "width": 4
+  },
+  {
+   "name": "data_i",
+   "direction": "input",
+   "width": 4
+  }
+ ],
+ "description": "This circuit is a fixed 4-bit substitution box. It is purely combinational: the output depends only on the current input. Reading data_i and data_o as unsigned numbers (bit 0 is the least significant), data_o is given by this table, written as data_i -> data_o in hex: 0 -> C, 1 -> 5, 2 -> 6, 3 -> B, 4 -> 9, 5 -> 0, 6 -> A, 7 -> D, 8 -> 3, 9 -> E, A -> F, B -> 8, C -> 4, D -> 7, E -> 1, F -> 2.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "package v4/v5: vector_rule/v1 directed vectors then 512 seeded random vectors, or every input when 2^input_bits <= 512",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "the table as a case statement with a default",
+   "code": "module TopModule(output reg [3:0] data_o, input [3:0] data_i);\n  always @(*) begin\n    case (data_i)\n      4'h0: data_o = 4'hC;\n      4'h1: data_o = 4'h5;\n      4'h2: data_o = 4'h6;\n      4'h3: data_o = 4'hB;\n      4'h4: data_o = 4'h9;\n      4'h5: data_o = 4'h0;\n      4'h6: data_o = 4'hA;\n      4'h7: data_o = 4'hD;\n      4'h8: data_o = 4'h3;\n      4'h9: data_o = 4'hE;\n      4'hA: data_o = 4'hF;\n      4'hB: data_o = 4'h8;\n      4'hC: data_o = 4'h4;\n      4'hD: data_o = 4'h7;\n      4'hE: data_o = 4'h1;\n      4'hF: data_o = 4'h2;\n      default: data_o = 4'h0;\n    endcase\n  end\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "identity",
+   "description": "output copies the input",
+   "code": "module TopModule(output [3:0] data_o, input [3:0] data_i);\n  assign data_o = data_i;\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 1.0,
+    "basis": "every input, Python models",
+    "v5_vectors_distinguishing": 16
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "two_entries_swapped",
+   "description": "the outputs for inputs 3 and 4 are swapped",
+   "code": "module TopModule(output reg [3:0] data_o, input [3:0] data_i);\n  always @(*) begin\n    case (data_i)\n      4'h0: data_o = 4'hC;\n      4'h1: data_o = 4'h5;\n      4'h2: data_o = 4'h6;\n      4'h3: data_o = 4'h9;\n      4'h4: data_o = 4'hB;\n      4'h5: data_o = 4'h0;\n      4'h6: data_o = 4'hA;\n      4'h7: data_o = 4'hD;\n      4'h8: data_o = 4'h3;\n      4'h9: data_o = 4'hE;\n      4'hA: data_o = 4'hF;\n      4'hB: data_o = 4'h8;\n      4'hC: data_o = 4'h4;\n      4'hD: data_o = 4'h7;\n      4'hE: data_o = 4'h1;\n      4'hF: data_o = 4'h2;\n      default: data_o = 4'h0;\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 0.125,
+    "basis": "every input, Python models",
+    "v5_vectors_distinguishing": 2
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "inverse_table",
+   "description": "the inverse S-box",
+   "code": "module TopModule(output reg [3:0] data_o, input [3:0] data_i);\n  always @(*) begin\n    case (data_i)\n      4'h0: data_o = 4'h5;\n      4'h1: data_o = 4'hE;\n      4'h2: data_o = 4'hF;\n      4'h3: data_o = 4'h8;\n      4'h4: data_o = 4'hC;\n      4'h5: data_o = 4'h1;\n      4'h6: data_o = 4'h2;\n      4'h7: data_o = 4'hD;\n      4'h8: data_o = 4'hB;\n      4'h9: data_o = 4'h4;\n      4'hA: data_o = 4'h6;\n      4'hB: data_o = 4'h3;\n      4'hC: data_o = 4'h0;\n      4'hD: data_o = 4'h7;\n      4'hE: data_o = 4'h9;\n      4'hF: data_o = 4'hA;\n      default: data_o = 4'h0;\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 0.875,
+    "basis": "every input, Python models",
+    "v5_vectors_distinguishing": 14
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "behaviour specified for binary (0/1) inputs only",
+  "scope_check": [
+   "a complete table, every input listed; number base and bit order stated"
+  ]
+ },
+ "validation_note": "Candidates and their predicted exposure were fixed before any tool run (D-102). Bugs are injected for validation only; collection starts from the description."
+}
