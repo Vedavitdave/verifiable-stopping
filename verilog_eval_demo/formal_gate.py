@@ -240,9 +240,13 @@ def reference_as_candidate(text: str, reference_top: str, candidate_top: str) ->
     if names.count(reference_top) != 1:
         raise GateError(f"reference must define {reference_top} exactly once")
     for n in sorted(set(names) - {reference_top}, key=len, reverse=True):
-        text = re.sub(rf"\b{re.escape(n)}\b", f"{n}__selfcheck", text)
-    return re.sub(rf"\bmodule(\s+){re.escape(reference_top)}\b",
-                  lambda m: "module" + m.group(1) + candidate_top, text)
+        text = re.sub(rf"\b{re.escape(n)}\b", f"{n}__selfcheck", text)   # renames their end labels too
+    # D-103: the top's own end label (if any) is renamed with its declaration, via DS.rename_top's
+    # rule; the declaration count was checked above on comment-free text, as before.
+    decl = re.compile(rf"\bmodule(\s+){re.escape(reference_top)}\b")
+    for m in reversed(list(decl.finditer(text))):
+        text = DS.relabel_end(text, m.end(), reference_top, candidate_top)
+    return decl.sub(lambda m: "module" + m.group(1) + candidate_top, text)
 
 
 # ---------------------------------------------------------------- the gate object

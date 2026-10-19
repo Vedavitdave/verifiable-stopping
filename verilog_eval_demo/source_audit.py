@@ -65,6 +65,11 @@ EXCLUDING_FLAGS = {          # manual flag -> (rule, outcome)
     "needs_package": ("R3 dependency: needs a package", "packager_blocked"),
     "submodule_dependency": ("R3 dependency: needs another module file", "packager_blocked"),
     "functional_duplicate_of_OC-22": ("duplicate function of an earlier candidate", "excluded"),
+    # r2 (D-101): the shipped default exceeds the input-bit bound, so a smaller value is declared in
+    # the registry before any check; counted as parameter_configured, never as eligible.
+    "default_over_input_bound_configured": ("R5 parameters: shipped default exceeds the input-bit bound; "
+                                            "configured value declared", "parameter_configured"),
+    "functional_duplicate_of_r1": ("duplicate function of an r1 task", "excluded"),
 }
 NOTE_FLAGS = {"checker_cost_risk_multiplier_equivalence", "already_packaged_oc02_bitscan",
               "already_packaged_oc22_gray2bin", "already_packaged_oc26_mux4to1"}
@@ -92,7 +97,8 @@ CLONE_DIRS = {"common_cells": "pulp-platform_common_cells", "cvw": "openhwgroup_
               "verilog-axis": "alexforencich_verilog-axis", "NyuziProcessor": "jbush001_NyuziProcessor",
               "cv32e40p": "openhwgroup_cv32e40p", "opentitan": "lowRISC_opentitan",
               "basejump_stl": "bespoke-silicon-group_basejump_stl", "zipcpu": "ZipCPU_zipcpu",
-              "present_encryptor": "fc/present_encryptor", "adder": "fc/adder"}
+              "present_encryptor": "fc/present_encryptor", "adder": "fc/adder",
+              "ice-chips-verilog": "TimRudy_ice-chips-verilog"}     # r2 (D-101)
 
 
 def pin(clones: pathlib.Path, audit="r1") -> dict:

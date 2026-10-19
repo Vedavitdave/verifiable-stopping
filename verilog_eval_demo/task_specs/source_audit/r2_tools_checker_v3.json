@@ -1,0 +1,430 @@
+{
+ "checker": "formal_equivalence/v3",
+ "failed": [
+  "CC-SUBPERHASH"
+ ],
+ "ok": [
+  "CVW-CLMUL",
+  "CVW-SHA256SIG",
+  "CVW-RESULTSIGN",
+  "CVW-SATCNT2",
+  "CVW-PACKER",
+  "OT-HAMDEC22",
+  "OT-HAMENC22"
+ ],
+ "rows": [
+  {
+   "id": "CVW-CLMUL",
+   "iverilog": {
+    "exit": 0,
+    "stderr": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/source_audit/cvw/9f672c914c37/src/ieu/bmu/clmul.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'X[31:0]').\n/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/source_audit/cvw/9f672c914c37/src/ieu/bmu/clmul.sv:42: warning: A for statement must compare against a constant value to be synthesized in an always_comb process.\n"
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$and",
+     "$xor"
+    ],
+    "elapsed_s": 0.823,
+    "error": "",
+    "interface": {
+     "ClmulResult": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     },
+     "X": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     },
+     "Y": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "CVW-SHA256SIG",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$add",
+     "$eq",
+     "$logic_not",
+     "$mul",
+     "$pmux",
+     "$xor"
+    ],
+    "elapsed_s": 0.122,
+    "error": "",
+    "interface": {
+     "A": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     },
+     "ZKNHSelect": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 2
+     },
+     "result": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "CVW-RESULTSIGN",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$and",
+     "$eq",
+     "$mux",
+     "$not",
+     "$or",
+     "$xor"
+    ],
+    "elapsed_s": 0.04,
+    "error": "",
+    "interface": {
+     "FmaAs": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "FmaOp": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "FmaPs": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "FmaSZero": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "Frm": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 3
+     },
+     "Guard": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "InfIn": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "Ms": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "Mult": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "Round": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "Rs": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "Sticky": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "ZInf": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "CVW-SATCNT2",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$eq",
+     "$logic_not",
+     "$mux",
+     "$pmux"
+    ],
+    "elapsed_s": 0.069,
+    "error": "",
+    "interface": {
+     "BrDir": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "NewState": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 2
+     },
+     "OldState": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 2
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "CVW-PACKER",
+   "iverilog": {
+    "exit": 0,
+    "stderr": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/source_audit/cvw/9f672c914c37/src/ieu/kmu/packer.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'PackSelect[2:0]').\n/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/source_audit/cvw/9f672c914c37/src/ieu/kmu/packer.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'PackSelect[2:0]').\n"
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$eq",
+     "$mux"
+    ],
+    "elapsed_s": 0.043,
+    "error": "",
+    "interface": {
+     "A": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 16
+     },
+     "B": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 16
+     },
+     "PackResult": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     },
+     "PackSelect": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 3
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "OT-HAMDEC22",
+   "iverilog": {
+    "exit": 0,
+    "stderr": "itdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/source_audit/opentitan/b15eef5da4a3/hw/ip/prim/rtl/prim_secded_hamming_22_16_dec.sv:43: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'syndrome_o[5:0]').\n/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/source_audit/opentitan/b15eef5da4a3/hw/ip/prim/rtl/prim_secded_hamming_22_16_dec.sv:43: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'syndrome_o[5:0]').\n"
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$and",
+     "$eq",
+     "$not",
+     "$reduce_or",
+     "$reduce_xor",
+     "$xor"
+    ],
+    "elapsed_s": 0.071,
+    "error": "",
+    "interface": {
+     "data_i": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 22
+     },
+     "data_o": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 16
+     },
+     "err_o": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 2
+     },
+     "syndrome_o": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 6
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "OT-HAMENC22",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$reduce_xor"
+    ],
+    "elapsed_s": 0.036,
+    "error": "",
+    "interface": {
+     "data_i": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 16
+     },
+     "data_o": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 22
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "CC-SUBPERHASH",
+   "iverilog": {
+    "exit": 4,
+    "stderr": "ECA/verifiable-stopping/external_sources/source_audit/common_cells/e73baaec2ca6/src/cc_sub_per_hash.sv:173: error: the type of the variable 'xor_array' doesn't match the context type.\n/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/source_audit/common_cells/e73baaec2ca6/src/cc_sub_per_hash.sv:173:      : variable type=netvector_t:bool unsigned[31:0]\n/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/source_audit/common_cells/e73baaec2ca6/src/cc_sub_per_hash.sv:173:      : context type=11netuarray_t\n4 error(s) during elaboration.\n"
+   },
+   "ok": false,
+   "self_equivalence": {
+    "cells": null,
+    "elapsed_s": 0.03,
+    "error": "elaboration of reference failed: /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/source_audit/common_cells/e73baaec2ca6/src/cc_sub_per_hash.sv:133: ERROR: syntax error, unexpected TOK_ID",
+    "interface": null,
+    "reason": "tool_error",
+    "result": "UNKNOWN/TIMEOUT",
+    "structure_decisive": null
+   },
+   "verilogeval_same_interface": null
+  }
+ ],
+ "tool_versions": {
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "yosys": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)"
+ }
+}

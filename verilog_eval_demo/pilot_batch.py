@@ -118,6 +118,22 @@ BATCHES = {
                "one run each (seed 0). Exploratory: decides whether repeats and the next tasks are worth "
                "running. Not yet a GBT dataset (see docs/first_collection_plan.md readiness criteria) and "
                "not an evaluation result.")),
+    # D-104: second collection batch. Six new external tasks (3 projects, 2 sources) under EXACTLY
+    # collection_b1's contract and policy id (package v5 / formal_gate/v4 / checker v3 /
+    # rtl_language/v1, cap 20), so b1 and b2 pool; one run per task (seed 0). Packages from
+    # v5_collection_b2_r2 (D-103 rebuild; the first b2 build is kept, never used).
+    "collection_b2": BatchConfig(
+        "collection_b2", "v5", "formal_gate/v4", "rtl_language/v1",
+        "baseline-v1-ladder/give-up-off/formal-gate-v4+rtl_language-v1",
+        "nscc/run_collection_b2.pbs", "collection-b2-r",
+        tasks=("ot_ascon_sbox", "present_sbox", "ot_hamming_enc22", "ot_hamming_dec22", "cvw_clmul",
+               "cvw_comparator16"),
+        seeds=(0,), package_dir=ROOT / "external_sources" / "task_packages" / "v5_collection_b2_r2",
+        checker="formal_equivalence/v3",
+        scope=("Second collection batch: 6 external combinational tasks (S-boxes, SECDED checksum, carry-less "
+               "multiply, comparison) from 3 projects and 2 sources, one run each (seed 0), same contract as "
+               "collection_b1 so the two pool. Exploratory; not yet a GBT dataset (docs/first_collection_plan.md "
+               "readiness criteria) and not an evaluation result.")),
 }
 CFG = BATCHES["pilot_batch_a"]
 

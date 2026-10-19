@@ -324,6 +324,12 @@ def build(spec_path, out_dir=None, root=ROOT, version: str = PACKAGE_VERSION) ->
     }
     if V["language_contract"]:
         manifest["language_contract"] = LC.describe()
+    top, core = spec["reference"]["top"], spec["reference"]["core_module_name"]
+    pre_d103 = re.sub(r"\bmodule(\s+)" + re.escape(top) + r"\b", lambda m: "module" + m.group(1) + core, source_text)
+    if DS.rename_top(source_text, top, core) != pre_d103:
+        # D-103: recorded only where the end-label rule changed the bytes (no earlier package has one)
+        manifest["module_rename"] = {"rule": "module_rename/v2",
+                                     "note": "the source's `endmodule : <top>` label is renamed with the module"}
     if V.get("vector_rule"):
         n_dir = len(vectors) - MAX_RANDOM_VECTORS if mode == "directed+uniform_random" else 0
         manifest["test"].update({"vector_rule": V["vector_rule"], "directed_vectors": n_dir,

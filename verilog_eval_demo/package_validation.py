@@ -105,6 +105,12 @@ def rare_candidate(spec: dict, pinned: list) -> tuple:
     return top + "\n" + code, target
 
 
+def _stage_error(e: Exception) -> dict:
+    """A validation stage that raised: recorded as a failed check with the error, so the report
+    is always written and says which stage failed and why (D-103)."""
+    return {"ok": False, "error": f"{type(e).__name__}: {e}"[:2000]}
+
+
 def validate(spec_path, pkg_dir, work_root=None) -> dict:
     spec = TP.load_spec(spec_path)
     tid = spec["task_id"]
@@ -118,23 +124,33 @@ def validate(spec_path, pkg_dir, work_root=None) -> dict:
     ck = rep["checks"]
 
     # 1. integrity + determinism
-    m = TP.verify(pkg_dir, tid)
-    rebuilt = TP.build(spec_path, work / "rebuild", version=m["package_version"])
-    ck["integrity"] = {"hashes_match": True, "rebuild_identical": rebuilt["files"] == m["files"]}
-    rep["package"] = {"files": m["files"], "test": m["test"]}
-    iface = TP.interface_of(spec)
-    ref = pkg_dir / f"{tid}_ref.sv"
-    test = pkg_dir / f"{tid}_test.sv"
-    gate = FG.FormalGate(FG.TaskGateSpec.load(pkg_dir / f"{tid}_gate.json", ref))
+    try:
+        m = TP.verify(pkg_dir, tid)
+        rebuilt = TP.build(spec_path, work / "rebuild", version=m["package_version"])
+        ck["integrity"] = {"hashes_match": True, "rebuild_identical": rebuilt["files"] == m["files"]}
+        rep["package"] = {"files": m["files"], "test": m["test"]}
+        iface = TP.interface_of(spec)
+        ref = pkg_dir / f"{tid}_ref.sv"
+        test = pkg_dir / f"{tid}_test.sv"
+        gate = FG.FormalGate(FG.TaskGateSpec.load(pkg_dir / f"{tid}_gate.json", ref))
+    except Exception as e:                       # D-103: nothing else can run; say so in the report
+        ck["integrity"] = _stage_error(e)
+        rep["summary"] = {"integrity": False, "stage_errors": ["integrity"], "all_checks_passed": False}
+        return rep
 
     # 2. reference against itself
-    self_cand = gate.candidate_form_reference(work / "self")
-    v = compile_and_simulate(self_cand, test, ref, work / "self" / "sim")
-    xline = DS.parse_output(v.get("sim_output") or "", iface, m["test"]["vectors"]) if v.get("sim_output") else None
-    ck["reference_self"] = {"icarus_passed": v["passed"], "mismatches": v["mismatches"],
-                            "samples": v["mismatch_total"],
-                            "x_ref_samples": xline["x_ref_samples"] if xline else None,
-                            "ok": bool(v["passed"] and xline and xline["x_ref_samples"] == 0)}
+    try:
+        self_cand = gate.candidate_form_reference(work / "self")
+        v = compile_and_simulate(self_cand, test, ref, work / "self" / "sim")
+        xline = DS.parse_output(v.get("sim_output") or "", iface, m["test"]["vectors"]) if v.get("sim_output") else None
+        ck["reference_self"] = {"icarus_passed": v["passed"], "mismatches": v["mismatches"],
+                                "samples": v["mismatch_total"],
+                                "x_ref_samples": xline["x_ref_samples"] if xline else None,
+                                "compile_ok": v.get("compile_ok"),
+                                "compile_output": None if v.get("compile_ok") else (v.get("compile_output") or "")[-800:],
+                                "ok": bool(v["passed"] and xline and xline["x_ref_samples"] == 0)}
+    except Exception as e:                       # D-103: recorded, never a crash before the report
+        ck["reference_self"] = _stage_error(e)
     try:
         pre = gate.preflight(work / "preflight")
         ck["gate_preflight"] = {"ok": True, **pre}
@@ -144,6 +160,7 @@ def validate(spec_path, pkg_dir, work_root=None) -> dict:
     # 3. known candidates
     rows = []
     for c in spec["validation_candidates"]:
+      try:
         d = work / "candidates" / c["id"]
         d.mkdir(parents=True)
         cand = d / "candidate.v"
@@ -177,10 +194,16 @@ def validate(spec_path, pkg_dir, work_root=None) -> dict:
                      "sampled_missed_a_wrong_candidate": want_wrong and sv["passed"],
                      "language_violations": lang,
                      "ok": bool(ok)})
+      except Exception as e:                     # D-103
+        rows.append({"id": c["id"], "expect": c["expect"], "kind": c.get("kind"),
+                     "sampled_missed_a_wrong_candidate": False, **_stage_error(e)})
     ck["candidates"] = rows
 
     # 4. scripted gated run through the real loop + adapter
-    ck["scripted_gated_run"] = scripted_gated_run(spec, pkg_dir, work / "scripted")
+    try:
+        ck["scripted_gated_run"] = scripted_gated_run(spec, pkg_dir, work / "scripted")
+    except Exception as e:                       # D-103
+        ck["scripted_gated_run"] = _stage_error(e)
 
     rep["summary"] = {
         "integrity": ck["integrity"]["rebuild_identical"],
@@ -190,6 +213,9 @@ def validate(spec_path, pkg_dir, work_root=None) -> dict:
         "sampled_test_missed": [r["id"] for r in rows if r["sampled_missed_a_wrong_candidate"]],
         "scripted_gated_run": ck["scripted_gated_run"]["ok"],
     }
+    rep["summary"]["stage_errors"] = sorted(
+        [k for k in ("reference_self", "gate_preflight", "scripted_gated_run") if ck[k].get("error")]
+        + [f"candidate {r['id']}" for r in rows if r.get("error")])
     rep["summary"]["all_checks_passed"] = bool(
         rep["summary"]["integrity"] and rep["summary"]["reference_self"] and rep["summary"]["gate_preflight"]
         and all(r["ok"] for r in rows) and ck["scripted_gated_run"]["ok"])
