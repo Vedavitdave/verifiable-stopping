@@ -221,17 +221,60 @@ def build_prompt(spec: dict, version: str = PACKAGE_VERSION) -> str:
     return _v(version)["prompt_head"] + body + "\n\n" + spec["description"].strip() + "\n"
 
 
+def leaves_nettype_none(source_text: str) -> bool:
+    """D-105: True when, at the end of the source, `default_nettype none is in force: the last
+    directive in code (not comments or strings) is `default_nettype none and no later `resetall
+    restored the default. Text appended after it (our wrapper) would then have no implicit net type."""
+    mask = DS.code_mask(source_text)
+    last = None
+    for m in re.finditer(r"`default_nettype\s+(\w+)|`resetall\b", source_text):
+        if mask[m.start()]:
+            last = m.group(1) or "wire"        # `resetall restores the default (wire)
+    return last == "none"
+
+
+def source_port_map(spec: dict) -> dict:
+    """Optional explicit wrapper-port -> source-port names; default is identity.
+
+    This changes wiring names only, never the public task interface or source RTL.
+    Real-tool qualification must still verify the named source ports exist.
+    """
+    ports = [p.name for p in interface_of(spec).ports]
+    mapping = spec["reference"].get("port_map", {})
+    if not isinstance(mapping, dict) or set(mapping) - set(ports):
+        raise PackageError("port_map must map declared task ports to source ports")
+    names = {name: mapping.get(name, name) for name in ports}
+    if any(not isinstance(v, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_$]*", v)
+           for v in names.values()):
+        raise PackageError("source port names must be simple Verilog identifiers")
+    if len(set(names.values())) != len(names):
+        raise PackageError("port_map must not connect multiple task ports to one source port")
+    return names
+
+
 def build_reference(spec: dict, source_text: str, version: str = PACKAGE_VERSION) -> str:
     ref = spec["reference"]
     core = DS.rename_top(source_text, ref["top"], ref["core_module_name"])
     iface = interface_of(spec)
     params = ref.get("parameters") or {}
     pov = (" #(" + ", ".join(f".{k}({v})" for k, v in sorted(params.items())) + ")") if params else ""
-    conns = ", ".join(f".{p.name}({p.name})" for p in iface.ports)
+    mapping = source_port_map(spec)
+    conns = ", ".join(f".{mapping[p.name]}({p.name})" for p in iface.ports)
+    # D-105 (nettype_restore/v1): only when the source leaves `default_nettype none in force, the
+    # wrapper declares its ports as `wire` and restores `default_nettype wire afterwards, so the
+    # wrapper compiles and nothing read after the reference inherits `none`. Every other source
+    # gets exactly the wrapper it always had (byte-identical packages).
+    none = leaves_nettype_none(source_text)
+    decl = _ports_decl(iface)
+    if none:
+        decl = ", ".join(f"{p.direction} wire" + (f" [{p.width - 1}:0]" if p.width > 1 else "") + f" {p.name}"
+                         for p in iface.ports)
     wrapper = (f"\n// ---- task package {_v(version)['packager']}: zero-based wrapper around the unmodified source above\n"
-               f"module RefModule({_ports_decl(iface)});\n"
+               f"module RefModule({decl});\n"
                f"  {ref['core_module_name']}{pov} core ({conns});\n"
                "endmodule\n")
+    if none:
+        wrapper += "`default_nettype wire\n"
     return core.rstrip("\n") + "\n" + wrapper
 
 
@@ -324,6 +367,13 @@ def build(spec_path, out_dir=None, root=ROOT, version: str = PACKAGE_VERSION) ->
     }
     if V["language_contract"]:
         manifest["language_contract"] = LC.describe()
+    if spec["reference"].get("port_map"):
+        manifest["source_port_mapping"] = {"rule": "source_port_map/v1",
+                                           "ports": source_port_map(spec)}
+    if leaves_nettype_none(source_text):
+        manifest["wrapper_rule"] = {"rule": "nettype_restore/v1",
+                                    "note": "source leaves `default_nettype none; wrapper ports are `wire` and "
+                                            "`default_nettype wire is restored after the wrapper"}
     top, core = spec["reference"]["top"], spec["reference"]["core_module_name"]
     pre_d103 = re.sub(r"\bmodule(\s+)" + re.escape(top) + r"\b", lambda m: "module" + m.group(1) + core, source_text)
     if DS.rename_top(source_text, top, core) != pre_d103:

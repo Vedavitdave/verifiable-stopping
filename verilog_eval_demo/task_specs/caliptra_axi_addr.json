@@ -1,0 +1,128 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "caliptra_axi_addr",
+ "provenance": {
+  "source": "GitHub",
+  "project": "caliptra-rtl",
+  "project_url": "https://github.com/chipsalliance/caliptra-rtl",
+  "commit": "aef800ccfe0911168d6eaf4e8f76871026c4783f",
+  "audit_id": "CAL-AXIADDR",
+  "upstream_file": "src/axi/rtl/axi_addr.v",
+  "local_file": "external_sources/source_audit/caliptra-rtl/aef800ccfe09/src/axi/rtl/axi_addr.v",
+  "source_sha256": "160c1b3048c9bb9ccff7e23c4bdaf8fc733f7ee402739920e8748b988f19661f",
+  "license": "Apache-2.0",
+  "license_evidence": "per-file Apache header (Gisselquist Technology; vendored from ZipCPU/wb2axip)",
+  "screening_record": "docs/collection_b3_plan.md; verilog_eval_demo/task_specs/source_audit/r3_offline.json"
+ },
+ "reference": {
+  "top": "axi_addr",
+  "parameters": {
+   "AW": 32,
+   "DW": 32
+  },
+  "core_module_name": "pkg_caliptra_axi_addr_core",
+  "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the parameters explicitly (shipped defaults)."
+ },
+ "interface": [
+  {
+   "name": "i_last_addr",
+   "direction": "input",
+   "width": 32
+  },
+  {
+   "name": "i_size",
+   "direction": "input",
+   "width": 3
+  },
+  {
+   "name": "i_burst",
+   "direction": "input",
+   "width": 2
+  },
+  {
+   "name": "i_len",
+   "direction": "input",
+   "width": 8
+  },
+  {
+   "name": "o_next_addr",
+   "direction": "output",
+   "width": 32
+  }
+ ],
+ "description": "This circuit computes the next address of an AXI burst. It is purely combinational: the output depends only on the current inputs. All arithmetic below works on 12-bit unsigned values: results are taken modulo 4096 (bits above bit 11 are dropped). Let L be the 12-bit value i_last_addr[11:0].\n - Step size: inc is 4 when i_size[1] is 1; otherwise inc is 2 when i_size[0] is 1; otherwise inc is 1. i_size[2] has no effect anywhere in this circuit.\n - Wrap mask: M is 1 OR (i_len[3:0] shifted left by i_size[1:0] places), as a 12-bit value. i_len[7:4] has no effect.\n - Aligned next address A: when i_burst is 00, A = L. When i_burst is not 00, start from U = L + inc, then clear low bits of U according to i_size[1:0]: when i_size[1:0] is 00 nothing is cleared, 01 clears bit 0, 10 clears bits 1 and 0, and 11 clears bits 2, 1 and 0; the result is A.\n - Low part C: when i_burst[1] is 1 (i_burst = 10 or 11), C = (L AND NOT M) OR (A AND M), bit by bit; when i_burst[1] is 0 (i_burst = 00 or 01), C = A.\no_next_addr[31:12] is equal to i_last_addr[31:12] (never changed, even when the low part wraps past FFF), and o_next_addr[11:0] is C. In the examples that follow, i_last_addr and the output are written in hex, i_size and i_burst in binary, and i_len in decimal. With i_last_addr = 00001000, i_size = 010, i_burst = 01 and i_len = 0 the output is 00001004; with i_last_addr = 0000100C, i_size = 010, i_burst = 10 and i_len = 3 it is 00001000; with i_last_addr = 12345FFF, i_size = 000, i_burst = 01 and i_len = 0 it is 12345000; whenever i_burst = 00 the output equals i_last_addr.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "package v4/v5: vector_rule/v1 directed vectors then 512 seeded random vectors, or every input when 2^input_bits <= 512",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "the steps written with wires and a case on i_size[1:0]",
+   "code": "module TopModule(input [31:0] i_last_addr, input [2:0] i_size, input [1:0] i_burst, input [7:0] i_len, output [31:0] o_next_addr);\n  wire [11:0] L = i_last_addr[11:0];\n  wire [11:0] inc = i_size[1] ? 12'd4 : (i_size[0] ? 12'd2 : 12'd1);\n  wire [11:0] M = 12'd1 | ({8'd0, i_len[3:0]} << i_size[1:0]);\n  wire [11:0] U = L + inc;\n  reg [11:0] A;\n  always @(*) begin\n    if (i_burst == 2'b00) A = L;\n    else begin\n      A = U;\n      case (i_size[1:0])\n        2'b01: A[0] = 1'b0;\n        2'b10: A[1:0] = 2'b00;\n        2'b11: A[2:0] = 3'b000;\n        default: A = U;\n      endcase\n    end\n  end\n  wire [11:0] C = i_burst[1] ? ((L & ~M) | (A & M)) : A;\n  assign o_next_addr = {i_last_addr[31:12], C};\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "unclipped_increment",
+   "description": "inc = 1 << i_size (ignores the 4-byte limit)",
+   "code": "module TopModule(input [31:0] i_last_addr, input [2:0] i_size, input [1:0] i_burst, input [7:0] i_len, output [31:0] o_next_addr);\n  wire [11:0] L = i_last_addr[11:0];\n  wire [11:0] inc = 12'd1 << i_size;\n  wire [11:0] M = 12'd1 | ({8'd0, i_len[3:0]} << i_size[1:0]);\n  wire [11:0] U = L + inc;\n  reg [11:0] A;\n  always @(*) begin\n    if (i_burst == 2'b00) A = L;\n    else begin\n      A = U;\n      case (i_size[1:0])\n        2'b01: A[0] = 1'b0;\n        2'b10: A[1:0] = 2'b00;\n        2'b11: A[2:0] = 3'b000;\n        default: A = U;\n      endcase\n    end\n  end\n  wire [11:0] C = i_burst[1] ? ((L & ~M) | (A & M)) : A;\n  assign o_next_addr = {i_last_addr[31:12], C};\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 0.340034,
+    "basis": "176800 inputs: 100,000 seeded random plus targeted cases (estimate), Python models",
+    "v5_vectors_distinguishing": 219
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "reserved_burst_not_wrapped",
+   "description": "wraps only when i_burst is exactly 10",
+   "code": "module TopModule(input [31:0] i_last_addr, input [2:0] i_size, input [1:0] i_burst, input [7:0] i_len, output [31:0] o_next_addr);\n  wire [11:0] L = i_last_addr[11:0];\n  wire [11:0] inc = i_size[1] ? 12'd4 : (i_size[0] ? 12'd2 : 12'd1);\n  wire [11:0] M = 12'd1 | ({8'd0, i_len[3:0]} << i_size[1:0]);\n  wire [11:0] U = L + inc;\n  reg [11:0] A;\n  always @(*) begin\n    if (i_burst == 2'b00) A = L;\n    else begin\n      A = U;\n      case (i_size[1:0])\n        2'b01: A[0] = 1'b0;\n        2'b10: A[1:0] = 2'b00;\n        2'b11: A[2:0] = 3'b000;\n        default: A = U;\n      endcase\n    end\n  end\n  wire [11:0] C = (i_burst == 2'b10) ? ((L & ~M) | (A & M)) : A;\n  assign o_next_addr = {i_last_addr[31:12], C};\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 0.148716,
+    "basis": "176800 inputs: 100,000 seeded random plus targeted cases (estimate), Python models",
+    "v5_vectors_distinguishing": 143
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "fixed_burst_steps",
+   "description": "a fixed burst (00) still steps",
+   "code": "module TopModule(input [31:0] i_last_addr, input [2:0] i_size, input [1:0] i_burst, input [7:0] i_len, output [31:0] o_next_addr);\n  wire [11:0] L = i_last_addr[11:0];\n  wire [11:0] inc = i_size[1] ? 12'd4 : (i_size[0] ? 12'd2 : 12'd1);\n  wire [11:0] M = 12'd1 | ({8'd0, i_len[3:0]} << i_size[1:0]);\n  wire [11:0] U = L + inc;\n  reg [11:0] A;\n  always @(*) begin\n    begin\n      A = U;\n      case (i_size[1:0])\n        2'b01: A[0] = 1'b0;\n        2'b10: A[1:0] = 2'b00;\n        2'b11: A[2:0] = 3'b000;\n        default: A = U;\n      endcase\n    end\n  end\n  wire [11:0] C = i_burst[1] ? ((L & ~M) | (A & M)) : A;\n  assign o_next_addr = {i_last_addr[31:12], C};\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 0.242115,
+    "basis": "176800 inputs: 100,000 seeded random plus targeted cases (estimate), Python models",
+    "v5_vectors_distinguishing": 245
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "behaviour specified for binary (0/1) inputs only",
+  "scope_check": [
+   "12-bit modulo arithmetic stated once for all steps",
+   "inc: three cases with full conditions, priority order explicit",
+   "inputs with no effect named (i_size[2], i_len[7:4])",
+   "A: both i_burst cases (00 / not 00) and all four i_size[1:0] cases",
+   "C: both values of i_burst[1], with the burst codes spelled out",
+   "upper 20 bits stated never to change, including on wrap past FFF"
+  ]
+ },
+ "validation_note": "Candidates and their predicted exposure were fixed before any tool run (D-105). Bugs are injected for validation only; collection starts from the description."
+}

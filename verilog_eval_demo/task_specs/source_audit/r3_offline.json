@@ -1,0 +1,586 @@
+{
+ "audit": "source-audit-r3",
+ "declared": "2026-10-23, before any tool check (D-105); 10 candidates fixed below. Aim: NEW projects for collection b3 (cvw and opentitan are at the 4-task cap). Rules unchanged from r1/r2; the licence detector now also recognises BSD per-file text ('Redistribution and use in source and binary forms'), which r1/r2 never contained. Screening: structure scan of shallow clones (projf-explore, NyuziProcessor, verilog-axis, caliptra-rtl, Cores-VeeR-EL2, cv32e40x, secworks/*, wb2axip, verilog-ethernet); candidates picked by hand. ZIP-ISCACHE was screened in r1 (parameter_configured) and is not re-declared here.",
+ "rows": [
+  {
+   "defaults": {},
+   "family": "table",
+   "file": "external_sources/source_audit/NyuziProcessor/ed5c1a50b77a/hardware/core/reciprocal_rom.sv",
+   "function": "6-bit reciprocal estimate table",
+   "id": "NYUZI-RECIP",
+   "includes": [],
+   "input_bits": 6,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License"
+   ],
+   "logic_lines": 74,
+   "modules_in_file": [
+    "reciprocal_rom"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.27,
+      "Prob112_always_case2_ref.sv"
+     ],
+     [
+      0.255,
+      "Prob116_m2014_q3_ref.sv"
+     ],
+     [
+      0.255,
+      "Prob113_2012_q1g_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "ab9e655477b62150bc330913f6f7a8b48e4070b66aed1cc9042a3e4d17f37929",
+   "project": "github:NyuziProcessor",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "ab9e655477b62150bc330913f6f7a8b48e4070b66aed1cc9042a3e4d17f37929",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "reciprocal_rom"
+  },
+  {
+   "defaults": {},
+   "family": "table",
+   "file": "external_sources/source_audit/secworks-sha256/837c5cc396f0/src/rtl/sha256_k_constants.v",
+   "function": "SHA-256 round constant table (64 x 32 bits)",
+   "id": "SECWORKS-SHA256K",
+   "includes": [],
+   "input_bits": 6,
+   "keyword_hits": [],
+   "license": "BSD-2-Clause",
+   "license_header": [
+    "Redistribution and use in source and binary forms"
+   ],
+   "logic_lines": 76,
+   "modules_in_file": [
+    "sha256_k_constants"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.27,
+      "Prob112_always_case2_ref.sv"
+     ],
+     [
+      0.241,
+      "Prob116_m2014_q3_ref.sv"
+     ],
+     [
+      0.241,
+      "Prob113_2012_q1g_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "78a9600a6968eb0dc04a3a9fdc6329d3b503044b5a2561263b1cdab18f657007",
+   "project": "github:secworks",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "78a9600a6968eb0dc04a3a9fdc6329d3b503044b5a2561263b1cdab18f657007",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "sha256_k_constants"
+  },
+  {
+   "defaults": {
+    "AW": 32,
+    "DW": 32
+   },
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/caliptra-rtl/aef800ccfe09/src/axi/rtl/axi_addr.v",
+   "function": "AXI burst next-address computation (fixed, incrementing, wrapping)",
+   "id": "CAL-AXIADDR",
+   "includes": [],
+   "input_bits": 45,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License",
+    "licensed under"
+   ],
+   "logic_lines": 92,
+   "modules_in_file": [
+    "axi_addr"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.21,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.168,
+      "Prob097_mux9to1v_ref.sv"
+     ],
+     [
+      0.158,
+      "Prob155_lemmings4_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "160c1b3048c9bb9ccff7e23c4bdaf8fc733f7ee402739920e8748b988f19661f",
+   "project": "github:caliptra-rtl",
+   "reasons": [],
+   "reference_language_violations": [
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "160c1b3048c9bb9ccff7e23c4bdaf8fc733f7ee402739920e8748b988f19661f",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "axi_addr"
+  },
+  {
+   "defaults": {
+    "RADIX": 8
+   },
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/caliptra-rtl/aef800ccfe09/src/ecc/rtl/ecc_adder.sv",
+   "function": "8-bit adder with carry in and out",
+   "id": "CAL-ECCADD8",
+   "includes": [],
+   "input_bits": 17,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0"
+   ],
+   "logic_lines": 17,
+   "modules_in_file": [
+    "ecc_adder"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.466,
+      "Prob033_ece241_2014_q1c_ref.sv"
+     ],
+     [
+      0.448,
+      "Prob020_mt2015_eq2_ref.sv"
+     ],
+     [
+      0.406,
+      "Prob016_m2014_q4j_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "6993fa19662fbf06f951d3799c11c7c846b1901d12dc10bb136253996678a87b",
+   "project": "github:caliptra-rtl",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "6993fa19662fbf06f951d3799c11c7c846b1901d12dc10bb136253996678a87b",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "ecc_adder"
+  },
+  {
+   "defaults": {
+    "RADIX": 32
+   },
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/caliptra-rtl/aef800ccfe09/src/ecc/rtl/ecc_mult_dsp.sv",
+   "function": "32x32 unsigned multiply",
+   "id": "CAL-ECCMUL",
+   "includes": [],
+   "input_bits": 64,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0"
+   ],
+   "logic_lines": 12,
+   "modules_in_file": [
+    "ecc_mult_dsp"
+   ],
+   "notes": [
+    "checker_cost_risk_multiplier_equivalence"
+   ],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.532,
+      "Prob016_m2014_q4j_ref.sv"
+     ],
+     [
+      0.505,
+      "Prob017_mux2to1v_ref.sv"
+     ],
+     [
+      0.5,
+      "Prob062_bugs_mux2_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "a3ba8bddf137f445ac0587197877f87daf326c2d5e8dc4421659996bdb824911",
+   "project": "github:caliptra-rtl",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "a3ba8bddf137f445ac0587197877f87daf326c2d5e8dc4421659996bdb824911",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "ecc_mult_dsp"
+  },
+  {
+   "defaults": {},
+   "family": "table",
+   "file": "external_sources/source_audit/caliptra-rtl/aef800ccfe09/src/sha256/rtl/sha256_k_constants.v",
+   "function": "SHA-256 round constant table (64 x 32 bits)",
+   "id": "CAL-SHA256K",
+   "includes": [],
+   "input_bits": 6,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Redistribution and use in source and binary forms"
+   ],
+   "logic_lines": 76,
+   "modules_in_file": [
+    "sha256_k_constants"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.271,
+      "Prob112_always_case2_ref.sv"
+     ],
+     [
+      0.242,
+      "Prob116_m2014_q3_ref.sv"
+     ],
+     [
+      0.242,
+      "Prob113_2012_q1g_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "6a7f72df8b2771419431274e0edbecf7c1fb946a613c71407c63f4ddfdc7e254",
+   "project": "github:caliptra-rtl",
+   "reasons": [
+    "duplicate function of an r1 task"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "6a7f72df8b2771419431274e0edbecf7c1fb946a613c71407c63f4ddfdc7e254",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "sha256_k_constants"
+  },
+  {
+   "defaults": {},
+   "family": "table",
+   "file": "external_sources/source_audit/secworks-sha512/e4cdf33418a3/src/rtl/sha512_k_constants.v",
+   "function": "SHA-512 round constant table (80 x 64 bits)",
+   "id": "SECWORKS-SHA512K",
+   "includes": [],
+   "input_bits": 7,
+   "keyword_hits": [],
+   "license": "BSD-2-Clause",
+   "license_header": [
+    "Redistribution and use in source and binary forms"
+   ],
+   "logic_lines": 94,
+   "modules_in_file": [
+    "sha512_k_constants"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.232,
+      "Prob112_always_case2_ref.sv"
+     ],
+     [
+      0.184,
+      "Prob125_kmap3_ref.sv"
+     ],
+     [
+      0.182,
+      "Prob135_m2014_q6b_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "b87e10a1065135f931884a68ae30acf9f78b38e4f050cbbd1ad0b056048923d1",
+   "project": "github:secworks",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "b87e10a1065135f931884a68ae30acf9f78b38e4f050cbbd1ad0b056048923d1",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "sha512_k_constants"
+  },
+  {
+   "defaults": {},
+   "family": "table",
+   "file": "external_sources/source_audit/secworks-aes/80dc4718e1dc/src/rtl/aes_sbox.v",
+   "function": "four parallel AES S-box lookups",
+   "id": "SECWORKS-AESSBOX",
+   "includes": [],
+   "input_bits": 32,
+   "keyword_hits": [],
+   "license": "BSD-2-Clause",
+   "license_header": [
+    "Redistribution and use in source and binary forms"
+   ],
+   "logic_lines": 266,
+   "modules_in_file": [
+    "aes_sbox"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.059,
+      "Prob143_fsm_onehot_ref.sv"
+     ],
+     [
+      0.053,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.048,
+      "Prob079_fsm3onehot_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "60e7939de3a539176a8514c2e4a477f603173e6ae40512517ed6dfaaa7483fd9",
+   "project": "github:secworks",
+   "reasons": [
+    "R6 size: 266 logic lines outside 10-150"
+   ],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "60e7939de3a539176a8514c2e4a477f603173e6ae40512517ed6dfaaa7483fd9",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "aes_sbox"
+  },
+  {
+   "defaults": {},
+   "family": "checksum",
+   "file": "external_sources/source_audit/verilog-ethernet/77320a9471d1/rtl/lfsr.v",
+   "function": "parallel LFSR / CRC step",
+   "id": "VE-LFSR",
+   "includes": [],
+   "input_bits": null,
+   "keyword_hits": [],
+   "license": "MIT",
+   "license_header": [
+    "Permission is hereby granted"
+   ],
+   "logic_lines": 194,
+   "modules_in_file": [
+    "lfsr"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.145,
+      "Prob144_conwaylife_ref.sv"
+     ],
+     [
+      0.135,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.12,
+      "Prob156_review2015_fancytimer_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "5502c8203b0dfc7246c1a2de93e60c199ded3c1d7840b106350d714f72a9a079",
+   "project": "github:verilog-ethernet",
+   "reasons": [
+    "R6 size: 194 logic lines outside 10-150"
+   ],
+   "reference_language_violations": [
+    "$error",
+    "$finish",
+    "initial"
+   ],
+   "sequential_constructs": false,
+   "sha256": "5502c8203b0dfc7246c1a2de93e60c199ded3c1d7840b106350d714f72a9a079",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "lfsr"
+  },
+  {
+   "defaults": {},
+   "family": "table",
+   "file": "external_sources/source_audit/projf-explore/dd212c2e5e0e/lib/maths/sine_table.sv",
+   "function": "quarter-wave sine lookup",
+   "id": "PROJF-SINE",
+   "includes": [],
+   "input_bits": null,
+   "keyword_hits": [],
+   "license": "MIT",
+   "license_header": [],
+   "logic_lines": 43,
+   "modules_in_file": [
+    "sine_table"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.242,
+      "Prob153_gshare_ref.sv"
+     ],
+     [
+      0.225,
+      "Prob148_2013_q2afsm_ref.sv"
+     ],
+     [
+      0.224,
+      "Prob064_vector3_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "d1e830079b01b5e2ed4c0efab2452a0e925c7987d1ed0688b984fc49aeea3e39",
+   "project": "github:projf-explore",
+   "reasons": [
+    "R3 dependency: needs another module file",
+    "R1 licence: no per-file licence statement"
+   ],
+   "reference_language_violations": [
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "d1e830079b01b5e2ed4c0efab2452a0e925c7987d1ed0688b984fc49aeea3e39",
+   "source": "GitHub",
+   "status": "excluded",
+   "top": "sine_table"
+  }
+ ],
+ "rules": {
+  "keywords": [
+   "hdlbits",
+   "verilog-eval",
+   "verilogeval",
+   "top_module",
+   "topmodule",
+   "homework",
+   "assignment",
+   "ece241",
+   "ece 241",
+   "lab1",
+   "lab2",
+   "lab3"
+  ],
+  "logic_lines": [
+   10,
+   150
+  ],
+  "max_input_bits": 64,
+  "overlap_token_similarity": {
+   "exclude_at_or_above": 0.8,
+   "hand_read_from": 0.6
+  }
+ },
+ "schema": "source_audit_result/v1",
+ "summary": {
+  "by_status": {
+   "eligible_pending_tools": 6,
+   "excluded": 4
+  },
+  "eligible_projects": 3,
+  "eligible_sources": [
+   "GitHub"
+  ],
+  "eligible_tasks": 6,
+  "function_families": {
+   "arithmetic": 3,
+   "table": 3
+  },
+  "ids_by_status": {
+   "eligible_pending_tools": [
+    "NYUZI-RECIP",
+    "SECWORKS-SHA256K",
+    "CAL-AXIADDR",
+    "CAL-ECCADD8",
+    "CAL-ECCMUL",
+    "SECWORKS-SHA512K"
+   ],
+   "excluded": [
+    "CAL-SHA256K",
+    "SECWORKS-AESSBOX",
+    "VE-LFSR",
+    "PROJF-SINE"
+   ]
+  },
+  "per_project": {
+   "github:NyuziProcessor": [
+    "NYUZI-RECIP"
+   ],
+   "github:caliptra-rtl": [
+    "CAL-AXIADDR",
+    "CAL-ECCADD8",
+    "CAL-ECCMUL"
+   ],
+   "github:secworks": [
+    "SECWORKS-SHA256K",
+    "SECWORKS-SHA512K"
+   ]
+  },
+  "projects_over_cap_4": [],
+  "screened": 10,
+  "shortfall": {
+   "projects": 9,
+   "tasks": 34
+  },
+  "targets": {
+   "max_per_project": 4,
+   "projects": 12,
+   "sources": 2,
+   "tasks": 40
+  }
+ }
+}

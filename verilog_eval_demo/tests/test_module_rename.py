@@ -133,6 +133,12 @@ class PackageVersionTest(unittest.TestCase):
         n = 0
         for d in sorted(p for p in PKGS.iterdir() if p.is_dir() and p.name not in ("v1", "v5_collection_b2", "v5_collection_b2_r2")):
             for man in sorted(d.glob("*_package.json")):
+                # Preserved failed B3 build: its SHA wrapper used the wrong source
+                # port. The corrected spec intentionally cannot rebuild these bytes.
+                if d.name == "v5_collection_b3" and man.name == "secworks_sha256_k_package.json":
+                    broken = (d / "secworks_sha256_k_ref.sv").read_text()
+                    self.assertIn(".K_val(K_val)", broken)
+                    continue
                 m = json.loads(man.read_text())
                 spec = SPECS / m["spec"]["file"]
                 if not (REPO / m["provenance"]["local_file"]).is_file():

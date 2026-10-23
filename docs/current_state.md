@@ -694,6 +694,12 @@ contamination risk. Not mitigated.
   settings use b1's exact contract; lock f8394706, bundle a36f2378, runner `nscc/run_collection_b2.pbs`; scripted 6-run test OK.
   C5 (31 code files) goes to main and collection-b2-launch; C6 (59 evidence files) to main only. The NSCC update was rehearsed with
   A1, A2 and b1 intact. Next: commits, push, bundle, transfer, update, unbundle, qsub (each authorised).
+- **collection_b3 Mac-validated; launch setup prepared (D-105, D-106):** four tasks from four projects;
+  corrected packages in `v5_collection_b3_r2`. The SHA-256 wrapper explicitly maps public `K_val` to source `K`.
+  All four real-tool package validations pass. Runner, lock and 24-file input bundle are prepared;
+  same collection policy as b1/b2. No B3 live model call or NSCC submission yet.
+  See `docs/collection_b3.md` for launch procedure and `docs/b3_port_mapping_fix.md` for the fix.
+
 
 ## Exact recommended next step
 

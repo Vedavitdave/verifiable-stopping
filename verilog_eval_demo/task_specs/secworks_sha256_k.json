@@ -1,0 +1,108 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "secworks_sha256_k",
+ "provenance": {
+  "source": "GitHub",
+  "project": "secworks",
+  "project_url": "https://github.com/secworks/sha256",
+  "commit": "837c5cc396f001d18f2c765721c585716eb439ae",
+  "audit_id": "SECWORKS-SHA256K",
+  "upstream_file": "src/rtl/sha256_k_constants.v",
+  "local_file": "external_sources/source_audit/secworks-sha256/837c5cc396f0/src/rtl/sha256_k_constants.v",
+  "source_sha256": "78a9600a6968eb0dc04a3a9fdc6329d3b503044b5a2561263b1cdab18f657007",
+  "license": "BSD-2-Clause",
+  "license_evidence": "LICENSE + per-file BSD text",
+  "screening_record": "docs/collection_b3_plan.md; verilog_eval_demo/task_specs/source_audit/r3_offline.json"
+ },
+ "reference": {
+  "top": "sha256_k_constants",
+  "parameters": {},
+  "core_module_name": "pkg_secworks_sha256_k_core",
+  "wrapper_note": "RefModule keeps public port K_val and explicitly connects it to source port K; round maps unchanged. The source is unmodified.",
+  "port_map": {
+   "K_val": "K"
+  }
+ },
+ "interface": [
+  {
+   "name": "round",
+   "direction": "input",
+   "width": 6
+  },
+  {
+   "name": "K_val",
+   "direction": "output",
+   "width": 32
+  }
+ ],
+ "description": "This circuit returns one of the 64 SHA-256 round constants. It is purely combinational: the output depends only on the current input. Reading round as an unsigned number from 0 to 63 (bit 0 is the least significant), K_val is the 32-bit constant given by this table, written as round (decimal) -> K_val (hex). Use exactly these values. 0 -> 428A2F98, 1 -> 71374491, 2 -> B5C0FBCF, 3 -> E9B5DBA5, 4 -> 3956C25B, 5 -> 59F111F1, 6 -> 923F82A4, 7 -> AB1C5ED5, 8 -> D807AA98, 9 -> 12835B01, 10 -> 243185BE, 11 -> 550C7DC3, 12 -> 72BE5D74, 13 -> 80DEB1FE, 14 -> 9BDC06A7, 15 -> C19BF174, 16 -> E49B69C1, 17 -> EFBE4786, 18 -> 0FC19DC6, 19 -> 240CA1CC, 20 -> 2DE92C6F, 21 -> 4A7484AA, 22 -> 5CB0A9DC, 23 -> 76F988DA, 24 -> 983E5152, 25 -> A831C66D, 26 -> B00327C8, 27 -> BF597FC7, 28 -> C6E00BF3, 29 -> D5A79147, 30 -> 06CA6351, 31 -> 14292967, 32 -> 27B70A85, 33 -> 2E1B2138, 34 -> 4D2C6DFC, 35 -> 53380D13, 36 -> 650A7354, 37 -> 766A0ABB, 38 -> 81C2C92E, 39 -> 92722C85, 40 -> A2BFE8A1, 41 -> A81A664B, 42 -> C24B8B70, 43 -> C76C51A3, 44 -> D192E819, 45 -> D6990624, 46 -> F40E3585, 47 -> 106AA070, 48 -> 19A4C116, 49 -> 1E376C08, 50 -> 2748774C, 51 -> 34B0BCB5, 52 -> 391C0CB3, 53 -> 4ED8AA4A, 54 -> 5B9CCA4F, 55 -> 682E6FF3, 56 -> 748F82EE, 57 -> 78A5636F, 58 -> 84C87814, 59 -> 8CC70208, 60 -> 90BEFFFA, 61 -> A4506CEB, 62 -> BEF9A3F7, 63 -> C67178F2.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "package v4/v5: vector_rule/v1 directed vectors then 512 seeded random vectors, or every input when 2^input_bits <= 512",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "the table as a case statement",
+   "code": "module TopModule(input [5:0] round, output reg [31:0] K_val);\n  always @(*) begin\n    case (round)\n      6'h0: K_val = 32'h428A2F98;\n      6'h1: K_val = 32'h71374491;\n      6'h2: K_val = 32'hB5C0FBCF;\n      6'h3: K_val = 32'hE9B5DBA5;\n      6'h4: K_val = 32'h3956C25B;\n      6'h5: K_val = 32'h59F111F1;\n      6'h6: K_val = 32'h923F82A4;\n      6'h7: K_val = 32'hAB1C5ED5;\n      6'h8: K_val = 32'hD807AA98;\n      6'h9: K_val = 32'h12835B01;\n      6'hA: K_val = 32'h243185BE;\n      6'hB: K_val = 32'h550C7DC3;\n      6'hC: K_val = 32'h72BE5D74;\n      6'hD: K_val = 32'h80DEB1FE;\n      6'hE: K_val = 32'h9BDC06A7;\n      6'hF: K_val = 32'hC19BF174;\n      6'h10: K_val = 32'hE49B69C1;\n      6'h11: K_val = 32'hEFBE4786;\n      6'h12: K_val = 32'hFC19DC6;\n      6'h13: K_val = 32'h240CA1CC;\n      6'h14: K_val = 32'h2DE92C6F;\n      6'h15: K_val = 32'h4A7484AA;\n      6'h16: K_val = 32'h5CB0A9DC;\n      6'h17: K_val = 32'h76F988DA;\n      6'h18: K_val = 32'h983E5152;\n      6'h19: K_val = 32'hA831C66D;\n      6'h1A: K_val = 32'hB00327C8;\n      6'h1B: K_val = 32'hBF597FC7;\n      6'h1C: K_val = 32'hC6E00BF3;\n      6'h1D: K_val = 32'hD5A79147;\n      6'h1E: K_val = 32'h6CA6351;\n      6'h1F: K_val = 32'h14292967;\n      6'h20: K_val = 32'h27B70A85;\n      6'h21: K_val = 32'h2E1B2138;\n      6'h22: K_val = 32'h4D2C6DFC;\n      6'h23: K_val = 32'h53380D13;\n      6'h24: K_val = 32'h650A7354;\n      6'h25: K_val = 32'h766A0ABB;\n      6'h26: K_val = 32'h81C2C92E;\n      6'h27: K_val = 32'h92722C85;\n      6'h28: K_val = 32'hA2BFE8A1;\n      6'h29: K_val = 32'hA81A664B;\n      6'h2A: K_val = 32'hC24B8B70;\n      6'h2B: K_val = 32'hC76C51A3;\n      6'h2C: K_val = 32'hD192E819;\n      6'h2D: K_val = 32'hD6990624;\n      6'h2E: K_val = 32'hF40E3585;\n      6'h2F: K_val = 32'h106AA070;\n      6'h30: K_val = 32'h19A4C116;\n      6'h31: K_val = 32'h1E376C08;\n      6'h32: K_val = 32'h2748774C;\n      6'h33: K_val = 32'h34B0BCB5;\n      6'h34: K_val = 32'h391C0CB3;\n      6'h35: K_val = 32'h4ED8AA4A;\n      6'h36: K_val = 32'h5B9CCA4F;\n      6'h37: K_val = 32'h682E6FF3;\n      6'h38: K_val = 32'h748F82EE;\n      6'h39: K_val = 32'h78A5636F;\n      6'h3A: K_val = 32'h84C87814;\n      6'h3B: K_val = 32'h8CC70208;\n      6'h3C: K_val = 32'h90BEFFFA;\n      6'h3D: K_val = 32'hA4506CEB;\n      6'h3E: K_val = 32'hBEF9A3F7;\n      6'h3F: K_val = 32'hC67178F2;\n      default: K_val = 32'h0;\n    endcase\n  end\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "one_bit_flipped",
+   "description": "bit 13 of constant 17 flipped",
+   "code": "module TopModule(input [5:0] round, output reg [31:0] K_val);\n  always @(*) begin\n    case (round)\n      6'h0: K_val = 32'h428A2F98;\n      6'h1: K_val = 32'h71374491;\n      6'h2: K_val = 32'hB5C0FBCF;\n      6'h3: K_val = 32'hE9B5DBA5;\n      6'h4: K_val = 32'h3956C25B;\n      6'h5: K_val = 32'h59F111F1;\n      6'h6: K_val = 32'h923F82A4;\n      6'h7: K_val = 32'hAB1C5ED5;\n      6'h8: K_val = 32'hD807AA98;\n      6'h9: K_val = 32'h12835B01;\n      6'hA: K_val = 32'h243185BE;\n      6'hB: K_val = 32'h550C7DC3;\n      6'hC: K_val = 32'h72BE5D74;\n      6'hD: K_val = 32'h80DEB1FE;\n      6'hE: K_val = 32'h9BDC06A7;\n      6'hF: K_val = 32'hC19BF174;\n      6'h10: K_val = 32'hE49B69C1;\n      6'h11: K_val = 32'hEFBE6786;\n      6'h12: K_val = 32'hFC19DC6;\n      6'h13: K_val = 32'h240CA1CC;\n      6'h14: K_val = 32'h2DE92C6F;\n      6'h15: K_val = 32'h4A7484AA;\n      6'h16: K_val = 32'h5CB0A9DC;\n      6'h17: K_val = 32'h76F988DA;\n      6'h18: K_val = 32'h983E5152;\n      6'h19: K_val = 32'hA831C66D;\n      6'h1A: K_val = 32'hB00327C8;\n      6'h1B: K_val = 32'hBF597FC7;\n      6'h1C: K_val = 32'hC6E00BF3;\n      6'h1D: K_val = 32'hD5A79147;\n      6'h1E: K_val = 32'h6CA6351;\n      6'h1F: K_val = 32'h14292967;\n      6'h20: K_val = 32'h27B70A85;\n      6'h21: K_val = 32'h2E1B2138;\n      6'h22: K_val = 32'h4D2C6DFC;\n      6'h23: K_val = 32'h53380D13;\n      6'h24: K_val = 32'h650A7354;\n      6'h25: K_val = 32'h766A0ABB;\n      6'h26: K_val = 32'h81C2C92E;\n      6'h27: K_val = 32'h92722C85;\n      6'h28: K_val = 32'hA2BFE8A1;\n      6'h29: K_val = 32'hA81A664B;\n      6'h2A: K_val = 32'hC24B8B70;\n      6'h2B: K_val = 32'hC76C51A3;\n      6'h2C: K_val = 32'hD192E819;\n      6'h2D: K_val = 32'hD6990624;\n      6'h2E: K_val = 32'hF40E3585;\n      6'h2F: K_val = 32'h106AA070;\n      6'h30: K_val = 32'h19A4C116;\n      6'h31: K_val = 32'h1E376C08;\n      6'h32: K_val = 32'h2748774C;\n      6'h33: K_val = 32'h34B0BCB5;\n      6'h34: K_val = 32'h391C0CB3;\n      6'h35: K_val = 32'h4ED8AA4A;\n      6'h36: K_val = 32'h5B9CCA4F;\n      6'h37: K_val = 32'h682E6FF3;\n      6'h38: K_val = 32'h748F82EE;\n      6'h39: K_val = 32'h78A5636F;\n      6'h3A: K_val = 32'h84C87814;\n      6'h3B: K_val = 32'h8CC70208;\n      6'h3C: K_val = 32'h90BEFFFA;\n      6'h3D: K_val = 32'hA4506CEB;\n      6'h3E: K_val = 32'hBEF9A3F7;\n      6'h3F: K_val = 32'hC67178F2;\n      default: K_val = 32'h0;\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 0.015625,
+    "basis": "every input, Python models",
+    "v5_vectors_distinguishing": 1
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "two_entries_swapped",
+   "description": "constants 40 and 41 swapped",
+   "code": "module TopModule(input [5:0] round, output reg [31:0] K_val);\n  always @(*) begin\n    case (round)\n      6'h0: K_val = 32'h428A2F98;\n      6'h1: K_val = 32'h71374491;\n      6'h2: K_val = 32'hB5C0FBCF;\n      6'h3: K_val = 32'hE9B5DBA5;\n      6'h4: K_val = 32'h3956C25B;\n      6'h5: K_val = 32'h59F111F1;\n      6'h6: K_val = 32'h923F82A4;\n      6'h7: K_val = 32'hAB1C5ED5;\n      6'h8: K_val = 32'hD807AA98;\n      6'h9: K_val = 32'h12835B01;\n      6'hA: K_val = 32'h243185BE;\n      6'hB: K_val = 32'h550C7DC3;\n      6'hC: K_val = 32'h72BE5D74;\n      6'hD: K_val = 32'h80DEB1FE;\n      6'hE: K_val = 32'h9BDC06A7;\n      6'hF: K_val = 32'hC19BF174;\n      6'h10: K_val = 32'hE49B69C1;\n      6'h11: K_val = 32'hEFBE4786;\n      6'h12: K_val = 32'hFC19DC6;\n      6'h13: K_val = 32'h240CA1CC;\n      6'h14: K_val = 32'h2DE92C6F;\n      6'h15: K_val = 32'h4A7484AA;\n      6'h16: K_val = 32'h5CB0A9DC;\n      6'h17: K_val = 32'h76F988DA;\n      6'h18: K_val = 32'h983E5152;\n      6'h19: K_val = 32'hA831C66D;\n      6'h1A: K_val = 32'hB00327C8;\n      6'h1B: K_val = 32'hBF597FC7;\n      6'h1C: K_val = 32'hC6E00BF3;\n      6'h1D: K_val = 32'hD5A79147;\n      6'h1E: K_val = 32'h6CA6351;\n      6'h1F: K_val = 32'h14292967;\n      6'h20: K_val = 32'h27B70A85;\n      6'h21: K_val = 32'h2E1B2138;\n      6'h22: K_val = 32'h4D2C6DFC;\n      6'h23: K_val = 32'h53380D13;\n      6'h24: K_val = 32'h650A7354;\n      6'h25: K_val = 32'h766A0ABB;\n      6'h26: K_val = 32'h81C2C92E;\n      6'h27: K_val = 32'h92722C85;\n      6'h28: K_val = 32'hA81A664B;\n      6'h29: K_val = 32'hA2BFE8A1;\n      6'h2A: K_val = 32'hC24B8B70;\n      6'h2B: K_val = 32'hC76C51A3;\n      6'h2C: K_val = 32'hD192E819;\n      6'h2D: K_val = 32'hD6990624;\n      6'h2E: K_val = 32'hF40E3585;\n      6'h2F: K_val = 32'h106AA070;\n      6'h30: K_val = 32'h19A4C116;\n      6'h31: K_val = 32'h1E376C08;\n      6'h32: K_val = 32'h2748774C;\n      6'h33: K_val = 32'h34B0BCB5;\n      6'h34: K_val = 32'h391C0CB3;\n      6'h35: K_val = 32'h4ED8AA4A;\n      6'h36: K_val = 32'h5B9CCA4F;\n      6'h37: K_val = 32'h682E6FF3;\n      6'h38: K_val = 32'h748F82EE;\n      6'h39: K_val = 32'h78A5636F;\n      6'h3A: K_val = 32'h84C87814;\n      6'h3B: K_val = 32'h8CC70208;\n      6'h3C: K_val = 32'h90BEFFFA;\n      6'h3D: K_val = 32'hA4506CEB;\n      6'h3E: K_val = 32'hBEF9A3F7;\n      6'h3F: K_val = 32'hC67178F2;\n      default: K_val = 32'h0;\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 0.03125,
+    "basis": "every input, Python models",
+    "v5_vectors_distinguishing": 2
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "index_off_by_one",
+   "description": "round i returns constant i+1",
+   "code": "module TopModule(input [5:0] round, output reg [31:0] K_val);\n  always @(*) begin\n    case (round)\n      6'h0: K_val = 32'h71374491;\n      6'h1: K_val = 32'hB5C0FBCF;\n      6'h2: K_val = 32'hE9B5DBA5;\n      6'h3: K_val = 32'h3956C25B;\n      6'h4: K_val = 32'h59F111F1;\n      6'h5: K_val = 32'h923F82A4;\n      6'h6: K_val = 32'hAB1C5ED5;\n      6'h7: K_val = 32'hD807AA98;\n      6'h8: K_val = 32'h12835B01;\n      6'h9: K_val = 32'h243185BE;\n      6'hA: K_val = 32'h550C7DC3;\n      6'hB: K_val = 32'h72BE5D74;\n      6'hC: K_val = 32'h80DEB1FE;\n      6'hD: K_val = 32'h9BDC06A7;\n      6'hE: K_val = 32'hC19BF174;\n      6'hF: K_val = 32'hE49B69C1;\n      6'h10: K_val = 32'hEFBE4786;\n      6'h11: K_val = 32'hFC19DC6;\n      6'h12: K_val = 32'h240CA1CC;\n      6'h13: K_val = 32'h2DE92C6F;\n      6'h14: K_val = 32'h4A7484AA;\n      6'h15: K_val = 32'h5CB0A9DC;\n      6'h16: K_val = 32'h76F988DA;\n      6'h17: K_val = 32'h983E5152;\n      6'h18: K_val = 32'hA831C66D;\n      6'h19: K_val = 32'hB00327C8;\n      6'h1A: K_val = 32'hBF597FC7;\n      6'h1B: K_val = 32'hC6E00BF3;\n      6'h1C: K_val = 32'hD5A79147;\n      6'h1D: K_val = 32'h6CA6351;\n      6'h1E: K_val = 32'h14292967;\n      6'h1F: K_val = 32'h27B70A85;\n      6'h20: K_val = 32'h2E1B2138;\n      6'h21: K_val = 32'h4D2C6DFC;\n      6'h22: K_val = 32'h53380D13;\n      6'h23: K_val = 32'h650A7354;\n      6'h24: K_val = 32'h766A0ABB;\n      6'h25: K_val = 32'h81C2C92E;\n      6'h26: K_val = 32'h92722C85;\n      6'h27: K_val = 32'hA2BFE8A1;\n      6'h28: K_val = 32'hA81A664B;\n      6'h29: K_val = 32'hC24B8B70;\n      6'h2A: K_val = 32'hC76C51A3;\n      6'h2B: K_val = 32'hD192E819;\n      6'h2C: K_val = 32'hD6990624;\n      6'h2D: K_val = 32'hF40E3585;\n      6'h2E: K_val = 32'h106AA070;\n      6'h2F: K_val = 32'h19A4C116;\n      6'h30: K_val = 32'h1E376C08;\n      6'h31: K_val = 32'h2748774C;\n      6'h32: K_val = 32'h34B0BCB5;\n      6'h33: K_val = 32'h391C0CB3;\n      6'h34: K_val = 32'h4ED8AA4A;\n      6'h35: K_val = 32'h5B9CCA4F;\n      6'h36: K_val = 32'h682E6FF3;\n      6'h37: K_val = 32'h748F82EE;\n      6'h38: K_val = 32'h78A5636F;\n      6'h39: K_val = 32'h84C87814;\n      6'h3A: K_val = 32'h8CC70208;\n      6'h3B: K_val = 32'h90BEFFFA;\n      6'h3C: K_val = 32'hA4506CEB;\n      6'h3D: K_val = 32'hBEF9A3F7;\n      6'h3E: K_val = 32'hC67178F2;\n      6'h3F: K_val = 32'h428A2F98;\n      default: K_val = 32'h0;\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 1.0,
+    "basis": "every input, Python models",
+    "v5_vectors_distinguishing": 64
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "behaviour specified for binary (0/1) inputs only",
+  "scope_check": [
+   "a complete 64-entry table; index base (decimal) and value base (hex) stated"
+  ]
+ },
+ "validation_note": "Candidates and their predicted exposure were fixed before any tool run (D-105). Bugs are injected for validation only; collection starts from the description."
+}
