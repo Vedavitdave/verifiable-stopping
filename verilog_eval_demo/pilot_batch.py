@@ -134,6 +134,16 @@ BATCHES = {
                "multiply, comparison) from 3 projects and 2 sources, one run each (seed 0), same contract as "
                "collection_b1 so the two pool. Exploratory; not yet a GBT dataset (docs/first_collection_plan.md "
                "readiness criteria) and not an evaluation result.")),
+    "collection_b3": BatchConfig(
+        "collection_b3", "v5", "formal_gate/v4", "rtl_language/v1",
+        "baseline-v1-ladder/give-up-off/formal-gate-v4+rtl_language-v1",
+        "nscc/run_collection_b3.pbs", "collection-b3-r",
+        tasks=("nyuzi_reciprocal_rom", "secworks_sha256_k", "zipcpu_iscachable", "caliptra_axi_addr"),
+        seeds=(0,), package_dir=ROOT / "external_sources" / "task_packages" / "v5_collection_b3_r2",
+        checker="formal_equivalence/v3",
+        scope=("Third collection batch: four new external combinational tasks from four projects, "
+               "one run each (seed 0), under the same contract and repair policy as b1 and b2. "
+               "Adds histories for exploratory GBT fitting; not an evaluation result.")),
 }
 CFG = BATCHES["pilot_batch_a"]
 

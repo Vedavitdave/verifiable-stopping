@@ -458,6 +458,78 @@
         "collection_b2"
       ],
       "status_note": "AI technical self-review at the user's request; NOT independent human certification; an independent (human or other-model) review is still recommended before results are reported"
+    },
+    {
+      "task_id": "nyuzi_reciprocal_rom",
+      "package_version": "v5",
+      "prompt_sha256": "8d0e5c61766db644c0ec89e00338b16b836cdbe2d0157be1606c96d884b1b01a",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-23",
+      "scope": "v5 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference, worked examples, and the scope of every conditional rule (D-102)",
+      "method": "(1) read the description against the reference RTL; (2) a Python model written from the description text only was compared with a Python emulation of the reference RTL on every input and all 64 v5 vectors: 0 disagreements; (3) the 64-entry table in the text was parsed back and compared with the table parsed from the pinned source: identical; the source's default branch is unreachable (all 64 inputs listed); (4) scope check recorded in the spec's description_audit.scope_check. Real-tool package validation (P1 proved equivalent, wrong candidates confirmed counterexamples) is PENDING on the Mac",
+      "finding": "behaviour fully specified for binary inputs; agrees with the reference emulation; no conditional rule found whose scope depends on paragraph position",
+      "limitations": "NOT independent: the same AI wrote these descriptions and the reference emulations; the emulation is cross-checked against the real reference only through formal package validation. NOT human certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b3"
+      ],
+      "status_note": "AI technical self-review at the user's request; NOT independent human certification; an independent (human or other-model) review is still recommended before results are reported"
+    },
+    {
+      "task_id": "secworks_sha256_k",
+      "package_version": "v5",
+      "prompt_sha256": "84d483bfcbadd2e9e5a9311e793adad2890e3eeec40e471f3905a50ad0434f33",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-23",
+      "scope": "v5 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference, worked examples, and the scope of every conditional rule (D-102)",
+      "method": "(1) read the description against the reference RTL; (2) a Python model written from the description text only was compared with a Python emulation of the reference RTL on every input and all 64 v5 vectors: 0 disagreements; (3) the 64 constants in the text were parsed back and compared with the constants parsed from the pinned source: identical; the source has no default and lists all 64 inputs; (4) scope check recorded in the spec's description_audit.scope_check. Real-tool package validation (P1 proved equivalent, wrong candidates confirmed counterexamples) is PENDING on the Mac",
+      "finding": "behaviour fully specified for binary inputs; agrees with the reference emulation; no conditional rule found whose scope depends on paragraph position",
+      "limitations": "NOT independent: the same AI wrote these descriptions and the reference emulations; the emulation is cross-checked against the real reference only through formal package validation. NOT human certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b3"
+      ],
+      "status_note": "AI technical self-review at the user's request; NOT independent human certification; an independent (human or other-model) review is still recommended before results are reported"
+    },
+    {
+      "task_id": "zipcpu_iscachable",
+      "package_version": "v5",
+      "prompt_sha256": "4576eae41e7bf0b8400bf47960a8698fff3e7304d24b1b8b561483b27bb34e0c",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-23",
+      "scope": "v5 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference, worked examples, and the scope of every conditional rule (D-102)",
+      "method": "(1) read the description against the reference RTL; (2) a Python model written from the description text only was compared with a Python emulation of the reference RTL on 100,018 inputs (100,000 seeded random plus targeted range-end and size/burst/length cases) and all 606 v5 vectors: 0 disagreements; (3) the three ranges were derived from the declared (base, mask) pairs and the source's rule (i_addr AND mask) == base with base != 0; the source's if/else-if priority does not matter because the result is an OR; all six worked examples checked against the reference emulation; (4) scope check recorded in the spec's description_audit.scope_check. Real-tool package validation (P1 proved equivalent, wrong candidates confirmed counterexamples) is PENDING on the Mac",
+      "finding": "behaviour fully specified for binary inputs; agrees with the reference emulation; no conditional rule found whose scope depends on paragraph position",
+      "limitations": "NOT independent: the same AI wrote these descriptions and the reference emulations; the emulation is cross-checked against the real reference only through formal package validation. NOT human certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b3"
+      ],
+      "status_note": "AI technical self-review at the user's request; NOT independent human certification; an independent (human or other-model) review is still recommended before results are reported"
+    },
+    {
+      "task_id": "caliptra_axi_addr",
+      "package_version": "v5",
+      "prompt_sha256": "4c990eae81600cd912b02a4a56df6692900126f2b3dd1006ce44d2e9b7607711",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-23",
+      "scope": "v5 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference, worked examples, and the scope of every conditional rule (D-102)",
+      "method": "(1) read the description against the reference RTL; (2) a Python model written from the description text only was compared with a Python emulation of the reference RTL on 176,800 inputs (100,000 seeded random plus targeted range-end and size/burst/length cases) and all 760 v5 vectors: 0 disagreements; (3) every step was checked against the source's expressions for AW=32, DW=32; the three worked examples are computed by the reference emulation; i_size[2] and i_len[7:4] were confirmed to have no effect; the source uses $clog2 only on parameters (DW), which the language contract forbids in candidates but not in the reference; (4) scope check recorded in the spec's description_audit.scope_check. Real-tool package validation (P1 proved equivalent, wrong candidates confirmed counterexamples) is PENDING on the Mac",
+      "finding": "behaviour fully specified for binary inputs; agrees with the reference emulation; no conditional rule found whose scope depends on paragraph position",
+      "limitations": "NOT independent: the same AI wrote these descriptions and the reference emulations; the emulation is cross-checked against the real reference only through formal package validation. NOT human certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b3"
+      ],
+      "status_note": "AI technical self-review at the user's request; NOT independent human certification; an independent (human or other-model) review is still recommended before results are reported"
     }
   ]
 }

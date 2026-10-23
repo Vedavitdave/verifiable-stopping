@@ -1,0 +1,307 @@
+{
+ "checker": "formal_equivalence/v3",
+ "failed": [],
+ "ok": [
+  "NYUZI-RECIP",
+  "SECWORKS-SHA256K",
+  "CAL-AXIADDR",
+  "CAL-ECCADD8",
+  "CAL-ECCMUL",
+  "SECWORKS-SHA512K"
+ ],
+ "rows": [
+  {
+   "id": "NYUZI-RECIP",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$eq",
+     "$logic_not",
+     "$pmux"
+    ],
+    "elapsed_s": 0.083,
+    "error": "",
+    "interface": {
+     "reciprocal_estimate": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 6
+     },
+     "significand": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 6
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "SECWORKS-SHA256K",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$eq",
+     "$logic_not",
+     "$pmux"
+    ],
+    "elapsed_s": 0.101,
+    "error": "",
+    "interface": {
+     "K": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     },
+     "round": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 6
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "CAL-AXIADDR",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$add",
+     "$and",
+     "$eq",
+     "$logic_not",
+     "$mux",
+     "$not",
+     "$or",
+     "$pmux",
+     "$reduce_bool",
+     "$shl"
+    ],
+    "elapsed_s": 0.066,
+    "error": "",
+    "interface": {
+     "i_burst": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 2
+     },
+     "i_last_addr": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     },
+     "i_len": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 8
+     },
+     "i_size": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 3
+     },
+     "o_next_addr": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "CAL-ECCADD8",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$add"
+    ],
+    "elapsed_s": 0.043,
+    "error": "",
+    "interface": {
+     "a_i": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 8
+     },
+     "b_i": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 8
+     },
+     "cin_i": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "cout_o": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "s_o": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 8
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": [
+    {
+     "inputs": [
+      "b",
+      "a",
+      "do_sub"
+     ],
+     "outputs": [
+      "result_is_zero",
+      "out"
+     ],
+     "reason": null,
+     "result": "COUNTEREXAMPLE",
+     "verilogeval": "Prob123_bugs_addsubz_ref.sv"
+    }
+   ]
+  },
+  {
+   "id": "CAL-ECCMUL",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$mul"
+    ],
+    "elapsed_s": 0.122,
+    "error": "",
+    "interface": {
+     "A_i": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     },
+     "B_i": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     },
+     "P_o": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 64
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "SECWORKS-SHA512K",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$eq",
+     "$logic_not",
+     "$pmux"
+    ],
+    "elapsed_s": 0.197,
+    "error": "",
+    "interface": {
+     "K": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 64
+     },
+     "addr": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 7
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  }
+ ],
+ "tool_versions": {
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "yosys": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)"
+ }
+}

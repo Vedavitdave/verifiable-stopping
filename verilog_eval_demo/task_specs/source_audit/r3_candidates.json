@@ -1,0 +1,197 @@
+{
+ "schema": "source_audit/v1",
+ "audit_id": "source-audit-r3",
+ "declared": "2026-10-23, before any tool check (D-105); 10 candidates fixed below. Aim: NEW projects for collection b3 (cvw and opentitan are at the 4-task cap). Rules unchanged from r1/r2; the licence detector now also recognises BSD per-file text ('Redistribution and use in source and binary forms'), which r1/r2 never contained. Screening: structure scan of shallow clones (projf-explore, NyuziProcessor, verilog-axis, caliptra-rtl, Cores-VeeR-EL2, cv32e40x, secworks/*, wb2axip, verilog-ethernet); candidates picked by hand. ZIP-ISCACHE was screened in r1 (parameter_configured) and is not re-declared here.",
+ "repos": {
+  "NyuziProcessor": {
+   "source": "GitHub",
+   "url": "https://github.com/jbush001/NyuziProcessor",
+   "commit": "ed5c1a50b77af80e54800e21bd8b62822c3f496a",
+   "license": "Apache-2.0",
+   "license_evidence": "LICENSE + per-file Apache header"
+  },
+  "secworks-sha256": {
+   "source": "GitHub",
+   "url": "https://github.com/secworks/sha256",
+   "commit": "837c5cc396f001d18f2c765721c585716eb439ae",
+   "license": "BSD-2-Clause",
+   "license_evidence": "LICENSE + per-file BSD text"
+  },
+  "secworks-aes": {
+   "source": "GitHub",
+   "url": "https://github.com/secworks/aes",
+   "commit": "80dc4718e1dcbbdb4b0dd1bdb393d8f7b98981dc",
+   "license": "BSD-2-Clause",
+   "license_evidence": "LICENSE + per-file BSD text"
+  },
+  "secworks-sha512": {
+   "source": "GitHub",
+   "url": "https://github.com/secworks/sha512",
+   "commit": "e4cdf33418a3aa95cee25e1f0b1d8a6ede51c1bd",
+   "license": "BSD-2-Clause",
+   "license_evidence": "LICENSE + per-file BSD text"
+  },
+  "caliptra-rtl": {
+   "source": "GitHub",
+   "url": "https://github.com/chipsalliance/caliptra-rtl",
+   "commit": "aef800ccfe0911168d6eaf4e8f76871026c4783f",
+   "license": "Apache-2.0",
+   "license_evidence": "per-file SPDX / Apache header"
+  },
+  "verilog-ethernet": {
+   "source": "GitHub",
+   "url": "https://github.com/alexforencich/verilog-ethernet",
+   "commit": "77320a9471d19c7dd383914bc049e02d9f4f1ffb",
+   "license": "MIT",
+   "license_evidence": "per-file MIT text"
+  },
+  "projf-explore": {
+   "source": "GitHub",
+   "url": "https://github.com/projf/projf-explore",
+   "commit": "dd212c2e5e0e0d8bdcf93ba077630dbfd49ae708",
+   "license": "MIT",
+   "license_evidence": "per-file MIT statement"
+  }
+ },
+ "candidates": [
+  {
+   "id": "NYUZI-RECIP",
+   "project": "github:NyuziProcessor",
+   "repo": "NyuziProcessor",
+   "path": "hardware/core/reciprocal_rom.sv",
+   "top": "reciprocal_rom",
+   "defaults": {},
+   "input_bits": 6,
+   "function": "6-bit reciprocal estimate table",
+   "family": "table",
+   "manual_flags": []
+  },
+  {
+   "id": "SECWORKS-SHA256K",
+   "project": "github:secworks",
+   "repo": "secworks-sha256",
+   "path": "src/rtl/sha256_k_constants.v",
+   "top": "sha256_k_constants",
+   "defaults": {},
+   "input_bits": 6,
+   "function": "SHA-256 round constant table (64 x 32 bits)",
+   "family": "table",
+   "manual_flags": []
+  },
+  {
+   "id": "CAL-AXIADDR",
+   "project": "github:caliptra-rtl",
+   "repo": "caliptra-rtl",
+   "path": "src/axi/rtl/axi_addr.v",
+   "top": "axi_addr",
+   "defaults": {
+    "AW": 32,
+    "DW": 32
+   },
+   "input_bits": 45,
+   "function": "AXI burst next-address computation (fixed, incrementing, wrapping)",
+   "family": "arithmetic",
+   "manual_flags": [],
+   "note": "vendored copy of ZipCPU/wb2axip axi_addr.v (Gisselquist Technology, Apache-2.0); this copy restores `default_nettype wire at its end"
+  },
+  {
+   "id": "CAL-ECCADD8",
+   "project": "github:caliptra-rtl",
+   "repo": "caliptra-rtl",
+   "path": "src/ecc/rtl/ecc_adder.sv",
+   "top": "ecc_adder",
+   "defaults": {
+    "RADIX": 8
+   },
+   "input_bits": 17,
+   "function": "8-bit adder with carry in and out",
+   "family": "arithmetic",
+   "manual_flags": [],
+   "note": "likely trivial (an instant solve gives no decision states)"
+  },
+  {
+   "id": "CAL-ECCMUL",
+   "project": "github:caliptra-rtl",
+   "repo": "caliptra-rtl",
+   "path": "src/ecc/rtl/ecc_mult_dsp.sv",
+   "top": "ecc_mult_dsp",
+   "defaults": {
+    "RADIX": 32
+   },
+   "input_bits": 64,
+   "function": "32x32 unsigned multiply",
+   "family": "arithmetic",
+   "manual_flags": [
+    "checker_cost_risk_multiplier_equivalence"
+   ],
+   "note": "one line (A*B); formal equivalence of 32-bit multipliers is a known checker-cost risk"
+  },
+  {
+   "id": "CAL-SHA256K",
+   "project": "github:caliptra-rtl",
+   "repo": "caliptra-rtl",
+   "path": "src/sha256/rtl/sha256_k_constants.v",
+   "top": "sha256_k_constants",
+   "defaults": {},
+   "input_bits": 6,
+   "function": "SHA-256 round constant table (64 x 32 bits)",
+   "family": "table",
+   "manual_flags": [
+    "functional_duplicate_of_r1"
+   ],
+   "note": "vendored copy of SECWORKS-SHA256K; declared as a duplicate so the upstream file is used"
+  },
+  {
+   "id": "SECWORKS-SHA512K",
+   "project": "github:secworks",
+   "repo": "secworks-sha512",
+   "path": "src/rtl/sha512_k_constants.v",
+   "top": "sha512_k_constants",
+   "defaults": {},
+   "input_bits": 7,
+   "function": "SHA-512 round constant table (80 x 64 bits)",
+   "family": "table",
+   "manual_flags": [],
+   "note": "same author and family as SECWORKS-SHA256K"
+  },
+  {
+   "id": "SECWORKS-AESSBOX",
+   "project": "github:secworks",
+   "repo": "secworks-aes",
+   "path": "src/rtl/aes_sbox.v",
+   "top": "aes_sbox",
+   "defaults": {},
+   "input_bits": 32,
+   "function": "four parallel AES S-box lookups",
+   "family": "table",
+   "manual_flags": []
+  },
+  {
+   "id": "VE-LFSR",
+   "project": "github:verilog-ethernet",
+   "repo": "verilog-ethernet",
+   "path": "rtl/lfsr.v",
+   "top": "lfsr",
+   "defaults": {},
+   "input_bits": null,
+   "function": "parallel LFSR / CRC step",
+   "family": "checksum",
+   "manual_flags": []
+  },
+  {
+   "id": "PROJF-SINE",
+   "project": "github:projf-explore",
+   "repo": "projf-explore",
+   "path": "lib/maths/sine_table.sv",
+   "top": "sine_table",
+   "defaults": {},
+   "input_bits": null,
+   "function": "quarter-wave sine lookup",
+   "family": "table",
+   "manual_flags": [
+    "submodule_dependency"
+   ],
+   "note": "needs rom_async and a ROM file"
+  }
+ ]
+}

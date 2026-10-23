@@ -1899,3 +1899,22 @@ The candidate sources stay in the raw batch outside Git (Mac and NSCC), consiste
 *Also:* removed the extra blank line at the end of this log.
 *Estimate:* 0.02–0.2 M tokens typical (worst about 0.36 M); 5–20 min on one A100; walltime 2 h.
 *Next:* the `docs/collection_b2.md` §7 steps, each on explicit authorisation.
+
+**D-105 — collection_b3 PREPARED (4 tasks, 3 new projects), Mac validation pending. Source audit r3; packager rule `nettype_restore/v1`; BSD licence detection. No model calls, jobs, installs, fitting, commits or pushes.** 2026-10-23
+*Context:* Codex fitted exploratory GBT models on b1 (29 labelled states, training only, no validated claim). The repair policy is NOT changed on that basis; complete histories are still needed.
+*Audit r3:* 10 candidates declared before screening; 6 eligible pending tools, 4 excluded (duplicate; two over R6 size; one submodule/licence).
+*Selected:* nyuzi_reciprocal_rom, secworks_sha256_k, caliptra_axi_addr (r3) and zipcpu_iscachable (r1, parameter-configured; regions frozen 2026-10-23: FLASH 01000000/FF000000, BKRAM 10000000/FFF00000, SDRAM 40000000/C0000000, as sized literals). Not selected: CAL-ECCADD8 (trivial), CAL-ECCMUL (checker cost), SECWORKS-SHA512K (reserve).
+*Packager:* `nettype_restore/v1` declares wrapper ports as `wire` and restores `default_nettype wire` only when the source leaves `none` in force (`resetall` counts as a restore). Applies to secworks_sha256_k and zipcpu_iscachable. All earlier packages byte-identical (tested).
+*Audit code:* BSD licence text recognised; r1/r2 offline results unchanged.
+*Specs:* description models agree with source emulations on all inputs or 100,000+ samples and all v5 vectors (0 disagreements); P1 + W1-W3 per task, all in rtl_language/v1, each wrong candidate exposed by at least one v5 vector. Four AI reviews appended (collection_b3 only; NOT independent; NOT human certification).
+*Drafts:* three draft spec/package versions (a forbidden word in a description, unsized parameter values, example number bases) were moved to `URECA/_to_delete/d105/` before any tool run.
+*Packages:* `external_sources/task_packages/v5_collection_b3` (20 files).
+*Tests:* test_collection_b3_specs (13; r3 offline reproducible; 1 skip here: real-tool validation needs Icarus/Yosys). VM suite 716 tests, OK, 54 skips.
+*Next:* Mac validation and r3 tools (`docs/collection_b3_plan.md` section 8). Then, on authorisation only, the b3 batch settings, lock, bundle and runner.
+
+**D-106 — B3 Mac qualification and launch setup.** 2026-10-23
+*Authorisation:* user asked Codex to fix the packaging and proceed to live NSCC runs.
+*Fix:* optional explicit source-port mapping; SHA-256 maps task `K_val` to source `K`. Original failed package preserved. Corrected set `v5_collection_b3_r2`; other three packages byte-identical. Prompt reviews still bind.
+*Evidence:* four real-tool validations pass; 75 targeted packaging/default-path tests passed. B3 batch tests pass, including four scripted runs through the real loop/report/adapter with fake model/checkers (12 candidates, four language rejections, four solves). This is pipeline testing, not live results.
+*Launch:* collection_b3 uses the exact b1/b2 contract and repair policy, four tasks, seed 0, max 20 candidates. The 24-file input bundle SHA-256 is `1786e4bc7c38d341ac233340c932951ac4f49b34e94aad7e14f0036eb9dc6c94`.
+*Scope:* collection supplies additional histories for exploratory GBT fits; GBT predictions do not control these runs. B3 has not been submitted.

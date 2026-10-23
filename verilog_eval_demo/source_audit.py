@@ -98,7 +98,10 @@ CLONE_DIRS = {"common_cells": "pulp-platform_common_cells", "cvw": "openhwgroup_
               "cv32e40p": "openhwgroup_cv32e40p", "opentitan": "lowRISC_opentitan",
               "basejump_stl": "bespoke-silicon-group_basejump_stl", "zipcpu": "ZipCPU_zipcpu",
               "present_encryptor": "fc/present_encryptor", "adder": "fc/adder",
-              "ice-chips-verilog": "TimRudy_ice-chips-verilog"}     # r2 (D-101)
+              "ice-chips-verilog": "TimRudy_ice-chips-verilog",     # r2 (D-101)
+              "secworks-sha256": "secworks_sha256", "secworks-aes": "secworks_aes",       # r3 (D-105)
+              "secworks-sha512": "secworks_sha512", "caliptra-rtl": "chipsalliance_caliptra-rtl",
+              "verilog-ethernet": "alexforencich_verilog-ethernet", "projf-explore": "projf_projf-explore"}
 
 
 def pin(clones: pathlib.Path, audit="r1") -> dict:
@@ -146,6 +149,7 @@ def license_header(t: str) -> list:
     return sorted({m for m in re.findall(r"SPDX-License-Identifier:\s*[^\s*/]+|Solderpad Hardware Licen[cs]e|"
                                          r"Apache License|GNU Lesser General Public License|"
                                          r"GNU General Public License|Permission is hereby granted|"
+                                         r"Redistribution and use in source and binary forms|"   # BSD text (D-105)
                                          r"licensed under", head)})
 
 

@@ -1,0 +1,138 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "zipcpu_iscachable",
+ "provenance": {
+  "source": "GitHub",
+  "project": "zipcpu",
+  "project_url": "https://github.com/ZipCPU/zipcpu",
+  "commit": "42606d2d6ef55df313772232977621b2d72f0159",
+  "audit_id": "ZIP-ISCACHE",
+  "upstream_file": "rtl/core/iscachable.v",
+  "local_file": "external_sources/source_audit/zipcpu/42606d2d6ef5/rtl/core/iscachable.v",
+  "source_sha256": "4423b32aafd994418b211db91da4e1b9593dcd95144fd14a63299535e108a7eb",
+  "license": "GPL-3.0-or-later",
+  "license_evidence": "per-file header",
+  "screening_record": "docs/source_audit_r1.md; verilog_eval_demo/task_specs/source_audit/r1_offline.json"
+ },
+ "reference": {
+  "top": "iscachable",
+  "parameters": {
+   "ADDRESS_WIDTH": 32,
+   "SDRAM_ADDR": "32'h40000000",
+   "SDRAM_MASK": "32'hC0000000",
+   "BKRAM_ADDR": "32'h10000000",
+   "BKRAM_MASK": "32'hFFF00000",
+   "FLASH_ADDR": "32'h01000000",
+   "FLASH_MASK": "32'hFF000000"
+  },
+  "core_module_name": "pkg_zipcpu_iscachable_core",
+  "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the parameters explicitly (declared non-default configuration; see parameter_configuration)."
+ },
+ "interface": [
+  {
+   "name": "i_addr",
+   "direction": "input",
+   "width": 32
+  },
+  {
+   "name": "o_cachable",
+   "direction": "output",
+   "width": 1
+  }
+ ],
+ "description": "This circuit decides whether a 32-bit address may be cached. It is purely combinational: the output depends only on the current input. Reading i_addr as an unsigned number, o_cachable is 1 exactly when i_addr lies in at least one of these three address ranges, each written in hex with both ends included: 01000000 to 01FFFFFF, 10000000 to 100FFFFF, and 40000000 to 7FFFFFFF. For every other address o_cachable is 0. For example, i_addr = 01000000 and i_addr = 100FFFFF give 1; i_addr = 00FFFFFF, 10100000, 80000000 and 00000000 give 0.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "package v4/v5: vector_rule/v1 directed vectors then 512 seeded random vectors, or every input when 2^input_bits <= 512",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "parameter_configuration": {
+  "parameters": {
+   "ADDRESS_WIDTH": 32,
+   "SDRAM_ADDR": "32'h40000000",
+   "SDRAM_MASK": "32'hC0000000",
+   "BKRAM_ADDR": "32'h10000000",
+   "BKRAM_MASK": "32'hFFF00000",
+   "FLASH_ADDR": "32'h01000000",
+   "FLASH_MASK": "32'hFF000000"
+  },
+  "shipped_default": {
+   "SDRAM_ADDR": "0",
+   "SDRAM_MASK": "0",
+   "BKRAM_ADDR": "32'h10000000",
+   "BKRAM_MASK": "32'h10000000",
+   "FLASH_ADDR": "0",
+   "FLASH_MASK": "0"
+  },
+  "value_format": "sized Verilog literals, so no tool has to guess the width of a value above 2^31",
+  "why": "the shipped default enables only one region whose mask is a single bit, so the output just copies i_addr[28] (r1: degenerate). The declared configuration enables all three regions the module supports, as a typical memory map: a 16 MiB flash window, a 1 MiB block RAM and a 1 GiB SDRAM window; bases are aligned to their masks and the ranges do not overlap",
+  "frozen": "2026-10-23, before any model run (D-105)",
+  "task_family_group": "zipcpu iscachable"
+ },
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "three inclusive range comparisons",
+   "code": "module TopModule(input [31:0] i_addr, output o_cachable);\n  assign o_cachable = (i_addr >= 32'h01000000 && i_addr <= 32'h01FFFFFF) || (i_addr >= 32'h10000000 && i_addr <= 32'h100FFFFF) || (i_addr >= 32'h40000000 && i_addr <= 32'h7FFFFFFF);\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "upper_bound_exclusive",
+   "description": "the first range's upper end excluded",
+   "code": "module TopModule(input [31:0] i_addr, output o_cachable);\n  assign o_cachable = (i_addr >= 32'h01000000 && i_addr < 32'h01FFFFFF) || (i_addr >= 32'h10000000 && i_addr <= 32'h100FFFFF) || (i_addr >= 32'h40000000 && i_addr <= 32'h7FFFFFFF);\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 1e-05,
+    "basis": "100018 inputs: 100,000 seeded random plus targeted cases (estimate), Python models",
+    "v5_vectors_distinguishing": 1
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "region_too_large",
+   "description": "second range taken as 10000000 to 10FFFFFF",
+   "code": "module TopModule(input [31:0] i_addr, output o_cachable);\n  assign o_cachable = (i_addr >= 32'h01000000 && i_addr <= 32'h01FFFFFF) || (i_addr[31:24] == 8'h10) || (i_addr >= 32'h40000000 && i_addr <= 32'h7FFFFFFF);\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 0.003699,
+    "basis": "100018 inputs: 100,000 seeded random plus targeted cases (estimate), Python models",
+    "v5_vectors_distinguishing": 2
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "region_missing",
+   "description": "the third range left out",
+   "code": "module TopModule(input [31:0] i_addr, output o_cachable);\n  assign o_cachable = (i_addr >= 32'h01000000 && i_addr <= 32'h01FFFFFF) || (i_addr >= 32'h10000000 && i_addr <= 32'h100FFFFF);\nendmodule\n",
+   "predicted_exposure": {
+    "distinguishing_share": 0.248595,
+    "basis": "100018 inputs: 100,000 seeded random plus targeted cases (estimate), Python models",
+    "v5_vectors_distinguishing": 126
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "behaviour specified for binary (0/1) inputs only",
+  "scope_check": [
+   "three ranges with both ends stated as included",
+   "explicit otherwise (every other address gives 0)",
+   "worked examples at range ends and just outside"
+  ]
+ },
+ "validation_note": "Candidates and their predicted exposure were fixed before any tool run (D-105). Bugs are injected for validation only; collection starts from the description."
+}
