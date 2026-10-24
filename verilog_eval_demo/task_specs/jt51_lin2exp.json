@@ -1,0 +1,133 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "jt51_lin2exp",
+ "provenance": {
+  "source": "GitHub",
+  "project": "jt51",
+  "project_url": "https://github.com/jotego/jt51",
+  "commit": "2ca6601e6e69e1a3a529920506ee0657ccd30513",
+  "audit_id": "JT51-LIN2EXP",
+  "upstream_file": "hdl/jt51_lin2exp.v",
+  "local_file": "external_sources/source_audit/jt51/2ca6601e6e69/hdl/jt51_lin2exp.v",
+  "source_sha256": "c4351ea7711364ab394ab510326111dc5047f4e57830bddef15163cbc4dcb98e",
+  "license": "GPL-3.0-or-later",
+  "license_evidence": "LICENSE + per-file GPL header",
+  "screening_record": "verilog_eval_demo/task_specs/source_audit/r4_offline.json",
+  "relationship_group": "jotego",
+  "relationship_note": "author group jotego (jt12, jt51)"
+ },
+ "reference": {
+  "top": "jt51_lin2exp",
+  "parameters": {},
+  "core_module_name": "pkg_jt51_lin2exp_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "lin",
+   "direction": "input",
+   "width": 16
+  },
+  {
+   "name": "man",
+   "direction": "output",
+   "width": 10
+  },
+  {
+   "name": "exp",
+   "direction": "output",
+   "width": 3
+  }
+ ],
+ "description": "This circuit converts a 16-bit two's-complement sample into a 10-bit mantissa and a 3-bit exponent. It is purely combinational: the outputs depend only on the current inputs. Bit 0 is the least significant bit. Let s = lin[15]. Starting at lin[14] and moving down towards lin[9], count how many bits in a row are equal to s, stopping at the first bit that differs from s; call the count n (0 to 6; n = 6 when lin[14] down to lin[9] all equal s). Then exp = 7 - n, and man is the 10-bit field lin[15 - n] down to lin[6 - n] (so man = lin[15:6] when n = 0 and man = lin[9:0] when n = 6).\nFor example (hex), lin = 4000 gives man = 100, exp = 7; lin = FF80 gives man = 380, exp = 1; lin = 0005 gives man = 5, exp = 1; lin = 8000 gives man = 200, exp = 7.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "an if/else chain over the run length",
+   "code": "module TopModule(input [15:0] lin, output [9:0] man, output [2:0] exp);\n  reg [9:0] m;\n  reg [2:0] e;\n  always @(*) begin\n    m = lin[9:0];\n    e = 3'd1;\n    if ((1'b1) && (lin[14] != lin[15])) begin m = lin[15:6]; e = 3'd7; end\n    else if (((lin[14] == lin[15])) && (lin[13] != lin[15])) begin m = lin[14:5]; e = 3'd6; end\n    else if (((lin[14] == lin[15]) && (lin[13] == lin[15])) && (lin[12] != lin[15])) begin m = lin[13:4]; e = 3'd5; end\n    else if (((lin[14] == lin[15]) && (lin[13] == lin[15]) && (lin[12] == lin[15])) && (lin[11] != lin[15])) begin m = lin[12:3]; e = 3'd4; end\n    else if (((lin[14] == lin[15]) && (lin[13] == lin[15]) && (lin[12] == lin[15]) && (lin[11] == lin[15])) && (lin[10] != lin[15])) begin m = lin[11:2]; e = 3'd3; end\n    else if (((lin[14] == lin[15]) && (lin[13] == lin[15]) && (lin[12] == lin[15]) && (lin[11] == lin[15]) && (lin[10] == lin[15])) && (lin[9] != lin[15])) begin m = lin[10:1]; e = 3'd2; end\n    else if (((lin[14] == lin[15]) && (lin[13] == lin[15]) && (lin[12] == lin[15]) && (lin[11] == lin[15]) && (lin[10] == lin[15]) && (lin[9] == lin[15])) && 1'b1) begin m = lin[9:0]; e = 3'd1; end\n  end\n  assign man = m;\n  assign exp = e;\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "run_capped",
+   "description": "the run length is capped at 5 (exp never below 2)",
+   "code": "module TopModule(input [15:0] lin, output [9:0] man, output [2:0] exp);\n  reg [9:0] m;\n  reg [2:0] e;\n  always @(*) begin\n    m = lin[9:0];\n    e = 3'd1;\n    if ((1'b1) && (lin[14] != lin[15])) begin m = lin[15:6]; e = 3'd7; end\n    else if (((lin[14] == lin[15])) && (lin[13] != lin[15])) begin m = lin[14:5]; e = 3'd6; end\n    else if (((lin[14] == lin[15]) && (lin[13] == lin[15])) && (lin[12] != lin[15])) begin m = lin[13:4]; e = 3'd5; end\n    else if (((lin[14] == lin[15]) && (lin[13] == lin[15]) && (lin[12] == lin[15])) && (lin[11] != lin[15])) begin m = lin[12:3]; e = 3'd4; end\n    else if (((lin[14] == lin[15]) && (lin[13] == lin[15]) && (lin[12] == lin[15]) && (lin[11] == lin[15])) && (lin[10] != lin[15])) begin m = lin[11:2]; e = 3'd3; end\n    else if (((lin[14] == lin[15]) && (lin[13] == lin[15]) && (lin[12] == lin[15]) && (lin[11] == lin[15]) && (lin[10] == lin[15])) && (lin[9] != lin[15])) begin m = lin[10:1]; e = 3'd2; end\n    else if (((lin[14] == lin[15]) && (lin[13] == lin[15]) && (lin[12] == lin[15]) && (lin[11] == lin[15]) && (lin[10] == lin[15]) && (lin[9] == lin[15])) && 1'b1) begin m = lin[10:1]; e = 3'd2; end\n  end\n  assign man = m;\n  assign exp = e;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 35,
+    "basis": "draft Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "sign_unaware",
+   "description": "counts leading zeros even for negative samples",
+   "code": "module TopModule(input [15:0] lin, output [9:0] man, output [2:0] exp);\n  reg [9:0] m;\n  reg [2:0] e;\n  always @(*) begin\n    m = lin[9:0];\n    e = 3'd1;\n    if ((1'b1) && (lin[14] != 1'b0)) begin m = lin[15:6]; e = 3'd7; end\n    else if (((lin[14] == 1'b0)) && (lin[13] != 1'b0)) begin m = lin[14:5]; e = 3'd6; end\n    else if (((lin[14] == 1'b0) && (lin[13] == 1'b0)) && (lin[12] != 1'b0)) begin m = lin[13:4]; e = 3'd5; end\n    else if (((lin[14] == 1'b0) && (lin[13] == 1'b0) && (lin[12] == 1'b0)) && (lin[11] != 1'b0)) begin m = lin[12:3]; e = 3'd4; end\n    else if (((lin[14] == 1'b0) && (lin[13] == 1'b0) && (lin[12] == 1'b0) && (lin[11] == 1'b0)) && (lin[10] != 1'b0)) begin m = lin[11:2]; e = 3'd3; end\n    else if (((lin[14] == 1'b0) && (lin[13] == 1'b0) && (lin[12] == 1'b0) && (lin[11] == 1'b0) && (lin[10] == 1'b0)) && (lin[9] != 1'b0)) begin m = lin[10:1]; e = 3'd2; end\n    else if (((lin[14] == 1'b0) && (lin[13] == 1'b0) && (lin[12] == 1'b0) && (lin[11] == 1'b0) && (lin[10] == 1'b0) && (lin[9] == 1'b0)) && 1'b1) begin m = lin[9:0]; e = 3'd1; end\n  end\n  assign man = m;\n  assign exp = e;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 255,
+    "basis": "draft Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "field_off_by_one",
+   "description": "the mantissa field taken one place lower",
+   "code": "module TopModule(input [15:0] lin, output [9:0] man, output [2:0] exp);\n  reg [9:0] m;\n  reg [2:0] e;\n  always @(*) begin\n    m = lin[9:0];\n    e = 3'd1;\n    if ((1'b1) && (lin[14] != lin[15])) begin m = lin[14:5]; e = 3'd7; end\n    else if (((lin[14] == lin[15])) && (lin[13] != lin[15])) begin m = lin[13:4]; e = 3'd6; end\n    else if (((lin[14] == lin[15]) && (lin[13] == lin[15])) && (lin[12] != lin[15])) begin m = lin[12:3]; e = 3'd5; end\n    else if (((lin[14] == lin[15]) && (lin[13] == lin[15]) && (lin[12] == lin[15])) && (lin[11] != lin[15])) begin m = lin[11:2]; e = 3'd4; end\n    else if (((lin[14] == lin[15]) && (lin[13] == lin[15]) && (lin[12] == lin[15]) && (lin[11] == lin[15])) && (lin[10] != lin[15])) begin m = lin[10:1]; e = 3'd3; end\n    else if (((lin[14] == lin[15]) && (lin[13] == lin[15]) && (lin[12] == lin[15]) && (lin[11] == lin[15]) && (lin[10] == lin[15])) && (lin[9] != lin[15])) begin m = lin[9:0]; e = 3'd2; end\n    else if (((lin[14] == lin[15]) && (lin[13] == lin[15]) && (lin[12] == lin[15]) && (lin[11] == lin[15]) && (lin[10] == lin[15]) && (lin[9] == lin[15])) && 1'b1) begin m = {lin[8:0], 1'b0}; e = 3'd1; end\n  end\n  assign man = m;\n  assign exp = e;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 557,
+    "basis": "draft Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "run counted from lin[14] towards lin[9], stop rule and n = 6 case",
+   "exp and man as functions of n",
+   "negative and positive samples both covered by 'equal to s'"
+  ],
+  "draft_model_check": {
+   "universe": 65536,
+   "description_vs_reference": 0,
+   "candidates": {
+    "P1": [
+     "correct",
+     0
+    ],
+    "W1": [
+     "wrong",
+     1024
+    ],
+    "W2": [
+     "wrong",
+     32768
+    ],
+    "W3": [
+     "wrong",
+     65535
+    ]
+   }
+  }
+ },
+ "validation_note": "Draft candidates and Python-model predictions recovered before real-tool qualification. Injected bugs are validation controls only; live collection starts from descriptions."
+}

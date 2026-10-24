@@ -1,0 +1,149 @@
+{
+ "schema": "source_audit/v1",
+ "audit_id": "source-audit-r4",
+ "declared": "2026-10-23: eight draft candidates recovered from Claude outputs/gen_r4.py before local tool checks. Original 52-repository search plan/results unavailable; no claim to have reproduced that search.",
+ "repos": {
+  "jt12": {
+   "source": "GitHub",
+   "url": "https://github.com/jotego/jt12",
+   "commit": "efa4068a12c9771643fb98bcaaea58c860f5b000",
+   "license": "GPL-3.0-or-later",
+   "license_evidence": "LICENSE + per-file GPL header"
+  },
+  "jt51": {
+   "source": "GitHub",
+   "url": "https://github.com/jotego/jt51",
+   "commit": "2ca6601e6e69e1a3a529920506ee0657ccd30513",
+   "license": "GPL-3.0-or-later",
+   "license_evidence": "LICENSE + per-file GPL header"
+  },
+  "core_usb_host": {
+   "source": "GitHub",
+   "url": "https://github.com/ultraembedded/core_usb_host",
+   "commit": "81eb9f131dbb434a9047ae074fea5c31ef46ce5d",
+   "license": "GPL-2.0-or-later",
+   "license_evidence": "per-file GPL-2.0-or-later header; repository LICENSE is GPL-3.0"
+  },
+  "openc906": {
+   "source": "GitHub",
+   "url": "https://github.com/T-head-Semi/openc906",
+   "commit": "b0c06eb1f8b3bae663bd8b87eac89ff48e68a57f",
+   "license": "Apache-2.0",
+   "license_evidence": "LICENSE + per-file Apache header"
+  },
+  "serv": {
+   "source": "GitHub",
+   "url": "https://github.com/olofk/serv",
+   "commit": "f200eb2ed7b69ac1c6b8eddd47654522aeee5ce8",
+   "license": "ISC",
+   "license_evidence": "LICENSE + per-file SPDX ISC"
+  }
+ },
+ "candidates": [
+  {
+   "id": "JT12-PG-DETUNE",
+   "project": "github:jt12",
+   "repo": "jt12",
+   "path": "hdl/jt12_pg_dt.v",
+   "top": "jt12_pg_dt",
+   "defaults": {},
+   "input_bits": 17,
+   "function": "jt12 pg detune",
+   "family": "arithmetic",
+   "manual_flags": []
+  },
+  {
+   "id": "JT12-EG-FINAL",
+   "project": "github:jt12",
+   "repo": "jt12",
+   "path": "hdl/jt12_eg_final.v",
+   "top": "jt12_eg_final",
+   "defaults": {},
+   "input_bits": 28,
+   "function": "jt12 eg final",
+   "family": "arithmetic",
+   "manual_flags": []
+  },
+  {
+   "id": "JT12-PG-INC",
+   "project": "github:jt12",
+   "repo": "jt12",
+   "path": "hdl/jt12_pg_inc.v",
+   "top": "jt12_pg_inc",
+   "defaults": {},
+   "input_bits": 23,
+   "function": "jt12 pg inc",
+   "family": "arithmetic",
+   "manual_flags": []
+  },
+  {
+   "id": "JT51-LIN2EXP",
+   "project": "github:jt51",
+   "repo": "jt51",
+   "path": "hdl/jt51_lin2exp.v",
+   "top": "jt51_lin2exp",
+   "defaults": {},
+   "input_bits": 16,
+   "function": "jt51 lin2exp",
+   "family": "conversion",
+   "manual_flags": []
+  },
+  {
+   "id": "USBH-CRC16",
+   "project": "github:core_usb_host",
+   "repo": "core_usb_host",
+   "path": "src_v/usbh_crc16.v",
+   "top": "usbh_crc16",
+   "defaults": {},
+   "input_bits": 24,
+   "function": "usbh crc16",
+   "family": "checksum",
+   "manual_flags": []
+  },
+  {
+   "id": "C906-BOOTH-CODE33",
+   "project": "github:openc906",
+   "repo": "openc906",
+   "path": "C906_RTL_FACTORY/gen_rtl/iu/rtl/booth_code_33_bit.v",
+   "top": "booth_code_33_bit",
+   "defaults": {
+    "SRC_WIDTH": 33
+   },
+   "input_bits": 36,
+   "function": "c906 booth code33",
+   "family": "arithmetic",
+   "manual_flags": []
+  },
+  {
+   "id": "C906-PLIC-ARB4",
+   "project": "github:openc906",
+   "repo": "openc906",
+   "path": "C906_RTL_FACTORY/gen_rtl/plic/rtl/plic_granu2_arb.v",
+   "top": "plic_granu2_arb",
+   "defaults": {
+    "ID_NUM": 7,
+    "PRIO_BIT": 6
+   },
+   "input_bits": 56,
+   "function": "c906 plic arb4",
+   "family": "arbitration",
+   "manual_flags": []
+  },
+  {
+   "id": "SERV-RF-IF",
+   "project": "github:serv",
+   "repo": "serv",
+   "path": "rtl/serv_rf_if.v",
+   "top": "serv_rf_if",
+   "defaults": {
+    "WITH_CSR": 1,
+    "W": 1,
+    "B": 0
+   },
+   "input_bits": 36,
+   "function": "serv rf if",
+   "family": "routing",
+   "manual_flags": []
+  }
+ ]
+}

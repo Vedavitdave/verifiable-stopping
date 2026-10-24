@@ -1,0 +1,146 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "jt12_pg_detune",
+ "provenance": {
+  "source": "GitHub",
+  "project": "jt12",
+  "project_url": "https://github.com/jotego/jt12",
+  "commit": "efa4068a12c9771643fb98bcaaea58c860f5b000",
+  "audit_id": "JT12-PG-DETUNE",
+  "upstream_file": "hdl/jt12_pg_dt.v",
+  "local_file": "external_sources/source_audit/jt12/efa4068a12c9/hdl/jt12_pg_dt.v",
+  "source_sha256": "ea54be76a10628d35263a75140e4f028cbaf54abb9d0721f2d3f18bece90f6e3",
+  "license": "GPL-3.0-or-later",
+  "license_evidence": "LICENSE + per-file GPL header",
+  "screening_record": "verilog_eval_demo/task_specs/source_audit/r4_offline.json",
+  "relationship_group": "jotego",
+  "relationship_note": "author group jotego (jt12, jt51)"
+ },
+ "reference": {
+  "top": "jt12_pg_dt",
+  "parameters": {},
+  "core_module_name": "pkg_jt12_pg_detune_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "block",
+   "direction": "input",
+   "width": 3
+  },
+  {
+   "name": "fnum",
+   "direction": "input",
+   "width": 11
+  },
+  {
+   "name": "detune",
+   "direction": "input",
+   "width": 3
+  },
+  {
+   "name": "keycode",
+   "direction": "output",
+   "width": 5
+  },
+  {
+   "name": "detune_signed",
+   "direction": "output",
+   "width": 6
+  }
+ ],
+ "description": "This circuit computes the key code and the signed detune amount of an FM-synthesis operator. It is purely combinational: the outputs depend only on the current inputs. All values below are unsigned unless stated, and bit 0 is the least significant bit.\n - keycode (5 bits) = block * 4 + fnum[10] * 2 + k, where k is: when fnum[10] is 1, k = 1 if any of fnum[9], fnum[8], fnum[7] is 1 and 0 otherwise; when fnum[10] is 0, k = 1 only if fnum[9], fnum[8] and fnum[7] are all 1, and 0 otherwise.\n - Let d = detune[1:0]. Let kf = keycode + a, taken modulo 64, where a = 0 when d = 0, a = -4 when d = 1, a = +4 when d = 2, and a = +8 when d = 3.\n - Let p be chosen by kf mod 8 from this list (index 0 to 7): 16, 17, 19, 20, 22, 24, 26, 29.\n - Let g = kf / 8 rounded down (0 to 7). The unlimited amount u is: p / 16 when g = 0, p / 8 when g = 1, p / 4 when g = 2, p / 2 when g = 3 (each division rounded down), p when g = 4, 2 * p when g = 5, and 0 when g is 6 or 7.\n - The limit L is 0 when d = 0, 8 when d = 1, 16 when d = 2 and 22 when d = 3. The magnitude m is the smaller of u and L.\n - detune_signed (6 bits) is m when detune[2] is 0, and -m in 6-bit two's complement (that is, (64 - m) mod 64) when detune[2] is 1.\nFor example, block = 4, fnum = 400 (hex), detune = 3 (all values here in hex) give keycode = 12 and detune_signed = 9; block = 7, fnum = 7FF, detune = 7 give keycode = 1F and detune_signed = 2A.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "the steps written with wires and two case statements",
+   "code": "module TopModule(input [2:0] block, input [10:0] fnum, input [2:0] detune, output [4:0] keycode, output [5:0] detune_signed);\n  wire k = fnum[10] ? (fnum[9] | fnum[8] | fnum[7]) : (fnum[9] & fnum[8] & fnum[7]);\n  assign keycode = {block, fnum[10], k};\n  wire [1:0] d = detune[1:0];\n  wire [5:0] kf = {1'b0, keycode} + (d == 2'd0 ? 6'd0 : d == 2'd1 ? 6'd60 : d == 2'd2 ? 6'd4 : 6'd8);\n  reg [4:0] p;\n  reg [5:0] u;\n  always @(*) begin\n    case (kf[2:0])\n      3'd0: p = 5'd16; 3'd1: p = 5'd17; 3'd2: p = 5'd19; 3'd3: p = 5'd20;\n      3'd4: p = 5'd22; 3'd5: p = 5'd24; 3'd6: p = 5'd26; default: p = 5'd29;\n    endcase\n    case (kf[5:3])\n      3'd0: u = {5'd0, p[4]}; 3'd1: u = {4'd0, p[4:3]}; 3'd2: u = {3'd0, p[4:2]};\n      3'd3: u = {2'd0, p[4:1]}; 3'd4: u = {1'b0, p}; 3'd5: u = {p, 1'b0}; default: u = 6'd0;\n    endcase\n  end\n  wire [5:0] L = (d == 2'd0) ? 6'd0 : (d == 2'd1) ? 6'd8 : (d == 2'd2) ? 6'd16 : {1'b0, 5'd22};\n  wire [5:0] m = (u < L) ? u : L;\n  assign detune_signed = detune[2] ? (6'd0 - m) : m;\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "offset_sign",
+   "description": "detune[1:0] = 01 adds +4 instead of -4",
+   "code": "module TopModule(input [2:0] block, input [10:0] fnum, input [2:0] detune, output [4:0] keycode, output [5:0] detune_signed);\n  wire k = fnum[10] ? (fnum[9] | fnum[8] | fnum[7]) : (fnum[9] & fnum[8] & fnum[7]);\n  assign keycode = {block, fnum[10], k};\n  wire [1:0] d = detune[1:0];\n  wire [5:0] kf = {1'b0, keycode} + (d == 2'd0 ? 6'd0 : d == 2'd1 ? 6'd4 : d == 2'd2 ? 6'd4 : 6'd8);\n  reg [4:0] p;\n  reg [5:0] u;\n  always @(*) begin\n    case (kf[2:0])\n      3'd0: p = 5'd16; 3'd1: p = 5'd17; 3'd2: p = 5'd19; 3'd3: p = 5'd20;\n      3'd4: p = 5'd22; 3'd5: p = 5'd24; 3'd6: p = 5'd26; default: p = 5'd29;\n    endcase\n    case (kf[5:3])\n      3'd0: u = {5'd0, p[4]}; 3'd1: u = {4'd0, p[4:3]}; 3'd2: u = {3'd0, p[4:2]};\n      3'd3: u = {2'd0, p[4:1]}; 3'd4: u = {1'b0, p}; 3'd5: u = {p, 1'b0}; default: u = 6'd0;\n    endcase\n  end\n  wire [5:0] L = (d == 2'd0) ? 6'd0 : (d == 2'd1) ? 6'd8 : (d == 2'd2) ? 6'd16 : {1'b0, 5'd22};\n  wire [5:0] m = (u < L) ? u : L;\n  assign detune_signed = detune[2] ? (6'd0 - m) : m;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 96,
+    "basis": "draft Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "limit_value",
+   "description": "the limit for d = 3 is 24 instead of 22",
+   "code": "module TopModule(input [2:0] block, input [10:0] fnum, input [2:0] detune, output [4:0] keycode, output [5:0] detune_signed);\n  wire k = fnum[10] ? (fnum[9] | fnum[8] | fnum[7]) : (fnum[9] & fnum[8] & fnum[7]);\n  assign keycode = {block, fnum[10], k};\n  wire [1:0] d = detune[1:0];\n  wire [5:0] kf = {1'b0, keycode} + (d == 2'd0 ? 6'd0 : d == 2'd1 ? 6'd60 : d == 2'd2 ? 6'd4 : 6'd8);\n  reg [4:0] p;\n  reg [5:0] u;\n  always @(*) begin\n    case (kf[2:0])\n      3'd0: p = 5'd16; 3'd1: p = 5'd17; 3'd2: p = 5'd19; 3'd3: p = 5'd20;\n      3'd4: p = 5'd22; 3'd5: p = 5'd24; 3'd6: p = 5'd26; default: p = 5'd29;\n    endcase\n    case (kf[5:3])\n      3'd0: u = {5'd0, p[4]}; 3'd1: u = {4'd0, p[4:3]}; 3'd2: u = {3'd0, p[4:2]};\n      3'd3: u = {2'd0, p[4:1]}; 3'd4: u = {1'b0, p}; 3'd5: u = {p, 1'b0}; default: u = 6'd0;\n    endcase\n  end\n  wire [5:0] L = (d == 2'd0) ? 6'd0 : (d == 2'd1) ? 6'd8 : (d == 2'd2) ? 6'd16 : {1'b0, 5'd24};\n  wire [5:0] m = (u < L) ? u : L;\n  assign detune_signed = detune[2] ? (6'd0 - m) : m;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 19,
+    "basis": "draft Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "keycode_rule",
+   "description": "k uses 'any of fnum[9:7]' for both values of fnum[10]",
+   "code": "module TopModule(input [2:0] block, input [10:0] fnum, input [2:0] detune, output [4:0] keycode, output [5:0] detune_signed);\n  wire k = fnum[9] | fnum[8] | fnum[7];\n  assign keycode = {block, fnum[10], k};\n  wire [1:0] d = detune[1:0];\n  wire [5:0] kf = {1'b0, keycode} + (d == 2'd0 ? 6'd0 : d == 2'd1 ? 6'd60 : d == 2'd2 ? 6'd4 : 6'd8);\n  reg [4:0] p;\n  reg [5:0] u;\n  always @(*) begin\n    case (kf[2:0])\n      3'd0: p = 5'd16; 3'd1: p = 5'd17; 3'd2: p = 5'd19; 3'd3: p = 5'd20;\n      3'd4: p = 5'd22; 3'd5: p = 5'd24; 3'd6: p = 5'd26; default: p = 5'd29;\n    endcase\n    case (kf[5:3])\n      3'd0: u = {5'd0, p[4]}; 3'd1: u = {4'd0, p[4:3]}; 3'd2: u = {3'd0, p[4:2]};\n      3'd3: u = {2'd0, p[4:1]}; 3'd4: u = {1'b0, p}; 3'd5: u = {p, 1'b0}; default: u = 6'd0;\n    endcase\n  end\n  wire [5:0] L = (d == 2'd0) ? 6'd0 : (d == 2'd1) ? 6'd8 : (d == 2'd2) ? 6'd16 : {1'b0, 5'd22};\n  wire [5:0] m = (u < L) ? u : L;\n  assign detune_signed = detune[2] ? (6'd0 - m) : m;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 209,
+    "basis": "draft Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "keycode bit 0: both values of fnum[10] stated",
+   "offset a for all four d",
+   "all 8 table entries",
+   "u for every g (0-7) incl. 'rounded down'",
+   "limit for all four d; magnitude = min",
+   "sign rule for both detune[2] values"
+  ],
+  "draft_model_check": {
+   "universe": 131072,
+   "description_vs_reference": 0,
+   "candidates": {
+    "P1": [
+     "correct",
+     0
+    ],
+    "W1": [
+     "wrong",
+     28672
+    ],
+    "W2": [
+     "wrong",
+     2304
+    ],
+    "W3": [
+     "wrong",
+     49152
+    ]
+   }
+  }
+ },
+ "validation_note": "Draft candidates and Python-model predictions recovered before real-tool qualification. Injected bugs are validation controls only; live collection starts from descriptions."
+}

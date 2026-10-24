@@ -1,0 +1,133 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "usbh_crc16",
+ "provenance": {
+  "source": "GitHub",
+  "project": "core_usb_host",
+  "project_url": "https://github.com/ultraembedded/core_usb_host",
+  "commit": "81eb9f131dbb434a9047ae074fea5c31ef46ce5d",
+  "audit_id": "USBH-CRC16",
+  "upstream_file": "src_v/usbh_crc16.v",
+  "local_file": "external_sources/source_audit/core_usb_host/81eb9f131dbb/src_v/usbh_crc16.v",
+  "source_sha256": "1497ee5ddb0f3ab36ca822e004125bfcfa803b481fcd6aeb069930f238949c19",
+  "license": "GPL-2.0-or-later",
+  "license_evidence": "per-file GPL-2.0-or-later header; repository LICENSE is GPL-3.0",
+  "screening_record": "verilog_eval_demo/task_specs/source_audit/r4_offline.json",
+  "relationship_group": "core_usb_host",
+  "relationship_note": "author group ultraembedded (riscv, biriscv screened earlier)"
+ },
+ "reference": {
+  "top": "usbh_crc16",
+  "parameters": {},
+  "core_module_name": "pkg_usbh_crc16_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "crc_i",
+   "direction": "input",
+   "width": 16
+  },
+  {
+   "name": "data_i",
+   "direction": "input",
+   "width": 8
+  },
+  {
+   "name": "crc_o",
+   "direction": "output",
+   "width": 16
+  }
+ ],
+ "description": "This circuit performs one byte of the CRC-16 calculation used by USB data packets. It is purely combinational: the outputs depend only on the current inputs. Bit 0 is the least significant bit. Start with c = crc_i XOR data_i, where data_i is placed in the low 8 bits (bits 15 to 8 of c are those of crc_i). Then repeat the following step exactly 8 times: if bit 0 of c is 1, c becomes (c shifted right by one place) XOR A001 (hex); otherwise c becomes c shifted right by one place (a 0 enters at bit 15). crc_o is the final c.\nFor example (hex), crc_i = FFFF and data_i = 00 give crc_o = 40BF; crc_i = 0000 and data_i = 01 give C0C1; crc_i = 1234 and data_i = 56 give E993.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "the eight steps unrolled",
+   "code": "module TopModule(input [15:0] crc_i, input [7:0] data_i, output [15:0] crc_o);\n  wire [15:0] c0 = crc_i ^ {8'h00, data_i};\n  wire [15:0] c1 = c0[0] ? ({1'b0, c0[15:1]} ^ 16'hA001) : {1'b0, c0[15:1]};\n  wire [15:0] c2 = c1[0] ? ({1'b0, c1[15:1]} ^ 16'hA001) : {1'b0, c1[15:1]};\n  wire [15:0] c3 = c2[0] ? ({1'b0, c2[15:1]} ^ 16'hA001) : {1'b0, c2[15:1]};\n  wire [15:0] c4 = c3[0] ? ({1'b0, c3[15:1]} ^ 16'hA001) : {1'b0, c3[15:1]};\n  wire [15:0] c5 = c4[0] ? ({1'b0, c4[15:1]} ^ 16'hA001) : {1'b0, c4[15:1]};\n  wire [15:0] c6 = c5[0] ? ({1'b0, c5[15:1]} ^ 16'hA001) : {1'b0, c5[15:1]};\n  wire [15:0] c7 = c6[0] ? ({1'b0, c6[15:1]} ^ 16'hA001) : {1'b0, c6[15:1]};\n  wire [15:0] c8 = c7[0] ? ({1'b0, c7[15:1]} ^ 16'hA001) : {1'b0, c7[15:1]};\n  assign crc_o = c8;\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "wrong_constant",
+   "description": "XOR with 8005 instead of A001",
+   "code": "module TopModule(input [15:0] crc_i, input [7:0] data_i, output [15:0] crc_o);\n  wire [15:0] c0 = crc_i ^ {8'h00, data_i};\n  wire [15:0] c1 = c0[0] ? ({1'b0, c0[15:1]} ^ 16'h8005) : {1'b0, c0[15:1]};\n  wire [15:0] c2 = c1[0] ? ({1'b0, c1[15:1]} ^ 16'h8005) : {1'b0, c1[15:1]};\n  wire [15:0] c3 = c2[0] ? ({1'b0, c2[15:1]} ^ 16'h8005) : {1'b0, c2[15:1]};\n  wire [15:0] c4 = c3[0] ? ({1'b0, c3[15:1]} ^ 16'h8005) : {1'b0, c3[15:1]};\n  wire [15:0] c5 = c4[0] ? ({1'b0, c4[15:1]} ^ 16'h8005) : {1'b0, c4[15:1]};\n  wire [15:0] c6 = c5[0] ? ({1'b0, c5[15:1]} ^ 16'h8005) : {1'b0, c5[15:1]};\n  wire [15:0] c7 = c6[0] ? ({1'b0, c6[15:1]} ^ 16'h8005) : {1'b0, c6[15:1]};\n  wire [15:0] c8 = c7[0] ? ({1'b0, c7[15:1]} ^ 16'h8005) : {1'b0, c7[15:1]};\n  assign crc_o = c8;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 615,
+    "basis": "draft Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "seven_steps",
+   "description": "only seven steps",
+   "code": "module TopModule(input [15:0] crc_i, input [7:0] data_i, output [15:0] crc_o);\n  wire [15:0] c0 = crc_i ^ {8'h00, data_i};\n  wire [15:0] c1 = c0[0] ? ({1'b0, c0[15:1]} ^ 16'hA001) : {1'b0, c0[15:1]};\n  wire [15:0] c2 = c1[0] ? ({1'b0, c1[15:1]} ^ 16'hA001) : {1'b0, c1[15:1]};\n  wire [15:0] c3 = c2[0] ? ({1'b0, c2[15:1]} ^ 16'hA001) : {1'b0, c2[15:1]};\n  wire [15:0] c4 = c3[0] ? ({1'b0, c3[15:1]} ^ 16'hA001) : {1'b0, c3[15:1]};\n  wire [15:0] c5 = c4[0] ? ({1'b0, c4[15:1]} ^ 16'hA001) : {1'b0, c4[15:1]};\n  wire [15:0] c6 = c5[0] ? ({1'b0, c5[15:1]} ^ 16'hA001) : {1'b0, c5[15:1]};\n  wire [15:0] c7 = c6[0] ? ({1'b0, c6[15:1]} ^ 16'hA001) : {1'b0, c6[15:1]};\n  assign crc_o = c7;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 642,
+    "basis": "draft Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "data_in_high_byte",
+   "description": "data_i XORed into bits 15 to 8",
+   "code": "module TopModule(input [15:0] crc_i, input [7:0] data_i, output [15:0] crc_o);\n  wire [15:0] c0 = crc_i ^ {data_i, 8'h00};\n  wire [15:0] c1 = c0[0] ? ({1'b0, c0[15:1]} ^ 16'hA001) : {1'b0, c0[15:1]};\n  wire [15:0] c2 = c1[0] ? ({1'b0, c1[15:1]} ^ 16'hA001) : {1'b0, c1[15:1]};\n  wire [15:0] c3 = c2[0] ? ({1'b0, c2[15:1]} ^ 16'hA001) : {1'b0, c2[15:1]};\n  wire [15:0] c4 = c3[0] ? ({1'b0, c3[15:1]} ^ 16'hA001) : {1'b0, c3[15:1]};\n  wire [15:0] c5 = c4[0] ? ({1'b0, c4[15:1]} ^ 16'hA001) : {1'b0, c4[15:1]};\n  wire [15:0] c6 = c5[0] ? ({1'b0, c5[15:1]} ^ 16'hA001) : {1'b0, c5[15:1]};\n  wire [15:0] c7 = c6[0] ? ({1'b0, c6[15:1]} ^ 16'hA001) : {1'b0, c6[15:1]};\n  wire [15:0] c8 = c7[0] ? ({1'b0, c7[15:1]} ^ 16'hA001) : {1'b0, c7[15:1]};\n  assign crc_o = c8;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 596,
+    "basis": "draft Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "initial XOR with data in the low byte",
+   "8 steps, both branches of the step",
+   "0 shifted in at bit 15"
+  ],
+  "draft_model_check": {
+   "universe": 100000,
+   "description_vs_reference": 0,
+   "candidates": {
+    "P1": [
+     "correct",
+     0
+    ],
+    "W1": [
+     "wrong",
+     99642
+    ],
+    "W2": [
+     "wrong",
+     99997
+    ],
+    "W3": [
+     "wrong",
+     99611
+    ]
+   }
+  }
+ },
+ "validation_note": "Draft candidates and Python-model predictions recovered before real-tool qualification. Injected bugs are validation controls only; live collection starts from descriptions."
+}

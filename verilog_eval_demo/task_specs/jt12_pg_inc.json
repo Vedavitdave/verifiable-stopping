@@ -1,0 +1,138 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "jt12_pg_inc",
+ "provenance": {
+  "source": "GitHub",
+  "project": "jt12",
+  "project_url": "https://github.com/jotego/jt12",
+  "commit": "efa4068a12c9771643fb98bcaaea58c860f5b000",
+  "audit_id": "JT12-PG-INC",
+  "upstream_file": "hdl/jt12_pg_inc.v",
+  "local_file": "external_sources/source_audit/jt12/efa4068a12c9/hdl/jt12_pg_inc.v",
+  "source_sha256": "5c766037c4138062ce2e2b5a6c9442d6fc9b4c9338739ac9e8ae2ee8be0ded9c",
+  "license": "GPL-3.0-or-later",
+  "license_evidence": "LICENSE + per-file GPL header",
+  "screening_record": "verilog_eval_demo/task_specs/source_audit/r4_offline.json",
+  "relationship_group": "jotego",
+  "relationship_note": "author group jotego (jt12, jt51)"
+ },
+ "reference": {
+  "top": "jt12_pg_inc",
+  "parameters": {},
+  "core_module_name": "pkg_jt12_pg_inc_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "block",
+   "direction": "input",
+   "width": 3
+  },
+  {
+   "name": "fnum",
+   "direction": "input",
+   "width": 11
+  },
+  {
+   "name": "pm_offset",
+   "direction": "input",
+   "width": 9
+  },
+  {
+   "name": "phinc_pure",
+   "direction": "output",
+   "width": 17
+  }
+ ],
+ "description": "This circuit computes the phase increment of an FM-synthesis operator from its block (octave), its frequency number and a signed pitch-modulation offset. It is purely combinational: the outputs depend only on the current inputs. Bit 0 is the least significant bit.\n - Read pm_offset as a signed 9-bit two's-complement number (-256 to 255); block and fnum are unsigned.\n - Let t = (2 * fnum + pm_offset) modulo 4096, so t is a 12-bit unsigned value (a negative sum wraps around).\n - phinc_pure (17 bits) is t / 4 rounded down when block = 0, t / 2 rounded down when block = 1, t when block = 2, and t multiplied by 2 to the power (block - 2) when block is 3 to 7.\nFor example (hex values), block = 3, fnum = 400, pm_offset = 0 gives 1000; block = 0, fnum = 0, pm_offset = 1FF (that is, -1) gives 3FF; block = 7, fnum = 7FF, pm_offset = 0FF gives 1FA0.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "a 12-bit sum and a case on block",
+   "code": "module TopModule(input [2:0] block, input [10:0] fnum, input [8:0] pm_offset, output [16:0] phinc_pure);\n  wire [11:0] t = {fnum, 1'b0} + {{3{pm_offset[8]}}, pm_offset};\n  reg [16:0] r;\n  always @(*) begin\n    case (block)\n      3'd0: r = t >> 2;\n      3'd1: r = t >> 1;\n      3'd2: r = t;\n      3'd3: r = t << 1;\n      3'd4: r = t << 2;\n      3'd5: r = t << 3;\n      3'd6: r = t << 4;\n      default: r = t << 5;\n    endcase\n  end\n  assign phinc_pure = r;\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "zero_extension",
+   "description": "pm_offset zero-extended instead of sign-extended",
+   "code": "module TopModule(input [2:0] block, input [10:0] fnum, input [8:0] pm_offset, output [16:0] phinc_pure);\n  wire [11:0] t = {fnum, 1'b0} + {3'b000, pm_offset};\n  reg [16:0] r;\n  always @(*) begin\n    case (block)\n      3'd0: r = t >> 2;\n      3'd1: r = t >> 1;\n      3'd2: r = t;\n      3'd3: r = t << 1;\n      3'd4: r = t << 2;\n      3'd5: r = t << 3;\n      3'd6: r = t << 4;\n      default: r = t << 5;\n    endcase\n  end\n  assign phinc_pure = r;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 310,
+    "basis": "draft Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "shift_swap",
+   "description": "block 0 and block 1 shifts swapped",
+   "code": "module TopModule(input [2:0] block, input [10:0] fnum, input [8:0] pm_offset, output [16:0] phinc_pure);\n  wire [11:0] t = {fnum, 1'b0} + {{3{pm_offset[8]}}, pm_offset};\n  reg [16:0] r;\n  always @(*) begin\n    case (block)\n      3'd0: r = t >> 1;\n      3'd1: r = t >> 2;\n      3'd2: r = t;\n      3'd3: r = t << 1;\n      3'd4: r = t << 2;\n      3'd5: r = t << 3;\n      3'd6: r = t << 4;\n      default: r = t << 5;\n    endcase\n  end\n  assign phinc_pure = r;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 183,
+    "basis": "draft Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "no_wrap",
+   "description": "t kept to 13 bits, so the sum does not wrap at 4096",
+   "code": "module TopModule(input [2:0] block, input [10:0] fnum, input [8:0] pm_offset, output [16:0] phinc_pure);\n  wire [12:0] t = {2'b0, fnum} * 2 + {{4{pm_offset[8]}}, pm_offset};\n  reg [16:0] r;\n  always @(*) begin\n    case (block)\n      3'd0: r = t >> 2;\n      3'd1: r = t >> 1;\n      3'd2: r = t;\n      3'd3: r = t << 1;\n      3'd4: r = t << 2;\n      3'd5: r = t << 3;\n      3'd6: r = t << 4;\n      default: r = t << 5;\n    endcase\n  end\n  assign phinc_pure = r;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 24,
+    "basis": "draft Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "pm_offset signedness stated",
+   "modulo 4096 wrap stated",
+   "phinc for every block 0-7"
+  ],
+  "draft_model_check": {
+   "universe": 100000,
+   "description_vs_reference": 0,
+   "candidates": {
+    "P1": [
+     "correct",
+     0
+    ],
+    "W1": [
+     "wrong",
+     50011
+    ],
+    "W2": [
+     "wrong",
+     25259
+    ],
+    "W3": [
+     "wrong",
+     2700
+    ]
+   }
+  }
+ },
+ "validation_note": "Draft candidates and Python-model predictions recovered before real-tool qualification. Injected bugs are validation controls only; live collection starts from descriptions."
+}
