@@ -1,0 +1,299 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "serv_rf_if",
+ "provenance": {
+  "source": "GitHub",
+  "project": "serv",
+  "project_url": "https://github.com/olofk/serv",
+  "commit": "f200eb2ed7b69ac1c6b8eddd47654522aeee5ce8",
+  "audit_id": "SERV-RF-IF",
+  "upstream_file": "rtl/serv_rf_if.v",
+  "local_file": "external_sources/source_audit/serv/f200eb2ed7b6/rtl/serv_rf_if.v",
+  "source_sha256": "63fd0d2ec2f89201b20690c467ebbcae964a85b4570254a95154f832cf0dcb2e",
+  "license": "ISC",
+  "license_evidence": "LICENSE + per-file SPDX ISC",
+  "screening_record": "verilog_eval_demo/task_specs/source_audit/r4_offline.json",
+  "relationship_group": "serv",
+  "relationship_note": "none"
+ },
+ "reference": {
+  "top": "serv_rf_if",
+  "parameters": {
+   "WITH_CSR": 1,
+   "W": 1,
+   "B": 0
+  },
+  "core_module_name": "pkg_serv_rf_if_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "i_cnt_en",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_rdata0",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_rdata1",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_trap",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_mret",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_mepc",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_mtval_pc",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_bufreg_q",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_bad_pc",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_csr_en",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_csr_addr",
+   "direction": "input",
+   "width": 2
+  },
+  {
+   "name": "i_csr",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_rd_wen",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_rd_waddr",
+   "direction": "input",
+   "width": 5
+  },
+  {
+   "name": "i_ctrl_rd",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_alu_rd",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_rd_alu_en",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_csr_rd",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_rd_csr_en",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_mem_rd",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_rd_mem_en",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "i_rs1_raddr",
+   "direction": "input",
+   "width": 5
+  },
+  {
+   "name": "i_rs2_raddr",
+   "direction": "input",
+   "width": 5
+  },
+  {
+   "name": "o_wreg0",
+   "direction": "output",
+   "width": 6
+  },
+  {
+   "name": "o_wreg1",
+   "direction": "output",
+   "width": 6
+  },
+  {
+   "name": "o_wen0",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "o_wen1",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "o_wdata0",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "o_wdata1",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "o_rreg0",
+   "direction": "output",
+   "width": 6
+  },
+  {
+   "name": "o_rreg1",
+   "direction": "output",
+   "width": 6
+  },
+  {
+   "name": "o_csr_pc",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "o_csr",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "o_rs1",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "o_rs2",
+   "direction": "output",
+   "width": 1
+  }
+ ],
+ "description": "This circuit routes register-file read and write ports for a bit-serial RISC-V core with four extra machine registers. It is purely combinational: the outputs depend only on the current inputs. Multi-bit values are unsigned with bit 0 least significant; values written as 6-digit patterns are binary.\n - Write data: write_value = (i_rd_alu_en AND i_alu_rd) OR (i_rd_csr_en AND i_csr_rd) OR (i_rd_mem_en AND i_mem_rd) OR i_ctrl_rd. trap_value = i_bad_pc when i_mtval_pc is 1, and i_bufreg_q otherwise. When i_trap is 1: o_wdata0 = trap_value and o_wdata1 = i_mepc. When i_trap is 0: o_wdata0 = write_value and o_wdata1 = i_csr.\n - Write addresses: when i_trap is 1, o_wreg0 = 100011 and o_wreg1 = 100010. When i_trap is 0, o_wreg0 is i_rd_waddr with a 0 added on top (bit 5 = 0), and o_wreg1 = 1000 followed by i_csr_addr (bits 5 to 2 are 1000, bits 1 to 0 are i_csr_addr).\n - Write enables: o_wen0 = i_cnt_en AND (i_trap OR (i_rd_wen AND i_rd_waddr is not zero)). o_wen1 = i_cnt_en AND (i_trap OR i_csr_en).\n - Read addresses: o_rreg0 is i_rs1_raddr with bit 5 = 0. Let q = 1 when i_trap, i_mret and i_csr_en are all 0, and q = 0 otherwise. o_rreg1 bit 5 = NOT q; o_rreg1 bits 4 to 2 = i_rs2_raddr[4:2] when q = 1 and 000 when q = 0; o_rreg1 bit 1 = i_mret OR (i_csr_en AND i_csr_addr[1]) OR (q AND i_rs2_raddr[1]); o_rreg1 bit 0 = i_trap OR (i_csr_en AND i_csr_addr[0]) OR (q AND i_rs2_raddr[0]).\n - Read data: o_rs1 = i_rdata0; o_rs2 = i_rdata1; o_csr_pc = i_rdata1; o_csr = i_rdata1 AND i_csr_en.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "each output written out",
+   "code": "module TopModule(input i_cnt_en, input i_rdata0, input i_rdata1, input i_trap, input i_mret, input i_mepc, input i_mtval_pc, input i_bufreg_q, input i_bad_pc, input i_csr_en, input [1:0] i_csr_addr, input i_csr, input i_rd_wen, input [4:0] i_rd_waddr, input i_ctrl_rd, input i_alu_rd, input i_rd_alu_en, input i_csr_rd, input i_rd_csr_en, input i_mem_rd, input i_rd_mem_en, input [4:0] i_rs1_raddr, input [4:0] i_rs2_raddr, output [5:0] o_wreg0, output [5:0] o_wreg1, output o_wen0, output o_wen1, output o_wdata0, output o_wdata1, output [5:0] o_rreg0, output [5:0] o_rreg1, output o_csr_pc, output o_csr, output o_rs1, output o_rs2);\n  wire rd = (i_rd_alu_en & i_alu_rd) | (i_rd_csr_en & i_csr_rd) | (i_rd_mem_en & i_mem_rd) | i_ctrl_rd;\n  wire mtval = i_mtval_pc ? i_bad_pc : i_bufreg_q;\n  assign o_wdata0 = i_trap ? mtval : rd;\n  assign o_wdata1 = i_trap ? i_mepc : i_csr;\n  assign o_wreg0 = i_trap ? 6'b100011 : {1'b0, i_rd_waddr};\n  assign o_wreg1 = i_trap ? 6'b100010 : {4'b1000, i_csr_addr};\n  assign o_wen0 = i_cnt_en & (i_trap | (i_rd_wen & (|i_rd_waddr)));\n  assign o_wen1 = i_cnt_en & (i_trap | i_csr_en);\n  assign o_rreg0 = {1'b0, i_rs1_raddr};\n  wire q = ~(i_trap | i_mret | i_csr_en);\n  assign o_rreg1[5] = ~q;\n  assign o_rreg1[4:2] = q ? i_rs2_raddr[4:2] : 3'b000;\n  assign o_rreg1[1] = i_mret | (i_csr_en & i_csr_addr[1]) | (q & i_rs2_raddr[1]);\n  assign o_rreg1[0] = i_trap | (i_csr_en & i_csr_addr[0]) | (q & i_rs2_raddr[0]);\n  assign o_rs1 = i_rdata0;\n  assign o_rs2 = i_rdata1;\n  assign o_csr_pc = i_rdata1;\n  assign o_csr = i_rdata1 & i_csr_en;\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "x0_write_allowed",
+   "description": "o_wen0 ignores whether i_rd_waddr is zero",
+   "code": "module TopModule(input i_cnt_en, input i_rdata0, input i_rdata1, input i_trap, input i_mret, input i_mepc, input i_mtval_pc, input i_bufreg_q, input i_bad_pc, input i_csr_en, input [1:0] i_csr_addr, input i_csr, input i_rd_wen, input [4:0] i_rd_waddr, input i_ctrl_rd, input i_alu_rd, input i_rd_alu_en, input i_csr_rd, input i_rd_csr_en, input i_mem_rd, input i_rd_mem_en, input [4:0] i_rs1_raddr, input [4:0] i_rs2_raddr, output [5:0] o_wreg0, output [5:0] o_wreg1, output o_wen0, output o_wen1, output o_wdata0, output o_wdata1, output [5:0] o_rreg0, output [5:0] o_rreg1, output o_csr_pc, output o_csr, output o_rs1, output o_rs2);\n  wire rd = (i_rd_alu_en & i_alu_rd) | (i_rd_csr_en & i_csr_rd) | (i_rd_mem_en & i_mem_rd) | i_ctrl_rd;\n  wire mtval = i_mtval_pc ? i_bad_pc : i_bufreg_q;\n  assign o_wdata0 = i_trap ? mtval : rd;\n  assign o_wdata1 = i_trap ? i_mepc : i_csr;\n  assign o_wreg0 = i_trap ? 6'b100011 : {1'b0, i_rd_waddr};\n  assign o_wreg1 = i_trap ? 6'b100010 : {4'b1000, i_csr_addr};\n  assign o_wen0 = i_cnt_en & (i_trap | i_rd_wen);\n  assign o_wen1 = i_cnt_en & (i_trap | i_csr_en);\n  assign o_rreg0 = {1'b0, i_rs1_raddr};\n  wire q = ~(i_trap | i_mret | i_csr_en);\n  assign o_rreg1[5] = ~q;\n  assign o_rreg1[4:2] = q ? i_rs2_raddr[4:2] : 3'b000;\n  assign o_rreg1[1] = i_mret | (i_csr_en & i_csr_addr[1]) | (q & i_rs2_raddr[1]);\n  assign o_rreg1[0] = i_trap | (i_csr_en & i_csr_addr[0]) | (q & i_rs2_raddr[0]);\n  assign o_rs1 = i_rdata0;\n  assign o_rs2 = i_rdata1;\n  assign o_csr_pc = i_rdata1;\n  assign o_csr = i_rdata1 & i_csr_en;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 3,
+    "basis": "draft Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "trap_registers_swapped",
+   "description": "on a trap o_wreg0 and o_wreg1 swapped",
+   "code": "module TopModule(input i_cnt_en, input i_rdata0, input i_rdata1, input i_trap, input i_mret, input i_mepc, input i_mtval_pc, input i_bufreg_q, input i_bad_pc, input i_csr_en, input [1:0] i_csr_addr, input i_csr, input i_rd_wen, input [4:0] i_rd_waddr, input i_ctrl_rd, input i_alu_rd, input i_rd_alu_en, input i_csr_rd, input i_rd_csr_en, input i_mem_rd, input i_rd_mem_en, input [4:0] i_rs1_raddr, input [4:0] i_rs2_raddr, output [5:0] o_wreg0, output [5:0] o_wreg1, output o_wen0, output o_wen1, output o_wdata0, output o_wdata1, output [5:0] o_rreg0, output [5:0] o_rreg1, output o_csr_pc, output o_csr, output o_rs1, output o_rs2);\n  wire rd = (i_rd_alu_en & i_alu_rd) | (i_rd_csr_en & i_csr_rd) | (i_rd_mem_en & i_mem_rd) | i_ctrl_rd;\n  wire mtval = i_mtval_pc ? i_bad_pc : i_bufreg_q;\n  assign o_wdata0 = i_trap ? mtval : rd;\n  assign o_wdata1 = i_trap ? i_mepc : i_csr;\n  assign o_wreg0 = i_trap ? 6'b100010 : {1'b0, i_rd_waddr};\n  assign o_wreg1 = i_trap ? 6'b100011 : {4'b1000, i_csr_addr};\n  assign o_wen0 = i_cnt_en & (i_trap | (i_rd_wen & (|i_rd_waddr)));\n  assign o_wen1 = i_cnt_en & (i_trap | i_csr_en);\n  assign o_rreg0 = {1'b0, i_rs1_raddr};\n  wire q = ~(i_trap | i_mret | i_csr_en);\n  assign o_rreg1[5] = ~q;\n  assign o_rreg1[4:2] = q ? i_rs2_raddr[4:2] : 3'b000;\n  assign o_rreg1[1] = i_mret | (i_csr_en & i_csr_addr[1]) | (q & i_rs2_raddr[1]);\n  assign o_rreg1[0] = i_trap | (i_csr_en & i_csr_addr[0]) | (q & i_rs2_raddr[0]);\n  assign o_rs1 = i_rdata0;\n  assign o_rs2 = i_rdata1;\n  assign o_csr_pc = i_rdata1;\n  assign o_csr = i_rdata1 & i_csr_en;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 310,
+    "basis": "draft Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "mret_address",
+   "description": "o_rreg1 bit 1 leaves out i_mret",
+   "code": "module TopModule(input i_cnt_en, input i_rdata0, input i_rdata1, input i_trap, input i_mret, input i_mepc, input i_mtval_pc, input i_bufreg_q, input i_bad_pc, input i_csr_en, input [1:0] i_csr_addr, input i_csr, input i_rd_wen, input [4:0] i_rd_waddr, input i_ctrl_rd, input i_alu_rd, input i_rd_alu_en, input i_csr_rd, input i_rd_csr_en, input i_mem_rd, input i_rd_mem_en, input [4:0] i_rs1_raddr, input [4:0] i_rs2_raddr, output [5:0] o_wreg0, output [5:0] o_wreg1, output o_wen0, output o_wen1, output o_wdata0, output o_wdata1, output [5:0] o_rreg0, output [5:0] o_rreg1, output o_csr_pc, output o_csr, output o_rs1, output o_rs2);\n  wire rd = (i_rd_alu_en & i_alu_rd) | (i_rd_csr_en & i_csr_rd) | (i_rd_mem_en & i_mem_rd) | i_ctrl_rd;\n  wire mtval = i_mtval_pc ? i_bad_pc : i_bufreg_q;\n  assign o_wdata0 = i_trap ? mtval : rd;\n  assign o_wdata1 = i_trap ? i_mepc : i_csr;\n  assign o_wreg0 = i_trap ? 6'b100011 : {1'b0, i_rd_waddr};\n  assign o_wreg1 = i_trap ? 6'b100010 : {4'b1000, i_csr_addr};\n  assign o_wen0 = i_cnt_en & (i_trap | (i_rd_wen & (|i_rd_waddr)));\n  assign o_wen1 = i_cnt_en & (i_trap | i_csr_en);\n  assign o_rreg0 = {1'b0, i_rs1_raddr};\n  wire q = ~(i_trap | i_mret | i_csr_en);\n  assign o_rreg1[5] = ~q;\n  assign o_rreg1[4:2] = q ? i_rs2_raddr[4:2] : 3'b000;\n  assign o_rreg1[1] = (i_csr_en & i_csr_addr[1]) | (q & i_rs2_raddr[1]);\n  assign o_rreg1[0] = i_trap | (i_csr_en & i_csr_addr[0]) | (q & i_rs2_raddr[0]);\n  assign o_rs1 = i_rdata0;\n  assign o_rs2 = i_rdata1;\n  assign o_csr_pc = i_rdata1;\n  assign o_csr = i_rdata1 & i_csr_en;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 194,
+    "basis": "draft Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "wdata for both i_trap values",
+   "wreg for both i_trap values",
+   "wen conditions incl. waddr zero",
+   "q defined; every rreg1 bit given",
+   "every read-data output given"
+  ],
+  "draft_model_check": {
+   "universe": 102000,
+   "description_vs_reference": 0,
+   "candidates": {
+    "P1": [
+     "correct",
+     0
+    ],
+    "W1": [
+     "wrong",
+     627
+    ],
+    "W2": [
+     "wrong",
+     51053
+    ],
+    "W3": [
+     "wrong",
+     38269
+    ]
+   }
+  }
+ },
+ "validation_note": "Draft candidates and Python-model predictions recovered before real-tool qualification. Injected bugs are validation controls only; live collection starts from descriptions."
+}

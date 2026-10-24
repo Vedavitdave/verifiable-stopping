@@ -1,0 +1,153 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "c906_plic_arb4",
+ "provenance": {
+  "source": "GitHub",
+  "project": "openc906",
+  "project_url": "https://github.com/T-head-Semi/openc906",
+  "commit": "b0c06eb1f8b3bae663bd8b87eac89ff48e68a57f",
+  "audit_id": "C906-PLIC-ARB4",
+  "upstream_file": "C906_RTL_FACTORY/gen_rtl/plic/rtl/plic_granu2_arb.v",
+  "local_file": "external_sources/source_audit/openc906/b0c06eb1f8b3/C906_RTL_FACTORY/gen_rtl/plic/rtl/plic_granu2_arb.v",
+  "source_sha256": "d9fd79f30d6a968aa1d63588540445eb50f576f09238bb913810829a17983dbd",
+  "license": "Apache-2.0",
+  "license_evidence": "LICENSE + per-file Apache header",
+  "screening_record": "verilog_eval_demo/task_specs/source_audit/r4_offline.json",
+  "relationship_group": "openc906",
+  "relationship_note": "none"
+ },
+ "reference": {
+  "top": "plic_granu2_arb",
+  "parameters": {
+   "ID_NUM": 7,
+   "PRIO_BIT": 6
+  },
+  "core_module_name": "pkg_c906_plic_arb4_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "int_in_id",
+   "direction": "input",
+   "width": 28
+  },
+  {
+   "name": "int_in_prio",
+   "direction": "input",
+   "width": 24
+  },
+  {
+   "name": "int_in_req",
+   "direction": "input",
+   "width": 4
+  },
+  {
+   "name": "int_out_id",
+   "direction": "output",
+   "width": 7
+  },
+  {
+   "name": "int_out_prio",
+   "direction": "output",
+   "width": 6
+  },
+  {
+   "name": "int_out_req",
+   "direction": "output",
+   "width": 1
+  }
+ ],
+ "description": "This circuit picks the highest-priority request among four interrupt requesters. It is purely combinational: the outputs depend only on the current inputs. Requester k (k = 0 to 3) has a 7-bit id id_k = int_in_id[7k+6 : 7k], a 6-bit unsigned priority p_k = int_in_prio[6k+5 : 6k] and a request bit r_k = int_in_req[k]. The choice is made in two rounds.\n - Round 1, pair A (requesters 0 and 1): requester 0 wins if r_0 = 1 and either r_1 = 0 or p_0 >= p_1; otherwise requester 1 wins (this includes the situation where neither requests). Pair A is active if r_0 or r_1 is 1. Pair B (requesters 2 and 3) is decided the same way: requester 2 wins if r_2 = 1 and either r_3 = 0 or p_2 >= p_3; otherwise requester 3 wins; pair B is active if r_2 or r_3 is 1.\n - Round 2: the winner of pair A is chosen if pair A is active and either pair B is not active or (priority of pair A's winner) >= (priority of pair B's winner); otherwise the winner of pair B is chosen.\nint_out_id and int_out_prio are the id and priority of the chosen requester, even when nobody requests (then the chosen requester is 3). int_out_req is 1 when at least one r_k is 1, and 0 otherwise. Ties go to the lower-numbered side.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "two rounds written with wires",
+   "code": "module TopModule(input [27:0] int_in_id, input [23:0] int_in_prio, input [3:0] int_in_req, output [6:0] int_out_id, output [5:0] int_out_prio, output int_out_req);\n  wire [5:0] p0 = int_in_prio[5:0], p1 = int_in_prio[11:6], p2 = int_in_prio[17:12], p3 = int_in_prio[23:18];\n  wire [6:0] i0 = int_in_id[6:0], i1 = int_in_id[13:7], i2 = int_in_id[20:14], i3 = int_in_id[27:21];\n  wire [3:0] r = int_in_req;\n  wire sa = r[0] && (!r[1] || p0 >= p1);\n  wire sb = r[2] && (!r[3] || p2 >= p3);\n  wire oa = r[0] | r[1];\n  wire ob = r[2] | r[3];\n  wire [5:0] pa = sa ? p0 : p1;\n  wire [6:0] ia = sa ? i0 : i1;\n  wire [5:0] pb = sb ? p2 : p3;\n  wire [6:0] ib = sb ? i2 : i3;\n  wire sf = oa && (!ob || pa >= pb);\n  assign int_out_req = oa | ob;\n  assign int_out_prio = sf ? pa : pb;\n  assign int_out_id = sf ? ia : ib;\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "tie_rule",
+   "description": "first-round ties go to the higher-numbered requester",
+   "code": "module TopModule(input [27:0] int_in_id, input [23:0] int_in_prio, input [3:0] int_in_req, output [6:0] int_out_id, output [5:0] int_out_prio, output int_out_req);\n  wire [5:0] p0 = int_in_prio[5:0], p1 = int_in_prio[11:6], p2 = int_in_prio[17:12], p3 = int_in_prio[23:18];\n  wire [6:0] i0 = int_in_id[6:0], i1 = int_in_id[13:7], i2 = int_in_id[20:14], i3 = int_in_id[27:21];\n  wire [3:0] r = int_in_req;\n  wire sa = r[0] && (!r[1] || p0 > p1);\n  wire sb = r[2] && (!r[3] || p2 > p3);\n  wire oa = r[0] | r[1];\n  wire ob = r[2] | r[3];\n  wire [5:0] pa = sa ? p0 : p1;\n  wire [6:0] ia = sa ? i0 : i1;\n  wire [5:0] pb = sb ? p2 : p3;\n  wire [6:0] ib = sb ? i2 : i3;\n  wire sf = oa && (!ob || pa >= pb);\n  assign int_out_req = oa | ob;\n  assign int_out_prio = sf ? pa : pb;\n  assign int_out_id = sf ? ia : ib;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 40,
+    "basis": "draft Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "final_ignores_activity",
+   "description": "round 2 compares priorities without checking pair B is active",
+   "code": "module TopModule(input [27:0] int_in_id, input [23:0] int_in_prio, input [3:0] int_in_req, output [6:0] int_out_id, output [5:0] int_out_prio, output int_out_req);\n  wire [5:0] p0 = int_in_prio[5:0], p1 = int_in_prio[11:6], p2 = int_in_prio[17:12], p3 = int_in_prio[23:18];\n  wire [6:0] i0 = int_in_id[6:0], i1 = int_in_id[13:7], i2 = int_in_id[20:14], i3 = int_in_id[27:21];\n  wire [3:0] r = int_in_req;\n  wire sa = r[0] && (!r[1] || p0 >= p1);\n  wire sb = r[2] && (!r[3] || p2 >= p3);\n  wire oa = r[0] | r[1];\n  wire ob = r[2] | r[3];\n  wire [5:0] pa = sa ? p0 : p1;\n  wire [6:0] ia = sa ? i0 : i1;\n  wire [5:0] pb = sb ? p2 : p3;\n  wire [6:0] ib = sb ? i2 : i3;\n  wire sf = oa && (pa >= pb);\n  assign int_out_req = oa | ob;\n  assign int_out_prio = sf ? pa : pb;\n  assign int_out_id = sf ? ia : ib;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 34,
+    "basis": "draft Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "idle_zero",
+   "description": "id and priority forced to 0 when nobody requests",
+   "code": "module TopModule(input [27:0] int_in_id, input [23:0] int_in_prio, input [3:0] int_in_req, output [6:0] int_out_id, output [5:0] int_out_prio, output int_out_req);\n  wire [5:0] p0 = int_in_prio[5:0], p1 = int_in_prio[11:6], p2 = int_in_prio[17:12], p3 = int_in_prio[23:18];\n  wire [6:0] i0 = int_in_id[6:0], i1 = int_in_id[13:7], i2 = int_in_id[20:14], i3 = int_in_id[27:21];\n  wire [3:0] r = int_in_req;\n  wire sa = r[0] && (!r[1] || p0 >= p1);\n  wire sb = r[2] && (!r[3] || p2 >= p3);\n  wire oa = r[0] | r[1];\n  wire ob = r[2] | r[3];\n  wire [5:0] pa = sa ? p0 : p1;\n  wire [6:0] ia = sa ? i0 : i1;\n  wire [5:0] pb = sb ? p2 : p3;\n  wire [6:0] ib = sb ? i2 : i3;\n  wire sf = oa && (!ob || pa >= pb);\n  assign int_out_req = oa | ob;\n  assign int_out_prio = int_out_req ? (sf ? pa : pb) : 6'd0;\n  assign int_out_id = int_out_req ? (sf ? ia : ib) : 7'd0;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 115,
+    "basis": "draft Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "field positions for k = 0..3",
+   "round-1 rule incl. neither requesting",
+   "round-2 rule incl. B inactive",
+   "outputs when nobody requests",
+   "tie direction"
+  ],
+  "draft_model_check": {
+   "universe": 148000,
+   "description_vs_reference": 0,
+   "candidates": {
+    "P1": [
+     "correct",
+     0
+    ],
+    "W1": [
+     "wrong",
+     7750
+    ],
+    "W2": [
+     "wrong",
+     10057
+    ],
+    "W3": [
+     "wrong",
+     9295
+    ]
+   }
+  }
+ },
+ "validation_note": "Draft candidates and Python-model predictions recovered before real-tool qualification. Injected bugs are validation controls only; live collection starts from descriptions."
+}

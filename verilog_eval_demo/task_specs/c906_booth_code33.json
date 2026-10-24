@@ -1,0 +1,145 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "c906_booth_code33",
+ "provenance": {
+  "source": "GitHub",
+  "project": "openc906",
+  "project_url": "https://github.com/T-head-Semi/openc906",
+  "commit": "b0c06eb1f8b3bae663bd8b87eac89ff48e68a57f",
+  "audit_id": "C906-BOOTH-CODE33",
+  "upstream_file": "C906_RTL_FACTORY/gen_rtl/iu/rtl/booth_code_33_bit.v",
+  "local_file": "external_sources/source_audit/openc906/b0c06eb1f8b3/C906_RTL_FACTORY/gen_rtl/iu/rtl/booth_code_33_bit.v",
+  "source_sha256": "5e753cee10bb1ebeafe988abfeaf21a2f8a053b39383aff86c7f527db3e00a7b",
+  "license": "Apache-2.0",
+  "license_evidence": "LICENSE + per-file Apache header",
+  "screening_record": "verilog_eval_demo/task_specs/source_audit/r4_offline.json",
+  "relationship_group": "openc906",
+  "relationship_note": "none"
+ },
+ "reference": {
+  "top": "booth_code_33_bit",
+  "parameters": {
+   "SRC_WIDTH": 33
+  },
+  "core_module_name": "pkg_c906_booth_code33_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "A",
+   "direction": "input",
+   "width": 33
+  },
+  {
+   "name": "code",
+   "direction": "input",
+   "width": 3
+  },
+  {
+   "name": "h",
+   "direction": "output",
+   "width": 2
+  },
+  {
+   "name": "product",
+   "direction": "output",
+   "width": 33
+  },
+  {
+   "name": "sn",
+   "direction": "output",
+   "width": 1
+  }
+ ],
+ "description": "This circuit is one radix-4 Booth partial-product selector for a 33-bit multiplicand A. It is purely combinational: the outputs depend only on the current inputs. Bit 0 is the least significant bit; all operations are on the stated widths. The 3-bit input code selects:\n - product (33 bits): 0 when code is 000 or 111; A when code is 001 or 010; A[31:0] shifted left by one place with 0 in bit 0 (that is, 2 * A modulo 2^33) when code is 011; the bitwise inverse of A[31:0], shifted left by one place with 0 in bit 0, when code is 100; and the bitwise inverse of all 33 bits of A when code is 101 or 110.\n - sn (1 bit): 1 when code is 000 or 111; the inverse of A[32] when code is 001, 010 or 011; and A[32] itself when code is 100, 101 or 110.\n - h (2 bits): 10 when code is 100; 01 when code is 101 or 110; and 00 for every other code.\nCodes are written in binary. For example, with A = 1_0000_0001 (hex) and code = 100, product = 1FFFFFFFC (hex), sn = 1 and h = 10.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "one case statement for all three outputs",
+   "code": "module TopModule(input [32:0] A, input [2:0] code, output [1:0] h, output [32:0] product, output sn);\n  reg [32:0] p;\n  reg s;\n  reg [1:0] hh;\n  always @(*) begin\n    case (code)\n      3'b000: begin p = 33'd0; s = 1'b1; hh = 2'b00; end\n      3'b001: begin p = A; s = ~A[32]; hh = 2'b00; end\n      3'b010: begin p = A; s = ~A[32]; hh = 2'b00; end\n      3'b011: begin p = {A[31:0], 1'b0}; s = ~A[32]; hh = 2'b00; end\n      3'b100: begin p = {~A[31:0], 1'b0}; s = A[32]; hh = 2'b10; end\n      3'b101: begin p = ~A; s = A[32]; hh = 2'b01; end\n      3'b110: begin p = ~A; s = A[32]; hh = 2'b01; end\n      default: begin p = 33'd0; s = 1'b1; hh = 2'b00; end\n    endcase\n  end\n  assign product = p;\n  assign sn = s;\n  assign h = hh;\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "missing_double",
+   "description": "code 011 gives A instead of 2 * A",
+   "code": "module TopModule(input [32:0] A, input [2:0] code, output [1:0] h, output [32:0] product, output sn);\n  reg [32:0] p;\n  reg s;\n  reg [1:0] hh;\n  always @(*) begin\n    case (code)\n      3'b000: begin p = 33'd0; s = 1'b1; hh = 2'b00; end\n      3'b001: begin p = A; s = ~A[32]; hh = 2'b00; end\n      3'b010: begin p = A; s = ~A[32]; hh = 2'b00; end\n      3'b011: begin p = A; s = ~A[32]; hh = 2'b00; end\n      3'b100: begin p = {~A[31:0], 1'b0}; s = A[32]; hh = 2'b10; end\n      3'b101: begin p = ~A; s = A[32]; hh = 2'b01; end\n      3'b110: begin p = ~A; s = A[32]; hh = 2'b01; end\n      default: begin p = 33'd0; s = 1'b1; hh = 2'b00; end\n    endcase\n  end\n  assign product = p;\n  assign sn = s;\n  assign h = hh;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 66,
+    "basis": "draft Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "sign_bit_code7",
+   "description": "sn is 0 for code 111",
+   "code": "module TopModule(input [32:0] A, input [2:0] code, output [1:0] h, output [32:0] product, output sn);\n  reg [32:0] p;\n  reg s;\n  reg [1:0] hh;\n  always @(*) begin\n    case (code)\n      3'b000: begin p = 33'd0; s = 1'b1; hh = 2'b00; end\n      3'b001: begin p = A; s = ~A[32]; hh = 2'b00; end\n      3'b010: begin p = A; s = ~A[32]; hh = 2'b00; end\n      3'b011: begin p = {A[31:0], 1'b0}; s = ~A[32]; hh = 2'b00; end\n      3'b100: begin p = {~A[31:0], 1'b0}; s = A[32]; hh = 2'b10; end\n      3'b101: begin p = ~A; s = A[32]; hh = 2'b01; end\n      3'b110: begin p = ~A; s = A[32]; hh = 2'b01; end\n      default: begin p = 33'd0; s = 1'b0; hh = 2'b00; end\n    endcase\n  end\n  assign product = p;\n  assign sn = s;\n  assign h = hh;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 160,
+    "basis": "draft Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "h_code4",
+   "description": "h is 01 for code 100",
+   "code": "module TopModule(input [32:0] A, input [2:0] code, output [1:0] h, output [32:0] product, output sn);\n  reg [32:0] p;\n  reg s;\n  reg [1:0] hh;\n  always @(*) begin\n    case (code)\n      3'b000: begin p = 33'd0; s = 1'b1; hh = 2'b00; end\n      3'b001: begin p = A; s = ~A[32]; hh = 2'b00; end\n      3'b010: begin p = A; s = ~A[32]; hh = 2'b00; end\n      3'b011: begin p = {A[31:0], 1'b0}; s = ~A[32]; hh = 2'b00; end\n      3'b100: begin p = {~A[31:0], 1'b0}; s = A[32]; hh = 2'b01; end\n      3'b101: begin p = ~A; s = A[32]; hh = 2'b01; end\n      3'b110: begin p = ~A; s = A[32]; hh = 2'b01; end\n      default: begin p = 33'd0; s = 1'b1; hh = 2'b00; end\n    endcase\n  end\n  assign product = p;\n  assign sn = s;\n  assign h = hh;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 56,
+    "basis": "draft Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "product for all 8 codes",
+   "sn for all 8 codes",
+   "h for all 8 codes (explicit otherwise)"
+  ],
+  "draft_model_check": {
+   "universe": 100056,
+   "description_vs_reference": 0,
+   "candidates": {
+    "P1": [
+     "correct",
+     0
+    ],
+    "W1": [
+     "wrong",
+     12543
+    ],
+    "W2": [
+     "wrong",
+     12397
+    ],
+    "W3": [
+     "wrong",
+     12536
+    ]
+   }
+  }
+ },
+ "validation_note": "Draft candidates and Python-model predictions recovered before real-tool qualification. Injected bugs are validation controls only; live collection starts from descriptions."
+}

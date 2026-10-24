@@ -1,0 +1,155 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "jt12_eg_final",
+ "provenance": {
+  "source": "GitHub",
+  "project": "jt12",
+  "project_url": "https://github.com/jotego/jt12",
+  "commit": "efa4068a12c9771643fb98bcaaea58c860f5b000",
+  "audit_id": "JT12-EG-FINAL",
+  "upstream_file": "hdl/jt12_eg_final.v",
+  "local_file": "external_sources/source_audit/jt12/efa4068a12c9/hdl/jt12_eg_final.v",
+  "source_sha256": "cc718f292931b5039c1c793b743273efb69a21ad02d485ecb0c0e2e4367c8f75",
+  "license": "GPL-3.0-or-later",
+  "license_evidence": "LICENSE + per-file GPL header",
+  "screening_record": "verilog_eval_demo/task_specs/source_audit/r4_offline.json",
+  "relationship_group": "jotego",
+  "relationship_note": "author group jotego (jt12, jt51)"
+ },
+ "reference": {
+  "top": "jt12_eg_final",
+  "parameters": {},
+  "core_module_name": "pkg_jt12_eg_final_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "lfo_mod",
+   "direction": "input",
+   "width": 7
+  },
+  {
+   "name": "amsen",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "ams",
+   "direction": "input",
+   "width": 2
+  },
+  {
+   "name": "tl",
+   "direction": "input",
+   "width": 7
+  },
+  {
+   "name": "eg_pure_in",
+   "direction": "input",
+   "width": 10
+  },
+  {
+   "name": "ssg_inv",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "eg_limited",
+   "direction": "output",
+   "width": 10
+  }
+ ],
+ "description": "This circuit computes the final attenuation of an FM-synthesis envelope, including amplitude modulation and total level. It is purely combinational: the outputs depend only on the current inputs. All values are unsigned; bit 0 is the least significant bit.\n - Let v = lfo_mod[5:0] when lfo_mod[6] is 0, and v = 63 - lfo_mod[5:0] when lfo_mod[6] is 1.\n - The modulation amount a is 0 when amsen is 0. When amsen is 1: a = 0 when ams = 00, a = v / 4 rounded down when ams = 01, a = v when ams = 10, and a = 2 * v when ams = 11 (ams written in binary).\n - Let e = eg_pure_in when ssg_inv is 0, and e = (512 - eg_pure_in) modulo 1024 when ssg_inv is 1.\n - Let s = 8 * tl + e + a, computed exactly (no bits dropped).\n - eg_limited = s when s is less than 1024, and 1023 otherwise.\nFor example, lfo_mod = 70, amsen = 1, ams = 11 (binary), tl = 10, eg_pure_in = 100, ssg_inv = 0 (other values in hex) give eg_limited = 19E (hex); tl = 7F with the same other inputs gives 3FF; eg_pure_in = 300 and ssg_inv = 1 with tl = 0 and amsen = 0 give 300.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "one 12-bit sum and a saturation test",
+   "code": "module TopModule(input [6:0] lfo_mod, input amsen, input [1:0] ams, input [6:0] tl, input [9:0] eg_pure_in, input ssg_inv, output [9:0] eg_limited);\n  wire [5:0] v = lfo_mod[6] ? ~lfo_mod[5:0] : lfo_mod[5:0];\n  wire [11:0] a = !amsen ? 12'd0 : (ams == 2'b01) ? {8'd0, v[5:2]} : (ams == 2'b10) ? {6'd0, v} : (ams == 2'b11) ? {5'd0, v, 1'b0} : 12'd0;\n  wire [9:0] e = ssg_inv ? (10'h200 - eg_pure_in) : eg_pure_in;\n  wire [11:0] s = {2'b00, tl, 3'b000} + {2'b00, e} + a;\n  assign eg_limited = (s[11:10] != 2'b00) ? 10'h3ff : s[9:0];\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "saturation_threshold",
+   "description": "saturates only when bit 11 of the sum is set",
+   "code": "module TopModule(input [6:0] lfo_mod, input amsen, input [1:0] ams, input [6:0] tl, input [9:0] eg_pure_in, input ssg_inv, output [9:0] eg_limited);\n  wire [5:0] v = lfo_mod[6] ? ~lfo_mod[5:0] : lfo_mod[5:0];\n  wire [11:0] a = !amsen ? 12'd0 : (ams == 2'b01) ? {8'd0, v[5:2]} : (ams == 2'b10) ? {6'd0, v} : (ams == 2'b11) ? {5'd0, v, 1'b0} : 12'd0;\n  wire [9:0] e = ssg_inv ? (10'h200 - eg_pure_in) : eg_pure_in;\n  wire [11:0] s = {2'b00, tl, 3'b000} + {2'b00, e} + a;\n  assign eg_limited = (s[11]) ? 10'h3ff : s[9:0];\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 337,
+    "basis": "draft Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "inversion_constant",
+   "description": "ssg_inv uses 1024 - eg_pure_in",
+   "code": "module TopModule(input [6:0] lfo_mod, input amsen, input [1:0] ams, input [6:0] tl, input [9:0] eg_pure_in, input ssg_inv, output [9:0] eg_limited);\n  wire [5:0] v = lfo_mod[6] ? ~lfo_mod[5:0] : lfo_mod[5:0];\n  wire [11:0] a = !amsen ? 12'd0 : (ams == 2'b01) ? {8'd0, v[5:2]} : (ams == 2'b10) ? {6'd0, v} : (ams == 2'b11) ? {5'd0, v, 1'b0} : 12'd0;\n  wire [9:0] e = ssg_inv ? (10'd0 - eg_pure_in) : eg_pure_in;\n  wire [11:0] s = {2'b00, tl, 3'b000} + {2'b00, e} + a;\n  assign eg_limited = (s[11:10] != 2'b00) ? 10'h3ff : s[9:0];\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 212,
+    "basis": "draft Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "modulation_scale",
+   "description": "ams = 01 gives v / 2",
+   "code": "module TopModule(input [6:0] lfo_mod, input amsen, input [1:0] ams, input [6:0] tl, input [9:0] eg_pure_in, input ssg_inv, output [9:0] eg_limited);\n  wire [5:0] v = lfo_mod[6] ? ~lfo_mod[5:0] : lfo_mod[5:0];\n  wire [11:0] a = !amsen ? 12'd0 : (ams == 2'b01) ? {7'd0, v[5:1]} : (ams == 2'b10) ? {6'd0, v} : (ams == 2'b11) ? {5'd0, v, 1'b0} : 12'd0;\n  wire [9:0] e = ssg_inv ? (10'h200 - eg_pure_in) : eg_pure_in;\n  wire [11:0] s = {2'b00, tl, 3'b000} + {2'b00, e} + a;\n  assign eg_limited = (s[11:10] != 2'b00) ? 10'h3ff : s[9:0];\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 24,
+    "basis": "draft Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "v for both lfo_mod[6] values",
+   "a: amsen = 0 and all four ams codes",
+   "e for both ssg_inv values, modulo stated",
+   "exact sum stated (no bits dropped)",
+   "saturation: both sides of 1024"
+  ],
+  "draft_model_check": {
+   "universe": 100000,
+   "description_vs_reference": 0,
+   "candidates": {
+    "P1": [
+     "correct",
+     0
+    ],
+    "W1": [
+     "wrong",
+     50902
+    ],
+    "W2": [
+     "wrong",
+     37072
+    ],
+    "W3": [
+     "wrong",
+     5941
+    ]
+   }
+  }
+ },
+ "validation_note": "Draft candidates and Python-model predictions recovered before real-tool qualification. Injected bugs are validation controls only; live collection starts from descriptions."
+}

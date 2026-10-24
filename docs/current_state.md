@@ -701,6 +701,12 @@ contamination risk. Not mitigated.
   See `docs/collection_b3.md` for launch procedure and `docs/b3_port_mapping_fix.md` for the fix.
 
 
+- **B3 submitted; B4 prepared and Mac-qualified (D-107):** B3 job `25934993.pbs101` was confirmed submitted;
+  its latest pasted state was queued. Eight new B4 tasks pass all real-tool package checks.
+  B4 has a runner, lock and 48-file input bundle; no B4 live model call or submission yet.
+  Use a separate NSCC checkout so B3's expected commit is preserved. Hold jt12/jt51 together
+  as the jotego family in future GBT testing. Details: `docs/rolling_pool_r4.md`.
+
 ## Exact recommended next step
 
 1. ~~Tag `baseline-v1` and push it.~~ **Done** — `baseline-v1` and `legacy-fixed-ladder` are both

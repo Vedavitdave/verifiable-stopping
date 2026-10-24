@@ -1,0 +1,695 @@
+{
+ "checker": "formal_equivalence/v3",
+ "failed": [],
+ "ok": [
+  "JT12-PG-DETUNE",
+  "JT12-EG-FINAL",
+  "JT12-PG-INC",
+  "JT51-LIN2EXP",
+  "USBH-CRC16",
+  "C906-BOOTH-CODE33",
+  "C906-PLIC-ARB4",
+  "SERV-RF-IF"
+ ],
+ "rows": [
+  {
+   "id": "JT12-PG-DETUNE",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$add",
+     "$eq",
+     "$gt",
+     "$logic_not",
+     "$mux",
+     "$not",
+     "$pmux",
+     "$reduce_and",
+     "$reduce_or",
+     "$sub"
+    ],
+    "elapsed_s": 0.071,
+    "error": "",
+    "interface": {
+     "block": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 3
+     },
+     "detune": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 3
+     },
+     "detune_signed": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 1,
+      "upto": 0,
+      "width": 6
+     },
+     "fnum": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 11
+     },
+     "keycode": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 5
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "JT12-EG-FINAL",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$add",
+     "$eq",
+     "$logic_not",
+     "$mux",
+     "$not",
+     "$pmux",
+     "$sub"
+    ],
+    "elapsed_s": 0.054,
+    "error": "",
+    "interface": {
+     "ams": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 2
+     },
+     "amsen": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "eg_limited": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 10
+     },
+     "eg_pure_in": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 10
+     },
+     "lfo_mod": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 7
+     },
+     "ssg_inv": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "tl": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 7
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "JT12-PG-INC",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$add",
+     "$eq",
+     "$logic_not",
+     "$pmux"
+    ],
+    "elapsed_s": 0.043,
+    "error": "",
+    "interface": {
+     "block": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 3
+     },
+     "fnum": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 11
+     },
+     "phinc_pure": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 17
+     },
+     "pm_offset": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 1,
+      "upto": 0,
+      "width": 9
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "JT51-LIN2EXP",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$eq",
+     "$logic_not",
+     "$pmux"
+    ],
+    "elapsed_s": 0.048,
+    "error": "",
+    "interface": {
+     "exp": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 3
+     },
+     "lin": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 16
+     },
+     "man": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 10
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "USBH-CRC16",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$xor"
+    ],
+    "elapsed_s": 0.07,
+    "error": "",
+    "interface": {
+     "crc_i": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 16
+     },
+     "crc_o": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 16
+     },
+     "data_i": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 8
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "C906-BOOTH-CODE33",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$eq",
+     "$logic_not",
+     "$not",
+     "$pmux"
+    ],
+    "elapsed_s": 0.061,
+    "error": "",
+    "interface": {
+     "A": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 33
+     },
+     "code": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 3
+     },
+     "h": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 2
+     },
+     "product": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 33
+     },
+     "sn": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "C906-PLIC-ARB4",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$ge",
+     "$logic_and",
+     "$logic_not",
+     "$logic_or",
+     "$mux"
+    ],
+    "elapsed_s": 0.051,
+    "error": "",
+    "interface": {
+     "int_in_id": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 28
+     },
+     "int_in_prio": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 24
+     },
+     "int_in_req": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 4
+     },
+     "int_out_id": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 7
+     },
+     "int_out_prio": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 6
+     },
+     "int_out_req": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "SERV-RF-IF",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$and",
+     "$logic_not",
+     "$mux",
+     "$or",
+     "$reduce_or"
+    ],
+    "elapsed_s": 0.046,
+    "error": "",
+    "interface": {
+     "i_alu_rd": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_bad_pc": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_bufreg_q": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_cnt_en": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_csr": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_csr_addr": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 2
+     },
+     "i_csr_en": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_csr_rd": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_ctrl_rd": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_mem_rd": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_mepc": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_mret": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_mtval_pc": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_rd_alu_en": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_rd_csr_en": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_rd_mem_en": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_rd_waddr": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 5
+     },
+     "i_rd_wen": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_rdata0": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_rdata1": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "i_rs1_raddr": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 5
+     },
+     "i_rs2_raddr": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 5
+     },
+     "i_trap": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "o_csr": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "o_csr_pc": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "o_rreg0": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 6
+     },
+     "o_rreg1": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 6
+     },
+     "o_rs1": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "o_rs2": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "o_wdata0": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "o_wdata1": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "o_wen0": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "o_wen1": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "o_wreg0": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 6
+     },
+     "o_wreg1": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 6
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  }
+ ],
+ "tool_versions": {
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "yosys": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)"
+ }
+}

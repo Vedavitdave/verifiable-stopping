@@ -530,6 +530,150 @@
         "collection_b3"
       ],
       "status_note": "AI technical self-review at the user's request; NOT independent human certification; an independent (human or other-model) review is still recommended before results are reported"
+    },
+    {
+      "task_id": "jt12_pg_detune",
+      "package_version": "v5",
+      "prompt_sha256": "ebec0c2c5c8453d22b2d3576eb1b9fba21ca9eb466b173105fd48663356d98bd",
+      "kind": "ai_technical_review",
+      "reviewer": "Codex (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-23",
+      "scope": "Recovered Claude draft checked against pinned upstream RTL: exact interface, binary-input behaviour, widths, conditional scope and examples.",
+      "method": "Read source and description; recovered draft reference/description emulations agree on the declared input sample; real Icarus/Yosys qualification passes reference self-check, correct control proof, all three wrong controls and scripted gated repair loop. Source signed ports are exposed as raw binary vectors; signed arithmetic is explicitly described.",
+      "finding": "Approved for exploratory collection_b4 under the unchanged v5 contract.",
+      "limitations": "NOT independent human certification. Codex edited the drafts and reused Claude reference/description models, so these models are not independent validation. Formal control proof and prose review are complementary, not proof of natural-language uniqueness.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b4"
+      ],
+      "status_note": "AI technical review; NOT independent human certification. jt12 and jt51 must share held-out group jotego; project names alone must not split this family."
+    },
+    {
+      "task_id": "jt12_eg_final",
+      "package_version": "v5",
+      "prompt_sha256": "7776d03bccf0a06cee2a0a0e596a334345a52dacec1fd2b215755e2e01e5cc67",
+      "kind": "ai_technical_review",
+      "reviewer": "Codex (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-23",
+      "scope": "Recovered Claude draft checked against pinned upstream RTL: exact interface, binary-input behaviour, widths, conditional scope and examples.",
+      "method": "Read source and description; recovered draft reference/description emulations agree on the declared input sample; real Icarus/Yosys qualification passes reference self-check, correct control proof, all three wrong controls and scripted gated repair loop. Source signed ports are exposed as raw binary vectors; signed arithmetic is explicitly described.",
+      "finding": "Approved for exploratory collection_b4 under the unchanged v5 contract.",
+      "limitations": "NOT independent human certification. Codex edited the drafts and reused Claude reference/description models, so these models are not independent validation. Formal control proof and prose review are complementary, not proof of natural-language uniqueness.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b4"
+      ],
+      "status_note": "AI technical review; NOT independent human certification. jt12 and jt51 must share held-out group jotego; project names alone must not split this family."
+    },
+    {
+      "task_id": "jt12_pg_inc",
+      "package_version": "v5",
+      "prompt_sha256": "bd8e22a8d2f01b21e1f16a149a1dab35edbd34be3556cdf139a801db8408a67b",
+      "kind": "ai_technical_review",
+      "reviewer": "Codex (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-23",
+      "scope": "Recovered Claude draft checked against pinned upstream RTL: exact interface, binary-input behaviour, widths, conditional scope and examples.",
+      "method": "Read source and description; recovered draft reference/description emulations agree on the declared input sample; real Icarus/Yosys qualification passes reference self-check, correct control proof, all three wrong controls and scripted gated repair loop. Source signed ports are exposed as raw binary vectors; signed arithmetic is explicitly described.",
+      "finding": "Approved for exploratory collection_b4 under the unchanged v5 contract.",
+      "limitations": "NOT independent human certification. Codex edited the drafts and reused Claude reference/description models, so these models are not independent validation. Formal control proof and prose review are complementary, not proof of natural-language uniqueness.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b4"
+      ],
+      "status_note": "AI technical review; NOT independent human certification. jt12 and jt51 must share held-out group jotego; project names alone must not split this family."
+    },
+    {
+      "task_id": "jt51_lin2exp",
+      "package_version": "v5",
+      "prompt_sha256": "2a9155bdc430536bf22cbe6fe5217639191efbd282dd5d51b04142c67f74562a",
+      "kind": "ai_technical_review",
+      "reviewer": "Codex (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-23",
+      "scope": "Recovered Claude draft checked against pinned upstream RTL: exact interface, binary-input behaviour, widths, conditional scope and examples.",
+      "method": "Read source and description; recovered draft reference/description emulations agree on the declared input sample; real Icarus/Yosys qualification passes reference self-check, correct control proof, all three wrong controls and scripted gated repair loop. Source signed ports are exposed as raw binary vectors; signed arithmetic is explicitly described.",
+      "finding": "Approved for exploratory collection_b4 under the unchanged v5 contract.",
+      "limitations": "NOT independent human certification. Codex edited the drafts and reused Claude reference/description models, so these models are not independent validation. Formal control proof and prose review are complementary, not proof of natural-language uniqueness.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b4"
+      ],
+      "status_note": "AI technical review; NOT independent human certification. jt12 and jt51 must share held-out group jotego; project names alone must not split this family."
+    },
+    {
+      "task_id": "usbh_crc16",
+      "package_version": "v5",
+      "prompt_sha256": "3b03e783a89b37b82e66e9db2dc0a9cf1bf2ac027681ba4cc56a310c7d194150",
+      "kind": "ai_technical_review",
+      "reviewer": "Codex (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-23",
+      "scope": "Recovered Claude draft checked against pinned upstream RTL: exact interface, binary-input behaviour, widths, conditional scope and examples.",
+      "method": "Read source and description; recovered draft reference/description emulations agree on the declared input sample; real Icarus/Yosys qualification passes reference self-check, correct control proof, all three wrong controls and scripted gated repair loop. Source signed ports are exposed as raw binary vectors; signed arithmetic is explicitly described.",
+      "finding": "Approved for exploratory collection_b4 under the unchanged v5 contract.",
+      "limitations": "NOT independent human certification. Codex edited the drafts and reused Claude reference/description models, so these models are not independent validation. Formal control proof and prose review are complementary, not proof of natural-language uniqueness.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b4"
+      ],
+      "status_note": "AI technical review; NOT independent human certification. Review tied to exact prompt hash."
+    },
+    {
+      "task_id": "c906_booth_code33",
+      "package_version": "v5",
+      "prompt_sha256": "802f1500a3969cd6163e03f07654679f36e2ac59f6daadf2f92293fabafdf253",
+      "kind": "ai_technical_review",
+      "reviewer": "Codex (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-23",
+      "scope": "Recovered Claude draft checked against pinned upstream RTL: exact interface, binary-input behaviour, widths, conditional scope and examples.",
+      "method": "Read source and description; recovered draft reference/description emulations agree on the declared input sample; real Icarus/Yosys qualification passes reference self-check, correct control proof, all three wrong controls and scripted gated repair loop. Source signed ports are exposed as raw binary vectors; signed arithmetic is explicitly described.",
+      "finding": "Approved for exploratory collection_b4 under the unchanged v5 contract.",
+      "limitations": "NOT independent human certification. Codex edited the drafts and reused Claude reference/description models, so these models are not independent validation. Formal control proof and prose review are complementary, not proof of natural-language uniqueness.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b4"
+      ],
+      "status_note": "AI technical review; NOT independent human certification. Review tied to exact prompt hash."
+    },
+    {
+      "task_id": "c906_plic_arb4",
+      "package_version": "v5",
+      "prompt_sha256": "3a4f7a29de86e8f64e5bef3272e5cb25bb840d8cc9bca188c2d074e5d7acaef0",
+      "kind": "ai_technical_review",
+      "reviewer": "Codex (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-23",
+      "scope": "Recovered Claude draft checked against pinned upstream RTL: exact interface, binary-input behaviour, widths, conditional scope and examples.",
+      "method": "Read source and description; recovered draft reference/description emulations agree on the declared input sample; real Icarus/Yosys qualification passes reference self-check, correct control proof, all three wrong controls and scripted gated repair loop. Source signed ports are exposed as raw binary vectors; signed arithmetic is explicitly described.",
+      "finding": "Approved for exploratory collection_b4 under the unchanged v5 contract.",
+      "limitations": "NOT independent human certification. Codex edited the drafts and reused Claude reference/description models, so these models are not independent validation. Formal control proof and prose review are complementary, not proof of natural-language uniqueness.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b4"
+      ],
+      "status_note": "AI technical review; NOT independent human certification. Review tied to exact prompt hash."
+    },
+    {
+      "task_id": "serv_rf_if",
+      "package_version": "v5",
+      "prompt_sha256": "5034d8954e4139f227b052e1682ce114ac24836d7702c413b56bc737f5403346",
+      "kind": "ai_technical_review",
+      "reviewer": "Codex (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-23",
+      "scope": "Recovered Claude draft checked against pinned upstream RTL: exact interface, binary-input behaviour, widths, conditional scope and examples.",
+      "method": "Read source and description; recovered draft reference/description emulations agree on the declared input sample; real Icarus/Yosys qualification passes reference self-check, correct control proof, all three wrong controls and scripted gated repair loop. Source signed ports are exposed as raw binary vectors; signed arithmetic is explicitly described.",
+      "finding": "Approved for exploratory collection_b4 under the unchanged v5 contract.",
+      "limitations": "NOT independent human certification. Codex edited the drafts and reused Claude reference/description models, so these models are not independent validation. Formal control proof and prose review are complementary, not proof of natural-language uniqueness.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b4"
+      ],
+      "status_note": "AI technical review; NOT independent human certification. Review tied to exact prompt hash."
     }
   ]
 }

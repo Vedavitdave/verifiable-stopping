@@ -1,0 +1,478 @@
+{
+ "audit": "source-audit-r4",
+ "declared": "2026-10-23: eight draft candidates recovered from Claude outputs/gen_r4.py before local tool checks. Original 52-repository search plan/results unavailable; no claim to have reproduced that search.",
+ "rows": [
+  {
+   "defaults": {},
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/jt12/efa4068a12c9/hdl/jt12_pg_dt.v",
+   "function": "jt12 pg detune",
+   "id": "JT12-PG-DETUNE",
+   "includes": [],
+   "input_bits": 17,
+   "keyword_hits": [],
+   "license": "GPL-3.0-or-later",
+   "license_header": [
+    "GNU General Public License"
+   ],
+   "logic_lines": 49,
+   "modules_in_file": [
+    "jt12_pg_dt"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.253,
+      "Prob097_mux9to1v_ref.sv"
+     ],
+     [
+      0.25,
+      "Prob134_2014_q3c_ref.sv"
+     ],
+     [
+      0.238,
+      "Prob141_count_clock_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "ea54be76a10628d35263a75140e4f028cbaf54abb9d0721f2d3f18bece90f6e3",
+   "project": "github:jt12",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "ea54be76a10628d35263a75140e4f028cbaf54abb9d0721f2d3f18bece90f6e3",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "jt12_pg_dt"
+  },
+  {
+   "defaults": {},
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/jt12/efa4068a12c9/hdl/jt12_eg_final.v",
+   "function": "jt12 eg final",
+   "id": "JT12-EG-FINAL",
+   "includes": [],
+   "input_bits": 28,
+   "keyword_hits": [],
+   "license": "GPL-3.0-or-later",
+   "license_header": [
+    "GNU General Public License"
+   ],
+   "logic_lines": 32,
+   "modules_in_file": [
+    "jt12_eg_final"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.39,
+      "Prob097_mux9to1v_ref.sv"
+     ],
+     [
+      0.346,
+      "Prob064_vector3_ref.sv"
+     ],
+     [
+      0.317,
+      "Prob073_dff16e_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "cc718f292931b5039c1c793b743273efb69a21ad02d485ecb0c0e2e4367c8f75",
+   "project": "github:jt12",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "cc718f292931b5039c1c793b743273efb69a21ad02d485ecb0c0e2e4367c8f75",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "jt12_eg_final"
+  },
+  {
+   "defaults": {},
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/jt12/efa4068a12c9/hdl/jt12_pg_inc.v",
+   "function": "jt12 pg inc",
+   "id": "JT12-PG-INC",
+   "includes": [],
+   "input_bits": 23,
+   "keyword_hits": [],
+   "license": "GPL-3.0-or-later",
+   "license_header": [
+    "GNU General Public License"
+   ],
+   "logic_lines": 21,
+   "modules_in_file": [
+    "jt12_pg_inc"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.386,
+      "Prob115_shift18_ref.sv"
+     ],
+     [
+      0.374,
+      "Prob097_mux9to1v_ref.sv"
+     ],
+     [
+      0.37,
+      "Prob076_always_case_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "5c766037c4138062ce2e2b5a6c9442d6fc9b4c9338739ac9e8ae2ee8be0ded9c",
+   "project": "github:jt12",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "5c766037c4138062ce2e2b5a6c9442d6fc9b4c9338739ac9e8ae2ee8be0ded9c",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "jt12_pg_inc"
+  },
+  {
+   "defaults": {},
+   "family": "conversion",
+   "file": "external_sources/source_audit/jt51/2ca6601e6e69/hdl/jt51_lin2exp.v",
+   "function": "jt51 lin2exp",
+   "id": "JT51-LIN2EXP",
+   "includes": [],
+   "input_bits": 16,
+   "keyword_hits": [],
+   "license": "GPL-3.0-or-later",
+   "license_header": [
+    "GNU General Public License"
+   ],
+   "logic_lines": 70,
+   "modules_in_file": [
+    "jt51_lin2exp"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.282,
+      "Prob112_always_case2_ref.sv"
+     ],
+     [
+      0.254,
+      "Prob149_ece241_2013_q4_ref.sv"
+     ],
+     [
+      0.253,
+      "Prob094_gatesv_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "c4351ea7711364ab394ab510326111dc5047f4e57830bddef15163cbc4dcb98e",
+   "project": "github:jt51",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "c4351ea7711364ab394ab510326111dc5047f4e57830bddef15163cbc4dcb98e",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "jt51_lin2exp"
+  },
+  {
+   "defaults": {},
+   "family": "checksum",
+   "file": "external_sources/source_audit/core_usb_host/81eb9f131dbb/src_v/usbh_crc16.v",
+   "function": "usbh crc16",
+   "id": "USBH-CRC16",
+   "includes": [],
+   "input_bits": 24,
+   "keyword_hits": [],
+   "license": "GPL-2.0-or-later",
+   "license_header": [
+    "GNU General Public License"
+   ],
+   "logic_lines": 31,
+   "modules_in_file": [
+    "usbh_crc16"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.174,
+      "Prob143_fsm_onehot_ref.sv"
+     ],
+     [
+      0.172,
+      "Prob094_gatesv_ref.sv"
+     ],
+     [
+      0.171,
+      "Prob079_fsm3onehot_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "1497ee5ddb0f3ab36ca822e004125bfcfa803b481fcd6aeb069930f238949c19",
+   "project": "github:core_usb_host",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "1497ee5ddb0f3ab36ca822e004125bfcfa803b481fcd6aeb069930f238949c19",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "usbh_crc16"
+  },
+  {
+   "defaults": {
+    "SRC_WIDTH": 33
+   },
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/openc906/b0c06eb1f8b3/C906_RTL_FACTORY/gen_rtl/iu/rtl/booth_code_33_bit.v",
+   "function": "c906 booth code33",
+   "id": "C906-BOOTH-CODE33",
+   "includes": [],
+   "input_bits": 36,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License"
+   ],
+   "logic_lines": 63,
+   "modules_in_file": [
+    "booth_code_33_bit"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.217,
+      "Prob115_shift18_ref.sv"
+     ],
+     [
+      0.209,
+      "Prob124_rule110_ref.sv"
+     ],
+     [
+      0.194,
+      "Prob146_fsm_serialdata_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "5e753cee10bb1ebeafe988abfeaf21a2f8a053b39383aff86c7f527db3e00a7b",
+   "project": "github:openc906",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "5e753cee10bb1ebeafe988abfeaf21a2f8a053b39383aff86c7f527db3e00a7b",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "booth_code_33_bit"
+  },
+  {
+   "defaults": {
+    "ID_NUM": 7,
+    "PRIO_BIT": 6
+   },
+   "family": "arbitration",
+   "file": "external_sources/source_audit/openc906/b0c06eb1f8b3/C906_RTL_FACTORY/gen_rtl/plic/rtl/plic_granu2_arb.v",
+   "function": "c906 plic arb4",
+   "id": "C906-PLIC-ARB4",
+   "includes": [],
+   "input_bits": 56,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License"
+   ],
+   "logic_lines": 74,
+   "modules_in_file": [
+    "plic_granu2_arb"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.171,
+      "Prob143_fsm_onehot_ref.sv"
+     ],
+     [
+      0.167,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.129,
+      "Prob144_conwaylife_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "d9fd79f30d6a968aa1d63588540445eb50f576f09238bb913810829a17983dbd",
+   "project": "github:openc906",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "d9fd79f30d6a968aa1d63588540445eb50f576f09238bb913810829a17983dbd",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "plic_granu2_arb"
+  },
+  {
+   "defaults": {
+    "B": 0,
+    "W": 1,
+    "WITH_CSR": 1
+   },
+   "family": "routing",
+   "file": "external_sources/source_audit/serv/f200eb2ed7b6/rtl/serv_rf_if.v",
+   "function": "serv rf if",
+   "id": "SERV-RF-IF",
+   "includes": [],
+   "input_bits": 36,
+   "keyword_hits": [],
+   "license": "ISC",
+   "license_header": [
+    "SPDX-License-Identifier: ISC"
+   ],
+   "logic_lines": 84,
+   "modules_in_file": [
+    "serv_rf_if"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.265,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.207,
+      "Prob097_mux9to1v_ref.sv"
+     ],
+     [
+      0.164,
+      "Prob076_always_case_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "63fd0d2ec2f89201b20690c467ebbcae964a85b4570254a95154f832cf0dcb2e",
+   "project": "github:serv",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "63fd0d2ec2f89201b20690c467ebbcae964a85b4570254a95154f832cf0dcb2e",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "serv_rf_if"
+  }
+ ],
+ "rules": {
+  "keywords": [
+   "hdlbits",
+   "verilog-eval",
+   "verilogeval",
+   "top_module",
+   "topmodule",
+   "homework",
+   "assignment",
+   "ece241",
+   "ece 241",
+   "lab1",
+   "lab2",
+   "lab3"
+  ],
+  "logic_lines": [
+   10,
+   150
+  ],
+  "max_input_bits": 64,
+  "overlap_token_similarity": {
+   "exclude_at_or_above": 0.8,
+   "hand_read_from": 0.6
+  }
+ },
+ "schema": "source_audit_result/v1",
+ "summary": {
+  "by_status": {
+   "eligible_pending_tools": 8
+  },
+  "eligible_projects": 5,
+  "eligible_sources": [
+   "GitHub"
+  ],
+  "eligible_tasks": 8,
+  "function_families": {
+   "arbitration": 1,
+   "arithmetic": 4,
+   "checksum": 1,
+   "conversion": 1,
+   "routing": 1
+  },
+  "ids_by_status": {
+   "eligible_pending_tools": [
+    "JT12-PG-DETUNE",
+    "JT12-EG-FINAL",
+    "JT12-PG-INC",
+    "JT51-LIN2EXP",
+    "USBH-CRC16",
+    "C906-BOOTH-CODE33",
+    "C906-PLIC-ARB4",
+    "SERV-RF-IF"
+   ]
+  },
+  "per_project": {
+   "github:core_usb_host": [
+    "USBH-CRC16"
+   ],
+   "github:jt12": [
+    "JT12-PG-DETUNE",
+    "JT12-EG-FINAL",
+    "JT12-PG-INC"
+   ],
+   "github:jt51": [
+    "JT51-LIN2EXP"
+   ],
+   "github:openc906": [
+    "C906-BOOTH-CODE33",
+    "C906-PLIC-ARB4"
+   ],
+   "github:serv": [
+    "SERV-RF-IF"
+   ]
+  },
+  "projects_over_cap_4": [],
+  "screened": 8,
+  "shortfall": {
+   "projects": 7,
+   "tasks": 32
+  },
+  "targets": {
+   "max_per_project": 4,
+   "projects": 12,
+   "sources": 2,
+   "tasks": 40
+  }
+ }
+}
