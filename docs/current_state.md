@@ -713,6 +713,10 @@ contamination risk. Not mitigated.
   No B5 live histories or submission yet. Related-source grouping is recorded in
   `task_specs/source_families.json` for later fits. Details: `docs/collection_b5.md`.
 
+- **B5 setup retry (D-110):** first attempt stopped before submission on an inherited branch-name
+  collision. Helper fixed and regression-tested; retry uses a fresh `verifiable-stopping-b5-r2`
+  checkout and leaves the partial folder intact. Same 42-file inputs and collection policy.
+
 ## Exact recommended next step
 
 1. ~~Tag `baseline-v1` and push it.~~ **Done** — `baseline-v1` and `legacy-fixed-ladder` are both

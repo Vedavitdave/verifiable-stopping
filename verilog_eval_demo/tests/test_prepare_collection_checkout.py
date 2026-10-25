@@ -34,6 +34,15 @@ class PrepareCheckoutTest(unittest.TestCase):
         self.assertEqual((self.dest/'code.txt').read_text(),'new\n')
         self.assertFalse((self.dest/'raw_result.txt').exists())
 
+    def test_source_already_named_collection_run(self):
+        self.git('checkout','-qb','collection-run',self.base)
+        r=self.run_script();self.assertEqual(r.returncode,0,r.stdout+r.stderr)
+        self.assertEqual(self.git('symbolic-ref','--short','HEAD').stdout.strip(),'collection-run')
+        self.assertEqual(self.git('rev-parse','HEAD').stdout.strip(),self.base)
+        self.assertEqual((self.source/'raw_result.txt').read_text(),'preserve me\n')
+        self.assertEqual((self.dest/'code.txt').read_text(),'new\n')
+        self.assertFalse((self.dest/'raw_result.txt').exists())
+
     def test_existing_destination_refused(self):
         self.dest.mkdir();(self.dest/'keep').write_text('x')
         r=self.run_script();self.assertNotEqual(r.returncode,0);self.assertIn('destination already exists',r.stderr)
