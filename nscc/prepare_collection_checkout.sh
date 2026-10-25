@@ -15,7 +15,9 @@ TIP="$(git -C "$SOURCE" bundle list-heads "$BUNDLE" "refs/heads/$REF" | awk '{pr
 git -C "$SOURCE" bundle verify "$BUNDLE" || fail "bundle does not verify"
 # The new checkout gets independent objects, and no ignored or untracked source files.
 git clone --no-hardlinks --no-checkout "$SOURCE" "$DEST"
-git -C "$DEST" checkout -b collection-run "$BASE"
+# A clone inherits the source branch name, including collection-run.
+# Pin a detached HEAD instead of trying to create a possibly inherited branch.
+git -C "$DEST" checkout --detach "$BASE"
 git -C "$DEST" fetch --no-tags "$BUNDLE" "refs/heads/$REF:refs/remotes/bundle/$REF"
 [ "$(git -C "$DEST" rev-parse "refs/remotes/bundle/$REF")" = "$EXPECTED" ] || fail "fetched tip changed"
 git -C "$DEST" merge --ff-only "$EXPECTED"

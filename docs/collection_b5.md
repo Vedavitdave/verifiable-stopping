@@ -67,3 +67,21 @@ through the transfer script. A failed or partial live batch is never resumed in 
 No B5 live histories exist yet. These seven tasks cannot be added to GBT training until
 actual collection records have been downloaded and verified. No stopping threshold or
 benchmark claim follows from the qualification checks.
+
+## D-110: first setup attempt and safe retry
+
+The first NSCC setup stopped before unpacking or qsub: cloning B4 inherited its
+`collection-run` branch, and the helper tried to create that same branch. The prior
+throwaway tests used a detached source and missed this case. A new regression test
+reproduces the exact fatal error against the old helper and passes after the fix.
+
+The helper now checks out the pinned base with a detached HEAD, then fast-forwards to
+the exact reviewed launch commit. The original source checkout is never modified.
+All six deployment tests and nine B5 batch/spec tests pass (15 targeted tests).
+The prior full suite was 751 tests, one skip; no broader rerun is claimed for this fix.
+
+Retry from `collection-b5-retry-transfer` into `~/verifiable-stopping-b5-r2`.
+The failed partial `~/verifiable-stopping-b5` and every old batch remain untouched;
+no deletion, reset or reuse of the partial clone is required. This remains the first
+submission of `collection-b5-r1`, because setup stopped before qsub. The task inputs,
+42-file input tar, prompts, repair policy and model digest are unchanged.
