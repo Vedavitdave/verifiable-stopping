@@ -1,0 +1,139 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "c906_fcnvt_xtoh_sh",
+ "provenance": {
+  "source": "GitHub",
+  "project": "openc906",
+  "project_url": "https://github.com/T-head-Semi/openc906",
+  "commit": "b0c06eb1f8b3bae663bd8b87eac89ff48e68a57f",
+  "audit_id": "C906-FCNVT-XTOH-SH",
+  "upstream_file": "C906_RTL_FACTORY/gen_rtl/vfalu/rtl/aq_fcnvt_xtoh_sh.v",
+  "local_file": "external_sources/source_audit/openc906/b0c06eb1f8b3/C906_RTL_FACTORY/gen_rtl/vfalu/rtl/aq_fcnvt_xtoh_sh.v",
+  "source_sha256": "89fc603734365001d35ab4a2e728807da10b45df95e6d4847220b4f362c26134",
+  "license": "Apache-2.0",
+  "license_evidence": "LICENSE + per-file Apache header",
+  "screening_record": "verilog_eval_demo/task_specs/source_audit/r5_offline.json",
+  "relationship_group": "openc906",
+  "relationship_note": "fills openc906 to the cap of 4"
+ },
+ "reference": {
+  "top": "aq_fcnvt_xtoh_sh",
+  "parameters": {},
+  "core_module_name": "pkg_c906_fcnvt_xtoh_sh_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "xtoh_sh_cnt",
+   "direction": "input",
+   "width": 12
+  },
+  {
+   "name": "xtoh_sh_src",
+   "direction": "input",
+   "width": 52
+  },
+  {
+   "name": "xtoh_sh_f_v",
+   "direction": "output",
+   "width": 11
+  },
+  {
+   "name": "xtoh_sh_f_x",
+   "direction": "output",
+   "width": 54
+  }
+ ],
+ "description": "This circuit is the alignment shifter of a floating-point narrowing conversion. It is purely combinational: the outputs depend only on the current inputs. Read xtoh_sh_cnt as a 12-bit unsigned number in hex and let S = xtoh_sh_src (52 bits, bit 0 least significant).\n - When xtoh_sh_cnt = FF1 - k for k = 0 to 9 (that is, FF1 down to FE8), let n = 9 - k. Then xtoh_sh_f_v (11 bits) = 2^n + (the top n bits of S, that is S[51:52-n], read as a number; this part is 0 when n = 0), and xtoh_sh_f_x (54 bits) = the low 52 - n bits of S, S[51-n:0], followed by 2 + n zero bits.\n - When xtoh_sh_cnt = FE7: xtoh_sh_f_v = 0 and xtoh_sh_f_x = a 1, then all 52 bits of S, then one 0 (bit 53 is 1).\n - When xtoh_sh_cnt = FE6: xtoh_sh_f_v = 0 and xtoh_sh_f_x = the two bits 01 followed by all 52 bits of S (bit 53 is 0, bit 52 is 1).\n - For every other value of xtoh_sh_cnt: xtoh_sh_f_v = 0 and xtoh_sh_f_x has only bit 51 set.\nFor example, xtoh_sh_cnt = FF1 gives xtoh_sh_f_v = 200 + S[51:43] (hex) and xtoh_sh_f_x = S[42:0] followed by 11 zero bits; xtoh_sh_cnt = FE8 gives xtoh_sh_f_v = 1 and xtoh_sh_f_x = S followed by 2 zero bits.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "a case statement over the twelve counts",
+   "code": "module TopModule(input [11:0] xtoh_sh_cnt, input [51:0] xtoh_sh_src, output reg [10:0] xtoh_sh_f_v, output reg [53:0] xtoh_sh_f_x);\n  always @(*) begin\n    case (xtoh_sh_cnt)\n      12'hFF1: begin xtoh_sh_f_v = {2'd1, xtoh_sh_src[51:43]}; xtoh_sh_f_x = {xtoh_sh_src[42:0], 11'b0}; end\n      12'hFF0: begin xtoh_sh_f_v = {3'd1, xtoh_sh_src[51:44]}; xtoh_sh_f_x = {xtoh_sh_src[43:0], 10'b0}; end\n      12'hFEF: begin xtoh_sh_f_v = {4'd1, xtoh_sh_src[51:45]}; xtoh_sh_f_x = {xtoh_sh_src[44:0], 9'b0}; end\n      12'hFEE: begin xtoh_sh_f_v = {5'd1, xtoh_sh_src[51:46]}; xtoh_sh_f_x = {xtoh_sh_src[45:0], 8'b0}; end\n      12'hFED: begin xtoh_sh_f_v = {6'd1, xtoh_sh_src[51:47]}; xtoh_sh_f_x = {xtoh_sh_src[46:0], 7'b0}; end\n      12'hFEC: begin xtoh_sh_f_v = {7'd1, xtoh_sh_src[51:48]}; xtoh_sh_f_x = {xtoh_sh_src[47:0], 6'b0}; end\n      12'hFEB: begin xtoh_sh_f_v = {8'd1, xtoh_sh_src[51:49]}; xtoh_sh_f_x = {xtoh_sh_src[48:0], 5'b0}; end\n      12'hFEA: begin xtoh_sh_f_v = {9'd1, xtoh_sh_src[51:50]}; xtoh_sh_f_x = {xtoh_sh_src[49:0], 4'b0}; end\n      12'hFE9: begin xtoh_sh_f_v = {10'd1, xtoh_sh_src[51:51]}; xtoh_sh_f_x = {xtoh_sh_src[50:0], 3'b0}; end\n      12'hFE8: begin xtoh_sh_f_v = 11'd1; xtoh_sh_f_x = {xtoh_sh_src[51:0], 2'b0}; end\n      12'hFE7: begin xtoh_sh_f_v = 11'd0; xtoh_sh_f_x = {1'b1, xtoh_sh_src, 1'b0}; end\n      12'hFE6: begin xtoh_sh_f_v = 11'd0; xtoh_sh_f_x = {2'b01, xtoh_sh_src}; end\n      default: begin xtoh_sh_f_v = 11'd0; xtoh_sh_f_x = {3'b001, 51'd0}; end\n    endcase\n  end\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "fv_leading_one",
+   "description": "for FF1..FE8 xtoh_sh_f_v leaves out the leading 2^n",
+   "code": "module TopModule(input [11:0] xtoh_sh_cnt, input [51:0] xtoh_sh_src, output reg [10:0] xtoh_sh_f_v, output reg [53:0] xtoh_sh_f_x);\n  always @(*) begin\n    case (xtoh_sh_cnt)\n      12'hFF1: begin xtoh_sh_f_v = {2'd0, xtoh_sh_src[51:43]}; xtoh_sh_f_x = {xtoh_sh_src[42:0], 11'b0}; end\n      12'hFF0: begin xtoh_sh_f_v = {3'd0, xtoh_sh_src[51:44]}; xtoh_sh_f_x = {xtoh_sh_src[43:0], 10'b0}; end\n      12'hFEF: begin xtoh_sh_f_v = {4'd0, xtoh_sh_src[51:45]}; xtoh_sh_f_x = {xtoh_sh_src[44:0], 9'b0}; end\n      12'hFEE: begin xtoh_sh_f_v = {5'd0, xtoh_sh_src[51:46]}; xtoh_sh_f_x = {xtoh_sh_src[45:0], 8'b0}; end\n      12'hFED: begin xtoh_sh_f_v = {6'd0, xtoh_sh_src[51:47]}; xtoh_sh_f_x = {xtoh_sh_src[46:0], 7'b0}; end\n      12'hFEC: begin xtoh_sh_f_v = {7'd0, xtoh_sh_src[51:48]}; xtoh_sh_f_x = {xtoh_sh_src[47:0], 6'b0}; end\n      12'hFEB: begin xtoh_sh_f_v = {8'd0, xtoh_sh_src[51:49]}; xtoh_sh_f_x = {xtoh_sh_src[48:0], 5'b0}; end\n      12'hFEA: begin xtoh_sh_f_v = {9'd0, xtoh_sh_src[51:50]}; xtoh_sh_f_x = {xtoh_sh_src[49:0], 4'b0}; end\n      12'hFE9: begin xtoh_sh_f_v = {10'd0, xtoh_sh_src[51:51]}; xtoh_sh_f_x = {xtoh_sh_src[50:0], 3'b0}; end\n      12'hFE8: begin xtoh_sh_f_v = 11'd0; xtoh_sh_f_x = {xtoh_sh_src[51:0], 2'b0}; end\n      12'hFE7: begin xtoh_sh_f_v = 11'd0; xtoh_sh_f_x = {1'b1, xtoh_sh_src, 1'b0}; end\n      12'hFE6: begin xtoh_sh_f_v = 11'd0; xtoh_sh_f_x = {2'b01, xtoh_sh_src}; end\n      default: begin xtoh_sh_f_v = 11'd0; xtoh_sh_f_x = {3'b001, 51'd0}; end\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 3,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "default_zero",
+   "description": "other counts give xtoh_sh_f_x = 0",
+   "code": "module TopModule(input [11:0] xtoh_sh_cnt, input [51:0] xtoh_sh_src, output reg [10:0] xtoh_sh_f_v, output reg [53:0] xtoh_sh_f_x);\n  always @(*) begin\n    case (xtoh_sh_cnt)\n      12'hFF1: begin xtoh_sh_f_v = {2'd1, xtoh_sh_src[51:43]}; xtoh_sh_f_x = {xtoh_sh_src[42:0], 11'b0}; end\n      12'hFF0: begin xtoh_sh_f_v = {3'd1, xtoh_sh_src[51:44]}; xtoh_sh_f_x = {xtoh_sh_src[43:0], 10'b0}; end\n      12'hFEF: begin xtoh_sh_f_v = {4'd1, xtoh_sh_src[51:45]}; xtoh_sh_f_x = {xtoh_sh_src[44:0], 9'b0}; end\n      12'hFEE: begin xtoh_sh_f_v = {5'd1, xtoh_sh_src[51:46]}; xtoh_sh_f_x = {xtoh_sh_src[45:0], 8'b0}; end\n      12'hFED: begin xtoh_sh_f_v = {6'd1, xtoh_sh_src[51:47]}; xtoh_sh_f_x = {xtoh_sh_src[46:0], 7'b0}; end\n      12'hFEC: begin xtoh_sh_f_v = {7'd1, xtoh_sh_src[51:48]}; xtoh_sh_f_x = {xtoh_sh_src[47:0], 6'b0}; end\n      12'hFEB: begin xtoh_sh_f_v = {8'd1, xtoh_sh_src[51:49]}; xtoh_sh_f_x = {xtoh_sh_src[48:0], 5'b0}; end\n      12'hFEA: begin xtoh_sh_f_v = {9'd1, xtoh_sh_src[51:50]}; xtoh_sh_f_x = {xtoh_sh_src[49:0], 4'b0}; end\n      12'hFE9: begin xtoh_sh_f_v = {10'd1, xtoh_sh_src[51:51]}; xtoh_sh_f_x = {xtoh_sh_src[50:0], 3'b0}; end\n      12'hFE8: begin xtoh_sh_f_v = 11'd1; xtoh_sh_f_x = {xtoh_sh_src[51:0], 2'b0}; end\n      12'hFE7: begin xtoh_sh_f_v = 11'd0; xtoh_sh_f_x = {1'b1, xtoh_sh_src, 1'b0}; end\n      12'hFE6: begin xtoh_sh_f_v = 11'd0; xtoh_sh_f_x = {2'b01, xtoh_sh_src}; end\n      default: begin xtoh_sh_f_v = 11'd0; xtoh_sh_f_x = 54'd0; end\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 881,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "shift_one_short",
+   "description": "for FF1..FE8 the trailing zeros are one fewer",
+   "code": "module TopModule(input [11:0] xtoh_sh_cnt, input [51:0] xtoh_sh_src, output reg [10:0] xtoh_sh_f_v, output reg [53:0] xtoh_sh_f_x);\n  always @(*) begin\n    case (xtoh_sh_cnt)\n      12'hFF1: begin xtoh_sh_f_v = {2'd1, xtoh_sh_src[51:43]}; xtoh_sh_f_x = {1'b0, xtoh_sh_src[42:0], 10'b0}; end\n      12'hFF0: begin xtoh_sh_f_v = {3'd1, xtoh_sh_src[51:44]}; xtoh_sh_f_x = {1'b0, xtoh_sh_src[43:0], 9'b0}; end\n      12'hFEF: begin xtoh_sh_f_v = {4'd1, xtoh_sh_src[51:45]}; xtoh_sh_f_x = {1'b0, xtoh_sh_src[44:0], 8'b0}; end\n      12'hFEE: begin xtoh_sh_f_v = {5'd1, xtoh_sh_src[51:46]}; xtoh_sh_f_x = {1'b0, xtoh_sh_src[45:0], 7'b0}; end\n      12'hFED: begin xtoh_sh_f_v = {6'd1, xtoh_sh_src[51:47]}; xtoh_sh_f_x = {1'b0, xtoh_sh_src[46:0], 6'b0}; end\n      12'hFEC: begin xtoh_sh_f_v = {7'd1, xtoh_sh_src[51:48]}; xtoh_sh_f_x = {1'b0, xtoh_sh_src[47:0], 5'b0}; end\n      12'hFEB: begin xtoh_sh_f_v = {8'd1, xtoh_sh_src[51:49]}; xtoh_sh_f_x = {1'b0, xtoh_sh_src[48:0], 4'b0}; end\n      12'hFEA: begin xtoh_sh_f_v = {9'd1, xtoh_sh_src[51:50]}; xtoh_sh_f_x = {1'b0, xtoh_sh_src[49:0], 3'b0}; end\n      12'hFE9: begin xtoh_sh_f_v = {10'd1, xtoh_sh_src[51:51]}; xtoh_sh_f_x = {1'b0, xtoh_sh_src[50:0], 2'b0}; end\n      12'hFE8: begin xtoh_sh_f_v = 11'd1; xtoh_sh_f_x = {1'b0, xtoh_sh_src[51:0], 1'b0}; end\n      12'hFE7: begin xtoh_sh_f_v = 11'd0; xtoh_sh_f_x = {1'b1, xtoh_sh_src, 1'b0}; end\n      12'hFE6: begin xtoh_sh_f_v = 11'd0; xtoh_sh_f_x = {2'b01, xtoh_sh_src}; end\n      default: begin xtoh_sh_f_v = 11'd0; xtoh_sh_f_x = {3'b001, 51'd0}; end\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 2,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "counts FF1..FE8 by formula",
+   "FE7 and FE6",
+   "explicit otherwise"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 112000,
+   "exhaustive": false,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 5234
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 105718
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 5234
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r5). Injected bugs are validation controls only; live collection starts from descriptions."
+}

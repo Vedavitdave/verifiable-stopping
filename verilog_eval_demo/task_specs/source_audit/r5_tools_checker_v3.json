@@ -1,0 +1,542 @@
+{
+ "checker": "formal_equivalence/v3",
+ "failed": [],
+ "ok": [
+  "J80-SCANCODE-TRANSLATOR",
+  "HAZARD3-ONEHOT-ENCODE",
+  "PULP-DIVSQRT-ITERATION",
+  "C906-IFU-PRE-DECD",
+  "C906-FCNVT-XTOH-SH",
+  "JT51-PM",
+  "JT12-EG-STEP"
+ ],
+ "rows": [
+  {
+   "id": "J80-SCANCODE-TRANSLATOR",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$eq",
+     "$pmux"
+    ],
+    "elapsed_s": 0.089,
+    "error": "",
+    "interface": {
+     "scancode_in": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 8
+     },
+     "scancode_out": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 8
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": [
+    {
+     "inputs": [
+      "in"
+     ],
+     "outputs": [
+      "out"
+     ],
+     "reason": null,
+     "result": "COUNTEREXAMPLE",
+     "verilogeval": "Prob006_vectorr_ref.sv"
+    }
+   ]
+  },
+  {
+   "id": "HAZARD3-ONEHOT-ENCODE",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$or"
+    ],
+    "elapsed_s": 0.043,
+    "error": "",
+    "interface": {
+     "gnt": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 4
+     },
+     "req": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 16
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "PULP-DIVSQRT-ITERATION",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$add",
+     "$logic_and",
+     "$mux",
+     "$not",
+     "$or",
+     "$xor"
+    ],
+    "elapsed_s": 0.04,
+    "error": "",
+    "interface": {
+     "A_DI": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 25
+     },
+     "B_DI": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 25
+     },
+     "Carry_out_DO": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "D_DI": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 2
+     },
+     "D_DO": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 2
+     },
+     "Div_enable_SI": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "Div_start_dly_SI": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "Sqrt_enable_SI": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "Sum_DO": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 25
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "C906-IFU-PRE-DECD",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$and",
+     "$eq",
+     "$logic_and",
+     "$logic_not",
+     "$logic_or",
+     "$ne",
+     "$or",
+     "$reduce_bool"
+    ],
+    "elapsed_s": 0.072,
+    "error": "",
+    "interface": {
+     "ipack_pred_inst0": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 32
+     },
+     "ipack_pred_inst0_vld": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "ipack_pred_inst1": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 16
+     },
+     "ipack_pred_inst1_vld": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "pred_br_vld0": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "pred_br_vld1": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "pred_br_vld1_raw": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "pred_imm0": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 40
+     },
+     "pred_imm1": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 40
+     },
+     "pred_inst0_32": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "pred_jmp_vld0": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "pred_jmp_vld1": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "pred_link_vld0": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "pred_link_vld1": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "pred_ret_vld0": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "pred_ret_vld1": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "C906-FCNVT-XTOH-SH",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$eq",
+     "$pmux"
+    ],
+    "elapsed_s": 0.082,
+    "error": "",
+    "interface": {
+     "xtoh_sh_cnt": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 12
+     },
+     "xtoh_sh_f_v": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 11
+     },
+     "xtoh_sh_f_x": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 54
+     },
+     "xtoh_sh_src": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 52
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "JT51-PM",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$add",
+     "$eq",
+     "$ge",
+     "$mux",
+     "$or",
+     "$pmux",
+     "$reduce_or",
+     "$sub"
+    ],
+    "elapsed_s": 0.109,
+    "error": "",
+    "interface": {
+     "add": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "kc_I": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 7
+     },
+     "kcex": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 13
+     },
+     "kf_I": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 6
+     },
+     "mod_I": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 9
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  },
+  {
+   "id": "JT12-EG-STEP",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "ok": true,
+   "self_equivalence": {
+    "cells": [
+     "$add",
+     "$eq",
+     "$logic_and",
+     "$logic_not",
+     "$mux",
+     "$ne",
+     "$pmux",
+     "$shiftx"
+    ],
+    "elapsed_s": 0.066,
+    "error": "",
+    "interface": {
+     "attack": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "base_rate": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 5
+     },
+     "cnt_in": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "cnt_lsb": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "eg_cnt": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 15
+     },
+     "keycode": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 5
+     },
+     "ks": {
+      "direction": "input",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 2
+     },
+     "rate": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 6
+     },
+     "step": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     },
+     "sum_up": {
+      "direction": "output",
+      "offset": 0,
+      "signed": 0,
+      "upto": 0,
+      "width": 1
+     }
+    },
+    "reason": null,
+    "result": "EQUIVALENT",
+    "structure_decisive": []
+   },
+   "verilogeval_same_interface": []
+  }
+ ],
+ "tool_versions": {
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "yosys": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)"
+ }
+}

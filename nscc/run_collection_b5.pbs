@@ -1,0 +1,150 @@
+#!/bin/bash
+#PBS -N collection-b5
+#PBS -P personal-dave0015
+#PBS -q normal
+#PBS -l select=1:ncpus=16:ngpus=1:mem=110gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+
+# Fifth collection batch: seven tasks from the qualified r5 wave; one run each at seed 0.
+# Packages: external_sources/task_packages/v5_collection_b5_r1.
+# Same checker, model and repair policy as b1-b4. Source families affect later testing only.
+#
+# Fixed policy (verilog_eval_demo/pilot_batch.py POLICY; not parameterised here):
+#   package v5 (vector_rule/v1 tests; pinned source port mapping where declared), formal_gate/v4 = formal_gate/v2
+#   with checker formal_equivalence/v3 (Yosys `proc -norom`, so constant case tables are not
+#   refused as ROMs; structural check before the proof; 10 s counterexample-replay budget);
+#   rtl_language/v1 (prohibited constructs, including $clog2, are language-rejected before Icarus)
+#   success = Icarus PASS and Yosys EQUIVALENT on the same candidate
+#   baseline-v1 ladder, reset_after_no_improvement=2, give-up rule OFF (fixed 20), hard cap 20
+#   qwen2.5-coder:7b, temperature 0.0, num_predict 2048, seed scheme v2, schema v3
+#
+# Fail-closed order -- every check completes before the first model call:
+#   0. git module (D-56); repository root; clean TRACKED checkout; HEAD = reviewed commit
+#   1. conda vlsi + the D-58 Yosys environment; ollama serve up
+#   2. pilot_batch.py --batch collection_b5 preflight: lock, gitignored inputs, rebuild-from-source,
+#      description reviews (approved for collection_b5), language probe, tool/Ollama/model versions,
+#      harness settings, full real-tool package validation per task (no model)
+#   3. seed 0 into its own new run directory (7 runs)
+#   4. report: outcomes, tokens, checker time, rejections, unresolved runs, adapter check
+#
+# One batch ID is used once. A failed or partial batch is reported, never resumed in place.
+#
+# Submit from the repository root, after the transfer procedure in docs/collection_b5.md:
+#   qsub -v BATCH_ID=collection-b5-r1,EXPECTED_COMMIT=<40-hex reviewed commit>,EXPECT_MODEL_DIGEST=<digest> \
+#        nscc/run_collection_b5.pbs
+
+set -euo pipefail
+
+BATCH_ID="${BATCH_ID:?set BATCH_ID, e.g. qsub -v BATCH_ID=collection-b5-r1}"
+case "$BATCH_ID" in collection-b5-r[0-9]*) ;; *) echo "BATCH_ID must look like collection-b5-rN" >&2; exit 2 ;; esac
+EXPECTED_COMMIT="${EXPECTED_COMMIT:?set EXPECTED_COMMIT to the full SHA of the reviewed commit}"
+EXPECT_MODEL_DIGEST="${EXPECT_MODEL_DIGEST:?set EXPECT_MODEL_DIGEST to the reviewed qwen2.5-coder:7b digest}"
+[[ "$EXPECTED_COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "EXPECTED_COMMIT must be a full 40-hex SHA" >&2; exit 2; }
+JOB="${PBS_JOBID:-local}"
+cd "${PBS_O_WORKDIR:-$(pwd)}"
+REPO="$(pwd)"
+BATCH_ROOT="$REPO/results/ace/collection_b5/$BATCH_ID"
+LOG_DIR="$REPO/results/ace/collection_b5/_logs/$BATCH_ID"
+OLLAMA_PID=""
+
+fail() { echo "PREFLIGHT FAILED: $*" >&2; exit 2; }
+cleanup() {
+  if [ -n "$OLLAMA_PID" ]; then
+    echo "=== stopping ollama (pid $OLLAMA_PID) ==="
+    kill "$OLLAMA_PID" 2>/dev/null || true
+    wait "$OLLAMA_PID" 2>/dev/null || true
+  fi
+}
+trap cleanup EXIT
+
+[ ! -e "$BATCH_ROOT" ] || fail "$BATCH_ROOT already exists; a batch ID is used once"
+[ ! -e "$LOG_DIR" ] || fail "$LOG_DIR already exists; a batch ID is used once"
+mkdir -p "$LOG_DIR"
+exec > >(tee -a "$LOG_DIR/job_${JOB}.log") 2>&1     # complete job log beside the PBS .o file
+
+echo "=== job start: $(date) ==="
+echo "host: $(hostname)  job: $JOB  batch: $BATCH_ID"
+
+# --- 0. git ------------------------------------------------------------------------------
+type module >/dev/null 2>&1 || fail "the NSCC module command is unavailable"
+module load git/2.39.2 || fail "cannot load NSCC module git/2.39.2"
+export GIT_OPTIONAL_LOCKS=0
+TOP="$(git rev-parse --show-toplevel)" || fail "git rev-parse failed"
+[ "$TOP" = "$REPO" ] || fail "submit from the repository root ($TOP), not $REPO"
+GIT_HEAD="$(git rev-parse HEAD)"
+DIRTY="$(git status --porcelain --untracked-files=no)" || fail "cannot read git status"
+[ -z "$DIRTY" ] || { printf '%s\n' "$DIRTY" >&2; fail "the tracked checkout is not clean"; }
+[ "$GIT_HEAD" = "$EXPECTED_COMMIT" ] || fail "HEAD $GIT_HEAD is not the reviewed commit $EXPECTED_COMMIT"
+echo "git HEAD: $GIT_HEAD (= reviewed commit; tracked checkout clean)"
+echo "untracked/modified code is checked again by pilot_batch.py (loaded modules + stray code files)"
+
+# --- 1. environment ------------------------------------------------------------------------
+module load miniforge3/25.3.1
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate vlsi
+export PATH="$HOME/ollama/bin:$PATH"
+YOSYS_BIN_DIR="$HOME/.conda/envs/ureca-yosys-069/bin"
+[ -x "$YOSYS_BIN_DIR/yosys" ] || fail "Yosys tool environment missing: $YOSYS_BIN_DIR/yosys (D-58)"
+export PATH="$PATH:$YOSYS_BIN_DIR"
+[ "$(command -v yosys)" = "$YOSYS_BIN_DIR/yosys" ] || fail "another yosys shadows the D-58 env: $(command -v yosys)"
+unset URECA_MODEL URECA_OLLAMA_URL
+for tool in git python3 yosys iverilog vvp ollama curl; do
+  command -v "$tool" >/dev/null 2>&1 || fail "$tool is not on PATH"
+done
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader || echo "WARNING: nvidia-smi failed"
+
+OLLAMA_LOG="$LOG_DIR/ollama_serve_${JOB}.log"
+echo "=== starting ollama serve (log: $OLLAMA_LOG) ==="
+ollama serve > "$OLLAMA_LOG" 2>&1 &
+OLLAMA_PID=$!
+READY=0
+for _ in $(seq 1 24); do
+  if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then READY=1; break; fi
+  sleep 5
+done
+[ "$READY" -eq 1 ] || fail "ollama did not become ready"
+
+# --- 2. preflight (no model call) -------------------------------------------------------------
+echo "=== preflight ($(date)) ==="
+python3 verilog_eval_demo/pilot_batch.py --batch collection_b5 preflight --batch-root "$BATCH_ROOT" \
+  --expected-commit "$EXPECTED_COMMIT" --expect-model-digest "$EXPECT_MODEL_DIGEST" \
+  || fail "pilot_batch preflight failed; see $BATCH_ROOT/preflight.json"
+DIRTY="$(git status --porcelain --untracked-files=no)"
+[ -z "$DIRTY" ] || fail "the tracked checkout became dirty during preflight: $DIRTY"
+
+# --- 3. seven runs: seed 0 x seven tasks -----------------------------------------------------------
+TIMINGS="$LOG_DIR/timings.tsv"
+printf 'seed\texit\tseconds\tstarted\n' > "$TIMINGS"
+OVERALL=0
+for SEED in 0; do
+  echo "=== seed $SEED ($(date)) ==="
+  t0=$SECONDS; started="$(date -Iseconds)"
+  set +e
+  python3 verilog_eval_demo/pilot_batch.py --batch collection_b5 run --batch-root "$BATCH_ROOT" --seed "$SEED" \
+    --expected-commit "$EXPECTED_COMMIT" \
+    2>&1 | tee "$LOG_DIR/seed_${SEED}.log"
+  rc=${PIPESTATUS[0]}
+  set -e
+  printf '%s\t%s\t%s\t%s\n' "$SEED" "$rc" "$((SECONDS - t0))" "$started" >> "$TIMINGS"
+  [ "$rc" -eq 0 ] || OVERALL=1
+done
+
+# --- 4. report (no model call, no fitting) -----------------------------------------------------
+echo "=== report ($(date)) ==="
+set +e
+python3 verilog_eval_demo/pilot_batch.py --batch collection_b5 report --batch-root "$BATCH_ROOT"
+REPORT_RC=$?
+set -e
+[ "$REPORT_RC" -eq 0 ] || OVERALL=1
+cp "$TIMINGS" "$BATCH_ROOT/report/timings.tsv" 2>/dev/null || true
+
+echo "=================== END OF JOB ==================="
+echo "git HEAD:   $GIT_HEAD (reviewed: $EXPECTED_COMMIT)"
+echo "model digest pinned: $EXPECT_MODEL_DIGEST"
+echo "batch root: $BATCH_ROOT"
+echo "logs:       $LOG_DIR"
+cat "$TIMINGS"
+echo "report exit: $REPORT_RC   overall: $OVERALL"
+echo "=== job end: $(date) ==="
+exit $OVERALL
