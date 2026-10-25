@@ -707,6 +707,12 @@ contamination risk. Not mitigated.
   Use a separate NSCC checkout so B3's expected commit is preserved. Hold jt12/jt51 together
   as the jotego family in future GBT testing. Details: `docs/rolling_pool_r4.md`.
 
+- **B5 launch prepared (D-109):** seven new r5 tasks, same model/repair/checker contract as B1–B4,
+  one run each at seed 0. Canonical packages preserve validated prompt/reference/test/gate bytes.
+  A 42-file input bundle and runner are ready; NSCC deployment will use a separate B5 checkout.
+  No B5 live histories or submission yet. Related-source grouping is recorded in
+  `task_specs/source_families.json` for later fits. Details: `docs/collection_b5.md`.
+
 ## Exact recommended next step
 
 1. ~~Tag `baseline-v1` and push it.~~ **Done** — `baseline-v1` and `legacy-fixed-ladder` are both

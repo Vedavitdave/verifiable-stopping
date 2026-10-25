@@ -154,6 +154,17 @@ BATCHES = {
         scope=("Fourth collection batch: eight new combinational tasks from five projects, "
                "one run each (seed 0), same collection contract as b1-b3. "
                "jt12 and jt51 share held-out family jotego. Exploratory data, not an evaluation result.")),
+    "collection_b5": BatchConfig(
+        "collection_b5", "v5", "formal_gate/v4", "rtl_language/v1",
+        "baseline-v1-ladder/give-up-off/formal-gate-v4+rtl_language-v1",
+        "nscc/run_collection_b5.pbs", "collection-b5-r",
+        tasks=('j80_scancode_translator', 'hazard3_onehot_encode', 'pulp_divsqrt_iteration', 'c906_ifu_pre_decd', 'c906_fcnvt_xtoh_sh', 'jt51_pm', 'jt12_eg_step'),
+        seeds=(0,), package_dir=ROOT / "external_sources" / "task_packages" / "v5_collection_b5_r1",
+        checker="formal_equivalence/v3",
+        scope=("Fifth collection batch: seven new combinational tasks, one run each (seed 0), "
+               "under the unchanged b1-b4 contract and repair policy. Related source families "
+               "must remain grouped in later GBT testing; see task_specs/source_families.json. "
+               "Exploratory repair histories, not an evaluation result.")),
 }
 CFG = BATCHES["pilot_batch_a"]
 

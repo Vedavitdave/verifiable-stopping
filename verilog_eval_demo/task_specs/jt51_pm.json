@@ -1,0 +1,144 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "jt51_pm",
+ "provenance": {
+  "source": "GitHub",
+  "project": "jt51",
+  "project_url": "https://github.com/jotego/jt51",
+  "commit": "2ca6601e6e69e1a3a529920506ee0657ccd30513",
+  "audit_id": "JT51-PM",
+  "upstream_file": "hdl/jt51_pm.v",
+  "local_file": "external_sources/source_audit/jt51/2ca6601e6e69/hdl/jt51_pm.v",
+  "source_sha256": "9625bda77a523371fc4704ac66cfec95a9d1aff343c2e770ea5aba11eb50c8f3",
+  "license": "GPL-3.0-or-later",
+  "license_evidence": "LICENSE + per-file GPL header",
+  "screening_record": "verilog_eval_demo/task_specs/source_audit/r5_offline.json",
+  "relationship_group": "jotego",
+  "relationship_note": "jotego group (b4 has four jotego tasks)"
+ },
+ "reference": {
+  "top": "jt51_pm",
+  "parameters": {},
+  "core_module_name": "pkg_jt51_pm_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "kc_I",
+   "direction": "input",
+   "width": 7
+  },
+  {
+   "name": "kf_I",
+   "direction": "input",
+   "width": 6
+  },
+  {
+   "name": "mod_I",
+   "direction": "input",
+   "width": 9
+  },
+  {
+   "name": "add",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "kcex",
+   "direction": "output",
+   "width": 13
+  }
+ ],
+ "description": "This circuit applies pitch modulation to an FM-synthesis key code. It is purely combinational: the outputs depend only on the current inputs. All values are unsigned unless stated; bit 0 is the least significant bit; the result kcex is 13 bits.\n - First adjust the key code: when kc_I[1:0] = 11, let t = kc_I + 1 as an 8-bit number, K = t[6:0] and o = t[7]; otherwise K = kc_I and o = 0. Let g = K[3:0]. The value Z = 1FBF (hex) is used as the saturated result.\n - Adding (add = 1): let L = mod_I + kf_I. A correction e is chosen: if g is 1, 5, 9 or 13: e = 2 when L >= 384, else 1 when L >= 192, else 0. If g is 2, 6, 10 or 14: e = 3 when L >= 512, else 2 when L >= 320, else 1 when L >= 128, else 0. For every other g: e = 2 when L >= 448, else 1 when L >= 256, else 0. Let P = 64*K + kf_I + 64*e + mod_I, and let Q = P + 64 when bits 7 and 6 of P are both 1, otherwise Q = P. kcex = Z when Q >= 8192 or o = 1; otherwise kcex = Q.\n - Subtracting (add = 0): let M = mod_I - kf_I as a signed number (it lies between -63 and 511). A correction f is chosen: if g is 1, 5, 9 or 13: f = 2 when M >= 321, else 1 when M >= 129, else 0. If g is 2, 6, 10 or 14: f = 2 when M >= 385, else 1 when M >= 193, else 0. For every other g: f = 3 when M >= 449, else 2 when M >= 257, else 1 when M >= 65, else 0. Let R = 64*K + kf_I - 64*f - mod_I, taken modulo 16384 (a 14-bit value, so a negative difference wraps around), and let T = (R - 64) modulo 16384 when bits 7 and 6 of R are both 1, otherwise T = R. kcex = Z when o = 1; otherwise kcex = 0 when bit 13 of T is 1, and kcex = T otherwise.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "both paths written with wires",
+   "code": "module TopModule(input [6:0] kc_I, input [5:0] kf_I, input [8:0] mod_I, input add, output [12:0] kcex);\n  wire [7:0] t = {1'b0, kc_I} + 8'd1;\n  wire adj = kc_I[1:0] == 2'b11;\n  wire [6:0] K = adj ? t[6:0] : kc_I;\n  wire o = adj ? t[7] : 1'b0;\n  wire [3:0] g = K[3:0];\n  wire g1 = (g == 4'd1) || (g == 4'd5) || (g == 4'd9) || (g == 4'd13);\n  wire g2 = (g == 4'd2) || (g == 4'd6) || (g == 4'd10) || (g == 4'd14);\n  wire [9:0] L = {1'b0, mod_I} + {4'd0, kf_I};\n  wire [1:0] e = g1 ? (L >= 10'd384 ? 2'd2 : L >= 10'd192 ? 2'd1 : 2'd0) :\n                 g2 ? (L >= 10'd512 ? 2'd3 : L >= 10'd320 ? 2'd2 : L >= 10'd128 ? 2'd1 : 2'd0) :\n                      (L >= 10'd448 ? 2'd2 : L >= 10'd256 ? 2'd1 : 2'd0);\n  wire [13:0] P = {1'b0, K, kf_I} + {6'd0, e, 6'd0} + {5'd0, mod_I};\n  wire [13:0] Q = (P[7:6] == 2'b11) ? P + 14'd64 : P;\n  wire signed [9:0] M = {1'b0, mod_I} - {4'd0, kf_I};\n  wire [1:0] f = g1 ? (M >= 10'sd321 ? 2'd2 : M >= 10'sd129 ? 2'd1 : 2'd0) :\n                 g2 ? (M >= 10'sd385 ? 2'd2 : M >= 10'sd193 ? 2'd1 : 2'd0) :\n                      (M >= 10'sd449 ? 2'd3 : M >= 10'sd257 ? 2'd2 : M >= 10'sd65 ? 2'd1 : 2'd0);\n  wire [13:0] R = {1'b0, K, kf_I} - {6'd0, f, 6'd0} - {5'd0, mod_I};\n  wire [13:0] T = (R[7:6] == 2'b11) ? R - 14'd64 : R;\n  assign kcex = add ? ((Q[13] | o) ? 13'h1FBF : Q[12:0]) : (o ? 13'h1FBF : (T[13] ? 13'd0 : T[12:0]));\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "no_keycode_adjust",
+   "description": "kc_I with low bits 11 is not incremented",
+   "code": "module TopModule(input [6:0] kc_I, input [5:0] kf_I, input [8:0] mod_I, input add, output [12:0] kcex);\n  wire [6:0] K = kc_I;\n  wire o = 1'b0;\n  wire [3:0] g = K[3:0];\n  wire g1 = (g == 4'd1) || (g == 4'd5) || (g == 4'd9) || (g == 4'd13);\n  wire g2 = (g == 4'd2) || (g == 4'd6) || (g == 4'd10) || (g == 4'd14);\n  wire [9:0] L = {1'b0, mod_I} + {4'd0, kf_I};\n  wire [1:0] e = g1 ? (L >= 10'd384 ? 2'd2 : L >= 10'd192 ? 2'd1 : 2'd0) :\n                 g2 ? (L >= 10'd512 ? 2'd3 : L >= 10'd320 ? 2'd2 : L >= 10'd128 ? 2'd1 : 2'd0) :\n                      (L >= 10'd448 ? 2'd2 : L >= 10'd256 ? 2'd1 : 2'd0);\n  wire [13:0] P = {1'b0, K, kf_I} + {6'd0, e, 6'd0} + {5'd0, mod_I};\n  wire [13:0] Q = (P[7:6] == 2'b11) ? P + 14'd64 : P;\n  wire signed [9:0] M = {1'b0, mod_I} - {4'd0, kf_I};\n  wire [1:0] f = g1 ? (M >= 10'sd321 ? 2'd2 : M >= 10'sd129 ? 2'd1 : 2'd0) :\n                 g2 ? (M >= 10'sd385 ? 2'd2 : M >= 10'sd193 ? 2'd1 : 2'd0) :\n                      (M >= 10'sd449 ? 2'd3 : M >= 10'sd257 ? 2'd2 : M >= 10'sd65 ? 2'd1 : 2'd0);\n  wire [13:0] R = {1'b0, K, kf_I} - {6'd0, f, 6'd0} - {5'd0, mod_I};\n  wire [13:0] T = (R[7:6] == 2'b11) ? R - 14'd64 : R;\n  assign kcex = add ? ((Q[13] | o) ? 13'h1FBF : Q[12:0]) : (o ? 13'h1FBF : (T[13] ? 13'd0 : T[12:0]));\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 108,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "saturation_value",
+   "description": "the saturated result is 1FFF instead of 1FBF",
+   "code": "module TopModule(input [6:0] kc_I, input [5:0] kf_I, input [8:0] mod_I, input add, output [12:0] kcex);\n  wire [7:0] t = {1'b0, kc_I} + 8'd1;\n  wire adj = kc_I[1:0] == 2'b11;\n  wire [6:0] K = adj ? t[6:0] : kc_I;\n  wire o = adj ? t[7] : 1'b0;\n  wire [3:0] g = K[3:0];\n  wire g1 = (g == 4'd1) || (g == 4'd5) || (g == 4'd9) || (g == 4'd13);\n  wire g2 = (g == 4'd2) || (g == 4'd6) || (g == 4'd10) || (g == 4'd14);\n  wire [9:0] L = {1'b0, mod_I} + {4'd0, kf_I};\n  wire [1:0] e = g1 ? (L >= 10'd384 ? 2'd2 : L >= 10'd192 ? 2'd1 : 2'd0) :\n                 g2 ? (L >= 10'd512 ? 2'd3 : L >= 10'd320 ? 2'd2 : L >= 10'd128 ? 2'd1 : 2'd0) :\n                      (L >= 10'd448 ? 2'd2 : L >= 10'd256 ? 2'd1 : 2'd0);\n  wire [13:0] P = {1'b0, K, kf_I} + {6'd0, e, 6'd0} + {5'd0, mod_I};\n  wire [13:0] Q = (P[7:6] == 2'b11) ? P + 14'd64 : P;\n  wire signed [9:0] M = {1'b0, mod_I} - {4'd0, kf_I};\n  wire [1:0] f = g1 ? (M >= 10'sd321 ? 2'd2 : M >= 10'sd129 ? 2'd1 : 2'd0) :\n                 g2 ? (M >= 10'sd385 ? 2'd2 : M >= 10'sd193 ? 2'd1 : 2'd0) :\n                      (M >= 10'sd449 ? 2'd3 : M >= 10'sd257 ? 2'd2 : M >= 10'sd65 ? 2'd1 : 2'd0);\n  wire [13:0] R = {1'b0, K, kf_I} - {6'd0, f, 6'd0} - {5'd0, mod_I};\n  wire [13:0] T = (R[7:6] == 2'b11) ? R - 14'd64 : R;\n  assign kcex = add ? ((Q[13] | o) ? 13'h1FFF : Q[12:0]) : (o ? 13'h1FFF : (T[13] ? 13'd0 : T[12:0]));\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 58,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "add_correction_missing",
+   "description": "the +64 correction on the adding path is left out",
+   "code": "module TopModule(input [6:0] kc_I, input [5:0] kf_I, input [8:0] mod_I, input add, output [12:0] kcex);\n  wire [7:0] t = {1'b0, kc_I} + 8'd1;\n  wire adj = kc_I[1:0] == 2'b11;\n  wire [6:0] K = adj ? t[6:0] : kc_I;\n  wire o = adj ? t[7] : 1'b0;\n  wire [3:0] g = K[3:0];\n  wire g1 = (g == 4'd1) || (g == 4'd5) || (g == 4'd9) || (g == 4'd13);\n  wire g2 = (g == 4'd2) || (g == 4'd6) || (g == 4'd10) || (g == 4'd14);\n  wire [9:0] L = {1'b0, mod_I} + {4'd0, kf_I};\n  wire [1:0] e = g1 ? (L >= 10'd384 ? 2'd2 : L >= 10'd192 ? 2'd1 : 2'd0) :\n                 g2 ? (L >= 10'd512 ? 2'd3 : L >= 10'd320 ? 2'd2 : L >= 10'd128 ? 2'd1 : 2'd0) :\n                      (L >= 10'd448 ? 2'd2 : L >= 10'd256 ? 2'd1 : 2'd0);\n  wire [13:0] P = {1'b0, K, kf_I} + {6'd0, e, 6'd0} + {5'd0, mod_I};\n  wire [13:0] Q = P;\n  wire signed [9:0] M = {1'b0, mod_I} - {4'd0, kf_I};\n  wire [1:0] f = g1 ? (M >= 10'sd321 ? 2'd2 : M >= 10'sd129 ? 2'd1 : 2'd0) :\n                 g2 ? (M >= 10'sd385 ? 2'd2 : M >= 10'sd193 ? 2'd1 : 2'd0) :\n                      (M >= 10'sd449 ? 2'd3 : M >= 10'sd257 ? 2'd2 : M >= 10'sd65 ? 2'd1 : 2'd0);\n  wire [13:0] R = {1'b0, K, kf_I} - {6'd0, f, 6'd0} - {5'd0, mod_I};\n  wire [13:0] T = (R[7:6] == 2'b11) ? R - 14'd64 : R;\n  assign kcex = add ? ((Q[13] | o) ? 13'h1FBF : Q[12:0]) : (o ? 13'h1FBF : (T[13] ? 13'd0 : T[12:0]));\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 72,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "key-code adjustment incl. overflow",
+   "e and f for all three g classes",
+   "both paths, wrap and saturation"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 117920,
+   "exhaustive": false,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 22141
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 3158
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 16803
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r5). Injected bugs are validation controls only; live collection starts from descriptions."
+}

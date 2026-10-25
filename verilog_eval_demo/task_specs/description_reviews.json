@@ -674,6 +674,125 @@
         "collection_b4"
       ],
       "status_note": "AI technical review; NOT independent human certification. Review tied to exact prompt hash."
+    },
+    {
+      "task_id": "c906_fcnvt_xtoh_sh",
+      "package_version": "v5",
+      "prompt_sha256": "f2cfde38fc1f185154bf119852adc698c667440beb8e55a1047bb728a9d61c4d",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-25",
+      "scope": "v5 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference emulation, worked examples, scope of every conditional rule",
+      "method": "description-only Python model vs Python emulation of the source on 112,000 inputs (seeded random plus targeted cases): 0 disagreements; automated description audit passed; scope check recorded in the spec. Mac qualification completed by Codex: source check, correct control proof, three wrong controls and scripted gate loop all pass",
+      "limitations": "NOT independent: Claude authored the descriptions and emulations. NOT human certification. Codex performed real-tool qualification; it is not a separate independent prose certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b5"
+      ],
+      "status_note": "AI technical review; NOT independent human certification. Adopted after all seven Mac package validations passed; exact prompt hash unchanged."
+    },
+    {
+      "task_id": "c906_ifu_pre_decd",
+      "package_version": "v5",
+      "prompt_sha256": "46899c14e81516d8a8f8f04b971eb589a998572b3f42805afd98f096870b9b9e",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-25",
+      "scope": "v5 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference emulation, worked examples, scope of every conditional rule",
+      "method": "description-only Python model vs Python emulation of the source on 120,000 inputs (seeded random plus targeted cases): 0 disagreements; automated description audit passed; scope check recorded in the spec. Mac qualification completed by Codex: source check, correct control proof, three wrong controls and scripted gate loop all pass",
+      "limitations": "NOT independent: Claude authored the descriptions and emulations. NOT human certification. Codex performed real-tool qualification; it is not a separate independent prose certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b5"
+      ],
+      "status_note": "AI technical review; NOT independent human certification. Adopted after all seven Mac package validations passed; exact prompt hash unchanged."
+    },
+    {
+      "task_id": "hazard3_onehot_encode",
+      "package_version": "v5",
+      "prompt_sha256": "ed08cc3c41a43583a39d65bec62e32b8dbfd39246c63d7579c195e251734bb64",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-25",
+      "scope": "v5 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference emulation, worked examples, scope of every conditional rule",
+      "method": "description-only Python model vs Python emulation of the source on every input: 0 disagreements; automated description audit passed; scope check recorded in the spec. Mac qualification completed by Codex: source check, correct control proof, three wrong controls and scripted gate loop all pass",
+      "limitations": "NOT independent: Claude authored the descriptions and emulations. NOT human certification. Codex performed real-tool qualification; it is not a separate independent prose certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b5"
+      ],
+      "status_note": "AI technical review; NOT independent human certification. Adopted after all seven Mac package validations passed; exact prompt hash unchanged."
+    },
+    {
+      "task_id": "j80_scancode_translator",
+      "package_version": "v5",
+      "prompt_sha256": "3ff1f48841244f8fc0b76078edd3107da0b64d0dcb708853f77d4fce47eeecf2",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-25",
+      "scope": "v5 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference emulation, worked examples, scope of every conditional rule",
+      "method": "description-only Python model vs Python emulation of the source on every input: 0 disagreements; automated description audit passed; scope check recorded in the spec. Mac qualification completed by Codex: source check, correct control proof, three wrong controls and scripted gate loop all pass",
+      "limitations": "NOT independent: Claude authored the descriptions and emulations. NOT human certification. Codex performed real-tool qualification; it is not a separate independent prose certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b5"
+      ],
+      "status_note": "AI technical review; NOT independent human certification. Adopted after all seven Mac package validations passed; exact prompt hash unchanged."
+    },
+    {
+      "task_id": "jt12_eg_step",
+      "package_version": "v5",
+      "prompt_sha256": "3c0069029cdb3a204884b6c788805f26ebc88a35dd5c692791ba19b8e0692571",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-25",
+      "scope": "v5 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference emulation, worked examples, scope of every conditional rule",
+      "method": "description-only Python model vs Python emulation of the source on 108,192 inputs (seeded random plus targeted cases): 0 disagreements; automated description audit passed; scope check recorded in the spec. Mac qualification completed by Codex: source check, correct control proof, three wrong controls and scripted gate loop all pass",
+      "limitations": "NOT independent: Claude authored the descriptions and emulations. NOT human certification. Codex performed real-tool qualification; it is not a separate independent prose certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b5"
+      ],
+      "status_note": "AI technical review; NOT independent human certification. Adopted after all seven Mac package validations passed; exact prompt hash unchanged."
+    },
+    {
+      "task_id": "jt51_pm",
+      "package_version": "v5",
+      "prompt_sha256": "4e22b45ff71f9b4cf3a323389c8ba787ded0a0dc6daa2d83bbe0f6ed3794bd8b",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-25",
+      "scope": "v5 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference emulation, worked examples, scope of every conditional rule",
+      "method": "description-only Python model vs Python emulation of the source on 117,920 inputs (seeded random plus targeted cases): 0 disagreements; automated description audit passed; scope check recorded in the spec. Mac qualification completed by Codex: source check, correct control proof, three wrong controls and scripted gate loop all pass",
+      "limitations": "NOT independent: Claude authored the descriptions and emulations. NOT human certification. Codex performed real-tool qualification; it is not a separate independent prose certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b5"
+      ],
+      "status_note": "AI technical review; NOT independent human certification. Adopted after all seven Mac package validations passed; exact prompt hash unchanged."
+    },
+    {
+      "task_id": "pulp_divsqrt_iteration",
+      "package_version": "v5",
+      "prompt_sha256": "c200889eb6986e1e0f2ffe707983a348bb73c79dc5ff3bd436a88f4dcb7489a1",
+      "kind": "ai_technical_review",
+      "reviewer": "Claude (AI model)",
+      "requested_by": "user",
+      "date": "2026-10-25",
+      "scope": "v5 prompt against its pinned reference: interface, completeness for every binary input, agreement with the reference emulation, worked examples, scope of every conditional rule",
+      "method": "description-only Python model vs Python emulation of the source on 132,000 inputs (seeded random plus targeted cases): 0 disagreements; automated description audit passed; scope check recorded in the spec. Mac qualification completed by Codex: source check, correct control proof, three wrong controls and scripted gate loop all pass",
+      "limitations": "NOT independent: Claude authored the descriptions and emulations. NOT human certification. Codex performed real-tool qualification; it is not a separate independent prose certification.",
+      "verdict": "approved",
+      "approved_for": [
+        "collection_b5"
+      ],
+      "status_note": "AI technical review; NOT independent human certification. Adopted after all seven Mac package validations passed; exact prompt hash unchanged."
     }
   ]
 }

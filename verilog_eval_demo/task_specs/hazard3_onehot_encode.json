@@ -1,0 +1,130 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "hazard3_onehot_encode",
+ "provenance": {
+  "source": "GitHub",
+  "project": "Hazard3",
+  "project_url": "https://github.com/Wren6991/Hazard3",
+  "commit": "8af992930f71a69b0e06c38734c1094f41a05ca0",
+  "audit_id": "HAZARD3-ONEHOT-ENCODE",
+  "upstream_file": "hdl/arith/hazard3_onehot_encode.v",
+  "local_file": "external_sources/source_audit/Hazard3/8af992930f71/hdl/arith/hazard3_onehot_encode.v",
+  "source_sha256": "be599236007909aa47da934129af2ce0cc27fd195f2f4dbbb0eb3a2e31c752d6",
+  "license": "Apache-2.0",
+  "license_evidence": "per-file SPDX Apache-2.0; repository LICENSE",
+  "screening_record": "verilog_eval_demo/task_specs/source_audit/r5_offline.json",
+  "relationship_group": "wren6991",
+  "relationship_note": "new author (also RISCBoy, not used)"
+ },
+ "reference": {
+  "top": "hazard3_onehot_encode",
+  "parameters": {
+   "W_REQ": 16
+  },
+  "core_module_name": "pkg_hazard3_onehot_encode_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "req",
+   "direction": "input",
+   "width": 16
+  },
+  {
+   "name": "gnt",
+   "direction": "output",
+   "width": 4
+  }
+ ],
+ "description": "This circuit turns a 16-bit request vector into a 4-bit position number. It is purely combinational: the outputs depend only on the current inputs. Number the bits of req from 0 (least significant) to 15. gnt is the bitwise OR of the 4-bit position numbers of every bit of req that is 1, and gnt = 0 when req is all zeros. So when exactly one bit of req is 1, gnt is that bit's position; when several bits are 1, their position numbers are ORed together bit by bit (they are not added and no bit takes priority). For example (hex), req = 0020 gives gnt = 5; req = 0006 (bits 1 and 2) gives gnt = 3; req = 8001 gives gnt = F; req = 0100 gives gnt = 8.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "each output bit as an OR of request bits",
+   "code": "module TopModule(input [15:0] req, output [3:0] gnt);\n  assign gnt[0] = req[1] | req[3] | req[5] | req[7] | req[9] | req[11] | req[13] | req[15];\n  assign gnt[1] = req[2] | req[3] | req[6] | req[7] | req[10] | req[11] | req[14] | req[15];\n  assign gnt[2] = req[4] | req[5] | req[6] | req[7] | req[12] | req[13] | req[14] | req[15];\n  assign gnt[3] = req[8] | req[9] | req[10] | req[11] | req[12] | req[13] | req[14] | req[15];\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "lowest_priority",
+   "description": "index of the lowest set bit instead of the OR",
+   "code": "module TopModule(input [15:0] req, output reg [3:0] gnt);\n  reg [3:0] g;\n  always @(*) begin\n    g = 4'd0;\n    if (req[0]) g = 4'd0;\n    else if (req[1]) g = 4'd1;\n    else if (req[2]) g = 4'd2;\n    else if (req[3]) g = 4'd3;\n    else if (req[4]) g = 4'd4;\n    else if (req[5]) g = 4'd5;\n    else if (req[6]) g = 4'd6;\n    else if (req[7]) g = 4'd7;\n    else if (req[8]) g = 4'd8;\n    else if (req[9]) g = 4'd9;\n    else if (req[10]) g = 4'd10;\n    else if (req[11]) g = 4'd11;\n    else if (req[12]) g = 4'd12;\n    else if (req[13]) g = 4'd13;\n    else if (req[14]) g = 4'd14;\n    else if (req[15]) g = 4'd15;\n    gnt = g;\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 541,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "highest_priority",
+   "description": "index of the highest set bit instead of the OR",
+   "code": "module TopModule(input [15:0] req, output reg [3:0] gnt);\n  reg [3:0] g;\n  always @(*) begin\n    g = 4'd0;\n    if (req[15]) g = 4'd15;\n    else if (req[14]) g = 4'd14;\n    else if (req[13]) g = 4'd13;\n    else if (req[12]) g = 4'd12;\n    else if (req[11]) g = 4'd11;\n    else if (req[10]) g = 4'd10;\n    else if (req[9]) g = 4'd9;\n    else if (req[8]) g = 4'd8;\n    else if (req[7]) g = 4'd7;\n    else if (req[6]) g = 4'd6;\n    else if (req[5]) g = 4'd5;\n    else if (req[4]) g = 4'd4;\n    else if (req[3]) g = 4'd3;\n    else if (req[2]) g = 4'd2;\n    else if (req[1]) g = 4'd1;\n    else if (req[0]) g = 4'd0;\n    gnt = g;\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 255,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "xor_instead_of_or",
+   "description": "position numbers XORed instead of ORed",
+   "code": "module TopModule(input [15:0] req, output [3:0] gnt);\n  assign gnt[0] = req[1] ^ req[3] ^ req[5] ^ req[7] ^ req[9] ^ req[11] ^ req[13] ^ req[15];\n  assign gnt[1] = req[2] ^ req[3] ^ req[6] ^ req[7] ^ req[10] ^ req[11] ^ req[14] ^ req[15];\n  assign gnt[2] = req[4] ^ req[5] ^ req[6] ^ req[7] ^ req[12] ^ req[13] ^ req[14] ^ req[15];\n  assign gnt[3] = req[8] ^ req[9] ^ req[10] ^ req[11] ^ req[12] ^ req[13] ^ req[14] ^ req[15];\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 493,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "OR of positions stated, incl. all-zero input",
+   "multi-bit case stated explicitly (no priority)"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 65536,
+   "exhaustive": true,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 65519
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 32198
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 61278
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r5). Injected bugs are validation controls only; live collection starts from descriptions."
+}

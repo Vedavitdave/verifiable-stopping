@@ -1,0 +1,153 @@
+{
+ "schema": "source_audit/v1",
+ "audit_id": "source-audit-r5",
+ "declared": "2026-10-25: declared in work/next_source_wave/declaration_r5.json before screening; candidates chosen from the recovered r4 overflow and a new search of 20 clones (search_r5_enumeration.json)",
+ "repos": {
+  "80x86": {
+   "source": "GitHub",
+   "url": "https://github.com/jamieiles/80x86",
+   "commit": "a12778b40ae905f82eb2c23ea4ac037f98099fae",
+   "license": "GPL-3.0-or-later",
+   "license_evidence": "per-file GPL-3.0-or-later header; repository COPYING"
+  },
+  "Hazard3": {
+   "source": "GitHub",
+   "url": "https://github.com/Wren6991/Hazard3",
+   "commit": "8af992930f71a69b0e06c38734c1094f41a05ca0",
+   "license": "Apache-2.0",
+   "license_evidence": "per-file SPDX Apache-2.0; repository LICENSE"
+  },
+  "fpu_div_sqrt_mvp": {
+   "source": "GitHub",
+   "url": "https://github.com/pulp-platform/fpu_div_sqrt_mvp",
+   "commit": "917dd79cb2dc1a8f43df1a84e0e4231508a980e9",
+   "license": "SHL-0.51",
+   "license_evidence": "per-file Solderpad 0.51 header; repository LICENSE"
+  },
+  "openc906": {
+   "source": "GitHub",
+   "url": "https://github.com/T-head-Semi/openc906",
+   "commit": "b0c06eb1f8b3bae663bd8b87eac89ff48e68a57f",
+   "license": "Apache-2.0",
+   "license_evidence": "LICENSE + per-file Apache header"
+  },
+  "jt51": {
+   "source": "GitHub",
+   "url": "https://github.com/jotego/jt51",
+   "commit": "2ca6601e6e69e1a3a529920506ee0657ccd30513",
+   "license": "GPL-3.0-or-later",
+   "license_evidence": "LICENSE + per-file GPL header"
+  },
+  "jt12": {
+   "source": "GitHub",
+   "url": "https://github.com/jotego/jt12",
+   "commit": "efa4068a12c9771643fb98bcaaea58c860f5b000",
+   "license": "GPL-3.0-or-later",
+   "license_evidence": "LICENSE + per-file GPL header"
+  }
+ },
+ "candidates": [
+  {
+   "id": "J80-SCANCODE-TRANSLATOR",
+   "project": "github:80x86",
+   "repo": "80x86",
+   "path": "fpga/ps2/ScancodeTranslator.sv",
+   "top": "ScancodeTranslator",
+   "defaults": {},
+   "input_bits": 8,
+   "function": "j80 scancode translator",
+   "family": "table",
+   "manual_flags": [],
+   "relationship_group": "jamieiles",
+   "note": "new author"
+  },
+  {
+   "id": "HAZARD3-ONEHOT-ENCODE",
+   "project": "github:Hazard3",
+   "repo": "Hazard3",
+   "path": "hdl/arith/hazard3_onehot_encode.v",
+   "top": "hazard3_onehot_encode",
+   "defaults": {
+    "W_REQ": 16
+   },
+   "input_bits": 16,
+   "function": "hazard3 onehot encode",
+   "family": "encoder",
+   "manual_flags": [],
+   "relationship_group": "wren6991",
+   "note": "new author (also RISCBoy, not used)"
+  },
+  {
+   "id": "PULP-DIVSQRT-ITERATION",
+   "project": "github:fpu_div_sqrt_mvp",
+   "repo": "fpu_div_sqrt_mvp",
+   "path": "hdl/iteration_div_sqrt_mvp.sv",
+   "top": "iteration_div_sqrt_mvp",
+   "defaults": {
+    "WIDTH": 25
+   },
+   "input_bits": 55,
+   "function": "pulp divsqrt iteration",
+   "family": "arithmetic",
+   "manual_flags": [],
+   "relationship_group": "pulp-platform",
+   "note": "PULP/ETH group; related to common_cells, fpnew and cv32e40p (ex-RI5CY) -- keep together with cv32e40p tasks"
+  },
+  {
+   "id": "C906-IFU-PRE-DECD",
+   "project": "github:openc906",
+   "repo": "openc906",
+   "path": "C906_RTL_FACTORY/gen_rtl/ifu/rtl/aq_ifu_pre_decd.v",
+   "top": "aq_ifu_pre_decd",
+   "defaults": {},
+   "input_bits": 50,
+   "function": "c906 ifu pre decd",
+   "family": "decoder",
+   "manual_flags": [],
+   "relationship_group": "openc906",
+   "note": "same project as b4 booth/plic"
+  },
+  {
+   "id": "C906-FCNVT-XTOH-SH",
+   "project": "github:openc906",
+   "repo": "openc906",
+   "path": "C906_RTL_FACTORY/gen_rtl/vfalu/rtl/aq_fcnvt_xtoh_sh.v",
+   "top": "aq_fcnvt_xtoh_sh",
+   "defaults": {},
+   "input_bits": 64,
+   "function": "c906 fcnvt xtoh sh",
+   "family": "shifter",
+   "manual_flags": [],
+   "relationship_group": "openc906",
+   "note": "fills openc906 to the cap of 4"
+  },
+  {
+   "id": "JT51-PM",
+   "project": "github:jt51",
+   "repo": "jt51",
+   "path": "hdl/jt51_pm.v",
+   "top": "jt51_pm",
+   "defaults": {},
+   "input_bits": 23,
+   "function": "jt51 pm",
+   "family": "arithmetic",
+   "manual_flags": [],
+   "relationship_group": "jotego",
+   "note": "jotego group (b4 has four jotego tasks)"
+  },
+  {
+   "id": "JT12-EG-STEP",
+   "project": "github:jt12",
+   "repo": "jt12",
+   "path": "hdl/jt12_eg_step.v",
+   "top": "jt12_eg_step",
+   "defaults": {},
+   "input_bits": 29,
+   "function": "jt12 eg step",
+   "family": "control",
+   "manual_flags": [],
+   "relationship_group": "jotego",
+   "note": "fills jt12 to the cap of 4; jotego group"
+  }
+ ]
+}

@@ -1,0 +1,429 @@
+{
+ "audit": "source-audit-r5",
+ "declared": "2026-10-25: declared in work/next_source_wave/declaration_r5.json before screening; candidates chosen from the recovered r4 overflow and a new search of 20 clones (search_r5_enumeration.json)",
+ "rows": [
+  {
+   "defaults": {},
+   "family": "table",
+   "file": "external_sources/source_audit/80x86/a12778b40ae9/fpga/ps2/ScancodeTranslator.sv",
+   "function": "j80 scancode translator",
+   "id": "J80-SCANCODE-TRANSLATOR",
+   "includes": [],
+   "input_bits": 8,
+   "keyword_hits": [],
+   "license": "GPL-3.0-or-later",
+   "license_header": [
+    "GNU General Public License"
+   ],
+   "logic_lines": 85,
+   "modules_in_file": [
+    "ScancodeTranslator"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.235,
+      "Prob112_always_case2_ref.sv"
+     ],
+     [
+      0.222,
+      "Prob116_m2014_q3_ref.sv"
+     ],
+     [
+      0.222,
+      "Prob113_2012_q1g_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "348a6feec08a0a2ddc75c7f31ba4efd4cc83adfa56d0a548648e441d077e5209",
+   "project": "github:80x86",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "348a6feec08a0a2ddc75c7f31ba4efd4cc83adfa56d0a548648e441d077e5209",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "ScancodeTranslator"
+  },
+  {
+   "defaults": {
+    "W_REQ": 16
+   },
+   "family": "encoder",
+   "file": "external_sources/source_audit/Hazard3/8af992930f71/hdl/arith/hazard3_onehot_encode.v",
+   "function": "hazard3 onehot encode",
+   "id": "HAZARD3-ONEHOT-ENCODE",
+   "includes": [],
+   "input_bits": 16,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "SPDX-License-Identifier: Apache-2.0"
+   ],
+   "logic_lines": 17,
+   "modules_in_file": [
+    "hazard3_onehot_encode"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.418,
+      "Prob030_popcount255_ref.sv"
+     ],
+     [
+      0.396,
+      "Prob023_vector100r_ref.sv"
+     ],
+     [
+      0.35,
+      "Prob071_always_casez_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "be599236007909aa47da934129af2ce0cc27fd195f2f4dbbb0eb3a2e31c752d6",
+   "project": "github:Hazard3",
+   "reasons": [],
+   "reference_language_violations": [
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "be599236007909aa47da934129af2ce0cc27fd195f2f4dbbb0eb3a2e31c752d6",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "hazard3_onehot_encode"
+  },
+  {
+   "defaults": {
+    "WIDTH": 25
+   },
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/fpu_div_sqrt_mvp/917dd79cb2dc/hdl/iteration_div_sqrt_mvp.sv",
+   "function": "pulp divsqrt iteration",
+   "id": "PULP-DIVSQRT-ITERATION",
+   "includes": [],
+   "input_bits": 55,
+   "keyword_hits": [],
+   "license": "SHL-0.51",
+   "license_header": [
+    "licensed under"
+   ],
+   "logic_lines": 25,
+   "modules_in_file": [
+    "iteration_div_sqrt_mvp"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.365,
+      "Prob064_vector3_ref.sv"
+     ],
+     [
+      0.36,
+      "Prob044_vectorgates_ref.sv"
+     ],
+     [
+      0.328,
+      "Prob130_circuit5_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "3cbdd9c9cf821570611729691956c40a5e3307feca4004cd3aa5f757e034a742",
+   "project": "github:fpu_div_sqrt_mvp",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "3cbdd9c9cf821570611729691956c40a5e3307feca4004cd3aa5f757e034a742",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "iteration_div_sqrt_mvp"
+  },
+  {
+   "defaults": {},
+   "family": "decoder",
+   "file": "external_sources/source_audit/openc906/b0c06eb1f8b3/C906_RTL_FACTORY/gen_rtl/ifu/rtl/aq_ifu_pre_decd.v",
+   "function": "c906 ifu pre decd",
+   "id": "C906-IFU-PRE-DECD",
+   "includes": [],
+   "input_bits": 50,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License"
+   ],
+   "logic_lines": 134,
+   "modules_in_file": [
+    "aq_ifu_pre_decd"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.136,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.132,
+      "Prob153_gshare_ref.sv"
+     ],
+     [
+      0.106,
+      "Prob097_mux9to1v_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "8848d76e3bd5f1d0f06847d1275c3fba261656e7da1c2663a73ad3fa7f733928",
+   "project": "github:openc906",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "8848d76e3bd5f1d0f06847d1275c3fba261656e7da1c2663a73ad3fa7f733928",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "aq_ifu_pre_decd"
+  },
+  {
+   "defaults": {},
+   "family": "shifter",
+   "file": "external_sources/source_audit/openc906/b0c06eb1f8b3/C906_RTL_FACTORY/gen_rtl/vfalu/rtl/aq_fcnvt_xtoh_sh.v",
+   "function": "c906 fcnvt xtoh sh",
+   "id": "C906-FCNVT-XTOH-SH",
+   "includes": [],
+   "input_bits": 64,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License"
+   ],
+   "logic_lines": 73,
+   "modules_in_file": [
+    "aq_fcnvt_xtoh_sh"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.201,
+      "Prob115_shift18_ref.sv"
+     ],
+     [
+      0.174,
+      "Prob076_always_case_ref.sv"
+     ],
+     [
+      0.168,
+      "Prob097_mux9to1v_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "89fc603734365001d35ab4a2e728807da10b45df95e6d4847220b4f362c26134",
+   "project": "github:openc906",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "89fc603734365001d35ab4a2e728807da10b45df95e6d4847220b4f362c26134",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "aq_fcnvt_xtoh_sh"
+  },
+  {
+   "defaults": {},
+   "family": "arithmetic",
+   "file": "external_sources/source_audit/jt51/2ca6601e6e69/hdl/jt51_pm.v",
+   "function": "jt51 pm",
+   "id": "JT51-PM",
+   "includes": [],
+   "input_bits": 23,
+   "keyword_hits": [],
+   "license": "GPL-3.0-or-later",
+   "license_header": [
+    "GNU General Public License"
+   ],
+   "logic_lines": 65,
+   "modules_in_file": [
+    "jt51_pm"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.242,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.203,
+      "Prob148_2013_q2afsm_ref.sv"
+     ],
+     [
+      0.194,
+      "Prob064_vector3_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "9625bda77a523371fc4704ac66cfec95a9d1aff343c2e770ea5aba11eb50c8f3",
+   "project": "github:jt51",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "9625bda77a523371fc4704ac66cfec95a9d1aff343c2e770ea5aba11eb50c8f3",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "jt51_pm"
+  },
+  {
+   "defaults": {},
+   "family": "control",
+   "file": "external_sources/source_audit/jt12/efa4068a12c9/hdl/jt12_eg_step.v",
+   "function": "jt12 eg step",
+   "id": "JT12-EG-STEP",
+   "includes": [],
+   "input_bits": 29,
+   "keyword_hits": [],
+   "license": "GPL-3.0-or-later",
+   "license_header": [
+    "GNU General Public License"
+   ],
+   "logic_lines": 79,
+   "modules_in_file": [
+    "jt12_eg_step"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.206,
+      "Prob148_2013_q2afsm_ref.sv"
+     ],
+     [
+      0.198,
+      "Prob115_shift18_ref.sv"
+     ],
+     [
+      0.195,
+      "Prob154_fsm_ps2data_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "621a9723cb9c73a85dce91f72ca7612c0108d00d99574362d2d5e52076867364",
+   "project": "github:jt12",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "621a9723cb9c73a85dce91f72ca7612c0108d00d99574362d2d5e52076867364",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "jt12_eg_step"
+  }
+ ],
+ "rules": {
+  "keywords": [
+   "hdlbits",
+   "verilog-eval",
+   "verilogeval",
+   "top_module",
+   "topmodule",
+   "homework",
+   "assignment",
+   "ece241",
+   "ece 241",
+   "lab1",
+   "lab2",
+   "lab3"
+  ],
+  "logic_lines": [
+   10,
+   150
+  ],
+  "max_input_bits": 64,
+  "overlap_token_similarity": {
+   "exclude_at_or_above": 0.8,
+   "hand_read_from": 0.6
+  }
+ },
+ "schema": "source_audit_result/v1",
+ "summary": {
+  "by_status": {
+   "eligible_pending_tools": 7
+  },
+  "eligible_projects": 6,
+  "eligible_sources": [
+   "GitHub"
+  ],
+  "eligible_tasks": 7,
+  "function_families": {
+   "arithmetic": 2,
+   "control": 1,
+   "decoder": 1,
+   "encoder": 1,
+   "shifter": 1,
+   "table": 1
+  },
+  "ids_by_status": {
+   "eligible_pending_tools": [
+    "J80-SCANCODE-TRANSLATOR",
+    "HAZARD3-ONEHOT-ENCODE",
+    "PULP-DIVSQRT-ITERATION",
+    "C906-IFU-PRE-DECD",
+    "C906-FCNVT-XTOH-SH",
+    "JT51-PM",
+    "JT12-EG-STEP"
+   ]
+  },
+  "per_project": {
+   "github:80x86": [
+    "J80-SCANCODE-TRANSLATOR"
+   ],
+   "github:Hazard3": [
+    "HAZARD3-ONEHOT-ENCODE"
+   ],
+   "github:fpu_div_sqrt_mvp": [
+    "PULP-DIVSQRT-ITERATION"
+   ],
+   "github:jt12": [
+    "JT12-EG-STEP"
+   ],
+   "github:jt51": [
+    "JT51-PM"
+   ],
+   "github:openc906": [
+    "C906-IFU-PRE-DECD",
+    "C906-FCNVT-XTOH-SH"
+   ]
+  },
+  "projects_over_cap_4": [],
+  "screened": 7,
+  "shortfall": {
+   "projects": 6,
+   "tasks": 33
+  },
+  "targets": {
+   "max_per_project": 4,
+   "projects": 12,
+   "sources": 2,
+   "tasks": 40
+  }
+ }
+}

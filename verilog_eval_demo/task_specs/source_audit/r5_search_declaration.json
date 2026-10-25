@@ -1,0 +1,12 @@
+{
+ "schema": "source_search_declaration/v1",
+ "audit_id": "r5",
+ "declared": "2026-10-25, before any new file was screened",
+ "purpose": "next source wave: 8-12 more usable combinational tasks, favouring new projects and authors; shortages reported, rules not relaxed",
+ "recovered_evidence": "recovered_r4_search/ holds the 2026-10-23 r4 search (52 clone dirs, 3,620 files) and its plan/overflow list, copied from VM scratch and chat outputs; it was NOT rerun except where marked",
+ "new_search_scope": "every .v/.sv file in the new shallow clones listed in r5_clone_commits.txt, at the recorded commits",
+ "rules": "same as r4 declaration (A1 one module, A2 combinational, A3 10-150 logic lines, A4 <=64 input bits at shipped defaults, A5 per-file licence, A6 VerilogEval overlap/keywords, A7 dependencies recorded) and the existing project cap of 4 across b1-b4 plus this wave",
+ "hand_rules": "H1 not trivial, H2 no near-copies or parameter variants, H3 describable, H4 variety, H5 overflow listed; relationship groups (same author / vendored code) recorded for held-out testing",
+ "selection_never_uses": "any model run, solve rate, GBT output or evaluation result",
+ "excluded_from_reselection": "all b1-b4 tasks and their vendored copies"
+}
