@@ -1,3 +1,13 @@
+## 1 November 2026 continuation
+
+B1–B5 repair histories have been collected: 34 tasks, 328 labelled decision states
+from 28 tasks. Initial GBTs and saved-history VerilogEval development replay exist
+as local research artifacts; independent benchmark validation remains pending.
+B6 adds eight Mac-validated tasks under the unchanged collection policy. Its
+51-file input bundle includes every dependency. Deployment is prepared separately
+from main; no B6 live histories exist yet. See docs/collection_b6.md and D-111.
+The older dated notes below are historical and include superseded next steps.
+
 # Current state
 
 **Single source of truth for where the project stands. Replace stale content here

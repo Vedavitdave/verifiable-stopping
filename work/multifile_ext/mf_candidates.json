@@ -1,0 +1,52 @@
+{
+ "schema": "source_audit/v1",
+ "audit_id": "source-audit-mf1",
+ "declared": "2026-10-26: support_files/v1 examples, declared before tool checks",
+ "repos": {
+  "80x86": {
+   "source": "GitHub",
+   "url": "https://github.com/jamieiles/80x86",
+   "commit": "a12778b40ae905f82eb2c23ea4ac037f98099fae",
+   "license": "GPL-3.0-or-later",
+   "license_evidence": "per-file GPL-3.0-or-later header; repository COPYING"
+  },
+  "Hazard3": {
+   "source": "GitHub",
+   "url": "https://github.com/Wren6991/Hazard3",
+   "commit": "8af992930f71a69b0e06c38734c1094f41a05ca0",
+   "license": "Apache-2.0",
+   "license_evidence": "per-file SPDX Apache-2.0; repository LICENSE"
+  }
+ },
+ "candidates": [
+  {
+   "id": "J80-JUMP-TEST",
+   "project": "github:80x86",
+   "repo": "80x86",
+   "path": "rtl/JumpTest.sv",
+   "top": "JumpTest",
+   "defaults": {},
+   "input_bits": 24,
+   "function": "j80 jump test",
+   "family": "decoder",
+   "manual_flags": [],
+   "note": "dependencies declared as support_files/v1: rtl/FlagsEnum.sv (unit_prelude)"
+  },
+  {
+   "id": "HAZARD3-PRIORITY-ENCODE",
+   "project": "github:Hazard3",
+   "repo": "Hazard3",
+   "path": "hdl/arith/hazard3_priority_encode.v",
+   "top": "hazard3_priority_encode",
+   "defaults": {
+    "W_REQ": 16,
+    "HIGHEST_WINS": 0
+   },
+   "input_bits": 16,
+   "function": "hazard3 priority encode",
+   "family": "encoder",
+   "manual_flags": [],
+   "note": "dependencies declared as support_files/v1: hdl/arith/hazard3_onehot_priority.v (submodule), hdl/arith/hazard3_onehot_encode.v (submodule)"
+  }
+ ]
+}

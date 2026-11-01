@@ -201,7 +201,17 @@ def validate(spec_path, pkg_dir, work_root=None) -> dict:
 
     # 4. scripted gated run through the real loop + adapter
     try:
-        ck["scripted_gated_run"] = scripted_gated_run(spec, pkg_dir, work / "scripted")
+        # Preserve the established scripted path unless its first wrong control
+        # demonstrably passes the sampled test (a legitimate formal-only bug).
+        first_wrong = next(c for c in spec["validation_candidates"] if c["expect"] == "wrong")
+        measured = next((r for r in rows if r["id"] == first_wrong["id"]), {})
+        if measured.get("sampled_icarus_passed") is True:
+            wrong_control = sampled_wrong_control(spec, rows)
+            ck["scripted_gated_run"] = scripted_gated_run(
+                spec, pkg_dir, work / "scripted", wrong_code=wrong_control["code"])
+            ck["scripted_gated_run"]["ordinary_failure_control"] = wrong_control["id"]
+        else:
+            ck["scripted_gated_run"] = scripted_gated_run(spec, pkg_dir, work / "scripted")
     except Exception as e:                       # D-103
         ck["scripted_gated_run"] = _stage_error(e)
 
@@ -222,8 +232,20 @@ def validate(spec_path, pkg_dir, work_root=None) -> dict:
     return rep
 
 
+def sampled_wrong_control(spec: dict, rows: list) -> dict:
+    """Choose a frozen wrong control with a measured, functional sampled-test failure."""
+    caught = {r["id"] for r in rows
+              if r.get("expect") == "wrong" and r.get("formal_class") == FG.F_COUNTEREXAMPLE
+              and r.get("sampled_icarus_passed") is False
+              and (r.get("sampled_mismatches") or 0) > 0}
+    for control in spec["validation_candidates"]:
+        if control["expect"] == "wrong" and control["id"] in caught:
+            return control
+    raise TP.PackageError("No frozen wrong control has a measured functional failure on the sampled test")
+
+
 def scripted_gated_run(spec: dict, pkg_dir: pathlib.Path, work: pathlib.Path, *,
-                       compile_fn=None, checker=None) -> dict:
+                       compile_fn=None, checker=None, wrong_code=None) -> dict:
     """Real loop, real verifier and gate (unless replaced for offline tests), scripted model."""
     import run_ace_loop as loop
     from ace import termination as T
@@ -234,7 +256,7 @@ def scripted_gated_run(spec: dict, pkg_dir: pathlib.Path, work: pathlib.Path, *,
     vectors, _, _ = TP.test_vectors(spec, m.get("package_version", "v2"))
     if DS.vectors_sha256(vectors) != m["test"]["vectors_sha256"]:
         raise TP.PackageError("regenerated vectors differ from the package")
-    wrong = next(c for c in spec["validation_candidates"] if c["expect"] == "wrong")["code"]
+    wrong = wrong_code if wrong_code is not None else next(c for c in spec["validation_candidates"] if c["expect"] == "wrong")["code"]
     correct = next(c for c in spec["validation_candidates"] if c["expect"] == "correct")["code"]
     # If the pinned test already covers every input, no candidate can pass Icarus and fail Yosys,
     # so the formal-reject step cannot occur; the run is then fail -> accept.

@@ -1,0 +1,137 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "abr_barrett",
+ "provenance": {
+  "source": "GitHub",
+  "project": "adams-bridge",
+  "project_url": "https://github.com/chipsalliance/adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "audit_id": "ABR-BARRETT",
+  "upstream_file": "src/barrett_reduction/rtl/barrett_reduction.sv",
+  "local_file": "external_sources/source_audit/adams-bridge/1e4b5f8a82d6/src/barrett_reduction/rtl/barrett_reduction.sv",
+  "source_sha256": "68afbc102f4f8693896b347c165d20d623820bdc389b41a3eaa3a1d9e61ae990",
+  "license": "Apache-2.0",
+  "license_evidence": "per-file SPDX Apache-2.0 header; repository LICENSE",
+  "screening_record": "work/source_wave_r6/r6_offline.json",
+  "relationship_group": "family:adams-bridge",
+  "relationship_note": "new source family (CHIPS Alliance Caliptra ML-DSA/ML-KEM accelerator); caliptra-rtl's collected axi_addr task is Gisselquist code, a different family"
+ },
+ "reference": {
+  "top": "barrett_reduction",
+  "parameters": {
+   "prime": 3329,
+   "REG_SIZE": 12
+  },
+  "core_module_name": "pkg_abr_barrett_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "x",
+   "direction": "input",
+   "width": 24
+  },
+  {
+   "name": "inv",
+   "direction": "output",
+   "width": 12
+  },
+  {
+   "name": "r",
+   "direction": "output",
+   "width": 12
+  }
+ ],
+ "description": "This circuit divides a 24-bit unsigned number by the constant 3329 (the ML-KEM modulus). It is purely combinational: the outputs depend only on the current inputs. x is an unsigned 24-bit number. r is the remainder of x divided by 3329, so r is between 0 and 3328 inclusive (12 bits). inv is the quotient floor(x / 3329) reduced modulo 4096, that is, its low 12 bits (the full quotient can be as large as 5039, in which case the most significant bit is dropped).",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "Verilog / and % by the constant (tests whether the gate proves the natural form)",
+   "code": "module TopModule(input [23:0] x, output [11:0] inv, output [11:0] r);\n  wire [23:0] q = x / 24'd3329;\n  assign inv = q[11:0];\n  assign r = x % 24'd3329;\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "no_correction",
+   "description": "Barrett estimate without the final correction step",
+   "code": "module TopModule(input [23:0] x, output [11:0] inv, output [11:0] r);\n  wire [36:0] p = {13'd0, x} * 37'd5039;\n  wire [12:0] u = p[36:24];\n  wire [24:0] uq = {12'd0, u} * 25'd3329;\n  wire [24:0] rr = {1'b0, x} - uq;\n  assign inv = u[11:0];\n  assign r = rr[11:0];\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 207,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "strict_correction",
+   "description": "correction only when the estimated remainder is > 3329",
+   "code": "module TopModule(input [23:0] x, output [11:0] inv, output [11:0] r);\n  wire [36:0] p = {13'd0, x} * 37'd5039;\n  wire [12:0] u = p[36:24];\n  wire [24:0] uq = {12'd0, u} * 25'd3329;\n  wire [24:0] rr = {1'b0, x} - uq;\n  wire fix = rr > 25'd3329;\n  wire [24:0] r2 = rr - 25'd3329;\n  wire [12:0] u2 = u + 13'd1;\n  assign inv = fix ? u2[11:0] : u[11:0];\n  assign r = fix ? r2[11:0] : rr[11:0];\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 0,
+    "basis": "Python models, not tool evidence",
+    "expected_outcome": "passes the pinned vectors; only the formal check should reject it"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "rounded_quotient",
+   "description": "inv is the rounded rather than the floor quotient",
+   "code": "module TopModule(input [23:0] x, output [11:0] inv, output [11:0] r);\n  wire [24:0] q = ({1'b0, x} + 25'd1664) / 25'd3329;\n  assign inv = q[11:0];\n  assign r = x % 24'd3329;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 274,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "exact quotient and remainder",
+   "quotient truncation above 4095"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 120158,
+   "exhaustive": false,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 45957
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 5066
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 60114
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r6). Injected bugs are validation controls only; live collection starts from descriptions."
+}

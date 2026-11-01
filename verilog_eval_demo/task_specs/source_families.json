@@ -1,6 +1,6 @@
 {
   "schema": "source_family_groups/v1",
-  "date": "2026-10-25",
+  "date": "2026-11-01",
   "purpose": "Conservative related-source grouping for exploratory held-out GBT testing; shared authorship does not prove identical task behaviour.",
   "project_to_family": {
     "caliptra-rtl": "family:gisselquist",
@@ -10,7 +10,12 @@
     "jt12": "family:jotego",
     "jt51": "family:jotego",
     "80x86": "family:jamieiles",
-    "Hazard3": "family:wren6991"
+    "Hazard3": "family:wren6991",
+    "openc906": "family:thead",
+    "openc910": "family:thead",
+    "adams-bridge": "family:adams-bridge",
+    "cva5": "family:cva5-sfu",
+    "uhd": "family:ettus"
   },
   "evidence": [
     {
@@ -96,6 +101,15 @@
           "text": "// Copyright 2018 ETH Zurich and University of Bologna."
         }
       ]
+    }
+  ],
+  "additional_holdout_constraints": [
+    {
+      "projects": [
+        "Hazard3",
+        "NyuziProcessor"
+      ],
+      "reason": "Known functional near-duplicate OR encoder across B1/B5; merge with family groups transitively when fitting. This is separate from shared authorship."
     }
   ]
 }

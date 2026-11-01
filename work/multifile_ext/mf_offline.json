@@ -1,0 +1,171 @@
+{
+ "audit": "source-audit-mf1",
+ "declared": "2026-10-26: support_files/v1 examples, declared before tool checks",
+ "rows": [
+  {
+   "defaults": {},
+   "family": "decoder",
+   "file": "external_sources/source_audit/80x86/a12778b40ae9/rtl/JumpTest.sv",
+   "function": "j80 jump test",
+   "id": "J80-JUMP-TEST",
+   "includes": [],
+   "input_bits": 24,
+   "keyword_hits": [],
+   "license": "GPL-3.0-or-later",
+   "license_header": [
+    "GNU General Public License"
+   ],
+   "logic_lines": 28,
+   "modules_in_file": [
+    "JumpTest"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.346,
+      "Prob112_always_case2_ref.sv"
+     ],
+     [
+      0.333,
+      "Prob116_m2014_q3_ref.sv"
+     ],
+     [
+      0.333,
+      "Prob113_2012_q1g_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "ae9696d88e4d7f5370e60231d3fd89afb6feb56fceceb2b5ffd9c5877896e789",
+   "project": "github:80x86",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "ae9696d88e4d7f5370e60231d3fd89afb6feb56fceceb2b5ffd9c5877896e789",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "JumpTest"
+  },
+  {
+   "defaults": {
+    "HIGHEST_WINS": 0,
+    "W_REQ": 16
+   },
+   "family": "encoder",
+   "file": "external_sources/source_audit/Hazard3/8af992930f71/hdl/arith/hazard3_priority_encode.v",
+   "function": "hazard3 priority encode",
+   "id": "HAZARD3-PRIORITY-ENCODE",
+   "includes": [],
+   "input_bits": 16,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "SPDX-License-Identifier: Apache-2.0"
+   ],
+   "logic_lines": 25,
+   "modules_in_file": [
+    "hazard3_priority_encode"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.297,
+      "Prob045_edgedetect2_ref.sv"
+     ],
+     [
+      0.295,
+      "Prob054_edgedetect_ref.sv"
+     ],
+     [
+      0.293,
+      "Prob020_mt2015_eq2_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "40e97539f9b74111d5169d80417e1f286d3f088fb668513fdc7e03ae09a30fc7",
+   "project": "github:Hazard3",
+   "reasons": [],
+   "reference_language_violations": [
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "40e97539f9b74111d5169d80417e1f286d3f088fb668513fdc7e03ae09a30fc7",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "hazard3_priority_encode"
+  }
+ ],
+ "rules": {
+  "keywords": [
+   "hdlbits",
+   "verilog-eval",
+   "verilogeval",
+   "top_module",
+   "topmodule",
+   "homework",
+   "assignment",
+   "ece241",
+   "ece 241",
+   "lab1",
+   "lab2",
+   "lab3"
+  ],
+  "logic_lines": [
+   10,
+   150
+  ],
+  "max_input_bits": 64,
+  "overlap_token_similarity": {
+   "exclude_at_or_above": 0.8,
+   "hand_read_from": 0.6
+  }
+ },
+ "schema": "source_audit_result/v1",
+ "summary": {
+  "by_status": {
+   "eligible_pending_tools": 2
+  },
+  "eligible_projects": 2,
+  "eligible_sources": [
+   "GitHub"
+  ],
+  "eligible_tasks": 2,
+  "function_families": {
+   "decoder": 1,
+   "encoder": 1
+  },
+  "ids_by_status": {
+   "eligible_pending_tools": [
+    "J80-JUMP-TEST",
+    "HAZARD3-PRIORITY-ENCODE"
+   ]
+  },
+  "per_project": {
+   "github:80x86": [
+    "J80-JUMP-TEST"
+   ],
+   "github:Hazard3": [
+    "HAZARD3-PRIORITY-ENCODE"
+   ]
+  },
+  "projects_over_cap_4": [],
+  "screened": 2,
+  "shortfall": {
+   "projects": 10,
+   "tasks": 38
+  },
+  "targets": {
+   "max_per_project": 4,
+   "projects": 12,
+   "sources": 2,
+   "tasks": 40
+  }
+ }
+}

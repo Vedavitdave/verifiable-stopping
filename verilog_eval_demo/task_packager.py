@@ -252,8 +252,216 @@ def source_port_map(spec: dict) -> dict:
     return names
 
 
-def build_reference(spec: dict, source_text: str, version: str = PACKAGE_VERSION) -> str:
+# ---------------------------------------------------------------- support_files/v1 (bounded multi-file references)
+#
+# A spec may list at most three supporting files from the SAME pinned repository commit as its top file,
+# under reference.support_files: [{"path", "local_file", "sha256", "role", "license_evidence"}].
+# Roles and their handling (never blind concatenation, never free-text replacement):
+#   include      inlined, verbatim, only at a matching `include "<basename>" directive in code
+#   unit_prelude compilation-unit declarations (typedefs/enum constants, include guards) placed before
+#                everything else; it may not declare modules or packages; its names keep their spelling
+#   package      placed after the preludes; its name is renamed to pkg_<task>__<name> at every code token
+#   submodule    placed after the packages; its module name is renamed to pkg_<task>__<name> at every code token
+# Fixed order in the reference: header comment, preludes, packages, submodules, top (renamed core), wrapper.
+# When support_files is absent none of this runs and the package bytes are exactly as before.
+
+SUPPORT_RULE = "support_files/v1"
+SUPPORT_MAX = 3
+SUPPORT_ROLES = ("include", "unit_prelude", "package", "submodule")
+_ID = r"[A-Za-z_][A-Za-z0-9_$]*"
+_NOT_INSTANCES = VERILOG_KEYWORDS | frozenset("""unique unique0 priority casez casex case if else for while
+repeat forever return assert assume cover typedef enum struct union import export always_comb always_ff
+always_latch final wait disable fork join automatic static const var localparam parameter function task""".split())
+
+
+def _rename_tokens(text: str, old: str, new: str) -> str:
+    """Rename the identifier token `old` to `new` wherever it occurs in code (not in comments or
+    strings). Whole tokens only: `old` must not be part of a longer identifier."""
+    mask = DS.code_mask(text)
+    out, last = [], 0
+    for m in re.finditer(rf"(?<![A-Za-z0-9_$]){re.escape(old)}(?![A-Za-z0-9_$])", text):
+        if mask[m.start()]:
+            out.append(text[last:m.start()]); out.append(new); last = m.end()
+    out.append(text[last:])
+    return "".join(out)
+
+
+def _code_only(text: str) -> str:
+    mask = DS.code_mask(text)
+    return "".join(c if mask[i] or c == "\n" else " " for i, c in enumerate(text))
+
+
+def _includes(text: str) -> list:
+    """`include file names whose directive starts in code (the quoted name itself is a string)."""
+    mask = DS.code_mask(text)
+    return [m.group(1) for m in re.finditer(r"`include\s+\"([^\"]+)\"", text) if mask[m.start()]]
+
+
+def _packages_used(text: str) -> set:
+    return set(re.findall(rf"\b({_ID})\s*::", _code_only(text)))
+
+
+def _modules_declared(text: str) -> list:
+    return re.findall(rf"\bmodule\s+({_ID})", _code_only(text))
+
+
+def _packages_declared(text: str) -> list:
+    return re.findall(rf"\bpackage\s+({_ID})\s*;", _code_only(text))
+
+
+def _instances(text: str) -> set:
+    """Module names instantiated in code: `<name> [#(...)] <inst> (` at the start of a statement."""
+    code = _code_only(text)
+    names = set()
+    for m in re.finditer(rf"(?:^|[;\n])\s*({_ID})(?![A-Za-z0-9_$])\s*(?:#\s*\(|{_ID}\s*\()", code):
+        if m.group(1) not in _NOT_INSTANCES:
+            names.add(m.group(1))
+    return names
+
+
+def _prelude_names(text: str) -> set:
+    code = _code_only(text)
+    names = set(re.findall(rf"\btypedef\b[^;]*?\b({_ID})\s*;", code, flags=re.S))
+    for body in re.findall(r"\benum\b[^{]*\{([^}]*)\}", code, flags=re.S):
+        names |= set(re.findall(rf"(?:^|,)\s*({_ID})", body))
+    names |= set(re.findall(rf"\b(?:localparam|parameter)\b[^=;]*?\b({_ID})\s*=", code))
+    return names
+
+
+def support_files(spec: dict) -> list:
+    return spec["reference"].get("support_files") or []
+
+
+def load_support(spec: dict, root=ROOT) -> list:
+    """Validate and read the declared supporting files. Returns [(entry, text)] in declared order."""
+    entries = support_files(spec)
+    if not isinstance(entries, list) or len(entries) > SUPPORT_MAX:
+        raise PackageError(f"{SUPPORT_RULE}: at most {SUPPORT_MAX} supporting files")
+    top_local = pathlib.PurePosixPath(spec["provenance"]["local_file"])
+    top_upstream = pathlib.PurePosixPath(spec["provenance"]["upstream_file"])
+    if top_local.parts[-len(top_upstream.parts):] != top_upstream.parts:
+        raise PackageError(f"{SUPPORT_RULE}: the top file's local path does not end with its upstream path")
+    commit_root = pathlib.PurePosixPath(*top_local.parts[:-len(top_upstream.parts)])
+    seen, out = set(), []
+    import source_audit as SA                     # licence detector used by the source audit
+    for e in entries:
+        if set(e) - {"path", "local_file", "sha256", "role", "license_evidence"} or e.get("role") not in SUPPORT_ROLES:
+            raise PackageError(f"{SUPPORT_RULE}: bad entry {e}")
+        if pathlib.PurePosixPath(e["local_file"]) != commit_root / e["path"]:
+            raise PackageError(f"{SUPPORT_RULE}: {e['path']} is not from the top file's pinned repository commit")
+        if e["path"] in seen or e["path"] == str(top_upstream):
+            raise PackageError(f"{SUPPORT_RULE}: {e['path']} listed twice")
+        seen.add(e["path"])
+        p = pathlib.Path(root) / e["local_file"]
+        if not p.is_file():
+            raise PackageError(f"{SUPPORT_RULE}: missing supporting file {e['local_file']}")
+        if sha256_file(p) != e["sha256"]:
+            raise PackageError(f"{SUPPORT_RULE}: SHA-256 of {e['path']} differs from the spec's pinned value")
+        text = p.read_text()
+        if not SA.license_header(text) or not e.get("license_evidence"):
+            raise PackageError(f"{SUPPORT_RULE}: {e['path']} has no per-file licence statement")
+        out.append((e, text))
+    return out
+
+
+def _support_plan(spec: dict, top_text: str, loaded: list) -> dict:
+    """Check dependencies and names; return the renames. Raises PackageError on any gap or conflict."""
+    tid = spec["task_id"]
+    by_role = {r: [(e, t) for e, t in loaded if e["role"] == r] for r in SUPPORT_ROLES}
+    include_map = {pathlib.PurePosixPath(e["path"]).name: (e, t) for e, t in by_role["include"]}
+    if len(include_map) != len(by_role["include"]):
+        raise PackageError(f"{SUPPORT_RULE}: two include files share a basename")
+    for e, t in by_role["unit_prelude"]:
+        if _modules_declared(t) or _packages_declared(t):
+            raise PackageError(f"{SUPPORT_RULE}: unit_prelude {e['path']} declares a module or package")
+    mods, pkgs = {}, {}
+    for e, t in by_role["submodule"]:
+        names = _modules_declared(t)
+        if len(names) != 1:
+            raise PackageError(f"{SUPPORT_RULE}: submodule file {e['path']} must declare exactly one module")
+        mods[names[0]] = e
+    for e, t in by_role["package"]:
+        names = _packages_declared(t)
+        if len(names) != 1 or _modules_declared(t):
+            raise PackageError(f"{SUPPORT_RULE}: package file {e['path']} must declare exactly one package")
+        pkgs[names[0]] = e
+    top = spec["reference"]["top"]
+    if len(mods) != len(by_role["submodule"]) or len(pkgs) != len(by_role["package"]) or top in mods or set(mods) & set(pkgs):
+        raise PackageError(f"{SUPPORT_RULE}: conflicting module or package names")
+    # every dependency used by the top or by a supporting file must be declared
+    code_texts = [top_text] + [t for _, t in by_role["submodule"]] + [t for _, t in by_role["package"]] + \
+                 [t for _, t in by_role["include"]]
+    for t in code_texts + [t for _, t in by_role["unit_prelude"]]:
+        for inc in _includes(t):
+            if pathlib.PurePosixPath(inc).name not in include_map:
+                raise PackageError(f"{SUPPORT_RULE}: undeclared include {inc!r}")
+        for pk in _packages_used(t):
+            if pk not in pkgs:
+                raise PackageError(f"{SUPPORT_RULE}: undeclared package {pk!r}")
+    for t in [top_text] + [t for _, t in by_role["submodule"]]:
+        for inst in _instances(t):
+            if inst not in mods:
+                raise PackageError(f"{SUPPORT_RULE}: undeclared submodule {inst!r}")
+    unused = [e["path"] for e, t in loaded if e["role"] == "submodule" and
+              not any(_modules_declared(t)[0] in _instances(x) for x in [top_text] + [y for _, y in by_role["submodule"]])]
+    if unused:
+        raise PackageError(f"{SUPPORT_RULE}: declared submodule never instantiated: {unused}")
+    renames = {n: f"pkg_{tid}__{n}" for n in list(pkgs) + list(mods)}
+    everything = "\n".join([top_text] + [t for _, t in loaded])
+    taken = set(re.findall(_ID, _code_only(everything)))
+    reserved = {"TopModule", "RefModule", spec["reference"]["core_module_name"]} | {p["name"] for p in spec["interface"]}
+    for old, new in renames.items():
+        if new in taken or new in reserved:
+            raise PackageError(f"{SUPPORT_RULE}: renamed name {new} already in use")
+    prelude = set().union(*[_prelude_names(t) for _, t in by_role["unit_prelude"]]) if by_role["unit_prelude"] else set()
+    if prelude & (reserved | set(renames) | set(renames.values())):
+        raise PackageError(f"{SUPPORT_RULE}: unit_prelude names conflict: {sorted(prelude & (reserved | set(renames)))}")
+    return {"renames": renames, "include_map": include_map, "by_role": by_role, "prelude_names": sorted(prelude)}
+
+
+def _expand_includes(text: str, include_map: dict, depth=0) -> str:
+    if depth > SUPPORT_MAX:
+        raise PackageError(f"{SUPPORT_RULE}: include nesting too deep")
+    mask = DS.code_mask(text)
+    out, last = [], 0
+    for m in re.finditer(r"`include\s+\"([^\"]+)\"[^\n]*", text):
+        if not mask[m.start()]:
+            continue
+        e, t = include_map[pathlib.PurePosixPath(m.group(1)).name]
+        body = _expand_includes(t, include_map, depth + 1)
+        out.append(text[last:m.start()])
+        out.append(f"// ---- {SUPPORT_RULE}: begin include {e['path']} (sha256 {e['sha256'][:12]})\n"
+                   + body.rstrip("\n") + f"\n// ---- {SUPPORT_RULE}: end include {e['path']}")
+        last = m.end()
+    out.append(text[last:])
+    return "".join(out)
+
+
+def assemble_support(spec: dict, top_text: str, loaded: list) -> tuple:
+    """Return (text placed before the core module, the top text with includes expanded and names renamed, plan)."""
+    plan = _support_plan(spec, top_text, loaded)
+    ren = plan["renames"]
+    def fix(t):
+        t = _expand_includes(t, plan["include_map"])
+        for old in sorted(ren, key=len, reverse=True):
+            t = _rename_tokens(t, old, ren[old])
+        return t
+    parts = [f"// ---- {SUPPORT_RULE}: supporting files from the same pinned commit (order: unit_prelude, "
+             "package, submodule; includes inlined in place)\n"]
+    for e, _ in loaded:
+        parts.append(f"//   {e['role']:<12} {e['path']}  sha256 {e['sha256']}\n")
+    for role in ("unit_prelude", "package", "submodule"):
+        for e, t in plan["by_role"][role]:
+            parts.append(f"// ---- {SUPPORT_RULE}: begin {role} {e['path']}\n" + fix(t).rstrip("\n") +
+                         f"\n// ---- {SUPPORT_RULE}: end {role} {e['path']}\n")
+    return "".join(parts), fix(top_text), plan
+
+
+def build_reference(spec: dict, source_text: str, version: str = PACKAGE_VERSION, root=ROOT) -> str:
     ref = spec["reference"]
+    support_prefix = ""
+    if support_files(spec):                           # support_files/v1; absent -> unchanged path
+        support_prefix, source_text, _ = assemble_support(spec, source_text, load_support(spec, root))
     core = DS.rename_top(source_text, ref["top"], ref["core_module_name"])
     iface = interface_of(spec)
     params = ref.get("parameters") or {}
@@ -275,7 +483,7 @@ def build_reference(spec: dict, source_text: str, version: str = PACKAGE_VERSION
                "endmodule\n")
     if none:
         wrapper += "`default_nettype wire\n"
-    return core.rstrip("\n") + "\n" + wrapper
+    return support_prefix + core.rstrip("\n") + "\n" + wrapper
 
 
 def build_test(spec: dict, vectors: list, version: str = PACKAGE_VERSION) -> str:
@@ -336,13 +544,15 @@ def build(spec_path, out_dir=None, root=ROOT, version: str = PACKAGE_VERSION) ->
     if sha256_file(src) != prov["source_sha256"]:
         raise PackageError("source SHA-256 differs from the spec's pinned value")
     source_text = src.read_text()
-    audit = audit_description(spec, source_text)
+    loaded = load_support(spec, root) if support_files(spec) else []
+    audit = audit_description(spec, "\n".join([source_text] + [t for _, t in loaded]))
     if not audit["passed"]:
         raise PackageError(f"description audit failed: {audit}")
     vectors, mode, seed = test_vectors(spec, version)
     files = {
         f"{tid}_prompt.txt": build_prompt(spec, version),
-        f"{tid}_ref.sv": build_reference(spec, source_text, version),
+        f"{tid}_ref.sv": (build_reference(spec, source_text, version, root=root) if loaded
+                         else build_reference(spec, source_text, version)),
         f"{tid}_test.sv": build_test(spec, vectors, version),
         f"{tid}_gate.json": json.dumps(build_gate(spec, version), indent=2, sort_keys=True) + "\n",
     }
@@ -370,6 +580,13 @@ def build(spec_path, out_dir=None, root=ROOT, version: str = PACKAGE_VERSION) ->
     if spec["reference"].get("port_map"):
         manifest["source_port_mapping"] = {"rule": "source_port_map/v1",
                                            "ports": source_port_map(spec)}
+    if loaded:
+        plan = _support_plan(spec, source_text, loaded)
+        manifest["support_files"] = {"rule": SUPPORT_RULE, "order": ["unit_prelude", "package", "submodule", "top", "wrapper"],
+                                     "files": [dict(e, license_header=__import__("source_audit").license_header(t))
+                                               for e, t in loaded],
+                                     "renames": plan["renames"], "prelude_names": plan["prelude_names"],
+                                     "note": "supporting code is in the reference only, never in the prompt"}
     if leaves_nettype_none(source_text):
         manifest["wrapper_rule"] = {"rule": "nettype_restore/v1",
                                     "note": "source leaves `default_nettype none; wrapper ports are `wire` and "

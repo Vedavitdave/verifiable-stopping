@@ -1,0 +1,168 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "hazard3_shift_barrel",
+ "provenance": {
+  "source": "GitHub",
+  "project": "Hazard3",
+  "project_url": "https://github.com/Wren6991/Hazard3",
+  "commit": "8af992930f71a69b0e06c38734c1094f41a05ca0",
+  "audit_id": "HAZARD3-SHIFT-BARREL",
+  "upstream_file": "hdl/arith/hazard3_shift_barrel.v",
+  "local_file": "external_sources/source_audit/Hazard3/8af992930f71/hdl/arith/hazard3_shift_barrel.v",
+  "source_sha256": "60e9275389fe4f9e5df333bd7d3744a7161a9023ccacef106122e0e2e8f65a14",
+  "license": "Apache-2.0",
+  "license_evidence": "per-file SPDX Apache-2.0 header; repository LICENSE",
+  "screening_record": "work/source_wave_r6/r6_offline.json",
+  "relationship_group": "family:wren6991",
+  "relationship_note": "Hazard3 2/4 (b5 hazard3_onehot_encode)"
+ },
+ "reference": {
+  "top": "hazard3_shift_barrel",
+  "parameters": {
+   "EXTENSION_ZBB": 0
+  },
+  "core_module_name": "pkg_hazard3_shift_barrel_core",
+  "wrapper_note": "Unmodified upstream files (support_files/v1), renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly.",
+  "support_files": [
+   {
+    "path": "hdl/hazard3_config.vh",
+    "local_file": "external_sources/source_audit/Hazard3/8af992930f71/hdl/hazard3_config.vh",
+    "sha256": "97fe2ce66d7575c0e298946a046a2a38417dccbbbff438689fde08253c0ec593",
+    "role": "include",
+    "license_evidence": "per-file header (SPDX-License-Identifier: Apache-2.0); repository licence Apache-2.0"
+   },
+   {
+    "path": "hdl/hazard3_width_const.vh",
+    "local_file": "external_sources/source_audit/Hazard3/8af992930f71/hdl/hazard3_width_const.vh",
+    "sha256": "f5e473a0fa29b880736b395b5f5b3985ff435a80dddeeb4c07976996f57b73a4",
+    "role": "include",
+    "license_evidence": "per-file header (SPDX-License-Identifier: Apache-2.0); repository licence Apache-2.0"
+   }
+  ]
+ },
+ "interface": [
+  {
+   "name": "din",
+   "direction": "input",
+   "width": 32
+  },
+  {
+   "name": "shamt",
+   "direction": "input",
+   "width": 5
+  },
+  {
+   "name": "right_nleft",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "rotate",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "arith",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "dout",
+   "direction": "output",
+   "width": 32
+  }
+ ],
+ "description": "This circuit is a 32-bit shifter for left shifts, logical right shifts and arithmetic right shifts. It is purely combinational: the outputs depend only on the current inputs. din is the 32-bit value and shamt (0 to 31) the number of places; bit 0 is the least significant bit. The input rotate has no effect.\n - right_nleft = 0 (shifting left): dout is din shifted left by shamt places, keeping 32 bits. The shamt vacated low bits are filled with 1 when arith = 1 and din[0] = 1, and with 0 otherwise.\n - right_nleft = 1 (shifting right): dout is din shifted right by shamt places. The shamt vacated high bits are filled with 1 when arith = 1 and din[31] = 1, and with 0 otherwise.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "shift operators with fill masks",
+   "code": "module TopModule(input [31:0] din, input [4:0] shamt, input right_nleft, input rotate, input arith, output reg [31:0] dout);\n  wire lf = arith & din[0];\n  wire rf = arith & din[31];\n  wire [31:0] lmask = ~(32'hffffffff << shamt);\n  wire [31:0] rmask = ~(32'hffffffff >> shamt);\n  always @(*) begin\n    if (!right_nleft)\n      dout = (din << shamt) | ({32{lf}} & lmask);\n    else\n      dout = (din >> shamt) | ({32{rf}} & rmask);\n  end\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "left_zero_fill",
+   "description": "left shifts always fill with 0",
+   "code": "module TopModule(input [31:0] din, input [4:0] shamt, input right_nleft, input rotate, input arith, output reg [31:0] dout);\n  wire lf = 1'b0;\n  wire rf = arith & din[31];\n  wire [31:0] lmask = ~(32'hffffffff << shamt);\n  wire [31:0] rmask = ~(32'hffffffff >> shamt);\n  always @(*) begin\n    if (!right_nleft)\n      dout = (din << shamt) | ({32{lf}} & lmask);\n    else\n      dout = (din >> shamt) | ({32{rf}} & rmask);\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 50,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "right_fill_bit",
+   "description": "right shifts take the fill bit from din[30]",
+   "code": "module TopModule(input [31:0] din, input [4:0] shamt, input right_nleft, input rotate, input arith, output reg [31:0] dout);\n  wire lf = arith & din[0];\n  wire rf = arith & din[30];\n  wire [31:0] lmask = ~(32'hffffffff << shamt);\n  wire [31:0] rmask = ~(32'hffffffff >> shamt);\n  always @(*) begin\n    if (!right_nleft)\n      dout = (din << shamt) | ({32{lf}} & lmask);\n    else\n      dout = (din >> shamt) | ({32{rf}} & rmask);\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 78,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "rotate_used",
+   "description": "rotate = 1 rotates (the input should have no effect)",
+   "code": "module TopModule(input [31:0] din, input [4:0] shamt, input right_nleft, input rotate, input arith, output reg [31:0] dout);\n  wire lf = arith & din[0];\n  wire rf = arith & din[31];\n  wire [31:0] lmask = ~(32'hffffffff << shamt);\n  wire [31:0] rmask = ~(32'hffffffff >> shamt);\n  always @(*) begin\n    if (!right_nleft)\n      dout = (din << shamt) | ({32{lf}} & lmask);\n    else\n      dout = (din >> shamt) | ({32{rf}} & rmask);\n    if (rotate)\n      dout = right_nleft ? ((din >> shamt) | (din << (6'd32 - {1'b0, shamt}))) :\n                           ((din << shamt) | (din >> (6'd32 - {1'b0, shamt})));\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 318,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "left with arith and din[0]",
+   "right logical and arithmetic",
+   "rotate has no effect",
+   "shamt 0"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 121536,
+   "exhaustive": false,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 17254
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 17136
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 56686
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r6). Injected bugs are validation controls only; live collection starts from descriptions."
+}

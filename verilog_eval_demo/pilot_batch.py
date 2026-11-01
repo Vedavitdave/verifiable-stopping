@@ -165,6 +165,16 @@ BATCHES = {
                "under the unchanged b1-b4 contract and repair policy. Related source families "
                "must remain grouped in later GBT testing; see task_specs/source_families.json. "
                "Exploratory repair histories, not an evaluation result.")),
+    "collection_b6": BatchConfig(
+        "collection_b6", "v5", "formal_gate/v4", "rtl_language/v1",
+        "baseline-v1-ladder/give-up-off/formal-gate-v4+rtl_language-v1",
+        "nscc/run_collection_b6.pbs", "collection-b6-r",
+        tasks=('c910_fadd_close_s0', 'c910_decd_special', 'abr_barrett', 'cva5_fp_special', 'hazard3_shift_barrel', 'uhd_float_to_fixed', 'uhd_cic_dec_shifter', 'j80_jump_test'),
+        seeds=(0,), package_dir=ROOT / "external_sources" / "task_packages" / "v5_collection_b6_r1",
+        checker="formal_equivalence/v3",
+        scope=("Sixth collection batch: eight Mac-qualified combinational tasks, one run each at seed 0. "
+               "Same collection policy as B1-B5; no learned early stopping. "
+               "New histories for GBT training, not benchmark evaluation.")),
 }
 CFG = BATCHES["pilot_batch_a"]
 
@@ -211,6 +221,10 @@ def input_files(pkg_dir=None, root=ROOT, tasks=None) -> dict:
         spec = TP.load_spec(HERE / "task_specs" / f"{tid}.json")
         src = root / spec["provenance"]["local_file"]
         out[str(src.relative_to(root))] = src
+        # Multi-file tasks must rebuild from pinned dependencies on the destination.
+        for support in TP.support_files(spec):
+            dep = root / support["local_file"]
+            out[str(dep.relative_to(root))] = dep
         for suffix in ("prompt.txt", "ref.sv", "test.sv", "gate.json", "package.json"):
             p = pkg_dir / f"{tid}_{suffix}"
             out[str(p.relative_to(root))] = p

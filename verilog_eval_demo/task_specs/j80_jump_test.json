@@ -1,0 +1,131 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "j80_jump_test",
+ "provenance": {
+  "source": "GitHub",
+  "project": "80x86",
+  "project_url": "https://github.com/jamieiles/80x86",
+  "commit": "a12778b40ae905f82eb2c23ea4ac037f98099fae",
+  "audit_id": "J80-JUMP-TEST",
+  "upstream_file": "rtl/JumpTest.sv",
+  "local_file": "external_sources/source_audit/80x86/a12778b40ae9/rtl/JumpTest.sv",
+  "source_sha256": "ae9696d88e4d7f5370e60231d3fd89afb6feb56fceceb2b5ffd9c5877896e789",
+  "license": "GPL-3.0-or-later",
+  "license_evidence": "per-file GPL-3.0-or-later header; repository COPYING",
+  "screening_record": "work/multifile_ext/HANDOFF_multifile_extension.md",
+  "relationship_group": "family:jamieiles",
+  "relationship_note": "FlagsEnum.sv is listed before JumpTest.sv in the upstream rtl/CMakeLists.txt compile list"
+ },
+ "reference": {
+  "top": "JumpTest",
+  "parameters": {},
+  "core_module_name": "pkg_j80_jump_test_core",
+  "wrapper_note": "Unmodified upstream files (support_files/v1), renamed top, zero-based wrapper.",
+  "support_files": [
+   {
+    "path": "rtl/FlagsEnum.sv",
+    "local_file": "external_sources/source_audit/80x86/a12778b40ae9/rtl/FlagsEnum.sv",
+    "sha256": "465e9a15a6314aa506ca9c97cff1c28afc973c2b86531d0ffd08b4c9e5531bf2",
+    "role": "unit_prelude",
+    "license_evidence": "per-file header (GNU General Public License); repository licence GPL-3.0-or-later"
+   }
+  ]
+ },
+ "interface": [
+  {
+   "name": "opcode",
+   "direction": "input",
+   "width": 8
+  },
+  {
+   "name": "flags",
+   "direction": "input",
+   "width": 16
+  },
+  {
+   "name": "taken",
+   "direction": "output",
+   "width": 1
+  }
+ ],
+ "description": "This circuit decides whether an x86 conditional jump (or a related flag test) is taken. It is purely combinational: the output depends only on the current inputs. The flag word holds the carry flag in flags[0], parity in flags[2], zero in flags[6], sign in flags[7] and overflow in flags[11]; call them C, P, Z, S and O. No other flag bit has any effect. With opcode written in hex, taken is: 62: C; 70: O; 71: NOT O; 72: C; 73: NOT C; 74: Z; 75: NOT Z; 76: C OR Z; 77: NOT (C OR Z); 78: S; 79: NOT S; 7A: P; 7B: NOT P; 7C: S XOR O; 7D: NOT (S XOR O); 7E: (S XOR O) OR Z; 7F: NOT ((S XOR O) OR Z); CE: O. For every other opcode taken is 0.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "a case statement on opcode",
+   "code": "module TopModule(input [7:0] opcode, input [15:0] flags, output reg taken);\n  always @(*) begin\n    case (opcode)\n      8'h62: taken = flags[0];\n      8'h70: taken = flags[11];\n      8'h71: taken = ~flags[11];\n      8'h72: taken = flags[0];\n      8'h73: taken = ~flags[0];\n      8'h74: taken = flags[6];\n      8'h75: taken = ~flags[6];\n      8'h76: taken = flags[0] | flags[6];\n      8'h77: taken = ~(flags[0] | flags[6]);\n      8'h78: taken = flags[7];\n      8'h79: taken = ~flags[7];\n      8'h7A: taken = flags[2];\n      8'h7B: taken = ~flags[2];\n      8'h7C: taken = flags[11] ^ flags[7];\n      8'h7D: taken = ~(flags[11] ^ flags[7]);\n      8'h7E: taken = (flags[11] ^ flags[7]) | flags[6];\n      8'h7F: taken = ~((flags[11] ^ flags[7]) | flags[6]);\n      8'hCE: taken = flags[11];\n      default: taken = 1'b0;\n    endcase\n  end\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "less_than_inverted",
+   "description": "the signed less-than condition uses S XNOR O",
+   "code": "module TopModule(input [7:0] opcode, input [15:0] flags, output reg taken);\n  always @(*) begin\n    case (opcode)\n      8'h62: taken = flags[0];\n      8'h70: taken = flags[11];\n      8'h71: taken = ~flags[11];\n      8'h72: taken = flags[0];\n      8'h73: taken = ~flags[0];\n      8'h74: taken = flags[6];\n      8'h75: taken = ~flags[6];\n      8'h76: taken = flags[0] | flags[6];\n      8'h77: taken = ~(flags[0] | flags[6]);\n      8'h78: taken = flags[7];\n      8'h79: taken = ~flags[7];\n      8'h7A: taken = flags[2];\n      8'h7B: taken = ~flags[2];\n      8'h7C: taken = ~(flags[11] ^ flags[7]);\n      8'h7D: taken = ~(~(flags[11] ^ flags[7]));\n      8'h7E: taken = (~(flags[11] ^ flags[7])) | flags[6];\n      8'h7F: taken = ~((~(flags[11] ^ flags[7])) | flags[6]);\n      8'hCE: taken = flags[11];\n      default: taken = 1'b0;\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 11,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "opcode_bit7_ignored",
+   "description": "only opcode[6:0] is compared, so E2, F0-FF and 4E also match",
+   "code": "module TopModule(input [7:0] opcode, input [15:0] flags, output reg taken);\n  always @(*) begin\n    case (opcode[6:0])\n      7'h62: taken = flags[0];\n      7'h70: taken = flags[11];\n      7'h71: taken = ~flags[11];\n      7'h72: taken = flags[0];\n      7'h73: taken = ~flags[0];\n      7'h74: taken = flags[6];\n      7'h75: taken = ~flags[6];\n      7'h76: taken = flags[0] | flags[6];\n      7'h77: taken = ~(flags[0] | flags[6]);\n      7'h78: taken = flags[7];\n      7'h79: taken = ~flags[7];\n      7'h7A: taken = flags[2];\n      7'h7B: taken = ~flags[2];\n      7'h7C: taken = flags[11] ^ flags[7];\n      7'h7D: taken = ~(flags[11] ^ flags[7]);\n      7'h7E: taken = (flags[11] ^ flags[7]) | flags[6];\n      7'h7F: taken = ~((flags[11] ^ flags[7]) | flags[6]);\n      7'h4E: taken = flags[11];\n      default: taken = 1'b0;\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 45,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "parity_bit",
+   "description": "parity read from flags[4] instead of flags[2]",
+   "code": "module TopModule(input [7:0] opcode, input [15:0] flags, output reg taken);\n  always @(*) begin\n    case (opcode)\n      8'h62: taken = flags[0];\n      8'h70: taken = flags[11];\n      8'h71: taken = ~flags[11];\n      8'h72: taken = flags[0];\n      8'h73: taken = ~flags[0];\n      8'h74: taken = flags[6];\n      8'h75: taken = ~flags[6];\n      8'h76: taken = flags[0] | flags[6];\n      8'h77: taken = ~(flags[0] | flags[6]);\n      8'h78: taken = flags[7];\n      8'h79: taken = ~flags[7];\n      8'h7A: taken = flags[4];\n      8'h7B: taken = ~flags[4];\n      8'h7C: taken = flags[11] ^ flags[7];\n      8'h7D: taken = ~(flags[11] ^ flags[7]);\n      8'h7E: taken = (flags[11] ^ flags[7]) | flags[6];\n      8'h7F: taken = ~((flags[11] ^ flags[7]) | flags[6]);\n      8'hCE: taken = flags[11];\n      default: taken = 1'b0;\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 1,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "flag positions stated; other flag bits no effect",
+   "all 18 opcodes",
+   "explicit otherwise 0"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 102400,
+   "exhaustive": false,
+   "description_vs_reference_disagreements": 0,
+   "candidates_distinguishing_inputs": {
+    "P1": 0,
+    "W1": 1206,
+    "W2": 3558,
+    "W3": 382
+   }
+  }
+ },
+ "validation_note": "Controls and Python-model predictions fixed before any tool run (support_files/v1)."
+}

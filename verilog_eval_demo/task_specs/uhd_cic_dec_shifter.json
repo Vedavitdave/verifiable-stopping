@@ -1,0 +1,137 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "uhd_cic_dec_shifter",
+ "provenance": {
+  "source": "GitHub",
+  "project": "uhd",
+  "project_url": "https://github.com/EttusResearch/uhd",
+  "commit": "d1be63490e3f3df22ff2f4ea1315f9aada468562",
+  "audit_id": "UHD-CIC-DEC-SHIFTER",
+  "upstream_file": "fpga/usrp3/lib/dsp/cic_dec_shifter.v",
+  "local_file": "external_sources/source_audit/uhd/d1be63490e3f/fpga/usrp3/lib/dsp/cic_dec_shifter.v",
+  "source_sha256": "76247ce61bb6e14f287df77a4722297ef9d99676dc9682690028390be761966b",
+  "license": "LGPL-3.0-or-later",
+  "license_evidence": "per-file SPDX LGPL-3.0-or-later header (Ettus Research); fpga/usrp3/LICENSE.md: Ettus code under usrp3 is LGPLv3 (repository LICENSE.md defers to per-file statements)",
+  "screening_record": "work/source_wave_r6/r6_offline.json",
+  "relationship_group": "family:ettus",
+  "relationship_note": "new source family; lead from an OpenRTLSet row whose repository is the fork ua1zdc/uhd-owl; the pinned file is the byte-identical upstream EttusResearch/uhd file"
+ },
+ "reference": {
+  "top": "cic_dec_shifter",
+  "parameters": {
+   "bw": 16,
+   "maxbitgain": 28
+  },
+  "core_module_name": "pkg_uhd_cic_dec_shifter_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "rate",
+   "direction": "input",
+   "width": 8
+  },
+  {
+   "name": "signal_in",
+   "direction": "input",
+   "width": 44
+  },
+  {
+   "name": "signal_out",
+   "direction": "output",
+   "width": 16
+  }
+ ],
+ "description": "This circuit rescales the output of a CIC decimation filter by dropping low-order bits according to the decimation rate. It is purely combinational: the outputs depend only on the current inputs. rate is an unsigned 8-bit number and signal_in a 44-bit value; bit 0 is the least significant bit. A gain g is chosen from rate: when rate = 0, g = 28; otherwise g is the smallest non-negative integer such that rate^4 is at most 2^g, but at most 28 (so rate = 1 gives 0, rate = 2 gives 4, rate = 3 gives 7, rate = 107 gives 27, and every rate from 108 to 255 gives 28). signal_out is the 16-bit field signal_in[g+15:g], that is floor(signal_in / 2^g) modulo 65536.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "gain table written out as a case statement, then one shift",
+   "code": "module TopModule(input [7:0] rate, input [43:0] signal_in, output [15:0] signal_out);\n  reg [4:0] g;\n  always @(*) begin\n    case (rate)\n      8'd0: g = 5'd28;\n      8'd1: g = 5'd0;\n      8'd2: g = 5'd4;\n      8'd3: g = 5'd7;\n      8'd4: g = 5'd8;\n      8'd5: g = 5'd10;\n      8'd6: g = 5'd11;\n      8'd7: g = 5'd12;\n      8'd8: g = 5'd12;\n      8'd9: g = 5'd13;\n      8'd10: g = 5'd14;\n      8'd11: g = 5'd14;\n      8'd12: g = 5'd15;\n      8'd13: g = 5'd15;\n      8'd14: g = 5'd16;\n      8'd15: g = 5'd16;\n      8'd16: g = 5'd16;\n      8'd17: g = 5'd17;\n      8'd18: g = 5'd17;\n      8'd19: g = 5'd17;\n      8'd20: g = 5'd18;\n      8'd21: g = 5'd18;\n      8'd22: g = 5'd18;\n      8'd23: g = 5'd19;\n      8'd24: g = 5'd19;\n      8'd25: g = 5'd19;\n      8'd26: g = 5'd19;\n      8'd27: g = 5'd20;\n      8'd28: g = 5'd20;\n      8'd29: g = 5'd20;\n      8'd30: g = 5'd20;\n      8'd31: g = 5'd20;\n      8'd32: g = 5'd20;\n      8'd33: g = 5'd21;\n      8'd34: g = 5'd21;\n      8'd35: g = 5'd21;\n      8'd36: g = 5'd21;\n      8'd37: g = 5'd21;\n      8'd38: g = 5'd21;\n      8'd39: g = 5'd22;\n      8'd40: g = 5'd22;\n      8'd41: g = 5'd22;\n      8'd42: g = 5'd22;\n      8'd43: g = 5'd22;\n      8'd44: g = 5'd22;\n      8'd45: g = 5'd22;\n      8'd46: g = 5'd23;\n      8'd47: g = 5'd23;\n      8'd48: g = 5'd23;\n      8'd49: g = 5'd23;\n      8'd50: g = 5'd23;\n      8'd51: g = 5'd23;\n      8'd52: g = 5'd23;\n      8'd53: g = 5'd23;\n      8'd54: g = 5'd24;\n      8'd55: g = 5'd24;\n      8'd56: g = 5'd24;\n      8'd57: g = 5'd24;\n      8'd58: g = 5'd24;\n      8'd59: g = 5'd24;\n      8'd60: g = 5'd24;\n      8'd61: g = 5'd24;\n      8'd62: g = 5'd24;\n      8'd63: g = 5'd24;\n      8'd64: g = 5'd24;\n      8'd65: g = 5'd25;\n      8'd66: g = 5'd25;\n      8'd67: g = 5'd25;\n      8'd68: g = 5'd25;\n      8'd69: g = 5'd25;\n      8'd70: g = 5'd25;\n      8'd71: g = 5'd25;\n      8'd72: g = 5'd25;\n      8'd73: g = 5'd25;\n      8'd74: g = 5'd25;\n      8'd75: g = 5'd25;\n      8'd76: g = 5'd25;\n      8'd77: g = 5'd26;\n      8'd78: g = 5'd26;\n      8'd79: g = 5'd26;\n      8'd80: g = 5'd26;\n      8'd81: g = 5'd26;\n      8'd82: g = 5'd26;\n      8'd83: g = 5'd26;\n      8'd84: g = 5'd26;\n      8'd85: g = 5'd26;\n      8'd86: g = 5'd26;\n      8'd87: g = 5'd26;\n      8'd88: g = 5'd26;\n      8'd89: g = 5'd26;\n      8'd90: g = 5'd26;\n      8'd91: g = 5'd27;\n      8'd92: g = 5'd27;\n      8'd93: g = 5'd27;\n      8'd94: g = 5'd27;\n      8'd95: g = 5'd27;\n      8'd96: g = 5'd27;\n      8'd97: g = 5'd27;\n      8'd98: g = 5'd27;\n      8'd99: g = 5'd27;\n      8'd100: g = 5'd27;\n      8'd101: g = 5'd27;\n      8'd102: g = 5'd27;\n      8'd103: g = 5'd27;\n      8'd104: g = 5'd27;\n      8'd105: g = 5'd27;\n      8'd106: g = 5'd27;\n      8'd107: g = 5'd27;\n      default: g = 5'd28;\n    endcase\n  end\n  wire [43:0] sh = signal_in >> (g);\n  assign signal_out = sh[15:0];\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "floor_gain",
+   "description": "g = floor(4 log2 rate) instead of the smallest g with rate^4 <= 2^g",
+   "code": "module TopModule(input [7:0] rate, input [43:0] signal_in, output [15:0] signal_out);\n  reg [4:0] g;\n  always @(*) begin\n    case (rate)\n      8'd0: g = 5'd28;\n      8'd1: g = 5'd0;\n      8'd2: g = 5'd4;\n      8'd3: g = 5'd6;\n      8'd4: g = 5'd8;\n      8'd5: g = 5'd9;\n      8'd6: g = 5'd10;\n      8'd7: g = 5'd11;\n      8'd8: g = 5'd12;\n      8'd9: g = 5'd12;\n      8'd10: g = 5'd13;\n      8'd11: g = 5'd13;\n      8'd12: g = 5'd14;\n      8'd13: g = 5'd14;\n      8'd14: g = 5'd15;\n      8'd15: g = 5'd15;\n      8'd16: g = 5'd16;\n      8'd17: g = 5'd16;\n      8'd18: g = 5'd16;\n      8'd19: g = 5'd16;\n      8'd20: g = 5'd17;\n      8'd21: g = 5'd17;\n      8'd22: g = 5'd17;\n      8'd23: g = 5'd18;\n      8'd24: g = 5'd18;\n      8'd25: g = 5'd18;\n      8'd26: g = 5'd18;\n      8'd27: g = 5'd19;\n      8'd28: g = 5'd19;\n      8'd29: g = 5'd19;\n      8'd30: g = 5'd19;\n      8'd31: g = 5'd19;\n      8'd32: g = 5'd20;\n      8'd33: g = 5'd20;\n      8'd34: g = 5'd20;\n      8'd35: g = 5'd20;\n      8'd36: g = 5'd20;\n      8'd37: g = 5'd20;\n      8'd38: g = 5'd20;\n      8'd39: g = 5'd21;\n      8'd40: g = 5'd21;\n      8'd41: g = 5'd21;\n      8'd42: g = 5'd21;\n      8'd43: g = 5'd21;\n      8'd44: g = 5'd21;\n      8'd45: g = 5'd21;\n      8'd46: g = 5'd22;\n      8'd47: g = 5'd22;\n      8'd48: g = 5'd22;\n      8'd49: g = 5'd22;\n      8'd50: g = 5'd22;\n      8'd51: g = 5'd22;\n      8'd52: g = 5'd22;\n      8'd53: g = 5'd22;\n      8'd54: g = 5'd23;\n      8'd55: g = 5'd23;\n      8'd56: g = 5'd23;\n      8'd57: g = 5'd23;\n      8'd58: g = 5'd23;\n      8'd59: g = 5'd23;\n      8'd60: g = 5'd23;\n      8'd61: g = 5'd23;\n      8'd62: g = 5'd23;\n      8'd63: g = 5'd23;\n      8'd64: g = 5'd24;\n      8'd65: g = 5'd24;\n      8'd66: g = 5'd24;\n      8'd67: g = 5'd24;\n      8'd68: g = 5'd24;\n      8'd69: g = 5'd24;\n      8'd70: g = 5'd24;\n      8'd71: g = 5'd24;\n      8'd72: g = 5'd24;\n      8'd73: g = 5'd24;\n      8'd74: g = 5'd24;\n      8'd75: g = 5'd24;\n      8'd76: g = 5'd24;\n      8'd77: g = 5'd25;\n      8'd78: g = 5'd25;\n      8'd79: g = 5'd25;\n      8'd80: g = 5'd25;\n      8'd81: g = 5'd25;\n      8'd82: g = 5'd25;\n      8'd83: g = 5'd25;\n      8'd84: g = 5'd25;\n      8'd85: g = 5'd25;\n      8'd86: g = 5'd25;\n      8'd87: g = 5'd25;\n      8'd88: g = 5'd25;\n      8'd89: g = 5'd25;\n      8'd90: g = 5'd25;\n      8'd91: g = 5'd26;\n      8'd92: g = 5'd26;\n      8'd93: g = 5'd26;\n      8'd94: g = 5'd26;\n      8'd95: g = 5'd26;\n      8'd96: g = 5'd26;\n      8'd97: g = 5'd26;\n      8'd98: g = 5'd26;\n      8'd99: g = 5'd26;\n      8'd100: g = 5'd26;\n      8'd101: g = 5'd26;\n      8'd102: g = 5'd26;\n      8'd103: g = 5'd26;\n      8'd104: g = 5'd26;\n      8'd105: g = 5'd26;\n      8'd106: g = 5'd26;\n      8'd107: g = 5'd26;\n      default: g = 5'd28;\n    endcase\n  end\n  wire [43:0] sh = signal_in >> (g);\n  assign signal_out = sh[15:0];\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 246,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "rate0_gain",
+   "description": "rate = 0 gives g = 0 instead of 28",
+   "code": "module TopModule(input [7:0] rate, input [43:0] signal_in, output [15:0] signal_out);\n  reg [4:0] g;\n  always @(*) begin\n    case (rate)\n      8'd0: g = 5'd0;\n      8'd1: g = 5'd0;\n      8'd2: g = 5'd4;\n      8'd3: g = 5'd7;\n      8'd4: g = 5'd8;\n      8'd5: g = 5'd10;\n      8'd6: g = 5'd11;\n      8'd7: g = 5'd12;\n      8'd8: g = 5'd12;\n      8'd9: g = 5'd13;\n      8'd10: g = 5'd14;\n      8'd11: g = 5'd14;\n      8'd12: g = 5'd15;\n      8'd13: g = 5'd15;\n      8'd14: g = 5'd16;\n      8'd15: g = 5'd16;\n      8'd16: g = 5'd16;\n      8'd17: g = 5'd17;\n      8'd18: g = 5'd17;\n      8'd19: g = 5'd17;\n      8'd20: g = 5'd18;\n      8'd21: g = 5'd18;\n      8'd22: g = 5'd18;\n      8'd23: g = 5'd19;\n      8'd24: g = 5'd19;\n      8'd25: g = 5'd19;\n      8'd26: g = 5'd19;\n      8'd27: g = 5'd20;\n      8'd28: g = 5'd20;\n      8'd29: g = 5'd20;\n      8'd30: g = 5'd20;\n      8'd31: g = 5'd20;\n      8'd32: g = 5'd20;\n      8'd33: g = 5'd21;\n      8'd34: g = 5'd21;\n      8'd35: g = 5'd21;\n      8'd36: g = 5'd21;\n      8'd37: g = 5'd21;\n      8'd38: g = 5'd21;\n      8'd39: g = 5'd22;\n      8'd40: g = 5'd22;\n      8'd41: g = 5'd22;\n      8'd42: g = 5'd22;\n      8'd43: g = 5'd22;\n      8'd44: g = 5'd22;\n      8'd45: g = 5'd22;\n      8'd46: g = 5'd23;\n      8'd47: g = 5'd23;\n      8'd48: g = 5'd23;\n      8'd49: g = 5'd23;\n      8'd50: g = 5'd23;\n      8'd51: g = 5'd23;\n      8'd52: g = 5'd23;\n      8'd53: g = 5'd23;\n      8'd54: g = 5'd24;\n      8'd55: g = 5'd24;\n      8'd56: g = 5'd24;\n      8'd57: g = 5'd24;\n      8'd58: g = 5'd24;\n      8'd59: g = 5'd24;\n      8'd60: g = 5'd24;\n      8'd61: g = 5'd24;\n      8'd62: g = 5'd24;\n      8'd63: g = 5'd24;\n      8'd64: g = 5'd24;\n      8'd65: g = 5'd25;\n      8'd66: g = 5'd25;\n      8'd67: g = 5'd25;\n      8'd68: g = 5'd25;\n      8'd69: g = 5'd25;\n      8'd70: g = 5'd25;\n      8'd71: g = 5'd25;\n      8'd72: g = 5'd25;\n      8'd73: g = 5'd25;\n      8'd74: g = 5'd25;\n      8'd75: g = 5'd25;\n      8'd76: g = 5'd25;\n      8'd77: g = 5'd26;\n      8'd78: g = 5'd26;\n      8'd79: g = 5'd26;\n      8'd80: g = 5'd26;\n      8'd81: g = 5'd26;\n      8'd82: g = 5'd26;\n      8'd83: g = 5'd26;\n      8'd84: g = 5'd26;\n      8'd85: g = 5'd26;\n      8'd86: g = 5'd26;\n      8'd87: g = 5'd26;\n      8'd88: g = 5'd26;\n      8'd89: g = 5'd26;\n      8'd90: g = 5'd26;\n      8'd91: g = 5'd27;\n      8'd92: g = 5'd27;\n      8'd93: g = 5'd27;\n      8'd94: g = 5'd27;\n      8'd95: g = 5'd27;\n      8'd96: g = 5'd27;\n      8'd97: g = 5'd27;\n      8'd98: g = 5'd27;\n      8'd99: g = 5'd27;\n      8'd100: g = 5'd27;\n      8'd101: g = 5'd27;\n      8'd102: g = 5'd27;\n      8'd103: g = 5'd27;\n      8'd104: g = 5'd27;\n      8'd105: g = 5'd27;\n      8'd106: g = 5'd27;\n      8'd107: g = 5'd27;\n      default: g = 5'd28;\n    endcase\n  end\n  wire [43:0] sh = signal_in >> (g);\n  assign signal_out = sh[15:0];\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 118,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "slice_off_by_one",
+   "description": "the output field starts at bit g + 1",
+   "code": "module TopModule(input [7:0] rate, input [43:0] signal_in, output [15:0] signal_out);\n  reg [4:0] g;\n  always @(*) begin\n    case (rate)\n      8'd0: g = 5'd28;\n      8'd1: g = 5'd0;\n      8'd2: g = 5'd4;\n      8'd3: g = 5'd7;\n      8'd4: g = 5'd8;\n      8'd5: g = 5'd10;\n      8'd6: g = 5'd11;\n      8'd7: g = 5'd12;\n      8'd8: g = 5'd12;\n      8'd9: g = 5'd13;\n      8'd10: g = 5'd14;\n      8'd11: g = 5'd14;\n      8'd12: g = 5'd15;\n      8'd13: g = 5'd15;\n      8'd14: g = 5'd16;\n      8'd15: g = 5'd16;\n      8'd16: g = 5'd16;\n      8'd17: g = 5'd17;\n      8'd18: g = 5'd17;\n      8'd19: g = 5'd17;\n      8'd20: g = 5'd18;\n      8'd21: g = 5'd18;\n      8'd22: g = 5'd18;\n      8'd23: g = 5'd19;\n      8'd24: g = 5'd19;\n      8'd25: g = 5'd19;\n      8'd26: g = 5'd19;\n      8'd27: g = 5'd20;\n      8'd28: g = 5'd20;\n      8'd29: g = 5'd20;\n      8'd30: g = 5'd20;\n      8'd31: g = 5'd20;\n      8'd32: g = 5'd20;\n      8'd33: g = 5'd21;\n      8'd34: g = 5'd21;\n      8'd35: g = 5'd21;\n      8'd36: g = 5'd21;\n      8'd37: g = 5'd21;\n      8'd38: g = 5'd21;\n      8'd39: g = 5'd22;\n      8'd40: g = 5'd22;\n      8'd41: g = 5'd22;\n      8'd42: g = 5'd22;\n      8'd43: g = 5'd22;\n      8'd44: g = 5'd22;\n      8'd45: g = 5'd22;\n      8'd46: g = 5'd23;\n      8'd47: g = 5'd23;\n      8'd48: g = 5'd23;\n      8'd49: g = 5'd23;\n      8'd50: g = 5'd23;\n      8'd51: g = 5'd23;\n      8'd52: g = 5'd23;\n      8'd53: g = 5'd23;\n      8'd54: g = 5'd24;\n      8'd55: g = 5'd24;\n      8'd56: g = 5'd24;\n      8'd57: g = 5'd24;\n      8'd58: g = 5'd24;\n      8'd59: g = 5'd24;\n      8'd60: g = 5'd24;\n      8'd61: g = 5'd24;\n      8'd62: g = 5'd24;\n      8'd63: g = 5'd24;\n      8'd64: g = 5'd24;\n      8'd65: g = 5'd25;\n      8'd66: g = 5'd25;\n      8'd67: g = 5'd25;\n      8'd68: g = 5'd25;\n      8'd69: g = 5'd25;\n      8'd70: g = 5'd25;\n      8'd71: g = 5'd25;\n      8'd72: g = 5'd25;\n      8'd73: g = 5'd25;\n      8'd74: g = 5'd25;\n      8'd75: g = 5'd25;\n      8'd76: g = 5'd25;\n      8'd77: g = 5'd26;\n      8'd78: g = 5'd26;\n      8'd79: g = 5'd26;\n      8'd80: g = 5'd26;\n      8'd81: g = 5'd26;\n      8'd82: g = 5'd26;\n      8'd83: g = 5'd26;\n      8'd84: g = 5'd26;\n      8'd85: g = 5'd26;\n      8'd86: g = 5'd26;\n      8'd87: g = 5'd26;\n      8'd88: g = 5'd26;\n      8'd89: g = 5'd26;\n      8'd90: g = 5'd26;\n      8'd91: g = 5'd27;\n      8'd92: g = 5'd27;\n      8'd93: g = 5'd27;\n      8'd94: g = 5'd27;\n      8'd95: g = 5'd27;\n      8'd96: g = 5'd27;\n      8'd97: g = 5'd27;\n      8'd98: g = 5'd27;\n      8'd99: g = 5'd27;\n      8'd100: g = 5'd27;\n      8'd101: g = 5'd27;\n      8'd102: g = 5'd27;\n      8'd103: g = 5'd27;\n      8'd104: g = 5'd27;\n      8'd105: g = 5'd27;\n      8'd106: g = 5'd27;\n      8'd107: g = 5'd27;\n      default: g = 5'd28;\n    endcase\n  end\n  wire [43:0] sh = signal_in >> (g + 5'd1);\n  assign signal_out = sh[15:0];\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 668,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "every rate 0-255",
+   "gain cap at 28",
+   "slice position"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 151200,
+   "exhaustive": false,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 71002
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 604
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 151197
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r6). Injected bugs are validation controls only; live collection starts from descriptions."
+}
