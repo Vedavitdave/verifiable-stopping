@@ -1,0 +1,159 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "jku_alu16_flags",
+ "provenance": {
+  "source": "GitHub (TinyTapeout tt06 project tt_um_calculator_muehlbb)",
+  "project": "jku-tt06-16bit-calculator-muehlb",
+  "project_url": "https://github.com/muehlbachler-b/jku-tt06-16bit-calculator-muehlb",
+  "commit": "4dccd9997c2671cc903a5778a8613520a09f1810",
+  "audit_id": "JKU-ALU16-FLAGS",
+  "upstream_file": "src/alu.v",
+  "local_file": "external_sources/source_audit/jku-tt06-16bit-calculator-muehlb/4dccd9997c26/src/alu.v",
+  "source_sha256": "b35d72dd2ff5231ffbb34267c8fae645b54056a37b0d730ef4297f014fbe56a2",
+  "license": "Apache-2.0",
+  "license_evidence": "per-file Apache-2.0 header (Copyright 2023 Benedikt Muehlbachler JKU); repository LICENSE (Apache-2.0)",
+  "screening_record": "vs-source-r8/work/source_wave_r8/probe_results_r8.json (Mac real-tool probe PASS, 2026-11-02)",
+  "relationship_group": "family:muehlbachler-jku",
+  "relationship_note": "new author (Benedikt Muehlbachler, Johannes Kepler University). Conservative course-level group 'jku-tt' proposed for future fits (JKU TinyTapeout course template); the user decides. project 1/4"
+ },
+ "reference": {
+  "top": "alu",
+  "parameters": {},
+  "core_module_name": "pkg_jku_alu16_flags_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper."
+ },
+ "interface": [
+  {
+   "name": "sel",
+   "direction": "input",
+   "width": 4
+  },
+  {
+   "name": "a",
+   "direction": "input",
+   "width": 16
+  },
+  {
+   "name": "b",
+   "direction": "input",
+   "width": 16
+  },
+  {
+   "name": "y",
+   "direction": "output",
+   "width": 16
+  },
+  {
+   "name": "status",
+   "direction": "output",
+   "width": 5
+  }
+ ],
+ "description": "This circuit is a 16-bit arithmetic logic unit with a 5-bit status word. It is purely combinational: the outputs depend only on the current inputs. Inputs: sel (4 bits) selects the operation; a and b are 16-bit operands. Outputs: y is the 16-bit result and status holds five flags. All arithmetic is unsigned modulo 65536 (results wrap to 16 bits) unless a flag definition below says otherwise; bit 15 is the most significant bit.\n\nResult y and the two upper flags status[3] (called C below) and status[4] (called V below), by value of sel:\n- 0: y = 0; C = 0, V = 0.\n- 1: y = bitwise NOT of a; C = 0, V = 0.\n- 2: y = a shifted left by one position, a 0 entering bit 0 (bit 15 of a is dropped); C = a[15]; V = 0.\n- 3: y = a shifted right by one position, a 0 entering bit 15 (logical shift); C = a[0]; V = 0.\n- 4: y = a rotated left by one position (bit 15 of a moves to bit 0); C = 0, V = 0.\n- 5: y = a rotated right by one position (bit 0 of a moves to bit 15); C = 0, V = 0.\n- 6: y = a + 1 (wrapping); C = a[15] AND NOT y[15]; V = NOT a[15] AND y[15].\n- 7: y = a - 1 (wrapping); C = NOT a[0] AND y[15]; V = a[15] AND NOT y[15]. Note that C here uses bit 0 of a, not bit 15: for example a = 0 gives y = 65535 and C = 1, a = 2 gives C = 0, a = 32770 gives C = 1, and a = 32769 gives C = 0. These flag definitions for 6 and 7 are part of the specification even where they differ from usual carry or borrow conventions.\n- 8: y = a AND b (bitwise); C = 0, V = 0.\n- 9: y = a OR b (bitwise); C = 0, V = 0.\n- 10: y = a XOR b (bitwise); C = 0, V = 0.\n- 11: y = a + b (wrapping); C = 1 exactly when the true sum a + b is greater than 65535; V = 1 exactly when a and b have the same bit 15 and y's bit 15 differs from it (two's-complement overflow).\n- 12: y = a - b (wrapping); C = 1 exactly when a < b as unsigned numbers; V = 1 exactly when a[15] and b[15] differ and y[15] differs from a[15] (two's-complement overflow).\n- 13, 14, 15: y = 0; C = 0, V = 0.\n\nThe three lower flags are set the same way for every sel value: status[0] = 1 exactly when sel is 13, 14 or 15 (an unused operation code) and 0 for sel 0 to 12; status[1] = 1 exactly when y is 0 (this includes sel 0 and sel 13 to 15, whose result is 0); status[2] = y[15].",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "one case statement; 17-bit sum for the add carry; the increment/decrement flags restated as equality and range tests (equivalent to the source's bit formulas)",
+   "code": "module TopModule(input [3:0] sel, input [15:0] a, input [15:0] b, output reg [15:0] y, output [4:0] status);\n  reg c, v;\n  reg [16:0] s;\n  always @(*) begin\n    c = 1'b0; v = 1'b0; s = 17'd0;\n    case (sel)\n      4'd1: y = ~a;\n      4'd2: begin y = {a[14:0], 1'b0}; c = a[15]; end\n      4'd3: begin y = {1'b0, a[15:1]}; c = a[0]; end\n      4'd4: begin y = {a[14:0], a[15]}; c = 1'b0; end\n      4'd5: begin y = {a[0], a[15:1]}; c = 1'b0; end\n      4'd6: begin y = a + 16'd1; c = (a == 16'hFFFF); v = (a == 16'h7FFF); end\n      4'd7: begin y = a - 16'd1; c = (~a[0]) & ((a == 16'd0) | (a > 16'h8000)); v = (a == 16'h8000); end\n      4'd8: y = a & b;\n      4'd9: y = a | b;\n      4'd10: y = a ^ b;\n      4'd11: begin s = {1'b0, a} + {1'b0, b}; y = s[15:0]; c = s[16]; v = (a[15] == b[15]) & (y[15] != a[15]); end\n      4'd12: begin y = a - b; c = (a < b); v = (a[15] != b[15]) & (y[15] != a[15]); end\n      default: y = 16'd0;\n    endcase\n  end\n  assign status = {v, c, y[15], (y == 16'd0), (sel > 4'd12)};\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "textbook_decrement_flag",
+   "description": "decrement C is the textbook borrow (a == 0) instead of NOT a[0] AND y[15]",
+   "code": "module TopModule(input [3:0] sel, input [15:0] a, input [15:0] b, output reg [15:0] y, output [4:0] status);\n  reg c, v;\n  reg [16:0] s;\n  always @(*) begin\n    c = 1'b0; v = 1'b0; s = 17'd0;\n    case (sel)\n      4'd1: y = ~a;\n      4'd2: begin y = {a[14:0], 1'b0}; c = a[15]; end\n      4'd3: begin y = {1'b0, a[15:1]}; c = a[0]; end\n      4'd4: begin y = {a[14:0], a[15]}; c = 1'b0; end\n      4'd5: begin y = {a[0], a[15:1]}; c = 1'b0; end\n      4'd6: begin y = a + 16'd1; c = (a == 16'hFFFF); v = (a == 16'h7FFF); end\n      4'd7: begin y = a - 16'd1; c = (a == 16'd0); v = (a == 16'h8000); end\n      4'd8: y = a & b;\n      4'd9: y = a | b;\n      4'd10: y = a ^ b;\n      4'd11: begin s = {1'b0, a} + {1'b0, b}; y = s[15:0]; c = s[16]; v = (a[15] == b[15]) & (y[15] != a[15]); end\n      4'd12: begin y = a - b; c = (a < b); v = (a[15] != b[15]) & (y[15] != a[15]); end\n      default: y = 16'd0;\n    endcase\n  end\n  assign status = {v, c, y[15], (y == 16'd0), (sel > 4'd12)};\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 8,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "arithmetic_right_shift",
+   "description": "sel 3 shifts right arithmetically (bit 15 kept) instead of logically",
+   "code": "module TopModule(input [3:0] sel, input [15:0] a, input [15:0] b, output reg [15:0] y, output [4:0] status);\n  reg c, v;\n  reg [16:0] s;\n  always @(*) begin\n    c = 1'b0; v = 1'b0; s = 17'd0;\n    case (sel)\n      4'd1: y = ~a;\n      4'd2: begin y = {a[14:0], 1'b0}; c = a[15]; end\n      4'd3: begin y = {a[15], a[15:1]}; c = a[0]; end\n      4'd4: begin y = {a[14:0], a[15]}; c = 1'b0; end\n      4'd5: begin y = {a[0], a[15:1]}; c = 1'b0; end\n      4'd6: begin y = a + 16'd1; c = (a == 16'hFFFF); v = (a == 16'h7FFF); end\n      4'd7: begin y = a - 16'd1; c = (~a[0]) & ((a == 16'd0) | (a > 16'h8000)); v = (a == 16'h8000); end\n      4'd8: y = a & b;\n      4'd9: y = a | b;\n      4'd10: y = a ^ b;\n      4'd11: begin s = {1'b0, a} + {1'b0, b}; y = s[15:0]; c = s[16]; v = (a[15] == b[15]) & (y[15] != a[15]); end\n      4'd12: begin y = a - b; c = (a < b); v = (a[15] != b[15]) & (y[15] != a[15]); end\n      default: y = 16'd0;\n    endcase\n  end\n  assign status = {v, c, y[15], (y == 16'd0), (sel > 4'd12)};\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 18,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "subtract_carry_inverted",
+   "description": "sel 12 C uses the no-borrow convention (a >= b) instead of a < b",
+   "code": "module TopModule(input [3:0] sel, input [15:0] a, input [15:0] b, output reg [15:0] y, output [4:0] status);\n  reg c, v;\n  reg [16:0] s;\n  always @(*) begin\n    c = 1'b0; v = 1'b0; s = 17'd0;\n    case (sel)\n      4'd1: y = ~a;\n      4'd2: begin y = {a[14:0], 1'b0}; c = a[15]; end\n      4'd3: begin y = {1'b0, a[15:1]}; c = a[0]; end\n      4'd4: begin y = {a[14:0], a[15]}; c = 1'b0; end\n      4'd5: begin y = {a[0], a[15:1]}; c = 1'b0; end\n      4'd6: begin y = a + 16'd1; c = (a == 16'hFFFF); v = (a == 16'h7FFF); end\n      4'd7: begin y = a - 16'd1; c = (~a[0]) & ((a == 16'd0) | (a > 16'h8000)); v = (a == 16'h8000); end\n      4'd8: y = a & b;\n      4'd9: y = a | b;\n      4'd10: y = a ^ b;\n      4'd11: begin s = {1'b0, a} + {1'b0, b}; y = s[15:0]; c = s[16]; v = (a[15] == b[15]) & (y[15] != a[15]); end\n      4'd12: begin y = a - b; c = (a >= b); v = (a[15] != b[15]) & (y[15] != a[15]); end\n      default: y = 16'd0;\n    endcase\n  end\n  assign status = {v, c, y[15], (y == 16'd0), (sel > 4'd12)};\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 38,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W4",
+   "expect": "wrong",
+   "kind": "rotate_sets_carry",
+   "description": "rotates set C to the bit moved around instead of 0",
+   "code": "module TopModule(input [3:0] sel, input [15:0] a, input [15:0] b, output reg [15:0] y, output [4:0] status);\n  reg c, v;\n  reg [16:0] s;\n  always @(*) begin\n    c = 1'b0; v = 1'b0; s = 17'd0;\n    case (sel)\n      4'd1: y = ~a;\n      4'd2: begin y = {a[14:0], 1'b0}; c = a[15]; end\n      4'd3: begin y = {1'b0, a[15:1]}; c = a[0]; end\n      4'd4: begin y = {a[14:0], a[15]}; c = a[15]; end\n      4'd5: begin y = {a[0], a[15:1]}; c = a[0]; end\n      4'd6: begin y = a + 16'd1; c = (a == 16'hFFFF); v = (a == 16'h7FFF); end\n      4'd7: begin y = a - 16'd1; c = (~a[0]) & ((a == 16'd0) | (a > 16'h8000)); v = (a == 16'h8000); end\n      4'd8: y = a & b;\n      4'd9: y = a | b;\n      4'd10: y = a ^ b;\n      4'd11: begin s = {1'b0, a} + {1'b0, b}; y = s[15:0]; c = s[16]; v = (a[15] == b[15]) & (y[15] != a[15]); end\n      4'd12: begin y = a - b; c = (a < b); v = (a[15] != b[15]) & (y[15] != a[15]); end\n      default: y = 16'd0;\n    endcase\n  end\n  assign status = {v, c, y[15], (y == 16'd0), (sel > 4'd12)};\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 39,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W5",
+   "expect": "wrong",
+   "kind": "noop_flagged_invalid",
+   "description": "sel 0 also raises the unused-operation flag (status[0] for sel 0 or 13-15)",
+   "code": "module TopModule(input [3:0] sel, input [15:0] a, input [15:0] b, output reg [15:0] y, output [4:0] status);\n  reg c, v;\n  reg [16:0] s;\n  always @(*) begin\n    c = 1'b0; v = 1'b0; s = 17'd0;\n    case (sel)\n      4'd1: y = ~a;\n      4'd2: begin y = {a[14:0], 1'b0}; c = a[15]; end\n      4'd3: begin y = {1'b0, a[15:1]}; c = a[0]; end\n      4'd4: begin y = {a[14:0], a[15]}; c = 1'b0; end\n      4'd5: begin y = {a[0], a[15:1]}; c = 1'b0; end\n      4'd6: begin y = a + 16'd1; c = (a == 16'hFFFF); v = (a == 16'h7FFF); end\n      4'd7: begin y = a - 16'd1; c = (~a[0]) & ((a == 16'd0) | (a > 16'h8000)); v = (a == 16'h8000); end\n      4'd8: y = a & b;\n      4'd9: y = a | b;\n      4'd10: y = a ^ b;\n      4'd11: begin s = {1'b0, a} + {1'b0, b}; y = s[15:0]; c = s[16]; v = (a[15] == b[15]) & (y[15] != a[15]); end\n      4'd12: begin y = a - b; c = (a < b); v = (a[15] != b[15]) & (y[15] != a[15]); end\n      default: y = 16'd0;\n    endcase\n  end\n  assign status = {v, c, y[15], (y == 16'd0), ((sel > 4'd12) | (sel == 4'd0))};\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 121,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "all 16 sel values incl. no-op 0 and unused 13-15",
+   "all five status bits for every sel",
+   "literal increment/decrement flag formulas with worked examples",
+   "modulo-65536 wrap; one-bit logical shifts and rotates",
+   "zero/sign from y; invalid flag only for 13-15"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 727304,
+   "exhaustive": false,
+   "exhaustive_parts": "every a for sel 0-7 (b has no effect there)",
+   "description_vs_reference_disagreements": 0,
+   "candidates_distinguishing_inputs": {
+    "P1": 0,
+    "W1": 19522,
+    "W2": 38991,
+    "W3": 12705,
+    "W4": 78146,
+    "W5": 78255
+   }
+  }
+ },
+ "validation_note": "Controls and Python-model predictions fixed before any tool run. Injected bugs are validation controls only; live collection starts from the description."
+}

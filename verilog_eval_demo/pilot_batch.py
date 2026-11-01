@@ -175,6 +175,19 @@ BATCHES = {
         scope=("Sixth collection batch: seven Mac-qualified combinational tasks, one run each at seed 0. "
                "Same collection policy as B1-B5; no learned early stopping. "
                "New histories for GBT training, not benchmark evaluation.")),
+    # D-113: seventh collection batch. Two Mac-validated tasks (r7/r8 sourcing), one run each at seed 0,
+    # under exactly B1-B6's contract and policy. c910_pmp_comp_hit needs cpu_cfig.h (support_files/v1),
+    # which input_files() pins and transfers like B6's dependencies.
+    "collection_b7": BatchConfig(
+        "collection_b7", "v5", "formal_gate/v4", "rtl_language/v1",
+        "baseline-v1-ladder/give-up-off/formal-gate-v4+rtl_language-v1",
+        "nscc/run_collection_b7.pbs", "collection-b7-r",
+        tasks=('c910_pmp_comp_hit', 'jku_alu16_flags'),
+        seeds=(0,), package_dir=ROOT / "external_sources" / "task_packages" / "v5_collection_b7_r1",
+        checker="formal_equivalence/v3",
+        scope=("Seventh collection batch: two Mac-validated combinational tasks (T-Head PMP address match; "
+               "JKU 16-bit ALU with flags), one run each at seed 0. Same collection policy as B1-B6; "
+               "no learned early stopping. New histories for GBT training, not benchmark evaluation.")),
 }
 CFG = BATCHES["pilot_batch_a"]
 

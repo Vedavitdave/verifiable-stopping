@@ -1,6 +1,6 @@
 {
   "schema": "source_family_groups/v1",
-  "date": "2026-11-01",
+  "date": "2026-11-02",
   "purpose": "Conservative related-source grouping for exploratory held-out GBT testing; shared authorship does not prove identical task behaviour.",
   "project_to_family": {
     "caliptra-rtl": "family:gisselquist",
@@ -15,7 +15,8 @@
     "openc910": "family:thead",
     "adams-bridge": "family:adams-bridge",
     "cva5": "family:cva5-sfu",
-    "uhd": "family:ettus"
+    "uhd": "family:ettus",
+    "jku-tt06-16bit-calculator-muehlb": "family:muehlbachler-jku"
   },
   "evidence": [
     {
@@ -101,6 +102,19 @@
           "text": "// Copyright 2018 ETH Zurich and University of Bologna."
         }
       ]
+    },
+    {
+      "task": "jku_alu16_flags",
+      "project": "jku-tt06-16bit-calculator-muehlb",
+      "source": "external_sources/source_audit/jku-tt06-16bit-calculator-muehlb/4dccd9997c26/src/alu.v",
+      "sha256": "b35d72dd2ff5231ffbb34267c8fae645b54056a37b0d730ef4297f014fbe56a2",
+      "header_lines": [
+        {
+          "line": 1,
+          "text": "// Copyright 2023 Benedikt Muehlbachler JKU"
+        }
+      ],
+      "note": "Possible course-level relationship (JKU TinyTapeout course template) recorded as metadata only; only one JKU project is collected or proposed, so a broader course group cannot change any current split. Review relatedness before adding another JKU course project; this does not claim that course authors share code."
     }
   ],
   "additional_holdout_constraints": [

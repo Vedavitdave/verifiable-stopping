@@ -1,0 +1,172 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "c910_pmp_comp_hit",
+ "provenance": {
+  "source": "GitHub",
+  "project": "openc910",
+  "project_url": "https://github.com/T-head-Semi/openc910",
+  "commit": "b91c90914c19f114d35c8f6b73408eb241ed847c",
+  "audit_id": "C910-PMP-COMP-HIT",
+  "upstream_file": "C910_RTL_FACTORY/gen_rtl/pmp/rtl/ct_pmp_comp_hit.v",
+  "local_file": "external_sources/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/pmp/rtl/ct_pmp_comp_hit.v",
+  "source_sha256": "624bdeb9496abb864f58bd9fea9df41dc2b13f760fb0203e6f83a801c47e85c9",
+  "license": "Apache-2.0",
+  "license_evidence": "per-file Apache-2.0 header (T-Head Semiconductor); repository LICENSE",
+  "screening_record": "vs-source-r7/work/source_wave_r7/probe_results_r7.json (Mac real-tool probe PASS, 2026-11-02)",
+  "relationship_group": "family:thead",
+  "relationship_note": "same vendor as openc906 (at its cap) and the two collected openc910 tasks; openc910 becomes 3/4 if admitted"
+ },
+ "reference": {
+  "top": "ct_pmp_comp_hit",
+  "parameters": {},
+  "core_module_name": "pkg_c910_pmp_comp_hit_core",
+  "wrapper_note": "Unmodified upstream file plus its define-only configuration header (support_files/v1 unit_prelude), renamed top, zero-based wrapper.",
+  "support_files": [
+   {
+    "path": "C910_RTL_FACTORY/gen_rtl/cpu/rtl/cpu_cfig.h",
+    "local_file": "external_sources/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/cpu/rtl/cpu_cfig.h",
+    "sha256": "f95edd68a9a93f0214ec0f2d1c09e03c4c6efbb2d43c5997a4c99ef14dcc097e",
+    "role": "unit_prelude",
+    "license_evidence": "per-file Apache-2.0 header (T-Head Semiconductor); repository LICENSE"
+   }
+  ]
+ },
+ "interface": [
+  {
+   "name": "addr_match_mode_x",
+   "direction": "input",
+   "width": 2
+  },
+  {
+   "name": "mmu_addr_ge_bottom_x",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "mmu_pmp_pa_y",
+   "direction": "input",
+   "width": 28
+  },
+  {
+   "name": "pmpaddr_x_value",
+   "direction": "input",
+   "width": 29
+  },
+  {
+   "name": "mmu_addr_ge_upaddr_x",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "pmp_mmu_hit_x",
+   "direction": "output",
+   "width": 1
+  }
+ ],
+ "description": "This circuit is the address-matching check for one entry of a memory protection unit. It is purely combinational: the outputs depend only on the current inputs. Inputs: addr_match_mode_x (2 bits) selects the matching mode; mmu_addr_ge_bottom_x (1 bit) is a flag computed elsewhere that says the address is at or above the bottom of the range; mmu_pmp_pa_y (28 bits) is the address A being checked; pmpaddr_x_value (29 bits) is the entry's configuration value V. Let U be the upper 28 bits of V, that is V[28:1] (V[0] is not part of U). All comparisons below are unsigned.\n\nOutput mmu_addr_ge_upaddr_x is 1 exactly when A >= U. It does not depend on addr_match_mode_x or on mmu_addr_ge_bottom_x: it is produced the same way in every mode.\n\nOutput pmp_mmu_hit_x depends on addr_match_mode_x:\n- 00 (off): 0.\n- 01 (top of range): 1 exactly when mmu_addr_ge_bottom_x is 1 AND A < U (strictly less; when A equals U the result is 0).\n- 10: 0 in every case. This implementation does not support the four-byte region mode, so this setting never matches, whatever the address and configuration value.\n- 11 (naturally aligned power-of-two region): let t be the number of consecutive 1 bits at the bottom of V, counted upward from V[0] (t = 0 when V[0] is 0; t = 29 when all 29 bits of V are 1). Form a 28-bit pattern M whose lowest t bits are 0 and whose other bits are 1; when t is 28 or 29, M is all zeros. pmp_mmu_hit_x is 1 exactly when (A AND M) equals (U AND M). In particular, when V is all ones (or when V[27:0] are all ones), M is zero and the result is 1 for every address A.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "compact form: mask from V XOR (V+1) shifted right by one; unsigned compares; case on the mode",
+   "code": "module TopModule(input [1:0] addr_match_mode_x, input mmu_addr_ge_bottom_x, input [27:0] mmu_pmp_pa_y, input [28:0] pmpaddr_x_value, output mmu_addr_ge_upaddr_x, output reg pmp_mmu_hit_x);\n  wire [27:0] u = pmpaddr_x_value[28:1];\n  wire [28:0] m29 = ~((pmpaddr_x_value ^ (pmpaddr_x_value + 29'd1)) >> 1);\n  wire [27:0] m = m29[27:0];\n  assign mmu_addr_ge_upaddr_x = (mmu_pmp_pa_y >= u);\n  always @(*) begin\n    case (addr_match_mode_x)\n      2'b00: pmp_mmu_hit_x = 1'b0;\n      2'b01: pmp_mmu_hit_x = mmu_addr_ge_bottom_x & (mmu_pmp_pa_y < u);\n      2'b10: pmp_mmu_hit_x = 1'b0;\n      default: pmp_mmu_hit_x = ((mmu_pmp_pa_y & m) == (u & m));\n    endcase\n  end\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "mode_gated_output",
+   "description": "upper-endpoint output produced only in top-of-range mode (0 in the other modes)",
+   "code": "module TopModule(input [1:0] addr_match_mode_x, input mmu_addr_ge_bottom_x, input [27:0] mmu_pmp_pa_y, input [28:0] pmpaddr_x_value, output mmu_addr_ge_upaddr_x, output reg pmp_mmu_hit_x);\n  wire [27:0] u = pmpaddr_x_value[28:1];\n  wire [28:0] m29 = ~((pmpaddr_x_value ^ (pmpaddr_x_value + 29'd1)) >> 1);\n  wire [27:0] m = m29[27:0];\n  assign mmu_addr_ge_upaddr_x = (addr_match_mode_x == 2'b01) & (mmu_pmp_pa_y >= u);\n  always @(*) begin\n    case (addr_match_mode_x)\n      2'b00: pmp_mmu_hit_x = 1'b0;\n      2'b01: pmp_mmu_hit_x = mmu_addr_ge_bottom_x & (mmu_pmp_pa_y < u);\n      2'b10: pmp_mmu_hit_x = 1'b0;\n      default: pmp_mmu_hit_x = ((mmu_pmp_pa_y & m) == (u & m));\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 385,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "na4_enabled",
+   "description": "mode 10 implemented as the standard four-byte region (hit when A equals U) instead of never matching",
+   "code": "module TopModule(input [1:0] addr_match_mode_x, input mmu_addr_ge_bottom_x, input [27:0] mmu_pmp_pa_y, input [28:0] pmpaddr_x_value, output mmu_addr_ge_upaddr_x, output reg pmp_mmu_hit_x);\n  wire [27:0] u = pmpaddr_x_value[28:1];\n  wire [28:0] m29 = ~((pmpaddr_x_value ^ (pmpaddr_x_value + 29'd1)) >> 1);\n  wire [27:0] m = m29[27:0];\n  assign mmu_addr_ge_upaddr_x = (mmu_pmp_pa_y >= u);\n  always @(*) begin\n    case (addr_match_mode_x)\n      2'b00: pmp_mmu_hit_x = 1'b0;\n      2'b01: pmp_mmu_hit_x = mmu_addr_ge_bottom_x & (mmu_pmp_pa_y < u);\n      2'b10: pmp_mmu_hit_x = (mmu_pmp_pa_y == u);\n      default: pmp_mmu_hit_x = ((mmu_pmp_pa_y & m) == (u & m));\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 2,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "tor_non_strict",
+   "description": "top-of-range uses A <= U instead of the strict A < U",
+   "code": "module TopModule(input [1:0] addr_match_mode_x, input mmu_addr_ge_bottom_x, input [27:0] mmu_pmp_pa_y, input [28:0] pmpaddr_x_value, output mmu_addr_ge_upaddr_x, output reg pmp_mmu_hit_x);\n  wire [27:0] u = pmpaddr_x_value[28:1];\n  wire [28:0] m29 = ~((pmpaddr_x_value ^ (pmpaddr_x_value + 29'd1)) >> 1);\n  wire [27:0] m = m29[27:0];\n  assign mmu_addr_ge_upaddr_x = (mmu_pmp_pa_y >= u);\n  always @(*) begin\n    case (addr_match_mode_x)\n      2'b00: pmp_mmu_hit_x = 1'b0;\n      2'b01: pmp_mmu_hit_x = mmu_addr_ge_bottom_x & (mmu_pmp_pa_y <= u);\n      2'b10: pmp_mmu_hit_x = 1'b0;\n      default: pmp_mmu_hit_x = ((mmu_pmp_pa_y & m) == (u & m));\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 1,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W4",
+   "expect": "wrong",
+   "kind": "mask_off_by_one",
+   "description": "NAPOT mask clears t+1 low bits instead of t",
+   "code": "module TopModule(input [1:0] addr_match_mode_x, input mmu_addr_ge_bottom_x, input [27:0] mmu_pmp_pa_y, input [28:0] pmpaddr_x_value, output mmu_addr_ge_upaddr_x, output reg pmp_mmu_hit_x);\n  wire [27:0] u = pmpaddr_x_value[28:1];\n  wire [28:0] m29 = ~(pmpaddr_x_value ^ (pmpaddr_x_value + 29'd1));\n  wire [27:0] m = m29[27:0];\n  assign mmu_addr_ge_upaddr_x = (mmu_pmp_pa_y >= u);\n  always @(*) begin\n    case (addr_match_mode_x)\n      2'b00: pmp_mmu_hit_x = 1'b0;\n      2'b01: pmp_mmu_hit_x = mmu_addr_ge_bottom_x & (mmu_pmp_pa_y < u);\n      2'b10: pmp_mmu_hit_x = 1'b0;\n      default: pmp_mmu_hit_x = ((mmu_pmp_pa_y & m) == (u & m));\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 2,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W5",
+   "expect": "wrong",
+   "kind": "all_ones_config",
+   "description": "a configuration value whose 29 bits are all ones gives a full mask (exact match) instead of an empty one",
+   "code": "module TopModule(input [1:0] addr_match_mode_x, input mmu_addr_ge_bottom_x, input [27:0] mmu_pmp_pa_y, input [28:0] pmpaddr_x_value, output mmu_addr_ge_upaddr_x, output reg pmp_mmu_hit_x);\n  wire [27:0] u = pmpaddr_x_value[28:1];\n  wire [28:0] m29 = (&pmpaddr_x_value) ? 29'h1fffffff : ~((pmpaddr_x_value ^ (pmpaddr_x_value + 29'd1)) >> 1);\n  wire [27:0] m = m29[27:0];\n  assign mmu_addr_ge_upaddr_x = (mmu_pmp_pa_y >= u);\n  always @(*) begin\n    case (addr_match_mode_x)\n      2'b00: pmp_mmu_hit_x = 1'b0;\n      2'b01: pmp_mmu_hit_x = mmu_addr_ge_bottom_x & (mmu_pmp_pa_y < u);\n      2'b10: pmp_mmu_hit_x = 1'b0;\n      default: pmp_mmu_hit_x = ((mmu_pmp_pa_y & m) == (u & m));\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 81,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "all four modes incl. 10 never matching",
+   "upper-endpoint output in every mode",
+   "strict A < U for top of range",
+   "trailing-ones mask incl. t = 28 and t = 29",
+   "U = V[28:1]; widths 28 vs 29 stated"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 156332,
+   "exhaustive": false,
+   "description_vs_reference_disagreements": 0,
+   "candidates_distinguishing_inputs": {
+    "P1": 0,
+    "W1": 59194,
+    "W2": 180,
+    "W3": 90,
+    "W4": 184,
+    "W5": 24
+   }
+  }
+ },
+ "validation_note": "Controls and Python-model predictions fixed before any tool run. Injected bugs are validation controls only; live collection starts from the description."
+}

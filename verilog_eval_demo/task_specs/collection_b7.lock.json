@@ -1,0 +1,70 @@
+{
+  "batch": "collection_b7",
+  "bundle": {
+    "path": "external_sources/transfer/collection_b7_inputs.tar",
+    "sha256": "7323ab83d42f630e0a8be74b43e733f202762ea3cf15dd8e6c851046e10729cc"
+  },
+  "inputs": {
+    "external_sources/source_audit/jku-tt06-16bit-calculator-muehlb/4dccd9997c26/src/alu.v": "b35d72dd2ff5231ffbb34267c8fae645b54056a37b0d730ef4297f014fbe56a2",
+    "external_sources/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/cpu/rtl/cpu_cfig.h": "f95edd68a9a93f0214ec0f2d1c09e03c4c6efbb2d43c5997a4c99ef14dcc097e",
+    "external_sources/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/pmp/rtl/ct_pmp_comp_hit.v": "624bdeb9496abb864f58bd9fea9df41dc2b13f760fb0203e6f83a801c47e85c9",
+    "external_sources/task_packages/v5_collection_b7_r1/c910_pmp_comp_hit_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "external_sources/task_packages/v5_collection_b7_r1/c910_pmp_comp_hit_package.json": "1ca802112a8c3323a6d2ce3558c4cd1802a90336b4ac061ac02e7d365a78c638",
+    "external_sources/task_packages/v5_collection_b7_r1/c910_pmp_comp_hit_prompt.txt": "40959745610bd0d0b7db51b86781eaf256ca90caa95c2e42be6fc972a3e9d343",
+    "external_sources/task_packages/v5_collection_b7_r1/c910_pmp_comp_hit_ref.sv": "46d52515f47c8cc778ebf8b86c179dae2f0eaae4097d01a566dfc961ec367bd9",
+    "external_sources/task_packages/v5_collection_b7_r1/c910_pmp_comp_hit_test.sv": "b969f9691c53c7d5221f3d9ec774c91a693c65739d7db53c8461049ee8c67af3",
+    "external_sources/task_packages/v5_collection_b7_r1/jku_alu16_flags_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "external_sources/task_packages/v5_collection_b7_r1/jku_alu16_flags_package.json": "520cb43a21415413aed4969ad6eb2009f29c77c47463ca8eebed98b93e2e1345",
+    "external_sources/task_packages/v5_collection_b7_r1/jku_alu16_flags_prompt.txt": "76e8ce2b44cca35b8fc534bd3a9cad937cecfe4b9e2c87b467b9a19d5f3682dc",
+    "external_sources/task_packages/v5_collection_b7_r1/jku_alu16_flags_ref.sv": "8287199959b4079cc066a23434263b22ffc920f99fb4b61fac73862864c7530a",
+    "external_sources/task_packages/v5_collection_b7_r1/jku_alu16_flags_test.sv": "07d2082781f684a19c9542207e54ce6aa2843bf133d2523fa94b7e28b61d5ea6"
+  },
+  "package_dir": "external_sources/task_packages/v5_collection_b7_r1",
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "schema": "pilot_batch_lock/v1",
+  "tasks": {
+    "c910_pmp_comp_hit": {
+      "checker": "formal_equivalence/v3",
+      "files": {
+        "c910_pmp_comp_hit_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+        "c910_pmp_comp_hit_prompt.txt": "40959745610bd0d0b7db51b86781eaf256ca90caa95c2e42be6fc972a3e9d343",
+        "c910_pmp_comp_hit_ref.sv": "46d52515f47c8cc778ebf8b86c179dae2f0eaae4097d01a566dfc961ec367bd9",
+        "c910_pmp_comp_hit_test.sv": "b969f9691c53c7d5221f3d9ec774c91a693c65739d7db53c8461049ee8c67af3"
+      },
+      "formal_available_at_evaluation": true,
+      "language_contract": "rtl_language/v1",
+      "manifest_sha256": "1ca802112a8c3323a6d2ce3558c4cd1802a90336b4ac061ac02e7d365a78c638",
+      "project_id": "openc910",
+      "prompt_sha256": "40959745610bd0d0b7db51b86781eaf256ca90caa95c2e42be6fc972a3e9d343",
+      "replay_timeout_s": 10.0,
+      "source": "GitHub",
+      "source_sha256": "624bdeb9496abb864f58bd9fea9df41dc2b13f760fb0203e6f83a801c47e85c9",
+      "spec_sha256": "11eb146f12b36a7c2c857358eeafbe0e2423cf6068285822e209ef72b745a448",
+      "test_mode": "directed+uniform_random",
+      "vectors": 852,
+      "vectors_sha256": "53fc7a3e84871134c50a66503e5ba304400af070237603f1072e92eb0c7b5669"
+    },
+    "jku_alu16_flags": {
+      "checker": "formal_equivalence/v3",
+      "files": {
+        "jku_alu16_flags_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+        "jku_alu16_flags_prompt.txt": "76e8ce2b44cca35b8fc534bd3a9cad937cecfe4b9e2c87b467b9a19d5f3682dc",
+        "jku_alu16_flags_ref.sv": "8287199959b4079cc066a23434263b22ffc920f99fb4b61fac73862864c7530a",
+        "jku_alu16_flags_test.sv": "07d2082781f684a19c9542207e54ce6aa2843bf133d2523fa94b7e28b61d5ea6"
+      },
+      "formal_available_at_evaluation": true,
+      "language_contract": "rtl_language/v1",
+      "manifest_sha256": "520cb43a21415413aed4969ad6eb2009f29c77c47463ca8eebed98b93e2e1345",
+      "project_id": "jku-tt06-16bit-calculator-muehlb",
+      "prompt_sha256": "76e8ce2b44cca35b8fc534bd3a9cad937cecfe4b9e2c87b467b9a19d5f3682dc",
+      "replay_timeout_s": 10.0,
+      "source": "GitHub (TinyTapeout tt06 project tt_um_calculator_muehlbb)",
+      "source_sha256": "b35d72dd2ff5231ffbb34267c8fae645b54056a37b0d730ef4297f014fbe56a2",
+      "spec_sha256": "bfe7a56adea044a49aad556470105608759ca96e131d63826769085281dc512f",
+      "test_mode": "directed+uniform_random",
+      "vectors": 712,
+      "vectors_sha256": "80db51d30be84914e57ca12b770339d7cfc14a3b592c9eb14b5432ccb6727205"
+    }
+  }
+}

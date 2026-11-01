@@ -1,3 +1,11 @@
+## B7 prepared (D-113)
+
+B1–B6 have collected 41 problems; the current GBTs use 410 labelled decisions from 33 problems. B7 adds two
+Mac-validated tasks, c910_pmp_comp_hit (T-Head) and jku_alu16_flags (new JKU author family), one seed-0 run
+each under the unchanged collection policy. The lock pins 13 inputs, including cpu_cfig.h. Deploy into a fresh
+verifiable-stopping-b7 checkout; NSCC preflight revalidates before generation. No B7 histories yet.
+See docs/collection_b7.md.
+
 ## B6 NSCC outcome and recovery
 
 B6 job 26083531.pbs101 stopped in preflight: the known-correct Barrett control

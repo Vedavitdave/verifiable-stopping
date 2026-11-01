@@ -1955,3 +1955,10 @@ B6 is prepared in an isolated checkout; main and all original run records remain
 **D-112 — B6 preflight timeout; exclude Barrett for a seven-task retry.** 2026-11-01
 Downloaded job 26083531.pbs101 at dc7a56c: all code/input/version/review checks passed, but abr_barrett P1 and the scripted correct candidate reached solver_timeout under the fixed 60 s budget. There is no live seed folder and zero new training data. Wrong controls and self-equivalence worked. Mac qualification had passed, but its proof time was near the limit; NSCC's result takes precedence for launch eligibility. Preserve this UNKNOWN and all failed-run artifacts.
 Prepare collection-b6-r2 in a fresh checkout from the original B6 launch commit. Exclude Barrett without changing its controls or timeouts; retain the other seven package bytes and the existing collection contract. Lock the 45 required inputs in a new bundle. This is an explicit pre-collection tool-cost exclusion, not selection on model success. No original labels or GBT artifacts change.
+
+**D-113 — Prepare collection B7 (PMP + ALU).** 2026-11-02
+*Inputs:* c910_pmp_comp_hit (r7) and jku_alu16_flags (r8). Both are sourced probe-first and fully validated on the Mac with the unchanged B6-retry checker: P1 equivalent, W1–W5 counterexamples with measured mismatches exactly as predicted (PMP 385/2/1/2/81; ALU 8/18/38/39/121), scripted loop/adapter pass. Codex's prompt-hash-bound AI reviews were appended; these are not human certification.
+*Settings:* B6 contract and policy unchanged; one seed-0 run per task. 13 locked inputs; bundle 7323ab83…. Task specs and package bytes are the validated ones.
+*Grouping:* openc910 → family:thead (3/4 project tasks, 7 family tasks); new family:muehlbachler-jku. The JKU-course link is metadata only, because it cannot change any current split.
+*Excluded:* cva5_fp_sticky and uhd_fixed_to_float (Icarus failures on unchanged sources); no patching.
+*Overturn if:* NSCC preflight fails for either task. Then drop that task without changing budgets or controls.
