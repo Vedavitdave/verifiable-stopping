@@ -1,3 +1,12 @@
+## B6 NSCC outcome and recovery
+
+B6 job 26083531.pbs101 stopped in preflight: the known-correct Barrett control
+timed out under the fixed proof budget. No live repair histories or training
+rows were collected. Existing training remains B1–B5: 34 tasks and 328 labelled
+states. A seven-task retry excludes Barrett before any live outcome is seen,
+keeps every checker/model/repair setting, and uses a new checkout and run ID.
+See docs/collection_b6.md and D-112. Earlier launch notes below are historical.
+
 ## 1 November 2026 continuation
 
 B1–B5 repair histories have been collected: 34 tasks, 328 labelled decision states

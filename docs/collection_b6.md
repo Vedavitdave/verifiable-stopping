@@ -1,50 +1,34 @@
-# Collection B6 — 1 November 2026
+# Collection B6: seven-task retry
 
-Eight newly qualified tasks: c910_fadd_close_s0, c910_decd_special, abr_barrett,
-cva5_fp_special, hazard3_shift_barrel, uhd_float_to_fixed, uhd_cic_dec_shifter,
-and j80_jump_test. The first seven are the usable r6 delivery; JumpTest is the
-previously qualified multi-file task. Three r6 tasks using unsupported packed
-array package parameters remain excluded. No reference or description was changed
-to make a failed source pass.
+The original eight-task attempt, collection-b6-r1 / NSCC job 26083531.pbs101,
+stopped in preflight. It made no live repair runs and supplies zero training rows.
+The known-correct abr_barrett control reached Yosys's unchanged 60-second solver
+limit, both in direct validation and in the scripted loop. The latter recorded
+solver_timeout / UNKNOWN at 61.165 s. This is not a functional failure. The
+reference self-check and all three wrong controls behaved as expected.
 
-One run per task, seed 0, temperature 0, Qwen2.5-Coder 7B, 2048 output-token limit,
-baseline repair ladder, fixed 20 attempts and hard cap 20. GBT stopping is OFF.
-Package v5, formal_gate/v4, formal_equivalence/v3 and rtl_language/v1 are unchanged
-from B1–B5. The purpose is additional repair histories for subsequent GBT fitting.
-Qualification tests and scripted model responses are not collected training data.
+The recovery excludes abr_barrett on tool-budget eligibility, before observing
+any live model outcome. Do not raise the budget or substitute an easier correct
+control. Keep the original eight-task commit, lock, tar and failed run untouched.
 
-The launch incorporates bounded support_files/v1 packaging and the validator fix
-that selects a measured sampled-failing wrong control when the first wrong
-control is formal-only. The decoder uses W3 for that scripted failure; its frozen
-controls and prompt remain unchanged. All 8 package filesets retain their earlier
-validated bytes. Dependency files are explicitly included in the locked transfer,
-not assumed to exist on NSCC. There are 51 inputs: 40 package files and 11 unique
-upstream source/dependency files.
+The seven remaining tasks are c910_fadd_close_s0, c910_decd_special,
+cva5_fp_special, hazard3_shift_barrel, uhd_float_to_fixed,
+uhd_cic_dec_shifter and j80_jump_test. Their package files are byte-identical to
+the previously validated versions. New folder: v5_collection_b6_r2.
+The new lock and transfer cover 45 files: 35 package files and 10 unique top/
+dependency sources. Bundle SHA-256:
+17c758b811f533b43ead9d2646e1be0ad6bbeda8b00b1f2317a4355a827318ad.
 
-Reviews are AI technical reviews, not independent human certification. They bind
-to the exact prompt hashes and this batch. Source family metadata adds openc906
-and openc910 to T-Head and records the existing Hazard3/Nyuzi functional-overlap
-constraint. Future fits must merge both family and overlap constraints
-transitively. Existing models and predictions are not retroactively changed.
+All collection settings stay fixed: one seed-0 run per task, Qwen2.5-Coder 7B,
+temperature 0, 2048 output-token limit, baseline ladder, fixed/hard cap 20,
+package v5, formal_gate/v4, formal_equivalence/v3 and rtl_language/v1.
+GBT stopping stays off. The exact prompt approvals remain valid; no description
+or reference was edited. Family and functional-overlap grouping remain required
+for future fitting. No benchmark evaluation or GBT training is part of retry
+preparation.
 
-Barrett's natural divide/remainder correct control previously required 53.672 s
-of the 60 s solver budget on the Mac. NSCC must pass its own validation before
-any generation. Do not raise the budget automatically if it fails.
-
-Use a new NSCC checkout cloned from the clean B5 launch checkout at
- d3e55764d1d8cf5fb178873146e3c4a8fc2f66b2.
-The existing prepare_collection_checkout.sh verifies the source/base and bundle
-tip and refuses an existing destination. No old checkout, batch, labels, default
-VerilogEval behavior or GBT artifacts should be edited. The runner performs the
-usual code/model/input/review checks and revalidates all tasks before model calls.
-
-The input bundle is f14918ff3dc2ab4a05a5e1b38214fa4bc4c706d177fd525b59f9badeda5ba3d8.
-Local evidence is in work/collection_b6; the final readiness report states actual
-test outcomes and deployment status. No job is submitted by building this bundle.
-
-Final Mac checks: all eight canonical package validations passed. The full suite
-ran 776 tests with no failures and one skip; the three validator-selection tests
-also passed separately. A clean launch checkout passed all 27 B6/support/control
-selection tests and rebuilt every package using only the transfer's inputs.
-The initial suite run caught a missing status_note in new review records; this
-was corrected before the passing rerun. Original failure logs are retained.
+Deploy in fresh ~/verifiable-stopping-b6-r2 from the original B6 checkout at
+dc7a56cd0489591161b113d2b083b3ab6240987f, using the separate
+collection-b6-retry-launch branch and collection-b6-retry-transfer folder.
+Submit with BATCH_ID=collection-b6-r2. Never reuse the failed r1 folder.
+NSCC revalidates all seven tasks before calling the model.

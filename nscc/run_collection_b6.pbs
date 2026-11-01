@@ -6,8 +6,8 @@
 #PBS -l walltime=02:00:00
 #PBS -j oe
 
-# Sixth collection batch: eight tasks from Mac-qualified r6 and multi-file waves; one run each at seed 0.
-# Packages: external_sources/task_packages/v5_collection_b6_r1.
+# Sixth collection batch: seven tasks from Mac-qualified r6 and multi-file waves; one run each at seed 0.
+# Packages: external_sources/task_packages/v5_collection_b6_r2.
 # Same checker, model and repair policy as b1-b5. Source families affect later testing only.
 #
 # Fixed policy (verilog_eval_demo/pilot_batch.py POLICY; not parameterised here):
@@ -25,13 +25,13 @@
 #   2. pilot_batch.py --batch collection_b6 preflight: lock, gitignored inputs, rebuild-from-source,
 #      description reviews (approved for collection_b6), language probe, tool/Ollama/model versions,
 #      harness settings, full real-tool package validation per task (no model)
-#   3. seed 0 into its own new run directory (8 runs)
+#   3. seed 0 into its own new run directory (7 runs)
 #   4. report: outcomes, tokens, checker time, rejections, unresolved runs, adapter check
 #
 # One batch ID is used once. A failed or partial batch is reported, never resumed in place.
 #
 # Submit from the repository root, after the transfer procedure in docs/collection_b6.md:
-#   qsub -v BATCH_ID=collection-b6-r1,EXPECTED_COMMIT=<40-hex reviewed commit>,EXPECT_MODEL_DIGEST=<digest> \
+#   qsub -v BATCH_ID=collection-b6-r2,EXPECTED_COMMIT=<40-hex reviewed commit>,EXPECT_MODEL_DIGEST=<digest> \
 #        nscc/run_collection_b6.pbs
 
 set -euo pipefail
@@ -113,7 +113,7 @@ python3 verilog_eval_demo/pilot_batch.py --batch collection_b6 preflight --batch
 DIRTY="$(git status --porcelain --untracked-files=no)"
 [ -z "$DIRTY" ] || fail "the tracked checkout became dirty during preflight: $DIRTY"
 
-# --- 3. eight runs: seed 0 x eight tasks -----------------------------------------------------------
+# --- 3. seven runs: seed 0 x seven tasks -----------------------------------------------------------
 TIMINGS="$LOG_DIR/timings.tsv"
 printf 'seed\texit\tseconds\tstarted\n' > "$TIMINGS"
 OVERALL=0

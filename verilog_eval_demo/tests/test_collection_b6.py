@@ -1,4 +1,4 @@
-"""collection_b6 (D-104; same contract as collection_b1): config, lock, reviews, preflight and a scripted 8-run batch through the
+"""collection_b6 (D-104; same contract as collection_b1): config, lock, reviews, preflight and a scripted 7-run batch through the
 real loop with fake tools and a fake model. No Icarus, Yosys or model is used."""
 import json
 import pathlib
@@ -30,9 +30,10 @@ PORT = {'c910_fadd_close_s0': 'This circuit is the first step of the close path 
 
 class ConfigTest(unittest.TestCase):
     def test_config(self):
-        self.assertEqual(CFG.tasks, ('c910_fadd_close_s0', 'c910_decd_special', 'abr_barrett', 'cva5_fp_special', 'hazard3_shift_barrel', 'uhd_float_to_fixed', 'uhd_cic_dec_shifter', 'j80_jump_test'))
+        self.assertEqual(CFG.tasks, ('c910_fadd_close_s0', 'c910_decd_special', 'cva5_fp_special', 'hazard3_shift_barrel', 'uhd_float_to_fixed', 'uhd_cic_dec_shifter', 'j80_jump_test'))
+        self.assertNotIn("abr_barrett", CFG.tasks)
         self.assertEqual(CFG.seeds, (0,))
-        self.assertEqual(CFG.package_dir.name, "v5_collection_b6_r1")
+        self.assertEqual(CFG.package_dir.name, "v5_collection_b6_r2")
         b1 = PB.BATCHES["collection_b1"]
         # the same collection contract and policy as collection_b1, so the two pool
         for k in ("package_version", "gate_contract", "language_contract", "checker"):
@@ -82,7 +83,7 @@ class CollectionB6Test(unittest.TestCase):
 
     def test_dependency_transfer_and_rebuild(self):
         lock = PB.make_lock()
-        self.assertEqual(len(lock["inputs"]), 51)
+        self.assertEqual(len(lock["inputs"]), 45)
         for tid in CFG.tasks:
             spec = TP.load_spec(SPECS / f"{tid}.json")
             for dep in TP.support_files(spec):
@@ -99,8 +100,8 @@ class CollectionB6Test(unittest.TestCase):
     def test_reviews_bind_to_the_exact_prompts(self):
         lock = PB.make_lock()
         self.assertEqual(PB.check_reviews(lock), {t: ["ai_technical_review"] for t in CFG.tasks})
-        revs = [r for r in json.loads(PB.REVIEWS_PATH.read_text())["reviews"] if "collection_b6" in r["approved_for"]]
-        self.assertEqual(len(revs), 8)
+        revs = [r for r in json.loads(PB.REVIEWS_PATH.read_text())["reviews"] if "collection_b6" in r["approved_for"] and r["task_id"] in CFG.tasks]
+        self.assertEqual(len(revs), 7)
         self.assertTrue(all("NOT independent" in r["limitations"] and r["kind"] == "ai_technical_review" for r in revs))
 
     def _preflight(self, batch):
@@ -126,7 +127,7 @@ class CollectionB6Test(unittest.TestCase):
             PB.run_seed(self.tmp / "b", 1, expected_commit="a" * 40, code_check=lambda: None)
 
     def test_scripted_batch(self):
-        """Eight runs through run_seed: a language violation, then a wrong design (Icarus FAIL,
+        """Seven runs through run_seed: a language violation, then a wrong design (Icarus FAIL,
         counterexample), then the correct design (accept)."""
         batch = self.tmp / "results" / "collection-b6-r0"
         pre, lock_path = self._preflight(batch)
@@ -177,11 +178,11 @@ class CollectionB6Test(unittest.TestCase):
         self.assertTrue(rep["pipeline_ok"], json.dumps({k: rep[k] for k in
                         ("config_problems", "identity_problems", "errors", "missing_runs", "adapter")}, indent=1))
         t = rep["totals"]
-        self.assertEqual((t["runs_expected"], t["runs_recorded"], t["status"]["solved"]), (8, 8, 8))
-        self.assertEqual((t["language_rejections"], t["candidates"]), (8, 24))
+        self.assertEqual((t["runs_expected"], t["runs_recorded"], t["status"]["solved"]), (7, 7, 7))
+        self.assertEqual((t["language_rejections"], t["candidates"]), (7, 21))
         self.assertEqual(rep["adapter"]["phase_counts"],
-                         {"after_evaluated/label=1": 8, "after_language_reject/label=1": 8})
-        self.assertEqual(rep["adapter"]["independent"]["projects"], 6)
+                         {"after_evaluated/label=1": 7, "after_language_reject/label=1": 7})
+        self.assertEqual(rep["adapter"]["independent"]["projects"], 5)
         self.assertIn("Sixth collection batch", rep["scope"])
         for tid in CFG.tasks:
             recs = TRAJ.iterations(batch / "seed_0" / tid / "trajectory.jsonl")

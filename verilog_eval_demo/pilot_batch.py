@@ -169,10 +169,10 @@ BATCHES = {
         "collection_b6", "v5", "formal_gate/v4", "rtl_language/v1",
         "baseline-v1-ladder/give-up-off/formal-gate-v4+rtl_language-v1",
         "nscc/run_collection_b6.pbs", "collection-b6-r",
-        tasks=('c910_fadd_close_s0', 'c910_decd_special', 'abr_barrett', 'cva5_fp_special', 'hazard3_shift_barrel', 'uhd_float_to_fixed', 'uhd_cic_dec_shifter', 'j80_jump_test'),
-        seeds=(0,), package_dir=ROOT / "external_sources" / "task_packages" / "v5_collection_b6_r1",
+        tasks=('c910_fadd_close_s0', 'c910_decd_special', 'cva5_fp_special', 'hazard3_shift_barrel', 'uhd_float_to_fixed', 'uhd_cic_dec_shifter', 'j80_jump_test'),
+        seeds=(0,), package_dir=ROOT / "external_sources" / "task_packages" / "v5_collection_b6_r2",
         checker="formal_equivalence/v3",
-        scope=("Sixth collection batch: eight Mac-qualified combinational tasks, one run each at seed 0. "
+        scope=("Sixth collection batch: seven Mac-qualified combinational tasks, one run each at seed 0. "
                "Same collection policy as B1-B5; no learned early stopping. "
                "New histories for GBT training, not benchmark evaluation.")),
 }
