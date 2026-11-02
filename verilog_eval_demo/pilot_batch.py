@@ -189,6 +189,14 @@ BATCHES = {
                "JKU 16-bit ALU with flags), one run each at seed 0. Same collection policy as B1-B6; "
                "no learned early stopping. New histories for GBT training, not benchmark evaluation.")),
 }
+# Bounded late-recovery probe: stage A only. Stage B needs its own audited setup.
+BATCHES["late_recovery_a"] = BatchConfig(
+    "late_recovery_a", "v5", "formal_gate/v4", "rtl_language/v1", BATCHES["collection_b7"].policy["policy_id"],
+    "nscc/run_late_recovery_a.pbs", "late-recovery-a-r",
+    tasks=('c906_booth_code33', 'uhd_float_to_fixed', 'ot_hamming_enc22', 'cvw_comparator16'),
+    seeds=(1,), package_dir=ROOT / "external_sources/task_packages/v5_late_recovery_a",
+    checker="formal_equivalence/v3",
+    scope="Late-recovery probe stage A: four previously capped external tasks, seed 1 only. Same policy and checker; no learned stopping. Stage B is not automatically submitted. Selected diagnostic sample, not new independent tasks or benchmark evaluation.")
 CFG = BATCHES["pilot_batch_a"]
 
 
