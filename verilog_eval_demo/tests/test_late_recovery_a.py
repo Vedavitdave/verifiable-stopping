@@ -34,7 +34,7 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual(CFG.policy, PB.BATCHES['collection_b7'].policy)
         self.assertEqual(CFG.gate_contract, 'formal_gate/v4')
         self.assertEqual(CFG.checker, FE.CHECKER_V3)
-        self.assertNotIn('late_recovery_b', PB.BATCHES)
+        self.assertEqual(PB.BATCHES['late_recovery_b'].seeds, (2,))
     def test_runner_matches_b7_except_batch_and_seed(self):
         a=(TP.ROOT/CFG.pbs_script).read_text(); b=(TP.ROOT/PB.BATCHES['collection_b7'].pbs_script).read_text()
         strip=lambda text:[x for x in text.splitlines() if x.strip() and not x.startswith('#')]
@@ -82,7 +82,9 @@ class LateRecoveryTest(unittest.TestCase):
                 self.assertEqual(lock["inputs"][dep["local_file"]], dep["sha256"])
         # Reconstruct solely from the transfer's source files and tracked specs.
         target = self.tmp / "transfer_destination"
-        PB.unbundle(root=target)
+        transfer_tar = self.tmp / "inputs.tar"
+        transfer_tar.write_bytes(PB.bundle_bytes(PB.input_files()))
+        PB.unbundle(bundle_path=transfer_tar, root=target)
         for tid in CFG.tasks:
             m = TP.build(SPECS / f"{tid}.json", target / "rebuilt", root=target, version="v5")
             self.assertEqual(m["files"], lock["tasks"][tid]["files"])

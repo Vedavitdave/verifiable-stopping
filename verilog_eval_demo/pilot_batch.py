@@ -197,6 +197,13 @@ BATCHES["late_recovery_a"] = BatchConfig(
     seeds=(1,), package_dir=ROOT / "external_sources/task_packages/v5_late_recovery_a",
     checker="formal_equivalence/v3",
     scope="Late-recovery probe stage A: four previously capped external tasks, seed 1 only. Same policy and checker; no learned stopping. Stage B is not automatically submitted. Selected diagnostic sample, not new independent tasks or benchmark evaluation.")
+# Stage B follows the completed seed-1 operational/diversity audit (no outcome-based selection).
+BATCHES["late_recovery_b"] = BatchConfig(
+    "late_recovery_b", "v5", "formal_gate/v4", "rtl_language/v1", BATCHES["late_recovery_a"].policy["policy_id"],
+    "nscc/run_late_recovery_b.pbs", "late-recovery-b-r",
+    tasks=BATCHES["late_recovery_a"].tasks, seeds=(2,), package_dir=BATCHES["late_recovery_a"].package_dir,
+    checker="formal_equivalence/v3",
+    scope="Late-recovery probe stage B: same four previously capped external tasks, seed 2 only. Stage A operational/diversity audit passed. No task substitution, policy changes or learned stopping; not benchmark evaluation.")
 CFG = BATCHES["pilot_batch_a"]
 
 
