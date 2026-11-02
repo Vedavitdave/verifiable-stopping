@@ -21,3 +21,7 @@ No virtual environments, third-party source checkouts or packaged reference RTL,
 Sourcing handoffs under research_handoffs retain their original inventory references; some inventories refer to excluded source/package files. They are archived reports, not claims that the entire source delivery is embedded here.
 
 For future work: push reviewed code branches and compact evidence regularly. Keep unreviewed controller changes separate from deployed launch code. Do not use git add -A on the working research checkout: its untracked tree contains scratch/reference copies.
+
+## Live controller follow-up
+
+The controller fixes and the complete pinned smoke setup are now committed on live-gbt-controller-review-2026-11-02 (launch commit 4621f7d3fa335ccd21ecc840b53ab4b52cf85f69). 99 targeted native tests pass. The user supplied a successful NSCC isolated-runtime check: Python 3.13.18 and all seven exact GBT package versions match, with vlsi unchanged and no job submitted by the setup. The transfer rehearsal evidence is archived under research_handoffs/vs-live-gbt. It uses stubbed scheduler/environment commands locally, not an actual NSCC job. The original unapplied Claude patch remains here as provenance; the live-controller branch contains the reviewed implementation and later fixes.
