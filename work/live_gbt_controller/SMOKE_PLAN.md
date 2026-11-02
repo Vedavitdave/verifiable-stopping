@@ -1,3 +1,5 @@
+> Current runtime plan (2 November 2026): vlsi has Python 3.11 and none of the GBT packages. Use the separate Python 3.13 prefix ureca-gbt-smoke-20261102 after the user explicitly runs deploy/live_gbt/create_nscc_runtime.sh --install. The older vlsi instructions below are superseded for the GBT job. No remote installation has run yet. Latest native targeted checks: 99 passed.
+
 # NSCC smoke test for the live GBT stopping controller (plan; NOT submitted)
 
 **Purpose:** check that the opt-in controller behaves inside the real harness on NSCC exactly as

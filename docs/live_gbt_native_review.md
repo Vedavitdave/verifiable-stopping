@@ -15,3 +15,13 @@ Run deploy/live_gbt/check_nscc_runtime.sh from the Mac to inspect the existing N
 Then prepare and rehearse a fresh pinned transfer for the four declared development tasks and one matched seed. The smoke run checks controller plumbing and live/offline agreement, not performance or an unseen-task retention guarantee. No cutoff changes are permitted based on it.
 
 Full training/replay provenance and the unapplied original Claude delivery are backed up on research-backup-2026-11-02. This branch tracks the exact six runtime dependencies, including the trusted history.joblib artifact and candidate.json, so the live controller no longer depends on untracked local files.
+
+## Isolated runtime correction
+
+The user's read-only NSCC check found Python 3.11.15 in vlsi and none of the four primary GBT packages installed. Inspection of the fitted environment's package metadata, confirmed against official PyPI release metadata, shows numpy 2.5.4 and scipy 1.18.1 require Python >=3.12. Installing the pins into vlsi is therefore inappropriate.
+
+The planned smoke runtime is a new prefix, ~/.conda/envs/ureca-gbt-smoke-20261102, using Python 3.13. The cloud replay verification already used Python 3.13; this does not prove parity on the actual NSCC runtime, which remains a smoke-test check. The job activates this prefix and reads existing Icarus binaries from vlsi, without installing into vlsi. The generator model, model digest, controller artifact, features, cutoff and all repair settings are unchanged. Runtime/tool preflight explicitly requires Python 3.13 and the pinned packages.
+
+requirements-runtime.txt pins scikit-learn, numpy, scipy, joblib and their narwhals/threadpoolctl/cloudpickle dependencies to the installed Mac versions. create_nscc_runtime.sh requires the explicit --install flag, refuses an existing prefix, uses binary packages only, records pip's installation report and freezes the result, and imports all dependencies before success. It creates no job and downloads no LLM. It has been syntax-checked and tested with a fake SSH transport; no actual remote installation was performed by Codex. The user must run it to authorize/install.
+
+Primary release metadata: https://pypi.org/pypi/numpy/2.5.4/json and https://pypi.org/pypi/scipy/1.18.1/json.

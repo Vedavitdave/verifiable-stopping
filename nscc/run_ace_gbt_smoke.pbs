@@ -27,8 +27,8 @@ module load git/2.39.2
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "Tracked checkout is dirty" >&2; exit 2; }
 module load miniforge3/25.3.1
 source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate vlsi
-export PATH="$HOME/ollama/bin:$PATH"
+conda activate "$HOME/.conda/envs/ureca-gbt-smoke-20261102"
+export PATH="$HOME/ollama/bin:$PATH:$HOME/.conda/envs/vlsi/bin"
 unset URECA_MODEL URECA_OLLAMA_URL
 ROOT="results/ace/gbt_smoke/$BATCH_ID"
 [ ! -e "$ROOT" ] || { echo "Run folder exists; never append" >&2; exit 2; }

@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,importlib.metadata,json,os,re,sys
 R=Path(__file__).resolve().parents[2]
-VERSIONS={'scikit-learn':'1.9.1','numpy':'2.5.4','scipy':'1.18.1','joblib':'1.6.0'}
+VERSIONS={'scikit-learn': '1.9.1', 'numpy': '2.5.4', 'scipy': '1.18.1', 'joblib': '1.6.0', 'narwhals': '2.27.1', 'threadpoolctl': '3.7.0', 'cloudpickle': '3.1.2'}
 MODEL_DIGEST='dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364'
 def versions():
  got={}
@@ -12,7 +12,7 @@ def versions():
  return {'expected':VERSIONS,'actual':got,'matches':got==VERSIONS}
 def environment_problems(tools,ollama,harness,digest):
  problems=[]
- for name,want in {'python':'3.11.','iverilog':'Icarus Verilog version 13.0','vvp':'Icarus Verilog runtime version 13.0'}.items():
+ for name,want in {'python':'3.13.','iverilog':'Icarus Verilog version 13.0','vvp':'Icarus Verilog runtime version 13.0'}.items():
   if not str(tools.get(name) or '').startswith(want):problems.append(name+' version differs')
  if not ollama.get('model_present'):problems.append('generator missing')
  if ollama.get('model')!='qwen2.5-coder:7b':problems.append('wrong generator name')
