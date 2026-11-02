@@ -1,0 +1,184 @@
+{
+  "collection": [
+    [
+      "Batch",
+      "Runs",
+      "Solved",
+      "Cap",
+      "Unresolved",
+      "Labelled states"
+    ],
+    [
+      "B1–B5",
+      34,
+      18,
+      15,
+      1,
+      328
+    ],
+    [
+      "B6",
+      7,
+      3,
+      4,
+      0,
+      82
+    ],
+    [
+      "B7",
+      2,
+      1,
+      1,
+      0,
+      24
+    ],
+    [
+      "Repeat seed 1",
+      4,
+      2,
+      2,
+      0,
+      48
+    ],
+    [
+      "Repeat seed 2",
+      4,
+      1,
+      3,
+      0,
+      63
+    ],
+    [
+      "Total",
+      51,
+      25,
+      25,
+      1,
+      545
+    ]
+  ],
+  "predictionTable": [
+    [
+      "Predictor",
+      "Before extra runs",
+      "After extra runs"
+    ],
+    [
+      "History (15 inputs)",
+      "0.1607",
+      "0.1545"
+    ],
+    [
+      "History + text (23)",
+      "0.1495",
+      "0.1417"
+    ],
+    [
+      "History + checks (22)",
+      "0.1713",
+      "0.1678"
+    ],
+    [
+      "History + checks + text (30)",
+      "0.1677",
+      "0.1583"
+    ]
+  ],
+  "chart": {
+    "categories": [
+      "Rule N=5\n71/80 kept",
+      "Rule N=8\n76/80 kept",
+      "History 0.2\n76/80 kept",
+      "Text 0.2\n76/80 kept",
+      "Text 0.01\n80/80 kept"
+    ],
+    "values": [
+      56.8,
+      31.2,
+      57.9,
+      57.9,
+      6.5
+    ],
+    "unroundedSourceValues": [
+      56.8391072055566,
+      31.18094815172577,
+      57.855123019099594,
+      57.855123019099594,
+      6.534543333301423
+    ]
+  },
+  "costTable": [
+    [
+      "Measurement",
+      "Median",
+      "95th percentile"
+    ],
+    [
+      "History input preparation",
+      "2.11 ms",
+      "19.09 ms"
+    ],
+    [
+      "History GBT prediction",
+      "0.57 ms",
+      "0.59 ms"
+    ],
+    [
+      "Text extraction, if used",
+      "0.44 ms",
+      "1.24 ms"
+    ]
+  ],
+  "probe": {
+    "stages_verified": true,
+    "new_runs": 8,
+    "new_distinct_tasks": 0,
+    "task_families": 4,
+    "new_successes": 3,
+    "new_caps": 5,
+    "new_late_successes_attempt9to20": 0,
+    "runs_reaching_attempt9": 5,
+    "new_late_states": 55,
+    "positive_new_late_states": 0,
+    "new_labelled": 111,
+    "new_positive": 16,
+    "new_negative": 95,
+    "new_tokens": 453152,
+    "pooled_labelled": 545,
+    "pooled_positive": 70,
+    "pooled_negative": 475,
+    "pooled_censored": 15,
+    "pooled_labelled_histories": 43,
+    "pooled_tasks_with_labelled_states": 35,
+    "duplicate_numeric_state_groups": 3,
+    "duplicate_numeric_groups_with_conflicting_labels": 3,
+    "secondary_token_threshold": [
+      {
+        "run": "seed_1/ot_hamming_enc22",
+        "solve_attempt": 7,
+        "tokens_already_spent_at_last_failed_decision": 27012,
+        "above_30000_before_success": false
+      },
+      {
+        "run": "seed_1/uhd_float_to_fixed",
+        "solve_attempt": 5,
+        "tokens_already_spent_at_last_failed_decision": 10628,
+        "above_30000_before_success": false
+      },
+      {
+        "run": "seed_2/ot_hamming_enc22",
+        "solve_attempt": 7,
+        "tokens_already_spent_at_last_failed_decision": 29226,
+        "above_30000_before_success": false
+      }
+    ],
+    "models_retrained": false,
+    "current_models_training_rows": 434
+  },
+  "liveStatus": {
+    "job": "26090534.pbs101",
+    "state": "queued in last user report",
+    "resultAvailable": false
+  },
+  "reference": "/Users/vedavitdaveicloud.com/Documents/URECA/updates/2026-10-29/send/URECA_progress_YanRui_2026-10-29.pptx"
+}
