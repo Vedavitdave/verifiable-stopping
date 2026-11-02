@@ -1,0 +1,33 @@
+#!/bin/bash
+# Fresh opt-in controller checkout; no writes to earlier collection checkouts.
+set -euo pipefail
+TRANSFER="$HOME/gbt-smoke-transfer"
+CHECKOUT="$HOME/verifiable-stopping-gbt-smoke"
+SOURCE="$HOME/verifiable-stopping-late-recovery-b"
+BASE=49caac0ce9e8e630dffeac38a46dce09765360f2
+export EXPECTED_COMMIT=@EXPECTED@
+export EXPECT_MODEL_DIGEST=dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364
+cd "$TRANSFER"
+sha256sum -c SHA256SUMS
+if [ -f submitted_job_id.txt ]; then echo "Already submitted: $(cat submitted_job_id.txt)"; exit 0; fi
+module load git/2.39.2
+if [ ! -e prepared_commit.txt ]; then
+  bash prepare_collection_checkout.sh "$SOURCE" "$CHECKOUT" "$TRANSFER/ureca-gbt-smoke.bundle" \
+    live-gbt-controller-review-2026-11-02 "$EXPECTED_COMMIT" "$BASE"
+  printf '%s\n' "$EXPECTED_COMMIT" > prepared_commit.txt
+fi
+[ "$(cat prepared_commit.txt)" = "$EXPECTED_COMMIT" ] || { echo "Wrong saved commit" >&2; exit 2; }
+cd "$CHECKOUT"
+[ "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT" ] || { echo "Wrong checkout commit" >&2; exit 2; }
+module load miniforge3/25.3.1
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate "$HOME/.conda/envs/ureca-gbt-smoke-20261102"
+export PATH="$HOME/ollama/bin:$PATH:$HOME/.conda/envs/vlsi/bin"
+unset URECA_MODEL URECA_OLLAMA_URL
+# CPU-only checks. No model server, generation, install or fitting on the login node.
+python3 work/live_gbt_controller/preflight.py > "$TRANSFER/login_preflight.json"
+python3 -m unittest verilog_eval_demo.tests.test_gbt_live verilog_eval_demo.tests.test_gbt_smoke_preflight > "$TRANSFER/login_tests.log" 2>&1
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "Tracked checkout changed" >&2; exit 2; }
+mkdir "$TRANSFER/submission_claim" || { echo "Submission was already attempted; inspect qstat before retrying." >&2; exit 2; }
+job_id=$(qsub -v BATCH_ID=gbt-smoke-r1,EXPECTED_COMMIT=$EXPECTED_COMMIT,EXPECT_MODEL_DIGEST=$EXPECT_MODEL_DIGEST nscc/run_ace_gbt_smoke.pbs)
+printf '%s\n' "$job_id" | tee "$TRANSFER/submitted_job_id.txt"

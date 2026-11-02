@@ -25,3 +25,9 @@ The planned smoke runtime is a new prefix, ~/.conda/envs/ureca-gbt-smoke-2026110
 requirements-runtime.txt pins scikit-learn, numpy, scipy, joblib and their narwhals/threadpoolctl/cloudpickle dependencies to the installed Mac versions. create_nscc_runtime.sh requires the explicit --install flag, refuses an existing prefix, uses binary packages only, records pip's installation report and freezes the result, and imports all dependencies before success. It creates no job and downloads no LLM. It has been syntax-checked and tested with a fake SSH transport; no actual remote installation was performed by Codex. The user must run it to authorize/install.
 
 Primary release metadata: https://pypi.org/pypi/numpy/2.5.4/json and https://pypi.org/pypi/scipy/1.18.1/json.
+
+## NSCC runtime verified by the user
+
+The user ran the explicit installer and supplied its successful output: Python 3.13.18 at ~/.conda/envs/ureca-gbt-smoke-20261102, with all seven exact pins matching. The report states vlsi_modified=false, job_submitted=false and model_downloaded=false. This is reported remote evidence; the transfer will independently recheck imports, code, model hash and scripted tests on NSCC before submission.
+
+The smoke transfer carries a Git bundle based on stage-B commit 49caac0, so the model and all runtime code arrive as tracked files. A fresh verifiable-stopping-gbt-smoke checkout is created from the completed stage-B checkout. No third-party package tar is required for default VerilogEval. The four tasks and cutoff are unchanged. An atomic submission claim prevents duplicate qsub attempts. No model server or LLM call runs on the login node; CPU-only preflight and scripted tests run there.
