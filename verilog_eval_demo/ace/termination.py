@@ -16,6 +16,9 @@ Everything else is the policy's call.
                    improvement (N=5). "No measurable improvement" includes EQUAL and
                    INCOMPARABLE: an unknown is never counted as progress.
     learned        reserved; raises until a model is trained
+    gbt            OPT-IN provisional development candidate (ace/gbt_live.py): pinned
+                   history-only GBT, stop iff predicted chance of later success < 0.2.
+                   Never the default; needs the run directory to read its own prefix.
 """
 from __future__ import annotations
 
@@ -107,7 +110,7 @@ class LearnedPolicy:
         return {"policy": self.name, "implemented": False}
 
 
-def build(name: str, *, n: Optional[int] = None) -> TerminationPolicy:
+def build(name: str, *, n: Optional[int] = None, trajectory_root=None) -> TerminationPolicy:
     if name == "fixed":
         return FixedBudget(n if n is not None else LEGACY_FIXED_N)
     if name == "stop_on_repeat":
@@ -116,8 +119,13 @@ def build(name: str, *, n: Optional[int] = None) -> TerminationPolicy:
         return Saturation(n if n is not None else SATURATION_N_DEFAULT)
     if name == "learned":
         return LearnedPolicy()
+    if name == "gbt":
+        if n is not None:
+            raise ValueError("the gbt policy takes no --termination-n; its cutoff is pinned")
+        from ace.gbt_live import GbtStopping      # imported only when explicitly selected
+        return GbtStopping(trajectory_root=trajectory_root)
     raise KeyError(f"unknown termination policy {name!r}; "
-                   "choose from fixed|stop_on_repeat|saturation|learned")
+                   "choose from fixed|stop_on_repeat|saturation|learned|gbt")
 
 
-POLICY_NAMES = ("saturation", "fixed", "stop_on_repeat", "learned")
+POLICY_NAMES = ("saturation", "fixed", "stop_on_repeat", "learned", "gbt")

@@ -15,6 +15,7 @@ Termination is configurable and is NOT hard-coded to the legacy five-candidate b
     fixed           legacy budget, N=5
     stop_on_repeat  stop on the first normalised candidate repeat
     learned         reserved, not implemented
+    gbt             opt-in provisional GBT stopping candidate (ace/gbt_live.py); never default
 
 Two rules the loop enforces regardless of policy: stop immediately on verifier PASS,
 and never exceed the hard safety cap (default 20).
@@ -527,10 +528,20 @@ def main(argv=None) -> int:
         print("no problems selected (use --problems or --problems-from)", file=sys.stderr)
         return 2
 
+    if args.termination == "gbt":
+        # Opt-in provisional controller: default VerilogEval checker path and the pinned cap only.
+        if args.success_gate != "none":
+            print("refusing: --termination gbt is defined for the default testbench path only", file=sys.stderr)
+            return 2
+        if args.hard_cap != T.HARD_CAP_DEFAULT:
+            print(f"refusing: --termination gbt requires --hard-cap {T.HARD_CAP_DEFAULT}", file=sys.stderr)
+            return 2
+
     def factory(ctx):
         return Coordinator(
             ctx,
-            termination=T.build(args.termination, n=args.termination_n),
+            termination=(T.build(args.termination, n=args.termination_n) if args.termination != "gbt"
+                         else T.build("gbt", n=args.termination_n, trajectory_root=run_dir)),
             action_policy=LadderPolicy(
                 reset_after_no_improvement=args.reset_after_no_improvement,
                 allow_reason_rung=not args.no_reason_rung,

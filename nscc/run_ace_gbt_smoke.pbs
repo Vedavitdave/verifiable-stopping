@@ -1,0 +1,71 @@
+#!/bin/bash
+#PBS -N ace-gbt-smoke
+#PBS -P personal-dave0015
+#PBS -q normal
+#PBS -l select=1:ncpus=16:ngpus=1:mem=110gb
+#PBS -l walltime=01:30:00
+#PBS -j oe
+
+# DRAFT -- NOT SUBMITTED. Live GBT stopping-controller SMOKE TEST (harness check, not evaluation).
+# Two arms on the same 4 declared development tasks, same model, seed 0, temperature 0, cap 20,
+# ladder reset_after_no_improvement=2, seed scheme v2:
+#   A. full-budget reference: --termination fixed --termination-n 20   (as run_ace_longrun.pbs)
+#   B. live provisional GBT:  --termination gbt                         (pinned model, cutoff 0.2)
+# Then an offline check (no model call) of B, comparing against A where informative.
+# Tasks have prior VerilogEval exposure; nothing here may be used to change the cutoff.
+#
+# Submit from the repository root of a checkout that contains the reviewed live-controller files:
+#   qsub -v BATCH_ID=gbt-smoke-r1,EXPECTED_COMMIT=<full SHA>,EXPECT_MODEL_DIGEST=<digest> nscc/run_ace_gbt_smoke.pbs
+set -euo pipefail
+: "${EXPECTED_COMMIT:?full reviewed commit required}"
+: "${EXPECT_MODEL_DIGEST:?pinned generator digest required}"
+: "${BATCH_ID:?unique smoke run ID required}"
+[[ "$BATCH_ID" =~ ^gbt-smoke-r[0-9]+$ ]] || { echo "Invalid BATCH_ID" >&2; exit 2; }
+cd "$PBS_O_WORKDIR"
+module load git/2.39.2
+[ "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT" ] || { echo "Wrong commit" >&2; exit 2; }
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "Tracked checkout is dirty" >&2; exit 2; }
+module load miniforge3/25.3.1
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate vlsi
+export PATH="$HOME/ollama/bin:$PATH"
+unset URECA_MODEL URECA_OLLAMA_URL
+ROOT="results/ace/gbt_smoke/$BATCH_ID"
+[ ! -e "$ROOT" ] || { echo "Run folder exists; never append" >&2; exit 2; }
+mkdir -p "$ROOT"
+exec > >(tee -a "$ROOT/job_${PBS_JOBID:-local}.log") 2>&1
+echo "=== job start: $(date) on $(hostname); HEAD $EXPECTED_COMMIT"
+# Dependency, code, artifact and adapter checks before starting the model server.
+python3 work/live_gbt_controller/preflight.py > "$ROOT/preflight_code.json"
+
+OLLAMA_LOG="$PBS_O_WORKDIR/ollama_serve_${PBS_JOBID:-local}.log"
+ollama serve > "$OLLAMA_LOG" 2>&1 &
+OLLAMA_PID=$!
+trap 'kill "$OLLAMA_PID" 2>/dev/null || true' EXIT
+for _ in $(seq 1 24); do curl -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1 && break; sleep 5; done
+curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
+# Read-only generator version/digest and tool checks; no generation yet.
+python3 work/live_gbt_controller/preflight.py --with-tools-model > "$ROOT/preflight_model.json"
+
+TASKS="work/live_gbt_controller/smoke_tasks.json"
+SEED=0; TEMPERATURE=0.0; HARD_CAP=20; RESET_AFTER=2
+echo "=== run root: $ROOT"
+common=(--problems-from "$TASKS" --seed "$SEED" --temperature "$TEMPERATURE"
+        --hard-cap "$HARD_CAP" --reset-after-no-improvement "$RESET_AFTER")
+overall=0
+set +e
+python3 verilog_eval_demo/run_ace_loop.py "${common[@]}" --termination fixed --termination-n "$HARD_CAP" \
+  --out-root "$ROOT/reference" --run-id run;              rc_a=$?
+[ "$rc_a" -eq 0 ] || { echo "Reference arm failed; controller arm not started" >&2; exit "$rc_a"; }
+# Recheck code/model after the reference arm, before any live-controller generation.
+python3 work/live_gbt_controller/preflight.py --with-tools-model > "$ROOT/preflight_before_gbt.json" || exit 2
+python3 verilog_eval_demo/run_ace_loop.py "${common[@]}" --termination gbt \
+  --out-root "$ROOT/gbt" --run-id run;                    rc_b=$?
+python3 work/live_gbt_controller/smoke_check.py "$ROOT/gbt/run" --reference "$ROOT/reference/run" \
+  --out "$ROOT/smoke_check.json";                         rc_c=$?
+python3 verilog_eval_demo/stopping_eval.py replay "$ROOT/reference/run" > "$ROOT/reference_replay.txt" 2>&1; rc_d=$?
+set -e
+echo "exit codes: reference=$rc_a gbt=$rc_b smoke_check=$rc_c replay=$rc_d"
+[ "$rc_a" -eq 0 ] && [ "$rc_b" -eq 0 ] && [ "$rc_c" -eq 0 ] && [ "$rc_d" -eq 0 ] || overall=1
+echo "=== job end: $(date)"
+exit $overall

@@ -1,0 +1,15 @@
+{
+  "purpose": "Declared BEFORE the smoke run: harness/controller check only. Development tasks from subset30 with prior VerilogEval exposure; not an evaluation set and never used to change the cutoff.",
+  "why_these": {
+    "Prob005_notgate": "usually passes at attempt 1: pass priority with no controller call",
+    "Prob131_mt2015_q4": "compile failures then success in the recorded histories: compile-error states",
+    "Prob079_fsm3onehot": "known late success (attempts 18-19 recorded); replay predicts a gbt stop before it",
+    "Prob147_circuit10": "never solved in the recorded histories: an ordinary gbt stop"
+  },
+  "problems": [
+    {"problem_id": "Prob005_notgate"},
+    {"problem_id": "Prob131_mt2015_q4"},
+    {"problem_id": "Prob079_fsm3onehot"},
+    {"problem_id": "Prob147_circuit10"}
+  ]
+}
