@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "all-batch-gbt-update",
+      "title": "GBT update including B3",
+      "queries": [
+        {
+          "id": "all-batch-held-out-results",
+          "source": {
+            "label": "B1\u2013B4 histories and held-out predictions",
+            "files": [
+              {
+                "label": "dataset_snapshot.json"
+              },
+              {
+                "label": "summary.json"
+              },
+              {
+                "label": "all_decisions_evaluation.json"
+              },
+              {
+                "label": "verification.json"
+              },
+              {
+                "label": "companion.ipynb"
+              }
+            ],
+            "metricDefinitions": [
+              {
+                "label": "Prediction error",
+                "definition": "Task-weighted Brier error on held-out source groups: mean squared error of continuation-success probabilities. Lower is better."
+              }
+            ],
+            "filters": [
+              "B1, B2, B3 and B4 only",
+              "241 labelled decision states across 21 tasks",
+              "15 unresolved states excluded",
+              "jt12 and jt51 share the jotego family",
+              "Every represented task contributes total weight one"
+            ],
+            "caveats": [
+              "Ten repair runs contribute positive continuations; states within each run are correlated.",
+              "The full readiness gate is still unmet: too few held-out groups contain both outcomes.",
+              "The feature ranking changes in checked-only and qadd-exclusion comparisons.",
+              "No live stopping controller or token-savings test was run.",
+              "Local inputs were checked; no independent remote B3/B4 checksum inventory was supplied."
+            ],
+            "evidenceFlow": [
+              {
+                "kind": "validation",
+                "title": "Record and label reconciliation",
+                "detail": "All 241 labels match later accepted candidates; 9,062 original input files stayed unchanged. B3 contributed seven positive states from four successful runs and eleven hash-verified candidates."
+              },
+              {
+                "kind": "validation",
+                "title": "Family-separated testing",
+                "detail": "Fourteen project/family groups were held out in turn; no task or source project crossed a train/test split."
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "predictor",
+              "label": "Predictor"
+            },
+            {
+              "field": "error",
+              "label": "Held-out prediction error"
+            }
+          ],
+          "rows": [
+            {
+              "predictor": "Training-only constant",
+              "error": 0.27811033228673576
+            },
+            {
+              "predictor": "history",
+              "error": 0.19784503186937963
+            },
+            {
+              "predictor": "history_sim",
+              "error": 0.17991171514094165
+            },
+            {
+              "predictor": "history_sim_formal",
+              "error": 0.18788781874703187
+            }
+          ],
+          "preview": {
+            "kind": "aggregate",
+            "note": "Four predictors evaluated on the same 241 labelled states, with total weight one per task.",
+            "totalRows": 241
+          },
+          "methods": [
+            {
+              "language": "calculation",
+              "code": "Task weight per state = 1 / labelled states for that task.\nPrediction error = sum(weight * (probability - label)^2) / sum(weight).\nEach held-out group is scored by a model and constant fitted on the other groups only."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "cva5_fp_special",
+ "provenance": {
+  "source": "GitHub",
+  "project": "cva5",
+  "project_url": "https://github.com/openhwgroup/cva5",
+  "commit": "2acf79fa87a94869eb8650c9b5805f14a7d3d9f8",
+  "audit_id": "CVA5-FP-SPECIAL",
+  "upstream_file": "core/execution_units/fp_unit/fp_special_case_detection.sv",
+  "local_file": "external_sources/source_audit/cva5/2acf79fa87a9/core/execution_units/fp_unit/fp_special_case_detection.sv",
+  "source_sha256": "7626083f81b7251bda398e40ed9488c28b962ee5eb683fa881498e2e711b1a4c",
+  "license": "Apache-2.0",
+  "license_evidence": "per-file Apache-2.0 header (SFU Reconfigurable Computing Lab); repository LICENSE",
+  "screening_record": "work/source_wave_r6/r6_offline.json",
+  "relationship_group": "family:cva5-sfu",
+  "relationship_note": "new source family (CVA5, formerly Taiga, Simon Fraser University)"
+ },
+ "reference": {
+  "top": "fp_special_case_detection",
+  "parameters": {
+   "FRAC_W": 52,
+   "EXPO_W": 11,
+   "SUBNORMAL": 1
+  },
+  "core_module_name": "pkg_cva5_fp_special_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "expo",
+   "direction": "input",
+   "width": 11
+  },
+  {
+   "name": "frac",
+   "direction": "input",
+   "width": 52
+  },
+  {
+   "name": "is_inf",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "is_SNaN",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "is_QNaN",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "is_zero",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "hidden",
+   "direction": "output",
+   "width": 1
+  }
+ ],
+ "description": "This circuit classifies a double-precision floating-point value given as its exponent and fraction fields. It is purely combinational: the outputs depend only on the current inputs. expo is the 11-bit biased exponent and frac the 52-bit fraction (frac[51] is its most significant bit); there is no sign input.\n - hidden is 1 exactly when expo is not 0.\n - is_inf is 1 exactly when expo is all ones and frac is 0.\n - is_QNaN is 1 exactly when expo is all ones and frac[51] = 1.\n - is_SNaN is 1 exactly when expo is all ones, frac[51] = 0 and frac[50:0] is not 0.\n - is_zero is 1 exactly when expo is 0 and frac is 0 (a subnormal value, with expo 0 and frac not 0, is not zero).",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "named predicates",
+   "code": "module TopModule(input [10:0] expo, input [51:0] frac, output is_inf, output is_SNaN, output is_QNaN, output is_zero, output hidden);\n  wire top = (expo == 11'h7ff);\n  wire rest0 = (frac[50:0] == 51'd0);\n  assign hidden = (expo != 11'd0);\n  assign is_inf = top & ~frac[51] & rest0;\n  assign is_SNaN = top & ~frac[51] & ~rest0;\n  assign is_QNaN = top & frac[51];\n  assign is_zero = ~hidden & (frac == 52'd0);\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "nan_kinds_swapped",
+   "description": "signalling and quiet NaN swapped",
+   "code": "module TopModule(input [10:0] expo, input [51:0] frac, output is_inf, output is_SNaN, output is_QNaN, output is_zero, output hidden);\n  wire top = (expo == 11'h7ff);\n  wire rest0 = (frac[50:0] == 51'd0);\n  assign hidden = (expo != 11'd0);\n  assign is_inf = top & ~frac[51] & rest0;\n  assign is_SNaN = top & frac[51];\n  assign is_QNaN = top & ~frac[51] & ~rest0;\n  assign is_zero = ~hidden & (frac == 52'd0);\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 153,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "no_subnormal",
+   "description": "is_zero = expo is 0 (subnormals reported as zero)",
+   "code": "module TopModule(input [10:0] expo, input [51:0] frac, output is_inf, output is_SNaN, output is_QNaN, output is_zero, output hidden);\n  wire top = (expo == 11'h7ff);\n  wire rest0 = (frac[50:0] == 51'd0);\n  assign hidden = (expo != 11'd0);\n  assign is_inf = top & ~frac[51] & rest0;\n  assign is_SNaN = top & ~frac[51] & ~rest0;\n  assign is_QNaN = top & frac[51];\n  assign is_zero = ~hidden;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 153,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "zero_ignores_msb",
+   "description": "is_zero ignores frac[51]",
+   "code": "module TopModule(input [10:0] expo, input [51:0] frac, output is_inf, output is_SNaN, output is_QNaN, output is_zero, output hidden);\n  wire top = (expo == 11'h7ff);\n  wire rest0 = (frac[50:0] == 51'd0);\n  assign hidden = (expo != 11'd0);\n  assign is_inf = top & ~frac[51] & rest0;\n  assign is_SNaN = top & ~frac[51] & ~rest0;\n  assign is_QNaN = top & frac[51];\n  assign is_zero = ~hidden & rest0;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 1,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "exponent all ones / zero / other",
+   "NaN kinds",
+   "subnormal is not zero"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 120028,
+   "exhaustive": false,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 9652
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 9719
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 1
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r6). Injected bugs are validation controls only; live collection starts from descriptions."
+}

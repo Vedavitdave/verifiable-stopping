@@ -1,0 +1,545 @@
+{
+  "scope": "Development diagnostics only: four repeated runs of the same 30 tasks, not 120 independent tasks. Fixed 0.1 threshold is a smoke test, not selected/tuned. No reserved benchmark data used.",
+  "comparisons": [
+    {
+      "reference": "reference_1",
+      "policy": "baseline_saturation_5",
+      "summary": {
+        "problems": 30,
+        "solved": 18,
+        "solve_rate": 0.6,
+        "total_tokens": 336913,
+        "tokens_per_verified_solve": 18717.38888888889,
+        "candidates": 127,
+        "reasons": {
+          "verifier_pass": 18,
+          "stopped_by_rule": 11,
+          "top_action_exhausted_repeat": 1
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 455532,
+        "tokens_saved_frac": 0.5748436800030287,
+        "solves_lost": [
+          "Prob075_counter_2bc",
+          "Prob079_fsm3onehot"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_1",
+      "policy": "fixed_5",
+      "summary": {
+        "problems": 30,
+        "solved": 15,
+        "solve_rate": 0.5,
+        "total_tokens": 233514,
+        "tokens_per_verified_solve": 15567.6,
+        "candidates": 101,
+        "reasons": {
+          "verifier_pass": 15,
+          "stopped_by_rule": 15
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 558931,
+        "tokens_saved_frac": 0.7053246597555667,
+        "solves_lost": [
+          "Prob023_vector100r",
+          "Prob028_m2014_q4a",
+          "Prob075_counter_2bc",
+          "Prob079_fsm3onehot",
+          "Prob083_mt2015_q4b"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_1",
+      "policy": "stop_on_duplicate",
+      "summary": {
+        "problems": 30,
+        "solved": 14,
+        "solve_rate": 0.4666666666666667,
+        "total_tokens": 176357,
+        "tokens_per_verified_solve": 12596.92857142857,
+        "candidates": 83,
+        "reasons": {
+          "verifier_pass": 14,
+          "stopped_by_rule": 16
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 616088,
+        "tokens_saved_frac": 0.7774520629191931,
+        "solves_lost": [
+          "Prob023_vector100r",
+          "Prob028_m2014_q4a",
+          "Prob035_count1to10",
+          "Prob079_fsm3onehot",
+          "Prob083_mt2015_q4b",
+          "Prob131_mt2015_q4"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_1",
+      "policy": "repair_history_smoke_0.1",
+      "summary": {
+        "problems": 30,
+        "solved": 19,
+        "solve_rate": 0.6333333333333333,
+        "total_tokens": 322066,
+        "tokens_per_verified_solve": 16950.842105263157,
+        "candidates": 129,
+        "reasons": {
+          "verifier_pass": 19,
+          "stopped_by_rule": 10,
+          "top_action_exhausted_repeat": 1
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 470379,
+        "tokens_saved_frac": 0.5935793651294412,
+        "solves_lost": [
+          "Prob079_fsm3onehot"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_1",
+      "policy": "repair_history_tests_smoke_0.1",
+      "summary": {
+        "problems": 30,
+        "solved": 19,
+        "solve_rate": 0.6333333333333333,
+        "total_tokens": 328022,
+        "tokens_per_verified_solve": 17264.315789473683,
+        "candidates": 132,
+        "reasons": {
+          "verifier_pass": 19,
+          "stopped_by_rule": 10,
+          "top_action_exhausted_repeat": 1
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 464423,
+        "tokens_saved_frac": 0.5860633861025055,
+        "solves_lost": [
+          "Prob079_fsm3onehot"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_2",
+      "policy": "baseline_saturation_5",
+      "summary": {
+        "problems": 30,
+        "solved": 18,
+        "solve_rate": 0.6,
+        "total_tokens": 350507,
+        "tokens_per_verified_solve": 19472.61111111111,
+        "candidates": 132,
+        "reasons": {
+          "verifier_pass": 18,
+          "stopped_by_rule": 11,
+          "top_action_exhausted_repeat": 1
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 465717,
+        "tokens_saved_frac": 0.5705749892186459,
+        "solves_lost": [
+          "Prob075_counter_2bc",
+          "Prob079_fsm3onehot"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_2",
+      "policy": "fixed_5",
+      "summary": {
+        "problems": 30,
+        "solved": 14,
+        "solve_rate": 0.4666666666666667,
+        "total_tokens": 237092,
+        "tokens_per_verified_solve": 16935.14285714286,
+        "candidates": 103,
+        "reasons": {
+          "verifier_pass": 14,
+          "stopped_by_rule": 16
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 579132,
+        "tokens_saved_frac": 0.7095258164425452,
+        "solves_lost": [
+          "Prob023_vector100r",
+          "Prob028_m2014_q4a",
+          "Prob075_counter_2bc",
+          "Prob079_fsm3onehot",
+          "Prob083_mt2015_q4b",
+          "Prob131_mt2015_q4"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_2",
+      "policy": "stop_on_duplicate",
+      "summary": {
+        "problems": 30,
+        "solved": 14,
+        "solve_rate": 0.4666666666666667,
+        "total_tokens": 198618,
+        "tokens_per_verified_solve": 14187.0,
+        "candidates": 90,
+        "reasons": {
+          "verifier_pass": 14,
+          "stopped_by_rule": 16
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 617606,
+        "tokens_saved_frac": 0.7566623867957816,
+        "solves_lost": [
+          "Prob023_vector100r",
+          "Prob028_m2014_q4a",
+          "Prob035_count1to10",
+          "Prob079_fsm3onehot",
+          "Prob083_mt2015_q4b",
+          "Prob131_mt2015_q4"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_2",
+      "policy": "repair_history_smoke_0.1",
+      "summary": {
+        "problems": 30,
+        "solved": 18,
+        "solve_rate": 0.6,
+        "total_tokens": 341081,
+        "tokens_per_verified_solve": 18948.944444444445,
+        "candidates": 135,
+        "reasons": {
+          "verifier_pass": 18,
+          "stopped_by_rule": 11,
+          "top_action_exhausted_repeat": 1
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 475143,
+        "tokens_saved_frac": 0.5821232896851845,
+        "solves_lost": [
+          "Prob079_fsm3onehot",
+          "Prob131_mt2015_q4"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_2",
+      "policy": "repair_history_tests_smoke_0.1",
+      "summary": {
+        "problems": 30,
+        "solved": 18,
+        "solve_rate": 0.6,
+        "total_tokens": 353969,
+        "tokens_per_verified_solve": 19664.944444444445,
+        "candidates": 139,
+        "reasons": {
+          "verifier_pass": 18,
+          "stopped_by_rule": 11,
+          "top_action_exhausted_repeat": 1
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 462255,
+        "tokens_saved_frac": 0.566333506488415,
+        "solves_lost": [
+          "Prob079_fsm3onehot",
+          "Prob131_mt2015_q4"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_3",
+      "policy": "baseline_saturation_5",
+      "summary": {
+        "problems": 30,
+        "solved": 17,
+        "solve_rate": 0.5666666666666667,
+        "total_tokens": 349095,
+        "tokens_per_verified_solve": 20535.0,
+        "candidates": 131,
+        "reasons": {
+          "verifier_pass": 17,
+          "stopped_by_rule": 12,
+          "top_action_exhausted_repeat": 1
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 464606,
+        "tokens_saved_frac": 0.5709787747587873,
+        "solves_lost": [
+          "Prob028_m2014_q4a",
+          "Prob075_counter_2bc",
+          "Prob079_fsm3onehot"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_3",
+      "policy": "fixed_5",
+      "summary": {
+        "problems": 30,
+        "solved": 15,
+        "solve_rate": 0.5,
+        "total_tokens": 233330,
+        "tokens_per_verified_solve": 15555.333333333334,
+        "candidates": 103,
+        "reasons": {
+          "verifier_pass": 15,
+          "stopped_by_rule": 15
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 580371,
+        "tokens_saved_frac": 0.7132484782493815,
+        "solves_lost": [
+          "Prob028_m2014_q4a",
+          "Prob075_counter_2bc",
+          "Prob079_fsm3onehot",
+          "Prob083_mt2015_q4b",
+          "Prob131_mt2015_q4"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_3",
+      "policy": "stop_on_duplicate",
+      "summary": {
+        "problems": 30,
+        "solved": 14,
+        "solve_rate": 0.4666666666666667,
+        "total_tokens": 184863,
+        "tokens_per_verified_solve": 13204.5,
+        "candidates": 89,
+        "reasons": {
+          "verifier_pass": 14,
+          "stopped_by_rule": 16
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 628838,
+        "tokens_saved_frac": 0.7728121263215849,
+        "solves_lost": [
+          "Prob023_vector100r",
+          "Prob028_m2014_q4a",
+          "Prob035_count1to10",
+          "Prob079_fsm3onehot",
+          "Prob083_mt2015_q4b",
+          "Prob131_mt2015_q4"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_3",
+      "policy": "repair_history_smoke_0.1",
+      "summary": {
+        "problems": 30,
+        "solved": 18,
+        "solve_rate": 0.6,
+        "total_tokens": 341102,
+        "tokens_per_verified_solve": 18950.11111111111,
+        "candidates": 139,
+        "reasons": {
+          "verifier_pass": 18,
+          "stopped_by_rule": 11,
+          "top_action_exhausted_repeat": 1
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 472599,
+        "tokens_saved_frac": 0.5808017932877064,
+        "solves_lost": [
+          "Prob079_fsm3onehot",
+          "Prob131_mt2015_q4"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_3",
+      "policy": "repair_history_tests_smoke_0.1",
+      "summary": {
+        "problems": 30,
+        "solved": 18,
+        "solve_rate": 0.6,
+        "total_tokens": 349334,
+        "tokens_per_verified_solve": 19407.444444444445,
+        "candidates": 142,
+        "reasons": {
+          "verifier_pass": 18,
+          "stopped_by_rule": 11,
+          "top_action_exhausted_repeat": 1
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 464367,
+        "tokens_saved_frac": 0.570685055075513,
+        "solves_lost": [
+          "Prob079_fsm3onehot",
+          "Prob131_mt2015_q4"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_4",
+      "policy": "baseline_saturation_5",
+      "summary": {
+        "problems": 30,
+        "solved": 18,
+        "solve_rate": 0.6,
+        "total_tokens": 361137,
+        "tokens_per_verified_solve": 20063.166666666668,
+        "candidates": 135,
+        "reasons": {
+          "verifier_pass": 18,
+          "stopped_by_rule": 11,
+          "top_action_exhausted_repeat": 1
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 454730,
+        "tokens_saved_frac": 0.5573580007525737,
+        "solves_lost": [
+          "Prob075_counter_2bc",
+          "Prob079_fsm3onehot"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_4",
+      "policy": "fixed_5",
+      "summary": {
+        "problems": 30,
+        "solved": 15,
+        "solve_rate": 0.5,
+        "total_tokens": 245318,
+        "tokens_per_verified_solve": 16354.533333333333,
+        "candidates": 104,
+        "reasons": {
+          "verifier_pass": 15,
+          "stopped_by_rule": 15
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 570549,
+        "tokens_saved_frac": 0.699316187564885,
+        "solves_lost": [
+          "Prob028_m2014_q4a",
+          "Prob075_counter_2bc",
+          "Prob079_fsm3onehot",
+          "Prob083_mt2015_q4b",
+          "Prob131_mt2015_q4"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_4",
+      "policy": "stop_on_duplicate",
+      "summary": {
+        "problems": 30,
+        "solved": 14,
+        "solve_rate": 0.4666666666666667,
+        "total_tokens": 181412,
+        "tokens_per_verified_solve": 12958.0,
+        "candidates": 87,
+        "reasons": {
+          "verifier_pass": 14,
+          "stopped_by_rule": 16
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 634455,
+        "tokens_saved_frac": 0.7776451308853036,
+        "solves_lost": [
+          "Prob023_vector100r",
+          "Prob028_m2014_q4a",
+          "Prob035_count1to10",
+          "Prob079_fsm3onehot",
+          "Prob083_mt2015_q4b",
+          "Prob131_mt2015_q4"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_4",
+      "policy": "repair_history_smoke_0.1",
+      "summary": {
+        "problems": 30,
+        "solved": 18,
+        "solve_rate": 0.6,
+        "total_tokens": 341154,
+        "tokens_per_verified_solve": 18953.0,
+        "candidates": 135,
+        "reasons": {
+          "verifier_pass": 18,
+          "stopped_by_rule": 11,
+          "top_action_exhausted_repeat": 1
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 474713,
+        "tokens_saved_frac": 0.5818509634536021,
+        "solves_lost": [
+          "Prob079_fsm3onehot",
+          "Prob131_mt2015_q4"
+        ],
+        "solves_gained": []
+      }
+    },
+    {
+      "reference": "reference_4",
+      "policy": "repair_history_tests_smoke_0.1",
+      "summary": {
+        "problems": 30,
+        "solved": 18,
+        "solve_rate": 0.6,
+        "total_tokens": 350968,
+        "tokens_per_verified_solve": 19498.222222222223,
+        "candidates": 139,
+        "reasons": {
+          "verifier_pass": 18,
+          "stopped_by_rule": 11,
+          "top_action_exhausted_repeat": 1
+        }
+      },
+      "against_full_reference": {
+        "tokens_saved": 464899,
+        "tokens_saved_frac": 0.569822042073034,
+        "solves_lost": [
+          "Prob079_fsm3onehot",
+          "Prob131_mt2015_q4"
+        ],
+        "solves_gained": []
+      }
+    }
+  ]
+}

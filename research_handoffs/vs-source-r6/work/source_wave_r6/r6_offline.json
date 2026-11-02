@@ -1,0 +1,620 @@
+{
+ "audit": "source-audit-r6",
+ "declared": "2026-10-28: declared in work/source_wave_r6/declaration_r6.json (with amendments A1-A3) before screening; candidates chosen from the S1-S4 enumerations (enum_*.json) and hand reads (hand_reads_r6.json)",
+ "rows": [
+  {
+   "defaults": {},
+   "family": "arithmetic+leading-one anticipation",
+   "file": "external_sources/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/vfalu/rtl/ct_fadd_close_s0_h.v",
+   "function": "c910 fadd close s0",
+   "id": "C910-FADD-CLOSE-S0",
+   "includes": [],
+   "input_bits": 22,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License"
+   ],
+   "logic_lines": 119,
+   "modules_in_file": [
+    "ct_fadd_close_s0_h"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.155,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.13,
+      "Prob153_gshare_ref.sv"
+     ],
+     [
+      0.118,
+      "Prob139_2013_q2bfsm_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "9b1c64cd88600a546c1df2b3a3aa9a48cef9c20ef294ba2f55d5dac8f244efe2",
+   "project": "github:openc910",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "9b1c64cd88600a546c1df2b3a3aa9a48cef9c20ef294ba2f55d5dac8f244efe2",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "ct_fadd_close_s0_h"
+  },
+  {
+   "defaults": {},
+   "family": "instruction decoder",
+   "file": "external_sources/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/idu/rtl/ct_idu_id_decd_special.v",
+   "function": "c910 decd special",
+   "id": "C910-DECD-SPECIAL",
+   "includes": [],
+   "input_bits": 38,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License"
+   ],
+   "logic_lines": 137,
+   "modules_in_file": [
+    "ct_idu_id_decd_special"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.134,
+      "Prob141_count_clock_ref.sv"
+     ],
+     [
+      0.108,
+      "Prob143_fsm_onehot_ref.sv"
+     ],
+     [
+      0.075,
+      "Prob149_ece241_2013_q4_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "27f371a2fa49d25c1a69355ba58e9b4059ad37d560b9fddf7ebb00c85c575cb8",
+   "project": "github:openc910",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "27f371a2fa49d25c1a69355ba58e9b4059ad37d560b9fddf7ebb00c85c575cb8",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "ct_idu_id_decd_special"
+  },
+  {
+   "defaults": {
+    "REG_SIZE": 12,
+    "prime": 3329
+   },
+   "family": "constant division",
+   "file": "external_sources/source_audit/adams-bridge/1e4b5f8a82d6/src/barrett_reduction/rtl/barrett_reduction.sv",
+   "function": "abr barrett",
+   "id": "ABR-BARRETT",
+   "includes": [],
+   "input_bits": 24,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0"
+   ],
+   "logic_lines": 25,
+   "modules_in_file": [
+    "barrett_reduction"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.301,
+      "Prob092_gatesv100_ref.sv"
+     ],
+     [
+      0.3,
+      "Prob094_gatesv_ref.sv"
+     ],
+     [
+      0.288,
+      "Prob076_always_case_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "68afbc102f4f8693896b347c165d20d623820bdc389b41a3eaa3a1d9e61ae990",
+   "project": "github:adams-bridge",
+   "reasons": [],
+   "reference_language_violations": [
+    "$clog2"
+   ],
+   "sequential_constructs": false,
+   "sha256": "68afbc102f4f8693896b347c165d20d623820bdc389b41a3eaa3a1d9e61ae990",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "barrett_reduction"
+  },
+  {
+   "defaults": {
+    "EXPO_W": 11,
+    "FRAC_W": 52,
+    "SUBNORMAL": 1
+   },
+   "family": "floating-point classification",
+   "file": "external_sources/source_audit/cva5/2acf79fa87a9/core/execution_units/fp_unit/fp_special_case_detection.sv",
+   "function": "cva5 fp special",
+   "id": "CVA5-FP-SPECIAL",
+   "includes": [],
+   "input_bits": 63,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License"
+   ],
+   "logic_lines": 24,
+   "modules_in_file": [
+    "fp_special_case_detection"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.298,
+      "Prob079_fsm3onehot_ref.sv"
+     ],
+     [
+      0.291,
+      "Prob099_m2014_q6c_ref.sv"
+     ],
+     [
+      0.29,
+      "Prob094_gatesv_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "7626083f81b7251bda398e40ed9488c28b962ee5eb683fa881498e2e711b1a4c",
+   "project": "github:cva5",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "7626083f81b7251bda398e40ed9488c28b962ee5eb683fa881498e2e711b1a4c",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "fp_special_case_detection"
+  },
+  {
+   "defaults": {},
+   "family": "fixed-point rounding",
+   "file": "external_sources/source_audit/adams-bridge/1e4b5f8a82d6/src/decompress/rtl/decompress.sv",
+   "function": "abr decompress",
+   "id": "ABR-DECOMPRESS",
+   "includes": [],
+   "input_bits": 14,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0"
+   ],
+   "logic_lines": 23,
+   "modules_in_file": [
+    "decompress"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.345,
+      "Prob100_fsm3comb_ref.sv"
+     ],
+     [
+      0.318,
+      "Prob130_circuit5_ref.sv"
+     ],
+     [
+      0.308,
+      "Prob055_conditional_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [
+    "abr_params_pkg",
+    "decompress_defines_pkg"
+   ],
+   "pinned_sha256": "75ecbe10cbc853dbbab8e40ca80d9c9897a0a34e9f9c6c280fcaa01b5ccbf02a",
+   "project": "github:adams-bridge",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "75ecbe10cbc853dbbab8e40ca80d9c9897a0a34e9f9c6c280fcaa01b5ccbf02a",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "decompress"
+  },
+  {
+   "defaults": {
+    "REG_SIZE": 23
+   },
+   "family": "range binning",
+   "file": "external_sources/source_audit/adams-bridge/1e4b5f8a82d6/src/decompose/rtl/decompose_r1_lut.sv",
+   "function": "abr decompose r1",
+   "id": "ABR-DECOMPOSE-R1",
+   "includes": [],
+   "input_bits": 23,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0"
+   ],
+   "logic_lines": 37,
+   "modules_in_file": [
+    "decompose_r1_lut"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.216,
+      "Prob114_bugs_case_ref.sv"
+     ],
+     [
+      0.207,
+      "Prob116_m2014_q3_ref.sv"
+     ],
+     [
+      0.207,
+      "Prob113_2012_q1g_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [
+    "abr_params_pkg"
+   ],
+   "pinned_sha256": "90b08c9383bb9bcea9b5c0116b50df4d79a56cc154d5039e8ec870a22f728c2b",
+   "project": "github:adams-bridge",
+   "reasons": [],
+   "reference_language_violations": [
+    "#"
+   ],
+   "sequential_constructs": false,
+   "sha256": "90b08c9383bb9bcea9b5c0116b50df4d79a56cc154d5039e8ec870a22f728c2b",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "decompose_r1_lut"
+  },
+  {
+   "defaults": {
+    "BETA": 120,
+    "GAMMA1": 524288,
+    "GAMMA1_MINUS_BETA": 524168,
+    "GAMMA2_MINUS_BETA": 261768,
+    "MLDSA_Q": 8380417
+   },
+   "family": "range check",
+   "file": "external_sources/source_audit/adams-bridge/1e4b5f8a82d6/src/norm_check/rtl/norm_check.sv",
+   "function": "abr norm check",
+   "id": "ABR-NORM-CHECK",
+   "includes": [],
+   "input_bits": 26,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "Apache License",
+    "SPDX-License-Identifier: Apache-2.0"
+   ],
+   "logic_lines": 29,
+   "modules_in_file": [
+    "norm_check"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.362,
+      "Prob128_fsm_ps2_ref.sv"
+     ],
+     [
+      0.34,
+      "Prob120_fsm3s_ref.sv"
+     ],
+     [
+      0.339,
+      "Prob100_fsm3comb_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [
+    "abr_params_pkg",
+    "norm_check_defines_pkg"
+   ],
+   "pinned_sha256": "eec3db4ed39f8b2f62edc116efc5d3562b282b91818723e82b9f9d1b72f88a80",
+   "project": "github:adams-bridge",
+   "reasons": [],
+   "reference_language_violations": [
+    "#"
+   ],
+   "sequential_constructs": false,
+   "sha256": "eec3db4ed39f8b2f62edc116efc5d3562b282b91818723e82b9f9d1b72f88a80",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "norm_check"
+  },
+  {
+   "defaults": {
+    "EXTENSION_ZBB": 0
+   },
+   "family": "barrel shifter",
+   "file": "external_sources/source_audit/Hazard3/8af992930f71/hdl/arith/hazard3_shift_barrel.v",
+   "function": "hazard3 shift barrel",
+   "id": "HAZARD3-SHIFT-BARREL",
+   "includes": [
+    "hazard3_config.vh",
+    "hazard3_width_const.vh"
+   ],
+   "input_bits": 40,
+   "keyword_hits": [],
+   "license": "Apache-2.0",
+   "license_header": [
+    "SPDX-License-Identifier: Apache-2.0"
+   ],
+   "logic_lines": 45,
+   "modules_in_file": [
+    "hazard3_shift_barrel"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.283,
+      "Prob144_conwaylife_ref.sv"
+     ],
+     [
+      0.24,
+      "Prob153_gshare_ref.sv"
+     ],
+     [
+      0.231,
+      "Prob068_countbcd_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "60e9275389fe4f9e5df333bd7d3744a7161a9023ccacef106122e0e2e8f65a14",
+   "project": "github:Hazard3",
+   "reasons": [],
+   "reference_language_violations": [
+    "$signed"
+   ],
+   "sequential_constructs": false,
+   "sha256": "60e9275389fe4f9e5df333bd7d3744a7161a9023ccacef106122e0e2e8f65a14",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "hazard3_shift_barrel"
+  },
+  {
+   "defaults": {
+    "FBITS": 32,
+    "QWIDTH": 16
+   },
+   "family": "float-to-fixed conversion",
+   "file": "external_sources/source_audit/uhd/d1be63490e3f/fpga/usrp3/lib/vita_200/xxf_to_xxs.v",
+   "function": "uhd float to fixed",
+   "id": "UHD-FLOAT-TO-FIXED",
+   "includes": [],
+   "input_bits": 32,
+   "keyword_hits": [],
+   "license": "LGPL-3.0-or-later",
+   "license_header": [
+    "SPDX-License-Identifier: LGPL-3.0-or-later"
+   ],
+   "logic_lines": 43,
+   "modules_in_file": [
+    "xxf_to_xxs"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.235,
+      "Prob156_review2015_fancytimer_ref.sv"
+     ],
+     [
+      0.228,
+      "Prob097_mux9to1v_ref.sv"
+     ],
+     [
+      0.196,
+      "Prob073_dff16e_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "126edaff9485687173f3d86c512fd3bd8bfc9d8fa4374eb79c8bec2746355284",
+   "project": "github:uhd",
+   "reasons": [],
+   "reference_language_violations": [
+    "$signed"
+   ],
+   "sequential_constructs": false,
+   "sha256": "126edaff9485687173f3d86c512fd3bd8bfc9d8fa4374eb79c8bec2746355284",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "xxf_to_xxs"
+  },
+  {
+   "defaults": {
+    "bw": 16,
+    "maxbitgain": 28
+   },
+   "family": "gain normalisation (log-scaled slice)",
+   "file": "external_sources/source_audit/uhd/d1be63490e3f/fpga/usrp3/lib/dsp/cic_dec_shifter.v",
+   "function": "uhd cic dec shifter",
+   "id": "UHD-CIC-DEC-SHIFTER",
+   "includes": [],
+   "input_bits": 52,
+   "keyword_hits": [],
+   "license": "LGPL-3.0-or-later",
+   "license_header": [
+    "SPDX-License-Identifier: LGPL-3.0-or-later"
+   ],
+   "logic_lines": 68,
+   "modules_in_file": [
+    "cic_dec_shifter"
+   ],
+   "notes": [],
+   "overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.158,
+      "Prob146_fsm_serialdata_ref.sv"
+     ],
+     [
+      0.132,
+      "Prob137_fsm_serial_ref.sv"
+     ],
+     [
+      0.13,
+      "Prob112_always_case2_ref.sv"
+     ]
+    ]
+   },
+   "overlap_needs_hand_read": false,
+   "packages": [],
+   "pinned_sha256": "76247ce61bb6e14f287df77a4722297ef9d99676dc9682690028390be761966b",
+   "project": "github:uhd",
+   "reasons": [],
+   "reference_language_violations": [],
+   "sequential_constructs": false,
+   "sha256": "76247ce61bb6e14f287df77a4722297ef9d99676dc9682690028390be761966b",
+   "source": "GitHub",
+   "status": "eligible_pending_tools",
+   "top": "cic_dec_shifter"
+  }
+ ],
+ "rules": {
+  "keywords": [
+   "hdlbits",
+   "verilog-eval",
+   "verilogeval",
+   "top_module",
+   "topmodule",
+   "homework",
+   "assignment",
+   "ece241",
+   "ece 241",
+   "lab1",
+   "lab2",
+   "lab3"
+  ],
+  "logic_lines": [
+   10,
+   150
+  ],
+  "max_input_bits": 64,
+  "overlap_token_similarity": {
+   "exclude_at_or_above": 0.8,
+   "hand_read_from": 0.6
+  }
+ },
+ "schema": "source_audit_result/v1",
+ "summary": {
+  "by_status": {
+   "eligible_pending_tools": 10
+  },
+  "eligible_projects": 5,
+  "eligible_sources": [
+   "GitHub"
+  ],
+  "eligible_tasks": 10,
+  "function_families": {
+   "arithmetic+leading-one anticipation": 1,
+   "barrel shifter": 1,
+   "constant division": 1,
+   "fixed-point rounding": 1,
+   "float-to-fixed conversion": 1,
+   "floating-point classification": 1,
+   "gain normalisation (log-scaled slice)": 1,
+   "instruction decoder": 1,
+   "range binning": 1,
+   "range check": 1
+  },
+  "ids_by_status": {
+   "eligible_pending_tools": [
+    "C910-FADD-CLOSE-S0",
+    "C910-DECD-SPECIAL",
+    "ABR-BARRETT",
+    "CVA5-FP-SPECIAL",
+    "ABR-DECOMPRESS",
+    "ABR-DECOMPOSE-R1",
+    "ABR-NORM-CHECK",
+    "HAZARD3-SHIFT-BARREL",
+    "UHD-FLOAT-TO-FIXED",
+    "UHD-CIC-DEC-SHIFTER"
+   ]
+  },
+  "per_project": {
+   "github:Hazard3": [
+    "HAZARD3-SHIFT-BARREL"
+   ],
+   "github:adams-bridge": [
+    "ABR-BARRETT",
+    "ABR-DECOMPRESS",
+    "ABR-DECOMPOSE-R1",
+    "ABR-NORM-CHECK"
+   ],
+   "github:cva5": [
+    "CVA5-FP-SPECIAL"
+   ],
+   "github:openc910": [
+    "C910-FADD-CLOSE-S0",
+    "C910-DECD-SPECIAL"
+   ],
+   "github:uhd": [
+    "UHD-FLOAT-TO-FIXED",
+    "UHD-CIC-DEC-SHIFTER"
+   ]
+  },
+  "projects_over_cap_4": [],
+  "screened": 10,
+  "shortfall": {
+   "projects": 7,
+   "tasks": 30
+  },
+  "targets": {
+   "max_per_project": 4,
+   "projects": 12,
+   "sources": 2,
+   "tasks": 40
+  }
+ }
+}

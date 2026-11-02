@@ -1,0 +1,955 @@
+diff --git a/nscc/run_ace_gbt_smoke.pbs b/nscc/run_ace_gbt_smoke.pbs
+new file mode 100644
+index 0000000..8778cd3
+--- /dev/null
++++ b/nscc/run_ace_gbt_smoke.pbs
+@@ -0,0 +1,71 @@
++#!/bin/bash
++#PBS -N ace-gbt-smoke
++#PBS -P personal-dave0015
++#PBS -q normal
++#PBS -l select=1:ncpus=16:ngpus=1:mem=110gb
++#PBS -l walltime=01:30:00
++#PBS -j oe
++
++# DRAFT -- NOT SUBMITTED. Live GBT stopping-controller SMOKE TEST (harness check, not evaluation).
++# Two arms on the same 4 declared development tasks, same model, seed 0, temperature 0, cap 20,
++# ladder reset_after_no_improvement=2, seed scheme v2:
++#   A. full-budget reference: --termination fixed --termination-n 20   (as run_ace_longrun.pbs)
++#   B. live provisional GBT:  --termination gbt                         (pinned model, cutoff 0.2)
++# Then an offline check (no model call) of B, comparing against A where informative.
++# Tasks have prior VerilogEval exposure; nothing here may be used to change the cutoff.
++#
++# Submit from the repository root of a checkout that contains the reviewed live-controller files:
++#   qsub nscc/run_ace_gbt_smoke.pbs
++set -euo pipefail
++cd "$PBS_O_WORKDIR"
++echo "=== job start: $(date) on $(hostname); HEAD $(git rev-parse HEAD 2>/dev/null || echo unknown) dirty=$(test -n "$(git status --porcelain 2>/dev/null)" && echo YES || echo no)"
++
++module load miniforge3/25.3.1
++source "$(conda info --base)/etc/profile.d/conda.sh"
++conda activate vlsi
++export PATH="$HOME/ollama/bin:$PATH"
++
++# ---- controller preflight BEFORE starting the model server (fails the job, never falls back)
++python3 - <<'PY'
++import hashlib, json, sys
++want = {"sklearn": "1.9.1", "numpy": "2.5.4", "scipy": "1.18.1", "joblib": "1.6.0"}
++import sklearn, numpy, scipy, joblib
++got = {"sklearn": sklearn.__version__, "numpy": numpy.__version__, "scipy": scipy.__version__, "joblib": joblib.__version__}
++bad = {k: (got[k], want[k]) for k in want if got[k] != want[k]}
++if bad:
++    sys.exit(f"ERROR: GBT runtime package versions differ from the pinned environment: {bad}")
++sys.path.insert(0, "verilog_eval_demo")
++from ace import gbt_live as GL
++p = GL.GbtStopping()   # verifies candidate.json, model sha256, contract, feature order, adapter code
++print("controller preflight ok:", json.dumps({k: p.config()[k] for k in ("model_sha256", "cutoff", "features")})[:300])
++PY
++
++OLLAMA_LOG="$PBS_O_WORKDIR/ollama_serve_${PBS_JOBID:-local}.log"
++ollama serve > "$OLLAMA_LOG" 2>&1 &
++OLLAMA_PID=$!
++trap 'kill "$OLLAMA_PID" 2>/dev/null || true' EXIT
++for _ in $(seq 1 24); do curl -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1 && break; sleep 5; done
++curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
++MODEL_NAME="qwen2.5-coder:7b"
++ollama list | grep -q "$MODEL_NAME" || { echo "ERROR: $MODEL_NAME missing" >&2; exit 1; }
++
++TASKS="work/live_gbt_controller/smoke_tasks.json"
++SEED=0; TEMPERATURE=0.0; HARD_CAP=20; RESET_AFTER=2
++ROOT="results/ace/gbt_smoke/gbt_smoke_$(date +%Y%m%dT%H%M%S)_seed0"
++echo "=== run root: $ROOT"
++common=(--problems-from "$TASKS" --seed "$SEED" --temperature "$TEMPERATURE"
++        --hard-cap "$HARD_CAP" --reset-after-no-improvement "$RESET_AFTER")
++overall=0
++set +e
++python3 verilog_eval_demo/run_ace_loop.py "${common[@]}" --termination fixed --termination-n "$HARD_CAP" \
++  --out-root "$ROOT/reference" --run-id run;              rc_a=$?
++python3 verilog_eval_demo/run_ace_loop.py "${common[@]}" --termination gbt \
++  --out-root "$ROOT/gbt" --run-id run;                    rc_b=$?
++python3 work/live_gbt_controller/smoke_check.py "$ROOT/gbt/run" --reference "$ROOT/reference/run" \
++  --out "$ROOT/smoke_check.json";                         rc_c=$?
++python3 verilog_eval_demo/stopping_eval.py replay "$ROOT/reference/run" > "$ROOT/reference_replay.txt" 2>&1
++set -e
++echo "exit codes: reference=$rc_a gbt=$rc_b smoke_check=$rc_c"
++[ "$rc_a" -eq 0 ] && [ "$rc_b" -eq 0 ] && [ "$rc_c" -eq 0 ] || overall=1
++echo "=== job end: $(date)"
++exit $overall
+diff --git a/verilog_eval_demo/ace/gbt_live.py b/verilog_eval_demo/ace/gbt_live.py
+new file mode 100644
+index 0000000..f7ab22b
+--- /dev/null
++++ b/verilog_eval_demo/ace/gbt_live.py
+@@ -0,0 +1,225 @@
++"""Opt-in live GBT stopping policy -- PROVISIONAL DEVELOPMENT CANDIDATE, not a validated controller.
++
++Selected with `--termination gbt`. Nothing else in the harness changes: the Coordinator still
++accepts a verifier PASS and enforces the hard cap BEFORE this policy is asked, and this policy
++never chooses actions, seeds or rungs.
++
++When it is asked
++    Coordinator.decide() runs at the top of the next loop iteration, i.e. after candidate t was
++    verified, reflected on, and its iteration record (including the reflection call's tokens) was
++    written and flushed to trajectory.jsonl. So the decision for state t has already paid for the
++    reflection on t, exactly as in the offline replay.
++
++What it reads
++    Only this problem's own trajectory.jsonl and the candidate files those records name: records
++    1..t (later records do not exist yet; any record beyond ctx.iteration is refused as an
++    inconsistency). Inputs are built by the REVIEWED REPLAY ADAPTER, unchanged:
++    work/benchmark_bridge_text/text_adapter.features (history inputs from
++    work/benchmark_bridge/replay.features; text inputs are computed by the same adapter but the
++    pinned history-only model does not use them). Prediction uses text_adapter.TextPredictor.
++
++Pinned candidate (work/retention_target_95_2026_11_02/candidate.json)
++    model    results/gbt/late-recovery-refit-mac-2026-11-02-r1/history.joblib  sha256 be926cba...
++    contract text_input_comparison/v1, 15 history inputs in training order; cutoff 0.2; cap 20.
++    stop iff predicted chance of later success < 0.2. No override of the cutoff is offered.
++
++What it records
++    <run>/<problem>/gbt_decisions.jsonl, one row per evaluated, non-passing candidate: all inputs,
++    the probability, the decision, and controller runtime split into read / inputs / predict.
++    A re-consultation inside the same iteration (the escalation route calls decide() again before a
++    new candidate exists) reuses the decision for the latest candidate and is logged as such.
++
++Failure handling
++    Startup problems (missing or changed model, wrong hash, contract, feature order, candidate
++    settings, adapter code) always raise before any model call. A per-decision error is recorded
++    and, with the default on_error="continue", the run continues (never stops because of an error);
++    on_error="raise" aborts instead.
++"""
++from __future__ import annotations
++
++import hashlib
++import json
++import math
++import pathlib
++import sys
++import time
++from typing import Optional
++
++from ace.termination import TerminationDecision
++
++REPO = pathlib.Path(__file__).resolve().parents[2]
++PINNED = {
++    "candidate_json": "work/retention_target_95_2026_11_02/candidate.json",
++    "model": "results/gbt/late-recovery-refit-mac-2026-11-02-r1/history.joblib",
++    "model_sha256": "be926cba51b0b0340d6bb01a0fb3cdf499bf1598421f0dae278df81cc708c09e",
++    "feature_contract": "text_input_comparison/v1",
++    "arm": "history",
++    "features": 15,
++    "cutoff": 0.2,
++    "hard_cap": 20,
++}
++# Reviewed replay code, pinned by content in gbt_live_pins.json (adapter, bridge, extractor).
++ADAPTER_PINS_FILE = pathlib.Path(__file__).with_name("gbt_live_pins.json")
++DECISION_LOG = "gbt_decisions.jsonl"
++POLICY_NAME = "gbt"
++
++
++class GbtStoppingError(RuntimeError):
++    """Refused configuration or artifact. Raised before any model call."""
++
++
++class FutureRecordError(GbtStoppingError):
++    """The trajectory holds a record beyond the current iteration. Always raised: the controller
++    must never see information from a later attempt."""
++
++
++def _sha(p: pathlib.Path) -> str:
++    return hashlib.sha256(p.read_bytes()).hexdigest()
++
++
++_LOADED: dict = {}
++
++
++def _load_adapter(repo: pathlib.Path):
++    pins = json.loads(ADAPTER_PINS_FILE.read_text())
++    for rel, want in pins["adapter_files"].items():
++        p = repo / rel
++        if not p.is_file() or _sha(p) != want:
++            raise GbtStoppingError(f"reviewed replay code missing or changed: {rel}")
++    if str(repo / "work/benchmark_bridge_text") not in sys.path:
++        sys.path.insert(0, str(repo / "work/benchmark_bridge_text"))
++    try:
++        import text_adapter as adapter   # verifies the frozen extractor hashes on import
++    except RuntimeError as exc:
++        raise GbtStoppingError(f"replay adapter refused: {exc}") from exc
++    return adapter
++
++
++class GbtStopping:
++    name = POLICY_NAME
++
++    def __init__(self, *, trajectory_root: Optional[pathlib.Path] = None, repo: pathlib.Path = REPO,
++                 model_path: Optional[pathlib.Path] = None, expected_sha256: Optional[str] = None,
++                 candidate_json: Optional[pathlib.Path] = None, on_error: str = "continue"):
++        if on_error not in ("continue", "raise"):
++            raise GbtStoppingError("on_error must be 'continue' or 'raise'")
++        self.repo = pathlib.Path(repo)
++        self.trajectory_root = pathlib.Path(trajectory_root) if trajectory_root is not None else None
++        self.on_error = on_error
++        cand_path = pathlib.Path(candidate_json) if candidate_json else self.repo / PINNED["candidate_json"]
++        if not cand_path.is_file():
++            raise GbtStoppingError(f"candidate file missing: {cand_path}")
++        cand = json.loads(cand_path.read_text())
++        for key in ("model", "model_sha256", "feature_contract", "features", "cutoff"):
++            if cand.get(key) != PINNED[key]:
++                raise GbtStoppingError(f"candidate.json {key}={cand.get(key)!r} differs from the pinned "
++                                       f"provisional candidate {PINNED[key]!r}")
++        self.candidate_status = cand.get("status")
++        self.model_path = pathlib.Path(model_path) if model_path else self.repo / PINNED["model"]
++        self.expected_sha256 = expected_sha256 or PINNED["model_sha256"]
++        self.cutoff = PINNED["cutoff"]
++        if not self.model_path.is_file():
++            raise GbtStoppingError(f"model artifact missing: {self.model_path}")
++        # Hash BEFORE unpickling: joblib/pickle must never load an unverified file.
++        got = _sha(self.model_path)
++        if got != self.expected_sha256:
++            raise GbtStoppingError(f"model sha256 {got} != pinned {self.expected_sha256}")
++        key = (str(self.model_path), got)
++        if key not in _LOADED:
++            self.A = _load_adapter(self.repo)
++            try:
++                pred = self.A.TextPredictor(PINNED["arm"], self.model_path.parent) \
++                    if self.model_path.name == PINNED["arm"] + ".joblib" else None
++            except ValueError as exc:
++                raise GbtStoppingError(f"model refused: {exc}") from exc
++            if pred is None:
++                raise GbtStoppingError("model file must be named history.joblib (adapter convention)")
++            if pred.sha256 != got:
++                raise GbtStoppingError("model changed while loading")
++            if pred.artifact.get("feature_contract") != PINNED["feature_contract"]:
++                raise GbtStoppingError("wrong feature contract")
++            if tuple(pred.names) != tuple(self.A.ARMS[PINNED["arm"]]) or len(pred.names) != PINNED["features"] \
++                    or tuple(pred.names) != tuple(self.A.HISTORY):
++                raise GbtStoppingError("feature names/order differ from the training contract")
++            _LOADED[key] = (self.A, pred)
++        self.A, self.predictor = _LOADED[key]
++        self._decided: dict = {}          # (problem_id, iteration) -> TerminationDecision
++
++    # --------------------------------------------------------------- policy API
++    def _traj(self, ctx) -> pathlib.Path:
++        if self.trajectory_root is None:
++            raise GbtStoppingError("gbt policy needs the run directory (trajectory_root)")
++        return self.trajectory_root / ctx.problem_id / "trajectory.jsonl"
++
++    def should_stop(self, ctx) -> TerminationDecision:
++        if getattr(ctx, "hard_cap", None) != PINNED["hard_cap"]:
++            raise GbtStoppingError(f"gbt candidate requires hard cap {PINNED['hard_cap']}")
++        t0 = time.perf_counter()
++        path = self._traj(ctx)
++        log = path.parent / DECISION_LOG
++        row = {"problem_id": ctx.problem_id, "ctx_iteration": ctx.iteration}
++        try:
++            recs = self.A.B.TR.iterations(path)
++            if not recs:
++                raise GbtStoppingError("no evaluated candidate recorded yet")
++            last = recs[-1]["iteration"]
++            if last > ctx.iteration:
++                raise FutureRecordError(f"trajectory has record {last} beyond current iteration {ctx.iteration}")
++            if last == ctx.iteration - 1 and (ctx.problem_id, last) in self._decided:
++                # decide() re-asked inside iteration ctx.iteration before its candidate exists
++                # (escalation after a duplicate generation). The state is unchanged: reuse.
++                d = self._decided[ctx.problem_id, last]
++                row.update({"kind": "reconsult_same_state", "iteration": last, "stop": d.stop,
++                            "runtime_s": {"total": time.perf_counter() - t0}})
++                self._write(log, row)
++                return d
++            if last != ctx.iteration:
++                raise GbtStoppingError(f"latest record {last} != current iteration {ctx.iteration}")
++            if recs[-1].get("pass"):
++                raise GbtStoppingError("asked to score a passing candidate (pass must take priority)")
++            t1 = time.perf_counter()
++            codes = [self.A.B.code_for(path, r) for r in recs]
++            feats = self.A.features(recs, ctx.hard_cap, codes)
++            t2 = time.perf_counter()
++            p = self.predictor.predict(feats)
++            t3 = time.perf_counter()
++            stop = p < self.cutoff
++            d = TerminationDecision(True, f"gbt_score_below_cutoff(p={p:.6f}<{self.cutoff})") if stop \
++                else TerminationDecision.go()
++            row.update({"kind": "decision", "iteration": last, "features": feats,
++                        "inputs_missing": sorted(n for n in self.predictor.names if feats[n] is None),
++                        "probability": p, "cutoff": self.cutoff, "stop": stop,
++                        "model_sha256": self.predictor.sha256,
++                        "runtime_s": {"read_records": t1 - t0, "inputs": t2 - t1, "predict": t3 - t2,
++                                      "total": time.perf_counter() - t0}})
++            self._decided[ctx.problem_id, last] = d
++            self._write(log, row)
++            return d
++        except Exception as exc:
++            row.update({"kind": "error", "error": f"{type(exc).__name__}: {exc}", "stop": False,
++                        "runtime_s": {"total": time.perf_counter() - t0}})
++            self._write(log, row)
++            if self.on_error == "raise" or isinstance(exc, FutureRecordError):
++                raise
++            return TerminationDecision.go()
++
++    @staticmethod
++    def _write(log: pathlib.Path, row: dict) -> None:
++        def clean(v):
++            return None if isinstance(v, float) and not math.isfinite(v) else v
++        row = {k: ({n: clean(x) for n, x in v.items()} if isinstance(v, dict) else clean(v)) for k, v in row.items()}
++        with log.open("a") as fh:
++            fh.write(json.dumps(row) + "\n")
++
++    def config(self) -> dict:
++        return {"policy": self.name, "status": "provisional development candidate; not validated",
++                "candidate_status": self.candidate_status,
++                "model": PINNED["model"], "model_sha256": self.predictor.sha256,
++                "feature_contract": PINNED["feature_contract"], "features": list(self.predictor.names),
++                "cutoff": self.cutoff, "hard_cap_required": PINNED["hard_cap"], "on_error": self.on_error,
++                "rule": "after a failed candidate whose reflection is already paid: stop iff score < cutoff; "
++                        "verifier pass and hard cap are checked first by the Coordinator",
++                "inputs_from": "work/benchmark_bridge_text/text_adapter.features (reviewed replay adapter)",
++                "decision_log": f"<problem>/{DECISION_LOG}",
++                "success_target_note": "trained on formal-gated external-task success; default VerilogEval "
++                                       "success is the testbench"}
+diff --git a/verilog_eval_demo/ace/gbt_live_pins.json b/verilog_eval_demo/ace/gbt_live_pins.json
+new file mode 100644
+index 0000000..af5e6a5
+--- /dev/null
++++ b/verilog_eval_demo/ace/gbt_live_pins.json
+@@ -0,0 +1,8 @@
++{
++  "adapter_files": {
++    "work/benchmark_bridge_text/text_adapter.py": "8db04314600a52112bbdd4b7f2eb467543704939d087a841302fa0f8bc9b71b6",
++    "work/benchmark_bridge/replay.py": "5abb4e95624f6ccc6ae7e5424642055dcdd925c0b1cdbe459c1b1efb0b9064ed",
++    "work/text_input_comparison/run.py": "a82c6f28f53bed609a9b893d8fdd41fd4c53b025d9e433e962a4608d4c6c7dd5",
++    "work/text_input_comparison/frozen_text_inputs.py": "1c9f111a837fb2019b1b71c1031c4bd6719caa57ee8ef5761519d9089e550322"
++  }
++}
+\ No newline at end of file
+diff --git a/verilog_eval_demo/ace/termination.py b/verilog_eval_demo/ace/termination.py
+index 31c6ca7..ff5b5f1 100644
+--- a/verilog_eval_demo/ace/termination.py
++++ b/verilog_eval_demo/ace/termination.py
+@@ -16,6 +16,9 @@ Everything else is the policy's call.
+                    improvement (N=5). "No measurable improvement" includes EQUAL and
+                    INCOMPARABLE: an unknown is never counted as progress.
+     learned        reserved; raises until a model is trained
++    gbt            OPT-IN provisional development candidate (ace/gbt_live.py): pinned
++                   history-only GBT, stop iff predicted chance of later success < 0.2.
++                   Never the default; needs the run directory to read its own prefix.
+ """
+ from __future__ import annotations
+ 
+@@ -107,7 +110,7 @@ class LearnedPolicy:
+         return {"policy": self.name, "implemented": False}
+ 
+ 
+-def build(name: str, *, n: Optional[int] = None) -> TerminationPolicy:
++def build(name: str, *, n: Optional[int] = None, trajectory_root=None) -> TerminationPolicy:
+     if name == "fixed":
+         return FixedBudget(n if n is not None else LEGACY_FIXED_N)
+     if name == "stop_on_repeat":
+@@ -116,8 +119,13 @@ def build(name: str, *, n: Optional[int] = None) -> TerminationPolicy:
+         return Saturation(n if n is not None else SATURATION_N_DEFAULT)
+     if name == "learned":
+         return LearnedPolicy()
++    if name == "gbt":
++        if n is not None:
++            raise ValueError("the gbt policy takes no --termination-n; its cutoff is pinned")
++        from ace.gbt_live import GbtStopping      # imported only when explicitly selected
++        return GbtStopping(trajectory_root=trajectory_root)
+     raise KeyError(f"unknown termination policy {name!r}; "
+-                   "choose from fixed|stop_on_repeat|saturation|learned")
++                   "choose from fixed|stop_on_repeat|saturation|learned|gbt")
+ 
+ 
+-POLICY_NAMES = ("saturation", "fixed", "stop_on_repeat", "learned")
++POLICY_NAMES = ("saturation", "fixed", "stop_on_repeat", "learned", "gbt")
+diff --git a/verilog_eval_demo/run_ace_loop.py b/verilog_eval_demo/run_ace_loop.py
+index 055f643..0e7dfc2 100644
+--- a/verilog_eval_demo/run_ace_loop.py
++++ b/verilog_eval_demo/run_ace_loop.py
+@@ -15,6 +15,7 @@ Termination is configurable and is NOT hard-coded to the legacy five-candidate b
+     fixed           legacy budget, N=5
+     stop_on_repeat  stop on the first normalised candidate repeat
+     learned         reserved, not implemented
++    gbt             opt-in provisional GBT stopping candidate (ace/gbt_live.py); never default
+ 
+ Two rules the loop enforces regardless of policy: stop immediately on verifier PASS,
+ and never exceed the hard safety cap (default 20).
+@@ -527,10 +528,20 @@ def main(argv=None) -> int:
+         print("no problems selected (use --problems or --problems-from)", file=sys.stderr)
+         return 2
+ 
++    if args.termination == "gbt":
++        # Opt-in provisional controller: default VerilogEval checker path and the pinned cap only.
++        if args.success_gate != "none":
++            print("refusing: --termination gbt is defined for the default testbench path only", file=sys.stderr)
++            return 2
++        if args.hard_cap != T.HARD_CAP_DEFAULT:
++            print(f"refusing: --termination gbt requires --hard-cap {T.HARD_CAP_DEFAULT}", file=sys.stderr)
++            return 2
++
+     def factory(ctx):
+         return Coordinator(
+             ctx,
+-            termination=T.build(args.termination, n=args.termination_n),
++            termination=(T.build(args.termination, n=args.termination_n) if args.termination != "gbt"
++                         else T.build("gbt", n=args.termination_n, trajectory_root=run_dir)),
+             action_policy=LadderPolicy(
+                 reset_after_no_improvement=args.reset_after_no_improvement,
+                 allow_reason_rung=not args.no_reason_rung,
+diff --git a/verilog_eval_demo/tests/test_gbt_live.py b/verilog_eval_demo/tests/test_gbt_live.py
+new file mode 100644
+index 0000000..a911789
+--- /dev/null
++++ b/verilog_eval_demo/tests/test_gbt_live.py
+@@ -0,0 +1,349 @@
++"""Opt-in live GBT stopping policy: scripted model + scripted checker through the REAL loop.
++
++Live-versus-replay agreement here means: the same scripted outputs, run (a) live with
++--termination gbt and (b) as a fixed-20 full-budget reference, then cut offline with the reviewed
++replay adapter at the same cutoff, give the same stop, the same tokens and the same per-state
++scores. Both use scripted model/checker outputs -- this is NOT evidence about real generations.
++"""
++import copy
++import hashlib
++import json
++import pathlib
++import shutil
++import sys
++import tempfile
++import unittest
++from unittest.mock import patch
++
++HERE = pathlib.Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
++
++import run_ace_loop as loop                                   # noqa: E402
++import stopping_eval as SE                                    # noqa: E402
++from ace import termination as T                              # noqa: E402
++from ace import trajectory                                    # noqa: E402
++from ace import gbt_live as GL                                # noqa: E402
++from ace.coordinator import Coordinator, LadderPolicy         # noqa: E402
++from test_ace_loop import (REFLECTION_JSON, distinct_module, verify_compile_fail,  # noqa: E402
++                           verify_functional, verify_pass)
++
++REPO = GL.REPO
++GEN = {"call_type": "generate", "input_tokens": 1500, "output_tokens": 600, "total_duration_ns": 1,
++       "eval_duration_ns": 1, "wall_latency_s": 0.01, "done_reason": "stop"}
++REF = {"call_type": "reflect", "input_tokens": 900, "output_tokens": 120, "total_duration_ns": 1,
++       "eval_duration_ns": 1, "wall_latency_s": 0.01, "done_reason": "stop"}
++CAP = 20
++
++SCRIPTS = {
++    "never_solved": lambda: [verify_functional(50 - (i % 5)) for i in range(40)],
++    "early_pass": lambda: [verify_functional(40), verify_compile_fail(), verify_pass()],
++    "late_pass": lambda: [verify_functional(30)] * 12 + [verify_pass()],
++    "mixed_compile": lambda: [verify_compile_fail(), verify_functional(60), verify_compile_fail(),
++                              verify_functional(20)] * 6,
++    "near_miss": lambda: [verify_functional(5)] + [verify_functional(70)] * 30,
++}
++
++
++class LiveHarness(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
++        self.root = pathlib.Path(self.tmp.name)
++        prompt = self.root / "P_prompt.txt"
++        prompt.write_text("Implement a module named TopModule\n - input a\n - output b\n")
++        self.paths = (prompt, self.root / "P_test.sv", self.root / "P_ref.sv")
++        self.n = 0
++
++    def run_script(self, verify_seq, termination_factory, gen_seq=None):
++        """Real run_problem with scripted model/checker. termination_factory(run_dir) -> policy."""
++        vers = list(verify_seq)
++        gens = list(gen_seq or [distinct_module(i) for i in range(len(vers) + 30)])
++
++        def fake_gen(prompt, temperature, **kw):
++            return (gens.pop(0) if gens else distinct_module(999)), dict(GEN)
++
++        def fake_reflect(prompt, temperature, **kw):
++            return REFLECTION_JSON, dict(REF)
++
++        def fake_verify(*a, **kw):
++            return vers.pop(0) if vers else verify_functional()
++
++        self.n += 1
++        run_dir = self.root / f"run{self.n}"
++        policy = termination_factory(run_dir)
++
++        def factory(ctx):
++            return Coordinator(ctx, termination=policy, action_policy=LadderPolicy(), hard_cap=CAP)
++
++        with patch.object(loop, "problem_paths", return_value=self.paths), \
++             patch.object(loop, "compile_and_simulate", side_effect=fake_verify), \
++             patch("ace.actions.ask_model", side_effect=fake_gen), \
++             patch("run_escalation_loop.ask_model", side_effect=fake_gen), \
++             patch("ace.reflector.ask_model", side_effect=fake_reflect):
++            loop.run_problem("P", run_dir=run_dir, run_id="rid", seed=0, temperature=0.0,
++                             coordinator_factory=factory)
++        traj = run_dir / "P" / "trajectory.jsonl"
++        log = run_dir / "P" / GL.DECISION_LOG
++        rows = [json.loads(l) for l in log.read_text().splitlines()] if log.exists() else []
++        return run_dir, traj, rows
++
++    @staticmethod
++    def gbt(run_dir, **kw):
++        return GL.GbtStopping(trajectory_root=run_dir, **kw)
++
++    @staticmethod
++    def full_budget(run_dir):
++        return T.build("fixed", n=CAP)
++
++
++def replay_scores(traj):
++    """The reviewed OFFLINE path: replay adapter features + TextPredictor on a full-budget history."""
++    A = GL._load_adapter(REPO)
++    pred = A.TextPredictor("history", (REPO / GL.PINNED["model"]).parent)
++    recs = A.B.TR.iterations(traj); codes = []; out = {}
++    for i, r in enumerate(recs):
++        codes.append(A.B.code_for(traj, r))
++        if r.get("pass"):
++            continue
++        out[r["iteration"]] = pred.predict(A.features(recs[:i + 1], CAP, codes))
++    return out
++
++
++class LiveVersusReplay(LiveHarness):
++    def test_live_equals_replay_of_full_budget_reference(self):
++        stopped_somewhere = False
++        for name, script in SCRIPTS.items():
++            with self.subTest(name):
++                _, live_traj, rows = self.run_script(script(), self.gbt)
++                _, ref_traj, _ = self.run_script(script(), self.full_budget)
++                scores = replay_scores(ref_traj)
++                decisions = [r for r in rows if r["kind"] == "decision"]
++                # same per-state scores and inputs
++                for r in decisions:
++                    self.assertEqual(r["probability"], scores[r["iteration"]], (name, r["iteration"]))
++                live = SE.load_problem(live_traj)
++                cut = SE.replay_problem(SE.load_problem(ref_traj),
++                                        SE.Rule("gbt", lambda prefix: scores[prefix[-1].iteration] < GL.PINNED["cutoff"]))
++                self.assertEqual((live.solved, len(live.candidates), live.total_tokens),
++                                 (cut.solved, cut.stop_iteration, cut.tokens), name)
++                # identical ladder, actions, seeds and code up to the live stop
++                lr, rr = trajectory.iterations(live_traj), trajectory.iterations(ref_traj)
++                for a, b in zip(lr, rr):
++                    for k in ("coordinator_action", "current_rung", "generation_seed", "candidate_hash_norm",
++                              "generation_temperature", "seed_scheme_version"):
++                        self.assertEqual(a.get(k), b.get(k), (name, a["iteration"], k))
++                stopped_somewhere |= live.terminal_reason.startswith("gbt_score_below_cutoff")
++        self.assertTrue(stopped_somewhere, "no script exercised a GBT stop")
++
++    def test_logged_inputs_use_only_prefix_and_ignore_later_attempts(self):
++        _, traj, rows = self.run_script(SCRIPTS["never_solved"](), self.gbt)
++        A = GL._load_adapter(REPO)
++        recs = A.B.TR.iterations(traj)
++        for r in (x for x in rows if x["kind"] == "decision"):
++            i = r["iteration"]
++            changed = copy.deepcopy(recs)
++            for later in changed[i:]:
++                later["pass"] = True; later["generation_calls"] = [dict(GEN, input_tokens=10**6)]
++            codes = [A.B.code_for(traj, x) for x in changed[:i]]
++            self.assertEqual(A.features(changed[:i], CAP, codes), r["features"])
++
++    def test_reflection_tokens_are_charged_before_the_decision(self):
++        _, traj, rows = self.run_script(SCRIPTS["never_solved"](), self.gbt)
++        recs = trajectory.iterations(traj)
++        for r in (x for x in rows if x["kind"] == "decision"):
++            rec = recs[r["iteration"] - 1]
++            self.assertTrue(rec.get("reflection_call"))
++            paid = sum(c["input_tokens"] + c["output_tokens"] for c in rec["generation_calls"] + [rec["reflection_call"]])
++            self.assertEqual(r["features"]["last_step_tokens"], paid)
++
++
++class PassPriorityAndCap(LiveHarness):
++    def test_pass_first_never_consults_gbt(self):
++        _, traj, rows = self.run_script([verify_pass()], self.gbt)
++        self.assertEqual(rows, [])
++        self.assertEqual(trajectory.terminal(traj)["termination_reason"], "verifier_pass")
++
++    def test_pass_wins_even_where_gbt_would_have_stopped(self):
++        # Find the first live GBT stop on a never-solved script, then make that attempt pass.
++        _, traj, rows = self.run_script(SCRIPTS["never_solved"](), self.gbt)
++        stop_at = len(trajectory.iterations(traj))
++        self.assertTrue(trajectory.terminal(traj)["termination_reason"].startswith("gbt_score_below_cutoff"))
++        seq = SCRIPTS["never_solved"]()[:stop_at - 1] + [verify_pass()]
++        _, traj2, rows2 = self.run_script(seq, self.gbt)
++        self.assertEqual(trajectory.terminal(traj2)["termination_reason"], "verifier_pass")
++        self.assertNotIn(stop_at, [r["iteration"] for r in rows2])      # passing candidate never scored
++
++    def test_hard_cap_precedes_gbt(self):
++        policy_calls = []
++        class Spy(GL.GbtStopping):
++            def should_stop(self, ctx):
++                policy_calls.append(ctx.iteration); return T.TerminationDecision.go()
++        _, traj, _ = self.run_script(SCRIPTS["never_solved"](), lambda d: Spy(trajectory_root=d))
++        self.assertEqual(trajectory.terminal(traj)["termination_reason"], f"hard_safety_cap({CAP})")
++        self.assertNotIn(CAP, policy_calls)
++
++    def test_reconsult_inside_an_iteration_reuses_the_decision(self):
++        # Duplicate generations force the escalation route, which calls decide() mid-iteration.
++        gens = [distinct_module(0), distinct_module(0), distinct_module(1), distinct_module(1),
++                distinct_module(2)] + [distinct_module(i) for i in range(3, 40)]
++        _, traj, rows = self.run_script([verify_functional(50)] * 30, self.gbt, gen_seq=gens)
++        kinds = [r["kind"] for r in rows]
++        self.assertIn("reconsult_same_state", kinds)
++        decided = [r["iteration"] for r in rows if r["kind"] == "decision"]
++        self.assertEqual(len(decided), len(set(decided)))          # each state scored once
++
++
++class MissingInputs(LiveHarness):
++    def test_missing_telemetry_and_code_are_missing_not_zero(self):
++        run_dir, traj, _ = self.run_script(SCRIPTS["never_solved"](), self.full_budget)
++        recs = trajectory.read_records(traj)
++        it = [r for r in recs if r.get("record_type") == "iteration"][:3]
++        for c in it[1]["generation_calls"]:
++            c.pop("done_reason")                       # old-style telemetry
++        live_dir = self.root / "missing"; (live_dir / "P").mkdir(parents=True)
++        shutil.copytree(run_dir / "P" / "candidates", live_dir / "P" / "candidates")
++        (live_dir / it[2]["candidate_path"]).unlink()      # candidate source unavailable
++        (live_dir / "P" / "trajectory.jsonl").write_text("".join(json.dumps(r) + "\n" for r in it))
++        policy = self.gbt(live_dir)
++        ctx = type("C", (), {"problem_id": "P", "iteration": 3, "hard_cap": CAP})()
++        d = policy.should_stop(ctx)
++        row = [json.loads(l) for l in (live_dir / "P" / GL.DECISION_LOG).read_text().splitlines()][-1]
++        self.assertEqual(row["kind"], "decision")
++        self.assertIsNone(row["features"]["truncated_generations_so_far"])
++        self.assertIsNone(row["features"]["candidate_lines"])
++        self.assertIn("candidate_lines", row["inputs_missing"])
++        self.assertIsInstance(d.stop, bool)
++
++    def test_future_record_is_refused(self):
++        run_dir, traj, _ = self.run_script(SCRIPTS["never_solved"](), self.full_budget)
++        policy = self.gbt(run_dir)
++        ctx = type("C", (), {"problem_id": "P", "iteration": 3, "hard_cap": CAP})()
++        with self.assertRaises(GL.FutureRecordError):
++            policy.should_stop(ctx)
++
++    def test_decision_error_continues_by_default_and_raises_on_request(self):
++        run_dir, traj, _ = self.run_script(SCRIPTS["never_solved"](), self.full_budget)
++        recs = trajectory.read_records(traj)
++        it = [r for r in recs if r.get("record_type") == "iteration"][:2]
++        it[1]["candidate_hash"] = "0" * 64              # candidate file no longer matches its record
++        d2 = self.root / "bad"; (d2 / "P").mkdir(parents=True)
++        shutil.copytree(run_dir / "P" / "candidates", d2 / "P" / "candidates")
++        (d2 / "P" / "trajectory.jsonl").write_text("".join(json.dumps(r) + "\n" for r in it))
++        ctx = type("C", (), {"problem_id": "P", "iteration": 2, "hard_cap": CAP})()
++        self.assertFalse(self.gbt(d2).should_stop(ctx).stop)
++        row = [json.loads(l) for l in (d2 / "P" / GL.DECISION_LOG).read_text().splitlines()][-1]
++        self.assertEqual(row["kind"], "error")
++        with self.assertRaises(ValueError):
++            self.gbt(d2, on_error="raise").should_stop(ctx)
++
++    def test_wrong_cap_is_refused(self):
++        run_dir, _, _ = self.run_script([verify_functional(50)] * 3, self.full_budget)
++        ctx = type("C", (), {"problem_id": "P", "iteration": 3, "hard_cap": 6})()
++        with self.assertRaises(GL.GbtStoppingError):
++            self.gbt(run_dir).should_stop(ctx)
++
++
++class InvalidArtifacts(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
++        self.d = pathlib.Path(self.tmp.name)
++
++    def test_tampered_model_refused_before_loading(self):
++        bad = self.d / "history.joblib"
++        data = bytearray((REPO / GL.PINNED["model"]).read_bytes()); data[-1] ^= 1; bad.write_bytes(bytes(data))
++        with patch("joblib.load", side_effect=AssertionError("must not unpickle")):
++            with self.assertRaisesRegex(GL.GbtStoppingError, "sha256"):
++                GL.GbtStopping(model_path=bad)
++
++    def test_missing_model_refused(self):
++        with self.assertRaisesRegex(GL.GbtStoppingError, "missing"):
++            GL.GbtStopping(model_path=self.d / "history.joblib")
++
++    def _artifact(self, **changes):
++        import joblib
++        obj = joblib.load(REPO / GL.PINNED["model"]); obj.update(changes)
++        p = self.d / "history.joblib"; joblib.dump(obj, p)
++        return p, hashlib.sha256(p.read_bytes()).hexdigest()
++
++    def test_wrong_contract_refused(self):
++        p, h = self._artifact(feature_contract="reduced_numeric_inputs/v1")
++        with self.assertRaises(GL.GbtStoppingError):
++            GL.GbtStopping(model_path=p, expected_sha256=h)
++
++    def test_wrong_feature_order_refused(self):
++        import joblib
++        names = list(joblib.load(REPO / GL.PINNED["model"])["feature_names"]); names[0], names[1] = names[1], names[0]
++        p, h = self._artifact(feature_names=names)
++        with self.assertRaises(GL.GbtStoppingError):
++            GL.GbtStopping(model_path=p, expected_sha256=h)
++
++    def test_candidate_settings_must_match_pins(self):
++        cand = json.loads((REPO / GL.PINNED["candidate_json"]).read_text())
++        for key, val in (("cutoff", 0.1), ("model_sha256", "0" * 64), ("features", 23)):
++            c = dict(cand, **{key: val}); f = self.d / "candidate.json"; f.write_text(json.dumps(c))
++            with self.subTest(key), self.assertRaises(GL.GbtStoppingError):
++                GL.GbtStopping(candidate_json=f)
++
++    def test_changed_adapter_code_refused(self):
++        pins = json.loads(GL.ADAPTER_PINS_FILE.read_text())
++        rel = "work/benchmark_bridge/replay.py"
++        fake = self.d / "repo"; (fake / rel).parent.mkdir(parents=True)
++        (fake / rel).write_text("# changed\n")
++        for other in pins["adapter_files"]:
++            if other != rel:
++                (fake / other).parent.mkdir(parents=True, exist_ok=True); shutil.copy(REPO / other, fake / other)
++        with self.assertRaisesRegex(GL.GbtStoppingError, "changed"):
++            GL._load_adapter(fake)
++
++
++class DefaultUnchanged(unittest.TestCase):
++    def test_default_policy_and_existing_policies(self):
++        self.assertEqual(loop.parse_args([]).termination, "saturation")
++        self.assertIsInstance(T.build("saturation"), T.Saturation)
++        self.assertEqual(T.build("fixed", n=20).config(), {"policy": "fixed", "n": 20})
++        self.assertNotIn("ace.gbt_live_never", sys.modules)
++
++    def test_cli_guards(self):
++        self.assertEqual(loop.main(["--problems", "Prob005_notgate", "--termination", "gbt", "--hard-cap", "10",
++                                    "--dry-run"]), 2)
++        self.assertEqual(loop.main(["--problems", "Prob005_notgate", "--termination", "gbt",
++                                    "--success-gate", "formal", "--dry-run"]), 2)
++        with self.assertRaises(ValueError):
++            T.build("gbt", n=5)
++
++    def test_dry_run_records_pinned_controller(self):
++        import io, contextlib
++        buf = io.StringIO()
++        with contextlib.redirect_stdout(buf):
++            rc = loop.main(["--problems", "Prob005_notgate", "--termination", "gbt", "--dry-run",
++                            "--out-root", tempfile.mkdtemp()])
++        self.assertEqual(rc, 0)
++        self.assertIn(GL.PINNED["model_sha256"], buf.getvalue())
++
++
++class SmokeCheckScript(LiveHarness):
++    """The NSCC smoke checker, exercised on scripted live and reference runs."""
++    def _check(self, live_dir, ref_dir=None):
++        sys.path.insert(0, str(REPO / "work/live_gbt_controller"))
++        import smoke_check
++        cfg = {"termination": GL.GbtStopping(trajectory_root=live_dir).config(), "hard_cap": CAP}
++        (live_dir / "config.json").write_text(json.dumps(cfg))
++        return smoke_check.check(live_dir, ref_dir)
++
++    def test_smoke_check_passes_on_a_clean_live_run(self):
++        live_dir, _, _ = self.run_script(SCRIPTS["late_pass"](), self.gbt)
++        ref_dir, _, _ = self.run_script(SCRIPTS["late_pass"](), self.full_budget)
++        rep = self._check(live_dir, ref_dir)
++        self.assertTrue(rep["passed"], rep["issues"])
++        self.assertIsNone(rep["problems"]["P"]["reference"]["first_candidate_divergence"])
++
++    def test_smoke_check_flags_a_tampered_decision(self):
++        live_dir, _, _ = self.run_script(SCRIPTS["never_solved"](), self.gbt)
++        log = live_dir / "P" / GL.DECISION_LOG
++        rows = [json.loads(l) for l in log.read_text().splitlines()]
++        rows[0]["probability"] += 1e-6
++        log.write_text("".join(json.dumps(r) + "\n" for r in rows))
++        self.assertFalse(self._check(live_dir)["passed"])
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/work/live_gbt_controller/SMOKE_PLAN.md b/work/live_gbt_controller/SMOKE_PLAN.md
+new file mode 100644
+index 0000000..25b511b
+--- /dev/null
++++ b/work/live_gbt_controller/SMOKE_PLAN.md
+@@ -0,0 +1,74 @@
++# NSCC smoke test for the live GBT stopping controller (plan; NOT submitted)
++
++**Purpose:** check that the opt-in controller behaves inside the real harness on NSCC exactly as
++the reviewed replay says it should. It is a **harness check, not a performance result.** The 4 tasks
++come from subset30 and have prior VerilogEval exposure, and the candidate (history GBT, cutoff 0.2) was
++chosen on these same development histories. Nothing in the results may change the cutoff or the model.
++
++## Before submitting (all on the login node or the Mac; no job)
++
++1. **Prepare a fresh checkout.** Codex reviews the patch and applies it to a fresh checkout from the
++   deployment commit, then copies in the pinned non-git files, checking each against `INVENTORY.sha256`:
++   - `work/benchmark_bridge/replay.py`
++   - `work/benchmark_bridge_text/text_adapter.py`
++   - `work/text_input_comparison/{run.py,frozen_text_inputs.py}`
++   - `results/gbt/late-recovery-refit-mac-2026-11-02-r1/history.joblib`
++   - `work/retention_target_95_2026_11_02/candidate.json`
++2. **Check the runtime packages: a likely blocker.** The `vlsi` conda environment must provide
++   scikit-learn 1.9.1, numpy 2.5.4, scipy 1.18.1 and joblib 1.6.0 (the versions the model was saved
++   with). Check with:
++
++   ```bash
++   python3 -c "import sklearn,numpy,scipy,joblib;print(sklearn.__version__,numpy.__version__,scipy.__version__,joblib.__version__)"
++   ```
++
++   The NSCC environment was not checked from here. Installing or changing packages is the user's
++   decision and was not done. If the versions differ, the job's preflight exits before starting the model
++   server.
++3. **Dry run** on the login node (no model call):
++
++   ```bash
++   python3 verilog_eval_demo/run_ace_loop.py --problems-from work/live_gbt_controller/smoke_tasks.json --termination gbt --dry-run
++   ```
++
++   The printed config must show model sha256 `be926cba…` and cutoff 0.2.
++4. **Tests:** `python3 -m unittest verilog_eval_demo/tests/test_gbt_live.py` (22 tests) passes, and
++   so does the full suite, with no new failures versus the base commit.
++
++## The job (`nscc/run_ace_gbt_smoke.pbs`)
++
++- **Two arms, in sequence, on the same 4 declared tasks** (`smoke_tasks.json`). Same model, seed 0,
++  temperature 0, hard cap 20, ladder setting, seed scheme v2.
++  - A: full-budget reference (`--termination fixed --termination-n 20`).
++  - B: live GBT (`--termination gbt`).
++- **Expected size.** Arm A is about 0.2M tokens: from the recorded long runs, roughly 2k + 25–30k + 60k +
++  80k. Arm B should be smaller. That is well under the 1.5 h walltime at the observed ~1 s per
++  reflection.
++- **Afterwards:** the job runs `smoke_check.py`, which is offline and makes no model call, plus a
++  replay report of arm A.
++
++## Pass criteria (decided now)
++
++| Check | Must hold |
++|---|---|
++| Controller preflight | Package versions, model hash, contract, feature order and adapter code all verified before the model server starts. |
++| Decisions logged | One decision row per failed candidate the gbt arm continued from or stopped at. No row for a passing candidate. **Zero error rows.** |
++| Live/offline agreement | The replay adapter, run on the gbt arm's own trajectory, reproduces every logged input and probability **exactly**. |
++| Stop rule | A gbt stop occurs exactly at the first score below 0.2, and no run continues past one. Pass and cap stops come first. |
++| Default path untouched | Arm A's config and records match the established fixed-20 format. |
++| Runtime | Controller runtime is recorded for every decision and reported separately from LLM time. |
++
++**Reported, not pass/fail:**
++- where arm B's candidates first differ from arm A's. Identical prefixes are expected, but inference
++  variation is possible (D-38), and a changed stop can alter later cache state;
++- the replayed GBT cut of arm A next to arm B's actual stop;
++- tokens per arm;
++- whether Prob079 was stopped before a late success. **No cutoff is changed whatever happens.**
++
++## What this cannot show
++
++It cannot show token savings, retention or generalisation. The four tasks are exposed development
++tasks, and with one seed each it is only a plumbing check. The prospective comparison is a separate,
++pre-declared experiment: matched seeds 0, 1 and 2; full budget, saturation(5), saturation(8) and the
++GBT, all frozen in a manifest beforehand. Ideally it runs on an audited benchmark without prior
++exposure.
+diff --git a/work/live_gbt_controller/smoke_check.py b/work/live_gbt_controller/smoke_check.py
+new file mode 100644
+index 0000000..5cad3ec
+--- /dev/null
++++ b/work/live_gbt_controller/smoke_check.py
+@@ -0,0 +1,97 @@
++"""Offline check of a LIVE --termination gbt run (no model or checker calls).
++
++    python3 work/live_gbt_controller/smoke_check.py LIVE_RUN_DIR [--reference REF_RUN_DIR] [--out report.json]
++
++For every problem of the live run it requires:
++  1. config.json pins the gbt controller (model sha256, cutoff 0.2, hard cap 20, default checker);
++  2. one 'decision' row per failed evaluated candidate the run continued from or stopped at,
++     no row for a passing candidate, and no 'error' rows;
++  3. the logged inputs and probability are reproduced EXACTLY by the reviewed replay adapter
++     from the live trajectory prefix (live/offline agreement on the same trajectory);
++  4. the run ended for an allowed reason, and a gbt stop happened exactly at the first score < cutoff.
++With --reference (a fixed-20 full-budget run, same seed and tasks) it also reports, without
++failing, where the live candidates first differ from the reference (LLM/inference variation, D-38),
++and the replayed cut of the reference at the same cutoff.
++"""
++from pathlib import Path
++import argparse, json, statistics, sys
++R = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(R / "verilog_eval_demo"))
++from ace import gbt_live as GL          # noqa: E402
++import stopping_eval as SE              # noqa: E402
++
++ALLOWED = ("verifier_pass", "gbt_score_below_cutoff", "hard_safety_cap", "top_action_exhausted")
++
++
++def check(live: Path, ref: Path = None) -> dict:
++    cfg = json.loads((live / "config.json").read_text())
++    term = cfg.get("termination") or {}
++    problems = {}
++    ok = (term.get("policy") == "gbt" and term.get("model_sha256") == GL.PINNED["model_sha256"]
++          and term.get("cutoff") == GL.PINNED["cutoff"] and cfg.get("hard_cap") == GL.PINNED["hard_cap"]
++          and not cfg.get("success_gate"))
++    issues = [] if ok else ["config.json does not pin the gbt controller as expected"]
++    A = GL._load_adapter(R)
++    pred = A.TextPredictor("history", (R / GL.PINNED["model"]).parent)
++    runtimes = []
++    for traj in sorted(live.glob("*/trajectory.jsonl")):
++        pid = traj.parent.name; p_issues = []
++        recs = A.B.TR.iterations(traj); term_rec = A.B.TR.terminal(traj) or {}
++        reason = str(term_rec.get("termination_reason"))
++        log = traj.parent / GL.DECISION_LOG
++        rows = [json.loads(l) for l in log.read_text().splitlines()] if log.exists() else []
++        dec = {r["iteration"]: r for r in rows if r["kind"] == "decision"}
++        if any(r["kind"] == "error" for r in rows):
++            p_issues.append("controller error rows present")
++        codes = []; first_stop = None
++        for i, r in enumerate(recs):
++            codes.append(A.B.code_for(traj, r))
++            it = r["iteration"]
++            if r.get("pass"):
++                if it in dec: p_issues.append(f"passing candidate {it} was scored")
++                continue
++            last_capped = it == recs[-1]["iteration"] and reason.startswith(("hard_safety_cap", "top_action_exhausted"))
++            if it not in dec:
++                if not last_capped: p_issues.append(f"no decision logged for failed candidate {it}")
++                continue
++            f = A.features(recs[:i + 1], GL.PINNED["hard_cap"], codes)
++            pr = pred.predict(f)
++            if f != dec[it]["features"] or pr != dec[it]["probability"]:
++                p_issues.append(f"candidate {it}: live inputs/score differ from offline recomputation")
++            if pr < GL.PINNED["cutoff"] and first_stop is None:
++                first_stop = it
++            runtimes.append(dec[it]["runtime_s"]["total"])
++        if not reason.startswith(ALLOWED): p_issues.append(f"unexpected termination {reason}")
++        if reason.startswith("gbt_score_below_cutoff") and first_stop != recs[-1]["iteration"]:
++            p_issues.append("gbt stop is not at the first score below the cutoff")
++        if first_stop is not None and first_stop != recs[-1]["iteration"]:
++            p_issues.append("a score fell below the cutoff but the run continued")
++        item = {"candidates": len(recs), "termination": reason,
++                "tokens": SE.load_problem(traj).total_tokens, "decisions": len(dec),
++                "reconsults": sum(r["kind"] == "reconsult_same_state" for r in rows), "issues": p_issues}
++        if ref is not None and (ref / pid / "trajectory.jsonl").exists():
++            rr = A.B.TR.iterations(ref / pid / "trajectory.jsonl")
++            diverge = next((a["iteration"] for a, b in zip(recs, rr)
++                            if a.get("candidate_hash_norm") != b.get("candidate_hash_norm")), None)
++            item["reference"] = {"candidates": len(rr), "first_candidate_divergence": diverge,
++                                 "termination": str((A.B.TR.terminal(ref / pid / "trajectory.jsonl") or {}).get("termination_reason")),
++                                 "tokens": SE.load_problem(ref / pid / "trajectory.jsonl").total_tokens}
++        problems[pid] = item; issues += [f"{pid}: {x}" for x in p_issues]
++    return {"live_run": str(live), "reference_run": str(ref) if ref else None, "passed": not issues,
++            "issues": issues, "problems": problems,
++            "controller_runtime_s": ({"median": statistics.median(runtimes), "max": max(runtimes), "n": len(runtimes)}
++                                     if runtimes else None),
++            "scope": "harness/controller check on development tasks with prior VerilogEval exposure; not performance evidence"}
++
++
++def main():
++    ap = argparse.ArgumentParser(); ap.add_argument("live", type=Path); ap.add_argument("--reference", type=Path)
++    ap.add_argument("--out", type=Path); a = ap.parse_args()
++    rep = check(a.live, a.reference)
++    text = json.dumps(rep, indent=2)
++    if a.out: a.out.write_text(text + "\n")
++    print(text); return 0 if rep["passed"] else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/work/live_gbt_controller/smoke_tasks.json b/work/live_gbt_controller/smoke_tasks.json
+new file mode 100644
+index 0000000..2fe394d
+--- /dev/null
++++ b/work/live_gbt_controller/smoke_tasks.json
+@@ -0,0 +1,15 @@
++{
++  "purpose": "Declared BEFORE the smoke run: harness/controller check only. Development tasks from subset30 with prior VerilogEval exposure; not an evaluation set and never used to change the cutoff.",
++  "why_these": {
++    "Prob005_notgate": "usually passes at attempt 1: pass priority with no controller call",
++    "Prob131_mt2015_q4": "compile failures then success in the recorded histories: compile-error states",
++    "Prob079_fsm3onehot": "known late success (attempts 18-19 recorded); replay predicts a gbt stop before it",
++    "Prob147_circuit10": "never solved in the recorded histories: an ordinary gbt stop"
++  },
++  "problems": [
++    {"problem_id": "Prob005_notgate"},
++    {"problem_id": "Prob131_mt2015_q4"},
++    {"problem_id": "Prob079_fsm3onehot"},
++    {"problem_id": "Prob147_circuit10"}
++  ]
++}

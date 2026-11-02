@@ -1,0 +1,56 @@
+{
+  "schema": "reduced_numeric_inputs/v1",
+  "arms": {
+    "repair_history": [
+      "candidate_index",
+      "remaining_budget",
+      "current_rung",
+      "highest_rung_so_far",
+      "distinct_actions_so_far",
+      "no_improvement_streak",
+      "compile_failures_so_far",
+      "last_compiled",
+      "duplicate_generations_so_far",
+      "truncated_generations_so_far",
+      "cumulative_tokens",
+      "last_step_tokens",
+      "last_edit_fraction",
+      "min_novelty",
+      "candidate_lines"
+    ],
+    "repair_history_tests": [
+      "candidate_index",
+      "remaining_budget",
+      "current_rung",
+      "highest_rung_so_far",
+      "distinct_actions_so_far",
+      "no_improvement_streak",
+      "compile_failures_so_far",
+      "last_compiled",
+      "duplicate_generations_so_far",
+      "truncated_generations_so_far",
+      "cumulative_tokens",
+      "last_step_tokens",
+      "last_edit_fraction",
+      "min_novelty",
+      "candidate_lines",
+      "sim_mismatch_fraction",
+      "best_mismatch_fraction_so_far",
+      "mismatch_fraction_change"
+    ]
+  },
+  "parameters": {
+    "n_estimators": 100,
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "min_samples_leaf": 10,
+    "random_state": 0
+  },
+  "target": "Icarus pass AND Yosys equivalent later within the recorded remaining repair budget",
+  "limitations": [
+    "Candidate inputs only: benchmark extraction parity has not been established.",
+    "Training labels still mean formal-gated continuation success within the recorded policy and budget; default VerilogEval uses testbench success.",
+    "No formal or language-rejection inputs. Training histories can still be affected by those checks.",
+    "Models provide scores; no calibration guarantee, stop threshold or live stopping policy."
+  ]
+}

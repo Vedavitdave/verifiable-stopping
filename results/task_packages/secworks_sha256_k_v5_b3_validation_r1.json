@@ -1,0 +1,138 @@
+{
+  "checks": {
+    "candidates": [
+      {
+        "exhaustive_distinguishing_share": null,
+        "exhaustive_seconds": null,
+        "expect": "correct",
+        "formal": "UNKNOWN/TIMEOUT",
+        "formal_class": "unknown",
+        "formal_reason": "tool_error",
+        "formal_seconds": 0.007,
+        "id": "P1",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "semantic_rewrite",
+        "language_violations": [],
+        "ok": false,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": null,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": null,
+        "sampled_seconds": 0.01
+      },
+      {
+        "exhaustive_distinguishing_share": null,
+        "exhaustive_seconds": null,
+        "expect": "wrong",
+        "formal": "UNKNOWN/TIMEOUT",
+        "formal_class": "unknown",
+        "formal_reason": "tool_error",
+        "formal_seconds": 0.008,
+        "id": "W1",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "one_bit_flipped",
+        "language_violations": [],
+        "ok": false,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": null,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": null,
+        "sampled_seconds": 0.009
+      },
+      {
+        "exhaustive_distinguishing_share": null,
+        "exhaustive_seconds": null,
+        "expect": "wrong",
+        "formal": "UNKNOWN/TIMEOUT",
+        "formal_class": "unknown",
+        "formal_reason": "tool_error",
+        "formal_seconds": 0.008,
+        "id": "W2",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "two_entries_swapped",
+        "language_violations": [],
+        "ok": false,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": null,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": null,
+        "sampled_seconds": 0.009
+      },
+      {
+        "exhaustive_distinguishing_share": null,
+        "exhaustive_seconds": null,
+        "expect": "wrong",
+        "formal": "UNKNOWN/TIMEOUT",
+        "formal_class": "unknown",
+        "formal_reason": "tool_error",
+        "formal_seconds": 0.008,
+        "id": "W3",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "index_off_by_one",
+        "language_violations": [],
+        "ok": false,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": null,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": null,
+        "sampled_seconds": 0.01
+      }
+    ],
+    "gate_preflight": {
+      "error": "preflight failed: reference vs itself is UNKNOWN/TIMEOUT (tool_error); task refused for the gated pilot",
+      "ok": false
+    },
+    "integrity": {
+      "hashes_match": true,
+      "rebuild_identical": true
+    },
+    "reference_self": {
+      "compile_ok": false,
+      "compile_output": "external_sources/task_packages/v5_collection_b3/secworks_sha256_k_ref.sv:138: error: port ``K_val'' is not a port of core.\n/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/task_validation/secworks_sha256_k_20261023T141244/self/reference_as_candidate.v:138: error: port ``K_val'' is not a port of core.\n2 error(s) during elaboration.",
+      "icarus_passed": false,
+      "mismatches": null,
+      "ok": false,
+      "samples": null,
+      "x_ref_samples": null
+    },
+    "scripted_gated_run": {
+      "error": "GateError: preflight failed: the reference does not pass its own testbench",
+      "ok": false
+    }
+  },
+  "package": {
+    "files": {
+      "secworks_sha256_k_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+      "secworks_sha256_k_prompt.txt": "84d483bfcbadd2e9e5a9311e793adad2890e3eeec40e471f3905a50ad0434f33",
+      "secworks_sha256_k_ref.sv": "db1776f8242b2b5c23ffd8cae95878333f5e33829f6cc6b6c826ddf91f66ac63",
+      "secworks_sha256_k_test.sv": "d64657b452f2849a644c5b9ccf0f0aee15f45b52c3615b7027fd1190010a6f54"
+    },
+    "test": {
+      "directed_vectors": 0,
+      "input_bits": 6,
+      "mode": "every_input",
+      "random_vectors": 0,
+      "seed": 5104225,
+      "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+      "share_of_input_space": 1.0,
+      "vector_rule": "vector_rule/v1",
+      "vectors": 64,
+      "vectors_sha256": "0ac983a46dce55575ad7b3676535336fcc1e8a7a74b845c52ce351900737bd68"
+    }
+  },
+  "summary": {
+    "all_checks_passed": false,
+    "candidates_ok": "0/4",
+    "gate_preflight": false,
+    "integrity": true,
+    "reference_self": false,
+    "sampled_test_missed": [],
+    "scripted_gated_run": false,
+    "stage_errors": [
+      "gate_preflight",
+      "scripted_gated_run"
+    ]
+  },
+  "task_id": "secworks_sha256_k",
+  "work_dir": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/task_validation/secworks_sha256_k_20261023T141244"
+}

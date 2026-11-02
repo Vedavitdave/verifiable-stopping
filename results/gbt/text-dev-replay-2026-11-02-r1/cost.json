@@ -1,0 +1,38 @@
+{
+  "local_cpu_per_failed_decision": {
+    "text_extraction": {
+      "n": 2913,
+      "median_ms": 1.046768999970027,
+      "p95_ms": 3.0122889999688596,
+      "max_ms": 5.7821130000093035
+    },
+    "history_inputs": {
+      "n": 2913,
+      "median_ms": 4.610630999991372,
+      "p95_ms": 36.12643700000717,
+      "max_ms": 117.56753499997785
+    },
+    "predict_history": {
+      "n": 2913,
+      "median_ms": 1.3417740000249978,
+      "p95_ms": 2.0983880000358113,
+      "max_ms": 9.299806000001354
+    },
+    "predict_history_text": {
+      "n": 2913,
+      "median_ms": 1.1782149999817193,
+      "p95_ms": 1.9719880000366174,
+      "max_ms": 6.90134600000647
+    }
+  },
+  "scope": "Container CPU (Linux aarch64, Python 3.13, same package versions as the Mac GBT environment), warm process; records and candidate code already in memory; recomputes from the whole prefix each decision (not incremental). history_inputs includes code-similarity (difflib) work; text_extraction is the frozen extractor plus the eight-input mapping; predict_* builds one row and runs predict_proba. Excludes process start-up, imports, disk reads, hashing, and all LLM calls. 3 passes over all failed states.",
+  "model_load_s_both": 0.018358406999993804,
+  "trajectory_json_read_s_all_runs": 0.16127976000001354,
+  "historical_llm_context": {
+    "failed_states": 971,
+    "median_reflection_wall_latency_s": 1.0764,
+    "median_reflection_tokens": 1024,
+    "median_generation_tokens_per_candidate": 1612,
+    "note": "Historical NSCC values recorded in the trajectories; different machine and time from the local CPU timings. No conversion of CPU time into tokens."
+  }
+}

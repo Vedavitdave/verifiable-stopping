@@ -1,0 +1,36 @@
+{
+  "purpose": "Development integration smoke test only; no benchmark efficacy claim or selected threshold",
+  "run_dir": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/longrun/longrun_20261004T195108_seed0_reset2/rep_3/run",
+  "models": {
+    "repair_history": {
+      "path": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/gbt/transfer-inputs-b1-b5-2026-10-28-r1/repair_history.joblib",
+      "sha256": "5615cc403226d0bef4fb8210ba0191ded665bea5c250f7077337cf536fd60ed2"
+    },
+    "repair_history_tests": {
+      "path": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/gbt/transfer-inputs-b1-b5-2026-10-28-r1/repair_history_tests.joblib",
+      "sha256": "01d912a1f8022fd80a07bcf314daff640a66c340569ada5fc9ad65a576de5e5c"
+    }
+  },
+  "problems_replayed": 30,
+  "skipped": [],
+  "failed_states_scored": 243,
+  "features_missing_by_state": {
+    "last_edit_fraction": 21,
+    "min_novelty": 21,
+    "sim_mismatch_fraction": 69,
+    "best_mismatch_fraction_so_far": 31,
+    "mismatch_fraction_change": 85
+  },
+  "original_files_unchanged": true,
+  "reference_passthrough_threshold_zero_checked": true,
+  "scope": "subset30 allowlist; no reserved benchmark tasks read",
+  "limitations": [
+    "Full-budget development history; still not a reserved benchmark result.",
+    "Sequential tasks may occur in development set; training is combinational only. This is interface coverage, not validated sequential transfer.",
+    "Missing truncation telemetry is represented as missing, not zero.",
+    "Prediction target remains formal-gated training success; benchmark success is simulation-defined.",
+    "Replay only stops earlier within recorded histories. No recovery beyond reference endings is observed.",
+    "Reference ends at its recorded pass, cap or action exhaustion; outcomes beyond that are unknown.",
+    "Smoke thresholds 0, 0.1 and 1 were fixed to exercise plumbing; no operational threshold chosen."
+  ]
+}

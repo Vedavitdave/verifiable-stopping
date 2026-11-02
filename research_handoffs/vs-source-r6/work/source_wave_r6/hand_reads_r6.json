@@ -1,0 +1,565 @@
+{
+ "schema": "hand_reads/v1",
+ "author": "Claude (AI), 2026-10-28; not human-reviewed",
+ "rows_by_disposition": {
+  "qualified": 10,
+  "rejected": 52,
+  "overflow": 13,
+  "backlog": 4
+ },
+ "rows": [
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "vfalu/rtl/ct_fadd_close_s0_h.v",
+   "disposition": "qualified",
+   "reason": "c910_fadd_close_s0: FP16 close-path subtract + leading-one anticipation, 22 inputs"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "idu/rtl/ct_idu_id_decd_special.v",
+   "disposition": "qualified",
+   "reason": "c910_decd_special: fence / split decoder with CSR conditions, 38 inputs"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "vfalu/rtl/ct_fadd_close_s1_h.v",
+   "disposition": "rejected",
+   "reason": "H3: casez default assigns X to both outputs; reachable"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "vfalu/rtl/ct_fadd_onehot_sel_h.v",
+   "disposition": "rejected",
+   "reason": "H3: X output for non-one-hot select, reachable"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "idu/rtl/ct_idu_rf_pipe2_decd.v",
+   "disposition": "rejected",
+   "reason": "H3: default X when no immediate selector is set (reachable)"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "vfmau/rtl/ct_vfmau_lza_simd_half.v",
+   "disposition": "overflow",
+   "reason": "same function class as c910_fadd_close_s0 (leading-zero anticipation); one per class"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "common/rtl/compressor_42.v",
+   "disposition": "overflow",
+   "reason": "H1 borderline: bitwise 4:2 carry-save compressor; family thead has a free slot"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "common/rtl/compressor_32.v",
+   "disposition": "rejected",
+   "reason": "H1: per-bit full adder"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "rtu/rtl/ct_rtu_compare_iid.v",
+   "disposition": "overflow",
+   "reason": "duplicate class: magnitude comparator (cvw_comparator16) with a wrap bit"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "common/rtl/booth_code.v, booth_code_v1.v",
+   "disposition": "rejected",
+   "reason": "duplicate: radix-4 Booth selector (c906_booth_code33), same vendor"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "plic/rtl/plic_granu2_arb.v",
+   "disposition": "rejected",
+   "reason": "duplicate: PLIC arbitration (c906_plic_arb4), same vendor"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "rtu/rtl/ct_rtu_encode_{8,32,64}.v",
+   "disposition": "rejected",
+   "reason": "duplicate: one-hot to index (nyuzi_oh_to_idx)"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "rtu/rtl/ct_rtu_expand_{8,32,64,96}.v",
+   "disposition": "rejected",
+   "reason": "duplicate: index to one-hot (ot_onehot_enc)"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "vfdsu/rtl/ct_vfdsu_ff1.v, vfmau/rtl/ct_vfmau_ff1_10bit.v",
+   "disposition": "rejected",
+   "reason": "duplicate: find-first-one"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "vfalu/rtl/ct_fcnvt_{dtoh,dtos,htos,stod,stoh}_sh.v",
+   "disposition": "rejected",
+   "reason": "duplicate class: FP conversion alignment shifter (c906_fcnvt_xtoh_sh)"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "vfmau/rtl/ct_vfmau_lza_32.v, lza_42.v, mmu/rtl/ct_mmu_sysmap_hit.v, had/rtl/ct_had_io.v, ciu/rtl/ct_piu_other_io_dummy.v",
+   "disposition": "rejected",
+   "reason": "H1 trivial / constants"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/openc910",
+   "files": "clk/rtl/gated_clk_cell.v, common/rtl/BUFGCE.v",
+   "disposition": "rejected",
+   "reason": "clock cells"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/opene902",
+   "files": "iu/rtl/cr_iu_special.v, ifu/rtl/cr_ifu_ifdp.v, iu/rtl/cr_iu_hs_split.v, had/rtl/cr_had_trace.v",
+   "disposition": "rejected",
+   "reason": "H1: control glue / constants"
+  },
+  {
+   "source": "S4",
+   "repository": "T-head-Semi/opene902",
+   "files": "clic/rtl/cr_clic_ff1_onehot.v",
+   "disposition": "rejected",
+   "reason": "duplicate: find-first-one"
+  },
+  {
+   "source": "S4b",
+   "repository": "chipsalliance/adams-bridge",
+   "files": "src/barrett_reduction/rtl/barrett_reduction.sv",
+   "disposition": "qualified",
+   "reason": "abr_barrett: exact div/mod by 3329 (checked over all 2^24 inputs)"
+  },
+  {
+   "source": "S4b",
+   "repository": "chipsalliance/adams-bridge",
+   "files": "src/decompress/rtl/decompress.sv",
+   "disposition": "qualified",
+   "reason": "abr_decompress (2 packages)"
+  },
+  {
+   "source": "S4b",
+   "repository": "chipsalliance/adams-bridge",
+   "files": "src/decompose/rtl/decompose_r1_lut.sv",
+   "disposition": "qualified",
+   "reason": "abr_decompose_r1 (1 package)"
+  },
+  {
+   "source": "S4b",
+   "repository": "chipsalliance/adams-bridge",
+   "files": "src/norm_check/rtl/norm_check.sv",
+   "disposition": "qualified",
+   "reason": "abr_norm_check (2 packages)"
+  },
+  {
+   "source": "S4b",
+   "repository": "chipsalliance/adams-bridge",
+   "files": "src/compress/rtl/compress.sv",
+   "disposition": "overflow",
+   "reason": "project at cap; also contains barrett_reduction as a submodule and relies on the width of a size cast (2*12)'(op_i << d) whose tool interpretation should be probed first"
+  },
+  {
+   "source": "S4b",
+   "repository": "chipsalliance/adams-bridge",
+   "files": "src/power2round/rtl/power2round_core.sv",
+   "disposition": "overflow",
+   "reason": "project at cap; nearly trivial (r0 = low 13 bits, r1 = rounded shift)"
+  },
+  {
+   "source": "S4b",
+   "repository": "chipsalliance/adams-bridge",
+   "files": "src/exp_mask/rtl/exp_mask.sv",
+   "disposition": "overflow",
+   "reason": "project at cap; small modular subtraction"
+  },
+  {
+   "source": "S4b",
+   "repository": "chipsalliance/adams-bridge",
+   "files": "src/ntt_top/rtl/ntt_div2.sv, src/rej_bounded/rtl/rej_bounded2.sv",
+   "disposition": "overflow",
+   "reason": "project at cap; small"
+  },
+  {
+   "source": "S4b",
+   "repository": "chipsalliance/adams-bridge",
+   "files": "src/makehint/rtl/hintgen.sv",
+   "disposition": "overflow",
+   "reason": "project at cap; unused clk/reset_n/zeroize ports"
+  },
+  {
+   "source": "S4b",
+   "repository": "chipsalliance/adams-bridge",
+   "files": "src/rej_sampler/rtl/rej_sampler.sv, src/sample_in_ball/rtl/sample_in_ball.sv, src/power2round/rtl/power2round_skencode.sv",
+   "disposition": "rejected",
+   "reason": "H1: one comparison / one subtraction"
+  },
+  {
+   "source": "S4b",
+   "repository": "chipsalliance/adams-bridge",
+   "files": "src/sk_decode/rtl/skdecode_s1s2_unpack.sv",
+   "disposition": "rejected",
+   "reason": "H6: small constant table"
+  },
+  {
+   "source": "S4b",
+   "repository": "chipsalliance/adams-bridge",
+   "files": "src/cbd_sampler/rtl/cbd_sampler.sv",
+   "disposition": "rejected",
+   "reason": "H1: 4-input popcount difference"
+  },
+  {
+   "source": "S4b",
+   "repository": "chipsalliance/adams-bridge",
+   "files": "src/libs/rtl/abr_adder.sv, src/ntt_top/rtl/ntt_mult_dsp.sv",
+   "disposition": "rejected",
+   "reason": "H1: plain adder / plain multiplier"
+  },
+  {
+   "source": "S4b",
+   "repository": "ultraembedded/cores",
+   "files": "usb_device/src_v/usbf_crc16.v",
+   "disposition": "rejected",
+   "reason": "duplicate: USB CRC-16 (usbh_crc16, same author)"
+  },
+  {
+   "source": "S4",
+   "repository": "openhwgroup/cva5",
+   "files": "core/execution_units/fp_unit/fp_special_case_detection.sv",
+   "disposition": "qualified",
+   "reason": "cva5_fp_special: double-precision classification (low difficulty)"
+  },
+  {
+   "source": "S4",
+   "repository": "openhwgroup/cva5",
+   "files": "core/execution_units/fp_unit/fp_sticky_tracking.sv",
+   "disposition": "backlog",
+   "reason": "sticky-bit of a right shift; reference uses '{default:..} on an unpacked array, size casts and $clog2: needs a Yosys probe before packaging"
+  },
+  {
+   "source": "S4",
+   "repository": "openhwgroup/cva5",
+   "files": "core/execution_units/load_store_unit/amo_alu.sv",
+   "disposition": "rejected",
+   "reason": "H3: default 'x for unused AMO codes; package riscv_types"
+  },
+  {
+   "source": "S4",
+   "repository": "openhwgroup/cva5",
+   "files": "core/mmu/perms_check.sv",
+   "disposition": "rejected",
+   "reason": "A7: csr_types imports cva5_config, whose functions use return (not accepted by the gate's Yosys flow per the language probes)"
+  },
+  {
+   "source": "S4",
+   "repository": "openhwgroup/cva5",
+   "files": "core/common_components/{clz,one_hot_to_integer,priority_encoder}.sv",
+   "disposition": "rejected",
+   "reason": "duplicate classes (find-first-one / one-hot to index / priority encoder)"
+  },
+  {
+   "source": "S4",
+   "repository": "MiSTer-devel/ao486_MiSTer",
+   "files": "rtl/ao486/pipeline/condition.v",
+   "disposition": "rejected",
+   "reason": "duplicate class: x86 condition test (j80_jump_test)"
+  },
+  {
+   "source": "S4",
+   "repository": "MiSTer-devel/ao486_MiSTer",
+   "files": "rtl/ao486/memory/tlb_memtype.v",
+   "disposition": "rejected",
+   "reason": "H1: one range compare"
+  },
+  {
+   "source": "S4",
+   "repository": "aignacio/nox",
+   "files": "synth/prim/rtl/prim_secded_*.sv (29 files)",
+   "disposition": "rejected",
+   "reason": "vendored OpenTitan SECDED (duplicate of ot_hamming_*)"
+  },
+  {
+   "source": "S4",
+   "repository": "chipsalliance/Cores-VeeR-EH2",
+   "files": "design/lsu/eh2_lsu_amo.sv, design/dec/eh2_dec_trigger.sv",
+   "disposition": "rejected",
+   "reason": "A4: > 64 inputs (XLEN 32 operands, packet structs)"
+  },
+  {
+   "source": "S4",
+   "repository": "pulp-platform/snitch",
+   "files": "hw/ip/snitch_ssr/src/snitch_ssr_switch.sv",
+   "disposition": "rejected",
+   "reason": "shipped defaults are 0 (degenerate)"
+  },
+  {
+   "source": "S4",
+   "repository": "openrisc/or1200, openrisc/mor1kx",
+   "files": "or1200_cfgr.v, mor1kx_branch_predictor_simple.v",
+   "disposition": "rejected",
+   "reason": "constants / H1"
+  },
+  {
+   "source": "S4",
+   "repository": "syntacore/scr1, rsd-devel/rsd, riscv/riscv-crypto, taneroksuz/riscv-fpu, nvdla/hw",
+   "files": "(all files)",
+   "disposition": "rejected",
+   "reason": "no file passed A1-A5 (sequential, packages, or no per-file licence)"
+  },
+  {
+   "source": "S4c",
+   "repository": "openhwgroup/cv-hpdcache, chipsalliance/i3c-core",
+   "files": "prim_secded_* and utilities",
+   "disposition": "rejected",
+   "reason": "vendored SECDED duplicates; utilities trivial or sequential"
+  },
+  {
+   "source": "S4c",
+   "repository": "pulp-platform/ara",
+   "files": "hardware/src/sldu/p2_stride_gen.sv",
+   "disposition": "rejected",
+   "reason": "sequential through FFL macros (missed by the automatic A2 regex)"
+  },
+  {
+   "source": "S4c",
+   "repository": "pulp-platform/ara",
+   "files": "hardware/src/cva6_accel_first_pass_decoder.sv",
+   "disposition": "rejected",
+   "reason": "A7: four packages (> 3 support files)"
+  },
+  {
+   "source": "S4c",
+   "repository": "openhwgroup/cvfpu",
+   "files": "(all files)",
+   "disposition": "rejected",
+   "reason": "same commit as the already screened pulp-platform/fpnew"
+  },
+  {
+   "source": "S1",
+   "repository": "Wren6991/Hazard3 @8af99293",
+   "files": "hdl/arith/hazard3_shift_barrel.v",
+   "disposition": "qualified",
+   "reason": "hazard3_shift_barrel (2 include files); CORRECTION: the 2026-10-26 multi-file screen listed this as > 64 inputs; at the shipped configuration it has 40 (W_DATA 32, W_SHAMT 5, three controls)"
+  },
+  {
+   "source": "S1",
+   "repository": "Wren6991/Hazard3 @8af99293",
+   "files": "hdl/arith/hazard3_branchcmp.v",
+   "disposition": "rejected",
+   "reason": "A4: 96 inputs"
+  },
+  {
+   "source": "S1",
+   "repository": "SI-RISCV/e200_opensource @7fd27944",
+   "files": "rtl/e203/core/e203_exu_*, e203_ifu_litebpu.v (hand_read_width rows)",
+   "disposition": "rejected",
+   "reason": "A4: every one exceeds 64 inputs once e203_defines.v is resolved (XLEN 32 operands); confirms the 2026-10-26 multi-file screen"
+  },
+  {
+   "source": "S1",
+   "repository": "jamieiles/80x86 @a12778b4",
+   "files": "rtl/alu/*.sv",
+   "disposition": "rejected",
+   "reason": "task files included into ALU.sv, not modules; ALU.sv itself > 64 inputs"
+  },
+  {
+   "source": "S1",
+   "repository": "pulp-platform/fpnew @77811635",
+   "files": "src/fpnew_classifier.sv, src/fpnew_rounding.sv",
+   "disposition": "rejected",
+   "reason": "A7: fpnew_pkg functions use return; rounding is 9 inputs at the shipped AbsWidth=2"
+  },
+  {
+   "source": "S1",
+   "repository": "dpretet/friscv (vendored Berkeley HardFloat)",
+   "files": "compareRecFN.v, fNToRecFN.v, recFNToFN.v, recFNToIN.v, recFNToRecFN.v",
+   "disposition": "backlog",
+   "reason": "need countLeadingZeros etc. from the multi-module HardFloat_primitives.v (support_files/v1 needs one module per file); expWidth=sigWidth=3 defaults"
+  },
+  {
+   "source": "S1",
+   "repository": "chipsalliance/caliptra-rtl @aef800cc",
+   "files": "src/aes/rtl/aes_mix_single_column.sv",
+   "disposition": "rejected",
+   "reason": "A7: aes_pkg functions use return; also vendored OpenTitan code"
+  },
+  {
+   "source": "S1",
+   "repository": "chipsalliance/caliptra-rtl @aef800cc",
+   "files": "src/ecc/rtl/ecc_adder.sv",
+   "disposition": "rejected",
+   "reason": "H1: plain adder"
+  },
+  {
+   "source": "S1",
+   "repository": "openhwgroup/cva6 @81245a47",
+   "files": "core/pmp/src/pmp_entry.sv, raw_checker.sv",
+   "disposition": "rejected",
+   "reason": "A4 / packages + lzc submodule"
+  },
+  {
+   "source": "S1",
+   "repository": "openhwgroup/cv32e40s @9d9cae78",
+   "files": "rtl/cv32e40s_pc_target.sv",
+   "disposition": "rejected",
+   "reason": "A4: > 64 inputs"
+  },
+  {
+   "source": "S1",
+   "repository": "pulp-platform/common_cells @e73baaec",
+   "files": "src/cc_sub_per_hash.sv",
+   "disposition": "rejected",
+   "reason": "functions use return; output is a seeded XOR network (not describable as a function)"
+  },
+  {
+   "source": "S1",
+   "repository": "SonalPinto/kronos @13678d47",
+   "files": "rtl/core/kronos_lsu.sv",
+   "disposition": "rejected",
+   "reason": "A4: decode struct > 64 bits"
+  },
+  {
+   "source": "S1",
+   "repository": "jotego/jt51 @2ca6601e",
+   "files": "hdl/jt51_mod.v",
+   "disposition": "overflow",
+   "reason": "jotego family already 6 tasks; 7-input routing table"
+  },
+  {
+   "source": "S1",
+   "repository": "r4/r5 overflow lists",
+   "files": "hazard3_onehot_priority, jt51_exp2lin, usbh_crc5, taxi_penc, cvw x5, opentitan, openc906, jt12",
+   "disposition": "overflow",
+   "reason": "unchanged from r5: duplicate classes or projects at the cap"
+  },
+  {
+   "source": "S2",
+   "repository": "ua1zdc/uhd-owl (fork) -> EttusResearch/uhd @d1be6349",
+   "files": "fpga/usrp3/lib/vita_200/xxf_to_xxs.v",
+   "disposition": "qualified",
+   "reason": "uhd_float_to_fixed: traced to the byte-identical upstream file"
+  },
+  {
+   "source": "S2",
+   "repository": "ua1zdc/uhd-owl (fork) -> EttusResearch/uhd @d1be6349",
+   "files": "fpga/usrp3/lib/dsp/cic_dec_shifter.v",
+   "disposition": "qualified",
+   "reason": "uhd_cic_dec_shifter: traced to the byte-identical upstream file"
+  },
+  {
+   "source": "S2",
+   "repository": "ua1zdc/uhd-owl (fork)",
+   "files": "usrp3/lib/vita_200/float_to_iq.v",
+   "disposition": "overflow",
+   "reason": "same class as uhd_float_to_fixed (float to int16)"
+  },
+  {
+   "source": "S2",
+   "repository": "ua1zdc/uhd-owl (fork)",
+   "files": "usrp3/lib/vita_200/iq_to_float.v, xxs_to_xxf.v",
+   "disposition": "backlog",
+   "reason": "int16 to float; needs binary_encoder / priority_encoder submodule; inverse of a selected task (related)"
+  },
+  {
+   "source": "S2",
+   "repository": "ua1zdc/uhd-owl (fork)",
+   "files": "usrp3/lib/dsp/cic_int_shifter.v, usrp2/sdr_lib/cic_*_shifter.v",
+   "disposition": "overflow",
+   "reason": "sibling / older copies of uhd_cic_dec_shifter"
+  },
+  {
+   "source": "S2",
+   "repository": "ua1zdc/uhd-owl (fork)",
+   "files": "usrp3/lib/dsp/round.v, clip.v; usrp2/sdr_lib/clip_and_round.v",
+   "disposition": "rejected",
+   "reason": "shipped parameter defaults are 0 (degenerate); usable only with chosen widths (parameter variants)"
+  },
+  {
+   "source": "S2",
+   "repository": "ua1zdc/uhd-owl (fork)",
+   "files": "usrp1/toplevel/mrfm/shifter.v",
+   "disposition": "backlog",
+   "reason": "GPL-2.0-or-later per-file; not read further"
+  },
+  {
+   "source": "S2",
+   "repository": "ua1zdc/uhd-owl (fork)",
+   "files": "priority_enc.v, priority_encoder_one_hot.v, gray2bin.v, decoder_3_8.v, conj.v, join/split_complex.v, axi_bit_reduce.v",
+   "disposition": "rejected",
+   "reason": "duplicates or wiring"
+  },
+  {
+   "source": "S2",
+   "repository": "mister-devel/arcade-1943_mister",
+   "files": "jt_gng/modules/jt12/hdl/*.v",
+   "disposition": "rejected",
+   "reason": "vendored jotego jt12 (collected functions)"
+  },
+  {
+   "source": "S2",
+   "repository": "mister-devel/arcade-1943_mister",
+   "files": "jt_gng/modules/jt12/jt49/hdl/jt49_exp.v",
+   "disposition": "rejected",
+   "reason": "H6: lookup table; jotego family"
+  },
+  {
+   "source": "S2",
+   "repository": "alexforencich/verilog-axi, verilog-cam",
+   "files": "rtl/priority_encoder.v",
+   "disposition": "rejected",
+   "reason": "duplicate (axis_priority_encoder, same author)"
+  },
+  {
+   "source": "S2",
+   "repository": "maxboss10086/opendv_pioneer",
+   "files": "*_bb.v",
+   "disposition": "rejected",
+   "reason": "Altera black-box stubs"
+  },
+  {
+   "source": "S2",
+   "repository": "8krisv/cnn-accelerator @516c8a5c",
+   "files": "hardware/rtl/CALC_UNIT.v",
+   "disposition": "overflow",
+   "reason": "per-file GPL header; five products-minus-one of size fields (H1 borderline, student project); not selected"
+  },
+  {
+   "source": "S2",
+   "repository": "8krisv/cnn-accelerator @516c8a5c",
+   "files": "hardware/rtl/{DEMUX_*,MUX_2_1,CONV_SELECTOR,STRIDE_CLEAR}.v and nios_sys copies",
+   "disposition": "rejected",
+   "reason": "H1: muxes/demuxes; Qsys copies duplicate rtl/"
+  },
+  {
+   "source": "S2",
+   "repository": "google/skywater-pdk-libs-*, gf180 libs, sky130 copies in student repos",
+   "files": "cell models",
+   "disposition": "rejected",
+   "reason": "H1: single standard cells"
+  },
+  {
+   "source": "S2",
+   "repository": "tart-telescope/fpga-correlator",
+   "files": "src/tart_spi/verilog/mfsr/mfsr32.v",
+   "disposition": "rejected",
+   "reason": "H1/LFSR step of 10 lines"
+  }
+ ]
+}

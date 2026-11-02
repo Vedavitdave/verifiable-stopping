@@ -1,0 +1,35 @@
+{
+  "per_failed_decision_ms": {
+    "text_extraction": {
+      "n": 2913,
+      "median_ms": 1.0791550000703864,
+      "p95_ms": 3.3097349999025028,
+      "max_ms": 6.711118000112037
+    },
+    "history_inputs": {
+      "n": 2913,
+      "median_ms": 5.014845999994577,
+      "p95_ms": 39.47067300009621,
+      "max_ms": 160.19849500003147
+    },
+    "predict_new_history": {
+      "n": 2913,
+      "median_ms": 1.3851530000010825,
+      "p95_ms": 2.2158300000683084,
+      "max_ms": 5.3702489999523095
+    },
+    "predict_new_history_text": {
+      "n": 2913,
+      "median_ms": 1.22789399983958,
+      "p95_ms": 2.079953000020396,
+      "max_ms": 4.444614000021829
+    }
+  },
+  "model_load_s_all_four": 0.028767603000005693,
+  "environment": {
+    "machine": "x86_64",
+    "system": "Linux",
+    "python": "3.13.18",
+    "note": "Anthropic cloud container (Linux aarch64), package versions pinned to the Mac GBT environment; warm process; records and candidate code in memory; recomputes from the whole prefix; excludes start-up, imports, disk reads, hashing and every LLM call. 3 passes over all 971 failed decisions."
+  }
+}

@@ -1,0 +1,453 @@
+{
+ "schema": "tool_probe_results/v1",
+ "audit_id": "r7",
+ "tool_versions": {
+  "yosys": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)",
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)"
+ },
+ "checker": "formal_equivalence/v3",
+ "passed": [
+  "abr_ntt_div2",
+  "abr_rej_bounded2",
+  "c910_compressor_42",
+  "cnn_calc_unit",
+  "jt51_mod"
+ ],
+ "failed": {},
+ "rows": [
+  {
+   "id": "abr_ntt_div2",
+   "top": "ntt_div2",
+   "params": {
+    "REG_SIZE": 23
+   },
+   "flags": [
+    "H1-borderline"
+   ],
+   "assembled_sha256": "fb503fec0f0b4845f140fd30d277bed286ba9f9e3cea9aa6a8cddb7e1f983324",
+   "iverilog": {
+    "exit": 0,
+    "stderr": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_ntt_div2/reference_assembled.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'op_i[22:0]').\n"
+   },
+   "self_equivalence": {
+    "result": "EQUIVALENT",
+    "reason": null,
+    "error": "",
+    "elapsed_s": 0.051,
+    "interface": {
+     "op_i": {
+      "direction": "input",
+      "width": 23,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "res_o": {
+      "direction": "output",
+      "width": 23,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     }
+    }
+   },
+   "xz_screen": {
+    "ok": true,
+    "mode": "random-4096+corners",
+    "input_bits": 23,
+    "vectors": 4098,
+    "expected_vectors": 4098,
+    "vectors_with_x_or_z": 0
+   },
+   "ok": true,
+   "stage": "done"
+  },
+  {
+   "id": "abr_rej_bounded2",
+   "top": "rej_bounded2",
+   "params": {
+    "REJ_SAMPLE_W": 24,
+    "REJ_VALUE": 15
+   },
+   "flags": [
+    "H1-borderline",
+    "tiny"
+   ],
+   "assembled_sha256": "c262fd46b8999ca3579f777088c7deef60adaf596105bd6ebe43aaa6936c22f5",
+   "iverilog": {
+    "exit": 0,
+    "stderr": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[3:0]').\n/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[3:0]').\n/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b[2:0]').\n/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b[2:0]').\n"
+   },
+   "self_equivalence": {
+    "result": "EQUIVALENT",
+    "reason": null,
+    "error": "",
+    "elapsed_s": 0.039,
+    "interface": {
+     "data_i": {
+      "direction": "input",
+      "width": 4,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "data_o": {
+      "direction": "output",
+      "width": 3,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "valid_i": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "valid_o": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     }
+    }
+   },
+   "xz_screen": {
+    "ok": true,
+    "mode": "exhaustive",
+    "input_bits": 5,
+    "vectors": 32,
+    "expected_vectors": 32,
+    "vectors_with_x_or_z": 0
+   },
+   "ok": true,
+   "stage": "done"
+  },
+  {
+   "id": "c910_compressor_42",
+   "top": "compressor_42",
+   "params": {
+    "B_SIZE": 8
+   },
+   "flags": [
+    "H1-borderline"
+   ],
+   "assembled_sha256": "6696c6761ca156d3d5bbae5d94b33fb503fb2a5eed52a5c7488bfaa64a5ea4a5",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "self_equivalence": {
+    "result": "EQUIVALENT",
+    "reason": null,
+    "error": "",
+    "elapsed_s": 0.044,
+    "interface": {
+     "ca": {
+      "direction": "output",
+      "width": 8,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "cin": {
+      "direction": "input",
+      "width": 8,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "cout": {
+      "direction": "output",
+      "width": 8,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "p0": {
+      "direction": "input",
+      "width": 8,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "p1": {
+      "direction": "input",
+      "width": 8,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "p2": {
+      "direction": "input",
+      "width": 8,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "p3": {
+      "direction": "input",
+      "width": 8,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "s": {
+      "direction": "output",
+      "width": 8,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     }
+    }
+   },
+   "xz_screen": {
+    "ok": true,
+    "mode": "random-4096+corners",
+    "input_bits": 40,
+    "vectors": 4098,
+    "expected_vectors": 4098,
+    "vectors_with_x_or_z": 0
+   },
+   "ok": true,
+   "stage": "done"
+  },
+  {
+   "id": "cnn_calc_unit",
+   "top": "CALC_UNIT",
+   "params": {
+    "BITWIDTH_MAX_IF_SIZE": 22,
+    "BITWIDTH_MAX_W_SIZE": 9,
+    "BITWIDTH_IF_ROWS": 10,
+    "BITWIDTH_IF_COLUMS": 11,
+    "BITWIDTH_IF_CHANNELS": 2,
+    "BITWIDTH_W_ROWS": 4,
+    "BITWIDTH_W_COLUMS": 4,
+    "BITWIDTH_STRIDE": 4
+   },
+   "flags": [
+    "H1-borderline",
+    "new-family"
+   ],
+   "assembled_sha256": "b4a936b75c650292c97fcc992d77e2cc4af5adeca001b2da3c8013b4c55755db",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "self_equivalence": {
+    "result": "EQUIVALENT",
+    "reason": null,
+    "error": "",
+    "elapsed_s": 0.1,
+    "interface": {
+     "CALC_UNIT_If_Channels": {
+      "direction": "input",
+      "width": 2,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "CALC_UNIT_If_Colums": {
+      "direction": "input",
+      "width": 11,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "CALC_UNIT_If_Rows": {
+      "direction": "input",
+      "width": 10,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "CALC_UNIT_If_Size_1": {
+      "direction": "output",
+      "width": 22,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "CALC_UNIT_Of_Colums": {
+      "direction": "input",
+      "width": 11,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "CALC_UNIT_Of_Rows": {
+      "direction": "input",
+      "width": 10,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "CALC_UNIT_Of_Size_1": {
+      "direction": "output",
+      "width": 22,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "CALC_UNIT_W_Channels": {
+      "direction": "input",
+      "width": 2,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "CALC_UNIT_W_Colums": {
+      "direction": "input",
+      "width": 4,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "CALC_UNIT_W_Colums_1": {
+      "direction": "output",
+      "width": 4,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "CALC_UNIT_W_ROXCL_1": {
+      "direction": "output",
+      "width": 9,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "CALC_UNIT_W_Rows": {
+      "direction": "input",
+      "width": 4,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "CALC_UNIT_W_Size_1": {
+      "direction": "output",
+      "width": 9,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     }
+    }
+   },
+   "xz_screen": {
+    "ok": true,
+    "mode": "random-4096+corners",
+    "input_bits": 54,
+    "vectors": 4098,
+    "expected_vectors": 4098,
+    "vectors_with_x_or_z": 0
+   },
+   "ok": true,
+   "stage": "done"
+  },
+  {
+   "id": "jt51_mod",
+   "top": "jt51_mod",
+   "params": {},
+   "flags": [
+    "H1-borderline",
+    "small"
+   ],
+   "assembled_sha256": "2a42161681cf93aa9e6a8295b2c6c22a78d61c9cc7fb80bd05bcb270abbbea78",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "self_equivalence": {
+    "result": "EQUIVALENT",
+    "reason": null,
+    "error": "",
+    "elapsed_s": 0.043,
+    "interface": {
+     "alg_I": {
+      "direction": "input",
+      "width": 3,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "c1_enters": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "c2_enters": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "m1_enters": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "m2_enters": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "use_internal_x": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "use_internal_y": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "use_prev1": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "use_prev2": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "use_prevprev1": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     }
+    }
+   },
+   "xz_screen": {
+    "ok": true,
+    "mode": "exhaustive",
+    "input_bits": 7,
+    "vectors": 128,
+    "expected_vectors": 128,
+    "vectors_with_x_or_z": 0
+   },
+   "ok": true,
+   "stage": "done"
+  }
+ ],
+ "meaning": "PASS = both real tools accept and self-prove the pinned source with these parameters and the simulator shows no x/z outputs on the screened vectors. NOT task qualification."
+}

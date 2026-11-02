@@ -1,0 +1,150 @@
+{
+  "purpose": "First actual fit; all labelled B1 rows are training data. No valid generalisation or stopping-performance claim.",
+  "source": "results/ace/collection_b1/collection-b1-r1/report/adapter_dataset.json",
+  "source_sha256": "2bf7afaf8ede3f1138881f58583682f6b600e2f867c97fe9efc92f04abdeae55",
+  "python": "3.14.6",
+  "sklearn": "1.9.1",
+  "git_commit": "d7bba5a5b6b10c58347f55a2ac73e32d95d08a2e",
+  "labelled_rows": 29,
+  "excluded_censored_rows": 15,
+  "tasks_with_rows": 3,
+  "projects_with_rows": [
+    "cv32e40p",
+    "verilog-axis",
+    "verilog_fixed_point_math_library"
+  ],
+  "label_counts": {
+    "1": 10,
+    "0": 19
+  },
+  "parameters": {
+    "n_estimators": 100,
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "min_samples_leaf": 10,
+    "random_state": 0
+  },
+  "fold_feasibility": [
+    {
+      "held_out_project": "cv32e40p",
+      "training_labels": {
+        "1": 5,
+        "0": 19
+      },
+      "both_training_classes": true
+    },
+    {
+      "held_out_project": "verilog-axis",
+      "training_labels": {
+        "1": 5,
+        "0": 19
+      },
+      "both_training_classes": true
+    },
+    {
+      "held_out_project": "verilog_fixed_point_math_library",
+      "training_labels": {
+        "1": 10
+      },
+      "both_training_classes": false
+    }
+  ],
+  "validation_status": "NOT_VALIDATED: sole negative project cannot be held out with both labels in training; no random row split used.",
+  "caveats": [
+    "All negative examples come from qadd, whose prompt has a documented ambiguity; retained provisionally, not endorsed as final training data.",
+    "Rows from the same task share an outcome and are not independent.",
+    "GBT is not connected to stopping or collection."
+  ],
+  "models": {
+    "history": {
+      "file": "history.joblib",
+      "features": [
+        "candidate_index",
+        "remaining_budget",
+        "current_rung",
+        "highest_rung_so_far",
+        "distinct_actions_so_far",
+        "no_improvement_streak",
+        "compile_failures_so_far",
+        "last_compiled",
+        "duplicate_generations_so_far",
+        "truncated_generations_so_far",
+        "cumulative_tokens",
+        "last_step_tokens",
+        "last_edit_fraction",
+        "min_novelty",
+        "candidate_lines",
+        "language_reject_last",
+        "language_rejects_so_far"
+      ],
+      "trees_fitted": 100,
+      "reload_predictions_match": true
+    },
+    "history_sim": {
+      "file": "history_sim.joblib",
+      "features": [
+        "candidate_index",
+        "remaining_budget",
+        "current_rung",
+        "highest_rung_so_far",
+        "distinct_actions_so_far",
+        "no_improvement_streak",
+        "compile_failures_so_far",
+        "last_compiled",
+        "duplicate_generations_so_far",
+        "truncated_generations_so_far",
+        "cumulative_tokens",
+        "last_step_tokens",
+        "last_edit_fraction",
+        "min_novelty",
+        "candidate_lines",
+        "language_reject_last",
+        "language_rejects_so_far",
+        "sim_pass_last",
+        "sim_mismatch_fraction",
+        "best_mismatch_fraction_so_far",
+        "mismatch_fraction_change",
+        "sim_outputs_mismatching_fraction",
+        "sim_first_mismatch_index",
+        "sim_unknown"
+      ],
+      "trees_fitted": 100,
+      "reload_predictions_match": true
+    },
+    "history_sim_formal": {
+      "file": "history_sim_formal.joblib",
+      "features": [
+        "candidate_index",
+        "remaining_budget",
+        "current_rung",
+        "highest_rung_so_far",
+        "distinct_actions_so_far",
+        "no_improvement_streak",
+        "compile_failures_so_far",
+        "last_compiled",
+        "duplicate_generations_so_far",
+        "truncated_generations_so_far",
+        "cumulative_tokens",
+        "last_step_tokens",
+        "last_edit_fraction",
+        "min_novelty",
+        "candidate_lines",
+        "language_reject_last",
+        "language_rejects_so_far",
+        "sim_pass_last",
+        "sim_mismatch_fraction",
+        "best_mismatch_fraction_so_far",
+        "mismatch_fraction_change",
+        "sim_outputs_mismatching_fraction",
+        "sim_first_mismatch_index",
+        "sim_unknown",
+        "formal_reject_last",
+        "formal_rejects_so_far",
+        "formal_unknown_last",
+        "formal_cex_output_bit_fraction"
+      ],
+      "trees_fitted": 100,
+      "reload_predictions_match": true
+    }
+  }
+}

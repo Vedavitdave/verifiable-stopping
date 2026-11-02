@@ -1,0 +1,242 @@
+{
+  "checks": {
+    "candidates": [
+      {
+        "exhaustive_distinguishing_share": null,
+        "exhaustive_seconds": null,
+        "expect": "correct",
+        "formal": "EQUIVALENT",
+        "formal_class": "equivalent",
+        "formal_reason": null,
+        "formal_seconds": 0.051,
+        "id": "P1",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "semantic_rewrite",
+        "language_violations": [],
+        "ok": true,
+        "sampled_icarus_passed": true,
+        "sampled_mismatches": 0,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 832,
+        "sampled_seconds": 0.022
+      },
+      {
+        "exhaustive_distinguishing_share": null,
+        "exhaustive_seconds": null,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.081,
+        "id": "W1",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "tie_rule",
+        "language_violations": [],
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 40,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 832,
+        "sampled_seconds": 0.022
+      },
+      {
+        "exhaustive_distinguishing_share": null,
+        "exhaustive_seconds": null,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.084,
+        "id": "W2",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "final_ignores_activity",
+        "language_violations": [],
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 34,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 832,
+        "sampled_seconds": 0.023
+      },
+      {
+        "exhaustive_distinguishing_share": null,
+        "exhaustive_seconds": null,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.096,
+        "id": "W3",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "idle_zero",
+        "language_violations": [],
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 115,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 832,
+        "sampled_seconds": 0.022
+      }
+    ],
+    "gate_preflight": {
+      "class": "equivalent",
+      "ok": true,
+      "reason": null,
+      "result": "EQUIVALENT"
+    },
+    "integrity": {
+      "hashes_match": true,
+      "rebuild_identical": true
+    },
+    "reference_self": {
+      "compile_ok": true,
+      "compile_output": null,
+      "icarus_passed": true,
+      "mismatches": 0,
+      "ok": true,
+      "samples": 832,
+      "x_ref_samples": 0
+    },
+    "scripted_gated_run": {
+      "decisions": [
+        "continue_fail",
+        "formal_reject",
+        "accept"
+      ],
+      "expectations": {
+        "decisions": true,
+        "diagnostic": true,
+        "disagreement_reported": true,
+        "features_state1": true,
+        "features_state2": true,
+        "gate_contract_v2": true,
+        "labels": true,
+        "language_features": true,
+        "language_label_from_later_success": true,
+        "language_not_progress": true,
+        "language_not_simulated": true,
+        "language_notice_shown": true,
+        "language_reject_first": true,
+        "language_violation_recorded": true,
+        "notice_on_reject_only": true,
+        "reject_not_progress": true,
+        "sim_pass_per_candidate": true,
+        "terminal": true
+      },
+      "features": [
+        {
+          "best_mismatch_fraction_so_far": 0.04807692307692308,
+          "candidate_index": 2,
+          "candidate_lines": 17,
+          "compile_failures_so_far": 0,
+          "cumulative_tokens": 600,
+          "current_rung": 0,
+          "distinct_actions_so_far": 2,
+          "duplicate_generations_so_far": 0,
+          "formal_cex_output_bit_fraction": 0.07142857142857142,
+          "formal_reject_last": 0,
+          "formal_rejects_so_far": 0,
+          "formal_unknown_last": 0,
+          "highest_rung_so_far": 0,
+          "language_reject_last": 0,
+          "language_rejects_so_far": 1,
+          "last_compiled": 1,
+          "last_edit_fraction": 0.024489795918367308,
+          "last_step_tokens": 300,
+          "min_novelty": 0.024489795918367308,
+          "mismatch_fraction_change": null,
+          "no_improvement_streak": 0,
+          "remaining_budget": 18,
+          "sim_first_mismatch_index": 84,
+          "sim_mismatch_fraction": 0.04807692307692308,
+          "sim_outputs_mismatching_fraction": 0.3333333333333333,
+          "sim_pass_last": 0,
+          "sim_unknown": 0,
+          "truncated_generations_so_far": 0
+        },
+        {
+          "best_mismatch_fraction_so_far": 0.04807692307692308,
+          "candidate_index": 3,
+          "candidate_lines": 27,
+          "compile_failures_so_far": 0,
+          "cumulative_tokens": 900,
+          "current_rung": 0,
+          "distinct_actions_so_far": 2,
+          "duplicate_generations_so_far": 0,
+          "formal_cex_output_bit_fraction": 0.07142857142857142,
+          "formal_reject_last": 1,
+          "formal_rejects_so_far": 1,
+          "formal_unknown_last": 0,
+          "highest_rung_so_far": 0,
+          "language_reject_last": 0,
+          "language_rejects_so_far": 1,
+          "last_compiled": 1,
+          "last_edit_fraction": 0.30455635491606714,
+          "last_step_tokens": 300,
+          "min_novelty": 0.30455635491606714,
+          "mismatch_fraction_change": null,
+          "no_improvement_streak": 1,
+          "remaining_budget": 17,
+          "sim_first_mismatch_index": null,
+          "sim_mismatch_fraction": null,
+          "sim_outputs_mismatching_fraction": 0.0,
+          "sim_pass_last": 1,
+          "sim_unknown": 0,
+          "truncated_generations_so_far": 0
+        }
+      ],
+      "formal_reject_step": "exercised",
+      "formal_seconds": [
+        0.081,
+        0.094,
+        0.052
+      ],
+      "icarus_seconds": [
+        0.023,
+        0.0221,
+        0.0222
+      ],
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "language_reject_step": "exercised",
+      "ok": true,
+      "rare_input": "00000000000000000000000000000000000000000000000000000101",
+      "run_dir": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/task_validation/c906_plic_arb4_20261023T145813/scripted/run"
+    }
+  },
+  "package": {
+    "files": {
+      "c906_plic_arb4_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+      "c906_plic_arb4_prompt.txt": "3a4f7a29de86e8f64e5bef3272e5cb25bb840d8cc9bca188c2d074e5d7acaef0",
+      "c906_plic_arb4_ref.sv": "fd4b5229adf6b46bec07134c96aa2197785a08d8f2dd2421e5f3e070954887e7",
+      "c906_plic_arb4_test.sv": "f8ab3ff2f669ad2e6831eec9edb38690b2a1e3f1f43a4eb1dec754cb4f3a1a7c"
+    },
+    "test": {
+      "directed_vectors": 320,
+      "input_bits": 56,
+      "mode": "directed+uniform_random",
+      "random_vectors": 512,
+      "seed": 1076805188,
+      "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+      "share_of_input_space": 1.1546319456101628e-14,
+      "vector_rule": "vector_rule/v1",
+      "vectors": 832,
+      "vectors_sha256": "e4f0afcf83d160990e20b17e5d15338f5e4be5891e9d93f836d23602bb8b827b"
+    }
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "candidates_ok": "4/4",
+    "gate_preflight": true,
+    "integrity": true,
+    "reference_self": true,
+    "sampled_test_missed": [],
+    "scripted_gated_run": true,
+    "stage_errors": []
+  },
+  "task_id": "c906_plic_arb4",
+  "work_dir": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/task_validation/c906_plic_arb4_20261023T145813"
+}

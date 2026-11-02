@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-01",
+  "purpose": "Verify B6 retry data and update the three fixed exploratory GBT variants",
+  "b6_run": "collection-b6-r2",
+  "exclude": ["collection-b6-r1: preflight failure, no live histories", "all preflight scripted trajectories"],
+  "same_as_previous_fit": ["feature sets 15/18/22", "100 trees, learning rate 0.05, depth 2, min leaf 10, random state 0", "task total weight one after duplicate handling", "leave-one-related-source-group-out", "four predeclared state scopes"],
+  "grouping": "Preserve existing family/functional-overlap groups; merge openc906 with openc910 as T-Head; add cva5 and UHD. Do not split related families.",
+  "checks": ["rebuild all saved dataset rows", "candidate and identity hashes", "manifest, policy, model, gate and config agreement", "input inventories before and after", "no duplicate run/state keys", "labels and censoring retained", "reload models and independently recompute scores"],
+  "cost": "Measure each fit with wall and process clocks, including final full-data fits; warm prediction microbenchmark separately, excluding extraction and startup",
+  "not_part_of_this_step": ["new threshold selection", "benchmark access or replay", "live stopping deployment", "hyperparameter tuning", "installs", "jobs", "commits", "pushes"],
+  "limitations": ["B6 adds one positive-continuation run and four negative-continuation runs; two immediate solves add no decision rows", "20 B6 calls hit the output limit; labels describe the fixed collection policy and budget", "All source tasks and checker contracts remain external development data"]
+}

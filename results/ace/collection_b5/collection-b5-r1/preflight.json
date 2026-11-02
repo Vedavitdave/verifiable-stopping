@@ -1,0 +1,228 @@
+{
+  "batch": "collection_b5",
+  "batch_root": "/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1",
+  "checks": {
+    "code": {
+      "expected_commit": "d3e55764d1d8cf5fb178873146e3c4a8fc2f66b2",
+      "files": [
+        "nscc/run_collection_b5.pbs",
+        "verilog_eval_demo/ace/__init__.py",
+        "verilog_eval_demo/ace/_reuse.py",
+        "verilog_eval_demo/ace/actions.py",
+        "verilog_eval_demo/ace/context.py",
+        "verilog_eval_demo/ace/coordinator.py",
+        "verilog_eval_demo/ace/metrics.py",
+        "verilog_eval_demo/ace/reflector.py",
+        "verilog_eval_demo/ace/schema.py",
+        "verilog_eval_demo/ace/seeds.py",
+        "verilog_eval_demo/ace/termination.py",
+        "verilog_eval_demo/ace/trajectory.py",
+        "verilog_eval_demo/diff_sim.py",
+        "verilog_eval_demo/extract_features.py",
+        "verilog_eval_demo/formal_equivalence.py",
+        "verilog_eval_demo/formal_gate.py",
+        "verilog_eval_demo/gbt_stopping.py",
+        "verilog_eval_demo/language_contract.py",
+        "verilog_eval_demo/language_probe.py",
+        "verilog_eval_demo/package_validation.py",
+        "verilog_eval_demo/pilot_batch.py",
+        "verilog_eval_demo/pilot_diagnostics.py",
+        "verilog_eval_demo/run_ace_loop.py",
+        "verilog_eval_demo/run_escalation_loop.py",
+        "verilog_eval_demo/run_reflexion_all.py",
+        "verilog_eval_demo/run_reflexion_loop.py",
+        "verilog_eval_demo/stopping_dataset.py",
+        "verilog_eval_demo/task_packager.py",
+        "verilog_eval_demo/verilog_pipeline.py"
+      ],
+      "files_blob_sha256": "7810ec0be39073508a6003dbb7d18c348438a151b0f420e81c0e51806c462f30",
+      "files_checked": 29,
+      "head": "d3e55764d1d8cf5fb178873146e3c4a8fc2f66b2"
+    },
+    "git": {
+      "head": "d3e55764d1d8cf5fb178873146e3c4a8fc2f66b2",
+      "tracked_changes": []
+    },
+    "harness": {
+      "model": "qwen2.5-coder:7b",
+      "num_predict": 2048,
+      "ollama_url": "http://localhost:11434/api/generate"
+    },
+    "inputs": {
+      "files_checked": 42
+    },
+    "language_probe": {
+      "fixture_manifest_sha256": "eaeacb861033f267090cd1657cb93dc6cba4234eb96e626c71401233b41a4546",
+      "probe_script_sha256": "7eddb0f2decbf06e293acecf3a7415a4edeeea68a3094a1f43ddf64049e03b9d",
+      "verdicts_match": true,
+      "versions": {
+        "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+        "yosys": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]"
+      }
+    },
+    "lock": {
+      "bundle_sha256": "c0f549ed9c5bcd47310a5ea2eca1d6df730edc882631f99649595401f1d11cee",
+      "sha256": "dcfe9983108867c32d3cae80e7dec868c139a4425c57a8267eb38856975d9527"
+    },
+    "ollama": {
+      "model": "qwen2.5-coder:7b",
+      "model_details": {
+        "context_length": 32768,
+        "embedding_length": 3584,
+        "families": [
+          "qwen2"
+        ],
+        "family": "qwen2",
+        "format": "gguf",
+        "parameter_size": "7.6B",
+        "parent_model": "",
+        "quantization_level": "Q4_K_M"
+      },
+      "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "model_present": true,
+      "ollama": "0.33.1"
+    },
+    "package_validation": {
+      "c906_fcnvt_xtoh_sh": {
+        "all_checks_passed": true,
+        "candidates_ok": "4/4",
+        "gate_preflight": true,
+        "integrity": true,
+        "reference_self": true,
+        "sampled_test_missed": [],
+        "scripted_gated_run": true,
+        "stage_errors": []
+      },
+      "c906_ifu_pre_decd": {
+        "all_checks_passed": true,
+        "candidates_ok": "4/4",
+        "gate_preflight": true,
+        "integrity": true,
+        "reference_self": true,
+        "sampled_test_missed": [],
+        "scripted_gated_run": true,
+        "stage_errors": []
+      },
+      "hazard3_onehot_encode": {
+        "all_checks_passed": true,
+        "candidates_ok": "4/4",
+        "gate_preflight": true,
+        "integrity": true,
+        "reference_self": true,
+        "sampled_test_missed": [],
+        "scripted_gated_run": true,
+        "stage_errors": []
+      },
+      "j80_scancode_translator": {
+        "all_checks_passed": true,
+        "candidates_ok": "4/4",
+        "gate_preflight": true,
+        "integrity": true,
+        "reference_self": true,
+        "sampled_test_missed": [],
+        "scripted_gated_run": true,
+        "stage_errors": []
+      },
+      "jt12_eg_step": {
+        "all_checks_passed": true,
+        "candidates_ok": "4/4",
+        "gate_preflight": true,
+        "integrity": true,
+        "reference_self": true,
+        "sampled_test_missed": [],
+        "scripted_gated_run": true,
+        "stage_errors": []
+      },
+      "jt51_pm": {
+        "all_checks_passed": true,
+        "candidates_ok": "4/4",
+        "gate_preflight": true,
+        "integrity": true,
+        "reference_self": true,
+        "sampled_test_missed": [],
+        "scripted_gated_run": true,
+        "stage_errors": []
+      },
+      "pulp_divsqrt_iteration": {
+        "all_checks_passed": true,
+        "candidates_ok": "4/4",
+        "gate_preflight": true,
+        "integrity": true,
+        "reference_self": true,
+        "sampled_test_missed": [],
+        "scripted_gated_run": true,
+        "stage_errors": []
+      }
+    },
+    "rebuild": {
+      "c906_fcnvt_xtoh_sh": "identical",
+      "c906_ifu_pre_decd": "identical",
+      "hazard3_onehot_encode": "identical",
+      "j80_scancode_translator": "identical",
+      "jt12_eg_step": "identical",
+      "jt51_pm": "identical",
+      "pulp_divsqrt_iteration": "identical"
+    },
+    "reviews": {
+      "c906_fcnvt_xtoh_sh": [
+        "ai_technical_review"
+      ],
+      "c906_ifu_pre_decd": [
+        "ai_technical_review"
+      ],
+      "hazard3_onehot_encode": [
+        "ai_technical_review"
+      ],
+      "j80_scancode_translator": [
+        "ai_technical_review"
+      ],
+      "jt12_eg_step": [
+        "ai_technical_review"
+      ],
+      "jt51_pm": [
+        "ai_technical_review"
+      ],
+      "pulp_divsqrt_iteration": [
+        "ai_technical_review"
+      ]
+    },
+    "tools": {
+      "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+      "python": "3.11.15",
+      "vvp": "Icarus Verilog runtime version 13.0 (stable) (v13_0)",
+      "yosys": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]"
+    }
+  },
+  "expected_commit": "d3e55764d1d8cf5fb178873146e3c4a8fc2f66b2",
+  "expected_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "gate_contract": "formal_gate/v4",
+  "language_contract": "rtl_language/v1",
+  "package_version": "v5",
+  "passed": true,
+  "policy": {
+    "hard_cap": 20,
+    "model": "qwen2.5-coder:7b",
+    "num_predict": 2048,
+    "policy_id": "baseline-v1-ladder/give-up-off/formal-gate-v4+rtl_language-v1",
+    "reason_rung": true,
+    "reset_after_no_improvement": 2,
+    "success_gate": "formal",
+    "temperature": 0.0,
+    "termination": "fixed",
+    "termination_n": 20
+  },
+  "problems": [],
+  "schema": "pilot_batch/v1",
+  "seeds": [
+    0
+  ],
+  "tasks": [
+    "j80_scancode_translator",
+    "hazard3_onehot_encode",
+    "pulp_divsqrt_iteration",
+    "c906_ifu_pre_decd",
+    "c906_fcnvt_xtoh_sh",
+    "jt51_pm",
+    "jt12_eg_step"
+  ]
+}

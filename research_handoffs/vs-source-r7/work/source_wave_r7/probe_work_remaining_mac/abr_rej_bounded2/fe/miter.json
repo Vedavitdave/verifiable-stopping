@@ -1,0 +1,613 @@
+{
+  "creator": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)",
+  "modules": {
+    "miter": {
+      "attributes": {
+        "keep": "00000000000000000000000000000001",
+        "top": "00000000000000000000000000000001"
+      },
+      "ports": {
+        "trigger": {
+          "direction": "output",
+          "bits": [ 2 ]
+        },
+        "in_valid_i": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "in_data_i": {
+          "direction": "input",
+          "bits": [ 4, 5, 6, 7 ]
+        },
+        "gate_valid_o": {
+          "direction": "output",
+          "bits": [ 8 ]
+        },
+        "gold_valid_o": {
+          "direction": "output",
+          "bits": [ 9 ]
+        },
+        "gate_data_o": {
+          "direction": "output",
+          "bits": [ 10, 11, 12 ]
+        },
+        "gold_data_o": {
+          "direction": "output",
+          "bits": [ 13, 14, 15 ]
+        }
+      },
+      "cells": {
+        "$auto$miter.cc:233:create_miter_equiv$37": {
+          "hide_name": 1,
+          "type": "$eqx",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13, 14, 15 ],
+            "B": [ 10, 11, 12 ],
+            "Y": [ 16 ]
+          }
+        },
+        "$auto$miter.cc:233:create_miter_equiv$39": {
+          "hide_name": 1,
+          "type": "$eqx",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 9 ],
+            "B": [ 8 ],
+            "Y": [ 17 ]
+          }
+        },
+        "$auto$miter.cc:263:create_miter_equiv$41": {
+          "hide_name": 1,
+          "type": "$reduce_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 16, 17 ],
+            "Y": [ 18 ]
+          }
+        },
+        "$auto$miter.cc:273:create_miter_equiv$43": {
+          "hide_name": 1,
+          "type": "$assert",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "EN": "input"
+          },
+          "connections": {
+            "A": [ 18 ],
+            "EN": [ "1" ]
+          }
+        },
+        "$auto$miter.cc:281:create_miter_equiv$44": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 18 ],
+            "Y": [ 2 ]
+          }
+        },
+        "$flatten\\gate.$add$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46$35": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46.22-46.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1", "0", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ 19, 20, 21 ],
+            "Y": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 ]
+          }
+        },
+        "$flatten\\gate.$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:43$33": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:43.15-43.40"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "B": [ 54 ],
+            "Y": [ 8 ]
+          }
+        },
+        "$flatten\\gate.$lt$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:43$32": {
+          "hide_name": 1,
+          "type": "$lt",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:43.26-43.39"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4, 5, 6, 7 ],
+            "B": [ "1", "1", "1", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 54 ]
+          }
+        },
+        "$flatten\\gate.$sub$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:45$34": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000011"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:45.9-45.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4, 5 ],
+            "B": [ 6, 7 ],
+            "Y": [ 19, 20, 21 ]
+          }
+        },
+        "$flatten\\gate.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46$36": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46.15-46.51"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 19, 20, "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 ],
+            "S": [ 21 ],
+            "Y": [ 10, 11, 12, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83 ]
+          }
+        },
+        "$flatten\\gold.$add$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46$17": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46.22-46.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1", "0", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ 84, 85, 86 ],
+            "Y": [ 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118 ]
+          }
+        },
+        "$flatten\\gold.$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:43$15": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:43.15-43.40"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "B": [ 119 ],
+            "Y": [ 9 ]
+          }
+        },
+        "$flatten\\gold.$lt$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:43$14": {
+          "hide_name": 1,
+          "type": "$lt",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:43.26-43.39"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4, 5, 6, 7 ],
+            "B": [ "1", "1", "1", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 119 ]
+          }
+        },
+        "$flatten\\gold.$sub$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:45$16": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000011"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:45.9-45.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4, 5 ],
+            "B": [ 6, 7 ],
+            "Y": [ 84, 85, 86 ]
+          }
+        },
+        "$flatten\\gold.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46$18": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46.15-46.51"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 84, 85, "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118 ],
+            "S": [ 86 ],
+            "Y": [ 13, 14, 15, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148 ]
+          }
+        },
+        "gate": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "module": "gate",
+            "module_hdlname": "rej_bounded2",
+            "module_src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:19.1-49.10",
+            "module_top": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        },
+        "gold": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "module": "gold",
+            "module_hdlname": "rej_bounded2",
+            "module_src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:19.1-49.10",
+            "module_top": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        }
+      },
+      "netnames": {
+        "$auto$miter.cc:241:create_miter_equiv$38": {
+          "hide_name": 1,
+          "bits": [ 16 ],
+          "attributes": {
+          }
+        },
+        "$auto$miter.cc:241:create_miter_equiv$40": {
+          "hide_name": 1,
+          "bits": [ 17 ],
+          "attributes": {
+          }
+        },
+        "$auto$miter.cc:268:create_miter_equiv$42": {
+          "hide_name": 1,
+          "bits": [ 18 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.$add$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46$35_Y": {
+          "hide_name": 1,
+          "bits": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46.22-46.34"
+          }
+        },
+        "$flatten\\gate.$lt$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:43$32_Y": {
+          "hide_name": 1,
+          "bits": [ 54 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:43.26-43.39"
+          }
+        },
+        "$flatten\\gate.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46$36_Y": {
+          "hide_name": 1,
+          "bits": [ 10, 11, 12, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46.15-46.51"
+          }
+        },
+        "$flatten\\gold.$add$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46$17_Y": {
+          "hide_name": 1,
+          "bits": [ 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46.22-46.34"
+          }
+        },
+        "$flatten\\gold.$lt$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:43$14_Y": {
+          "hide_name": 1,
+          "bits": [ 119 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:43.26-43.39"
+          }
+        },
+        "$flatten\\gold.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46$18_Y": {
+          "hide_name": 1,
+          "bits": [ 13, 14, 15, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:46.15-46.51"
+          }
+        },
+        "gate.a": {
+          "hide_name": 0,
+          "bits": [ 4, 5, 6, 7 ],
+          "attributes": {
+            "hdlname": "gate a",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:36.15-36.16"
+          }
+        },
+        "gate.b": {
+          "hide_name": 0,
+          "bits": [ 19, 20, 21 ],
+          "attributes": {
+            "hdlname": "gate b",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:37.15-37.16"
+          }
+        },
+        "gate.data_i": {
+          "hide_name": 0,
+          "bits": [ 4, 5, 6, 7 ],
+          "attributes": {
+            "hdlname": "gate data_i",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:28.22-28.28"
+          }
+        },
+        "gate.data_o": {
+          "hide_name": 0,
+          "bits": [ 10, 11, 12 ],
+          "attributes": {
+            "hdlname": "gate data_o",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:32.22-32.28"
+          }
+        },
+        "gate.valid_i": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "hdlname": "gate valid_i",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:27.22-27.29"
+          }
+        },
+        "gate.valid_o": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+            "hdlname": "gate valid_o",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:31.22-31.29"
+          }
+        },
+        "gate_data_o": {
+          "hide_name": 0,
+          "bits": [ 10, 11, 12 ],
+          "attributes": {
+          }
+        },
+        "gate_valid_o": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+          }
+        },
+        "gold.a": {
+          "hide_name": 0,
+          "bits": [ 4, 5, 6, 7 ],
+          "attributes": {
+            "hdlname": "gold a",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:36.15-36.16"
+          }
+        },
+        "gold.b": {
+          "hide_name": 0,
+          "bits": [ 84, 85, 86 ],
+          "attributes": {
+            "hdlname": "gold b",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:37.15-37.16"
+          }
+        },
+        "gold.data_i": {
+          "hide_name": 0,
+          "bits": [ 4, 5, 6, 7 ],
+          "attributes": {
+            "hdlname": "gold data_i",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:28.22-28.28"
+          }
+        },
+        "gold.data_o": {
+          "hide_name": 0,
+          "bits": [ 13, 14, 15 ],
+          "attributes": {
+            "hdlname": "gold data_o",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:32.22-32.28"
+          }
+        },
+        "gold.valid_i": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "hdlname": "gold valid_i",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:27.22-27.29"
+          }
+        },
+        "gold.valid_o": {
+          "hide_name": 0,
+          "bits": [ 9 ],
+          "attributes": {
+            "hdlname": "gold valid_o",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/abr_rej_bounded2/reference_assembled.sv:31.22-31.29"
+          }
+        },
+        "gold_data_o": {
+          "hide_name": 0,
+          "bits": [ 13, 14, 15 ],
+          "attributes": {
+          }
+        },
+        "gold_valid_o": {
+          "hide_name": 0,
+          "bits": [ 9 ],
+          "attributes": {
+          }
+        },
+        "in_data_i": {
+          "hide_name": 0,
+          "bits": [ 4, 5, 6, 7 ],
+          "attributes": {
+          }
+        },
+        "in_valid_i": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+          }
+        },
+        "trigger": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+          }
+        }
+      }
+    }
+  }
+}

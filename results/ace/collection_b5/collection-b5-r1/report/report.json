@@ -1,0 +1,321 @@
+{
+  "adapter": {
+    "censor_reasons": {},
+    "censored": 0,
+    "disagreement_counts": {},
+    "duplicate_groups_with_conflicting_labels": 0,
+    "duplicate_state_groups": 0,
+    "independent": {
+      "projects": 6,
+      "runs_with_negative_states": 4,
+      "runs_with_states": 7,
+      "sources": 1,
+      "tasks_with_states": 7
+    },
+    "label_counts": {
+      "0": 76,
+      "1": 11
+    },
+    "labelled": 87,
+    "note": "pipeline validation only; no model was fitted",
+    "ok": true,
+    "phase_counts": {
+      "after_compile_failure/label=0": 55,
+      "after_compile_failure/label=1": 3,
+      "after_evaluated/label=0": 20,
+      "after_evaluated/label=1": 8,
+      "after_language_reject/label=0": 1
+    },
+    "problems": [],
+    "rows": 87,
+    "terminal_counts": {
+      "cap": 4,
+      "success": 3
+    }
+  },
+  "batch": "collection_b5",
+  "batch_root": "/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1",
+  "config_problems": [],
+  "errors": [],
+  "expected_commit": "d3e55764d1d8cf5fb178873146e3c4a8fc2f66b2",
+  "gate_contract": "formal_gate/v4",
+  "git_head": "d3e55764d1d8cf5fb178873146e3c4a8fc2f66b2",
+  "identity_problems": [],
+  "language_contract": "rtl_language/v1",
+  "missing_runs": [],
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "ollama": {
+    "model": "qwen2.5-coder:7b",
+    "model_details": {
+      "context_length": 32768,
+      "embedding_length": 3584,
+      "families": [
+        "qwen2"
+      ],
+      "family": "qwen2",
+      "format": "gguf",
+      "parameter_size": "7.6B",
+      "parent_model": "",
+      "quantization_level": "Q4_K_M"
+    },
+    "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "model_present": true,
+    "ollama": "0.33.1"
+  },
+  "pipeline_ok": true,
+  "policy": {
+    "hard_cap": 20,
+    "model": "qwen2.5-coder:7b",
+    "num_predict": 2048,
+    "policy_id": "baseline-v1-ladder/give-up-off/formal-gate-v4+rtl_language-v1",
+    "reason_rung": true,
+    "reset_after_no_improvement": 2,
+    "success_gate": "formal",
+    "temperature": 0.0,
+    "termination": "fixed",
+    "termination_n": 20
+  },
+  "preflight_passed": true,
+  "runs": {
+    "seed_0/c906_fcnvt_xtoh_sh": {
+      "candidates": 20,
+      "compile_failures": 17,
+      "first_icarus_pass_at": null,
+      "formal_rejections": 0,
+      "formal_results": {
+        "COUNTEREXAMPLE": 3,
+        "NOT_RUN": 17
+      },
+      "formal_s": 0.716,
+      "gate_decisions": {
+        "continue_fail": 3,
+        "not_run": 17
+      },
+      "halt_reason": null,
+      "icarus_s": 1.936,
+      "input_tokens": 99114,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 56,
+      "model_wall_s": 241.222,
+      "notices": 0,
+      "output_tokens": 29616,
+      "solved_at": null,
+      "status": "cap",
+      "termination_reason": "hard_safety_cap(20)",
+      "tokens": 128730,
+      "truncated_calls": 4
+    },
+    "seed_0/c906_ifu_pre_decd": {
+      "candidates": 20,
+      "compile_failures": 11,
+      "first_icarus_pass_at": null,
+      "formal_rejections": 0,
+      "formal_results": {
+        "COUNTEREXAMPLE": 3,
+        "NOT_RUN": 12,
+        "UNKNOWN/TIMEOUT": 5
+      },
+      "formal_s": 1.443,
+      "gate_decisions": {
+        "continue_fail": 8,
+        "language_reject": 1,
+        "not_run": 11
+      },
+      "halt_reason": null,
+      "icarus_s": 2.425,
+      "input_tokens": 185198,
+      "language_constructs": [
+        "return"
+      ],
+      "language_rejections": 1,
+      "model_calls": 56,
+      "model_wall_s": 474.67,
+      "notices": 0,
+      "output_tokens": 60430,
+      "solved_at": null,
+      "status": "cap",
+      "termination_reason": "hard_safety_cap(20)",
+      "tokens": 245628,
+      "truncated_calls": 7
+    },
+    "seed_0/hazard3_onehot_encode": {
+      "candidates": 7,
+      "compile_failures": 2,
+      "first_icarus_pass_at": 7,
+      "formal_rejections": 0,
+      "formal_results": {
+        "COUNTEREXAMPLE": 3,
+        "EQUIVALENT": 1,
+        "NOT_RUN": 2,
+        "UNKNOWN/TIMEOUT": 1
+      },
+      "formal_s": 0.86,
+      "gate_decisions": {
+        "accept": 1,
+        "continue_fail": 4,
+        "not_run": 2
+      },
+      "halt_reason": null,
+      "icarus_s": 1.07,
+      "input_tokens": 16608,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 17,
+      "model_wall_s": 44.516,
+      "notices": 0,
+      "output_tokens": 5605,
+      "solved_at": 7,
+      "status": "solved",
+      "termination_reason": "verifier_pass",
+      "tokens": 22213,
+      "truncated_calls": 0
+    },
+    "seed_0/j80_scancode_translator": {
+      "candidates": 2,
+      "compile_failures": 1,
+      "first_icarus_pass_at": 2,
+      "formal_rejections": 0,
+      "formal_results": {
+        "EQUIVALENT": 1,
+        "NOT_RUN": 1
+      },
+      "formal_s": 0.128,
+      "gate_decisions": {
+        "accept": 1,
+        "not_run": 1
+      },
+      "halt_reason": null,
+      "icarus_s": 0.196,
+      "input_tokens": 7179,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 3,
+      "model_wall_s": 33.858,
+      "notices": 0,
+      "output_tokens": 2853,
+      "solved_at": 2,
+      "status": "solved",
+      "termination_reason": "verifier_pass",
+      "tokens": 10032,
+      "truncated_calls": 0
+    },
+    "seed_0/jt12_eg_step": {
+      "candidates": 20,
+      "compile_failures": 20,
+      "first_icarus_pass_at": null,
+      "formal_rejections": 0,
+      "formal_results": {
+        "NOT_RUN": 20
+      },
+      "formal_s": 0,
+      "gate_decisions": {
+        "not_run": 20
+      },
+      "halt_reason": null,
+      "icarus_s": 2.33,
+      "input_tokens": 124903,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 62,
+      "model_wall_s": 296.532,
+      "notices": 0,
+      "output_tokens": 37720,
+      "solved_at": null,
+      "status": "cap",
+      "termination_reason": "hard_safety_cap(20)",
+      "tokens": 162623,
+      "truncated_calls": 1
+    },
+    "seed_0/jt51_pm": {
+      "candidates": 20,
+      "compile_failures": 10,
+      "first_icarus_pass_at": null,
+      "formal_rejections": 0,
+      "formal_results": {
+        "COUNTEREXAMPLE": 1,
+        "NOT_RUN": 10,
+        "UNKNOWN/TIMEOUT": 9
+      },
+      "formal_s": 1.077,
+      "gate_decisions": {
+        "continue_fail": 10,
+        "not_run": 10
+      },
+      "halt_reason": null,
+      "icarus_s": 2.266,
+      "input_tokens": 116115,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 54,
+      "model_wall_s": 310.986,
+      "notices": 0,
+      "output_tokens": 39884,
+      "solved_at": null,
+      "status": "cap",
+      "termination_reason": "hard_safety_cap(20)",
+      "tokens": 155999,
+      "truncated_calls": 3
+    },
+    "seed_0/pulp_divsqrt_iteration": {
+      "candidates": 5,
+      "compile_failures": 0,
+      "first_icarus_pass_at": 5,
+      "formal_rejections": 0,
+      "formal_results": {
+        "EQUIVALENT": 1,
+        "UNKNOWN/TIMEOUT": 4
+      },
+      "formal_s": 0.426,
+      "gate_decisions": {
+        "accept": 1,
+        "continue_fail": 4
+      },
+      "halt_reason": null,
+      "icarus_s": 0.615,
+      "input_tokens": 9585,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 10,
+      "model_wall_s": 18.808,
+      "notices": 0,
+      "output_tokens": 2313,
+      "solved_at": 5,
+      "status": "solved",
+      "termination_reason": "verifier_pass",
+      "tokens": 11898,
+      "truncated_calls": 0
+    }
+  },
+  "schema": "pilot_batch/v1",
+  "scope": "Fifth collection batch: seven new combinational tasks, one run each (seed 0), under the unchanged b1-b4 contract and repair policy. Related source families must remain grouped in later GBT testing; see task_specs/source_families.json. Exploratory repair histories, not an evaluation result.",
+  "tools": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "python": "3.11.15",
+    "vvp": "Icarus Verilog runtime version 13.0 (stable) (v13_0)",
+    "yosys": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]"
+  },
+  "totals": {
+    "candidates": 94,
+    "formal_rejections": 0,
+    "formal_s": 4.65,
+    "icarus_s": 10.84,
+    "language_rejections": 1,
+    "model_wall_s": 1420.6,
+    "runs_expected": 7,
+    "runs_recorded": 7,
+    "runs_with_formal_rejection": 0,
+    "runs_with_language_rejection": 1,
+    "status": {
+      "action_exhausted": 0,
+      "cap": 4,
+      "interrupted": 0,
+      "other": 0,
+      "solved": 3,
+      "unresolved": 0
+    },
+    "tokens": 737123,
+    "truncated_calls": 15
+  },
+  "unresolved_runs": {}
+}

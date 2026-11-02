@@ -1,0 +1,115 @@
+{
+  "purpose": "Development replay only; 4 repeats of the same 30 subset30 tasks, not 120 independent tasks.",
+  "models": {
+    "history": {
+      "path": "results/gbt/text-inputs-b1-b7-2026-11-02-r1/history.joblib",
+      "sha256": "34399e8f18b2d7d0ae0968b5869b8074fee8eac805d808878dbcbbc2d0c2f503",
+      "feature_names": [
+        "candidate_index",
+        "remaining_budget",
+        "current_rung",
+        "highest_rung_so_far",
+        "distinct_actions_so_far",
+        "no_improvement_streak",
+        "compile_failures_so_far",
+        "last_compiled",
+        "duplicate_generations_so_far",
+        "truncated_generations_so_far",
+        "cumulative_tokens",
+        "last_step_tokens",
+        "last_edit_fraction",
+        "min_novelty",
+        "candidate_lines"
+      ],
+      "contract": "text_input_comparison/v1"
+    },
+    "history_text": {
+      "path": "results/gbt/text-inputs-b1-b7-2026-11-02-r1/history_text.joblib",
+      "sha256": "44f730cf9b1bf536f687515792ec1ec141920b8fea4a7a9b8d4b3f6fe25fc2f0",
+      "feature_names": [
+        "candidate_index",
+        "remaining_budget",
+        "current_rung",
+        "highest_rung_so_far",
+        "distinct_actions_so_far",
+        "no_improvement_streak",
+        "compile_failures_so_far",
+        "last_compiled",
+        "duplicate_generations_so_far",
+        "truncated_generations_so_far",
+        "cumulative_tokens",
+        "last_step_tokens",
+        "last_edit_fraction",
+        "min_novelty",
+        "candidate_lines",
+        "ce_local",
+        "ce_constant_index",
+        "ce_syntax",
+        "ce_seen_before",
+        "ce_same_as_previous_failure",
+        "refl_max_similarity_to_earlier",
+        "refl_same_category_streak",
+        "refl_cites_error_identifier"
+      ],
+      "contract": "text_input_comparison/v1"
+    }
+  },
+  "frozen_code": {
+    "work/text_input_comparison/run.py": "a82c6f28f53bed609a9b893d8fdd41fd4c53b025d9e433e962a4608d4c6c7dd5",
+    "work/text_input_comparison/frozen_text_inputs.py": "1c9f111a837fb2019b1b71c1031c4bd6719caa57ee8ef5761519d9089e550322"
+  },
+  "cutoff_grid": [
+    0,
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.075,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5,
+    0.75,
+    1
+  ],
+  "cutoff_grid_source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json",
+  "rule": "After each failed candidate (its reflection already generated and charged), stop if score < cutoff. A verifier pass is accepted before any score is consulted.",
+  "baselines": {
+    "full_budget": "recorded reference (fixed-20 harness: pass, hard cap 20 or top action exhausted)",
+    "rule_based": "saturation(5) = baseline-v1 harness stopping rule (no measurable improvement for 5 consecutive candidates)",
+    "context_rules": [
+      "stop_on_duplicate",
+      "fixed_budget(5)"
+    ]
+  },
+  "target_mismatch": "Models predict later success defined as simulation AND formal equivalence on external combinational tasks; replay success is the default VerilogEval testbench (simulation only), and the development set includes sequential tasks.",
+  "selection": "No cutoff, model or feature selected from these results.",
+  "references": [
+    {
+      "path": "/home/claude/rp/vs/results/ace/longrun/longrun_20261004T181353_seed0_reset2/rep_1/run",
+      "problems": 30,
+      "candidates": 258,
+      "config_sha256": "dc3fed6bfd39a40a81f26d3c085d2a77dbeae3af05b72327f5cf47bffc41b302"
+    },
+    {
+      "path": "/home/claude/rp/vs/results/ace/longrun/longrun_20261004T195108_seed0_reset2/rep_1/run",
+      "problems": 30,
+      "candidates": 263,
+      "config_sha256": "dc3fed6bfd39a40a81f26d3c085d2a77dbeae3af05b72327f5cf47bffc41b302"
+    },
+    {
+      "path": "/home/claude/rp/vs/results/ace/longrun/longrun_20261004T195108_seed0_reset2/rep_2/run",
+      "problems": 30,
+      "candidates": 267,
+      "config_sha256": "dc3fed6bfd39a40a81f26d3c085d2a77dbeae3af05b72327f5cf47bffc41b302"
+    },
+    {
+      "path": "/home/claude/rp/vs/results/ace/longrun/longrun_20261004T195108_seed0_reset2/rep_3/run",
+      "problems": 30,
+      "candidates": 263,
+      "config_sha256": "dc3fed6bfd39a40a81f26d3c085d2a77dbeae3af05b72327f5cf47bffc41b302"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+ "batch": "collection-b1-r1",
+ "decision": "D-100",
+ "fit_readiness": {
+  "note": "all_states covers every decision the loop faces; after_evaluated covers functional-repair continuations only. Whole-loop evaluation keeps every state type.",
+  "schema": "fit_readiness/v1",
+  "scopes": {
+   "after_evaluated": {
+    "checks": {
+     "R1_one_contract": true,
+     "R2_projects_sources": false,
+     "R3_both_outcomes": false,
+     "R4_project_separated": false,
+     "R5_repeats_handled": true,
+     "R6_no_dominant_project": false,
+     "R7_censoring_reported": true
+    },
+    "counts": {
+     "censored_states": 15,
+     "effective_states_after_dedupe": 19,
+     "folds_with_both_labels_in_training": "2/3",
+     "held_out_projects_with_both_labels": [],
+     "labelled_states": 19,
+     "negative": 14,
+     "positive": 5,
+     "projects": [
+      "cv32e40p",
+      "verilog-axis",
+      "verilog_fixed_point_math_library"
+     ],
+     "projects_with_negative": [
+      "verilog_fixed_point_math_library"
+     ],
+     "projects_with_positive": [
+      "cv32e40p",
+      "verilog-axis"
+     ],
+     "rows_in_duplicate_groups": 0,
+     "runs_with_negative": 1,
+     "runs_with_positive": 2,
+     "sources": [
+      "GitHub",
+      "OpenCores"
+     ],
+     "weight_share_by_project": {
+      "cv32e40p": 0.115,
+      "verilog-axis": 0.461,
+      "verilog_fixed_point_math_library": 0.424
+     }
+    },
+    "ready": false,
+    "scope": "after_evaluated",
+    "thresholds": {
+     "held_out_projects_with_both": 3,
+     "max_project_weight_share": 0.34,
+     "projects": 6,
+     "projects_per_label": 4,
+     "runs_per_label": 10,
+     "sources": 2
+    }
+   },
+   "all_states": {
+    "checks": {
+     "R1_one_contract": true,
+     "R2_projects_sources": false,
+     "R3_both_outcomes": false,
+     "R4_project_separated": false,
+     "R5_repeats_handled": true,
+     "R6_no_dominant_project": true,
+     "R7_censoring_reported": true
+    },
+    "counts": {
+     "censored_states": 15,
+     "effective_states_after_dedupe": 29,
+     "folds_with_both_labels_in_training": "2/3",
+     "held_out_projects_with_both_labels": [],
+     "labelled_states": 29,
+     "negative": 19,
+     "positive": 10,
+     "projects": [
+      "cv32e40p",
+      "verilog-axis",
+      "verilog_fixed_point_math_library"
+     ],
+     "projects_with_negative": [
+      "verilog_fixed_point_math_library"
+     ],
+     "projects_with_positive": [
+      "cv32e40p",
+      "verilog-axis"
+     ],
+     "rows_in_duplicate_groups": 0,
+     "runs_with_negative": 1,
+     "runs_with_positive": 2,
+     "sources": [
+      "GitHub",
+      "OpenCores"
+     ],
+     "weight_share_by_project": {
+      "cv32e40p": 0.333,
+      "verilog-axis": 0.333,
+      "verilog_fixed_point_math_library": 0.333
+     }
+    },
+    "ready": false,
+    "scope": "all_states",
+    "thresholds": {
+     "held_out_projects_with_both": 3,
+     "max_project_weight_share": 0.34,
+     "projects": 6,
+     "projects_per_label": 4,
+     "runs_per_label": 10,
+     "sources": 2
+    }
+   }
+  }
+ },
+ "inventory": {
+  "files": 2623,
+  "path": "results/ace/collection_b1/diagnostics/collection-b1-r1/batch_inventory.sha256",
+  "sha256": "64d309e1517ff70a25c13e8ae0a006a1d05a9c7abc744c2efbf53ab5195e72c0",
+  "verified_ok": true
+ },
+ "inventory_after": true,
+ "loop_sweep": {
+  "batches": [
+   "pilot-a-r1",
+   "pilot-a2-r1",
+   "collection-b1-r1"
+  ],
+  "candidates_scanned": 136,
+  "flagged": [
+   {
+    "compile_ok": false,
+    "decision": "not_run",
+    "formal_reason": null,
+    "id": "pilot-a2-r1/seed_0/oc02_bitscan#6",
+    "loop_var_assigned_in_body": true,
+    "nonconstant_bound": []
+   },
+   {
+    "compile_ok": false,
+    "decision": "language_reject",
+    "formal_reason": null,
+    "id": "collection-b1-r1/seed_0/cvw_prioritythermometer#8",
+    "loop_var_assigned_in_body": false,
+    "nonconstant_bound": [
+     [
+      "i"
+     ]
+    ]
+   },
+   {
+    "compile_ok": false,
+    "decision": "not_run",
+    "formal_reason": null,
+    "id": "collection-b1-r1/seed_0/cvw_prioritythermometer#9",
+    "loop_var_assigned_in_body": true,
+    "nonconstant_bound": [
+     [
+      "i"
+     ]
+    ]
+   },
+   {
+    "compile_ok": false,
+    "decision": "not_run",
+    "formal_reason": null,
+    "id": "collection-b1-r1/seed_0/cvw_prioritythermometer#10",
+    "loop_var_assigned_in_body": true,
+    "nonconstant_bound": [
+     [
+      "i"
+     ]
+    ]
+   },
+   {
+    "compile_ok": false,
+    "decision": "not_run",
+    "formal_reason": null,
+    "id": "collection-b1-r1/seed_0/cvw_prioritythermometer#11",
+    "loop_var_assigned_in_body": true,
+    "nonconstant_bound": [
+     [
+      "i"
+     ]
+    ]
+   },
+   {
+    "compile_ok": false,
+    "decision": "not_run",
+    "formal_reason": null,
+    "id": "collection-b1-r1/seed_0/cvw_prioritythermometer#13",
+    "loop_var_assigned_in_body": true,
+    "nonconstant_bound": []
+   },
+   {
+    "compile_ok": false,
+    "decision": "language_reject",
+    "formal_reason": null,
+    "id": "collection-b1-r1/seed_0/cvw_prioritythermometer#14",
+    "loop_var_assigned_in_body": false,
+    "nonconstant_bound": [
+     [
+      "lowest_1_bit_pos"
+     ]
+    ]
+   },
+   {
+    "compile_ok": true,
+    "decision": "halt_unresolved",
+    "formal_reason": "tool_error",
+    "id": "collection-b1-r1/seed_0/cvw_prioritythermometer#15",
+    "loop_var_assigned_in_body": true,
+    "nonconstant_bound": [
+     [
+      "lowest_1_bit_pos"
+     ]
+    ]
+   }
+  ]
+ },
+ "qadd_manual_failure_reading": {
+  "by_candidate": {
+   "3": "subtraction branch returns b_mag instead of b_mag-a_mag",
+   "4": "equal-magnitude->0 applied regardless of sign; wire reassigned (multiple drivers)",
+   "5": "equal-magnitude->0 applied regardless of sign",
+   "8": "equal-magnitude->0 regardless of sign; same-sign addition missing",
+   "9": "32-bit magnitude concatenated (width overflow); sign rule wrong for b larger",
+   "10": "equal-magnitude->0 regardless of sign; wires reassigned (multiple drivers)",
+   "11": "equal-magnitude->0 regardless of sign; wires reassigned (multiple drivers)",
+   "12": "wire reassigned (multiple drivers); sign rule invented",
+   "13": "wire reassigned (multiple drivers); sign rule invented",
+   "14": "difference not ordered (a-b only); sign rule inverted",
+   "15": "as 14, plus equal-magnitude->0 regardless of sign; output reassigned (multiple drivers)",
+   "16": "equal-magnitude->0 regardless of sign; difference not ordered",
+   "17": "equal-magnitude->0 regardless of sign; 32-bit magnitude concatenated",
+   "18": "equal-magnitude->0 regardless of sign; 32-bit magnitude concatenated"
+  },
+  "compile_failures": 6,
+  "compiled_candidates": 14,
+  "equal_magnitude_rule_misapplied": [
+   4,
+   5,
+   8,
+   10,
+   11,
+   15,
+   16,
+   17,
+   18
+  ],
+  "note": "manual reading by Claude (AI), not tool output; labels unchanged"
+ },
+ "schema": "collection_review/v1"
+}

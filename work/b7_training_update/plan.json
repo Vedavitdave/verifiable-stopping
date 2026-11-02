@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-02",
+  "purpose": "Verify downloaded B7 and update the same three exploratory GBT variants",
+  "new_run": "collection_b7/collection-b7-r1",
+  "expected_commit": "5beffcc5c4a84274ac3185deae17c40743995118",
+  "expected_new_rows": 24,
+  "prior_model_output": "checker-information-b1-b6-2026-11-01-r2",
+  "unchanged": [
+    "100 trees, learning rate 0.05, depth 2, minimum leaf 10, random state 0",
+    "15/18/22 numerical inputs",
+    "task-balanced weights and duplicate handling",
+    "leave-one-related-source-group-out testing",
+    "four previously declared scopes"
+  ],
+  "grouping": "Preserve B6 family/overlap mapping; add family:muehlbachler-jku. PMP remains with T-Head. JKU-course relationship stays metadata only.",
+  "checks": [
+    "candidate hashes and identities",
+    "expected model, policy and gate",
+    "exact adapter-row reconstruction",
+    "no changes to all B1-B6 rows",
+    "local raw-file inventories before and after",
+    "saved-model reload parity",
+    "saved-prediction score reconstruction"
+  ],
+  "cost": "Record each fit wall/process time; warm local process, excluding startup, matrix preparation and serialization",
+  "not_authorised_or_attempted": [
+    "installs",
+    "live model calls",
+    "jobs",
+    "threshold selection",
+    "benchmark evaluation",
+    "deployment",
+    "commits",
+    "pushes"
+  ]
+}

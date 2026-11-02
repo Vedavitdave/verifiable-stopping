@@ -1,0 +1,67 @@
+{
+ "schema": "source_search_declaration/v1",
+ "audit_id": "r8",
+ "declared": "2026-11-02 00:20 (Asia/Singapore), before any r8 candidate file was cloned, listed or read. Before this only repository reachability was checked (git ls-remote: TinyTapeout shuttles 05-09 reachable; IObundle/iob-lib and VectorBlox/orca ask for credentials, i.e. not public at those names).",
+ "author": "Claude (AI); not human-reviewed",
+ "base": "snapshot of URECA/vs-launch-b6-retry (collection-b6 retry, seven tasks), tar sha256 3a68822f...; work only in URECA/vs-source-r8",
+ "purpose": "8-12 useful combinational tasks from INDEPENDENT source families and function classes not yet collected, of moderate difficulty with a compact correct implementation. A count, not a quota; actual yield reported.",
+ "workflow": "D-112 probe-first: (1) provenance, per-file licence, dependencies, duplicates, benchmark overlap, caps; (2) real-tool compatibility probe (Codex, Mac); (3) descriptions/controls/packages only after a pass; (4) full validation. This workspace has no Icarus/Yosys: shortlisted candidates are 'awaiting real-tool checks'.",
+ "search_budget": {
+  "R7_carryover": "c910_pmp_comp_hit, cva5_fp_sticky, uhd_fixed_to_float re-pinned unchanged from vs-source-r7 for the same probe; the five borderline-trivial r7 candidates set aside with their records",
+  "S1_tinytapeout": {
+   "repos": [
+    "TinyTapeout/tinytapeout-06",
+    "TinyTapeout/tinytapeout-07"
+   ],
+   "why": "multi-author ASIC shuttles: each project is a separate author family; template files carry an SPDX Apache-2.0 header and the template LICENSE",
+   "rule": "blobless clone at default-branch head, commit recorded; every .v/.sv under the shuttle's project source folders goes through the unchanged A1-A7 screen; hand read of every shape_eligible / hand_read_width / resolvable dependency_blocked row (no cap on reads); a TinyTapeout wrapper (tt_um_*) is used only if it is itself the functional module; otherwise the inner functional module is the candidate",
+   "provenance": "the upstream project repository and commit named in the shuttle's project metadata are cloned and the file is pinned from upstream when byte-identical; if upstream is unreachable the shuttle copy at the recorded shuttle commit is pinned and marked 'vendored copy'"
+  },
+  "S2_vortex_analysis": "vortexgpgpu/vortex @50cb1745 (already cloned in r7): dependency closure of the three blocked graphics units for the rule-extension report only; nothing selected from it",
+  "S3_datasets": "OpenRTLSet and DeepCircuitX not re-attempted (both huggingface.co routes refused 403 on 2026-11-01; DeepCircuitX has no per-module provenance)"
+ },
+ "automatic_rules": "unchanged r6/r7 A1-A7 (one module per file; combinational; 10-150 logic lines; <=64 input bits at shipped/declared defaults; per-file licence statement plus repository licence; VerilogEval separation; dependencies resolvable within support_files/v1, <=3 same-commit one-module files)",
+ "hand_rules": "unchanged H1-H7, plus two flags recorded before collection (not selection on model outcome): F1 output-length risk -- estimated tokens of a compact correct implementation (B6's 137-line decoder hit the 2048-token output limit on every attempt); F2 checker-cost risk -- wide multipliers/dividers or very large SAT problems (abr_barrett's correct control hit the 60 s solver limit on NSCC)",
+ "moderate_difficulty": "prefer functions needing several interacting pieces (not one operator, mux or table) whose compact correct implementation is roughly 15-80 lines",
+ "duplicate_rule": "r7 list plus everything in B1-B6; one task per function class in r8",
+ "caps": "project cap 4; an existing family receives at most 3 new tasks; new families preferred; groups preserved (thead, jotego, pulp-platform, gisselquist, Hazard3/Nyuzi overlap, wren6991, ettus incl. uhd_fixed_to_float, adams-bridge, cva5-sfu, jamieiles)",
+ "selection_never_uses": "any model run, solve rate, GBT output or evaluation result",
+ "amendments": [
+  {
+   "id": "A1",
+   "declared": "2026-11-02 00:45 (Asia/Singapore), after reading only the shuttles' project METADATA (info.yaml titles/descriptions, commit_id.json) and finding that the shuttle .v files are gate-level netlists (no RTL), BEFORE any upstream repository was cloned or any RTL read",
+   "reason": "the shuttles hold netlists, so RTL must come from upstream repositories; cloning all 359 is outside a bounded budget. Upstream repositories are chosen by a metadata filter fixed here. Rules unchanged.",
+   "filter": {
+    "language": "Verilog or SystemVerilog",
+    "title_or_description_must_match": "\\b(alu|multipl\\w*|adder|add|divid\\w*|division|sqrt|square root|sort\\w*|bcd|binary.to|encod\\w*|decod\\w*|crc|hamming|ecc|parity|cipher|s-?box|popcount|comparator|convert\\w*|float\\w*|posit|bfloat|fp8|fp16|fixed.point|gray|priority|galois|gf\\(|booth|wallace|dadda|barrel|shift\\w*|rotat\\w*|cordic|hash|checksum|majority|voter|arithmetic|calculator|mac|dot.product|matrix|log\\w*arithm|exponent|trig\\w*|sine|cosine|rounding|saturat\\w*|absolute|min|max|median|leading|count.leading)\\b",
+    "title_or_description_must_not_match": "\\b(cpu|processor|risc|uart|vga|hdmi|pwm|counter|clock|timer|fsm|state machine|game|synth\\w*|spi|i2c|lfsr|ring.oscillator|oscillator|analog|dac|adc|sram|memory|ram|rom|music|audio|sound|led|blink|display|7.?seg|seven.segment|neuron|spik\\w*|snn|random|trng|puf|serial|tx|rx|usb|pong|tetris|snake|dice|lock|password|keypad|traffic|vending|stopwatch|watch|piano|tone|morse)\\b",
+    "case": "insensitive",
+    "order": "shuttle then project name",
+    "budget": "at most 45 upstream repositories; one repository per author family is NOT enforced at clone time (family limits apply at selection)"
+   }
+  },
+  {
+   "id": "A2",
+   "declared": "2026-11-02 01:10 (Asia/Singapore), after the A1 upstream screen (34 cloned, 1 usable: per-file licence headers are usually only in the template wrapper), BEFORE any repository below was listed or cloned",
+   "reason": "the one usable A1 file came from a JKU (Johannes Kepler University) course project whose every file carries an Apache-2.0 header; JKU course projects on other shuttles are a bounded, licence-rich, multi-author source. Rules unchanged.",
+   "S1b": {
+    "shuttles": [
+     "TinyTapeout/tinytapeout-05",
+     "TinyTapeout/tinytapeout-08",
+     "TinyTapeout/tinytapeout-09"
+    ],
+    "filter": "upstream repository URL or author contains 'jku' (case-insensitive); language Verilog/SystemVerilog; the A1 NEG keyword list still excludes; no POS filter",
+    "budget": "at most 30 upstream repositories",
+    "grouping": "each student is recorded as a separate author, AND all JKU course projects are proposed as one conservative related-source group (shared course template); the user decides which applies"
+   },
+   "outcome_recorded_before_A3": "0 projects matched the A2 filter (no tt05/tt08/tt09 upstream URL or author contains 'jku'); nothing cloned"
+  },
+  {
+   "id": "A3",
+   "declared": "2026-11-02 01:25 (Asia/Singapore), after A2 matched nothing, BEFORE any repository below was cloned",
+   "reason": "in A1 the only files with per-file licence evidence were template-derived files (SPDX header); designs written entirely inside that file pass A5. Projects that declare clock_hz = 0 are the likeliest combinational designs. Rules unchanged.",
+   "filter": "shuttles tt05-tt09; language Verilog/SystemVerilog; info.yaml clock_hz == 0; A1 NEG keyword list still excludes; not already cloned in A1",
+   "budget": "at most 40 upstream repositories, in shuttle then project-name order"
+  }
+ ]
+}

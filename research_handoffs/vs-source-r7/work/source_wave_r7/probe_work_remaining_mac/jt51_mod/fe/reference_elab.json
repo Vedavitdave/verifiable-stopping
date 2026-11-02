@@ -1,0 +1,878 @@
+{
+  "creator": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)",
+  "modules": {
+    "jt51_mod": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:26.1-67.10"
+      },
+      "ports": {
+        "m1_enters": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "m2_enters": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "c1_enters": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "c2_enters": {
+          "direction": "input",
+          "bits": [ 5 ]
+        },
+        "alg_I": {
+          "direction": "input",
+          "bits": [ 6, 7, 8 ]
+        },
+        "use_prevprev1": {
+          "direction": "output",
+          "bits": [ 9 ]
+        },
+        "use_internal_x": {
+          "direction": "output",
+          "bits": [ 10 ]
+        },
+        "use_internal_y": {
+          "direction": "output",
+          "bits": [ 11 ]
+        },
+        "use_prev2": {
+          "direction": "output",
+          "bits": [ 12 ]
+        },
+        "use_prev1": {
+          "direction": "output",
+          "bits": [ 13 ]
+        }
+      },
+      "cells": {
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:58$3": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:58.36-58.56"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "B": [ 14 ],
+            "Y": [ 15 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:59$6": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:59.24-59.49"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "B": [ 16 ],
+            "Y": [ 17 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:59$7": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:59.54-59.74"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5 ],
+            "B": [ 18 ],
+            "Y": [ 19 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:60$9": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:60.23-60.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5 ],
+            "B": [ 20 ],
+            "Y": [ 10 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:61$11": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:61.23-61.65"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5 ],
+            "B": [ 21 ],
+            "Y": [ 11 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:62$12": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:62.36-62.56"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "B": [ 22 ],
+            "Y": [ 23 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:63$15": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:63.10-63.48"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4 ],
+            "B": [ 24 ],
+            "Y": [ 25 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:64$18": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:64.10-64.46"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5 ],
+            "B": [ 26 ],
+            "Y": [ 27 ]
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:58$4": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:58.23-58.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2 ],
+            "B": [ 15 ],
+            "Y": [ 9 ]
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:59$8": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:59.23-59.75"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17 ],
+            "B": [ 19 ],
+            "Y": [ 12 ]
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:62$13": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:62.23-62.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2 ],
+            "B": [ 23 ],
+            "Y": [ 28 ]
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:62$16": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:62.23-63.50"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 28 ],
+            "B": [ 25 ],
+            "Y": [ 29 ]
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:62$19": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:62.23-64.47"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 29 ],
+            "B": [ 27 ],
+            "Y": [ 13 ]
+          }
+        },
+        "$procmux$20": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000001000",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:51.31-51.31|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:44.5-54.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "1", "0", "0", "0", "0", "0", "0", "1", "0", "0", "0", "0", "0", "0", "1", "0", "0", "0", "0", "0", "0", "1", "0", "0", "0", "0", "0", "0", "1", "0", "0", "0", "0", "0", "0", "1", "0", "0", "0", "0", "0", "0", "1", "0", "0", "0", "0", "0", "0", "1", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 30, 31, 32, 33, 34, 35, 36, 37 ],
+            "Y": [ 38, 22, 20, 18, 39, 14, 40, 41 ]
+          }
+        },
+        "$procmux$21_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:51.31-51.31|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:44.5-54.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8 ],
+            "B": [ "1", "1", "1" ],
+            "Y": [ 30 ]
+          }
+        },
+        "$procmux$22_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:50.31-50.31|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:44.5-54.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8 ],
+            "B": [ "0", "1", "1" ],
+            "Y": [ 31 ]
+          }
+        },
+        "$procmux$23_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:49.31-49.31|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:44.5-54.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8 ],
+            "B": [ "1", "0", "1" ],
+            "Y": [ 32 ]
+          }
+        },
+        "$procmux$24_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:48.30-48.30|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:44.5-54.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8 ],
+            "B": [ "0", "0", "1" ],
+            "Y": [ 33 ]
+          }
+        },
+        "$procmux$25_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:47.30-47.30|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:44.5-54.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8 ],
+            "B": [ "1", "1", "0" ],
+            "Y": [ 34 ]
+          }
+        },
+        "$procmux$26_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:46.30-46.30|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:44.5-54.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8 ],
+            "B": [ "0", "1", "0" ],
+            "Y": [ 35 ]
+          }
+        },
+        "$procmux$27_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:45.30-45.30|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:44.5-54.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8 ],
+            "B": [ "1", "0", "0" ],
+            "Y": [ 36 ]
+          }
+        },
+        "$procmux$28_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:44.18-44.18|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:44.5-54.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8 ],
+            "Y": [ 37 ]
+          }
+        },
+        "$reduce_or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:59$5": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:59.35-59.48"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 38, 22, 20 ],
+            "Y": [ 16 ]
+          }
+        },
+        "$reduce_or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:61$10": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:61.36-61.64"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 38, 22, 18, 39 ],
+            "Y": [ 21 ]
+          }
+        },
+        "$reduce_or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:63$14": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000101",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:63.21-63.47"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 38, 18, 39, 14, 40 ],
+            "Y": [ 24 ]
+          }
+        },
+        "$reduce_or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:64$17": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:64.21-64.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 20, 14 ],
+            "Y": [ 26 ]
+          }
+        }
+      },
+      "netnames": {
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:58$3_Y": {
+          "hide_name": 1,
+          "bits": [ 15 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:58.36-58.56"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:59$6_Y": {
+          "hide_name": 1,
+          "bits": [ 17 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:59.24-59.49"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:59$7_Y": {
+          "hide_name": 1,
+          "bits": [ 19 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:59.54-59.74"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:62$12_Y": {
+          "hide_name": 1,
+          "bits": [ 23 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:62.36-62.56"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:63$15_Y": {
+          "hide_name": 1,
+          "bits": [ 25 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:63.10-63.48"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:64$18_Y": {
+          "hide_name": 1,
+          "bits": [ 27 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:64.10-64.46"
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:62$13_Y": {
+          "hide_name": 1,
+          "bits": [ 28 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:62.23-62.57"
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:62$16_Y": {
+          "hide_name": 1,
+          "bits": [ 29 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:62.23-63.50"
+          }
+        },
+        "$procmux$21_CMP": {
+          "hide_name": 1,
+          "bits": [ 30 ],
+          "attributes": {
+          }
+        },
+        "$procmux$22_CMP": {
+          "hide_name": 1,
+          "bits": [ 31 ],
+          "attributes": {
+          }
+        },
+        "$procmux$23_CMP": {
+          "hide_name": 1,
+          "bits": [ 32 ],
+          "attributes": {
+          }
+        },
+        "$procmux$24_CMP": {
+          "hide_name": 1,
+          "bits": [ 33 ],
+          "attributes": {
+          }
+        },
+        "$procmux$25_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$26_CMP": {
+          "hide_name": 1,
+          "bits": [ 35 ],
+          "attributes": {
+          }
+        },
+        "$procmux$27_CMP": {
+          "hide_name": 1,
+          "bits": [ 36 ],
+          "attributes": {
+          }
+        },
+        "$procmux$28_CMP": {
+          "hide_name": 1,
+          "bits": [ 37 ],
+          "attributes": {
+          }
+        },
+        "$reduce_or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:59$5_Y": {
+          "hide_name": 1,
+          "bits": [ 16 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:59.35-59.48"
+          }
+        },
+        "$reduce_or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:61$10_Y": {
+          "hide_name": 1,
+          "bits": [ 21 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:61.36-61.64"
+          }
+        },
+        "$reduce_or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:63$14_Y": {
+          "hide_name": 1,
+          "bits": [ 24 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:63.21-63.47"
+          }
+        },
+        "$reduce_or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:64$17_Y": {
+          "hide_name": 1,
+          "bits": [ 26 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:64.21-64.45"
+          }
+        },
+        "alg_I": {
+          "hide_name": 0,
+          "bits": [ 6, 7, 8 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:32.17-32.22"
+          }
+        },
+        "alg_hot": {
+          "hide_name": 0,
+          "bits": [ 38, 22, 20, 18, 39, 14, 40, 41 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:41.11-41.18"
+          }
+        },
+        "c1_enters": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:29.17-29.26"
+          }
+        },
+        "c2_enters": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:30.17-30.26"
+          }
+        },
+        "m1_enters": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:27.17-27.26"
+          }
+        },
+        "m2_enters": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:28.17-28.26"
+          }
+        },
+        "use_internal_x": {
+          "hide_name": 0,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:35.17-35.31"
+          }
+        },
+        "use_internal_y": {
+          "hide_name": 0,
+          "bits": [ 11 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:36.17-36.31"
+          }
+        },
+        "use_prev1": {
+          "hide_name": 0,
+          "bits": [ 13 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:38.17-38.26"
+          }
+        },
+        "use_prev2": {
+          "hide_name": 0,
+          "bits": [ 12 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:37.17-37.26"
+          }
+        },
+        "use_prevprev1": {
+          "hide_name": 0,
+          "bits": [ 9 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_remaining_mac/jt51_mod/reference_assembled.sv:34.17-34.30"
+          }
+        }
+      }
+    }
+  }
+}

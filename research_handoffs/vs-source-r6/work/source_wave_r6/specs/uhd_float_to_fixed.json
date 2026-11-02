@@ -1,0 +1,132 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "uhd_float_to_fixed",
+ "provenance": {
+  "source": "GitHub",
+  "project": "uhd",
+  "project_url": "https://github.com/EttusResearch/uhd",
+  "commit": "d1be63490e3f3df22ff2f4ea1315f9aada468562",
+  "audit_id": "UHD-FLOAT-TO-FIXED",
+  "upstream_file": "fpga/usrp3/lib/vita_200/xxf_to_xxs.v",
+  "local_file": "external_sources/source_audit/uhd/d1be63490e3f/fpga/usrp3/lib/vita_200/xxf_to_xxs.v",
+  "source_sha256": "126edaff9485687173f3d86c512fd3bd8bfc9d8fa4374eb79c8bec2746355284",
+  "license": "LGPL-3.0-or-later",
+  "license_evidence": "per-file SPDX LGPL-3.0-or-later header (Ettus Research); fpga/usrp3/LICENSE.md: Ettus code under usrp3 is LGPLv3 (repository LICENSE.md defers to per-file statements)",
+  "screening_record": "work/source_wave_r6/r6_offline.json",
+  "relationship_group": "family:ettus",
+  "relationship_note": "new source family; lead from an OpenRTLSet row whose repository is the fork ua1zdc/uhd-owl; the pinned file is the byte-identical upstream EttusResearch/uhd file"
+ },
+ "reference": {
+  "top": "xxf_to_xxs",
+  "parameters": {
+   "FBITS": 32,
+   "QWIDTH": 16
+  },
+  "core_module_name": "pkg_uhd_float_to_fixed_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "i_float",
+   "direction": "input",
+   "width": 32
+  },
+  {
+   "name": "o_fixed",
+   "direction": "output",
+   "width": 16
+  }
+ ],
+ "description": "This circuit converts an IEEE single-precision floating-point number to a 16-bit two's-complement fixed-point number with 15 fraction bits (one unit is 2^15, so 0.5 gives 16384; 1.0 and above saturate as described below). It is purely combinational: the outputs depend only on the current inputs. Write S = i_float[31] (the sign), E = i_float[30:23] (the biased power-of-two field, 0 to 255) and M = i_float[22:0] (the 23-bit fraction field).\n - If E = 255 and M = 0 (infinity): o_fixed = 8000 (hex) when S = 1 and 7FFF (hex) when S = 0.\n - Otherwise, if E = 0 (zero or subnormal): o_fixed = 0.\n - Otherwise compute an unsigned magnitude V: when E is at most 135, V = floor((2^23 + M) / 2^(135 - E)); when E is at least 136 (this includes E = 255 with M not 0), V = 0. Note that large values with E from 136 to 254 therefore give 0; they do not saturate.\n - When S = 0: o_fixed = 7FFF (hex) if V > 32767, else o_fixed = V.\n - When S = 1: o_fixed = 8000 (hex) if V > 32768, else o_fixed = the 16-bit two's complement of V, that is (65536 - V) modulo 65536.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "explicit magnitude, then saturation and negation",
+   "code": "module TopModule(input [31:0] i_float, output reg [15:0] o_fixed);\n  wire s = i_float[31];\n  wire [7:0] e = i_float[30:23];\n  wire [22:0] m = i_float[22:0];\n  reg [23:0] v;\n  always @(*) begin\n    if (e <= 8'd135) v = {1'b1, m} >> (8'd135 - e);\n    else v = 24'd0;\n    if (e == 8'hff && m == 23'd0) o_fixed = s ? 16'h8000 : 16'h7fff;\n    else if (e == 8'd0) o_fixed = 16'd0;\n    else if (!s) o_fixed = (v > 24'd32767) ? 16'h7fff : v[15:0];\n    else o_fixed = (v > 24'd32768) ? 16'h8000 : (16'd0 - v[15:0]);\n  end\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "large_saturate",
+   "description": "exponents 136-254 saturate instead of giving 0",
+   "code": "module TopModule(input [31:0] i_float, output reg [15:0] o_fixed);\n  wire s = i_float[31];\n  wire [7:0] e = i_float[30:23];\n  wire [22:0] m = i_float[22:0];\n  reg [23:0] v;\n  always @(*) begin\n    if (e <= 8'd135) v = {1'b1, m} >> (8'd135 - e);\n    else v = 24'hffffff;\n    if (e == 8'hff && m == 23'd0) o_fixed = s ? 16'h8000 : 16'h7fff;\n    else if (e == 8'd0) o_fixed = 16'd0;\n    else if (!s) o_fixed = (v > 24'd32767) ? 16'h7fff : v[15:0];\n    else o_fixed = (v > 24'd32768) ? 16'h8000 : (16'd0 - v[15:0]);\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 272,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "nan_as_inf",
+   "description": "E = 255 with M not 0 is treated as infinity",
+   "code": "module TopModule(input [31:0] i_float, output reg [15:0] o_fixed);\n  wire s = i_float[31];\n  wire [7:0] e = i_float[30:23];\n  wire [22:0] m = i_float[22:0];\n  reg [23:0] v;\n  always @(*) begin\n    if (e <= 8'd135) v = {1'b1, m} >> (8'd135 - e);\n    else v = 24'd0;\n    if (e == 8'hff && m == 23'd0) o_fixed = s ? 16'h8000 : 16'h7fff;\n    else if (e == 8'hff) o_fixed = s ? 16'h8000 : 16'h7fff;\n    else if (e == 8'd0) o_fixed = 16'd0;\n    else if (!s) o_fixed = (v > 24'd32767) ? 16'h7fff : v[15:0];\n    else o_fixed = (v > 24'd32768) ? 16'h8000 : (16'd0 - v[15:0]);\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 25,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "scale_by_two",
+   "description": "V uses 2^(134 - E): every value doubled",
+   "code": "module TopModule(input [31:0] i_float, output reg [15:0] o_fixed);\n  wire s = i_float[31];\n  wire [7:0] e = i_float[30:23];\n  wire [22:0] m = i_float[22:0];\n  reg [23:0] v;\n  always @(*) begin\n    if (e <= 8'd135) v = {1'b1, m} >> (8'd134 - e);\n    else v = 24'd0;\n    if (e == 8'hff && m == 23'd0) o_fixed = s ? 16'h8000 : 16'h7fff;\n    else if (e == 8'd0) o_fixed = 16'd0;\n    else if (!s) o_fixed = (v > 24'd32767) ? 16'h7fff : v[15:0];\n    else o_fixed = (v > 24'd32768) ? 16'h8000 : (16'd0 - v[15:0]);\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 32,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "infinity, zero, subnormal, NaN",
+   "every exponent 0-255 incl. the 136-254 zero band",
+   "both saturation limits"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 152736,
+   "exhaustive": false,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 71363
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 561
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 10306
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r6). Injected bugs are validation controls only; live collection starts from descriptions."
+}

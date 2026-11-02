@@ -1,0 +1,150 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "abr_decompose_r1",
+ "provenance": {
+  "source": "GitHub",
+  "project": "adams-bridge",
+  "project_url": "https://github.com/chipsalliance/adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "audit_id": "ABR-DECOMPOSE-R1",
+  "upstream_file": "src/decompose/rtl/decompose_r1_lut.sv",
+  "local_file": "external_sources/source_audit/adams-bridge/1e4b5f8a82d6/src/decompose/rtl/decompose_r1_lut.sv",
+  "source_sha256": "90b08c9383bb9bcea9b5c0116b50df4d79a56cc154d5039e8ec870a22f728c2b",
+  "license": "Apache-2.0",
+  "license_evidence": "per-file SPDX Apache-2.0 header; repository LICENSE",
+  "screening_record": "work/source_wave_r6/r6_offline.json",
+  "relationship_group": "family:adams-bridge",
+  "relationship_note": "new source family (CHIPS Alliance Caliptra ML-DSA/ML-KEM accelerator); caliptra-rtl's collected axi_addr task is Gisselquist code, a different family"
+ },
+ "reference": {
+  "top": "decompose_r1_lut",
+  "parameters": {
+   "REG_SIZE": 23
+  },
+  "core_module_name": "pkg_abr_decompose_r1_core",
+  "wrapper_note": "Unmodified upstream files (support_files/v1), renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly.",
+  "support_files": [
+   {
+    "path": "src/abr_top/rtl/abr_params_pkg.sv",
+    "local_file": "external_sources/source_audit/adams-bridge/1e4b5f8a82d6/src/abr_top/rtl/abr_params_pkg.sv",
+    "sha256": "feb1d48ad1ca0345e3b137b1bf444e4202596082ac54edcd774f8351dadc2925",
+    "role": "package",
+    "license_evidence": "per-file header (Apache License, SPDX-License-Identifier: Apache-2.0); repository licence Apache-2.0"
+   }
+  ]
+ },
+ "interface": [
+  {
+   "name": "r",
+   "direction": "input",
+   "width": 23
+  },
+  {
+   "name": "r1",
+   "direction": "output",
+   "width": 4
+  },
+  {
+   "name": "r_corner",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "z_nez",
+   "direction": "output",
+   "width": 1
+  }
+ ],
+ "description": "This circuit computes the high part of an ML-DSA coefficient decomposition. It is purely combinational: the outputs depend only on the current inputs. r is an unsigned 23-bit number and G = 261888 (that is (8380417 - 1) / 32). r1 is the smallest j in 0..15 for which r is at most (2j + 1) * G; in that case r_corner = 0. If r > 31 * G (no such j exists), r1 = 0 and r_corner = 1. z_nez is 1 exactly when r1 is not 0.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "a search loop over the sixteen bounds",
+   "code": "module TopModule(input [22:0] r, output reg [3:0] r1, output reg r_corner, output z_nez);\n  integer j;\n  reg found;\n  always @(*) begin\n    r1 = 4'd0;\n    r_corner = 1'b0;\n    found = 1'b0;\n    for (j = 0; j < 16; j = j + 1)\n      if (!found && ({9'd0, r} <= (2 * j + 1) * 261888)) begin\n        r1 = j;\n        found = 1'b1;\n      end\n    if (!found) begin\n      r1 = 4'd0;\n      r_corner = 1'b1;\n    end\n  end\n  assign z_nez = (r1 != 4'd0);\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "strict_bounds",
+   "description": "r < (2j+1)G instead of r <= (2j+1)G",
+   "code": "module TopModule(input [22:0] r, output reg [3:0] r1, output reg r_corner, output z_nez);\n  integer j;\n  reg found;\n  always @(*) begin\n    r1 = 4'd0;\n    r_corner = 1'b0;\n    found = 1'b0;\n    for (j = 0; j < 16; j = j + 1)\n      if (!found && ({9'd0, r} < (2 * j + 1) * 261888)) begin\n        r1 = j;\n        found = 1'b1;\n      end\n    if (!found) begin\n      r1 = 4'd0;\n      r_corner = 1'b1;\n    end\n  end\n  assign z_nez = (r1 != 4'd0);\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 0,
+    "basis": "Python models, not tool evidence",
+    "expected_outcome": "passes the pinned vectors; only the formal check should reject it"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "corner_value",
+   "description": "r1 = 15 instead of 0 in the corner case",
+   "code": "module TopModule(input [22:0] r, output reg [3:0] r1, output reg r_corner, output z_nez);\n  integer j;\n  reg found;\n  always @(*) begin\n    r1 = 4'd0;\n    r_corner = 1'b0;\n    found = 1'b0;\n    for (j = 0; j < 16; j = j + 1)\n      if (!found && ({9'd0, r} <= (2 * j + 1) * 261888)) begin\n        r1 = j;\n        found = 1'b1;\n      end\n    if (!found) begin\n      r1 = 4'd15;\n      r_corner = 1'b1;\n    end\n  end\n  assign z_nez = (r1 != 4'd0);\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 37,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "nez_includes_corner",
+   "description": "z_nez is also 1 in the corner case",
+   "code": "module TopModule(input [22:0] r, output reg [3:0] r1, output reg r_corner, output z_nez);\n  integer j;\n  reg found;\n  always @(*) begin\n    r1 = 4'd0;\n    r_corner = 1'b0;\n    found = 1'b0;\n    for (j = 0; j < 16; j = j + 1)\n      if (!found && ({9'd0, r} <= (2 * j + 1) * 261888)) begin\n        r1 = j;\n        found = 1'b1;\n      end\n    if (!found) begin\n      r1 = 4'd0;\n      r_corner = 1'b1;\n    end\n  end\n  assign z_nez = (r1 != 4'd0) | r_corner;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 37,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "every bound including equality",
+   "corner case above 31 G"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 100319,
+   "exhaustive": false,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 16
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 3558
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 3558
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r6). Injected bugs are validation controls only; live collection starts from descriptions."
+}

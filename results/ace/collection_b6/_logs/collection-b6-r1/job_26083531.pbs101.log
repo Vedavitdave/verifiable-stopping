@@ -1,0 +1,39 @@
+=== job start: Sun Nov  1 23:20:34 +08 2026 ===
+host: x1000c0s2b0n1  job: 26083531.pbs101  batch: collection-b6-r1
+git HEAD: dc7a56cd0489591161b113d2b083b3ab6240987f (= reviewed commit; tracked checkout clean)
+untracked/modified code is checked again by pilot_batch.py (loaded modules + stray code files)
+NVIDIA A100-SXM4-40GB, 40960 MiB, 570.124.06
+=== starting ollama serve (log: /home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/_logs/collection-b6-r1/ollama_serve_26083531.pbs101.log) ===
+=== preflight (Sun Nov  1 23:20:57 +08 2026) ===
+{
+ "passed": false,
+ "problems": [
+  "package_validation: abr_barrett: package validation failed on these tools: {'integrity': True, 'reference_self': True, 'gate_preflight': True, 'candidates_ok': '3/4', 'sampled_test_missed': ['W2'], 'scripted_gated_run': False, 'stage_errors': [], 'all_checks_passed': False}"
+ ],
+ "tools": {
+  "python": "3.11.15",
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "vvp": "Icarus Verilog runtime version 13.0 (stable) (v13_0)",
+  "yosys": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]"
+ },
+ "ollama": {
+  "ollama": "0.33.1",
+  "model": "qwen2.5-coder:7b",
+  "model_present": true,
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "model_details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "qwen2",
+   "families": [
+    "qwen2"
+   ],
+   "parameter_size": "7.6B",
+   "quantization_level": "Q4_K_M",
+   "context_length": 32768,
+   "embedding_length": 3584
+  }
+ }
+}
+PREFLIGHT FAILED: pilot_batch preflight failed; see /home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight.json
+=== stopping ollama (pid 2181662) ===

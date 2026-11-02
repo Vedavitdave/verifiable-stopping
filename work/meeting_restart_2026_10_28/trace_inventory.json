@@ -1,0 +1,153 @@
+{
+  "counts": {
+    "reflection_records": 357,
+    "clarification_pattern_matches": 0,
+    "repeat_diagnoses_within_run": 21,
+    "truncated_generation_calls": 18
+  },
+  "runs": [
+    {
+      "task": "axis_priority_encoder",
+      "reflections": 5
+    },
+    {
+      "task": "cv32_ff_one",
+      "reflections": 5
+    },
+    {
+      "task": "cv32_popcnt",
+      "reflections": 0
+    },
+    {
+      "task": "cvw_aplusbeq0",
+      "reflections": 0
+    },
+    {
+      "task": "cvw_prioritythermometer",
+      "reflections": 14
+    },
+    {
+      "task": "nyuzi_oh_to_idx",
+      "reflections": 0
+    },
+    {
+      "task": "oc13_qadd",
+      "reflections": 20
+    },
+    {
+      "task": "ot_onehot_enc",
+      "reflections": 0
+    },
+    {
+      "task": "present_permutation",
+      "reflections": 0
+    },
+    {
+      "task": "cvw_clmul",
+      "reflections": 20
+    },
+    {
+      "task": "cvw_comparator16",
+      "reflections": 20
+    },
+    {
+      "task": "ot_ascon_sbox",
+      "reflections": 5
+    },
+    {
+      "task": "ot_hamming_dec22",
+      "reflections": 20
+    },
+    {
+      "task": "ot_hamming_enc22",
+      "reflections": 20
+    },
+    {
+      "task": "present_sbox",
+      "reflections": 2
+    },
+    {
+      "task": "caliptra_axi_addr",
+      "reflections": 3
+    },
+    {
+      "task": "nyuzi_reciprocal_rom",
+      "reflections": 2
+    },
+    {
+      "task": "secworks_sha256_k",
+      "reflections": 1
+    },
+    {
+      "task": "zipcpu_iscachable",
+      "reflections": 1
+    },
+    {
+      "task": "c906_booth_code33",
+      "reflections": 20
+    },
+    {
+      "task": "c906_plic_arb4",
+      "reflections": 20
+    },
+    {
+      "task": "jt12_eg_final",
+      "reflections": 1
+    },
+    {
+      "task": "jt12_pg_detune",
+      "reflections": 20
+    },
+    {
+      "task": "jt12_pg_inc",
+      "reflections": 20
+    },
+    {
+      "task": "jt51_lin2exp",
+      "reflections": 20
+    },
+    {
+      "task": "serv_rf_if",
+      "reflections": 20
+    },
+    {
+      "task": "usbh_crc16",
+      "reflections": 7
+    },
+    {
+      "task": "c906_fcnvt_xtoh_sh",
+      "reflections": 20
+    },
+    {
+      "task": "c906_ifu_pre_decd",
+      "reflections": 20
+    },
+    {
+      "task": "hazard3_onehot_encode",
+      "reflections": 6
+    },
+    {
+      "task": "j80_scancode_translator",
+      "reflections": 1
+    },
+    {
+      "task": "jt12_eg_step",
+      "reflections": 20
+    },
+    {
+      "task": "jt51_pm",
+      "reflections": 20
+    },
+    {
+      "task": "pulp_divsqrt_iteration",
+      "reflections": 4
+    }
+  ],
+  "possible_clarification_matches": [],
+  "limits": [
+    "Only reflection_raw scanned; not all generated prose is necessarily retained there.",
+    "Phrase search is not a reliable classifier. Absence of a match does not show no clarification request occurred.",
+    "Repeated root-cause text is a diagnostic only, not proof of giving up.",
+    "Current collection does not include controlled user answers, so it cannot estimate benefit of clarification."
+  ]
+}

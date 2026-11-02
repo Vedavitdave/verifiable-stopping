@@ -1,0 +1,123 @@
+{
+ "schema": "source_search_declaration/v1",
+ "audit_id": "r6",
+ "declared": "2026-10-28 (Asia/Singapore), written before any r6 candidate file was screened or hand-read",
+ "author": "Claude (AI); not human-reviewed",
+ "purpose": "Substantial wave of new qualified combinational tasks for the stopping-model collection. Aspiration 30-50, NOT a quota: the search budget below is fixed, every qualifier inside it is packaged, the actual yield and the remaining backlog are reported, and no rule is relaxed to reach a count.",
+ "base_commit": "5abbf592a8d3c5ce71307a3cb94a3c1c58f1a34a (verifiable-stopping main); work done in an isolated copy, never in the user's checkout",
+ "search_budget": {
+  "S1_existing_pool": {
+   "scope": "every row of recovered_r4_search/enumeration.json (3,620 files, 52 clone dirs) and search_r5_enumeration.json (2,029 files, 20 clone dirs) whose status is shape_eligible, hand_read_width or dependency_blocked, re-cloned at the SAME recorded commits; plus the r4/r5 overflow lists and the support_files/v1 blocked-candidate list (rolling_pool_r4_plan.md section 5, HANDOFF_next_source_wave_r5.md section 4)",
+   "not_rescreened": "rows auto-excluded by A1-A3 (sequential, several modules, size) and rows excluded for no per-file licence; those exclusions are mechanical and were not reopened",
+   "hand_read_rule": "a dependency_blocked row is read only if its dependencies could be satisfied by <=3 same-commit support files under support_files/v1 (include / package / combinational submodule)"
+  },
+  "S2_openrtlset": {
+   "dataset": "ESCAD/OpenRTLSet, revision e2bf571c4a3f31016936dc264678eb97ecd414c6 (metadata saved 2026-10-28), 131,309 rows",
+   "access_route": "huggingface.co is refused (proxy 403) from both the cloud workspace and the linked computer's VM shell; the datasets-server rows endpoint is read through the WebFetch tool, which returns a summarised view of each page (typically the first ~9 rows of a 100-row page). This is a LEAD source only.",
+   "sample": "48 pages at offsets floor(i*131309/48), i=0..47 (fixed before fetching), plus the 20-row probe already saved in work/source_restart_2026_10_28/",
+   "row_use": "only Repo_url, module name, dataset licence claim and whether the row contains edge-triggered logic are taken from the dataset; descriptions (llm_response) are ignored. Every lead is traced to the upstream repository by a fresh clone at a recorded commit; the dataset row is never used as the reference.",
+   "repo_budget": "up to 40 distinct upstream repositories, in order of first appearance in the sample, excluding repositories already cloned in r4/r5/r6 and synthetic generator repositories (lac-dcc/chimera, masc-ucsc/livehd_regression: machine-generated regression code)"
+  },
+  "S3_deepcircuitx": {
+   "dataset": "zeju-0727/DeepCirCuitX_Dataset, revision 0677711f32c8117c266feed7a96dd02bd8df01ab: one file deepcircuitX-annotation-data.zip (~1.04 GB)",
+   "budget": "one access attempt from each shell and the documentation pages through WebFetch; if the archive cannot be listed, the failure is recorded and a listing command is handed to Codex"
+  },
+  "S4_new_github_repos": {
+   "rule": "shallow clone at the default branch head, commit recorded; full automatic screen with the r5 enumerator rules; hand read of every shape_eligible / hand_read_width / resolvable dependency_blocked row",
+   "repos": [
+    "syntacore/scr1",
+    "openrisc/mor1kx",
+    "openrisc/or1200",
+    "T-head-Semi/openc910",
+    "T-head-Semi/opene902",
+    "openhwgroup/cva5",
+    "rsd-devel/rsd",
+    "pulp-platform/snitch",
+    "aignacio/nox",
+    "riscv/riscv-crypto",
+    "chipsalliance/Cores-VeeR-EH2",
+    "nvdla/hw",
+    "MiSTer-devel/ao486_MiSTer",
+    "taneroksuz/riscv-fpu",
+    "openhwgroup/cv32e40p",
+    "jamieiles/80x86",
+    "Wren6991/Hazard3"
+   ],
+   "note": "the last three are already pinned; they are re-read at their existing pinned commits for further functions (project cap applies)"
+  }
+ },
+ "automatic_rules": "same as r4/r5: A1 one module per file; A2 combinational (no posedge/negedge/always_ff/always_latch/initial); A3 10-150 logic lines; A4 <=64 input bits at the shipped or explicitly declared defaults; A5 a per-file licence statement (header or SPDX) plus repository licence; A6 VerilogEval normalised-hash / similarity / keyword separation; A7 dependencies recorded and resolvable (single file, or support_files/v1 with <=3 same-commit files)",
+ "hand_rules": {
+  "H1": "not trivial: no plain wiring, buffering, single gate, single mux or single shift",
+  "H2": "no near-copies, vendored copies or parameter variants of each other or of collected tasks",
+  "H3": "behaviour fully specified for all binary inputs (no X outputs on reachable inputs, no undriven outputs, no reliance on simulator-specific behaviour); signedness, overflow, wrap-around and defaults stated",
+  "H4": "variety of function classes",
+  "H5": "overflow and rejections listed with reasons, not discarded silently",
+  "H6_no_tables": "no new pure lookup-table / ROM / constant-table task (three already collected: j80_scancode_translator, nyuzi_reciprocal_rom, secworks_sha256_k; plus two s-boxes)",
+  "H7_benchmarks": "nothing from VerilogEval, CVDP or ResBench is a training source; A6 checks VerilogEval mechanically, CVDP/ResBench by keyword and hand read"
+ },
+ "duplicate_function_classes_already_collected": [
+  "priority encoder / find-first-one / find-last-one / bit scan / leading-zero count (axis_priority_encoder, cv32_ff_one, oc02_bitscan)",
+  "one-hot to index / OR-encoder (nyuzi_oh_to_idx, hazard3_onehot_encode)",
+  "index to one-hot (ot_onehot_enc)",
+  "population count (cv32_popcnt)",
+  "thermometer below lowest set bit (cvw_prioritythermometer)",
+  "A+B==0 test (cvw_aplusbeq0)",
+  "magnitude comparator (cvw_comparator16)",
+  "carry-less multiply (cvw_clmul)",
+  "Gray to binary (oc22_gray2bin)",
+  "4-to-1 mux (oc26_mux4to1)",
+  "sign-magnitude add (oc13_qadd)",
+  "4-bit / 5-bit s-boxes (present_sbox, ot_ascon_sbox)",
+  "fixed bit permutation (present_permutation)",
+  "Hamming/SECDED encode and decode (ot_hamming_enc22, ot_hamming_dec22)",
+  "AXI burst next-address (caliptra_axi_addr)",
+  "address cacheability decode (zipcpu_iscachable)",
+  "lookup tables (nyuzi_reciprocal_rom, secworks_sha256_k, j80_scancode_translator)",
+  "radix-4 Booth selector (c906_booth_code33)",
+  "4-way priority arbitration tree (c906_plic_arb4)",
+  "FM-synthesis operator pieces (jt12_*, jt51_*)",
+  "register-file port routing (serv_rf_if)",
+  "CRC update of any polynomial or width (usbh_crc16)",
+  "RISC-V branch/jump pre-decode (c906_ifu_pre_decd)",
+  "FP narrowing alignment shifter (c906_fcnvt_xtoh_sh)",
+  "non-restoring div/sqrt iteration step (pulp_divsqrt_iteration)",
+  "x86 conditional-jump test (j80_jump_test, qualified via support_files/v1, not yet collected)"
+ ],
+ "duplicate_rule": "a candidate whose function is in the same class as a collected task at any width or polynomial is excluded (or, if it adds something real, listed as overflow with the reason); within r6 at most one task per function class",
+ "caps": {
+  "project_cap": "4 per project across b1-b5 plus r6 (a balancing choice: extra good tasks are listed as overflow, not discarded)",
+  "family_rule": "related-source families (same author / vendored code / derived core) are recorded for held-out grouping; in r6 an EXISTING family may receive at most 3 new tasks (balancing choice, overflow listed); new families are preferred when choosing between equally good candidates"
+ },
+ "qualification": "a task QUALIFIES when: pinned upstream file(s) at a 40-character commit with sha256 and per-file licence evidence; description written from the source and checked against a Python transcription of the source (0 disagreements; exhaustive when <=20 input bits, else >=100k seeded + targeted inputs); interface fixed; P1 + >=3 meaningful wrong controls frozen BEFORE any checker run, each wrong control distinguished by >=1 pinned v5 vector or explicitly predicted formal-only; automated description audit passed; package built deterministically. It is VALIDATED only after real Icarus/Yosys package validation (Codex, Mac).",
+ "selection_never_uses": "any model run, solve rate, GBT output or evaluation result",
+ "excluded_from_reselection": "all b1-b5 tasks, j80_jump_test, hazard3_priority_encode, their vendored copies and their function classes",
+ "amendments": [
+  {
+   "id": "A1",
+   "declared": "2026-10-28, after S1/S2/S4 automatic screens and partial hand reads, BEFORE any file of the repositories below was cloned or read",
+   "reason": "S2 (OpenRTLSet sample) produced no shape-eligible non-trivial, non-vendored file and S4 produced few; two further repositories known to hold combinational, per-file-licensed datapath code are added. The rules are unchanged.",
+   "S4b_repos": [
+    "chipsalliance/adams-bridge",
+    "ultraembedded/cores"
+   ]
+  },
+  {
+   "id": "A2",
+   "declared": "2026-10-28, after hand reads of S1/S4/S4b had produced about ten candidates, BEFORE any file of the repositories below was cloned or read",
+   "reason": "yield still far below the aspiration; four more repositories with per-file SPDX/Solderpad headers and combinational utility or datapath code are added. Rules unchanged; family limits apply (cvfpu and ara are pulp-platform family).",
+   "S4c_repos": [
+    "openhwgroup/cv-hpdcache",
+    "chipsalliance/i3c-core",
+    "pulp-platform/ara",
+    "openhwgroup/cvfpu"
+   ]
+  },
+  {
+   "id": "A3",
+   "declared": "2026-10-28, before any of these repositories was cloned or read",
+   "reason": "complete the S2 OpenRTLSet sample: extend the repository budget from the first 40 to all 95 distinct non-generator repositories seen in the 48 sampled pages (repo_order.txt lines 41-95). Rules unchanged.",
+   "S2_repo_budget": "95 (was 40)"
+  }
+ ]
+}

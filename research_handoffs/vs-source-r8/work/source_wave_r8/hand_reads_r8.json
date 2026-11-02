@@ -1,0 +1,630 @@
+{
+ "schema": "hand_reads/v1",
+ "audit_id": "r8",
+ "author": "Claude (AI), 2026-11-02; not human-reviewed",
+ "rows": [
+  {
+   "source": "R7 carry-over",
+   "repository": "T-head-Semi/openc910 @b91c9091",
+   "files": "pmp/rtl/ct_pmp_comp_hit.v + cpu/rtl/cpu_cfig.h",
+   "disposition": "pending_real_tool_checks",
+   "reason": "PMP match, 60 inputs; thead group"
+  },
+  {
+   "source": "R7 carry-over",
+   "repository": "openhwgroup/cva5 @2acf79fa",
+   "files": "fp_unit/fp_sticky_tracking.sv",
+   "disposition": "pending_real_tool_checks",
+   "reason": "sticky bit; cva5-sfu group; Yosys size/time is the open question"
+  },
+  {
+   "source": "R7 carry-over",
+   "repository": "EttusResearch/uhd @d1be6349",
+   "files": "vita_200/xxs_to_xxf.v + 3 submodules",
+   "disposition": "pending_real_tool_checks",
+   "reason": "Q15->float, ettus group with uhd_float_to_fixed; REJECT if a pinned dependency fails (no patching)"
+  },
+  {
+   "source": "R7 carry-over",
+   "repository": "abr_ntt_div2",
+   "files": "(see vs-source-r7)",
+   "disposition": "set_aside",
+   "reason": "H1-borderline: one conditional add; record kept, not probed"
+  },
+  {
+   "source": "R7 carry-over",
+   "repository": "abr_rej_bounded2",
+   "files": "(see vs-source-r7)",
+   "disposition": "set_aside",
+   "reason": "H1-borderline: 5 inputs, mod 5; record kept, not probed"
+  },
+  {
+   "source": "R7 carry-over",
+   "repository": "c910_compressor_42",
+   "files": "(see vs-source-r7)",
+   "disposition": "set_aside",
+   "reason": "H1-borderline: per-bit compressor; record kept, not probed"
+  },
+  {
+   "source": "R7 carry-over",
+   "repository": "cnn_calc_unit",
+   "files": "(see vs-source-r7)",
+   "disposition": "set_aside",
+   "reason": "H1-borderline: products minus one; record kept, not probed"
+  },
+  {
+   "source": "R7 carry-over",
+   "repository": "jt51_mod",
+   "files": "(see vs-source-r7)",
+   "disposition": "set_aside",
+   "reason": "H1-borderline: 7-input routing; record kept, not probed"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "muehlbachler-b/jku-tt06-16bit-calculator-muehlb @4dccd999",
+   "files": "src/alu.v",
+   "disposition": "pending_real_tool_checks",
+   "reason": "16-bit ALU with 5-bit status; per-file Apache header; new family; compact (~60 lines)"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "tt_um_fountaincoder_top",
+   "files": "-",
+   "disposition": "rejected",
+   "reason": "clone failed: GitHub asked for credentials (private or renamed); not retried"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "tt_um_aidenfoxivey",
+   "files": "-",
+   "disposition": "rejected",
+   "reason": "clone failed: GitHub asked for credentials (private or renamed); not retried"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "tt_um_fountaincoder_top_ad",
+   "files": "-",
+   "disposition": "rejected",
+   "reason": "clone failed: GitHub asked for credentials (private or renamed); not retried"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "DanielZhu123_tt07-verilog-Ztemplate@3ddd76c9f6fc",
+   "files": "all .v/.sv files (auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "DianaNatali_tt06_grayscale_sobel@eaf1b96ea211",
+   "files": "all .v/.sv files (auto_excluded 10, excluded_licence 3)",
+   "disposition": "rejected",
+   "reason": "no per-file licence; sequential"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "DusterTheFirst_tt07-bep-decode@ae403d4944ff",
+   "files": "all .v/.sv files (excluded_licence 2, auto_excluded 5, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "EdricOngKhaiJieh_8bitALU_verilog@f9bcfd7d3cb6",
+   "files": "all .v/.sv files (auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "EduHolg_FDC_chip@d3279a5521e4",
+   "files": "all .v/.sv files (excluded_licence 4, auto_excluded 5, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "HHRB98_Array-multiplier@f5291c90038a",
+   "files": "all .v/.sv files (shape_eligible 1, auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "src/project.v is the unmodified TinyTapeout example (ui_in + uio_in), not the author's design (H1); the real multiplier files have no per-file licence or are sequential/multi-module"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "HHRB98_UACJ-MIE-Wallace@bd55b93734a7",
+   "files": "all .v/.sv files (shape_eligible 1, auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "src/project.v is the unmodified TinyTapeout example (ui_in + uio_in), not the author's design (H1); the real multiplier files have no per-file licence or are sequential/multi-module"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "HHRB98_UACJ-MIE-booth4@3bcd282f0393",
+   "files": "all .v/.sv files (shape_eligible 1, excluded_licence 1)",
+   "disposition": "rejected",
+   "reason": "src/project.v is the unmodified TinyTapeout example (ui_in + uio_in), not the author's design (H1); the real multiplier files have no per-file licence or are sequential/multi-module"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "JoseKaisen_ALU_3bits@aef5319d47e2",
+   "files": "all .v/.sv files (excluded_licence 2, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "JuanManuelLopezPasten_Multiplicador-2-bits@2b7785c78756",
+   "files": "all .v/.sv files (auto_excluded 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "LK_tt06-ans@4573843406d6",
+   "files": "all .v/.sv files (auto_excluded 4)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "MayrMichael_jku-tt06-wave-generator@d1394deb27e4",
+   "files": "all .v/.sv files (auto_excluded 11, dependency_blocked 2)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "RajuMachupalli_tt07_iterativeMAC@7d7c200b932a",
+   "files": "all .v/.sv files (auto_excluded 3)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "Revenantx86_tt07-tinytpu@cdc35f355833",
+   "files": "all .v/.sv files (auto_excluded 5, excluded_licence 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "SteffenReith_TT06_PiMac@e63a5e0f3b42",
+   "files": "all .v/.sv files (auto_excluded 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "TheZoq2_tt07_delay_line_tmng@e6e74ac1af72",
+   "files": "all .v/.sv files (shape_eligible 1, auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "project.v is the template example; the design (spade.sv) is generated by the Spade compiler, sequential"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "adam-maj_tt06@6f2bb55767ae",
+   "files": "all .v/.sv files (auto_excluded 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "afasolino_tt06_posit@7d8d4bdfd701",
+   "files": "all .v/.sv files (excluded_licence 7, auto_excluded 2)",
+   "disposition": "rejected",
+   "reason": "posit converter/adder pieces are combinational and new-class, but no file has a per-file licence (repository Apache LICENSE only): licence question L2"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "brtgio_UART_4-bits_ALU_System@d12b1162b3da",
+   "files": "all .v/.sv files (auto_excluded 3, excluded_licence 3)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "dgkaminski_tto6-submission@775e124468f8",
+   "files": "all .v/.sv files (excluded_licence 4, auto_excluded 2, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "fabricchip_tt06_um_fpu@a0db1e19141a",
+   "files": "all .v/.sv files (auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "one 11-module sequential file"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "jasonkaufmann_tt07-fulladder8bit@2b41da0954d1",
+   "files": "all .v/.sv files (auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "jferrer08_latinpractice@ad02bf4051a0",
+   "files": "all .v/.sv files (auto_excluded 3, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "jorgenkraghjakobsen_tt06-signed_unsigned_4x4_bit_multiplier@458df24213c8",
+   "files": "all .v/.sv files (auto_excluded 2, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "multiplier file has 3 modules, 481 lines"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "kevinwguan_tt06-SAP-1_Computer-@5b67f826e2ca",
+   "files": "all .v/.sv files (auto_excluded 12, shape_eligible 1, excluded_licence 1)",
+   "disposition": "rejected",
+   "reason": "project.v is the template example; the rest is sequential or <10 lines"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "kir486680_tt6_test@741cafb8f8a2",
+   "files": "all .v/.sv files (auto_excluded 2)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "luisquezada93_-tt06-ALU-Decoders-Luis@c38b4b759d48",
+   "files": "all .v/.sv files (excluded_licence 5, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "matztron_tt06-PAL@f0a64eb707d5",
+   "files": "all .v/.sv files (excluded_licence 5, dependency_blocked 1, auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "muehlbachler-b_jku-tt06-16bit-calculator-muehlb@4dccd9997c26",
+   "files": "other files",
+   "disposition": "rejected",
+   "reason": "alu.v accepted for the probe; project.v template; tt_um wrapper sequential"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "neilbluejohn_tt07-micro-mult@76516adea73d",
+   "files": "all .v/.sv files (excluded_licence 5, auto_excluded 7, shape_eligible 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "project.v template example; design files lack per-file licence"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "rejunity_tiny-asic-1_58bit-matrix-mul@1ba434f7055f",
+   "files": "all .v/.sv files (auto_excluded 6)",
+   "disposition": "rejected",
+   "reason": "all files sequential or multi-module"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "rejunity_tiny-asic-4bit-matrix-mul@93309d34987c",
+   "files": "all .v/.sv files (auto_excluded 7)",
+   "disposition": "rejected",
+   "reason": "all files sequential or multi-module"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "s1Pu11i_tt06_simple_nco@bf302604c029",
+   "files": "all .v/.sv files (auto_excluded 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A1",
+   "repository": "sreeramtirumalasetty_major@6b0a6abe2462",
+   "files": "all .v/.sv files (excluded_licence 3, auto_excluded 2, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "AeroX2_tt06-jrb8-computer@b128befda85f",
+   "files": "all .v/.sv files (auto_excluded 6)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "AlexHoferW23_jku-tt06-averagefilter@11bfa04aa870",
+   "files": "all .v/.sv files (auto_excluded 2)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "DeusJR_generador3f@c66fb9b5dba7",
+   "files": "all .v/.sv files (auto_excluded 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "Electom_tt08_CSA_4bits@213ea903e947",
+   "files": "all .v/.sv files (auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "JamesTimothyMeech_TT06-beta@52f9da938c72",
+   "files": "all .v/.sv files (auto_excluded 1, excluded_licence 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "NicoRathmayr_jku-tt06-Digitaler-Filter@9c7fb254f298",
+   "files": "all .v/.sv files (shape_eligible 1, auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "Ravenslofty_tt07-chess@345eb53a8432",
+   "files": "all .v/.sv files (auto_excluded 4, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "RebeccaRGB_hardware-utf8@18d5793bb77d",
+   "files": "all .v/.sv files (dependency_blocked 1, auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "Richard28277_4bit_alu@cbe1d323580a",
+   "files": "all .v/.sv files (auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "RobinH08_JKU-TT06-FlappyBird@f54fd427c14d",
+   "files": "all .v/.sv files (auto_excluded 4)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "The-Chairman_tt07-verilog-template@7b4a2c96e89d",
+   "files": "all .v/.sv files (auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "TinyTapeout_tt-micro-tiles-container@e84d855bbc12",
+   "files": "all .v/.sv files (auto_excluded 6, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "TinyTapeout_tt06-dffram-example@c77deb5d025a",
+   "files": "all .v/.sv files (auto_excluded 4)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "TinyTapeout_tt08-micro-tiles-container-group2@94dc894a789e",
+   "files": "all .v/.sv files (auto_excluded 6, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+   "files": "all .v/.sv files (auto_excluded 8, excluded_licence 4, dependency_blocked 1, excluded_benchmark 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "arghunter_Customizable-PDM-Cross-Correlator-ASIC@afff7fd117bc",
+   "files": "all .v/.sv files (auto_excluded 4, excluded_licence 1, dependency_blocked 1, excluded_benchmark 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "arghunter_Customizable-PDM-Pitch-Filter-ASIC@46eff6807644",
+   "files": "all .v/.sv files (auto_excluded 6, excluded_licence 1, dependency_blocked 1, excluded_benchmark 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "arghunter_DDC-Digital-to-DIgital-Converter@73d05d45cedb",
+   "files": "all .v/.sv files (auto_excluded 4, excluded_licence 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "arizaga1_Latin_bomba@62d773d6f0c1",
+   "files": "all .v/.sv files (auto_excluded 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "calsokk_tt6_drEEm_tEEm_ppca@29e983233831",
+   "files": "all .v/.sv files (excluded_licence 5, auto_excluded 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "ccattuto_tt08-sr-latch@39def64a3648",
+   "files": "all .v/.sv files (auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "couchand_tt06-dual-deque@5283a24440b2",
+   "files": "all .v/.sv files (auto_excluded 1, dependency_blocked 2)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "davidparent_tt_um_davidparent_hdl@f929339876a8",
+   "files": "all .v/.sv files (auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "diferential_tt08-muxpga@657f0cb0e7ab",
+   "files": "all .v/.sv files (auto_excluded 3, shape_eligible 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "dpetrisko_tt07-dll@28cf9aeaa0ad",
+   "files": "all .v/.sv files (excluded_licence 3, auto_excluded 4, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "emmyz00_Obstacle-Detector@04e008c35a39",
+   "files": "all .v/.sv files (excluded_licence 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "ericsmi_tt06-weste-problem-4.11@aa2e74a86281",
+   "files": "all .v/.sv files (auto_excluded 3)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "gfg-development_tt08-tiny-mandelbrot@10eeed2afdf5",
+   "files": "all .v/.sv files (auto_excluded 10, dependency_blocked 3, shape_eligible 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "htfab_unigate-wokwi@f1e4d11192b8",
+   "files": "all .v/.sv files (excluded_licence 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "ignaciosim_tt06-triple-watchdog@f62814ae2822",
+   "files": "all .v/.sv files (excluded_licence 1, auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "jadebuilds_tt06-mcu-voting@5c0d9a802c65",
+   "files": "all .v/.sv files (shape_eligible 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "jayjaywong12_tt08@f659691d9b9b",
+   "files": "all .v/.sv files (auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "jorga20j_8bit_PRNG@ff230145093f",
+   "files": "all .v/.sv files (auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "kb2ghz_tt_um_kb2ghz_xalu@6c15857217bd",
+   "files": "all .v/.sv files (excluded_licence 1)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "maxluppe_tt07_maxluppe_NIST@3995571b501a",
+   "files": "all .v/.sv files (auto_excluded 8, excluded_licence 2)",
+   "disposition": "rejected",
+   "reason": "no file passed: sequential/multi-module/size (A1-A3), no per-file licence outside the template wrapper (A5), unresolvable or unlicensed submodules (A7), or a combinational file that was only the template example or a duplicate/trivial function (H1/H2) on hand read"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "jadebuilds/tt06-mcu-voting",
+   "files": "src/project.v",
+   "disposition": "rejected",
+   "reason": "masked popcount with threshold: duplicate class (cv32_popcnt); declaration initialiser on a combinational reg"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "Ravenslofty/tt07-chess",
+   "files": "src/arb.sv",
+   "disposition": "rejected",
+   "reason": "A1: two modules; 192 inputs"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "RebeccaRGB/hardware-utf8",
+   "files": "src/utf8.v",
+   "disposition": "rejected",
+   "reason": "no per-file licence; sequential; 573 lines"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "gfg-development/tt08-tiny-mandelbrot",
+   "files": "src/color_map.v",
+   "disposition": "rejected",
+   "reason": "H6 lookup table; other files use sky130 cells or serial multiplier"
+  },
+  {
+   "source": "S1/A3",
+   "repository": "arghunter/* (3 repos)",
+   "files": "src/top_module.v",
+   "disposition": "rejected",
+   "reason": "A6 keyword 'top_module' (HDLBits naming); also structural tops of clocked subsystems -- see rule question R2"
+  },
+  {
+   "source": "S1/A2",
+   "repository": "TinyTapeout/tinytapeout-05/08/09",
+   "files": "project metadata",
+   "disposition": "rejected",
+   "reason": "A2 filter (jku in repo URL or author) matched 0 projects; nothing cloned"
+  },
+  {
+   "source": "S2",
+   "repository": "vortexgpgpu/vortex @50cb1745",
+   "files": "om/VX_om_stencil_op.sv, tex/VX_tex_wrap.sv, tex/VX_tex_format.sv",
+   "disposition": "rejected (report only)",
+   "reason": "dependency closure beyond support_files/v1, including generated headers; see vortex_dependency_report_r8.json"
+  },
+  {
+   "source": "S3",
+   "repository": "OpenRTLSet / DeepCircuitX",
+   "files": "-",
+   "disposition": "not attempted",
+   "reason": "both refused (403) on 2026-11-01; DeepCircuitX lacks per-module provenance"
+  }
+ ]
+}

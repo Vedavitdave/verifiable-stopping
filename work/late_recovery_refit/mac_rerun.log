@@ -1,0 +1,137 @@
+Running freeze_plan.py
+plan frozen 3080072c8d4ca4f232843818fbbf10f6ffca792ab46f3d90056b59f46a5f0b9f
+Running experiment.py
+{
+ "all_decisions": {
+  "history": 0.1542,
+  "history_text": 0.1413,
+  "history_sim_formal": 0.1685,
+  "history_sim_formal_text": 0.1589
+ },
+ "checked_only": {
+  "history": 0.2164,
+  "history_text": 0.2065,
+  "history_sim_formal": 0.2588,
+  "history_sim_formal_text": 0.2615
+ },
+ "without_qadd": {
+  "history": 0.1516,
+  "history_text": 0.1396,
+  "history_sim_formal": 0.1619,
+  "history_sim_formal_text": 0.1513
+ },
+ "without_near_duplicate": {
+  "history": 0.1581,
+  "history_text": 0.1434,
+  "history_sim_formal": 0.1775,
+  "history_sim_formal_text": 0.1648
+ }
+}
+{
+ "all_decisions": {
+  "history": [
+   0.1607,
+   0.1545,
+   10,
+   6
+  ],
+  "history_text": [
+   0.1495,
+   0.1417,
+   12,
+   4
+  ],
+  "history_sim_formal": [
+   0.1713,
+   0.1678,
+   8,
+   8
+  ],
+  "history_sim_formal_text": [
+   0.1677,
+   0.1583,
+   12,
+   4
+  ]
+ },
+ "checked_only": {
+  "history": [
+   0.21,
+   0.2135,
+   6,
+   7
+  ],
+  "history_text": [
+   0.2001,
+   0.2042,
+   7,
+   6
+  ],
+  "history_sim_formal": [
+   0.2651,
+   0.2545,
+   8,
+   5
+  ],
+  "history_sim_formal_text": [
+   0.2623,
+   0.2573,
+   8,
+   5
+  ]
+ },
+ "without_qadd": {
+  "history": [
+   0.1587,
+   0.1518,
+   9,
+   6
+  ],
+  "history_text": [
+   0.1436,
+   0.1402,
+   9,
+   6
+  ],
+  "history_sim_formal": [
+   0.1694,
+   0.1626,
+   8,
+   7
+  ],
+  "history_sim_formal_text": [
+   0.1618,
+   0.1516,
+   10,
+   5
+  ]
+ },
+ "without_near_duplicate": {
+  "history": [
+   0.1585,
+   0.157,
+   9,
+   7
+  ],
+  "history_text": [
+   0.1455,
+   0.1426,
+   8,
+   8
+  ],
+  "history_sim_formal": [
+   0.1789,
+   0.1763,
+   9,
+   7
+  ],
+  "history_sim_formal_text": [
+   0.1713,
+   0.1635,
+   12,
+   4
+  ]
+ }
+}
+Running replay_dev.py
+ok 971 971 0.0

@@ -1,0 +1,162 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "abr_norm_check",
+ "provenance": {
+  "source": "GitHub",
+  "project": "adams-bridge",
+  "project_url": "https://github.com/chipsalliance/adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "audit_id": "ABR-NORM-CHECK",
+  "upstream_file": "src/norm_check/rtl/norm_check.sv",
+  "local_file": "external_sources/source_audit/adams-bridge/1e4b5f8a82d6/src/norm_check/rtl/norm_check.sv",
+  "source_sha256": "eec3db4ed39f8b2f62edc116efc5d3562b282b91818723e82b9f9d1b72f88a80",
+  "license": "Apache-2.0",
+  "license_evidence": "per-file SPDX Apache-2.0 header; repository LICENSE",
+  "screening_record": "work/source_wave_r6/r6_offline.json",
+  "relationship_group": "family:adams-bridge",
+  "relationship_note": "new source family (CHIPS Alliance Caliptra ML-DSA/ML-KEM accelerator); caliptra-rtl's collected axi_addr task is Gisselquist code, a different family"
+ },
+ "reference": {
+  "top": "norm_check",
+  "parameters": {
+   "MLDSA_Q": 8380417,
+   "GAMMA1": 524288,
+   "BETA": 120,
+   "GAMMA1_MINUS_BETA": 524168,
+   "GAMMA2_MINUS_BETA": 261768
+  },
+  "core_module_name": "pkg_abr_norm_check_core",
+  "wrapper_note": "Unmodified upstream files (support_files/v1), renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly.",
+  "support_files": [
+   {
+    "path": "src/norm_check/rtl/norm_check_defines_pkg.sv",
+    "local_file": "external_sources/source_audit/adams-bridge/1e4b5f8a82d6/src/norm_check/rtl/norm_check_defines_pkg.sv",
+    "sha256": "69f9ba10e3078650804e92af010a7adf07d09d2c6c07a3cae7d054473b944d8f",
+    "role": "package",
+    "license_evidence": "per-file header (Apache License, SPDX-License-Identifier: Apache-2.0); repository licence Apache-2.0"
+   },
+   {
+    "path": "src/abr_top/rtl/abr_params_pkg.sv",
+    "local_file": "external_sources/source_audit/adams-bridge/1e4b5f8a82d6/src/abr_top/rtl/abr_params_pkg.sv",
+    "sha256": "feb1d48ad1ca0345e3b137b1bf444e4202596082ac54edcd774f8351dadc2925",
+    "role": "package",
+    "license_evidence": "per-file header (Apache License, SPDX-License-Identifier: Apache-2.0); repository licence Apache-2.0"
+   }
+  ]
+ },
+ "interface": [
+  {
+   "name": "enable",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "mode",
+   "direction": "input",
+   "width": 2
+  },
+  {
+   "name": "opa_i",
+   "direction": "input",
+   "width": 23
+  },
+  {
+   "name": "invalid",
+   "direction": "output",
+   "width": 1
+  }
+ ],
+ "description": "This circuit checks whether a coefficient violates an ML-DSA norm limit. It is purely combinational: the outputs depend only on the current inputs. opa_i is an unsigned 23-bit number. mode selects a limit B: mode 0 gives B = 524168 (2^19 - 120), mode 1 gives B = 261768 (261888 - 120), mode 2 gives B = 261888, and mode 3 gives B = 0. invalid is 1 exactly when enable = 1 and opa_i is at least B and at most 8380417 - B (both ends included); otherwise invalid is 0.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "bound selected by a case statement",
+   "code": "module TopModule(input enable, input [1:0] mode, input [22:0] opa_i, output invalid);\n  reg [22:0] b;\n  always @(*) begin\n    case (mode)\n      2'd0: b = 23'd524168;\n      2'd1: b = 23'd261768;\n      2'd2: b = 23'd261888;\n      default: b = 23'd0;\n    endcase\n  end\n  wire [22:0] hi = 23'd8380417 - b;\n  assign invalid = enable && (opa_i >= b) && (opa_i <= hi);\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "upper_exclusive",
+   "description": "the upper end 8380417 - B is excluded (boundary only; expected to need formal)",
+   "code": "module TopModule(input enable, input [1:0] mode, input [22:0] opa_i, output invalid);\n  reg [22:0] b;\n  always @(*) begin\n    case (mode)\n      2'd0: b = 23'd524168;\n      2'd1: b = 23'd261768;\n      2'd2: b = 23'd261888;\n      default: b = 23'd0;\n    endcase\n  end\n  wire [22:0] hi = 23'd8380417 - b;\n  assign invalid = enable && (opa_i >= b) && (opa_i < hi);\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 0,
+    "basis": "Python models, not tool evidence",
+    "expected_outcome": "passes the pinned vectors; only the formal check should reject it"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "modes_0_1_swapped",
+   "description": "the bounds of mode 0 and mode 1 are swapped",
+   "code": "module TopModule(input enable, input [1:0] mode, input [22:0] opa_i, output invalid);\n  reg [22:0] b;\n  always @(*) begin\n    case (mode)\n      2'd0: b = 23'd261768;\n      2'd1: b = 23'd524168;\n      2'd2: b = 23'd261888;\n      default: b = 23'd0;\n    endcase\n  end\n  wire [22:0] hi = 23'd8380417 - b;\n  assign invalid = enable && (opa_i >= b) && (opa_i <= hi);\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 3,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "enable_ignored",
+   "description": "invalid does not depend on enable",
+   "code": "module TopModule(input enable, input [1:0] mode, input [22:0] opa_i, output invalid);\n  reg [22:0] b;\n  always @(*) begin\n    case (mode)\n      2'd0: b = 23'd524168;\n      2'd1: b = 23'd261768;\n      2'd2: b = 23'd261888;\n      default: b = 23'd0;\n    endcase\n  end\n  wire [22:0] hi = 23'd8380417 - b;\n  assign invalid = (opa_i >= b) && (opa_i <= hi);\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 255,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "all four modes",
+   "both ends of the interval",
+   "enable = 0"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 100272,
+   "exhaustive": false,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 5
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 1634
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 46920
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r6). Injected bugs are validation controls only; live collection starts from descriptions."
+}

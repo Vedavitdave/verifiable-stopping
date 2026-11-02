@@ -1,0 +1,222 @@
+{
+ "schema": "tool_probe_shortlist/v2",
+ "audit_id": "r8",
+ "date": "2026-11-02",
+ "author": "Claude (AI); no Icarus/Yosys in this workspace; not human-reviewed",
+ "status": "AWAITING REAL-TOOL CHECKS -- none of these is qualified, described, packaged or reviewed",
+ "set_aside_r7": {
+  "abr_ntt_div2": "borderline-trivial (H1); record kept in vs-source-r7/work/source_wave_r7/probe_shortlist_r7.json and hand_reads_r7.json; not probed in r8",
+  "abr_rej_bounded2": "borderline-trivial (H1); record kept in vs-source-r7/work/source_wave_r7/probe_shortlist_r7.json and hand_reads_r7.json; not probed in r8",
+  "c910_compressor_42": "borderline-trivial (H1); record kept in vs-source-r7/work/source_wave_r7/probe_shortlist_r7.json and hand_reads_r7.json; not probed in r8",
+  "cnn_calc_unit": "borderline-trivial (H1); record kept in vs-source-r7/work/source_wave_r7/probe_shortlist_r7.json and hand_reads_r7.json; not probed in r8",
+  "jt51_mod": "borderline-trivial (H1); record kept in vs-source-r7/work/source_wave_r7/probe_shortlist_r7.json and hand_reads_r7.json; not probed in r8"
+ },
+ "candidates": [
+  {
+   "id": "c910_pmp_comp_hit",
+   "project": "openc910",
+   "url": "https://github.com/T-head-Semi/openc910",
+   "commit": "b91c90914c19f114d35c8f6b73408eb241ed847c",
+   "repository_licence": "Apache-2.0",
+   "repository_licence_file": "external_sources_new/source_audit/openc910/b91c90914c19/LICENSE",
+   "files": [
+    {
+     "path": "C910_RTL_FACTORY/gen_rtl/cpu/rtl/cpu_cfig.h",
+     "role": "unit_prelude",
+     "local_file": "external_sources_new/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/cpu/rtl/cpu_cfig.h",
+     "sha256": "f95edd68a9a93f0214ec0f2d1c09e03c4c6efbb2d43c5997a4c99ef14dcc097e",
+     "license_header": [
+      "Apache License"
+     ]
+    },
+    {
+     "path": "C910_RTL_FACTORY/gen_rtl/pmp/rtl/ct_pmp_comp_hit.v",
+     "role": "top",
+     "local_file": "external_sources_new/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/pmp/rtl/ct_pmp_comp_hit.v",
+     "sha256": "624bdeb9496abb864f58bd9fea9df41dc2b13f760fb0203e6f83a801c47e85c9",
+     "license_header": [
+      "Apache License"
+     ]
+    }
+   ],
+   "top": "ct_pmp_comp_hit",
+   "params": {},
+   "function_class": "RISC-V PMP address match: OFF/TOR/NA4/NAPOT with NAPOT mask from trailing ones (NA4 hard-wired 0 in C910)",
+   "grouping": "family:thead (openc906 + openc910); openc910 3/4",
+   "flags": [
+    "strong"
+   ],
+   "probe_note": "uses `PA_WIDTH (=40) from cpu_cfig.h, which the file does not `include: supplied as a define-only unit_prelude",
+   "verilogeval_overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.185,
+      "Prob141_count_clock_ref.sv"
+     ]
+    ],
+    "keywords": []
+   },
+   "origin": "r7 carry-over: same pinned bytes as vs-source-r7/probe_shortlist_r7.json",
+   "F1_output_length": "low: compact correct form ~15-25 lines (NAPOT mask from trailing ones); the reference spells the mask as a 29-row casez, which a model may copy (~1.2k tokens)",
+   "F2_checker_cost": "low: 28-bit subtract and masked compare"
+  },
+  {
+   "id": "cva5_fp_sticky",
+   "project": "cva5",
+   "url": "https://github.com/openhwgroup/cva5",
+   "commit": "2acf79fa87a94869eb8650c9b5805f14a7d3d9f8",
+   "repository_licence": "Apache-2.0",
+   "repository_licence_file": "external_sources_new/source_audit/cva5/2acf79fa87a9/LICENSE",
+   "files": [
+    {
+     "path": "core/execution_units/fp_unit/fp_sticky_tracking.sv",
+     "role": "top",
+     "local_file": "external_sources_new/source_audit/cva5/2acf79fa87a9/core/execution_units/fp_unit/fp_sticky_tracking.sv",
+     "sha256": "8a0ea2c7c45b2270886fbc161a42f39f7a8afb490e159939c40059991ce932b1",
+     "license_header": [
+      "Apache License"
+     ]
+    }
+   ],
+   "top": "fp_sticky_tracking",
+   "params": {
+    "INPUT_WIDTH": 24,
+    "SHIFT_WIDTH": 11
+   },
+   "function_class": "sticky bit of a logical right shift (OR of the bits shifted out, shift amounts beyond the width included)",
+   "grouping": "family:cva5-sfu; cva5 2/4",
+   "flags": [
+    "strong",
+    "probe-risk"
+   ],
+   "probe_note": "'{default: '0} on an unpacked array, int loop variables, 32'() cast, $clog2; 2048-bit padded tiers (Yosys size/time risk)",
+   "verilogeval_overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.307,
+      "Prob068_countbcd_ref.sv"
+     ]
+    ],
+    "keywords": []
+   },
+   "origin": "r7 carry-over: same pinned bytes as vs-source-r7/probe_shortlist_r7.json",
+   "F1_output_length": "low: compact form ~5-10 lines (OR of in & ((1<<sh)-1), all-ones beyond width)",
+   "F2_checker_cost": "unknown/medium: the reference builds 2048-bit padded tiers; Yosys time and memory are what the probe measures (elapsed_s); no multiplier"
+  },
+  {
+   "id": "uhd_fixed_to_float",
+   "project": "uhd",
+   "url": "https://github.com/EttusResearch/uhd",
+   "commit": "d1be63490e3f3df22ff2f4ea1315f9aada468562",
+   "repository_licence": "GPL-3.0 (host) / LGPL-3.0-or-later per FPGA file (SPDX)",
+   "repository_licence_file": "external_sources_new/source_audit/uhd/d1be63490e3f/LICENSE.md",
+   "files": [
+    {
+     "path": "fpga/usrp3/lib/control/priority_encoder_one_hot.v",
+     "role": "submodule",
+     "local_file": "external_sources_new/source_audit/uhd/d1be63490e3f/fpga/usrp3/lib/control/priority_encoder_one_hot.v",
+     "sha256": "10e85d862b45859cbf61985bdcb9ada4de612c340d62df5f3be0dc7ac4bbfb8d",
+     "license_header": [
+      "SPDX-License-Identifier: LGPL-3.0-or-later"
+     ]
+    },
+    {
+     "path": "fpga/usrp3/lib/control/binary_encoder.v",
+     "role": "submodule",
+     "local_file": "external_sources_new/source_audit/uhd/d1be63490e3f/fpga/usrp3/lib/control/binary_encoder.v",
+     "sha256": "80c5a03537b9af37d9614ae2618b67f8dacee3478b04b1c817686114050b80a8",
+     "license_header": [
+      "SPDX-License-Identifier: LGPL-3.0-or-later"
+     ]
+    },
+    {
+     "path": "fpga/usrp3/lib/control/priority_encoder.v",
+     "role": "submodule",
+     "local_file": "external_sources_new/source_audit/uhd/d1be63490e3f/fpga/usrp3/lib/control/priority_encoder.v",
+     "sha256": "25c2a0cedd357a5d77c1127588f7d9f24b9590ead119cf7040ad18a077ded3be",
+     "license_header": [
+      "SPDX-License-Identifier: LGPL-3.0-or-later"
+     ]
+    },
+    {
+     "path": "fpga/usrp3/lib/vita_200/xxs_to_xxf.v",
+     "role": "top",
+     "local_file": "external_sources_new/source_audit/uhd/d1be63490e3f/fpga/usrp3/lib/vita_200/xxs_to_xxf.v",
+     "sha256": "78354ee52a673f02e418b07a2fd4a5019f4830b795fa639680238f6ca908f96d",
+     "license_header": [
+      "SPDX-License-Identifier: LGPL-3.0-or-later"
+     ]
+    }
+   ],
+   "top": "xxs_to_xxf",
+   "params": {
+    "FBITS": 32,
+    "QWIDTH": 16
+   },
+   "function_class": "Q15 to IEEE-754 single conversion with leading-one normalisation",
+   "grouping": "family:ettus; uhd 3/4; RELATED: the inverse direction of the collected uhd_float_to_fixed",
+   "flags": [
+    "strong",
+    "related",
+    "probe-risk"
+   ],
+   "probe_note": "priority_encoder.v instantiates binary_encoder with .WIDTH(...) but binary_encoder's parameter is SIZE; all four files `define log2 identically (redefinition). Uses all 3 support-file slots.",
+   "verilogeval_overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.201,
+      "Prob076_always_case_ref.sv"
+     ]
+    ],
+    "keywords": []
+   },
+   "origin": "r7 carry-over: same pinned bytes as vs-source-r7/probe_shortlist_r7.json",
+   "F1_output_length": "low: compact form ~20-30 lines",
+   "F2_checker_cost": "low",
+   "rejection_rule": "if any pinned dependency fails the probe (e.g. binary_encoder has no WIDTH parameter but priority_encoder passes .WIDTH), REJECT; do not patch upstream logic"
+  },
+  {
+   "id": "jku_alu16_flags",
+   "project": "jku-tt06-16bit-calculator-muehlb",
+   "url": "https://github.com/muehlbachler-b/jku-tt06-16bit-calculator-muehlb",
+   "commit": "4dccd9997c2671cc903a5778a8613520a09f1810",
+   "repository_licence": "Apache-2.0",
+   "repository_licence_file": "external_sources_new/source_audit/jku-tt06-16bit-calculator-muehlb/4dccd9997c26/LICENSE",
+   "files": [
+    {
+     "path": "src/alu.v",
+     "role": "top",
+     "local_file": "external_sources_new/source_audit/jku-tt06-16bit-calculator-muehlb/4dccd9997c26/src/alu.v",
+     "sha256": "b35d72dd2ff5231ffbb34267c8fae645b54056a37b0d730ef4297f014fbe56a2",
+     "license_header": [
+      "Apache License"
+     ]
+    }
+   ],
+   "top": "alu",
+   "params": {},
+   "function_class": "16-bit ALU, 13 operations (logic, shifts, rotates, inc/dec, add/sub) with a 5-bit status word (carry/overflow conventions of the source, invalid-op, zero, sign)",
+   "grouping": "NEW family (Benedikt Muehlbachler, JKU; TinyTapeout tt06 project tt_um_calculator_muehlbb); conservative course group 'jku-tt' proposed",
+   "flags": [
+    "moderate"
+   ],
+   "probe_note": "36 inputs, 21 outputs; carry definitions for inc/dec are unusual and must be described exactly as written",
+   "origin": "r8 (TinyTapeout tt06 upstream, A1 metadata filter)",
+   "verilogeval_overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.215,
+      "Prob112_always_case2_ref.sv"
+     ]
+    ],
+    "keywords": []
+   },
+   "F1_output_length": "moderate: compact form ~50-70 lines (~700-900 tokens), well under 2048",
+   "F2_checker_cost": "low: 16-bit add/sub/compare, no multiplier"
+  }
+ ]
+}

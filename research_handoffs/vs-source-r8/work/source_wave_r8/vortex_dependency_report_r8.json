@@ -1,0 +1,199 @@
+{
+ "schema": "blocked_dependency_report/v1",
+ "audit_id": "r8",
+ "repository": "https://github.com/vortexgpgpu/vortex",
+ "commit": "50cb174546ec69a3869b42b8871e932e4440511f",
+ "author": "Claude (AI); static reading only, no tool run; not human-reviewed",
+ "status": "REPORT ONLY -- no rule change implemented or applied; nothing selected",
+ "units": {
+  "VX_om_stencil_op": {
+   "function": "stencil update op (keep/zero/replace/incr-sat/decr-sat/invert/incr-wrap/decr-wrap), 3+8+8 = 19 inputs, new class",
+   "definitions_actually_used": [
+    "`VX_OM_STENCIL_OP_KEEP..DECR_WRAP (8 constants)",
+    "`VX_OM_STENCIL_BITS (=8)",
+    "`CLOG2 (VX_platform.vh)",
+    "OM_STENCIL_OP_BITS, OM_STENCIL_MASK (localparams in VX_om_pkg)"
+   ],
+   "closure": [
+    {
+     "path": "hw/rtl/om/VX_om_stencil_op.sv",
+     "sha256": "a25b8198bea04b7b8a897f03a39d9cd0dd3d7a9f015fb0b853a35f51259f0256",
+     "lines": 48,
+     "role": "top",
+     "why": "candidate",
+     "per_file_licence": "Apache-2.0 header"
+    },
+    {
+     "path": "hw/rtl/om/VX_om_define.vh",
+     "sha256": "f9d47d6bb4897eb0d2cd0c3b394061958956bb2a7580759b5c9d9951ea2ded01",
+     "lines": 57,
+     "role": "include",
+     "why": "`include from the top",
+     "per_file_licence": "Apache-2.0 header"
+    },
+    {
+     "path": "hw/rtl/VX_define.vh",
+     "sha256": "92a37400d6a947e4b62ef726a4571fa4dd01c50a15faa09af69d48ac551fad8e",
+     "lines": 613,
+     "role": "include",
+     "why": "`include from VX_om_define.vh (613 lines)",
+     "per_file_licence": "Apache-2.0 header"
+    },
+    {
+     "path": "hw/rtl/VX_platform.vh",
+     "sha256": "f51b3753955f6bbd244d5e2e5ecc9abc2c90847b5356c2aa377432ffe135ea9e",
+     "lines": 361,
+     "role": "include",
+     "why": "`include from VX_define.vh; defines `CLOG2",
+     "per_file_licence": "Apache-2.0 header"
+    },
+    {
+     "path": "hw/rtl/VX_scope.vh",
+     "sha256": "14994f4f9bb6591bf03f2e52ded64351e9859c558919a14e83fe2c72d8fd9008",
+     "lines": 87,
+     "role": "include",
+     "why": "`include from VX_platform.vh",
+     "per_file_licence": "Apache-2.0 header"
+    },
+    {
+     "path": "hw/dpi/dpi_util.vh",
+     "sha256": "9c39c3bacfd56038dab524c8e0d65555c379d8f4ba98af322a991fa102a7d5b8",
+     "lines": 34,
+     "role": "include",
+     "why": "`include from VX_define.vh",
+     "per_file_licence": "Apache-2.0 header"
+    },
+    {
+     "path": "hw/rtl/om/VX_om_pkg.sv",
+     "sha256": "13f1118dc8377d4d4b236d9ed8a3da7722e0972cfb2a2fbc0267e79982452634",
+     "lines": 93,
+     "role": "package",
+     "why": "import VX_om_pkg::*",
+     "per_file_licence": "Apache-2.0 header"
+    },
+    {
+     "path": "VX_config.vh",
+     "role": "include (GENERATED)",
+     "why": "`include from VX_define.vh; NOT in the repository: generated at build time by ci/gen_config.py from VX_config.toml"
+    },
+    {
+     "path": "VX_types.vh",
+     "role": "include (GENERATED)",
+     "why": "`include from VX_define.vh; NOT in the repository: generated from VX_types.toml; defines every `VX_OM_* constant"
+    },
+    {
+     "path": "VX_types.toml",
+     "sha256": "53a856864374b9b6d1b3b825a984b4943236381dd14cad119e914f686e2dc698",
+     "lines": 881,
+     "role": "generator input",
+     "why": "source of the VX_OM_* values",
+     "per_file_licence": "NONE (repository LICENSE only)"
+    },
+    {
+     "path": "VX_config.toml",
+     "sha256": "793cd2972e581c5b34eb559a3b9f22f8a795d10c189cf484babb84d52f48ed28",
+     "lines": 487,
+     "role": "generator input",
+     "why": "source of VX_config.vh",
+     "per_file_licence": "NONE (repository LICENSE only)"
+    },
+    {
+     "path": "ci/gen_config.py",
+     "sha256": "b8544044f7490078ea220b32a05884de3a16f5153ac28ff219bab201d80eb125",
+     "lines": 1711,
+     "role": "generator",
+     "why": "produces VX_types.vh / VX_config.vh",
+     "per_file_licence": "Apache-2.0 header"
+    }
+   ],
+   "count": "6 pinned RTL files beyond the top (5 includes + 1 package) plus 2 generated headers from 2 TOML inputs and 1 Python generator; support_files/v1 allows 3 one-module/one-package files and has no notion of generated files"
+  },
+  "VX_tex_wrap": {
+   "function": "texture coordinate wrap (clamp/border/mirror/repeat) with border flag",
+   "closure_beyond_stencil": [
+    {
+     "path": "hw/rtl/tex/VX_tex_define.vh",
+     "sha256": "74bcc96b2e1751385c0eefdcb2a208a6a9073eea51ddf8c3c1b1560196d617ef",
+     "lines": 65,
+     "role": "include",
+     "why": "`include from the top",
+     "per_file_licence": "Apache-2.0 header"
+    },
+    {
+     "path": "hw/rtl/tex/VX_tex_pkg.sv",
+     "sha256": "ba7b4bb4bf171863c3ca2c9d01161579ec7687b4b1df53819acf48703880e009",
+     "lines": 58,
+     "role": "package",
+     "why": "import VX_tex_pkg::*",
+     "per_file_licence": "Apache-2.0 header"
+    },
+    {
+     "path": "hw/rtl/tex/VX_tex_sat.sv",
+     "sha256": "d1afcb4388ae44745978f08e5d0243fec103334dca279064f2bd78da21904657",
+     "lines": 40,
+     "role": "submodule",
+     "why": "instantiated",
+     "per_file_licence": "Apache-2.0 header"
+    },
+    {
+     "path": "hw/rtl/VX_gpu_pkg.sv",
+     "sha256": "2e1fb34a1d242d81672470697afcad1c6afba178b88b8eb6e51578d271ee7de7",
+     "lines": 1870,
+     "role": "package",
+     "why": "VX_tex_pkg imports VX_gpu_pkg (1870 lines, 26 `return` statements)",
+     "per_file_licence": "Apache-2.0 header"
+    }
+   ],
+   "verdict": "blocked twice: file count AND VX_gpu_pkg functions use return (known gate-flow incompatibility). A file-count extension alone would not unblock it."
+  },
+  "VX_tex_format": {
+   "function": "texel format unpack to A8R8G8B8 (7 formats)",
+   "closure_beyond_stencil": [
+    {
+     "path": "hw/rtl/tex/VX_tex_define.vh",
+     "sha256": "74bcc96b2e1751385c0eefdcb2a208a6a9073eea51ddf8c3c1b1560196d617ef",
+     "lines": 65,
+     "role": "include",
+     "why": "",
+     "per_file_licence": "Apache-2.0 header"
+    },
+    {
+     "path": "hw/rtl/tex/VX_tex_pkg.sv",
+     "sha256": "ba7b4bb4bf171863c3ca2c9d01161579ec7687b4b1df53819acf48703880e009",
+     "lines": 58,
+     "role": "package",
+     "why": "",
+     "per_file_licence": "Apache-2.0 header"
+    },
+    {
+     "path": "hw/rtl/VX_gpu_pkg.sv",
+     "sha256": "2e1fb34a1d242d81672470697afcad1c6afba178b88b8eb6e51578d271ee7de7",
+     "lines": 1870,
+     "role": "package",
+     "why": "via VX_tex_pkg",
+     "per_file_licence": "Apache-2.0 header"
+    }
+   ],
+   "verdict": "blocked by VX_gpu_pkg (return) as well as file count; also H1-borderline (mux of bit-replication patterns)"
+  }
+ },
+ "smallest_extension_proposal": {
+  "name": "support_files/v2 (PROPOSAL ONLY, not implemented)",
+  "unblocks": "VX_om_stencil_op only (tex units stay blocked by VX_gpu_pkg)",
+  "changes": [
+   "1. Count limit by role: keep <=3 code files (package/submodule) but allow up to 8 macro-only 'include' files, each pinned with SHA-256 and licence evidence. Stencil needs 5 includes + 1 package.",
+   "2. New role 'generated_include': a header absent from the commit, regenerated by the packager by running the repository's own generator (ci/gen_config.py) on the pinned TOML inputs with a recorded command. The output SHA-256 is recorded in the spec and re-checked on every build and on NSCC. Pinned inputs and generator count toward provenance, not toward the code-file limit.",
+   "3. Licence handling for generated output: the generator and inputs carry no per-file header except gen_config.py; the TOMLs rely on the repository LICENSE only (see licence question L1)."
+  ],
+  "alternatives_rejected": [
+   "hand-writing a reduced define file (that rewrites upstream)",
+   "inlining only the used constants (same)"
+  ],
+  "risks": [
+   "the packager runs third-party Python at build time",
+   "VX_define.vh (613 lines) and VX_platform.vh (361 lines) contain DPI/tracing macros that the real tools may reject; this needs its own probe even if the rule changed",
+   "one task from a 12-file closure is poor value"
+  ],
+  "recommendation": "do not change the rule for one task; reconsider only if several high-value candidates share the same blocker"
+ }
+}

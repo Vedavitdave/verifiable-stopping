@@ -1,0 +1,6223 @@
+[
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_3515_sequenceDetector",
+  "repo": "https://github.com/atharv-004/tt06-sequence-counter",
+  "commit": "648ff51e78ae0229fa6bb982f12603cb680041dc",
+  "title": "Sequence detector using 7-segment",
+  "author": "Atharv Sharma & Lipika Gupta",
+  "description": "Detects sequence '1001' and displays '8.' on 7-segment led display, otherwise displays '-' only",
+  "language": "Verilog",
+  "clock_hz": 1,
+  "sources": [
+   "projectFile.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_4bit_cpu_with_fsm",
+  "repo": "https://github.com/jacquygis/jku-tt06-MiniCPU",
+  "commit": "f3db638f1a38b5bdcc06c1757d550b40f76bb27b",
+  "title": "4-Bit CPU mit FSM",
+  "author": "Jacqueline Gislai",
+  "description": "Mini CPU, that can do simple calculations and logic operations as well as storing and loading values and execute shifting operations",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_4bit_cpu_with_fsm.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_7seg_animated",
+  "repo": "https://github.com/adennen/tt06-arond-project",
+  "commit": "61634a0851094493b6f77a0b4e780abdecf41292",
+  "title": "Animated 7-segment character display",
+  "author": "Aron Dennen",
+  "description": "Displays 7-segment characters with animation",
+  "language": "Verilog",
+  "clock_hz": 12500000,
+  "sources": [
+   "tt_um_7seg_animated.v",
+   "segment_animator.v",
+   "clock_divider.v",
+   "pwm.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_8bitALU",
+  "repo": "https://github.com/EdricOngKhaiJieh/8bitALU_verilog",
+  "commit": "f9bcfd7d3cb6da2972d1678d9ec5e9402ae9eecb",
+  "title": "8bit ALU",
+  "author": "David Parent,Chih-Kaun Ho, Edric Ong",
+  "description": "Building a simple 8-bit unsigned Arithmetic logic unit (ALU)",
+  "language": "Verilog",
+  "clock_hz": 1000,
+  "sources": [
+   "ALU_test.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_8bit_cpu",
+  "repo": "https://github.com/ramyadhadidi/tt06-8bit-cpu",
+  "commit": "885b5b338e37e554a2cdce4324f3a225b923d3c0",
+  "title": "8-Bit CPU In a Week",
+  "author": "Ramyad Hadidi",
+  "description": "8-bit Single-Cycle CPU",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt06-8bit-cpu.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_ADPCM_COMPRESSOR",
+  "repo": "https://github.com/hesscharlie/tt06-ADPCM-Compressor",
+  "commit": "0d6f738b1b678284285b3109dd56587bb0ebbfda",
+  "title": "ADPCM Encoder Audio Compressor",
+  "author": "Charlie Hess, Emil Ivanov",
+  "description": "Accepts a microphone PDM input and returns an ADPCM encoded/compressed ouput",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_ADPCM_COMPRESSOR.v",
+   "CIC_ADPCM_Wrapper.v",
+   "CICDecimatorVerilogBlock.v",
+   "ima_adpcm_enc.v"
+  ],
+  "tiles": "2x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_ALU",
+  "repo": "https://github.com/JoseKaisen/ALU_3bits",
+  "commit": "aef5319d47e2f6644e4df935d932ae1136e0cc20",
+  "title": "3-bit ALU",
+  "author": "Jos\u00e9 Ra\u00f1a G\u00e1mez",
+  "description": "This device is a 3-bit ALU that generates 5 operations in parallel. The operations that the ALU performs are: addition, subtraction, multiplication, division and modulo operation.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "ALU_3bits_Top.v",
+   "ALU_ArithmeticOperators.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_ALU_DECODERS",
+  "repo": "https://github.com/luisquezada93/-tt06-ALU-Decoders-Luis",
+  "commit": "c38b4b759d4850d8f1b0eb04eee6b5446128615c",
+  "title": "ALU with a Gray and Octal decoders",
+  "author": "Luis Antonio Quezada Santos, Santiago Robledo Acosta, Jos\u00e9 Miguel Rocha P\u00e9rez",
+  "description": "This is a simple 3 bit ALU with 4 operations: Substraction, Addition, XOR and AND which its output is conected to an Octal and Gray Decoders.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_ALU_DECODERS.v",
+   "Proyecto_Final.v",
+   "ALU3B.v",
+   "Decod_Octal.v",
+   "Decod_Gray.v",
+   "Mux2_1_14b.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_BoothMulti_hhrb98",
+  "repo": "https://github.com/HHRB98/UACJ-MIE-booth4",
+  "commit": "3bcd282f0393ee190bb0816c095b64208e07edb8",
+  "title": "UACJ-MIE-Booth 4",
+  "author": "UACJ Group A",
+  "description": "Booth 4 multiplier",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_BoothMulti_hhrb98.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_Burrows_Katie",
+  "repo": "https://github.com/davidparent/tt_resistor_test",
+  "commit": "833ed8ac5c4a3054f96589388386a88fd70ed5db",
+  "title": "QIF Neuron",
+  "author": "Katie Burrows and David Parent",
+  "description": "Models a QIF spiking neuron ",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_CDMA_Santiago",
+  "repo": "https://github.com/Santiago-Robledo/tt06-CDMA-2024",
+  "commit": "b2b684ab80bc665b7727627697380ec67fb67a1c",
+  "title": "CDMA_2024",
+  "author": "Santiago Robledo Acosta, J\u00f3se Miguel Rocha P\u00e9rez",
+  "description": "This is a CDMA circuit for lab testing in order to see the properties of Gold Codes in an Osciloscope",
+  "language": "Verilog",
+  "clock_hz": 1000000,
+  "sources": [
+   "tt_um_CDMA_Santiago.v",
+   "cdma.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_CKPope_top",
+  "repo": "https://github.com/CKPope/tt06-verilog-template",
+  "commit": "c93539faf09c864f1e4ed1ac31a8b16fcb5d7b73",
+  "title": "X/Y Controller",
+  "author": "Charles Pope",
+  "description": "Two-Axis position Controller (4 bits of range per axis)",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_CKPope_top.v",
+   "Compx1.v",
+   "Compx4.v",
+   "Mealy_SM.v",
+   "input_synch.v",
+   "target_reg.v",
+   "ud_counter.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_CodHex7seg",
+  "repo": "https://github.com/vicmcantes/decodificador-binario-a-7-segmentos-hexadecimal",
+  "commit": "64611ec92d3583bea9dfec71bc99bc6fdc0eb196",
+  "title": "Decodificador binario a display 7 segmentos hexadecimal",
+  "author": "Victor Manuel Cante Saloma",
+  "description": "Muestra un n\u00famero binario de 4 bits en un diplay de 7 segmentos (\u00e1nodo com\u00fan) en hexadecimal",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_CodHex7seg.v",
+   "CodHex7seg.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_Counter_1_shivam",
+  "repo": "https://github.com/aryan-kannaujiya/tt06-verilog-template",
+  "commit": "37c022dd46623c403b3b856480e505754e5bc4d2",
+  "title": "8-bit Binary Counter",
+  "author": "Aryan kannaujiya, Shivam Bhardwaj and Ambika Prasad Shah",
+  "description": " This Verilog module defines a synchronous 8-bit counter, where the count increments on each rising edge of the clock input (clk). Additionally, it features an asynchronous reset input (rst_n), which,0 when activated, sets the counter output (out) to zero regardless of the clock signal.",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_Counter.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_DigitalClockTop",
+  "repo": "https://github.com/HUZAIFA-TARIQ/GIKI-TapeOut-2",
+  "commit": "cdf32ed9e79148d984ef89d0fa0bbafb439eb805",
+  "title": "TDM Digital Clock",
+  "author": "Hassan & Huzaifa tariq",
+  "description": "a digital clock that uses time division multiplexing, using 8 outputs to drive six seen segmetns displas",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "Digital_clock.v",
+   "bcd_to_SSG.v",
+   "slow_clock.v",
+   "tt_um_DigitalClockTop.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_FanCTRL_DomnikBrandstetter",
+  "repo": "https://github.com/DomnikBrandstetter/jku-tt06-PID_FanCTRL",
+  "commit": "7b47de56ddd43f927b377330f080a43381f62bc4",
+  "title": "PI-Based Fan Controller",
+  "author": "Dominik Brandstetter",
+  "description": "Temperature Based Fan Speed Controller",
+  "language": "Verilog",
+  "clock_hz": 1000000,
+  "sources": [
+   "tt_um_FanCTRL.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_I2C_to_SPI",
+  "repo": "https://github.com/ReinstatedSamit/tt_um_I2C_to_SPI",
+  "commit": "bbb595f4dae6e6f939e843ea13636fa2a7192956",
+  "title": "TinyTapeout SPI Master",
+  "author": "Samit & Fahim",
+  "description": "SPI Msster ",
+  "language": "Verilog",
+  "clock_hz": 400000,
+  "sources": [
+   "tt_um_I2C_to_SPI.v",
+   "tt_um_I2C_SPI_Wrapper.v",
+   "simple_spi_top.v",
+   "i2c_to_wb_top.v",
+   "i2c_to_wb_if.v",
+   "i2c_to_wb_fsm.v",
+   "i2c_to_wb_config.v",
+   "glitch_filter.v",
+   "fifo4.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_JamesTimothyMeech_inverter",
+  "repo": "https://github.com/JamesTimothyMeech/tt06-programmable-thing",
+  "commit": "0f6eaea4cc37f3142418e4cbd9a57fdda0808455",
+  "title": "Programmable Thing",
+  "author": "James Meech",
+  "description": "One inverter and a programmable resistor with one terminal connected to ground",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_LFSR_shivam",
+  "repo": "https://github.com/beaprog/tt06-LFSR",
+  "commit": "6bffe5f606707446700dc5dc43db8fa4d6a74394",
+  "title": "10-bit Linear feedback shift register",
+  "author": "Shivam Bhardwaj, Sachin Sharma, Pankaj Lodhi and Ambika Prasad Shah",
+  "description": "This Verilog module implements a 10-bit Linear Feedback Shift Register (LFSR) for generating pseudo-random sequences with clock and reset inputs.",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_LFSR.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_MATTHIAS_M_PAL_TOP_WRAPPER",
+  "repo": "https://github.com/matztron/tt06-PAL",
+  "commit": "f0a64eb707d595e4dfc36c524a60de3403d0d7da",
+  "title": "easy PAL",
+  "author": "Matthias Musch",
+  "description": "This is a simple PAL device with shift-register based (re)configuration",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "PAL.v",
+   "stride.v",
+   "crosspoint.v",
+   "reduce_and.v",
+   "reduce_or.v",
+   "sr.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_MNSLab_BLDC",
+  "repo": "https://github.com/BatuCem/tt06-mnslab-bldc-0",
+  "commit": "0d6ce2c0a5b0b1780600dd711800506df73fdf3e",
+  "title": "Universal Motor and Actuator Controller",
+  "author": "Assoc. Prof. Din\u00e7er G\u00f6kcen, Ethem Bu\u011fra Arslan, Batu Cem \u00d6zyurt",
+  "description": "bldc motor controller and autotuner for controller by MNS lab",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "project.v",
+   "bldc_esc.v",
+   "Divider32bit.v",
+   "I2C_SLAVE_4.v",
+   "pid_tuner.v",
+   "Register_Module.v",
+   "TOP_MODULE_1.v"
+  ],
+  "tiles": "4x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_MichaelBell_latch_mem",
+  "repo": "https://github.com/MichaelBell/tt06-memory",
+  "commit": "9ba7c7d578af66f720422faec75cd3a53f291473",
+  "title": "Latch RAM (64 bytes)",
+  "author": "Mike Bell",
+  "description": "64 byte RAM built out of latches",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "latch_memory.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_MichaelBell_tinyQV",
+  "repo": "https://github.com/MichaelBell/tt06-tinyQV",
+  "commit": "0d835e1b6d6b50d286636be224f873f3d8d38220",
+  "title": "TinyQV Risc-V SoC",
+  "author": "Michael Bell",
+  "description": "A Risc-V SoC for Tiny Tapeout",
+  "language": "Verilog",
+  "clock_hz": 64000000,
+  "sources": [
+   "project.v",
+   "tinyQV/cpu/tinyqv.v",
+   "tinyQV/cpu/alu.v",
+   "tinyQV/cpu/core.v",
+   "tinyQV/cpu/counter.v",
+   "tinyQV/cpu/cpu.v",
+   "tinyQV/cpu/decode.v",
+   "tinyQV/cpu/mem_ctrl.v",
+   "tinyQV/cpu/qspi_ctrl.v",
+   "tinyQV/cpu/register.v",
+   "tinyQV/peri/uart/uart_tx.v",
+   "tinyQV/peri/uart/uart_rx.v",
+   "tinyQV/peri/spi/spi.v"
+  ],
+  "tiles": "2x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_PWM",
+  "repo": "https://github.com/Noe-Reyes/PWM",
+  "commit": "a019723e883c810ba2bd27dd6776eeefe4427ce9",
+  "title": "PWM",
+  "author": "NoeReyes",
+  "description": "This project involves Pulse Width Modulation, enabling the duty cycle to be adjusted between 10% and 90% using switches.",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_PWM.v",
+   "PWM.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_PWM_Controller",
+  "repo": "https://github.com/Yuchen1203/tt06-PWM-Controller",
+  "commit": "ef53d50f282b8eaf019ed4e0460e72bfcf8a58f3",
+  "title": "PWM Controller",
+  "author": "Ziyi Zhao, Yuchen Ma",
+  "description": " A Low-Cost Pulse Width Modulation (PWM) Controller",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "PWM.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_PWM_Sine_UART",
+  "repo": "https://github.com/JerryAvila06/PWM_Sinewave",
+  "commit": "742058e4706912992813d3a16d64aa516a10038d",
+  "title": "PWM_Sinewave_UART",
+  "author": "Luis Gerardo Avila",
+  "description": "This project is a PWM signal generator that creates a sine wave, with frequency variation between 100 Hz and 700 Hz with steps of 100 in 100 Hz, which is manipulated through a UART interface",
+  "language": "Verilog",
+  "clock_hz": 25000000,
+  "sources": [
+   "tt_um_PWM_Sine_UART.v",
+   "impl_top.v",
+   "uart_rx.v",
+   "uart_tx.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_QIF_8bit",
+  "repo": "https://github.com/davidparent/tt_um_tt6_verilog_davidparent",
+  "commit": "eff2594172b32b92132bb055c77b180a601208a4",
+  "title": "8 Bit Digital QIF",
+  "author": "David Parent",
+  "description": "The circuit will spike when the input is positive.  It will reset when the signal exceeds a predetermined value",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "QIFNeuron.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_S2P",
+  "repo": "https://github.com/ricardorocha1202/Serie_Parallel",
+  "commit": "54b6713ab10c3fb827979c699bbd13a835772296",
+  "title": "Serial to Parallel Register",
+  "author": "Ricardo M. Rocha Torres",
+  "description": "This is a simple Serial to Parallel Register",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_S2P.v",
+   "Serie_Paralelo.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_SJ",
+  "repo": "https://github.com/SiliconJackets/tt06-verilog-template",
+  "commit": "6c256bd56aefaa20b0c786a123836a404c8b0069",
+  "title": "SiliconJackets_Systolic_Array",
+  "author": "SiliconJackets",
+  "description": "a tiny systolic array capable of row stationary operation",
+  "language": "SystemVerilog",
+  "clock_hz": 25000000,
+  "sources": [
+   "tt_um_SJ.sv",
+   "top.sv",
+   "topLevelControl.sv",
+   "PE.sv"
+  ],
+  "tiles": "3x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_SteffenReith_ASGTop",
+  "repo": "https://github.com/SteffenReith/TT06_ASG",
+  "commit": "d46a7949e5a7f5f3904d84a53e0f7cb90023fd2f",
+  "title": "ASG",
+  "author": "Steffen Reith",
+  "description": "An Alternating Step Generator to generate (pseudo)random bit with huge period length",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "SteffenReith_ASGTop.v",
+   "ASG.v",
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_SteffenReith_PiMACTop",
+  "repo": "https://github.com/SteffenReith/TT06_PiMac",
+  "commit": "e63a5e0f3b42d21b8bef56ef695a7ba07ca16095",
+  "title": "PiMAC",
+  "author": "Steffen Reith",
+  "description": "A simple pipelined multiply and accumulate unit to compute a*b+c",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "PiMAC.v",
+   "SteffenReith_PiMACTop.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_TT06_SAR_wulffern",
+  "repo": "https://github.com/wulffern/tt06-sar",
+  "commit": "d984a8fd2ff3b8c06f39e494a74959d559f3c8c2",
+  "title": "TT06 8-bit SAR ADC",
+  "author": "Carsten Wulff",
+  "description": "8-bit Successive Approximation Register ADC",
+  "language": "Analog",
+  "clock_hz": 4000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_UABCReloj",
+  "repo": "https://github.com/Miguelgrc032024/UABCReloj",
+  "commit": "14b0e7958ba826e56d41c4460937a3801e6fe76b",
+  "title": "24 H Clock",
+  "author": "UABC Team",
+  "description": "typical 23h-format 4 digits clock. Two digits for hours and the other for minutes.",
+  "language": "Verilog",
+  "clock_hz": 1000000,
+  "sources": [
+   "tt_um_UABCReloj.v",
+   "topReloj23B3.v",
+   "c_ame09.v",
+   "c_america09.v",
+   "c_div2.v",
+   "c_mel04.v",
+   "c_mel05.v",
+   "c_melissa05.v",
+   "c_uriel023c.v",
+   "count2b.v",
+   "decod.v",
+   "demux.v",
+   "divisorf_b.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_Uart_Transciver",
+  "repo": "https://github.com/theuppercaseguy/GIKI-Tapeout",
+  "commit": "00cb1c265b1513e1146560ba5ed19a0ee636ca84",
+  "title": "UART Transceiver",
+  "author": "Saad Khan, Saim Iqbal",
+  "description": "8 bit data frame, with little endian transmit and receive signals",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "Debouncer.v",
+   "reciver.v",
+   "Transmitter.v",
+   "UART_Transciver_50mhz.v",
+   "Uart_Transciver_Top.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_adammaj",
+  "repo": "https://github.com/adam-maj/tt06",
+  "commit": "6f2bb55767ae02f1e8c20d589f19e0eb53114de7",
+  "title": "Tiny ALU",
+  "author": "Adam Majmudar",
+  "description": "A super simple ALU from my GPU design",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "alu.v",
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_advanced_counter",
+  "repo": "https://github.com/k12005911/jku-tt06-advanced-counter",
+  "commit": "2990ffe2365941f41f667b63123d321ac88dd789",
+  "title": "jku-tt06-advanced-counter",
+  "author": "Martin Putz",
+  "description": "Multi-Digit Counter with changeable maximum values and carry over.",
+  "language": "Verilog",
+  "clock_hz": 1000000,
+  "sources": [
+   "tt_um_advanced_counter.v",
+   "modeselect.v",
+   "synchronizer.v",
+   "decodeshift.v",
+   "decoder.v",
+   "counter.v",
+   "input_trigger.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_aerox2_jrb8_computer",
+  "repo": "https://github.com/AeroX2/tt06-jrb8-computer",
+  "commit": "b128befda85fcb04d8c6914b6747ca0551debb1f",
+  "title": "The James Retro Byte 8 computer",
+  "author": "James Ridey",
+  "description": "A 8bit microprocessor built from the ground up (nand2tetris)",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "alu.sv",
+   "cmp.sv",
+   "cu.sv",
+   "jmp.sv",
+   "spi.sv",
+   "tt_um_aerox2_jrb8_computer.sv"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_aiju_8080",
+  "repo": "https://github.com/aiju/tt06-aiju-8080",
+  "commit": "81601ef6eb4dda2f359e8d91cca1aa1f51ebd17a",
+  "title": "8080 CPU",
+  "author": "Emily Schmidt",
+  "description": "It's an Intel 8080-compatible CPU core that can hopefully run Microsoft BASIC, CP/M, etc.",
+  "language": "Verilog",
+  "clock_hz": 1000000,
+  "sources": [
+   "tt_um_aiju_8080.v",
+   "bus_if.v",
+   "cpu.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_aleena",
+  "repo": "https://github.com/aleena-duk/tinytapeoutsig",
+  "commit": "d5813adf9437ff2fa69c2d7bb37f754786787018",
+  "title": "Analog Sigmoid",
+  "author": "aleena",
+  "description": "Activation functions for neuromorphic computing",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_alexsegura_pong",
+  "repo": "https://github.com/alex-segura/tt06-pong",
+  "commit": "dab9f8b3fb9bbaca501e21cef5d3dcb33f9b22a5",
+  "title": "Pong",
+  "author": "Alex Segura",
+  "description": "2-player pong game",
+  "language": "Verilog",
+  "clock_hz": 25175000,
+  "sources": [
+   "tt_um_alexsegura_pong.v",
+   "pong.v",
+   "encoder.v",
+   "debounce.v",
+   "paddle.v",
+   "hvsync_generator.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_alfiero88_VCII",
+  "repo": "https://github.com/alfiero88/tt06-VCII",
+  "commit": "d1d026692b73691858510655476cfe986012941a",
+  "title": "VCII",
+  "author": "Alfiero Leoni",
+  "description": "Simple Voltage Conveyor",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_algofoogle_tt06_grab_bag",
+  "repo": "https://github.com/algofoogle/tt06-grab-bag",
+  "commit": "ef595890f89ff613a3c9c5c88a91db110139d3e1",
+  "title": "TT06 Grab Bag",
+  "author": "algofoogle (Anton Maurovic)",
+  "description": "A few analog/mixed-signal experiments with a 24-bit VGA pattern generator as the highlight",
+  "language": "Analog",
+  "clock_hz": 25000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_alu",
+  "repo": "https://github.com/brtgio/UART_4-bits_ALU_System",
+  "commit": "d12b1162b3da999eca2c4b5d2e9b300988aa3903",
+  "title": "SumLatchUART_System",
+  "author": "Gilberto Ramos Valenzuela",
+  "description": " 4 bit adder",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "four_bit_alu.v",
+   "project.v",
+   "alu.v",
+   "latch_2x8.v",
+   "uart_tx.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_analog_factory_test",
+  "repo": "https://github.com/smunaut/tt06-analog-factory-test",
+  "commit": "aef82ab82ba589de58f135e77791a5ac5a084442",
+  "title": "TT06 Analog Factory Test",
+  "author": "Sylvain Munaut",
+  "description": "Test structures for TT06 analog support",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_analog_loopback",
+  "repo": "https://github.com/TinyTapeout/tt06-analog-loopback",
+  "commit": "18fd5544223121cd275237152ddb34d83e7830c5",
+  "title": "Analog loopback",
+  "author": "Matt Venn",
+  "description": "Analog loopback test",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_ancho",
+  "repo": "https://github.com/LuisVazpez12/PWM_configurable",
+  "commit": "a5eb66c983b6e4d0f352cbe65a5b952ce056e324",
+  "title": "Circuito PWM con ciclo de trabajo configurable",
+  "author": "Maria Fernanda Tovany Salvador, Javier Trucios Alonso & Luis David Vazquez Perez",
+  "description": " A partir de tres senales de entrada digitales selecciona el ciclo de trabajo de salida (PWM).",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_ancho.v",
+   "ancho.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_andrewtron3000",
+  "repo": "https://github.com/andrewtron3000/tt06-verilog-template",
+  "commit": "4e0a338e8642ad320ac7eca58951cf19140bc519",
+  "title": "Rule 30 Engine!",
+  "author": "andrewtron3000",
+  "description": "Iterate Rule 30 Cellular Automaton",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "project.v",
+   "mkRule30Driver.v",
+   "mkRule30.v",
+   "Counter.v",
+   "SizedFIFO.v",
+   "FIFO1.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_andychip1_sn74169",
+  "repo": "https://github.com/andychip1/sn74169",
+  "commit": "cdab2c267cc94306c23f4e0c6a62559c30e6bed3",
+  "title": "sn74169",
+  "author": "andychip1",
+  "description": "up down counter",
+  "language": "Verilog",
+  "clock_hz": 1000000,
+  "sources": [
+   "project.v",
+   "sn74169.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_argunda_tiny_opamp",
+  "repo": "https://github.com/argunda/tt06-tiny-opamp",
+  "commit": "56dd4f9729508e85baf8dec3c273e403718b9926",
+  "title": "Tiny Opamp",
+  "author": "argunda",
+  "description": "Super simple two stage opamp without miller compensation",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_array_multiplier_hhrb98",
+  "repo": "https://github.com/HHRB98/Array-multiplier",
+  "commit": "f5291c90038acf79065f3d48129c7e8ce8fe0348",
+  "title": "Array Multiplier",
+  "author": "UACJ Group A",
+  "description": "Array Multiplier",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_array_multiplier_hhrb98.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_bit_ctrl",
+  "repo": "https://github.com/kdotom/bit_ctrl",
+  "commit": "d58e2a8754b9dd4af211d38ee3eb788c1476c85e",
+  "title": "Bit Control",
+  "author": "K Opong-Mensah",
+  "description": "Bit pattern cycle on every clock cycle.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_bomba1",
+  "repo": "https://github.com/arizaga1/Latin_bomba",
+  "commit": "62d773d6f0c1fd22684e322ba0ab0db1bfea99cb",
+  "title": "Latin_bomba",
+  "author": "Arizaga Silva",
+  "description": "Circuito de control basado en maquina de estados para controlar el llenado de un deposito de agua a traves de una bomba",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_bomba1.v",
+   "bomba1.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_calculator_muehlbb",
+  "repo": "https://github.com/muehlbachler-b/jku-tt06-16bit-calculator-muehlb",
+  "commit": "4dccd9997c2671cc903a5778a8613520a09f1810",
+  "title": "16-bit calculator",
+  "author": "Benedikt Muehlbachler",
+  "description": "calculator using 16-bit ALU with 8-bit IO-data port reading/writing data",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_calculator_muehlbb.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_cejmu_riscv",
+  "repo": "https://github.com/CEJMU/tt06_tinyrv1",
+  "commit": "defe915e0b6acd64ab23a3e52857420947b1b0ae",
+  "title": "TinyRV1 CPU",
+  "author": "Prof. Dr. Matthias Jung, Jonathan Hager, Philipp Wetzstein",
+  "description": "TinyRV1 compliant CPU that has to be attached to an external SPI memory. The ISA is described in the documentation",
+  "language": "Verilog",
+  "clock_hz": 12000000,
+  "sources": [
+   "tt_um_cejmu_riscv.v"
+  ],
+  "tiles": "3x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_chatgpt_rsnn_paolaunisa",
+  "repo": "https://github.com/Andreou-JHULabOrg/tinytapeout_06_chatgpt_rsnn",
+  "commit": "ee362f748299c2480ccb546c884cba3633f8ac37",
+  "title": "ChatGPT designed Recurrent Spiking Neural Network",
+  "author": "Paola Vitolo, Michael Tomlinson, ChatGPT-4, Gian Domenico Licciardo, Andreas Andreou - pvitolo1@jh.edu",
+  "description": "Programmable recurrent spiking neural network with 9 recurrent LIF neurons ( 3 input - 3 output ) with fully programmable weights (8-bit)",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_chatgpt_rsnn_paolaunisa.v",
+   "LeakyIntegrateFireNeuron.v",
+   "LeakyIntegrateFireNeuron_test.v",
+   "MemoryCU.v",
+   "RecurrentSpikingNeuron.v",
+   "RecurrentSpikingNeuron_test.v",
+   "register.v",
+   "RSNN_TopModule.v",
+   "SpikingNeuronLayer.v",
+   "SpikingNeuronLayer_test.v",
+   "ThreeLayerNeuralNetwork.v",
+   "FIPO_Memory.v"
+  ],
+  "tiles": "3x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_chip_rom",
+  "repo": "https://github.com/TinyTapeout/tt-chip-rom",
+  "commit": "cbc69c5edf0aaddbc88027b7b711aa362aef7164",
+  "title": "Chip ROM",
+  "author": "Uri Shaked",
+  "description": "ROM with information about the chip",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_chip_rom.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_chisel_hello_schoeberl",
+  "repo": "https://github.com/schoeberl/tt06-chisel-hello",
+  "commit": "662174351a51f09d4ea0a5881bfd2835dc70978f",
+  "title": "Chisel Hello World",
+  "author": "Martin Schoeberl",
+  "description": "A Chisel Hello World with Counting on the 7-segment display and showing/playing Morse Code of hello world",
+  "language": "Chisel",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_chisel_hello_schoeberl.v",
+   "ChiselTop.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_chisel_pong",
+  "repo": "https://github.com/tjarker/tiny-tapeout-pong",
+  "commit": "cb158b5c50b3ae77fdcc4b879c235b03492da7af",
+  "title": "Chisel Pong",
+  "author": "Tjark Petersen",
+  "description": "A basic Pong game using VGA implemented in Chisel.",
+  "language": "Chisel",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_chisel_pong.v",
+   "ChiselTop.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_cmerrill_pdm",
+  "repo": "https://github.com/cmerrill/tt06-cmerrill",
+  "commit": "aa01d2461c3bcc04a40e970cc05fa55666e47b69",
+  "title": "Parallel / SPI modulation tester",
+  "author": "Chris Merrill",
+  "description": "PDM/PWM/PFM waveform output based on digital data in",
+  "language": "Amaranth",
+  "clock_hz": 50000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_coloquinte_moosic",
+  "repo": "https://github.com/Coloquinte/locked-tapeout",
+  "commit": "0936052d2e32f802bd040e6ce9384ab1b025b0ed",
+  "title": "Moosic logic-locked design",
+  "author": "Gabriel Gouvine",
+  "description": "8-bit counter locked with Moosic logic locking",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "locked_counter.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_couchand_cora16",
+  "repo": "https://github.com/couchand/tt06-cora16",
+  "commit": "6c2688c68d55da29e970b6b656358e535ee0afb3",
+  "title": "CORA-16",
+  "author": "Andrew Dona-Couch",
+  "description": "Simple 16-bit CPU",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "cpu.v",
+   "decoder.v",
+   "alu.v",
+   "spi.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_couchand_dual_deque",
+  "repo": "https://github.com/couchand/tt06-dual-deque",
+  "commit": "5283a24440b233609b8f9e1e7ecf4588fa725cf4",
+  "title": "Dual Deque",
+  "author": "Andrew Dona-Couch",
+  "description": "Dual byte-width double-ended queues",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "dual_deque.v",
+   "deque.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_csit_luks",
+  "repo": "https://github.com/jk2102/tt06-csit-luks",
+  "commit": "218072f2d4ca4355cd5866f95912e9215452d2cc",
+  "title": "CSIT-Luks",
+  "author": "CSIT Team (Jan Furlan, Jurica Ga\u0161par, Marko Marinovi\u0107, Tin Sori\u0107, Ivan \u0160tignedec, Dino Terman, Jurica Kundrata)",
+  "description": "Camera lighting settings recommender.",
+  "language": "Verilog",
+  "clock_hz": 1000,
+  "sources": [
+   "tt_um_csit_luks.v",
+   "rotational_encoder/rotational_encoder.v",
+   "seven_seg/seven_seg.v",
+   "fsm/fsm.v",
+   "spi_flash/spi_flash.v",
+   "spi_sensor/spi_sensor.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_devinatkin_fastreadout",
+  "repo": "https://github.com/devinatkin/tt06-fastreadout",
+  "commit": "3304c13567f167b9e856332b249de98ed436d53c",
+  "title": "Fast Readout Image Sensor Prototype",
+  "author": "Devin Atkin",
+  "description": "This Project Pretends to be an Image Sensor, It's not an Image Sensor",
+  "language": "Verilog",
+  "clock_hz": 50000,
+  "sources": [
+   "tt_um_devinatkin_fastreadout.v",
+   "frequency_counter.v",
+   "frequency_module.v",
+   "shift_register.v",
+   "repeated_add_multiplier.v",
+   "output_parallel_to_serial.v"
+  ],
+  "tiles": "2x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_dgkaminski",
+  "repo": "https://github.com/dgkaminski/tto6-submission",
+  "commit": "775e124468f88ca72b5277bd402ab9832f296187",
+  "title": "4-Bit ALU",
+  "author": "Daniel Kaminski",
+  "description": "4-Bit ALU with Cornell ECE2300 op-code instructions.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "adder.v",
+   "alu.v",
+   "control.v",
+   "fullAdder.v",
+   "logical.v",
+   "shifter.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_dieroller_nathangross1",
+  "repo": "https://github.com/nathangross1/tt06-verilog-template",
+  "commit": "2b11416dda44f3f172a2d9f5a60a9baf9e836ff8",
+  "title": "Die Roller",
+  "author": "Nathan Gross",
+  "description": "Generates a random number when rolled with input 1-99",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_digitaler_filter_rathmayr",
+  "repo": "https://github.com/NicoRathmayr/jku-tt06-Digitaler-Filter",
+  "commit": "9c7fb254f298a02c8900c089bf1838d160e7b945",
+  "title": "Digitaler Filter",
+  "author": "Nico Rathmayr",
+  "description": "FIR-Filter using two coefficents to filter 8-bit signal",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_digitaler_filter_rathmayr.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_disp1",
+  "repo": "https://github.com/mastrogippo/tt06-verilog_test",
+  "commit": "a5f65ee0818c2577d0fdd6e0fbbd3ba5cdab4eb5",
+  "title": "Display test 1",
+  "author": "Mastro Gippo",
+  "description": "just a test",
+  "language": "Verilog",
+  "clock_hz": 10000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_dlmiles_muldiv8",
+  "repo": "https://github.com/dlmiles/tt06-muldiv8",
+  "commit": "21522f0b94cffd44e2ffdcf0ea0e1ca0781bb296",
+  "title": "MULDIV unit (8-bit signed/unsigned)",
+  "author": "Darryl Miles",
+  "description": "Combinational Multiply and Divide Unit (signed and unsigned)",
+  "language": "SpinalHDL",
+  "clock_hz": 0,
+  "sources": [
+   "top_tt_um_dlmiles_muldiv8.v",
+   "pdk_sky130/sky130_fd_sc_hd__dlrtp.v",
+   "TT06MULDIV8Top.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_dlmiles_muldiv8_sky130faha",
+  "repo": "https://github.com/dlmiles/tt06-muldiv8-sky130faha",
+  "commit": "742257d48f84c40fb003960652fd49767e3d0857",
+  "title": "MULDIV unit (8-bit signed/unsigned) with sky130 HA/FA cells",
+  "author": "Darryl Miles",
+  "description": "Combinational Multiply and Divide Unit (signed and unsigned)",
+  "language": "SpinalHDL",
+  "clock_hz": 0,
+  "sources": [
+   "top_tt_um_dlmiles_muldiv8_sky130faha.v",
+   "pdk_sky130/sky130_fd_sc_hd__dlrtp.v",
+   "pdk_sky130/sky130_fd_sc_hd__fa.v",
+   "pdk_sky130/sky130_fd_sc_hd__ha.v",
+   "TT06MULDIV8Top.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_dlmiles_poc_fskmodem_hdlctrx",
+  "repo": "https://github.com/dlmiles/tt06-poc-fskmodem-hdlctrx",
+  "commit": "7b4948a1b3dc44e420fe74266939ab9e661b2abf",
+  "title": "FSK Modem +HDLC +UART (PoC)",
+  "author": "Darryl Miles",
+  "description": "FSK Modem w/ HDLC transciever + UART (PoC digital side)",
+  "language": "SpinalHDL",
+  "clock_hz": 0,
+  "sources": [
+   "top_tt_um_dlmiles_poc_fskmodem_hdlctrx.v",
+   "ModemTop.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_dr_skyler_clock",
+  "repo": "https://github.com/dr-skyler/tt_um_dr_skyler_clock",
+  "commit": "9d5bdb1c9d9a83bf73bd1cda6e0f8607c283bcbc",
+  "title": "Clock",
+  "author": "Hilburn",
+  "description": "ASIC Desktop Clock",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_drburke3_top",
+  "repo": "https://github.com/drburke3/SADdiff_v1",
+  "commit": "a2bbb0f112acbd9f840697c628e4b67099cc3a01",
+  "title": "SADdiff_v1",
+  "author": "Daniel Burke",
+  "description": "digital neuron component test",
+  "language": "Verilog",
+  "clock_hz": 10,
+  "sources": [
+   "tt_um_drburke3_top.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_drops",
+  "repo": "https://github.com/PloeckiPhil/jku-tt06-drops",
+  "commit": "0cb131798b9b4d5e79a7810ff5a32167ce6e82b0",
+  "title": "drops",
+  "author": "Philipp Ploeckinger",
+  "description": "Arcade Style game, which lets you collect vertical droplets on an 8x8 pixel display",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "get_input.v",
+   "action.v",
+   "display.v",
+   "tt_um_drops.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_dsatizabal_opamp",
+  "repo": "https://github.com/dsatizabal/tt06-fet-opamp",
+  "commit": "137d7bee5b41e795a7d80a588f7d210ccc6bcaeb",
+  "title": "Simple FET OpAmp with Sky130.",
+  "author": "Diego Satizabal",
+  "description": "A simple FET OpAmp",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_duk_lif",
+  "repo": "https://github.com/vyshnavthonichal/tt-um-duk-lif",
+  "commit": "5393ae679e6209f6a6849fa9c9f57bf047719295",
+  "title": "Leaky Integrate and fire neuron(LIF)",
+  "author": "Vyshnav P Dinesh",
+  "description": "Single node of integrate and fire neuron (LIF)",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_dvxf_dj8",
+  "repo": "https://github.com/dvxf/tt06-dj8",
+  "commit": "80ea9df6d49ae6d6bc66dc860e558b75b210bfdc",
+  "title": "DJ8 8-bit CPU",
+  "author": "DaveX",
+  "description": "DJ8 8-bit CPU with parallel Flash / RAM interface",
+  "language": "VHDL",
+  "clock_hz": 14000000,
+  "sources": [
+   "top.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_ejfogleman_smsdac",
+  "repo": "https://github.com/ejfogleman/ef_smsdac",
+  "commit": "65fd05492cf31a53f0d17d11e8dfa3052d8aa094",
+  "title": "8-bit DEM R2R DAC",
+  "author": "Eric Fogleman",
+  "description": "8-bit segmented mismatch-shaping R2R DAC",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "tt_um_ejfogleman_smsdac.v",
+   "ef_smsdac_top.v",
+   "ef_smsdac_sync.v",
+   "ef_smsdac_reg.v",
+   "ef_smsdac_mse.v",
+   "ef_smsdac_mse_sb.v",
+   "ef_smsdac_lfsr10_7.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_emilian_rf_playground",
+  "repo": "https://github.com/diferential/tt06-rf-playground",
+  "commit": "1628a00feac6165da7f58fa8cd87e0981f0e8994",
+  "title": "IDAC8 based on divide current by 2",
+  "author": "Emilian Miron",
+  "description": "IDAC8 based on divide current by 2.",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_enieman",
+  "repo": "https://github.com/enieman/uart_programmable_rv32i",
+  "commit": "c1d3dde23a45e62ed61d32d66a5491bd5b2f740f",
+  "title": "UART-Programmable RISC-V 32I Core",
+  "author": "Ethan Nieman",
+  "description": "RISC-V core implementing reduced set of RV32I ISA; programmable via UART",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "byte_to_word.v",
+   "neg_edge_detector.v",
+   "pos_edge_detector.v",
+   "reg_file.v",
+   "shift_register.v",
+   "synchronizer.v",
+   "tt_um_enieman.v",
+   "uart_ctrl.v",
+   "uart_rx.v",
+   "uart_top.v",
+   "uart_tx.v",
+   "word_to_byte.v"
+  ],
+  "tiles": "4x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_entwurf_integrierter_schaltungen_hadner",
+  "repo": "https://github.com/ThomasHadner/jku-tt06-pwm-analyzer-hadner",
+  "commit": "46d183d2daf2b75523dc087ece86bb4f2b82c7c4",
+  "title": "Projekt KEIS Hadner Thomas",
+  "author": "Thomas Hadner",
+  "description": "Demodulator for RC Receiver with different Outputs",
+  "language": "Verilog",
+  "clock_hz": 1000000,
+  "sources": [
+   "tt_um_entwurf_integrierter_schaltungen_hadner.v",
+   "counter.v",
+   "ones_counter.v",
+   "pwm_analyzer.v",
+   "seg7.v",
+   "uart_transmitter.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_ericsmi_weste_problem_4_11",
+  "repo": "https://github.com/ericsmi/tt06-weste-problem-4.11",
+  "commit": "aa2e74a86281efc4c1ed4c5f07e6874e7aa1dae3",
+  "title": "Measurement of CMOS VLSI Design Problem 4.11",
+  "author": "Eric Smith ",
+  "description": "Measure the delay of each design in the problem with varying load.  See project Readme for details.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "osc.v",
+   "and.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_exai_izhikevich_neuron",
+  "repo": "https://github.com/existential-ai/izhekevich_neuron",
+  "commit": "3c96176dd22af711373543317ab76e14c3fbb72f",
+  "title": "Izhikevich Neuron",
+  "author": "ExAI Dmitri Lyalikov",
+  "description": "ASIC Digital Implementation of Izhikevich Neuron Model with configurable A, B Parameters",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "exai_izhikevich_neuron.v"
+  ],
+  "tiles": "2x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_factory_test",
+  "repo": "https://github.com/TinyTapeout/tt06-factory-test",
+  "commit": "dc7e3d0969cf5719bd4c215d46ec5deaa63c98ea",
+  "title": "Tiny Tapeout 6 Factory Test",
+  "author": "Sylvain Munaut",
+  "description": "Factory test module",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_factory_test.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_faramire_gate_guesser",
+  "repo": "https://github.com/faramire/TT06-gate-guesser",
+  "commit": "d190bd6f7714877805fd3ec5e17d947ec1a4452c",
+  "title": "Gate Guesser",
+  "author": "Fabio Ramirez Stern",
+  "description": "A very simple gate guessing game - which I/O is connected to what?",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "guesser.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_faramire_stopwatch",
+  "repo": "https://github.com/faramire/TT06-simple-clock",
+  "commit": "10dec78b9429e276595893de125336b62d608b7f",
+  "title": "Simple Stopwatch",
+  "author": "Fabio Ramirez Stern",
+  "description": "A simple stopwatch counting in 100th seconds and outputing it via SPI to a MAX7219 chip controlling an 8 digit 7-segment display.",
+  "language": "Verilog",
+  "clock_hz": 1000000,
+  "sources": [
+   "stopwatch_top.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_fdc_chip",
+  "repo": "https://github.com/EduHolg/FDC_chip",
+  "commit": "d3279a5521e4e9e34c48c8815fae9ce8b2140421",
+  "title": "Frequency to digital converters (asynchronous and synchronous)",
+  "author": "Eduardo Holguin",
+  "description": "This chip combines asynchronous and synchronous frequency-to-digital converters, offering two options in a single package.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_FDC_chip.v",
+   "chip.v",
+   "FDC_sincronico.v",
+   "FDC_asincrono.v",
+   "demux.v",
+   "ripple_counter.v",
+   "reg_file.v",
+   "ff_d_fdc.v",
+   "counter.v",
+   "register.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_flappy_bird",
+  "repo": "https://github.com/RobinH08/JKU-TT06-FlappyBird",
+  "commit": "f54fd427c14ddd43bb08fd5228d63664ad9b856c",
+  "title": "Flappy Bird",
+  "author": "Robin Hohensinn",
+  "description": "Flappy Bird",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "get_input.v",
+   "action.v",
+   "display.v",
+   "tt_um_flappy_bird.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_fountaincoder_top",
+  "repo": "https://github.com/Fountaincoder/multimac",
+  "commit": "fefdb132e3d6ca2aa991921569ef08645a1014db",
+  "title": "multimac",
+  "author": "Jonny Edwards",
+  "description": "a multi use multi-hit dot product accelerator",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "deltamadd.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_fpu",
+  "repo": "https://github.com/fabricchip/tt06_um_fpu",
+  "commit": "a0db1e19141ae2860879177c93617f09242a575a",
+  "title": "Dgrid_FPU",
+  "author": "Aravind-Prasad-Abhinav-Prakash",
+  "description": "4 Input FPU for MAC at 40MHZ",
+  "language": "Verilog",
+  "clock_hz": 40000000,
+  "sources": [
+   "tt_um_fpu.v"
+  ],
+  "tiles": "4x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_frq_divider",
+  "repo": "https://github.com/brtgio/frq_divider_ROM_controled",
+  "commit": "47257925c00053a41c81b86bbb68ac2c9752087d",
+  "title": "clk frequency divider controled by rom",
+  "author": "Gilberto Ramos Valenzuela",
+  "description": "Clock divider control by ROM",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "project.v",
+   "frq_divider.v",
+   "f_select_ROM.v",
+   "clk_divider.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_fstolzcode",
+  "repo": "https://github.com/fstolzcode/tt06-tinyZuse",
+  "commit": "fcd1985da2ff437954392caaf54e7910af6283c8",
+  "title": "Tiny Zuse",
+  "author": "Florian Stolz",
+  "description": "Minimal Implementation of a Zuse Z3-style FPU for Addition/Subtraction",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "project.v",
+   "fpu.v",
+   "uart_rx.v",
+   "uart_tx.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_g3f",
+  "repo": "https://github.com/DeusJR/generador3f",
+  "commit": "c66fb9b5dba770e2746fa7081f38bafcd1d37680",
+  "title": "Generador digital trif\u00e1sico",
+  "author": "Jes\u00fas Garc\u00eda Guzm\u00e1n, Jorge Rafael Frantos Morales, Brian Isa\u00edas Landa Le\u00f3n, Alan Eduardo Peralta Fuentes, Juan Jos\u00e9 Guzm\u00e1n Lagunes, Adolfo de Jes\u00fas Garc\u00eda M\u00e9ndez, Paola Gabriela Rodr\u00edguez S\u00e1nchez, Jos\u00e9 de Jes\u00fas S\u00e1nchez Hern\u00e1ndez",
+  "description": "El proyecto consiste en un microgenerador digital trif\u00e1sico que tiene una se\u00f1al de reloj de entrada y produce tres se\u00f1ales de salida con desfases de 120\u00b0 entre s\u00ed, con el objetivo de demostrar su viabilidad y funcionalidad en aplicaciones de ingenier\u00eda el\u00e9ctrica y electr\u00f3nica.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_g3f.v",
+   "g3f.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_gabejessil_timer",
+  "repo": "https://github.com/gabejessil/tt06-verilog-template",
+  "commit": "aaf10a330eb7792b30f05dbd1caadc6b1ff1d09b",
+  "title": "2 Player Game",
+  "author": " Gabriel Silva, Tristan Peterson, Conner F",
+  "description": "Count down timer game",
+  "language": "Verilog",
+  "clock_hz": 20000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_gak25_8bit_cpu_ext",
+  "repo": "https://github.com/gak25/tt06-8bit-cpu-ext",
+  "commit": "2ccac0ec37ac16846be40052159bc8ae92431993",
+  "title": "Most minimal extension of friend's 'CPU In a Week' in a day",
+  "author": "Gregory Kollmer",
+  "description": "8-bit Single-Cycle CPU",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt06-gak25-8bit-cpu-ext.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_gray_sobel",
+  "repo": "https://github.com/DianaNatali/tt06_grayscale_sobel",
+  "commit": "eaf1b96ea2117d0325263d196315ca10acfda84c",
+  "title": "Gray scale and Sobel filter",
+  "author": "Diana Natali Maldonado Ramirez",
+  "description": "This project performs grayscale conversion and Sobel filtering with the aim of detecting edges in an image.",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "tt_um_gray_sobel.sv",
+   "top_gray_sobel.sv",
+   "parameters.svh",
+   "sobel_control.sv",
+   "sobel_core.sv",
+   "gray_scale_core.sv",
+   "spi_core.sv",
+   "spi_control.sv",
+   "async_nreset_synchronizers.sv",
+   "LFSR.sv"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_guitar_pedal",
+  "repo": "https://github.com/nanikgeorge/IntegratedGuitarPedal",
+  "commit": "e67678f8421e0f0976a94ae9b18da3b47a0e492f",
+  "title": "Integrated Distorion Pedal",
+  "author": "Nanik Adnani",
+  "description": "A simple distortion pedal circuit - taped out! (hopefully)",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_haeuslermarkus_fir_filter",
+  "repo": "https://github.com/MrMisterial/tt06-FIR_FILTER_ADAPT",
+  "commit": "247885227caf155d3a5144f5f97697fad07d52ed",
+  "title": "FIR Filter with adaptable coefficients",
+  "author": "Markus H\u00e4usler",
+  "description": "FIR Filter with configurable coefficients via serial interface",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_haeuslermarkus_fir_filter.v",
+   "fir_main.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_histefan_top",
+  "repo": "https://github.com/histefan/jku-tt06-snake_game",
+  "commit": "a658755e60fcc4273e1e7f7600d75b8d26528bcc",
+  "title": "Snake Game",
+  "author": "Stefan Hirschb\u00f6ck",
+  "description": "Simple implementation of the game Snake with VGA Output",
+  "language": "Verilog",
+  "clock_hz": 25179000,
+  "sources": [
+   "project.v",
+   "vga_sync.v",
+   "btn_debounce.v",
+   "synchronizer.v",
+   "draw_apple.v",
+   "draw_border.v",
+   "draw_snake.v",
+   "collision.v",
+   "rgb_select.v",
+   "snake_control.v",
+   "random_position.v",
+   "snake_update_trigger.v",
+   "snake.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_hpretl_tt06_tdc",
+  "repo": "https://github.com/iic-jku/jku-tt06-tdc-v1",
+  "commit": "beeb8db07992302216fbea7e0da7845b8ada2a2c",
+  "title": "Synthesized Time-to-Digital Converter (TDC)",
+  "author": "Harald Pretl",
+  "description": "Synthesized TDC based on an interleaved delay line",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_hpretl_tt06_tdc.v",
+   "tdc.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_hpretl_tt06_tdc_v2",
+  "repo": "https://github.com/iic-jku/jku-tt06-tdc-v2",
+  "commit": "bcbf8005357ad638f9322f2670529f496db173e8",
+  "title": "Synthesized Time-to-Digital Converter (TDC) v2",
+  "author": "Harald Pretl",
+  "description": "Synthesized TDC based on two Vernier delay rings",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_hpretl_tt06_tdc_v2.v",
+   "tdc_ring.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_hpretl_tt06_tempsens",
+  "repo": "https://github.com/iic-jku/jku-tt06-tempsens-ng",
+  "commit": "86374fe2985e8dc0e87c875ebfafb0f05a2df44a",
+  "title": "Temperature Sensor NG",
+  "author": "Harald Pretl",
+  "description": "Temperature sensor synthesized from standard cells",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "tt_um_hpretl_tt06_tempsens.v",
+   "tempsens.v",
+   "tempsens_ctrl.v",
+   "tempsens_core.v",
+   "tempsens_vdac.v",
+   "tempsens_vdac_cell.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_hsc_tdc",
+  "repo": "https://github.com/tsheaves/tt06_hsc_tdc",
+  "commit": "3b7c1775392a0b343a1ba7a2c56242b2c3b7bcd8",
+  "title": "UCSC HW Systems Collective, TDC",
+  "author": "Tyler Sheaves, Phillip Marlowe, & Dustin Richmond",
+  "description": "A tiny TDC constructed entirely of standard cells. Skywater130 FA-2 delay element",
+  "language": "SystemVerilog",
+  "clock_hz": 17241379,
+  "sources": [
+   "tt_um_hsc_tdc.sv",
+   "tdc/tdc_top.sv",
+   "tdc/pulse_gen/tdc_pg.sv",
+   "tdc/delay_line/tdc_delay_line.sv",
+   "tdc/delay_line/rca.sv",
+   "tdc/reg/capture_reg.sv",
+   "tdc/pop_count/pop_count_simple.sv"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_hsc_tdc_buf",
+  "repo": "https://github.com/phillipmmarlowe/tt06_hsc_tdc_buf_delay",
+  "commit": "2c3342e009fee165f59116a5886f76d84bfd513b",
+  "title": "UCSC HW Systems Collective, TDC - BUF2x1",
+  "author": "Phillip Marlowe, Tyler Sheaves, & Dustin Richmond",
+  "description": "A tiny TDC constructed entirely of standard cells. Skywater130 AND-2 delay element",
+  "language": "SystemVerilog",
+  "clock_hz": 17241379,
+  "sources": [
+   "tt_um_hsc_tdc.sv",
+   "tdc/tdc_top.sv",
+   "tdc/pulse_gen/tdc_pg.sv",
+   "tdc/delay_line/tdc_delay_line.sv",
+   "tdc/delay_line/rca.sv",
+   "tdc/delay_line/dand.sv",
+   "tdc/delay_line/dbuf.sv",
+   "tdc/reg/capture_reg.sv",
+   "tdc/pop_count/pop_count_simple.sv"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_hsc_tdc_mux",
+  "repo": "https://github.com/phillipmmarlowe/tt06_hsc_tdc_mux_delay",
+  "commit": "361b50b05c40bc3ff0f09963d5b7e0aac11b97e9",
+  "title": "UCSC HW Systems Collective, TDC - MUX2x1",
+  "author": "Phillip Marlowe, Tyler Sheaves, & Dustin Richmond",
+  "description": "A tiny TDC constructed entirely of standard cells. Skywater130 MUX2x1 delay element",
+  "language": "SystemVerilog",
+  "clock_hz": 40000000,
+  "sources": [
+   "tt_um_hsc_tdc.sv",
+   "tdc/tdc_top.sv",
+   "tdc/pulse_gen/tdc_pg.sv",
+   "tdc/delay_line/tdc_delay_line.sv",
+   "tdc/delay_line/dmux.sv",
+   "tdc/delay_line/conb_cells.sv",
+   "tdc/reg/capture_reg.sv",
+   "tdc/pop_count/pop_count_simple.sv"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_htfab_flash_adc",
+  "repo": "https://github.com/htfab/flash-adc",
+  "commit": "312eb07e26847df21e06ecef99efba540aa4ea6c",
+  "title": "Flash ADC",
+  "author": "htfab",
+  "description": "4-bit flash ADC with binary encoder",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_i_tree_batzolislefteris",
+  "repo": "https://github.com/Lefteris-B/i_tree",
+  "commit": "f64cf2af6737eb5276a3764de515a9b09ad8e0a7",
+  "title": "Anomaly Detection using Isolation trees",
+  "author": "Eleftherios Batzolis",
+  "description": "Uses an isolation tree to check for anomalies during the operation of a device",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "tt_um_i_tree_batzolislefteris.v",
+   "i_tree.v",
+   "IsolationTreeStateMachine.v",
+   "InputBuffer.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_ian_keypad_controller",
+  "repo": "https://github.com/mattvenn/tt06-ian-keypad-controller",
+  "commit": "4cd31615a22fdf6d52d2c99a4cfa8c74ff9f32f1",
+  "title": "Keypad controller",
+  "author": "Ian Tawileh",
+  "description": "Reads a keypad and displays the number on the 7 segment",
+  "language": "Verilog",
+  "clock_hz": 1000,
+  "sources": [
+   "project.v",
+   "keypad.v",
+   "debounce.v",
+   "decoder.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_iron_violet_simon",
+  "repo": "https://github.com/johnbentcope/iron_violet",
+  "commit": "a276d861fa2cda700f697511bb313295f9e97b10",
+  "title": "Iron Violet",
+  "author": "John Cope",
+  "description": "It's a little memory game, as a treat.",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "project.v",
+   "io_sync.v",
+   "controller.v",
+   "rng.v",
+   "timer.v",
+   "clk_div.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_ja1tye_tiny_cpu",
+  "repo": "https://github.com/JA1TYE/tt06-TYE-tiny-cpu",
+  "commit": "2501d89698e68903f30cbd2388599767cd9474b2",
+  "title": "Tiny 8-bit CPU",
+  "author": "Ryota Suzuki",
+  "description": "Tiny 8-bit CPU with SPI Flash/PSRAM controller",
+  "language": "SystemVerilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "project.sv",
+   "alu.sv",
+   "common.sv",
+   "instruction_decoder.sv",
+   "instruction_register.sv",
+   "program_counter.sv",
+   "reg_file.sv",
+   "sequencer.sv",
+   "spi_memory_controller.sv",
+   "status_register.sv",
+   "tiny_mcu.sv",
+   "mcu_peripheral.sv"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_jduchniewicz_prng",
+  "repo": "https://github.com/JDuchniewicz/tt06-PRNG",
+  "commit": "4f17439911239ba107aeb5a930fd4175945f0c2e",
+  "title": "8-bit PRNG",
+  "author": "Jakub Duchniewicz",
+  "description": "Pure Random Noise Generator using Linear Feedback Shift Register with 2 halves of the 16-bit internal states shifted in different directions and xor'ed",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_jduchniewicz_prng.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_jorgenkraghjakobsen_toi2s",
+  "repo": "https://github.com/jorgenkraghjakobsen/tt06-toi2s",
+  "commit": "f71864626039cb67e4bae4673abc16af82b73e91",
+  "title": "SPDIF to I2S decoder",
+  "author": "J\u00f8rgen Kragh Jakobsen",
+  "description": "Convert audio from SPDIF to I2S format for ClassD amp MA12070p",
+  "language": "SystemVerilog",
+  "clock_hz": 48000000,
+  "sources": [
+   "amp_if/amp_if.sv.conv.v",
+   "amp_if/amp_i2c_master.sv.conv.v",
+   "amp_if/amp_state_control.v",
+   "amp_if/clk_div.v",
+   "amp_if/timer_simple.v",
+   "amp_if/spdif_decoder.v",
+   "i2c_if/i2c_if_no_bidir.v",
+   "i2c_if/i2cSlave_define.v",
+   "i2c_if/serialInterface.v",
+   "i2c_if/timescale.v",
+   "pwm/pwm.v",
+   "rb_toi2s/rb_toi2s.sv.conv.v",
+   "toi2s_tt_top/toi2s_tt_top.sv.conv.v",
+   "tt_um_jorgenkraghjakobsen_toi2s.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_jv_sigdel",
+  "repo": "https://github.com/JVollrath/tt06_jv_sigdel_v",
+  "commit": "6725319ea7d73496fad411689efb281ca0485f81",
+  "title": "1st passive Sigma Delta ADC",
+  "author": "Joerg Vollrath",
+  "description": "External R1 and R2 and C2 realize a ADC",
+  "language": "Verilog",
+  "clock_hz": 1000,
+  "sources": [
+   "modNCnt.v",
+   "serTXa.v",
+   "sinc1.v",
+   "sinc2.v",
+   "sinc3.v",
+   "pwm.v",
+   "clkdiv.v",
+   "sigdel.v",
+   "tt_um_jv_sigdel.v"
+  ],
+  "tiles": "2x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_kevinwguan",
+  "repo": "https://github.com/kevinwguan/tt06-kevinwguan",
+  "commit": "85a58b622ff07f1705e95ab0b0e376a99c2e2e03",
+  "title": "Crossbar Array",
+  "author": "Kevin Guan",
+  "description": "Analog Matrix Multiplication with 64x64 array",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "4x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_kianV_rv32ima_uLinux_SoC",
+  "repo": "https://github.com/splinedrive/KianV-RV32IMA-RISC-V-uLinux-SoC",
+  "commit": "70facbbd14b78b76a96913c6e0e7190ca77ed816",
+  "title": "KianV uLinux SoC",
+  "author": "Hirosh Dabui",
+  "description": "A RISC-V ASIC that can boot \u03bcLinux.",
+  "language": "verilog",
+  "clock_hz": 0,
+  "sources": [
+   "spi.v",
+   "divider.v",
+   "rx_uart.v",
+   "defines_soc.vh",
+   "csr_exception_handler.v",
+   "riscv_defines.vh",
+   "rv32_amo_opcodes.vh",
+   "design_elements.v",
+   "fifo.v",
+   "mcause.vh",
+   "soc.v",
+   "alu_decoder.v",
+   "datapath_unit.v",
+   "extend.v",
+   "load_alignment.v",
+   "alu.v",
+   "csr_utilities.vh",
+   "qqspi.v",
+   "load_decoder.v",
+   "riscv_priv_csr_status.vh",
+   "multiplier_decoder.v",
+   "csr_decoder.v",
+   "clint.v",
+   "register_file.v",
+   "misa.vh",
+   "tx_uart.v",
+   "tt_um_kianV_rv32ima_uLinux_SoC.v",
+   "main_fsm.v",
+   "divider_decoder.v",
+   "multiplier_extension_decoder.v",
+   "multiplier.v",
+   "store_alignment.v",
+   "store_decoder.v",
+   "control_unit.v",
+   "kianv_harris_mc_edition.v"
+  ],
+  "tiles": "8x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_koconnor_kstep",
+  "repo": "https://github.com/KevinOConnor/tt06-kstep",
+  "commit": "98a794a3c3f6458b4456fc1abfc772b5d665b772",
+  "title": "kstep",
+  "author": "Kevin OConnor",
+  "description": "Generate step/dir pulses for stepper motor drivers",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "project.v",
+   "spiwb.v",
+   "pincfg.v",
+   "moveq.v",
+   "schedstep.v",
+   "clockcounter.v",
+   "busdispatch.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_ks_pyamnihc",
+  "repo": "https://github.com/pyamnihc/tt06_um_ks_pyamnihc",
+  "commit": "26b00f4b5be491b993244667f175b148313f6a84",
+  "title": "Karplus-Strong String Synthesis",
+  "author": "Chinmay Patil",
+  "description": "A KS String Audio Synthesizer ",
+  "language": "Verilog",
+  "clock_hz": 256000,
+  "sources": [
+   "tt_um_ks_pyamnihc.v",
+   "spi_slave_mem_interface.v",
+   "register_map.v",
+   "prbs15.v",
+   "prbs7.v",
+   "i2s_tx.v",
+   "ks_string.v"
+  ],
+  "tiles": "2x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_kwilke_cdc_fifo",
+  "repo": "https://github.com/KennethWilke/tt06-cdc-fifo",
+  "commit": "287342574432c10868820e04fdf03eae875ccf4c",
+  "title": "Clock Domain Crossing FIFO",
+  "author": "Kenneth Wilke",
+  "description": "This FIFO buffers 4-bits data asynchronously across clock domains",
+  "language": "SystemVerilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "cdc_fifo.sv",
+   "dpram.sv",
+   "cdc_fifo_read_state.sv",
+   "cdc_fifo_write_state.sv",
+   "binary_to_gray.sv",
+   "gray_to_binary.sv",
+   "synchronizer.sv"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_lancemitrex",
+  "repo": "https://github.com/lancemitrex/tt06-verilog-template",
+  "commit": "54a8ea9bcadbe32a016b00ffef3fc9a945515ead",
+  "title": "DIP Switch to HEX 7-segment Display",
+  "author": "Lance Mitrex",
+  "description": "Input Binary digit, 1 to 16 with the DIP Switch. The HEX is displayed on the 7-segment display.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_ledcontroller_Gatsch",
+  "repo": "https://github.com/Gatsch/jku-tt06-ledcontroller",
+  "commit": "4806b743af8bbe20f52643bc9ab53b6365ec2355",
+  "title": "ledcontroller",
+  "author": "Mathias Garstenauer",
+  "description": "A WS2812b addressable LED controller configurable via I2C",
+  "language": "Verilog",
+  "clock_hz": 25000000,
+  "sources": [
+   "project.v",
+   "ledcontroller.v",
+   "led.v",
+   "i2c.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_lipsi_schoeberl",
+  "repo": "https://github.com/schoeberl/tt06-lipsi",
+  "commit": "9f85676dfb8be0bb1ce16978da9a805158a5b03f",
+  "title": "Lipsi: Probably the Smallest Processor in the World",
+  "author": "Martin Schoeberl",
+  "description": "A tiny 8-bit accumulator based microprocssor.",
+  "language": "Chisel",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_lipsi_schoeberl.v",
+   "ChiselTop.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_lisa",
+  "repo": "https://github.com/kdp1965/tt06-um-lisa",
+  "commit": "71e7151f7ae0742d06a9302aa888a4836e294f7b",
+  "title": "LISA 8-Bit Microcontroller",
+  "author": "Ken Pettit",
+  "description": "8-Bit Microcontroller SOC with 128 bytes DFFRAM module",
+  "language": "Verilog",
+  "clock_hz": 22000000,
+  "sources": [
+   "tt_um_lisa.v",
+   "RAM32.v",
+   "lisa_core.v",
+   "lisa_dbg.v",
+   "lisa_div.v",
+   "lisa_periph.v",
+   "lisa_io_mux.v",
+   "lisa_qqspi.v",
+   "lisa_qspi_controller.v",
+   "lisa_rx8n.v",
+   "lisa_tx8n.v",
+   "lisa_i2c.v",
+   "debug_ctrl.v",
+   "debug_autobaud.v",
+   "debug_brg.v",
+   "debug_regs.v",
+   "data_cache8.v",
+   "inst_cache.v",
+   "i2c_master_byte_ctrl.v",
+   "i2c_master_bit_ctrl.v",
+   "lisa_uart.v",
+   "fops.v"
+  ],
+  "tiles": "8x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_liu3hao_rv32e_min_mcu",
+  "repo": "https://github.com/liu3hao/tt06-rv32e_minmcu",
+  "commit": "31cec831f64c55b79a0359b3e29fd1334069a3d6",
+  "title": "tt06-RV32E_MinMCU",
+  "author": "Weihao Liu",
+  "description": "Microcontroller RV32E implementation. Supports inputs, outputs, GPIOs, UART and SPI.",
+  "language": "SystemVerilog",
+  "clock_hz": 24000000,
+  "sources": [
+   "project.sv",
+   "spi_controller.sv",
+   "mem_bus.sv",
+   "registers.sv",
+   "alu.sv",
+   "uart.sv"
+  ],
+  "tiles": "2x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_lk_ans_top",
+  "repo": "https://github.com/LK/tt06-ans",
+  "commit": "4573843406d63b90c5c67fc616e9df3d7407973e",
+  "title": "ANS Encoder/Decoder",
+  "author": "Davide Asnaghi & Lenny Khazan",
+  "description": "Asymmetric Numeral Systems Encoder/Decoder",
+  "language": "Verilog",
+  "clock_hz": 25000000,
+  "sources": [
+   "project.v",
+   "loader.v",
+   "encoder.v",
+   "decoder.v"
+  ],
+  "tiles": "2x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_loco_choco",
+  "repo": "https://github.com/loco-choco/tt-bf-processor",
+  "commit": "b65fa57f35552c92e80a675ba81ec542ebc2f3a4",
+  "title": "BF Processor",
+  "author": "Ivan Pancheniak",
+  "description": "Implementation of a Brainf*ck processor in hardware",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "project.v",
+   "dff.v",
+   "dff14.v",
+   "mux2.v",
+   "mux4.v",
+   "is_zero.v",
+   "is_zero14.v",
+   "signal.v",
+   "alu.v",
+   "fsm.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_lucaz97_monobit",
+  "repo": "https://github.com/Lucaz97/tt06-monoibit-test",
+  "commit": "2c55c8900b5dd3a54507179fba0f70c60b987c17",
+  "title": "Monobit Test",
+  "author": "Luca Collini",
+  "description": "HLS implementation of NIST 800.22 Monobit Test for RNGs.",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "project.v",
+   "excursions.v"
+  ],
+  "tiles": "4x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_lucaz97_rng_tests",
+  "repo": "https://github.com/Lucaz97/tt06_RNG2",
+  "commit": "c9e1789b21a091a39848718014af9bccbd3de120",
+  "title": "rng Test",
+  "author": "Luca Collini",
+  "description": "HLS implementation of NIST 800.22 Monobit Test for RNGs.",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_lucaz97_rng_tests.v",
+   "ccs_out_v1.v",
+   "ccs_in_v1.v",
+   "mgc_io_sync_v2.v",
+   "serial_core.v",
+   "serial.v",
+   "longest_run_of_ones_core.v",
+   "longest_run_of_ones.v",
+   "overlapping_core.v",
+   "overlapping.v",
+   "non_overlapping.v"
+  ],
+  "tiles": "6x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_mattvenn_inverter",
+  "repo": "https://github.com/mattvenn/tt06-inverter",
+  "commit": "4efe453fc1028e0a57fe4273216b5590e355f0eb",
+  "title": "Double Inverter",
+  "author": "Matt Venn",
+  "description": "A little inverter followed by a bigger one",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_mattvenn_r2r_dac",
+  "repo": "https://github.com/mattvenn/tt06-analog-r2r-dac",
+  "commit": "1cb52fca06457504f3f6d1042522a58c63666823",
+  "title": "Analog 8bit R2R DAC",
+  "author": "Matt Venn",
+  "description": "A simple 8 bit DAC with a sawtooth waveform driver",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_mattvenn_relax_osc",
+  "repo": "https://github.com/mattvenn/tt06-analog-relax-osc",
+  "commit": "68e9167f9d1173ab497c1a8dadec5639c0205b1b",
+  "title": "Relaxation oscillator",
+  "author": "Matt Venn",
+  "description": "A relaxation oscillator",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_mattvenn_rgb_mixer",
+  "repo": "https://github.com/mattvenn/tt06-rgb-mixer",
+  "commit": "73b9b9a8ad9f6e2656c30faa81a76aee2b797b00",
+  "title": "RGB Mixer demo",
+  "author": "Matt Venn",
+  "description": "Zero to ASIC demo project",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "tt_um_mattvenn_rgb_mixer.v",
+   "rgb_mixer.v",
+   "debounce.v",
+   "pwm.v",
+   "encoder.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_mayrmichael_wave_generator",
+  "repo": "https://github.com/MayrMichael/jku-tt06-wave-generator",
+  "commit": "d1394deb27e4bb8574b11e75e5b4c50c66330528",
+  "title": "Wave Generator",
+  "author": "Michael Mayr",
+  "description": "Generates various functions, such as a sine wave, a sawtooth wave, a triangular wave and a squared wave.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_mayrmichael_wave_generator.v",
+   "wave_generator.v",
+   "strobe_generator.v",
+   "sin_generator.v",
+   "cordic_convergence.v",
+   "cordic_iterative.v",
+   "cordic_slice.v",
+   "top_triangle_generator.v",
+   "counter.v",
+   "triangle_generator.v",
+   "square_puls_generator.v",
+   "spi_master_only_tx_single_cs.v",
+   "spi_master_only_tx.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_mbalestrini_usb_cdc_devices",
+  "repo": "https://github.com/mbalestrini/tt06_usb_cdc_devices",
+  "commit": "92779250e175710777d344158f9dc6c0c05a3b0f",
+  "title": "Two ports USB CDC device",
+  "author": "Maximo Balestrini",
+  "description": "USB CDC device with two ports each with a different application",
+  "language": "Verilog",
+  "clock_hz": 48000000,
+  "sources": [
+   "tt_um_mbalestrini_usb_cdc_devices.v",
+   "usb_cdc_devices.v",
+   "prescaler.v",
+   "device0/arcade_io_device.v",
+   "device0/input_debouncer.v",
+   "device1/loopback_device.v",
+   "usb_cdc/bulk_endp.v",
+   "usb_cdc/ctrl_endp.v",
+   "usb_cdc/in_fifo.v",
+   "usb_cdc/out_fifo.v",
+   "usb_cdc/phy_rx.v",
+   "usb_cdc/phy_tx.v",
+   "usb_cdc/sie.v",
+   "usb_cdc/usb_cdc.v"
+  ],
+  "tiles": "2x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_meiniKi_tt06_fazyrv_exotiny",
+  "repo": "https://github.com/meiniKi/tt06-FazyRV-ExoTiny",
+  "commit": "e24b5aafedee201b78a3fe98d4c8158c1a4dee87",
+  "title": "FazyRV-ExoTiny",
+  "author": "Meinhard Kissich",
+  "description": "A minimal SoC based on FazyRV that uses external QSPI ROM and RAM.",
+  "language": "SystemVerilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "../build/exotiny_preproc.v",
+   "tt_um_meiniKi_tt06_fazyrv_exotiny.sv"
+  ],
+  "tiles": "2x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_minibyte",
+  "repo": "https://github.com/zacharysfrazee/tt06-minibyte-cpu",
+  "commit": "da731883e25f1efe488a968a9e5f31d14f24f097",
+  "title": "Minibyte CPU",
+  "author": "Zach Frazee",
+  "description": "A super simple 8-bit CPU",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "project.v",
+   "cpu.v",
+   "control_unit.v",
+   "alu.v",
+   "register.v",
+   "mux.v",
+   "drive.v",
+   "demo_rom.v",
+   "reg_ram.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_mitssdd",
+  "repo": "https://github.com/mitsece/tt06-verilog-mitssdd",
+  "commit": "a402374097c2e4e746cc151d03c9c56757588c7b",
+  "title": "co processor for precision farming",
+  "author": "MITS ECE",
+  "description": "The processor will detect the deviation in sensor data and the sensor fault",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "cop.v",
+   "fault.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_motor",
+  "repo": "https://github.com/AlanTavira/motor_pasos",
+  "commit": "e4bc64f63b1525492e0a344261d85442dc054712",
+  "title": "motor a pasos",
+  "author": "Alan Tavira",
+  "description": "Motor a pasos con base de tiempo para control de velocidad, cambio de sentido de giro y de tipo de paso ",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_motor.v",
+   "motor_a_pasos.v",
+   "base_tiempo_4vel.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_moving_average_master",
+  "repo": "https://github.com/AlexHoferW23/jku-tt06-averagefilter",
+  "commit": "11bfa04aa8700c687b1a24be29b2cee7ca6896b7",
+  "title": "Moving average filter",
+  "author": "Alexander Hofer",
+  "description": "10-bit moving average filter designed to smooth input data streams.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_moving_average.v",
+   "tt_um_moving_average_master.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_mult_2b",
+  "repo": "https://github.com/JuanManuelLopezPasten/Multiplicador-2-bits",
+  "commit": "2b7785c78756712bc2559d37d10868bd9484ee1c",
+  "title": "mult_2b",
+  "author": "Juan Manuel Lpez Pasten",
+  "description": "Multiplixador de 2 bits utilizando compyertas logicas",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_mult_2b.v",
+   "mult_2b.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_mw73_pmic",
+  "repo": "https://github.com/wongmatthew73/tt06-mw-pmic",
+  "commit": "ab844616e5d87530b7ed307e3fd94f74338ec2d9",
+  "title": "Power Management IC",
+  "author": "Matthew Wong",
+  "description": "Creates a half bridge PWM duel output from ADC input",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "tt_um_mw73_pmic.v",
+   "pmic.v",
+   "pwm.v",
+   "slow_clk.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_neurocore",
+  "repo": "https://github.com/kir486680/tt6_test",
+  "commit": "741cafb8f8a2537e174654d97a534f8a52da5f57",
+  "title": "Neurocore",
+  "author": "Kyrylo Kalashnikov",
+  "description": "2x2 systolic array multiplier using 16bit floats",
+  "language": "Verilog",
+  "clock_hz": 20000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "3x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_nicklausthompson_twi_monitor",
+  "repo": "https://github.com/FangameEmpire/tt06-twi-monitor",
+  "commit": "f8509bf8bb050d3fa3afb6a96fe182e274a5fa5b",
+  "title": "TWI Monitor",
+  "author": "Nicklaus Thompson",
+  "description": "A Two Wire Interface (I2C) bus monitor",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "project.v",
+   "Asynch_RS232.v",
+   "Edge_Detector.sv",
+   "I2C_Start_Stop_Detector.sv",
+   "Metastability_Buffer.sv",
+   "Shift_In.sv",
+   "TWI_Frame_Presenter.sv",
+   "TWI_Monitor.sv"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_noritsuna_i4004",
+  "repo": "https://github.com/noritsuna/tt06-tt_um_i4004",
+  "commit": "cb935ca7c180df083e3ef02e8f61507e2f0c7498",
+  "title": "i4004 for TinyTapeout",
+  "author": "ISHI-KAI",
+  "description": "i4004 for TinyTapeout by ISHI-KAI.",
+  "language": "Verilog",
+  "clock_hz": 741000,
+  "sources": [
+   "tt_um_noritsuna_i4004.v",
+   "alu.v",
+   "counter.v",
+   "instruction_decode.v",
+   "instruction_pointer.v",
+   "scratchpad.v",
+   "timing_io.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_nubcore_default_tape",
+  "repo": "https://github.com/nubcore/default-tape",
+  "commit": "c6806df45ee9571e61138789b63e18a5b769b5d0",
+  "title": "DEFAULT",
+  "author": "Beau Ambur",
+  "description": "Displays 'dEFAULt123' on 7-segment LED",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "project.v",
+   "decoder.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_nurirfansyah_alits01",
+  "repo": "https://github.com/nurirfansyah/tt06-analog-its_ip_alits01",
+  "commit": "fe4a3a7b39162c78a9923e87c3e209f877ff1329",
+  "title": "Analog Test Circuit ITS: VCO",
+  "author": "Astria Nur Irfansyah",
+  "description": "Voltage controlled ring oscillator. ",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_obriensp_be8",
+  "repo": "https://github.com/obriensp/tt06-spo-be8",
+  "commit": "137fa1e97c6437c8c6c15c5e13eccd4f450621c6",
+  "title": "8-bit CPU with Debugger (Lite)",
+  "author": "Sean Patrick O'Brien",
+  "description": "8-bit CPU with debugger accessible via I2C",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_top.v",
+   "cpu/alu.v",
+   "cpu/bus_mux.v",
+   "cpu/control.v",
+   "cpu/core.v",
+   "cpu/datapath.v",
+   "cpu/full_adder.v",
+   "cpu/microcode.v",
+   "cpu/pc.v",
+   "cpu/ram.v",
+   "cpu/RAM8.v",
+   "cpu/register.v",
+   "cpu/register4.v",
+   "debugger/cpu_access.v",
+   "debugger/debugger_apb.v",
+   "debugger/debugger_microcode.v",
+   "debugger/status_reg.v",
+   "i2c/i2c_slave.v",
+   "i2c/i2c_to_apb.v",
+   "i2c/I2C.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_obriensp_be8_nomacro",
+  "repo": "https://github.com/obriensp/tt06-spo-be8-nomacro",
+  "commit": "00e4cf35e4b628f683e87b176111cc09e81e9e06",
+  "title": "8-bit CPU with Debugger",
+  "author": "Sean Patrick O'Brien",
+  "description": "8-bit CPU with debugger accessible via I2C",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_top.v",
+   "cpu/alu.v",
+   "cpu/bus_mux.v",
+   "cpu/control.v",
+   "cpu/core.v",
+   "cpu/datapath.v",
+   "cpu/full_adder.v",
+   "cpu/microcode.v",
+   "cpu/pc.v",
+   "cpu/ram.v",
+   "cpu/RAM8.v",
+   "cpu/register.v",
+   "cpu/register4.v",
+   "debugger/cpu_access.v",
+   "debugger/debugger_apb.v",
+   "debugger/debugger_microcode.v",
+   "debugger/status_reg.v",
+   "i2c/i2c_slave.v",
+   "i2c/i2c_to_apb.v",
+   "i2c/I2C.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_oscillating_bones",
+  "repo": "https://github.com/urish/tt06-oscillating-bones",
+  "commit": "8a112f5484d6cd77ae945fba2d80b616be24ce53",
+  "title": "Oscillating Bones",
+  "author": "Uri Shaked",
+  "description": "A stylish ring oscillator built from SkullFET transistors",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_otp_encryptor",
+  "repo": "https://github.com/wmk7fe/tt06-otp-encryptor",
+  "commit": "291f1df9ef274e7e775a778928b96a32218bed6a",
+  "title": "TT06 OTP Encryptor",
+  "author": " , Aimee Kang, Alexander Schaefer",
+  "description": "Encryption and Decryption Unit through Utilization of Psuedorandom One Time Pads",
+  "language": "Verilog",
+  "clock_hz": 50000,
+  "sources": [
+   "tt_um_otp_encryptor.v",
+   "LFSR_PRNG.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_pckys_game",
+  "repo": "https://github.com/pcky/tt06-wokwi",
+  "commit": "2be04c6f397344cfb8c71a13dd6c10c9c242bed8",
+  "title": "PCKY\u00b4s Successive Approximation Game",
+  "author": "pcky",
+  "description": "Try to retrieve a pseudo-random 8-bit number by successive approximation.",
+  "language": "Verilog",
+  "clock_hz": 10000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_petersn_micro1",
+  "repo": "https://github.com/petersn/tt06-submission",
+  "commit": "cc90c612d334d0ee6b9ec8524439db7ac435a0bd",
+  "title": "14 Hour Simple Computer",
+  "author": "Peter Schmidt-Nielsen",
+  "description": "A very simple computer that renders to VGA, designed in the last 14 hours before the submission deadline",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "8x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_ppca",
+  "repo": "https://github.com/calsokk/tt6_drEEm_tEEm_ppca",
+  "commit": "29e983233831642bf9d758f3defe10faa38c00e2",
+  "title": "drEEm tEEm PPCA",
+  "author": "Calvin Sokk, William Mingham Zhu, Calvin Yeh, Eric Liu",
+  "description": "Projectile Positioning Calculation Accelerator",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "controls.v",
+   "ff_lib.v",
+   "pos_aim.v",
+   "target_gen.v",
+   "trajectory_calc.v",
+   "one_pulse.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_ps2_morse_encoder_top",
+  "repo": "https://github.com/byte-me404/jku-tt06-ps2-morse-encoder",
+  "commit": "f9879387313c8d27491ae149a8047c196df78ca7",
+  "title": "PS/2 Keyboard to Morse Code Encoder",
+  "author": "Daniel Baumgartner",
+  "description": "PS/2 Keyboard to Morse Code Encoder",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "project.v",
+   "ps2_controller.v",
+   "morse_code_encoder.v",
+   "tone_generator.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_psychogenic_wowa",
+  "repo": "https://github.com/psychogenic/tt06-analog-wowa",
+  "commit": "70dab265073752134e0c24980f81e76263a54cad",
+  "title": "WoWA",
+  "author": "Pat Deegan",
+  "description": "Is it really the World Worst ADC?  Maybe it'll be a wow-ADC instead... we'll see!",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_qubitbytes_alive",
+  "repo": "https://github.com/Qubitbytesltd/tt06-its-alive",
+  "commit": "797082644de0b54a84c37f2f35460e1579f190d7",
+  "title": "It's Alive",
+  "author": "Jonathan Anderson, Qubitbytes Ltd",
+  "description": "plays a cool tune",
+  "language": "Verilog",
+  "clock_hz": 100000,
+  "sources": [
+   "tt_um_qubitbytes_alive.v",
+   "music_processor.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_ram",
+  "repo": "https://github.com/asilvaj1/tt04-submission_silva_ram",
+  "commit": "4e103360dc9308a11ea0daa709e7ad6c48d55de4",
+  "title": "4 bit RAM",
+  "author": "Alejandro Silva Juarez",
+  "description": "Is a Memory RAM (4 bits)",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_ram.v",
+   "ram.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_rejunity_1_58bit",
+  "repo": "https://github.com/rejunity/tiny-asic-1_58bit-matrix-mul",
+  "commit": "1ba434f7055f036d086b7e4eafff3b8afee1e976",
+  "title": "Ternary 1.58-bit x 8-bit matrix multiplier",
+  "author": "ReJ aka Renaldas Zioma",
+  "description": "Matrix multiplication block for 1.58 bit aka TERNARY weight LLMs",
+  "language": "Verilog",
+  "clock_hz": 48000000,
+  "sources": [
+   "config.v",
+   "1_58bit_mul.v"
+  ],
+  "tiles": "3x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_rejunity_current_cmp",
+  "repo": "https://github.com/rejunity/tt06-analog-current-comparator",
+  "commit": "40393726d8e6b979d7d7d038aba10ecad789dfcf",
+  "title": "Analog Current Comparator",
+  "author": "Renaldas Zioma",
+  "description": "An analog current comparator with Excitatory (+) and Inhibitory (-) currents formed by summing up digital inputs",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_rejunity_fp4_mul_i8",
+  "repo": "https://github.com/rejunity/tiny-asic-4bit-matrix-mul",
+  "commit": "93309d34987ca0c131b35ac5ef3655d6ed03ac7e",
+  "title": "FP4 x 8-bit matrix multiplier",
+  "author": "ReJ aka Renaldas Zioma",
+  "description": "4-bit floating point (E3M0) x 8-bit matrix multiplier block",
+  "language": "Verilog",
+  "clock_hz": 48000000,
+  "sources": [
+   "config.v",
+   "fp4_mul_i8.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_rgbled_decoder",
+  "repo": "https://github.com/schandreas/jku-tt06-spi-led",
+  "commit": "3e0afa5715ad8eae5cbb57fc302ba926b5b1e20f",
+  "title": "SPI to RGBLED Decoder/Driver",
+  "author": "Andreas Scharnreitner",
+  "description": "Control multiple RGB LEDs (WS2812B) via SPI",
+  "language": "Verilog",
+  "clock_hz": 25000000,
+  "sources": [
+   "tt_um_rgbled_decoder.v",
+   "tt_um_rgbled.v",
+   "tt_um_spi.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_rng",
+  "repo": "https://github.com/vinizz/tt06-RNG",
+  "commit": "4a1226fca6c86063e75b16e2adb65540b8a821dd",
+  "title": "Random number generator",
+  "author": "VineetaVNair & ShilpaPavithran",
+  "description": "Randomly generates bit stream",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "tt_um_rng.v",
+   "lfsr.v",
+   "nlfsr.v",
+   "demux.v",
+   "top.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_rng_3_lucaz97",
+  "repo": "https://github.com/Lucaz97/RNG3_tt",
+  "commit": "c6e7c4cc94293f4db780f3cebac25cfc6914b823",
+  "title": "RNG3",
+  "author": "Luca Collini",
+  "description": "NIST RNG TESTS",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "project.v",
+   "catapult_utils.v",
+   "approx.v"
+  ],
+  "tiles": "6x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_s1pu11i_simple_nco",
+  "repo": "https://github.com/s1Pu11i/tt06_simple_nco",
+  "commit": "bf302604c0297232d7026f245a7d6e13b826d4f8",
+  "title": "Simple NCO",
+  "author": "s1Pu11i",
+  "description": "Simple NCO which can also output sine, square or sawtooth.",
+  "language": "SystemVerilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_s1pu11i_simple_nco.sv",
+   "simple_nco.sv"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_sanojn_tlv2556_interface",
+  "repo": "https://github.com/sanojn/tt06-vhdl-adc_interface",
+  "commit": "5965947e05887202b8237b05596d65a0bb67f682",
+  "title": "UART interface to ADC TLV2556 (VHDL Test)",
+  "author": "Jonas Nilsson",
+  "description": "Simple interface that allows values from a TLV2556 ADC to be read out over a UART",
+  "language": "VHDL",
+  "clock_hz": 48000000,
+  "sources": [
+   "top.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_sanojn_ttrpg_dice",
+  "repo": "https://github.com/sanojn/tt06_ttrpg_dice",
+  "commit": "9652a951e606134d4c0032d433870a949ed70c21",
+  "title": "TTRPG Dice + simple I2C peripheral",
+  "author": "Jonas Nilsson",
+  "description": "TTRPG dice roller",
+  "language": "Verilog",
+  "clock_hz": 32768,
+  "sources": [
+   "project.v",
+   "debouncer.v",
+   "seg7_digitsonly.v",
+   "i2c_slave.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_sap_1",
+  "repo": "https://github.com/kevinwguan/tt06-SAP-1_Computer-",
+  "commit": "5b67f826e2ca3df6ed1a60721ad1e4eb78dd762c",
+  "title": "SAP-1 Computer",
+  "author": "Jonathan Zhou, Rana Singh, Anika Agarwal",
+  "description": "Simple as Possible computer with multiplier and divider into ASIC",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "tt_um_sap_1.v",
+   "sap_1.v",
+   "clock.v",
+   "pc.v",
+   "memory.v",
+   "reg_a.v",
+   "reg_b.v",
+   "adder.v",
+   "multiplier.v",
+   "divider.v",
+   "ir.v",
+   "controller.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_scorbetta_goa",
+  "repo": "https://github.com/scorbetta/tt06-scorbetta-goa",
+  "commit": "0206e8503731efd8848b47a48e6e03e5778bc27c",
+  "title": "GOA - grogu on ASIC",
+  "author": "Simone Corbetta",
+  "description": "Single neuron w/ fixed-point arithmetic",
+  "language": "Verilog",
+  "clock_hz": 25,
+  "sources": [
+   "FIXED_POINT_ADD.v",
+   "FIXED_POINT_ABS.v",
+   "FIXED_POINT_MUL.v",
+   "FIXED_POINT_CHANGE_SIGN.v",
+   "FIXED_POINT_COMP.v",
+   "FIXED_POINT_ACT_FUN.v",
+   "RW_REG.v",
+   "RO_REG.v",
+   "DELTA_REG.v",
+   "REGPOOL.v",
+   "D_FF_EN.v",
+   "PISO_BUFFER.v",
+   "SIPO_BUFFER.v",
+   "SCI_SLAVE.v",
+   "COUNTER.v",
+   "EDGE_DETECTOR.v",
+   "NEURON_CONTROL_ENGINE.v",
+   "NEURON.v",
+   "NEURON_WRAPPER.v",
+   "tt_um_scorbetta_goa.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_seven_segment_fun1",
+  "repo": "https://github.com/akaArmin/jku-tt06-7-segment-FUN",
+  "commit": "6c5a0aaa2ccb4945ffb7f3096c6fa0fcb9ace8e1",
+  "title": "7-segment-FUN",
+  "author": "Armin Hartl",
+  "description": "Many different Animations on an 7-Segment-Display",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "tt_um_seven_segment_fun1.v",
+   "seg7.v",
+   "changing.v",
+   "button.v",
+   "button_to_pulse.v",
+   "cells.v",
+   "debouncer.v",
+   "synchronizer.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_shivam",
+  "repo": "https://github.com/OnSachinSharma/tt06-verilog-PWM",
+  "commit": "078d9dd50af6e94d5290f3030b67270a38c0a0cc",
+  "title": "Pulse Width Modulation",
+  "author": "Shivam Bhardwaj, Sachin Sharma and Ambika Prasad Shah",
+  "description": "This Verilog module generates a Pulse Width Modulation (PWM) signal with adjustable duty cycle. It utilizes a 50MHz clock input and debounced buttons to increase or decrease the duty cycle, producing a 5MHz PWM output for various applications like motor speed control or LED brightness adjustment.",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_signed_unsigned_4x4_bit_multiplier",
+  "repo": "https://github.com/jorgenkraghjakobsen/tt06-signed_unsigned_4x4_bit_multiplier",
+  "commit": "458df24213c89872a5568cab7ee7961ac7fd8a4d",
+  "title": "Signed Unsigned multiplyer",
+  "author": "Ole Henrik Moller",
+  "description": "Do a 4x4 multiplication ",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "top.v",
+   "signed_unsigned_4x4_bit_multiplier.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_silicon_tinytapeout_lm07",
+  "repo": "https://github.com/silicon-efabless/tt06-silicon-tinytapeout-lm07",
+  "commit": "6cf0ee19483bb555328d01bf7db6d31108e3405f",
+  "title": "Digital Temperature Monitor",
+  "author": "Priyansu Sahoo and Saroj Rout",
+  "description": "This projects reads 8-bit temperature data using SPI from a LM70 sensor.",
+  "language": "Verilog",
+  "clock_hz": 10000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_simplez_rcoeurjoly",
+  "repo": "https://github.com/RCoeurjoly/tt06-simplez",
+  "commit": "ef6a66318697b84da4f07e890bbf2ca62aac54c2",
+  "title": "tt6-simplez",
+  "author": "Roland Coeurjoly",
+  "description": "Simplez",
+  "language": "Verilog",
+  "clock_hz": 12000000,
+  "sources": [
+   "simplez-top.v",
+   "baudgen_rx.v",
+   "baudgen_tx.v",
+   "baudgen.vh",
+   "dividerp1.v",
+   "divider.vh",
+   "genram.v",
+   "simplez.v",
+   "uart_rx.v",
+   "uart_tx.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_soundgen",
+  "repo": "https://github.com/dyanik9/jku-tt06-soundgen",
+  "commit": "081f7b2914ec0ad979e7b0ccec58816258c426db",
+  "title": "soundgen",
+  "author": "Yanik Drmla",
+  "description": "plays prelude.wav in endless loop",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "tt_um_soundgen.v",
+   "dac.v",
+   "prelude.v",
+   "sine.v",
+   "clkgen.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_spi_pwm_djuara",
+  "repo": "https://github.com/djuara-rbz/tt_spi_pwm",
+  "commit": "44ec47fb6976c579f5fc432f23b27b8bfef6d91b",
+  "title": "spi_pwm",
+  "author": "djuara",
+  "description": "This is a PWM generator and 8-bit width IO, spi controlled (2 different interfaces, just for testing).",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "edge_detector.v",
+   "spi_own_clock.v",
+   "spi_sampled.v",
+   "pwm.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_spiff42_exp_led_pwm",
+  "repo": "https://github.com/spiff42/tt06-exp-led-pwm",
+  "commit": "17e882d06a1ede26ae933e6653011f8f31b980ba",
+  "title": "LED PWM controller",
+  "author": "Mikkel Holm Olsen",
+  "description": "Exponential LED PWM controller",
+  "language": "Verilog",
+  "clock_hz": 32768000,
+  "sources": [
+   "tt_um_spiff42_exp_led_pwm.v",
+   "ramp_gen.v",
+   "pwm_chan.v",
+   "i2c_slave.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_ss_register",
+  "repo": "https://github.com/CarlosVel17/Serie_Serie",
+  "commit": "e466ce784e3d46f27b75b3a08f28f3a77f01499c",
+  "title": "serie_serie_register",
+  "author": "C.A. Vel\u00e1zquez-Morales",
+  "description": "Registro Serie-Serie, con 4 registros y corrimiento hacia la izquierda o derecha",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "tt_um_ss_register.v",
+   "serie_serie_register.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_stepper",
+  "repo": "https://github.com/miguelsape/msalazar",
+  "commit": "0003c2cff3698d166b0eaa0592c920b64c34c5cd",
+  "title": "Stepper",
+  "author": "Miguel de Jes\u00fas Salazar Pedraza",
+  "description": "Stepper Control Bipolar Motor",
+  "language": "Verilog",
+  "clock_hz": 1000000,
+  "sources": [
+   "tt_um_stepper.v",
+   "stepper.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_thorkn_audiochip_v2",
+  "repo": "https://github.com/ThorKn/TT06_AudioChip_V2",
+  "commit": "11f0144ba906f521638acc2429fc8e8564e0a7f1",
+  "title": "AudioChip_V2",
+  "author": "Thorsten Knoll",
+  "description": "The AudioChip plays waveforms on PWM outputs. The inputs alter these waveforms in many ways.",
+  "language": "Verilog",
+  "clock_hz": 12000000,
+  "sources": [
+   "PWMaudio.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_timer_counter_UGM",
+  "repo": "https://github.com/Shofuuu/tt06-timer_counter-UGM",
+  "commit": "9934d4de2b86c58d1985e71582c9687908dded4f",
+  "title": "4-Digit Scanning Digital Timer Counter",
+  "author": "Muhammad Shofuwan Anwar",
+  "description": "Automatic timer and manual counter controlled by buttons",
+  "language": "Verilog",
+  "clock_hz": 1000,
+  "sources": [
+   "tt_um_timer_counter_UGM.v",
+   "bcd.v",
+   "counter.v",
+   "timer_counter.v",
+   "debounce.v",
+   "mux.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_tiny_shader_mole99",
+  "repo": "https://github.com/mole99/tt06-tiny-shader",
+  "commit": "536d21090f2a5fd3394901b410a7e25a1b0e2f86",
+  "title": "Tiny Shader",
+  "author": "Leo Moser",
+  "description": "With Tiny Shader you can write a small program to create different images and even animations.",
+  "language": "SystemVerilog",
+  "clock_hz": 25175000,
+  "sources": [
+   "tt_um_tiny_shader_mole99.sv",
+   "tiny_shader_top.sv",
+   "shader_execute.sv",
+   "shader_memory.sv",
+   "spi_receiver.sv",
+   "timing.sv",
+   "synchronizer.sv"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_toivoh_retro_console",
+  "repo": "https://github.com/toivoh/tt06-retro-console",
+  "commit": "0ba2cb6a3082c664f4839961a3639472d2e525c6",
+  "title": "Retro Console",
+  "author": "Toivo Henningsson",
+  "description": "8\u00bd bit retro console with sprite and tile graphics + synth",
+  "language": "Verilog",
+  "clock_hz": 50350000,
+  "sources": [
+   "project.v",
+   "ppu.v",
+   "anemonesynth.v",
+   "sb_io.v"
+  ],
+  "tiles": "3x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_tomkeddie_a",
+  "repo": "https://github.com/TomKeddie/tinytapeout-2024-tt06a",
+  "commit": "17fa311998ec1dd681721bee7250d91ba8c219c9",
+  "title": "VGA Experiments in Tennis",
+  "author": "Tom Keddie",
+  "description": "Simple Game",
+  "language": "Verilog",
+  "clock_hz": 25175000,
+  "sources": [
+   "top_tto.v",
+   "vga.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_tommythorn_4b_cpu_v2",
+  "repo": "https://github.com/tommythorn/tt06-tommythorn-4b-cpu",
+  "commit": "26b037760cd534540b2e9fb5859ec2047b174bf2",
+  "title": "Silly 4b CPU v2",
+  "author": "Tommy Thorn",
+  "description": "A trivial little 4b CPU in the style of the PDP-8, 2nd try",
+  "language": "Verilog",
+  "clock_hz": 50,
+  "sources": [
+   "tt_um_tommythorn_4b_cpu_v2.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_tommythorn_ncl_lfsr",
+  "repo": "https://github.com/tommythorn/tt06-ncl-lfsr",
+  "commit": "2d96cda23468d727c453a917afd512b3a38b71be",
+  "title": "NCL LFSR",
+  "author": "Tommy Thorn",
+  "description": "A trivial little example to try out self-timed logic",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_tommythorn_ncl_lfsr.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_topTDC",
+  "repo": "https://github.com/jferrer08/latinpractice",
+  "commit": "ad02bf4051a0f0cce24b58344ec7c2722ad6a061",
+  "title": "Convertidor de Tiempo a Digital (TDC)",
+  "author": "Juan Vargas Ferrer & Luis Carlos Alvarez Sim\u00f3n",
+  "description": "El proyecto consiste en el dise\u00f1o de un circuito Front end o interfaz para convertir a digital la se\u00f1al proveniente de un sensor con salida en tiempo.",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_topTDC.v",
+   "topTDC.v",
+   "contadorTDC.v",
+   "RS232_TX.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_triple_watchdog",
+  "repo": "https://github.com/ignaciosim/tt06-triple-watchdog",
+  "commit": "f62814ae28226e335956c1094d540f5c12c07506",
+  "title": "Triple Watchdog",
+  "author": "Ignacio Chechile",
+  "description": "A redundant watchdog to be part of a larger fault-tolerant supervisor/failover manager later on",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "triple_watchdog.v",
+   "watchdog.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_urish_charge_pump",
+  "repo": "https://github.com/urish/tt06-charge-pump",
+  "commit": "f50f8488a869aa89bde5446a0e53b634c58f9f9b",
+  "title": "Dickson Charge Pump",
+  "author": "Uri Shaked",
+  "description": "Pumps the input voltage up to ~5.4V",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_urish_dffram",
+  "repo": "https://github.com/TinyTapeout/tt06-dffram-example",
+  "commit": "c77deb5d025a2d9d9768a33aeeea6332ec20ea20",
+  "title": "DFFRAM Example (128 bytes)",
+  "author": "Uri Shaked",
+  "description": "128 bytes DFFRAM module",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "dffram.v",
+   "RAM32.v"
+  ],
+  "tiles": "3x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_urish_simon",
+  "repo": "https://github.com/urish/tt06-simon-game",
+  "commit": "37f3538ba18fb3eeea73ad37d0f36e631189ae75",
+  "title": "Simon Says game",
+  "author": "Uri Shaked",
+  "description": "A simple memory game",
+  "language": "Verilog",
+  "clock_hz": 50000,
+  "sources": [
+   "simon.v",
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_urish_spell",
+  "repo": "https://github.com/urish/tt06-spell",
+  "commit": "faf79a5c35be799a5d361876a4060eda82a86978",
+  "title": "SPELL",
+  "author": "Uri Shaked",
+  "description": "SPELL is a minimal, cryptic, stack-based programming language crafted for The Skull CTF",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "spell.v",
+   "execute.v",
+   "mem.v",
+   "mem_internal.v",
+   "mem_io.v"
+  ],
+  "tiles": "2x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_vaf_555_timer",
+  "repo": "https://github.com/vincentfusco/tt06_555",
+  "commit": "d6d15863d6a5ec6e1ea4f2659cf53d1356629780",
+  "title": "A 555-Timer Clone for Tiny Tapeout 6",
+  "author": "Vincent Fusco",
+  "description": "Blinks an LED the hard way",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_vks_pll",
+  "repo": "https://github.com/engrvip123/tt_um_vks_pll",
+  "commit": "1f40d17d2501ef804efddfb470b5ba87a170570b",
+  "title": "PLL blocks",
+  "author": "Vipul Sharma",
+  "description": "This design contains blocks used in PLL circuit",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_voting_thingey",
+  "repo": "https://github.com/jadebuilds/tt06-mcu-voting",
+  "commit": "5c0d9a802c65c19bf274ae9fb816f97101aac0e0",
+  "title": "Voting thingey",
+  "author": "Zoda + Jade",
+  "description": "Does modified-consensus voting for redundant microcontrollers, as a vaguely functional-safety thing",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wallace_hhrb98",
+  "repo": "https://github.com/HHRB98/UACJ-MIE-Wallace",
+  "commit": "bd55b93734a75b8bdb379868bf2132549f2a2078",
+  "title": "UACJ-Wallace multiplier",
+  "author": "UACJ Group A",
+  "description": "Wallace multiplier",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_wallace_hhrb98.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_384437973887503361",
+  "repo": "https://github.com/AlenMusic12/jku-tt06-downcounter",
+  "commit": "89d0a5bd320cbf55eabac8bad6e1b61b8283e4cc",
+  "title": "Asynchronous Down Counter",
+  "author": "Alen Music",
+  "description": "Counter",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_384711264596377601",
+  "repo": "https://github.com/leyla224/jku-tt06-luckyCube",
+  "commit": "b485cb9bda590bb2bc9cca442b0d2e6c48299268",
+  "title": "luckyCube",
+  "author": "Lejla Rahmanovic-Abdic",
+  "description": "Lucky Number 6",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_384804985843168257",
+  "repo": "https://github.com/rukija15/jku-tt06-playwithnumbers",
+  "commit": "0e80416eb396a93a7d13c8920552f637bbe98bbf",
+  "title": "playwithnumbers",
+  "author": "Rukija Hafizovic",
+  "description": "Even/Odd Numbers",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_390913889347409921",
+  "repo": "https://github.com/aflemin7/tinytapeout",
+  "commit": "69ef461f4770e32b11f3deb702a2adf207e9fb88",
+  "title": "Notre Dame Dorms LED",
+  "author": "Allison Fleming, Daniel Yu, Matthew Morrison",
+  "description": "Solves a puzzle based on the correct selection of Notre Dame dorms",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_392873974467527681",
+  "repo": "https://github.com/alexandercoabad/PILIPINAS",
+  "commit": "ad4e3198d8d2972130c878fd34c58d5605946e84",
+  "title": "PILIPINAS",
+  "author": "Alexander Co Abad and Dino Dominic Ligutan",
+  "description": "7-seg Display for PILIPINASLASALLE",
+  "language": "Wokwi",
+  "clock_hz": 1,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_393815624518031361",
+  "repo": "https://github.com/AniBobChum/My-Chip",
+  "commit": "9f5ddbd8cc4224743e2365ed79c372e9d45695f5",
+  "title": "My Chip",
+  "author": "Ani Hakobyan",
+  "description": "Design of my chip",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_394618582085551105",
+  "repo": "https://github.com/wrkanet/tt06-keypad-decoder",
+  "commit": "2a6bad2a5059820e16fc77fa46ad8a58314c3884",
+  "title": "Keypad Decoder",
+  "author": "Slobodan Vrkacevic",
+  "description": "A simple controller that detects a pressed key in 4x4 keypad matrix, and displays it on 7-seg. display",
+  "language": "Wokwi",
+  "clock_hz": 1000,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_394640918790880257",
+  "repo": "https://github.com/luisdavikp/tt06-IFSC_Keyboard_Locker",
+  "commit": "ff85216fd88ed0878ab6b29ee4f6ee181771502e",
+  "title": "IFSC Keypad Locker",
+  "author": "Roddy Romero; Gabriel Mota; Luis Davi Paganella; Vinicius Westphal De Paula; ",
+  "description": "4 digit Locker of an ordinary 4x4 contact keypad (based on Arduino keypad)",
+  "language": "Wokwi",
+  "clock_hz": 100,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_394704587372210177",
+  "repo": "https://github.com/icarislab/tt06_32bit-fibonacci-prng_cu",
+  "commit": "f23a71b1c5dea3b5436c243682f8a35f3298f189",
+  "title": "32-Bit Fibonacci Linear Feedback Shift Register",
+  "author": "icaris lab",
+  "description": "32-bit Fibonacci libear feedback shift register with taps at (32, 30, 26, 25).",
+  "language": "Wokwi",
+  "clock_hz": 50000000,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_394707429798790145",
+  "repo": "https://github.com/icarislab/tt06_32bit-galois-prng_cu",
+  "commit": "fc39b8cafe71360e96f4135ef76b33448970b04a",
+  "title": "32-Bit Galois Linear Feedback Shift Register",
+  "author": "icaris lab",
+  "description": "32-bit Galois linear feedback shift register with taps at (32, 30, 26, 25).",
+  "language": "Wokwi",
+  "clock_hz": 50000000,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_394830069681034241",
+  "repo": "https://github.com/ariz207/tt06-CRC8bit",
+  "commit": "acd23874bb303a1e10af76384f4440b059229244",
+  "title": "Cyclic Redundancy Check 8 bit",
+  "author": "EconomIC Engineers",
+  "description": "Error detecting circuit commonly used in digital networks and storage devices to detect accidental changes to digital data.",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_394888799427677185",
+  "repo": "https://github.com/davidparent/tt06-woko-4bit-stocastic-muliplier-vedika-davidparent",
+  "commit": "c5619e5ec976248806f76f44ca05f369aee6538b",
+  "title": "4-bit stochastic multiplier traditional",
+  "author": "Vedika Sharma and David PArent",
+  "description": "Two 4-bit || vectors are converted into 1-bit serial stochastic signals and then multiplied with a two input and gate. ",
+  "language": "Wokwi",
+  "clock_hz": 10000,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_394898807123828737",
+  "repo": "https://github.com/davidparent/tt06-wokwi-stochastic-multiplier-spandan-davidparent",
+  "commit": "7d733151fa191d27b508cfa59a012f478bf031a7",
+  "title": "4-bit Stochastic Multiplier Compact with Stochastic Resonator",
+  "author": " Spandan Kottakota and David Parent",
+  "description": " This is a 4-bit stochastic multiplier with a more compact architecture.  Also the Schmitt trigger on the input pins is used as a stochastic reonator.",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395034561853515777",
+  "repo": "https://github.com/alexishereok/binary-calculator",
+  "commit": "df739b5f44897f585ddfb0c6120a033cb6879139",
+  "title": "2 bit Binary Calculator",
+  "author": "Nikhil Jindal",
+  "description": "This is a 2 bit calculator that can multiply, subtract or even add 2 bit binary numbers.",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395054466384583681",
+  "repo": "https://github.com/aisvo1/TinyTapeoutTest",
+  "commit": "ce4d883969e64855713faae61a869636dc7fbe24",
+  "title": "1-Bit ALU 2",
+  "author": "FW",
+  "description": "Test Tapeout",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395054508867644417",
+  "repo": "https://github.com/bc2berlin/tt06",
+  "commit": "e885d8f5b83b01a3e68fb5f9ffdc02342da3b4e4",
+  "title": "SynchMux",
+  "author": "bc2kaneda",
+  "description": "A 2 bit synchronous mux with output enable",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395054564978002945",
+  "repo": "https://github.com/x3e/tt06-wokwi-template",
+  "commit": "076114875d418f6a153eeb18b4881e259357d6de",
+  "title": "Bestagon LED matrix driver",
+  "author": "Marijn",
+  "description": "Driver for a hexagonal charlieplexed LED matrix",
+  "language": "Wokwi",
+  "clock_hz": 1000,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395054820631340033",
+  "repo": "https://github.com/jpdasilva/tinytapeout-workshop",
+  "commit": "a3dfb9f8d32265becf3c0fafaa4c7116ad519724",
+  "title": "Workshop Hackaday Juli",
+  "author": "Juli",
+  "description": "TinyTapeOut Workshop Hackaday project",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395054823569451009",
+  "repo": "https://github.com/thornoff/tiny_tapeout_hackaday",
+  "commit": "4fd73db57402387247a08f58f9d1c28648f39c8e",
+  "title": "First TT Project",
+  "author": "t4m",
+  "description": "First TinyTakeout Project at Hackaday",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395054823837887489",
+  "repo": "https://github.com/mastrogippo/tt06-mastrogippo",
+  "commit": "731b3185476a5bbea28c4f464fda24067c717cea",
+  "title": "Dice",
+  "author": "Mastro Gippo",
+  "description": "Roll a dice",
+  "language": "Wokwi",
+  "clock_hz": 10000,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395055035944909825",
+  "repo": "https://github.com/marsPRE/tinytapeout_workshop",
+  "commit": "50693c5b26485f320d264639f947fc45f10b2a3e",
+  "title": "Some_LEDs",
+  "author": "marsPRE",
+  "description": "Nothing special ",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395055341723330561",
+  "repo": "https://github.com/Inne-Lemstra/HaD_chip_workshop",
+  "commit": "d5365a42fd4a38dd2bcea98b4561d81fd520a136",
+  "title": "Workshop_chip",
+  "author": "Inne Lemstra",
+  "description": "My first chip design, to be honest I'm not sure how far I will get.",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395055351144787969",
+  "repo": "https://github.com/mmartinortiz/tinytapeout-workshop",
+  "commit": "45889990035d4bacdfd8dfb20bfd40fa5ee32ced",
+  "title": "Hack a day Tiny Tapeout project",
+  "author": "Manuel",
+  "description": "Circuit designed during the Hack a day workshop",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395055359324730369",
+  "repo": "https://github.com/sandman72/Tiny_Tapeout_6_Frank",
+  "commit": "fcaeafca20c4f57bc02a21df9326035635102bf9",
+  "title": "Tiny_Tapeout_6_Frank",
+  "author": "Frank Hellmann",
+  "description": "7Seg Around the Clock / FH display",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395055455727667201",
+  "repo": "https://github.com/hongselectronics/HW_Trojan_Rev2",
+  "commit": "c4470c85912a6633662be9ba14e3c49bc9e12ed8",
+  "title": "Hardware Trojan Part II",
+  "author": "Jeremy Hong",
+  "description": "Pseudorandom number generator with and without hardware trojan",
+  "language": "Wokwi",
+  "clock_hz": 10000,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395055722430895105",
+  "repo": "https://github.com/holunder00/TinyTapeout_SecondTry",
+  "commit": "08f331f2c0f8ce2f174be5ad4594376110fb642e",
+  "title": "Servo Signal Tester",
+  "author": "Holunder",
+  "description": "If you provide a 4kHz Clock and 8 LED's as Output, the LED's will light up according to the Servo Signal on Input 0",
+  "language": "Wokwi",
+  "clock_hz": 4000,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395058308283408385",
+  "repo": "https://github.com/ivo-tt/tiny-tapeout-01",
+  "commit": "4fecdddecec74a5999173ebb5b101f72ac1811a9",
+  "title": "test for tiny tapeout hackaday",
+  "author": "ivo-tt",
+  "description": "a useless test",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395061443288867841",
+  "repo": "https://github.com/kelvinutp/bcd-2-7segment-decoder",
+  "commit": "e454fa7be63dfa8a75c6dde7cbe1d6466e660f2d",
+  "title": "BCD to single 7 segment display Converter",
+  "author": "Kelvin Kung",
+  "description": "BCD to single 7 segment display",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395134712676183041",
+  "repo": "https://github.com/JamesTimothyMeech/TT06-beta",
+  "commit": "52f9da938c72d4fa6970acac83839390bc689288",
+  "title": "Inverters",
+  "author": "James Meech",
+  "description": "A set of inverters",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "cells.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395142547244224513",
+  "repo": "https://github.com/amm-efab/tt_efab_demo",
+  "commit": "06ee307c8391ec7aaa04744a96bb797da26383a6",
+  "title": "EFAB Demo 2",
+  "author": "Anton Maurovic",
+  "description": "Displays 'EFAB' on 7seg display",
+  "language": "Wokwi",
+  "clock_hz": 2,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395179352683141121",
+  "repo": "https://github.com/echeng98/tt06-combolock",
+  "commit": "a54295ab0f36f588d0bd74944cbb91b4ec880ed1",
+  "title": "Combination Lock",
+  "author": "Eric Cheng",
+  "description": "4-bit combination lock with a maximum of 3 attempts per lock and a master reset",
+  "language": "Wokwi",
+  "clock_hz": 10000,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395263962779770881",
+  "repo": "https://github.com/icarislab/tt06_biviumb-prng_cu",
+  "commit": "86f2f21290cd272d366a608ac19ba11776a98adb",
+  "title": "Bivium-B Non-Linear Feedback Shift Register",
+  "author": "icaris lab",
+  "description": "Bivium-B stream cipher used as a non-linear feedback shift register.",
+  "language": "Wokwi",
+  "clock_hz": 50000000,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395355133883896833",
+  "repo": "https://github.com/felipe-SD/tt06-wokwi-template-BIT_TEST",
+  "commit": "99be8383548cbc58a266b0452e8c4537eaaab764",
+  "title": "BIT COMPARATOR",
+  "author": "FELIPE SD",
+  "description": "Compare two bits ",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395357890431011841",
+  "repo": "https://github.com/icarislab/tt06_trivium-prng_cu",
+  "commit": "e830c0c56964fb2a6cf743a52d4e2f4b68c579bc",
+  "title": "Trivium Non-Linear Feedback Shift Register",
+  "author": "icaris lab",
+  "description": "Trivium stream cipher used as a non-linear feedback shift register.",
+  "language": "Wokwi",
+  "clock_hz": 50000000,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395414987024660481",
+  "repo": "https://github.com/AriellaE/tt06-help",
+  "commit": "a308a772d0f6747f7e51ec0f3b37a4d856562748",
+  "title": "HELP for tinyTapeout",
+  "author": "Ariella Eliassaf",
+  "description": "Use 7segment to show 'HELP'",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395444977868278785",
+  "repo": "https://github.com/zaprodk/HP5082-7500_Decoder",
+  "commit": "6e84fef4474b55816352665b1850100c7403fa8e",
+  "title": "*NOT WORKING* HP 5082-7500 Decoder",
+  "author": "Per Jensen",
+  "description": "Trying to recreate the decoding logic in the HP 5082-7500-display. At this moment project is not finished.",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395514572866576385",
+  "repo": "https://github.com/Beird0/TT06_Parity-Generator",
+  "commit": "1e09bd4c09764893418204b776bbb30214255dfc",
+  "title": "Parity Generator",
+  "author": "Eric Ulteig",
+  "description": "TT06 Learning Exercise",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395522292785089537",
+  "repo": "https://github.com/cittapeout/Citech",
+  "commit": "c3d40da605a2ffc6ad68a30974ef861b90c705b9",
+  "title": "Displays CIt",
+  "author": "Cambridge",
+  "description": "To display 'CIt' on 7 segment display",
+  "language": "Wokwi",
+  "clock_hz": 1,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395567106413190145",
+  "repo": "https://github.com/hongselectronics/FA_SUB_HWT",
+  "commit": "0f7667922e5c60e4933191d1d17534a816816bbd",
+  "title": "4-Bit Full Adder and Subtractor with Hardware Trojan",
+  "author": "Jeremy Hong",
+  "description": "Externally triggered hardware trojan in a 4-bit full adder and subtractor",
+  "language": "Wokwi",
+  "clock_hz": 100000,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395599496098067457",
+  "repo": "https://github.com/DevrajC03/Jugraj-Devraj-Counters",
+  "commit": "ae2304e5d03ad5214fdb4e6495d187bcb408ba35",
+  "title": "EVEN AND ODD COUNTERS",
+  "author": "Dr.LIPIKA GUPTA, DEVRAJ, JUGRAJ",
+  "description": "WE CAN CHOOSE TO COUNT EVEN AND ODD BCD",
+  "language": "Wokwi",
+  "clock_hz": 10000,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395614106833794049",
+  "repo": "https://github.com/htfab/unigate-wokwi",
+  "commit": "f1e4d11192b8ca69e88a1bd06dddcefdf2ec2c82",
+  "title": "Universal gates",
+  "author": "htfab",
+  "description": "A modern take on 74-series chips",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_wokwi_395614106833794049.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395615790979120129",
+  "repo": "https://github.com/JuanSebastianMoya7/tt06-32b_fibonacci",
+  "commit": "1394b391e6f6f270a4edee11542b3d3960bd51b6",
+  "title": "Cambio de giro de motor CD",
+  "author": "Equipo6TESVG",
+  "description": "Cambio de giro de motor CD",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wokwi_395618714068432897",
+  "repo": "https://github.com/JuanSebastianMoya7/tt06-32b_fibonacci_original",
+  "commit": "37593d40ff8c45f09186ab1ffedffa4c62c6e79c",
+  "title": "32b Fibonacci Original",
+  "author": "Felipe Serrano",
+  "description": "Fibonacci Serie",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wuehr1999_servotester",
+  "repo": "https://github.com/wuehr1999/tt06-wuehr1999-servotester",
+  "commit": "4de958024cf66c7ab35e92249a6573f8726abdfc",
+  "title": "Servotester",
+  "author": "Jonas Wuehr",
+  "description": "Generate a 50 Hz test signal for RC servos.",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_zhwa_rgb_mixer",
+  "repo": "https://github.com/zhwa/zeroasic",
+  "commit": "cfe3cd5628735c544dd4fcfa4e3b1902c85de30d",
+  "title": "RGB Mixer",
+  "author": "Zhe Wang",
+  "description": "Zero to ASIC demo project",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "tt_um_zhwa_rgb_mixer.v",
+   "debounce.v",
+   "encoder.v",
+   "pwm.v",
+   "rgb_mixer.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_28add11_QOAdecode",
+  "repo": "https://github.com/28add11/tt07_qoa_decode",
+  "commit": "593ae752357e232fbc652ca066c163b3c4014d69",
+  "title": "QOA Decoder",
+  "author": "Nicholas West",
+  "description": "A decoder for the QOA audio format.",
+  "language": "Verilog",
+  "clock_hz": 30303030,
+  "sources": [
+   "project.v",
+   "QOA_decode.v",
+   "ROM.v",
+   "arithmetic.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_6bitaddr",
+  "repo": "https://github.com/njcoburn/tt07-verilog-template",
+  "commit": "4d331efc20d33be2a606883539cc3571cfa95ce5",
+  "title": "6 bit addr",
+  "author": "Nigel Coburn, Jason Murray",
+  "description": "6 bit addr, with continuous assignment (no clock)",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_8bit_vector_compute_in_SRAM",
+  "repo": "https://github.com/ramyadhadidi/tt07-8bit-vector-compute-in-SRAM",
+  "commit": "5f9c5f7b862115bc0431242f63e472443a60c9db",
+  "title": "8-bit Vector Compute-in-SRAM",
+  "author": "Ramyad Hadidi",
+  "description": "8-bit Vectorized Compute-in-SRAM",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt07-8bit-vector-compute-in-SRAM.v"
+  ],
+  "tiles": "2x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_8bitadder",
+  "repo": "https://github.com/jasonkaufmann/tt07-fulladder8bit",
+  "commit": "2b41da0954d1ae978194d643b684a6e1dd676a10",
+  "title": "Ripple Carry Adder 8 bit",
+  "author": "Jason Kaufmann",
+  "description": "Adds two 8 bit numbers together",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_Burrows_Katie",
+  "repo": "https://github.com/davidparent/tt_resistor_test",
+  "commit": "01f0f525e8f165f4b26abdb1ebd48f28579b67a1",
+  "title": "QIF Neuron",
+  "author": "Katie Burrows and David Parent",
+  "description": "Models a QIF spiking neuron ",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_CktA_InstAmp",
+  "repo": "https://github.com/PatriciaJRT/tt07-analog-template",
+  "commit": "48b7adfe65d8edec46015d3d4ffb34b017519d94",
+  "title": "Instrumentation Amplifier for Electrocardiogram Signal Adquisition",
+  "author": "Rocha Judith Rocha-Torres",
+  "description": "The amplifier gatters the electrical signal coming from the skin/muscles over the heart",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "3x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_DanielZhu123",
+  "repo": "https://github.com/DanielZhu123/tt07-verilog-Ztemplate",
+  "commit": "3ddd76c9f6fc1224fd3e5f96326baca0d900b30e",
+  "title": "calculator",
+  "author": "ZHU QUANHAO",
+  "description": "input two number and do all kinds of calculation base on it",
+  "language": "SystemVerilog",
+  "clock_hz": 100,
+  "sources": [
+   "project.sv"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_KolosKoblasz_mixer",
+  "repo": "https://github.com/KolosKoblasz/tt07-mixer",
+  "commit": "79ce878d2f4c3760930e311514db15b78f7d6d6f",
+  "title": "Gilbert Mixer",
+  "author": "Kolos Koblasz",
+  "description": "Gilbert Cell mixer for up and down conversion",
+  "language": "Analog",
+  "clock_hz": 100000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_MichaelBell_rle_vga",
+  "repo": "https://github.com/MichaelBell/tt07-rle-vga",
+  "commit": "0bfa627d4491c6dadd1711ebced96b92c7f88681",
+  "title": "RLE Video Player",
+  "author": "Mike Bell",
+  "description": "Reads run length encoded data from QSPI flash, displays on VGA",
+  "language": "Verilog",
+  "clock_hz": 25175000,
+  "sources": [
+   "project.v",
+   "rle_video.sv",
+   "spi.v",
+   "timing.sv",
+   "vga.sv",
+   "spi_buffer.sv"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_PS_PWM",
+  "repo": "https://github.com/NelsonSalvadorPinilla/tt07-PS_PWM_Modulator",
+  "commit": "599326540ad879cc5947373811eaffa53b8867e2",
+  "title": "Phase Shifted PWM Modulator",
+  "author": "Nelson Salvador & Francisca Donoso",
+  "description": "Phase-Shifted Pulse Width Modulation (PS-PWM) that generates the switching signals for 2 PMOS and 2 NMOS from a duty cycle (d1 and d2)",
+  "language": "Verilog",
+  "clock_hz": 1000,
+  "sources": [
+   "tt_um_PS_PWM.v",
+   "Comparator.v",
+   "Dead_Time_Generator.v",
+   "Shift_Register.v",
+   "Signal_Generator_0phase.v",
+   "Signal_Generator_90phase.v",
+   "Signal_Generator_180phase.v",
+   "Signal_Generator_270phase.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_PUF",
+  "repo": "https://github.com/shivam7086/tt07-verilog-RO_PUF",
+  "commit": "49341c4770f169512c37b6a54f9bd77c67b71903",
+  "title": "Reversible logic based Ring-Oscillator Physically Unclonable Function (RO-PUF)",
+  "author": "Syed Farah Naz, Shivam Bhardwaj, Ambika Prasad Shah",
+  "description": "Reversible logic based Ring-Oscillator Physically Unclonable Function (RO-PUF)",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_Saitama225_comp",
+  "repo": "https://github.com/EduHolg/EjemploAnalog2",
+  "commit": "6636a71eec07a0c5b7c0ca8375e39352f87a27ae",
+  "title": "Analog comparator",
+  "author": "Diego Carrera and Leonel Miranda",
+  "description": "Analog comparator made by the MNEL team from USFQ.",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_TD4_Assy_KosugiSubaru",
+  "repo": "https://github.com/KosugiSubaru/tt07-td4cpu",
+  "commit": "4d581b540ee20f6e3d921c87ff38a6d02d43d4f5",
+  "title": "4bit_CPU_td4",
+  "author": "Ko Kosugi",
+  "description": "4bit_CPU",
+  "language": "Verilog",
+  "clock_hz": 10,
+  "sources": [
+   "tt_um_TD4_Assy_KosugiSubaru.v",
+   "TD4_RTL.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_The_Chairman_send_receive",
+  "repo": "https://github.com/The-Chairman/tt07-verilog-template",
+  "commit": "7b4a2c96e89d08e0067d8a5671f1c50d78d45145",
+  "title": "Send Receive",
+  "author": "Michael Ogata, Nelson Hastings, Samson Melamed",
+  "description": "A dual use project where you can set a project to either a sender or receiver and send bits",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_VishalBingi_r2r_4b",
+  "repo": "https://github.com/Vishalbingi1999/tt07_r2r",
+  "commit": "889df5fe9f290d7dc8efd7c8dbf12da722832b0f",
+  "title": "4-bit R2R DAC",
+  "author": "Vishal Bingi",
+  "description": "It is a 4-bit R2R DAC with a sawtooth waveform driver",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_adennen_inverter",
+  "repo": "https://github.com/adennen/tt07-arond-analog",
+  "commit": "cc5b3a62cf5b856d9982e65a26e0293af57ea34d",
+  "title": "Analog buffer test",
+  "author": "Aron Dennen",
+  "description": "Double inverter project from Matt's analog course",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_adia_psu_seq_test",
+  "repo": "https://github.com/cpacejo/adia_psu_seq_test",
+  "commit": "d81cf5b5eb6badef35777dafab87332be83bab1d",
+  "title": "Adiabatic PSU sequencer test",
+  "author": "Chris Pacejo",
+  "description": "test of a power supply sequencer for adiabatic circuits",
+  "language": "Verilog",
+  "clock_hz": 32000000,
+  "sources": [
+   "tt_um_adia_psu_seq_test.v",
+   "psu_sequencer.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_adonairc_dda",
+  "repo": "https://github.com/adonairc/tt07-dda-van-der-pol",
+  "commit": "3432bfa2a219c475e3e8a918b96ca25cba5a656c",
+  "title": "DDA solver for van der Pol oscillator",
+  "author": "Adonai Cruz",
+  "description": "Digital differential analyzer (DDA) solver for the van der Pol oscillator using posit (16,1)",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "top.v",
+   "dda.v",
+   "posit.v"
+  ],
+  "tiles": "3x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_afasolino",
+  "repo": "https://github.com/afasolino/tt06_posit",
+  "commit": "7d8d4bdfd701fd1f2d709ccfa13ee79cec82a348",
+  "title": "integer to posit converter and adder ",
+  "author": "A. Fasolino, G.D. Licciardo, A. Torino, F. Del Prete, C. Parrella",
+  "description": "Our module executes a fixed to posit conversion and an addition",
+  "language": "Verilog",
+  "clock_hz": 30000000,
+  "sources": [
+   "add.v",
+   "data_posit_encoder.v",
+   "Fixed16toPosit16.v",
+   "LeadingZeroCounter_16b.v",
+   "normalizer_16.v",
+   "posit_top_open_hw.v",
+   "right_shifter_sticky_16.v",
+   "right_shifter_sticky_18.v",
+   "tt_um_afasolino.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_agurrier_mastermind",
+  "repo": "https://github.com/agurrier/tt07-makerchip-template",
+  "commit": "591c0b59ece1fd958dd4210c6790343ee867eedc",
+  "title": "Mastermind",
+  "author": "Tom Gurrieri and Anthony Gurrieri",
+  "description": "Play the game: Mastermind",
+  "language": "TL-Verilog",
+  "clock_hz": 20000000,
+  "sources": [
+   "project.sv"
+  ],
+  "tiles": "3x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_aidenfoxivey",
+  "repo": "https://github.com/aidenfoxivey/tt07-verilog-template",
+  "commit": "ad99cd0eea15a6364ec62136f5d11c1434b5e5a8",
+  "title": "CRC-8 CCITT",
+  "author": "Aiden Fox Ivey",
+  "description": "A simple parallel implementation of CRC-8 following CCITT specs. This implies 0x00 is the start value.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_ajstein_stopwatch",
+  "repo": "https://github.com/aj-stein-nist/tt_stopwatch_project",
+  "commit": "f65b4932e00ecbc9090ad2f631bb6f8d29d80ed1",
+  "title": "Stopwatch Project",
+  "author": "A.J. Stein",
+  "description": "A TinyTapeout project to display a stopwatch counter one digit at a time",
+  "language": "Verilog",
+  "clock_hz": 20000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_alfiero88_CurrentTrigger",
+  "repo": "https://github.com/alfiero88/tt07-current-mode-trigger",
+  "commit": "5fb701988c41269a0a3a03beeb73d6e7eea7e79f",
+  "title": "Current Mode Trigger",
+  "author": "Alfiero Leoni",
+  "description": "Hysteresis Trigger working with input currents",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_algofoogle_raybox_zero",
+  "repo": "https://github.com/algofoogle/tt07-raybox-zero",
+  "commit": "52f0c950ce848645954d855fd43489ddb16e0dc4",
+  "title": "raybox-zero TT07 edition",
+  "author": "algofoogle (Anton Maurovic)",
+  "description": "TT07 improved resub of 'simple VGA ray caster game demo' from TT04",
+  "language": "Verilog",
+  "clock_hz": 25000000,
+  "sources": [
+   "raybox-zero/src/rtl/fixed_point_params.v",
+   "raybox-zero/src/rtl/helpers.v",
+   "raybox-zero/src/rtl/rbzero.v",
+   "raybox-zero/src/rtl/spi_registers.v",
+   "raybox-zero/src/rtl/debug_overlay.v",
+   "raybox-zero/src/rtl/map_overlay.v",
+   "raybox-zero/src/rtl/map_rom.v",
+   "raybox-zero/src/rtl/pov.v",
+   "raybox-zero/src/rtl/lzc.v",
+   "raybox-zero/src/rtl/reciprocal.v",
+   "raybox-zero/src/rtl/wall_tracer.v",
+   "raybox-zero/src/rtl/row_render.v",
+   "raybox-zero/src/rtl/vga_mux.v",
+   "raybox-zero/src/rtl/vga_sync.v",
+   "raybox-zero/src/rtl/top_raybox_zero_fsm.v",
+   "project.v"
+  ],
+  "tiles": "6x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_analog_factory_test",
+  "repo": "https://github.com/smunaut/tt07-analog-factory-test",
+  "commit": "3697e180f295dbd6b31fb4187a5ced9a1c4ef5d3",
+  "title": "TT07 Analog Factory Test",
+  "author": "Sylvain Munaut",
+  "description": "Test structures for TT07 analog support",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_analog_rf_readout_circuit",
+  "repo": "https://github.com/ShilpaPavithranManju/AnalogRF_peripheral_circuit",
+  "commit": "aa4607bc61bbc7c0052cd93f0c754775dbcbbdf5",
+  "title": "RF_peripheral_circuits",
+  "author": "Shilpa Pavithran, Vineeta V Nair, Sruthi P, Aravind S, Vyshnav P Dinesh, Aswani A R",
+  "description": "Peripheral circuits for RF based transmission.",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_asinghani_tinywspr",
+  "repo": "https://github.com/asinghani/tinywspr-tt07",
+  "commit": "60b3eda7c9494165b26b4427e0f3a19d2a2352e3",
+  "title": "TinyWSPR",
+  "author": "asinghani",
+  "description": "Tiny WSPR Beacon",
+  "language": "Chisel",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "TopLevel.v"
+  ],
+  "tiles": "2x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_brucemack_sb_mixer",
+  "repo": "https://github.com/brucemack/tt07-sb-mixer",
+  "commit": "9a86d6f2efd314c16e20c43e5ecf438e16a87f57",
+  "title": "Double Balanced Mixer and Quadrature Divider",
+  "author": "Bruce MacKinnon",
+  "description": "Takes an RF input (with DC bias) and a digital LO signal and mixes to provide a differential IF output.  Simulated at 7 MHz.",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_btflv_subleq",
+  "repo": "https://github.com/BTFLV/tt07-subleq-fram-cpu",
+  "commit": "07bab2e36185c61102b0ebc22f546fc62394eb2c",
+  "title": "Subleq CPU with FRAM and UART",
+  "author": "Philip Mohr",
+  "description": "Stupid slow Subleq CPU using an external SPI FRAM",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "tt_um_btflv_subleq.v",
+   "SPI_FRAM_Interface.v",
+   "UART_Credits.v",
+   "UART_Transmitter.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_calonso88_74181",
+  "repo": "https://github.com/calonso88/tt07_alu_74181",
+  "commit": "59d3396f51e48622ddead116617eff98dfcd69d5",
+  "title": "ALU 74181",
+  "author": "Caio Alonso da Costa",
+  "description": "SPI peripheral and an 8-bit ALU implemented with 2x 4-bit slice arithmetic logic unit 74181",
+  "language": "SystemVerilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_calonso88_74181.v",
+   "alu_74181.sv",
+   "alu_74181_logic.sv",
+   "alu_74181_arith.sv",
+   "bin_to_7seg_decoder.sv",
+   "synchronizer.sv",
+   "spi_wrapper.sv",
+   "spi_reg.sv",
+   "falling_edge_detector.sv",
+   "rising_edge_detector.sv",
+   "mux6x1.sv",
+   "reclocking.sv"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_ccattuto_charmatrix",
+  "repo": "https://github.com/ccattuto/tt07-serial-charmatrix",
+  "commit": "8ccf2e61b3dfbccd8cb27c1660385edb57001b0a",
+  "title": "Serial Character LED Matrix",
+  "author": "Ciro Cattuto",
+  "description": "LED matrix character display controlled via UART",
+  "language": "Verilog",
+  "clock_hz": 20000000,
+  "sources": [
+   "UARTReceiver.v",
+   "UARTTransmitter.v",
+   "lfsr_rng.v",
+   "char_rom.v",
+   "color_rom.v",
+   "config_rom.v",
+   "ws2812b.v",
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_ccattuto_conway",
+  "repo": "https://github.com/ccattuto/tt07-conway-term",
+  "commit": "e1502735e7f4103ec8cb23e00ab41ba226ce4544",
+  "title": "Conway's Terminal",
+  "author": "Ciro Cattuto",
+  "description": "A simulation of Conways' Game of Life visualized to an ANSI terminal over UART",
+  "language": "Verilog",
+  "clock_hz": 24000000,
+  "sources": [
+   "project.v",
+   "lfsr_rng.v",
+   "UARTTransmitter.v",
+   "UARTReceiver.v",
+   "hvsync_generator.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_chess",
+  "repo": "https://github.com/Ravenslofty/tt07-chess",
+  "commit": "345eb53a8432fd1dd7c0ba993eaaf76f79908fe0",
+  "title": "Chess",
+  "author": "Hannah Ravensloft",
+  "description": "chess move generator",
+  "language": "SystemVerilog",
+  "clock_hz": 0,
+  "sources": [
+   "arb.sv",
+   "board.sv",
+   "spi_rxtx.sv",
+   "square.sv",
+   "top.sv"
+  ],
+  "tiles": "3x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_chip_rom",
+  "repo": "https://github.com/TinyTapeout/tt-chip-rom",
+  "commit": "7b1d3638536711cabd8fd4d131e10a37cdd208df",
+  "title": "Chip ROM",
+  "author": "Uri Shaked",
+  "description": "ROM with information about the chip",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_chip_rom.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_cm_1",
+  "repo": "https://github.com/N0vaPixel/tt07-cm-1",
+  "commit": "20942b0527bb831dcb9f34fb70f1a7902988adb3",
+  "title": "GDS counter-measures experiment 1",
+  "author": "Aur\u00e9lien Hernandez",
+  "description": "Experiment with GDS-level open-source countermeasure implementation",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_davidparent_hdl",
+  "repo": "https://github.com/davidparent/tt_um_davidparent_hdl",
+  "commit": "f929339876a82f6db0d1d81bbce323bc26d724f5",
+  "title": "PRBS Generator",
+  "author": "David  Parent",
+  "description": "Generates a PRBS signal",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_delay_line_tmng",
+  "repo": "https://github.com/TheZoq2/tt07_delay_line_tmng",
+  "commit": "e6e74ac1af72774bf6ff615e307de2f361247130",
+  "title": "Delay Line Time Multiplexed NAND Gate",
+  "author": "Frans Skarman (TheZoq2)",
+  "description": "A time multiplexed nand gate powered by a giant shift reigster",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "spade.sv"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_devinatkin_dual_oscillator",
+  "repo": "https://github.com/devinatkin/tt07-dual-oscillator",
+  "commit": "35abb6b5af9393ab9527176da1945c9087cebb9d",
+  "title": "dual oscillator",
+  "author": "Devin Atkin",
+  "description": "20 Mhz and 21Mhz Output Sine Waves",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_dpetrisko_ttdll",
+  "repo": "https://github.com/dpetrisko/tt07-dll",
+  "commit": "28cf9aeaa0ad132bfae5e6cdf17be13591af99f8",
+  "title": "TTDLL",
+  "author": "Dan Petrisko",
+  "description": "An all-digital DLL",
+  "language": "SystemVerilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.sv2v.v",
+   "bsg_nonsynth_delay_line.sv"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_drburke3_top",
+  "repo": "https://github.com/drburke3/FastMagnitudeComparator",
+  "commit": "8fad69df3eb39c8e9d57a1e1a3436012b2746697",
+  "title": "FastMagnitudeComparator",
+  "author": "Daniel Burke",
+  "description": "Digital neuron threshold detector",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_drburke3_top.v",
+   "comparator_bitslice.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_dusterthefirst_project",
+  "repo": "https://github.com/DusterTheFirst/tt07-bep-decode",
+  "commit": "ae403d4944ff634e624b8e098ec300b116aa458b",
+  "title": "443MHz Manchester Decoding",
+  "author": "Zachary Kohnen",
+  "description": "A manchester decoder and parser for a 433 mhz transmission",
+  "language": "Verilog",
+  "clock_hz": 20000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_dvxf_dj8v_dac",
+  "repo": "https://github.com/dvxf/tt07-dj8v-dac",
+  "commit": "c4cb0088f260c7e37b9acd09638114dda2061675",
+  "title": "DJ8 8-bit CPU w/ DAC",
+  "author": "DaveX",
+  "description": "DJ8 8-bit CPU with parallel Flash / RAM interface and 8-bit R-2R DAC",
+  "language": "Analog",
+  "clock_hz": 2000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_eater_8bit",
+  "repo": "https://github.com/jasonkaufmann/tt07-beneater8bit",
+  "commit": "2220e3ec09fef4cbbfbde8cc4b850d104e2dca27",
+  "title": "Tiny Eater 8 Bit",
+  "author": "Jason Kaufmann",
+  "description": "Recreation of Ben Eater's 8 bit breadboard computer",
+  "language": "System Verilog",
+  "clock_hz": 12000000,
+  "sources": [
+   "project.sv",
+   "alu.sv",
+   "clock.sv",
+   "decoder.sv",
+   "edge_detector.sv",
+   "eight_bit.sv",
+   "program_counter.sv",
+   "ram.sv",
+   "register.sv"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_ejfogleman_smsdac8",
+  "repo": "https://github.com/ejfogleman/tt07-ef-smsdac8",
+  "commit": "e23e444963376e79c4f496b77f13daf53bc454ed",
+  "title": "8-bit DEM R2R DAC",
+  "author": "Eric Fogleman",
+  "description": "8-bit segmented mismatch-shaping R2R DAC",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "ef_smsdac.v",
+   "ef_lfsr.v",
+   "ef_smsdac8.v",
+   "tt_um_ejfogleman_smsdac8.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_emern_top",
+  "repo": "https://github.com/emern/badGPU",
+  "commit": "b2012462b44ebcb668dfb620fde3fa3ace15170b",
+  "title": "badGPU",
+  "author": "Emery Nagy",
+  "description": "Basic GPU for rasterizing polygons",
+  "language": "Verilog",
+  "clock_hz": 25000000,
+  "sources": [
+   "top.v",
+   "inverse.v",
+   "pixel_core.v",
+   "raster_core.v",
+   "frontend.v",
+   "vga.v"
+  ],
+  "tiles": "4x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_ender_clock",
+  "repo": "https://github.com/ender110/tt07-clock",
+  "commit": "06e62234b91c5e0854619810968ef71996dbc96b",
+  "title": "clock",
+  "author": "ender",
+  "description": "a clock usb digital tube",
+  "language": "Verilog",
+  "clock_hz": 32768,
+  "sources": [
+   "project.v",
+   "segment_show.v",
+   "time_control.v",
+   "segment_code.v",
+   "day_of_month.v",
+   "key.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_explorer",
+  "repo": "https://github.com/sylefeb/tt07-explorer",
+  "commit": "634fc41f6033a1bcdc15fbcc3c5b52de2b331660",
+  "title": "Explorer",
+  "author": "sylefeb",
+  "description": "none",
+  "language": "Silice",
+  "clock_hz": 33000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_factory_test",
+  "repo": "https://github.com/TinyTapeout/tt07-factory-test",
+  "commit": "affdc8cd37ceed313439a08f3a83859c50203076",
+  "title": "TinyTapeout 7 Factory Test",
+  "author": "Tiny Tapeout",
+  "description": "Factory test module",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_factory_test.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_fp_mac",
+  "repo": "https://github.com/wilfredkisku/tt07_wilfred_fp_mac",
+  "commit": "8e5e57a8b22f458857412d33e08d36c6e5844ba8",
+  "title": "FP-8 MAC Module",
+  "author": "Wilfred Kisku",
+  "description": "A simple MAC implementation using Chisel for two FP8 numbers, incorporates both addition and multiplication for FP8 numbers. Partial register at 0x00 which is the start value. Result is valid after 3 clock cycles.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "MAC_TOP_FP8.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_htfab_fprn",
+  "repo": "https://github.com/htfab/tt07-fprn",
+  "commit": "41f57eea35f1aec327bcd7132e3deac634b8f0e4",
+  "title": "Field Programmable Resistor Network",
+  "author": "htfab",
+  "description": "A few resistors and switches wired up in a matrix pattern.",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_jleightcap",
+  "repo": "https://github.com/jleightcap/tt07",
+  "commit": "8ed48304f74f94360a5ea46cd2ba23a3c9e08ae6",
+  "title": "fractran-tt",
+  "author": "Jack Leightcap",
+  "description": "Hardware implementation of John Conway's estoeric turing-complete lanugage Fractran",
+  "language": "Clash",
+  "clock_hz": 1,
+  "sources": [
+   "project.v",
+   "Fractran.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_jorga20j_prng",
+  "repo": "https://github.com/jorga20j/8bit_PRNG",
+  "commit": "ff230145093fbf3b18cbd81b27f574ced76244da",
+  "title": "8 bit PRNG",
+  "author": "Jorge Garcia Martinez",
+  "description": "8 bit PRNG based on Xorshift",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_jorga20j_prng.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_kianv_bare_metal",
+  "repo": "https://github.com/splinedrive/RISCV-KianV-BareMetalStyle",
+  "commit": "179f093bcbf60d6bf70cee620042dabff2b4baa4",
+  "title": "KianV RISC-V RV32E Baremetal SoC",
+  "author": "Dipl.-Ing. Hirosh Dabui",
+  "description": "A baremetal RISC-V RV32E ASIC with audio, spi, uart",
+  "language": "verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_kianv_bare_metal.v",
+   "spi.v",
+   "rx_uart.v",
+   "defines_soc.vh",
+   "riscv_defines.vh",
+   "design_elements.v",
+   "fifo.v",
+   "soc.v",
+   "alu_decoder.v",
+   "datapath_unit.v",
+   "extend.v",
+   "load_alignment.v",
+   "alu.v",
+   "qqspi.v",
+   "load_decoder.v",
+   "register_file.v",
+   "tx_uart.v",
+   "main_fsm.v",
+   "store_alignment.v",
+   "store_decoder.v",
+   "control_unit.v",
+   "pwm.v",
+   "kianv_harris_mc_edition.v"
+  ],
+  "tiles": "3x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_lcasimon_tdc",
+  "repo": "https://github.com/luis-asimon/tt07_AnalogTdc",
+  "commit": "adaef01bec3ffdf4cc12a1a05adc1829443c23a0",
+  "title": "Analog TDC",
+  "author": "Luis Carlos Alvarez Simon",
+  "description": "Analog part of a Time to Digital Convert",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_lfsr",
+  "repo": "https://github.com/JamesTimothyMeech/TT07-LFSR",
+  "commit": "bb74cc7defcbdaceb39222a537e7146d36a0b6bd",
+  "title": "LFSR",
+  "author": "James Meech and Werner Florian",
+  "description": "Linear feedback shift register random number generator",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_lfsr.v",
+   "LFSR.v",
+   "wb_lfsr.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_lisa",
+  "repo": "https://github.com/kdp1965/tt07-um-lisa-ttlc",
+  "commit": "c29f97c305a64d5b5d472fc577e3f693cc4ea89e",
+  "title": "LISA Microcontroller with TTLC",
+  "author": "Ken Pettit",
+  "description": "8-Bit Microcontroller SOC with Tiny Tapeout Logic Controller",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_lisa.v",
+   "RAM32.v",
+   "lisa_core.v",
+   "lisa_dbg.v",
+   "lisa_div.v",
+   "lisa_periph.v",
+   "lisa_io_mux.v",
+   "lisa_qqspi.v",
+   "lisa_qspi_controller.v",
+   "lisa_rx8n.v",
+   "lisa_tx8n.v",
+   "lisa_i2c.v",
+   "debug_ctrl.v",
+   "debug_autobaud.v",
+   "debug_brg.v",
+   "debug_regs.v",
+   "data_cache8.v",
+   "inst_cache.v",
+   "i2c_master_byte_ctrl.v",
+   "i2c_master_bit_ctrl.v",
+   "lisa_uart.v",
+   "fops.v",
+   "lampFPU_div_top.sv",
+   "lampFPU_div.sv",
+   "lampFPU_fractDiv.sv",
+   "lampFPU_utils.v",
+   "mc14500b.v",
+   "ttlc_io.v",
+   "ttlc_inst_cache.v",
+   "shift_reg_io.v"
+  ],
+  "tiles": "8x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_litneet64_ro_puf",
+  "repo": "https://github.com/litneet64/tt07-RO-based-PUF",
+  "commit": "4b29b12bf850ac229c7b1a681cafa59b181d0609",
+  "title": "RO-based Physically Unclonable Function (PUF)",
+  "author": "Pablo Aravena",
+  "description": "Implementation of a Ring Oscillator-based Physically Unclonable Function (PUF) in Sky130, with 8 bits of Challenge-Response Pairs (CRP)",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "arbiter.v",
+   "counter.v",
+   "mux_16.v",
+   "ring_osc.v",
+   "puf_bit.v",
+   "tt_um_ro_puf.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_macros77_subneg",
+  "repo": "https://github.com/macros77/tt_project_02",
+  "commit": "7709dd64adf0c9f78dd8d87362bd3a2215a8c712",
+  "title": "SUBNEG CPU",
+  "author": "Pawel Bialic",
+  "description": "SUBNEG CPU requiring external parallel SRAM",
+  "language": "Verilog",
+  "clock_hz": 1000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_maheredia",
+  "repo": "https://github.com/maheredia/tt07-gps_signal_gen",
+  "commit": "9e58d5aa85add5d1556098b82ee06d64ee8d720e",
+  "title": "GPS signal generator",
+  "author": "Grupo de Aplicaciones en Sistemas Embebidos - Universidad Tecnol\u00f3gica Nacional Facultad Regional Haedo",
+  "description": "Generate a GPS IF signals using the following parameters: sat id, code phase, doppler and SNR.",
+  "language": "Verilog",
+  "clock_hz": 16368000,
+  "sources": [
+   "project.v",
+   "reg_bank_reduced.v",
+   "uart_rx.v",
+   "gps_gen_core.v",
+   "gc_gen.v",
+   "nco.v",
+   "lookup_4x1_sine.v",
+   "lookup_4x1_cos.v",
+   "prng.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_mandelbrot_accel",
+  "repo": "https://github.com/urish/tt07-mandelbrot-accelarator",
+  "commit": "e6465bb67ce0c0205f7c21be5a683f2ca857183e",
+  "title": "Mandelbrot Set Accelerator (32-bit IEEE 754)",
+  "author": "Uri Shaked",
+  "description": "Calculates `z = z^2 + c` on every clock cycle using 32-bit IEEE 754 floating point arithmetic.",
+  "language": "Verilog",
+  "clock_hz": 20000000,
+  "sources": [
+   "project.v",
+   "fp_add_sub.v",
+   "fp_multiply.v",
+   "mandelbrot_func.v"
+  ],
+  "tiles": "6x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_maxluppe_NIST",
+  "repo": "https://github.com/maxluppe/tt07_maxluppe_NIST",
+  "commit": "3995571b501ae64a9cd4ae20d9cfe6c24268517b",
+  "title": "Four NIST SP 800-22 tests implementation",
+  "author": "Maximiliam Luppe",
+  "description": "Implementation of the first four NIST statistic tests",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_maxluppe_NIST.v",
+   "NIST_SP_800_22.v",
+   "NIST01.v",
+   "NIST02.v",
+   "NIST03.v",
+   "NIST04.v",
+   "NIST_commum.v",
+   "alfsr.v",
+   "alfsr_delay_line.v",
+   "alfsr_modules.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_maxluppe_digital_analog",
+  "repo": "https://github.com/maxluppe/tt07_maxluppe_Digital_DAC_Comp",
+  "commit": "7c43dc1e57df02c555108e343d4d9e0e4ff3fcb1",
+  "title": "All Digital DAC and Analog Comparators",
+  "author": "Maximiliam Luppe",
+  "description": "Implementation of a DAC and three versions of a analog comparator using only standard cells",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_maxluppe_digital_analog.v",
+   "Digital_Analog.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_mini_aie_2x2",
+  "repo": "https://github.com/vrteee/tt07-mini-aie-cgra",
+  "commit": "4a69a44f5f696146c0e3d17fee07bf8d31f141d9",
+  "title": "Mini AIE: 2x2 CGRA with Ring-NoC",
+  "author": "Lyte Venn",
+  "description": "A mini aie/coarse-grained reconfigurable array",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "aie.v",
+   "fifo.v",
+   "core.v",
+   "switch.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_mitssdd",
+  "repo": "https://github.com/mitsece/tt07-verilog-mitssdd",
+  "commit": "29a4fa2926c7d9ecdd780c3448515357b9d92569",
+  "title": "co processor for precision farming",
+  "author": "MITS ECE",
+  "description": "The processor will detect the deviation in sensor data and the sensor fault",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "cop.v",
+   "fault.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_mixed_signal_pulse_gen",
+  "repo": "https://github.com/saranya-iiitmk/mux_test",
+  "commit": "81ef3526b7e04cca0f567e018cb868a14378dbb0",
+  "title": "mixed_signal_pulse_gen",
+  "author": "Aravind, Allwan",
+  "description": "Mixed signal pulse generator",
+  "language": "Mixed signal",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_mos_bandgap",
+  "repo": "https://github.com/mattvenn/tt07-mos-bandgap",
+  "commit": "c4e350e23b19f191f1551d22f127b7387f2975ab",
+  "title": "MOS Bandgap",
+  "author": "Matt Venn",
+  "description": "bandgap using only MOSFETs",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_multiplier_mbm",
+  "repo": "https://github.com/sreeramtirumalasetty/major",
+  "commit": "6b0a6abe2462a443ed9aebd336ca2717c15b38c9",
+  "title": "Modified Booth Multiplier",
+  "author": "Varun Chandra Pendyala",
+  "description": "The proposed design multiplies two 8bit signed numbers using modified booth algorithm",
+  "language": "Verilog",
+  "clock_hz": 100000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_neural_network",
+  "repo": "https://github.com/Kevomlml/tt07_chipusm_neural_network",
+  "commit": "bffdd5672e393de450e66fd86f7f2300ee9ccb31",
+  "title": "Neural Network dinamic",
+  "author": "Kevin Gajardo, David Tapia",
+  "description": "One line description",
+  "language": "Verilog",
+  "clock_hz": 66000000,
+  "sources": [
+   "maquina_estados.v",
+   "perceptron.v",
+   "shift_register_param.v",
+   "shift_register_inputs.v",
+   "tt_um_neural_network.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_njp_micro",
+  "repo": "https://github.com/neilbluejohn/tt07-micro-mult",
+  "commit": "76516adea73d30b3385675bd5d65d8f6ea0e4eae",
+  "title": "MicroCode Multiplier",
+  "author": "Neil Powell",
+  "description": "microcode unit for shift and add multiplication",
+  "language": "Verilog",
+  "clock_hz": 1000,
+  "sources": [
+   "tt_um_njp_micro.v",
+   "ControlUnit.v",
+   "DataPath.v",
+   "Decoder.v",
+   "ALU.v",
+   "MicroCodeROM.v",
+   "Mux2to1V1.v",
+   "Mux2to1V2.v",
+   "ProgramCounter.v",
+   "RegEight.v",
+   "RegFour.v",
+   "TimingGenerator.v",
+   "UniversalShiftReg.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_nurirfansyah_alits02",
+  "repo": "https://github.com/nurirfansyah/tt07-analog-its_ip_alits02",
+  "commit": "849cd71f5889bed5b6662eb2add5b64b37b2bf3e",
+  "title": "Analog Test Circuit ITS 2",
+  "author": "A. N Irfansyah, Raditya Eka, Yohanes Stefanus",
+  "description": "PLL parts (VCO and phase detector)",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_obriensp_pll",
+  "repo": "https://github.com/obriensp/tt07-spo-pll-bits",
+  "commit": "c28541a3fda54407e575c542d1c18e8b34121c91",
+  "title": "PLL Playground",
+  "author": "Sean Patrick O'Brien",
+  "description": "Phase-Locked Loop and its parts",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_obriensp_pll.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_pa1mantri_cdc_fifo",
+  "repo": "https://github.com/Pa1mantri/tt07_cdc_fifo",
+  "commit": "ff14afce16efaed6cf4bd2bd030ef32e10039362",
+  "title": "Clock Domain Crossing FIFO",
+  "author": "Pavan Mantri",
+  "description": "This FIFO buffers 4-bits data asynchronously across clock domains",
+  "language": "System Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_pa1mantri_cdc_fifo.sv",
+   "cdc_fifo.sv",
+   "dpram.sv",
+   "binary_to_gray.sv",
+   "gray_to_binary.sv",
+   "synchronizer.sv",
+   "cdc_fifo_read_state.sv",
+   "cdc_fifo_write_state.sv"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_pongsagon_tiniest_gpu",
+  "repo": "https://github.com/pongsagon/tt07-tiniest-gpu",
+  "commit": "12ae2bb593f9bf1f76ce4fde2e9530393e0ce42a",
+  "title": "Tiniest GPU",
+  "author": "Matt Pongsagon",
+  "description": "A GPU that can render only a triangle",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "project.v",
+   "vga.v",
+   "baud_rate_generator.v",
+   "uart_receiver.v",
+   "uart_top.v",
+   "div.v",
+   "slowmpy.v",
+   "vs.v",
+   "raster.v",
+   "dot4.v",
+   "ia.v",
+   "bitmap_rom_ddct.v",
+   "bitmap_rom_sk.v"
+  ],
+  "tiles": "8x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_pwm_elded",
+  "repo": "https://github.com/remitenteaswad/UACJ-PWM-Sistemas-Digitales",
+  "commit": "119cba232e451a7339d21acaa85e5ba9a9d41af5",
+  "title": "UACJ_PWM",
+  "author": "Grupo C",
+  "description": "Implementacion de un modulador de ancho de pulso (PWM) mediante Verilog esencial en electronica para regular la energia entregada a un dispositivo, este dise\u00f1o esta bajo los requisitos del sistema",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "tt_um_pwm_elded.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_pyamnihc_dummy_counter",
+  "repo": "https://github.com/pyamnihc/tt07-dummy-counter",
+  "commit": "b7c51dc54f012a7be18a053f2df79dafc12c5acf",
+  "title": "Dummy Counter",
+  "author": "Chinmay",
+  "description": "A 16-bit counter",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_rajum_iterativeMAC",
+  "repo": "https://github.com/RajuMachupalli/tt07_iterativeMAC",
+  "commit": "7d7c200b932afb45a44b5f1c498fb43aad20e78a",
+  "title": "Iterative MAC",
+  "author": "Raju Machupalli",
+  "description": "Iterative multiply and accumulation unit for ML accelerators",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_rajum_iterativeMAC.v",
+   "adder.v",
+   "multi.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_rejunity_analog_dac_ay8913",
+  "repo": "https://github.com/rejunity/tt07-analog-dac-ay8913",
+  "commit": "e7772e17ba5ceb77bf45642a70abe2d5debbab90",
+  "title": "AY-8193 single channel DAC",
+  "author": "ReJ aka Renaldas Zioma",
+  "description": "Logarithmic 4-bit DAC for AY-8193 sound generator",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_rejunity_ay8913",
+  "repo": "https://github.com/rejunity/tt07-psg-ay8913-with-analog-dac",
+  "commit": "165113fb7aff13e7da53c6b988337f092c1203e2",
+  "title": "Classic 8-bit era Programmable Sound Generator AY-3-8913",
+  "author": "ReJ aka Renaldas Zioma",
+  "description": "The AY-3-8913 is a 3-voice programmable sound generator (PSG) chip from General Instruments. The AY-3-8913 is a smaller variant of AY-3-8910 or its analog YM2149.",
+  "language": "Verilog, Analog",
+  "clock_hz": 2000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_rejunity_vga",
+  "repo": "https://github.com/rejunity/vga-checkers",
+  "commit": "1a35447c3a32200d401e81f1936e1e402f704833",
+  "title": "VGA Checkers",
+  "author": "ReJ aka Renaldas Zioma",
+  "description": "VGA",
+  "language": "Verilog",
+  "clock_hz": 25200000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "2x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_rejunity_z80",
+  "repo": "https://github.com/rejunity/z80-open-silicon",
+  "commit": "7f155e94b8a5fddfe23fb2f434564f9c2054590a",
+  "title": "Zilog Z80",
+  "author": "ReJ aka Renaldas Zioma",
+  "description": "Z80 open-source silicon. Goal is to become a silicon proven, pin compatible, open-source replacement for classic Z80.",
+  "language": "Verilog",
+  "clock_hz": 16000000,
+  "sources": [
+   "tv80/tv80_alu.v",
+   "tv80/tv80_reg.v",
+   "tv80/tv80_mcode.v",
+   "tv80/tv80_core.v",
+   "tv80/tv80s.v",
+   "tt_um_rejunity_z80.v"
+  ],
+  "tiles": "2x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_revenantx86_tinytpu",
+  "repo": "https://github.com/Revenantx86/tt07-tinytpu",
+  "commit": "cdc35f3558339f664cd42404c190f08a2e85b8d6",
+  "title": "TinyTPU",
+  "author": "Refik",
+  "description": "TPU Unit with 2x2 matrix multiplication support",
+  "language": "Verilog",
+  "clock_hz": 50000,
+  "sources": [
+   "tt_um_revenantx86_tinytpu.v",
+   "dff_mem.v",
+   "input_control.v",
+   "mac.v",
+   "output_control.v",
+   "systolic.v",
+   "tinytpu_top.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_riscv_spi_wrapper",
+  "repo": "https://github.com/devin-macy/tt06-riscv32i-spi-wrapper",
+  "commit": "c9529d38e4f1acbdf9a2a20da998eebcb1641327",
+  "title": "RISCV32I with spi wrapper",
+  "author": "Devin Macy",
+  "description": "A mostly support riscv32i CPU with a bare bones spi wrapper allowing you to upload programs to instruction memory and echo information sent through SPI",
+  "language": "SystemVerilog, TL-Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_riscv_spi_wrapper.sv"
+  ],
+  "tiles": "8x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_rnunes2311_12bit_sar_adc",
+  "repo": "https://github.com/rnunes2311/tt07-12bit_SAR_ADC",
+  "commit": "8552c5feec6dc6641e0f6fefb52748b432064b98",
+  "title": "12 bit SAR ADC",
+  "author": "Ricardo Nunes",
+  "description": "A 12 bit differential (11 bit single-ended) SAR ADC",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_router",
+  "repo": "https://github.com/leeja-j/router_tinytapeout",
+  "commit": "203cfc74c587d9687d7527de39c482ef231acada",
+  "title": "router",
+  "author": "Leeja & Saranya",
+  "description": "1*3 router",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "project.v",
+   "fifo.v",
+   "fsm.v",
+   "register.v",
+   "synchronizer.v",
+   "top.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_rtmc_top_jrpetrus",
+  "repo": "https://github.com/jrpetrus/tt_rtmc",
+  "commit": "d8a19b2a77799f114bff952c6478ac8d0e7072ae",
+  "title": "Real Time Motor Controller",
+  "author": "J. R. Petrus",
+  "description": "Controls a stepper motor with precise timing between steps.",
+  "language": "SystemVerilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_rtmc_top_jrpetrus.sv",
+   "rtmc_core.sv",
+   "rtmc_spi.sv",
+   "rtmc_spi_rxtx.sv",
+   "rtmc_ctrl.sv"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_seanyen0_SIMON",
+  "repo": "https://github.com/seanyen0/tt07-makerchip-template",
+  "commit": "7dbf40f686de5b57d4d18b2b76455fa8c9924a31",
+  "title": "SIMON",
+  "author": "seanyen0",
+  "description": "SIMON game",
+  "language": "TL-Verilog",
+  "clock_hz": 20000000,
+  "sources": [
+   "project.sv"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_serdes",
+  "repo": "https://github.com/Santeep/TT_UM_SERDES",
+  "commit": "b8aba214a7adf76361c6c767eccd904c04f3af1c",
+  "title": "SerDes",
+  "author": "Mahaa Santeep G",
+  "description": "The project implements a Serializer and Deserializer (SerDes) module for converting data between parallel and serial formats in digital systems.",
+  "language": "Verilog",
+  "clock_hz": 100,
+  "sources": [
+   "project.v",
+   "serdes_top.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_shadow1229_vga_player",
+  "repo": "https://github.com/shadow1229/tt07-vga-player",
+  "commit": "a24d72850178dce0c3b696872e5a8690f02c29b3",
+  "title": "VGA player",
+  "author": "shadow1229",
+  "description": "80 x 60 binary pixel video player with PCM/PWM audio playing feature",
+  "language": "Verilog",
+  "clock_hz": 31500000,
+  "sources": [
+   "tt_vga_player.v",
+   "VgaSyncGen.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_spacecat_chan_john_pong_the_second",
+  "repo": "https://github.com/SpaceCat-Chan/tt07-john-pong-the-second",
+  "commit": "f3c16c7c77f779841c0d7a13d3cf3f4bd5592e5f",
+  "title": "John Pong The Second",
+  "author": "Sophia Rustfield (Representing HSWAW)",
+  "description": "a hyper simple pong game with the polish pope taking the role of the ball outputted over vga",
+  "language": "Amaranth",
+  "clock_hz": 25175000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_template",
+  "repo": "https://github.com/JHsu01/tt07-clock",
+  "commit": "0b8b9f4e4c177f0cad0b9ddb828c5dc099f49535",
+  "title": "TT7 Simple Clock",
+  "author": "Joseph Hsu",
+  "description": "This is a very simple, configurable clock. By default it's 20 MHz, but it can be configured to 10/12/14 Mhz.",
+  "language": "SystemVerilog, TL-Verilog",
+  "clock_hz": 20000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_thatoddmailbox",
+  "repo": "https://github.com/thatoddmailbox/tt07-duckcpu",
+  "commit": "5ea83e3fcc241137b9df9a96da2563e88c7a006d",
+  "title": "DuckCPU",
+  "author": "Alex Studer",
+  "description": "Small System-on-Chip based around a custom 8-bit CPU.",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "alu.v",
+   "bootloader.v",
+   "cpu_decoder.v",
+   "cpu.v",
+   "gpio_wrapper.v",
+   "mem_ctrl.v",
+   "project.v",
+   "soc.v",
+   "spi_core.v",
+   "spi_wrapper.v",
+   "uart_core.v",
+   "uart_wrapper.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_tinytapeout_dvd_screensaver",
+  "repo": "https://github.com/TinyTapeout/tt07-dvd-screensaver",
+  "commit": "3c59c2f366595854edc1f8a9477f8304e6eaf832",
+  "title": "DVD Screensaver with Tiny Tapeout Logo (Tiny VGA)",
+  "author": "Uri Shaked",
+  "description": "Tiny Tapeout Logo bouncing around the screen (640x480 VGA)",
+  "language": "Verilog",
+  "clock_hz": 25175000,
+  "sources": [
+   "tt_um_tinytapeout_dvd_screensaver.v",
+   "bitmap_rom.v",
+   "vga_sync_generator.v",
+   "palette.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_tnt_diff_rx",
+  "repo": "https://github.com/smunaut/tt07-diff-rx",
+  "commit": "2f22eea19e8ce28e3f56439e4b813dcc45ee1012",
+  "title": "TT07 Differential Receiver test",
+  "author": "Sylvain Munaut",
+  "description": "Small test module to test functionality of a differential input receiver",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_toivoh_basilisc_2816",
+  "repo": "https://github.com/toivoh/tt07-basilisc-2816-cpu",
+  "commit": "8bdb8bbf2d9eec6114acc6c152cef0ea2883b8aa",
+  "title": "Basilisc-2816 v0.1a CPU",
+  "author": "Toivo Henningsson",
+  "description": "Small 2-bit serial 8/16 bit CPU",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "regfile.v",
+   "alu.v",
+   "scheduler.v",
+   "decoder.v",
+   "fifos.v",
+   "sb_io.v",
+   "mem_interface.v",
+   "prefetcher.v",
+   "cpu.v",
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_toivoh_basilisc_2816_cpu_OL2",
+  "repo": "https://github.com/toivoh/tt07-basilisc-2816-cpu-OL2",
+  "commit": "621db63cea649f7603f18e2b491a3fb1ec2c49d0",
+  "title": "Basilisc-2816 v0.1b CPU",
+  "author": "Toivo Henningsson",
+  "description": "Small 2-bit serial 8/16 bit CPU",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "delay_buffer.v",
+   "regfile.v",
+   "alu.v",
+   "scheduler.v",
+   "decoder.v",
+   "latch_register.v",
+   "fifos.v",
+   "sb_io.v",
+   "mem_interface.v",
+   "prefetcher.v",
+   "cpu.v",
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_toivoh_basilisc_2816_cpu_exp",
+  "repo": "https://github.com/toivoh/tt07-basilisc-2816-cpu-experimental",
+  "commit": "d5885df8b6b3b803671fa063676c359a6bb45607",
+  "title": "Basilisc-2816 v0.1c CPU (experimental)",
+  "author": "Toivo Henningsson",
+  "description": "Small 2-bit serial 8/16 bit CPU",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "delay_buffer.v",
+   "regfile.v",
+   "alu.v",
+   "scheduler.v",
+   "decoder.v",
+   "latch_register.v",
+   "fifos.v",
+   "sb_io.v",
+   "mem_interface.v",
+   "prefetcher.v",
+   "cpu.v",
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_tt7_meonwara",
+  "repo": "https://github.com/meonwara/tt07_mw_analogue",
+  "commit": "e1d1da753bc950abe449468892354911b2d87dee",
+  "title": "DDS and DAC",
+  "author": "Meonwara",
+  "description": "DDS with DAC and analogue output pin",
+  "language": "Analog",
+  "clock_hz": 40000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_twin_tee_opamp_osc",
+  "repo": "https://github.com/mattvenn/tt07-twin-tee-opamp-osc",
+  "commit": "e4c9827ad839dde549cc23cc8d163ac26353b3a9",
+  "title": "Twin Tee Sine Wave Generator",
+  "author": "Matt Venn",
+  "description": "Opamp plus notch filter = sine wave out",
+  "language": "Analog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_underserved",
+  "repo": "https://github.com/olofk/underserved",
+  "commit": "7b9d08dec536623f44657c3ca316f3ce2b765910",
+  "title": "underserved",
+  "author": "Olof Kindgren",
+  "description": "The award-winning SERV, the world's smallest RISC-V CPU. Now on Tiny Tapeout!",
+  "language": "Verilog",
+  "clock_hz": 20000000,
+  "sources": [
+   "serv_1.2.1/rtl/serv_bufreg.v",
+   "serv_1.2.1/rtl/serv_bufreg2.v",
+   "serv_1.2.1/rtl/serv_alu.v",
+   "serv_1.2.1/rtl/serv_csr.v",
+   "serv_1.2.1/rtl/serv_ctrl.v",
+   "serv_1.2.1/rtl/serv_decode.v",
+   "serv_1.2.1/rtl/serv_immdec.v",
+   "serv_1.2.1/rtl/serv_mem_if.v",
+   "serv_1.2.1/rtl/serv_rf_if.v",
+   "serv_1.2.1/rtl/serv_rf_ram_if.v",
+   "serv_1.2.1/rtl/serv_rf_ram.v",
+   "serv_1.2.1/rtl/serv_state.v",
+   "serv_1.2.1/rtl/serv_top.v",
+   "serv_1.2.1/rtl/serv_rf_top.v",
+   "serv_1.2.1/rtl/serv_aligner.v",
+   "serv_1.2.1/rtl/serv_compdec.v",
+   "subservient_gpio.v",
+   "rf_shift_reg.v",
+   "spimemio.v",
+   "underserved.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_unisnano",
+  "repo": "https://github.com/vicvicvarunis/tt_unis_nano_24",
+  "commit": "596a16f097b86d9d560e4e7597cd3ef12ade67cd",
+  "title": "unisnano",
+  "author": "Maria, Diego, Victor",
+  "description": "UART menu with text output and hardware actions",
+  "language": "Verilog",
+  "clock_hz": 50000,
+  "sources": [
+   "tt_um_unisnano.v",
+   "menu_rom.v",
+   "mod_m_counter.v",
+   "uart_rx.v",
+   "uart_tx.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_urish_charge_pump",
+  "repo": "https://github.com/urish/tt07-charge-pump",
+  "commit": "0c254f358c495b1be96a1d127fb0970f4e6bba3d",
+  "title": "Dickson Charge Pump",
+  "author": "Uri Shaked",
+  "description": "Pumps the input voltage up to ~5.4V",
+  "language": "Analog",
+  "clock_hz": 2000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_urish_simon",
+  "repo": "https://github.com/urish/tt07-simon-game",
+  "commit": "857fc56465b720bea0c22239a976aa3b2e47de02",
+  "title": "Simon Says memory game",
+  "author": "Uri Shaked",
+  "description": "Repeat the sequence of colors and sounds to win the game",
+  "language": "Verilog",
+  "clock_hz": 50000,
+  "sources": [
+   "simon.v",
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_urish_spell",
+  "repo": "https://github.com/urish/tt07-spell",
+  "commit": "1aa1740ca4b21cf5c10d935dee1864fced67f9f2",
+  "title": "SPELL",
+  "author": "Uri Shaked",
+  "description": "SPELL is a minimal, cryptic, stack-based programming language crafted for The Skull CTF",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "spell.v",
+   "execute.v",
+   "mem.v",
+   "mem_internal.v",
+   "mem_io.v",
+   "RAM32.v"
+  ],
+  "tiles": "8x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_vga_clock",
+  "repo": "https://github.com/mattvenn/tt07-vga-clock",
+  "commit": "7a30cdd04f9efdb74a65fac3441d585483587cce",
+  "title": "VGA clock",
+  "author": "Matt Venn",
+  "description": "Shows the time on a VGA screen",
+  "language": "Verilog",
+  "clock_hz": 31500000,
+  "sources": [
+   "button_pulse.v",
+   "digit.v",
+   "fontROM.v",
+   "tt_vga_clock.v",
+   "vga_clock.v",
+   "VgaSyncGen.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_vga_perlin",
+  "repo": "https://github.com/urish/tt07-vga-perlin",
+  "commit": "fffbcba2a9c5f96a2381f2d6790d94b088cc9eaa",
+  "title": "VGA Perlin Noise",
+  "author": "Uri Shaked",
+  "description": "Simple animated perlin noise for TinyVGA PMod",
+  "language": "Verilog",
+  "clock_hz": 31500000,
+  "sources": [
+   "tt_um_vga_perlin.v",
+   "vga_perlin.v",
+   "VgaSyncGen.v",
+   "perlin_noise_generator.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_vga_snake",
+  "repo": "https://github.com/barakhoffer/tt07-vga-snake",
+  "commit": "22d1353a124a7302bc5e30722266480236e392e2",
+  "title": "VGA Snake Game",
+  "author": "Barak Hoffer",
+  "description": "Snake game with vga output",
+  "language": "Verilog",
+  "clock_hz": 31500000,
+  "sources": [
+   "tt_um_vga_snake.v",
+   "VgaSyncGen.v",
+   "snake.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_vzayakov_top",
+  "repo": "https://github.com/vzayakov/tt07-pong-vga",
+  "commit": "991830edb2b3f3a98edc5bfef38a7bb6240bed73",
+  "title": "Pong-VGA",
+  "author": "Victor Zayakov",
+  "description": "Pong game over a VGA connection",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_vzayakov.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_wokwi_397140982440144897",
+  "repo": "https://github.com/htfab/tt07-7seg",
+  "commit": "861070a8c390a723eeac738001d8fb23c353907d",
+  "title": "7-Seg 'Tiny Tapeout' Display",
+  "author": "J. Rosenthal & htfab",
+  "description": "This circuit will output a string of characters (\u2019tiny tapeout\u2019) to the 7-segment display.",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_wokwi_397142450561071105",
+  "repo": "https://github.com/htfab/tt07-padlock",
+  "commit": "55f7e07ec4a06bedba711ebf944f975b6baeb9d3",
+  "title": "Padlock",
+  "author": "J. Rosenthal & htfab",
+  "description": "Set a code for your precious safe",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_wokwi_397268065185737729",
+  "repo": "https://github.com/Dyrand/Tiny-Tapeout-Mini-Light-Up-Game",
+  "commit": "b74223654d9883bc65514ae0537d44690bbc16a1",
+  "title": "Mini Light Up Game",
+  "author": "Dyrick Williams",
+  "description": "This is a small game where the objective is to light up the segments to form a '0' by toggling a switch at the correct moment.",
+  "language": "Wokwi",
+  "clock_hz": 10,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_wokwi_397774697322214401",
+  "repo": "https://github.com/saladss/TT-secret-L",
+  "commit": "89013ac9817c56b9b29373942ce1b257658e5776",
+  "title": "secret L",
+  "author": "stuart childs",
+  "description": "basic first test - secret code on input displays a letter as output",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_wokwi_399163158804194305",
+  "repo": "https://github.com/FranciscaDB/tt07-wokwi-Digital-Timer",
+  "commit": "1e2456834b6a3e8c8903c71ebfc8ed0fab9efae7",
+  "title": "Digital Timer",
+  "author": "Francisca Donoso",
+  "description": "The circuit acts as a configurable timer displaying the remaining time in binary form as time passes",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_wokwi_399169514887574529",
+  "repo": "https://github.com/ChipUSM/tt07-wokwi-gaussian-blur",
+  "commit": "aada950089119740410ed31cb6435f1b7c603166",
+  "title": "Gaussian Blur",
+  "author": "Alfonso Cortes",
+  "description": "4-bit gaussian blur filter",
+  "language": "Wokwi",
+  "clock_hz": 100000,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_wokwi_399192124046955521",
+  "repo": "https://github.com/vaibhav-neema/ECC",
+  "commit": "7e0688af8c999e141ee9c68a488dc6dac3680767",
+  "title": "ECC_test1",
+  "author": "Dr. Vaibhav Neema",
+  "description": "it is use for detecting single bit error",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_wokwi_399336892246401025",
+  "repo": "https://github.com/ElisaParent/tt_um_ElisaParent_UART_wowki",
+  "commit": "171f213c5b52924b0d79c65369513c0baac04e6f",
+  "title": "UART",
+  "author": "Elisa Parent",
+  "description": "Connecting two digital devices",
+  "language": "Wokwi",
+  "clock_hz": 300,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_wokwi_399447152724198401",
+  "repo": "https://github.com/Beird0/TT07_8-Bit_Register",
+  "commit": "9062bcadc9f0793ffec409ce8f22c8b442bd81e4",
+  "title": "8-Bit Register",
+  "author": "Eric Ulteig",
+  "description": "The 8 inputs are saved to the 8 outputs on a clock pulse",
+  "language": "Wokwi",
+  "clock_hz": 1,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_wokwi_399469995038350337",
+  "repo": "https://github.com/nubcore/tt07-wokwi-inverted",
+  "commit": "1a443507c4180ed09a4ace1f946234b85849cf2d",
+  "title": "dEFAULt 2hAC",
+  "author": "Beau Ambur",
+  "description": "Inverted 7-segment !(tinY tAPeout)",
+  "language": "Wokwi",
+  "clock_hz": 1,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_wokwi_399488550855755777",
+  "repo": "https://github.com/splinedrive/tt07-kian-binary-8bcounterby8yrs",
+  "commit": "93616f1312f638670cf251d3eb609d309653d252",
+  "title": "My 9-year-old son made an 8-bit counter chip",
+  "author": "Kian Dabui",
+  "description": "My 9-year-old son made an 8-bit counter chip following instructions and a picture with a brief explanation.",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_wokwi_399518371950068737",
+  "repo": "https://github.com/levifeldman/tt7",
+  "commit": "c0ba4e43e278899ae6bf523389572c92b4e14055",
+  "title": "Full-adder out of a kmap",
+  "author": "Levi Feldman",
+  "description": "A full-adder made out of a kmap.",
+  "language": "Wokwi",
+  "clock_hz": 0,
+  "sources": null,
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_xeniarose_sha256",
+  "repo": "https://github.com/xeniarose/tt07-sha256",
+  "commit": "655efb860a6a89915d001c382ff274a11d1ce7a2",
+  "title": "tiny sha256",
+  "author": "xenia dragon",
+  "description": "a minimal single-cycle-round sha256 core intended to fit in one tile",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "2x2"
+ }
+]

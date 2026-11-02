@@ -1,0 +1,154 @@
+{
+  "batch_root": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/pilot_batch_a/pilot-a-r1",
+  "checks": {
+    "code": {
+      "expected_commit": "3f0d2f74bfd38df1bb62c415b65db94b137c504b",
+      "files": [
+        "nscc/run_pilot_batch_a.pbs",
+        "verilog_eval_demo/ace/__init__.py",
+        "verilog_eval_demo/ace/_reuse.py",
+        "verilog_eval_demo/ace/actions.py",
+        "verilog_eval_demo/ace/context.py",
+        "verilog_eval_demo/ace/coordinator.py",
+        "verilog_eval_demo/ace/metrics.py",
+        "verilog_eval_demo/ace/reflector.py",
+        "verilog_eval_demo/ace/schema.py",
+        "verilog_eval_demo/ace/seeds.py",
+        "verilog_eval_demo/ace/termination.py",
+        "verilog_eval_demo/ace/trajectory.py",
+        "verilog_eval_demo/diff_sim.py",
+        "verilog_eval_demo/extract_features.py",
+        "verilog_eval_demo/formal_equivalence.py",
+        "verilog_eval_demo/formal_gate.py",
+        "verilog_eval_demo/gbt_stopping.py",
+        "verilog_eval_demo/package_validation.py",
+        "verilog_eval_demo/pilot_batch.py",
+        "verilog_eval_demo/run_ace_loop.py",
+        "verilog_eval_demo/run_escalation_loop.py",
+        "verilog_eval_demo/run_reflexion_all.py",
+        "verilog_eval_demo/run_reflexion_loop.py",
+        "verilog_eval_demo/stopping_dataset.py",
+        "verilog_eval_demo/task_packager.py",
+        "verilog_eval_demo/verilog_pipeline.py"
+      ],
+      "files_blob_sha256": "5e32b935d398e40e425607183527409b303fb7da255adfd863c91a9723c0d0a8",
+      "files_checked": 26,
+      "head": "3f0d2f74bfd38df1bb62c415b65db94b137c504b"
+    },
+    "git": {
+      "head": "3f0d2f74bfd38df1bb62c415b65db94b137c504b",
+      "tracked_changes": []
+    },
+    "harness": {
+      "model": "qwen2.5-coder:7b",
+      "num_predict": 2048,
+      "ollama_url": "http://localhost:11434/api/generate"
+    },
+    "inputs": {
+      "files_checked": 18
+    },
+    "lock": {
+      "bundle_sha256": "bc3a68e3bd5e391486ebdb6e30ff81f177f683adb325695292a82fad5446ce55",
+      "sha256": "1bac08e3a6b4e02715affeb1b761ec47a22464b7bdeb9828c736abbcfb67148d"
+    },
+    "ollama": {
+      "model": "qwen2.5-coder:7b",
+      "model_details": {
+        "context_length": 32768,
+        "embedding_length": 3584,
+        "families": [
+          "qwen2"
+        ],
+        "family": "qwen2",
+        "format": "gguf",
+        "parameter_size": "7.6B",
+        "parent_model": "",
+        "quantization_level": "Q4_K_M"
+      },
+      "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "model_present": true,
+      "ollama": "0.33.1"
+    },
+    "package_validation": {
+      "oc02_bitscan": {
+        "all_checks_passed": true,
+        "candidates_ok": "6/6",
+        "gate_preflight": true,
+        "integrity": true,
+        "reference_self": true,
+        "sampled_test_missed": [
+          "W2",
+          "W3"
+        ],
+        "scripted_gated_run": true
+      },
+      "oc22_gray2bin": {
+        "all_checks_passed": true,
+        "candidates_ok": "5/5",
+        "gate_preflight": true,
+        "integrity": true,
+        "reference_self": true,
+        "sampled_test_missed": [],
+        "scripted_gated_run": true
+      },
+      "oc26_mux4to1": {
+        "all_checks_passed": true,
+        "candidates_ok": "6/6",
+        "gate_preflight": true,
+        "integrity": true,
+        "reference_self": true,
+        "sampled_test_missed": [],
+        "scripted_gated_run": true
+      }
+    },
+    "rebuild": {
+      "oc02_bitscan": "identical",
+      "oc22_gray2bin": "identical",
+      "oc26_mux4to1": "identical"
+    },
+    "reviews": {
+      "oc02_bitscan": [
+        "ai_technical_review"
+      ],
+      "oc22_gray2bin": [
+        "ai_technical_review"
+      ],
+      "oc26_mux4to1": [
+        "ai_technical_review"
+      ]
+    },
+    "tools": {
+      "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+      "python": "3.11.15",
+      "vvp": "Icarus Verilog runtime version 13.0 (stable) (v13_0)",
+      "yosys": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]"
+    }
+  },
+  "expected_commit": "3f0d2f74bfd38df1bb62c415b65db94b137c504b",
+  "expected_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "passed": true,
+  "policy": {
+    "hard_cap": 20,
+    "model": "qwen2.5-coder:7b",
+    "num_predict": 2048,
+    "policy_id": "baseline-v1-ladder/give-up-off/formal-gate",
+    "reason_rung": true,
+    "reset_after_no_improvement": 2,
+    "success_gate": "formal",
+    "temperature": 0.0,
+    "termination": "fixed",
+    "termination_n": 20
+  },
+  "problems": [],
+  "schema": "pilot_batch/v1",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "tasks": [
+    "oc26_mux4to1",
+    "oc22_gray2bin",
+    "oc02_bitscan"
+  ]
+}

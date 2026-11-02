@@ -1,0 +1,132 @@
+{
+  "batches": [
+    "collection_b1",
+    "collection_b2",
+    "collection_b3",
+    "collection_b4",
+    "collection_b5",
+    "collection_b6"
+  ],
+  "b6_retry": "collection-b6-r2",
+  "runs": 41,
+  "raw_rows": 425,
+  "labelled": 410,
+  "censored": 15,
+  "terminal_counts": {
+    "success": 21,
+    "success_gate_unresolved": 1,
+    "cap": 19
+  },
+  "scopes": {
+    "all_decisions": {
+      "rows": 410,
+      "tasks": 33,
+      "groups": 15,
+      "labels": {
+        "1": 49,
+        "0": 361
+      },
+      "scores": {
+        "repair_history": {
+          "brier": 0.16910303914499406,
+          "constant_brier": 0.28500237545849905
+        },
+        "repair_history_tests": {
+          "brier": 0.1610788465574873,
+          "constant_brier": 0.28500237545849905
+        },
+        "repair_history_tests_formal": {
+          "brier": 0.16880053946504156,
+          "constant_brier": 0.28500237545849905
+        }
+      }
+    },
+    "checked_only": {
+      "rows": 171,
+      "tasks": 26,
+      "groups": 12,
+      "labels": {
+        "1": 24,
+        "0": 147
+      },
+      "scores": {
+        "repair_history": {
+          "brier": 0.18955587765111673,
+          "constant_brier": 0.27302195118995687
+        },
+        "repair_history_tests": {
+          "brier": 0.21324333536467427,
+          "constant_brier": 0.27302195118995687
+        },
+        "repair_history_tests_formal": {
+          "brier": 0.24256163531514074,
+          "constant_brier": 0.27302195118995687
+        }
+      }
+    },
+    "without_qadd": {
+      "rows": 391,
+      "tasks": 32,
+      "groups": 14,
+      "labels": {
+        "1": 49,
+        "0": 342
+      },
+      "scores": {
+        "repair_history": {
+          "brier": 0.1619487669573699,
+          "constant_brier": 0.2907038524391225
+        },
+        "repair_history_tests": {
+          "brier": 0.16135063660590818,
+          "constant_brier": 0.2907038524391225
+        },
+        "repair_history_tests_formal": {
+          "brier": 0.16738090780365106,
+          "constant_brier": 0.2907038524391225
+        }
+      }
+    },
+    "without_near_duplicate": {
+      "rows": 404,
+      "tasks": 32,
+      "groups": 15,
+      "labels": {
+        "1": 43,
+        "0": 361
+      },
+      "scores": {
+        "repair_history": {
+          "brier": 0.16885262079371224,
+          "constant_brier": 0.2790270042681975
+        },
+        "repair_history_tests": {
+          "brier": 0.17276080511990502,
+          "constant_brier": 0.2790270042681975
+        },
+        "repair_history_tests_formal": {
+          "brier": 0.1714464701474411,
+          "constant_brier": 0.2790270042681975
+        }
+      }
+    }
+  },
+  "original_files_verified": 13378,
+  "original_files_unchanged": true,
+  "new_b6_labels": 82,
+  "new_b6_positive": 6,
+  "new_b6_negative": 76,
+  "b6_truncated_calls": 20,
+  "parameters": {
+    "n_estimators": 100,
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "min_samples_leaf": 10,
+    "random_state": 0
+  },
+  "sklearn": "1.9.1",
+  "benchmark_evaluated": false,
+  "threshold_selected": false,
+  "model_deployed": false,
+  "cost_scope": "Local warm Python process; fit timers include imputation and GBT fitting, exclude matrix preparation/imports/serialization. Not NSCC live overhead."
+}

@@ -1,0 +1,71 @@
+#!/bin/bash
+#PBS -N ace-gbt-smoke
+#PBS -P personal-dave0015
+#PBS -q normal
+#PBS -l select=1:ncpus=16:ngpus=1:mem=110gb
+#PBS -l walltime=01:30:00
+#PBS -j oe
+
+# DRAFT -- NOT SUBMITTED. Live GBT stopping-controller SMOKE TEST (harness check, not evaluation).
+# Two arms on the same 4 declared development tasks, same model, seed 0, temperature 0, cap 20,
+# ladder reset_after_no_improvement=2, seed scheme v2:
+#   A. full-budget reference: --termination fixed --termination-n 20   (as run_ace_longrun.pbs)
+#   B. live provisional GBT:  --termination gbt                         (pinned model, cutoff 0.2)
+# Then an offline check (no model call) of B, comparing against A where informative.
+# Tasks have prior VerilogEval exposure; nothing here may be used to change the cutoff.
+#
+# Submit from the repository root of a checkout that contains the reviewed live-controller files:
+#   qsub nscc/run_ace_gbt_smoke.pbs
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+echo "=== job start: $(date) on $(hostname); HEAD $(git rev-parse HEAD 2>/dev/null || echo unknown) dirty=$(test -n "$(git status --porcelain 2>/dev/null)" && echo YES || echo no)"
+
+module load miniforge3/25.3.1
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate vlsi
+export PATH="$HOME/ollama/bin:$PATH"
+
+# ---- controller preflight BEFORE starting the model server (fails the job, never falls back)
+python3 - <<'PY'
+import hashlib, json, sys
+want = {"sklearn": "1.9.1", "numpy": "2.5.4", "scipy": "1.18.1", "joblib": "1.6.0"}
+import sklearn, numpy, scipy, joblib
+got = {"sklearn": sklearn.__version__, "numpy": numpy.__version__, "scipy": scipy.__version__, "joblib": joblib.__version__}
+bad = {k: (got[k], want[k]) for k in want if got[k] != want[k]}
+if bad:
+    sys.exit(f"ERROR: GBT runtime package versions differ from the pinned environment: {bad}")
+sys.path.insert(0, "verilog_eval_demo")
+from ace import gbt_live as GL
+p = GL.GbtStopping()   # verifies candidate.json, model sha256, contract, feature order, adapter code
+print("controller preflight ok:", json.dumps({k: p.config()[k] for k in ("model_sha256", "cutoff", "features")})[:300])
+PY
+
+OLLAMA_LOG="$PBS_O_WORKDIR/ollama_serve_${PBS_JOBID:-local}.log"
+ollama serve > "$OLLAMA_LOG" 2>&1 &
+OLLAMA_PID=$!
+trap 'kill "$OLLAMA_PID" 2>/dev/null || true' EXIT
+for _ in $(seq 1 24); do curl -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1 && break; sleep 5; done
+curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
+MODEL_NAME="qwen2.5-coder:7b"
+ollama list | grep -q "$MODEL_NAME" || { echo "ERROR: $MODEL_NAME missing" >&2; exit 1; }
+
+TASKS="work/live_gbt_controller/smoke_tasks.json"
+SEED=0; TEMPERATURE=0.0; HARD_CAP=20; RESET_AFTER=2
+ROOT="results/ace/gbt_smoke/gbt_smoke_$(date +%Y%m%dT%H%M%S)_seed0"
+echo "=== run root: $ROOT"
+common=(--problems-from "$TASKS" --seed "$SEED" --temperature "$TEMPERATURE"
+        --hard-cap "$HARD_CAP" --reset-after-no-improvement "$RESET_AFTER")
+overall=0
+set +e
+python3 verilog_eval_demo/run_ace_loop.py "${common[@]}" --termination fixed --termination-n "$HARD_CAP" \
+  --out-root "$ROOT/reference" --run-id run;              rc_a=$?
+python3 verilog_eval_demo/run_ace_loop.py "${common[@]}" --termination gbt \
+  --out-root "$ROOT/gbt" --run-id run;                    rc_b=$?
+python3 work/live_gbt_controller/smoke_check.py "$ROOT/gbt/run" --reference "$ROOT/reference/run" \
+  --out "$ROOT/smoke_check.json";                         rc_c=$?
+python3 verilog_eval_demo/stopping_eval.py replay "$ROOT/reference/run" > "$ROOT/reference_replay.txt" 2>&1
+set -e
+echo "exit codes: reference=$rc_a gbt=$rc_b smoke_check=$rc_c"
+[ "$rc_a" -eq 0 ] && [ "$rc_b" -eq 0 ] && [ "$rc_c" -eq 0 ] || overall=1
+echo "=== job end: $(date)"
+exit $overall

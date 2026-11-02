@@ -1,0 +1,24 @@
+{
+  "status": "implementation gap confirmed; no benchmark run performed",
+  "learned_policy": {
+    "path": "verilog_eval_demo/ace/termination.py",
+    "class": "LearnedPolicy",
+    "behavior": "raises NotImplementedError"
+  },
+  "scoring_available": "verilog_eval_demo/stopping_eval.py provides replay/metrics and probability scoring, but no GBT inference bridge is connected",
+  "transfer_constraints": [
+    "Training targets are formal-gated success; default VerilogEval scores simulation success. Preserve and report this distinction.",
+    "Language-reject features are absent on the default benchmark path. Do not pretend they were checked.",
+    "Simulation mismatch statistics depend on checker output; map only measured fields, with explicit missing values.",
+    "Formal features cannot be supplied to default benchmark tasks without a declared compatible formal checker/reference flow.",
+    "A missing-value imputer alone does not establish transfer validity.",
+    "Use external/development data to freeze predictor and stop threshold. Reserved evaluation problems must not steer those choices.",
+    "Replay can estimate stopping only within completed reference histories; it cannot establish outcomes beyond their end."
+  ],
+  "next_implementation": [
+    "A prefix-only benchmark feature adapter with numerical parity tests against training features where both apply.",
+    "An offline predictor/replay interface that records model hash, feature contract, threshold and decision costs.",
+    "A development-only end-to-end test, then a frozen matched benchmark comparison reporting tokens and successful repairs lost."
+  ],
+  "current_model_folder": "results/gbt/exploratory-b1-b5-2026-10-28-r1"
+}

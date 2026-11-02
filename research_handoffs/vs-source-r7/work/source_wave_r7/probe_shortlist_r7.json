@@ -1,0 +1,371 @@
+{
+ "schema": "tool_probe_shortlist/v2",
+ "audit_id": "r7",
+ "date": "2026-11-02",
+ "author": "Claude (AI); no Icarus/Yosys in this workspace; not human-reviewed",
+ "status": "AWAITING REAL-TOOL CHECKS -- none of these is qualified, described, packaged or reviewed",
+ "candidates": [
+  {
+   "id": "c910_pmp_comp_hit",
+   "project": "openc910",
+   "url": "https://github.com/T-head-Semi/openc910",
+   "commit": "b91c90914c19f114d35c8f6b73408eb241ed847c",
+   "repository_licence": "Apache-2.0",
+   "repository_licence_file": "external_sources_new/source_audit/openc910/b91c90914c19/LICENSE",
+   "files": [
+    {
+     "path": "C910_RTL_FACTORY/gen_rtl/cpu/rtl/cpu_cfig.h",
+     "role": "unit_prelude",
+     "local_file": "external_sources_new/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/cpu/rtl/cpu_cfig.h",
+     "sha256": "f95edd68a9a93f0214ec0f2d1c09e03c4c6efbb2d43c5997a4c99ef14dcc097e",
+     "license_header": [
+      "Apache License"
+     ]
+    },
+    {
+     "path": "C910_RTL_FACTORY/gen_rtl/pmp/rtl/ct_pmp_comp_hit.v",
+     "role": "top",
+     "local_file": "external_sources_new/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/pmp/rtl/ct_pmp_comp_hit.v",
+     "sha256": "624bdeb9496abb864f58bd9fea9df41dc2b13f760fb0203e6f83a801c47e85c9",
+     "license_header": [
+      "Apache License"
+     ]
+    }
+   ],
+   "top": "ct_pmp_comp_hit",
+   "params": {},
+   "function_class": "RISC-V PMP address match: OFF/TOR/NA4/NAPOT with NAPOT mask from trailing ones (NA4 hard-wired 0 in C910)",
+   "grouping": "family:thead (openc906 + openc910); openc910 3/4",
+   "flags": [
+    "strong"
+   ],
+   "probe_note": "uses `PA_WIDTH (=40) from cpu_cfig.h, which the file does not `include: supplied as a define-only unit_prelude",
+   "verilogeval_overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.185,
+      "Prob141_count_clock_ref.sv"
+     ]
+    ],
+    "keywords": []
+   }
+  },
+  {
+   "id": "cva5_fp_sticky",
+   "project": "cva5",
+   "url": "https://github.com/openhwgroup/cva5",
+   "commit": "2acf79fa87a94869eb8650c9b5805f14a7d3d9f8",
+   "repository_licence": "Apache-2.0",
+   "repository_licence_file": "external_sources_new/source_audit/cva5/2acf79fa87a9/LICENSE",
+   "files": [
+    {
+     "path": "core/execution_units/fp_unit/fp_sticky_tracking.sv",
+     "role": "top",
+     "local_file": "external_sources_new/source_audit/cva5/2acf79fa87a9/core/execution_units/fp_unit/fp_sticky_tracking.sv",
+     "sha256": "8a0ea2c7c45b2270886fbc161a42f39f7a8afb490e159939c40059991ce932b1",
+     "license_header": [
+      "Apache License"
+     ]
+    }
+   ],
+   "top": "fp_sticky_tracking",
+   "params": {
+    "INPUT_WIDTH": 24,
+    "SHIFT_WIDTH": 11
+   },
+   "function_class": "sticky bit of a logical right shift (OR of the bits shifted out, shift amounts beyond the width included)",
+   "grouping": "family:cva5-sfu; cva5 2/4",
+   "flags": [
+    "strong",
+    "probe-risk"
+   ],
+   "probe_note": "'{default: '0} on an unpacked array, int loop variables, 32'() cast, $clog2; 2048-bit padded tiers (Yosys size/time risk)",
+   "verilogeval_overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.307,
+      "Prob068_countbcd_ref.sv"
+     ]
+    ],
+    "keywords": []
+   }
+  },
+  {
+   "id": "uhd_fixed_to_float",
+   "project": "uhd",
+   "url": "https://github.com/EttusResearch/uhd",
+   "commit": "d1be63490e3f3df22ff2f4ea1315f9aada468562",
+   "repository_licence": "GPL-3.0 (host) / LGPL-3.0-or-later per FPGA file (SPDX)",
+   "repository_licence_file": "external_sources_new/source_audit/uhd/d1be63490e3f/LICENSE.md",
+   "files": [
+    {
+     "path": "fpga/usrp3/lib/control/priority_encoder_one_hot.v",
+     "role": "submodule",
+     "local_file": "external_sources_new/source_audit/uhd/d1be63490e3f/fpga/usrp3/lib/control/priority_encoder_one_hot.v",
+     "sha256": "10e85d862b45859cbf61985bdcb9ada4de612c340d62df5f3be0dc7ac4bbfb8d",
+     "license_header": [
+      "SPDX-License-Identifier: LGPL-3.0-or-later"
+     ]
+    },
+    {
+     "path": "fpga/usrp3/lib/control/binary_encoder.v",
+     "role": "submodule",
+     "local_file": "external_sources_new/source_audit/uhd/d1be63490e3f/fpga/usrp3/lib/control/binary_encoder.v",
+     "sha256": "80c5a03537b9af37d9614ae2618b67f8dacee3478b04b1c817686114050b80a8",
+     "license_header": [
+      "SPDX-License-Identifier: LGPL-3.0-or-later"
+     ]
+    },
+    {
+     "path": "fpga/usrp3/lib/control/priority_encoder.v",
+     "role": "submodule",
+     "local_file": "external_sources_new/source_audit/uhd/d1be63490e3f/fpga/usrp3/lib/control/priority_encoder.v",
+     "sha256": "25c2a0cedd357a5d77c1127588f7d9f24b9590ead119cf7040ad18a077ded3be",
+     "license_header": [
+      "SPDX-License-Identifier: LGPL-3.0-or-later"
+     ]
+    },
+    {
+     "path": "fpga/usrp3/lib/vita_200/xxs_to_xxf.v",
+     "role": "top",
+     "local_file": "external_sources_new/source_audit/uhd/d1be63490e3f/fpga/usrp3/lib/vita_200/xxs_to_xxf.v",
+     "sha256": "78354ee52a673f02e418b07a2fd4a5019f4830b795fa639680238f6ca908f96d",
+     "license_header": [
+      "SPDX-License-Identifier: LGPL-3.0-or-later"
+     ]
+    }
+   ],
+   "top": "xxs_to_xxf",
+   "params": {
+    "FBITS": 32,
+    "QWIDTH": 16
+   },
+   "function_class": "Q15 to IEEE-754 single conversion with leading-one normalisation",
+   "grouping": "family:ettus; uhd 3/4; RELATED: the inverse direction of the collected uhd_float_to_fixed",
+   "flags": [
+    "strong",
+    "related",
+    "probe-risk"
+   ],
+   "probe_note": "priority_encoder.v instantiates binary_encoder with .WIDTH(...) but binary_encoder's parameter is SIZE; all four files `define log2 identically (redefinition). Uses all 3 support-file slots.",
+   "verilogeval_overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.201,
+      "Prob076_always_case_ref.sv"
+     ]
+    ],
+    "keywords": []
+   }
+  },
+  {
+   "id": "abr_ntt_div2",
+   "project": "adams-bridge",
+   "url": "https://github.com/chipsalliance/adams-bridge",
+   "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+   "repository_licence": "Apache-2.0",
+   "repository_licence_file": "external_sources_new/source_audit/adams-bridge/1e4b5f8a82d6/LICENSE",
+   "files": [
+    {
+     "path": "src/ntt_top/rtl/ntt_div2.sv",
+     "role": "top",
+     "local_file": "external_sources_new/source_audit/adams-bridge/1e4b5f8a82d6/src/ntt_top/rtl/ntt_div2.sv",
+     "sha256": "2d0a9e3d57bfea77300a5338ddc4e0b8158b7ffe173356f80defe96ff9c97169",
+     "license_header": [
+      "Apache License",
+      "SPDX-License-Identifier: Apache-2.0"
+     ]
+    }
+   ],
+   "top": "ntt_div2",
+   "params": {
+    "REG_SIZE": 23
+   },
+   "function_class": "halving modulo the ML-DSA prime q = 8380417 (x/2 if even, (x+1)/2 + (q-1)/2 if odd, wrapped to 23 bits)",
+   "grouping": "family:adams-bridge; adams-bridge 2/4; no abr_params_pkg import",
+   "flags": [
+    "H1-borderline"
+   ],
+   "probe_note": "one conditional add; PRIME/PRIME_DIV2_ODD left at shipped defaults",
+   "verilogeval_overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.41,
+      "Prob020_mt2015_eq2_ref.sv"
+     ]
+    ],
+    "keywords": []
+   }
+  },
+  {
+   "id": "abr_rej_bounded2",
+   "project": "adams-bridge",
+   "url": "https://github.com/chipsalliance/adams-bridge",
+   "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+   "repository_licence": "Apache-2.0",
+   "repository_licence_file": "external_sources_new/source_audit/adams-bridge/1e4b5f8a82d6/LICENSE",
+   "files": [
+    {
+     "path": "src/rej_bounded/rtl/rej_bounded2.sv",
+     "role": "top",
+     "local_file": "external_sources_new/source_audit/adams-bridge/1e4b5f8a82d6/src/rej_bounded/rtl/rej_bounded2.sv",
+     "sha256": "8c85a615e3385b94974e8a9bc9d68050d3ed8896efc741307a570e0a75ef09e6",
+     "license_header": [
+      "Apache License",
+      "SPDX-License-Identifier: Apache-2.0"
+     ]
+    }
+   ],
+   "top": "rej_bounded2",
+   "params": {
+    "REJ_SAMPLE_W": 24,
+    "REJ_VALUE": 15
+   },
+   "function_class": "ML-DSA bounded rejection: valid if sample < 15, value = sample mod 5 (via a subtraction trick)",
+   "grouping": "family:adams-bridge; adams-bridge 3/4",
+   "flags": [
+    "H1-borderline",
+    "tiny"
+   ],
+   "probe_note": "5 input bits (exhaustive); a model can write `%5`, so low difficulty",
+   "verilogeval_overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.432,
+      "Prob092_gatesv100_ref.sv"
+     ]
+    ],
+    "keywords": []
+   }
+  },
+  {
+   "id": "c910_compressor_42",
+   "project": "openc910",
+   "url": "https://github.com/T-head-Semi/openc910",
+   "commit": "b91c90914c19f114d35c8f6b73408eb241ed847c",
+   "repository_licence": "Apache-2.0",
+   "repository_licence_file": "external_sources_new/source_audit/openc910/b91c90914c19/LICENSE",
+   "files": [
+    {
+     "path": "C910_RTL_FACTORY/gen_rtl/common/rtl/compressor_42.v",
+     "role": "top",
+     "local_file": "external_sources_new/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/common/rtl/compressor_42.v",
+     "sha256": "ca352a7bae4e31134c17846410ea000c61e86ab9ea246f2cf8f11205c4829c7d",
+     "license_header": [
+      "Apache License"
+     ]
+    }
+   ],
+   "top": "compressor_42",
+   "params": {
+    "B_SIZE": 8
+   },
+   "function_class": "bitwise 4:2 carry-save compressor with a specific carry-out convention",
+   "grouping": "family:thead; openc910 4/4 if taken with c910_pmp_comp_hit",
+   "flags": [
+    "H1-borderline"
+   ],
+   "probe_note": "per-bit two chained full adders; family thead would reach 8",
+   "verilogeval_overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.322,
+      "Prob141_count_clock_ref.sv"
+     ]
+    ],
+    "keywords": []
+   }
+  },
+  {
+   "id": "cnn_calc_unit",
+   "project": "cnn-accelerator",
+   "url": "https://github.com/8krisv/cnn-accelerator",
+   "commit": "516c8a5c5e6f0b9949bef6a7f396733d298fa0e1",
+   "repository_licence": "GPL-3.0",
+   "repository_licence_file": "external_sources_new/source_audit/cnn-accelerator/516c8a5c5e6f/LICENSE",
+   "files": [
+    {
+     "path": "hardware/rtl/CALC_UNIT.v",
+     "role": "top",
+     "local_file": "external_sources_new/source_audit/cnn-accelerator/516c8a5c5e6f/hardware/rtl/CALC_UNIT.v",
+     "sha256": "983361fda700c77f064176f18355f4185e27dc55d6b825256344c5ad1c551f52",
+     "license_header": [
+      "GNU General Public License"
+     ]
+    }
+   ],
+   "top": "CALC_UNIT",
+   "params": {
+    "BITWIDTH_MAX_IF_SIZE": 22,
+    "BITWIDTH_MAX_W_SIZE": 9,
+    "BITWIDTH_IF_ROWS": 10,
+    "BITWIDTH_IF_COLUMS": 11,
+    "BITWIDTH_IF_CHANNELS": 2,
+    "BITWIDTH_W_ROWS": 4,
+    "BITWIDTH_W_COLUMS": 4,
+    "BITWIDTH_STRIDE": 4
+   },
+   "function_class": "CNN layer size bookkeeping: five product-minus-one values with truncation to fixed widths",
+   "grouping": "NEW family (8krisv); student project; OpenRTLSet lead from r6",
+   "flags": [
+    "H1-borderline",
+    "new-family"
+   ],
+   "probe_note": "products truncated to output widths must be described exactly",
+   "verilogeval_overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.313,
+      "Prob097_mux9to1v_ref.sv"
+     ]
+    ],
+    "keywords": []
+   }
+  },
+  {
+   "id": "jt51_mod",
+   "project": "jt51",
+   "url": "https://github.com/jotego/jt51",
+   "commit": "2ca6601e6e69e1a3a529920506ee0657ccd30513",
+   "repository_licence": "GPL-3.0",
+   "repository_licence_file": "external_sources_new/source_audit/jt51/2ca6601e6e69/LICENSE",
+   "files": [
+    {
+     "path": "hdl/jt51_mod.v",
+     "role": "top",
+     "local_file": "external_sources_new/source_audit/jt51/2ca6601e6e69/hdl/jt51_mod.v",
+     "sha256": "1a04fe51a56756a98b577547bbd95cf984283288f2da2e4946d75063a69d357c",
+     "license_header": [
+      "GNU General Public License"
+     ]
+    }
+   ],
+   "top": "jt51_mod",
+   "params": {},
+   "function_class": "YM2151 algorithm routing: which modulation inputs each operator uses for the 8 connection algorithms",
+   "grouping": "family:jotego (jt12 + jt51; 6 collected); jt51 3/4",
+   "flags": [
+    "H1-borderline",
+    "small"
+   ],
+   "probe_note": "7 input bits; default X branch unreachable (3-bit case is full)",
+   "verilogeval_overlap": {
+    "normalised_hash_matches": [],
+    "top_token_similarity": [
+     [
+      0.365,
+      "Prob134_2014_q3c_ref.sv"
+     ]
+    ],
+    "keywords": []
+   }
+  }
+ ]
+}

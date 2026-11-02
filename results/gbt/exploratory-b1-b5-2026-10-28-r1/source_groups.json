@@ -1,0 +1,103 @@
+{
+  "schema": "source_family_groups/v1",
+  "date": "2026-10-28",
+  "purpose": "Conservative related-source grouping for exploratory held-out GBT testing; shared authorship does not prove identical task behaviour.",
+  "project_to_family": {
+    "caliptra-rtl": "family:gisselquist",
+    "zipcpu": "family:gisselquist",
+    "cv32e40p": "family:pulp-platform",
+    "fpu_div_sqrt_mvp": "family:pulp-platform",
+    "jt12": "family:jotego",
+    "jt51": "family:jotego",
+    "80x86": "family:jamieiles",
+    "Hazard3": "family:or_encoder_overlap",
+    "NyuziProcessor": "family:or_encoder_overlap"
+  },
+  "evidence": [
+    {
+      "task": "caliptra_axi_addr",
+      "project": "caliptra-rtl",
+      "source": "external_sources/source_audit/caliptra-rtl/aef800ccfe09/src/axi/rtl/axi_addr.v",
+      "sha256": "160c1b3048c9bb9ccff7e23c4bdaf8fc733f7ee402739920e8748b988f19661f",
+      "header_lines": [
+        {
+          "line": 19,
+          "text": "// Creator:     Dan Gisselquist, Ph.D."
+        },
+        {
+          "line": 20,
+          "text": "//              Gisselquist Technology, LLC"
+        },
+        {
+          "line": 27,
+          "text": "// Copyright (C) 2019-2024, Gisselquist Technology, LLC"
+        }
+      ]
+    },
+    {
+      "task": "zipcpu_iscachable",
+      "project": "zipcpu",
+      "source": "external_sources/source_audit/zipcpu/42606d2d6ef5/rtl/core/iscachable.v",
+      "sha256": "4423b32aafd994418b211db91da4e1b9593dcd95144fd14a63299535e108a7eb",
+      "header_lines": [
+        {
+          "line": 11,
+          "text": "// Creator:\tDan Gisselquist, Ph.D."
+        },
+        {
+          "line": 12,
+          "text": "//\t\tGisselquist Technology, LLC"
+        },
+        {
+          "line": 16,
+          "text": "// Copyright (C) 2018-2025, Gisselquist Technology, LLC"
+        }
+      ]
+    },
+    {
+      "task": "cv32_ff_one",
+      "project": "cv32e40p",
+      "source": "external_sources/source_audit/cv32e40p/b353438ff469/rtl/cv32e40p_ff_one.sv",
+      "sha256": "6b646e6aa931f8ab56b85ee27549a422450b456270a54d68a4130329823226b6",
+      "header_lines": [
+        {
+          "line": 1,
+          "text": "// Copyright 2018 ETH Zurich and University of Bologna."
+        },
+        {
+          "line": 18,
+          "text": "// Project Name:   RI5CY                                                      //"
+        }
+      ]
+    },
+    {
+      "task": "cv32_popcnt",
+      "project": "cv32e40p",
+      "source": "external_sources/source_audit/cv32e40p/b353438ff469/rtl/cv32e40p_popcnt.sv",
+      "sha256": "7a2dbeded21929832b40fc8d068b35b7281c75a63c426feed207127d4da08e4e",
+      "header_lines": [
+        {
+          "line": 1,
+          "text": "// Copyright 2018 ETH Zurich and University of Bologna."
+        },
+        {
+          "line": 18,
+          "text": "// Project Name:   RI5CY                                                      //"
+        }
+      ]
+    },
+    {
+      "task": "pulp_divsqrt_iteration",
+      "project": "fpu_div_sqrt_mvp",
+      "source": "external_sources/source_audit/fpu_div_sqrt_mvp/917dd79cb2dc/hdl/iteration_div_sqrt_mvp.sv",
+      "sha256": "3cbdd9c9cf821570611729691956c40a5e3307feca4004cd3aa5f757e034a742",
+      "header_lines": [
+        {
+          "line": 1,
+          "text": "// Copyright 2018 ETH Zurich and University of Bologna."
+        }
+      ]
+    }
+  ],
+  "near_duplicate_note": "hazard3_onehot_encode and nyuzi_oh_to_idx compute OR of set-bit positions at different widths; hold both projects together and report exclusion sensitivity."
+}

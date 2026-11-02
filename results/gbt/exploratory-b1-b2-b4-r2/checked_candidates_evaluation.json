@@ -1,0 +1,5282 @@
+{
+  "main": {
+    "arms": [
+      "history",
+      "history_sim"
+    ],
+    "folds": [
+      {
+        "held_out_project": "core_usb_host",
+        "arm": "history",
+        "brier": 0.21729690119607226,
+        "constant_brier": 0.5917159763313609,
+        "states": 2,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "core_usb_host",
+        "arm": "history_sim",
+        "brier": 0.5095411533407628,
+        "constant_brier": 0.5917159763313609,
+        "states": 2,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "cv32e40p",
+        "arm": "history",
+        "brier": 0.05055007321691115,
+        "constant_brier": 0.5917159763313609,
+        "states": 1,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "cv32e40p",
+        "arm": "history_sim",
+        "brier": 0.019417917207298577,
+        "constant_brier": 0.5917159763313609,
+        "states": 1,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "cvw",
+        "arm": "history",
+        "brier": 0.3292598651532295,
+        "constant_brier": 0.1111111111111111,
+        "states": 11,
+        "tasks": 2
+      },
+      {
+        "held_out_project": "cvw",
+        "arm": "history_sim",
+        "brier": 0.32611001185694194,
+        "constant_brier": 0.1111111111111111,
+        "states": 11,
+        "tasks": 2
+      },
+      {
+        "held_out_project": "family:jotego",
+        "arm": "history",
+        "brier": 0.09312802310033057,
+        "constant_brier": 0.11111111111111112,
+        "states": 22,
+        "tasks": 2
+      },
+      {
+        "held_out_project": "family:jotego",
+        "arm": "history_sim",
+        "brier": 0.11054160141948938,
+        "constant_brier": 0.11111111111111112,
+        "states": 22,
+        "tasks": 2
+      },
+      {
+        "held_out_project": "openc906",
+        "arm": "history",
+        "brier": 0.10363208392216544,
+        "constant_brier": 0.11111111111111113,
+        "states": 27,
+        "tasks": 2
+      },
+      {
+        "held_out_project": "openc906",
+        "arm": "history_sim",
+        "brier": 0.06328082049561036,
+        "constant_brier": 0.11111111111111113,
+        "states": 27,
+        "tasks": 2
+      },
+      {
+        "held_out_project": "opentitan",
+        "arm": "history",
+        "brier": 0.33910134225069893,
+        "constant_brier": 0.22589531680440766,
+        "states": 26,
+        "tasks": 3
+      },
+      {
+        "held_out_project": "opentitan",
+        "arm": "history_sim",
+        "brier": 0.32830921825938325,
+        "constant_brier": 0.22589531680440766,
+        "states": 26,
+        "tasks": 3
+      },
+      {
+        "held_out_project": "serv",
+        "arm": "history",
+        "brier": 0.0001891439155420397,
+        "constant_brier": 0.09467455621301776,
+        "states": 5,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "serv",
+        "arm": "history_sim",
+        "brier": 0.002121493531945167,
+        "constant_brier": 0.09467455621301776,
+        "states": 5,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "verilog-axis",
+        "arm": "history",
+        "brier": 0.8535970106659873,
+        "constant_brier": 0.5917159763313609,
+        "states": 4,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "verilog-axis",
+        "arm": "history_sim",
+        "brier": 0.7411550913054943,
+        "constant_brier": 0.5917159763313609,
+        "states": 4,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "brier": 0.008716184329230312,
+        "constant_brier": 0.09467455621301775,
+        "states": 14,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "brier": 0.00022239173728222768,
+        "constant_brier": 0.09467455621301775,
+        "states": 14,
+        "tasks": 1
+      }
+    ],
+    "predictions": [
+      {
+        "run_id": "seed_0/usbh_crc16",
+        "state_index": 2,
+        "project_id": "core_usb_host",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.7592987236309888
+      },
+      {
+        "run_id": "seed_0/usbh_crc16",
+        "state_index": 3,
+        "project_id": "core_usb_host",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.38627636680141336
+      },
+      {
+        "run_id": "seed_0/usbh_crc16",
+        "state_index": 2,
+        "project_id": "core_usb_host",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.286178486356174
+      },
+      {
+        "run_id": "seed_0/usbh_crc16",
+        "state_index": 3,
+        "project_id": "core_usb_host",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.286178486356174
+      },
+      {
+        "run_id": "seed_0/cv32_ff_one",
+        "state_index": 2,
+        "project_id": "cv32e40p",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.7751665656159851
+      },
+      {
+        "run_id": "seed_0/cv32_ff_one",
+        "state_index": 2,
+        "project_id": "cv32e40p",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.8606518130462453
+      },
+      {
+        "run_id": "seed_0/cvw_clmul",
+        "state_index": 2,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.9594231362368708
+      },
+      {
+        "run_id": "seed_0/cvw_clmul",
+        "state_index": 6,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.6616767893724678
+      },
+      {
+        "run_id": "seed_0/cvw_clmul",
+        "state_index": 14,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.014472010724225126
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 2,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.8327938127814151
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 4,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.8327938127814151
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 5,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.3336670678293057
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 9,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.034036119019413884
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 11,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.015803462532764097
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 12,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.04054265189777913
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 13,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.26829601395443764
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 15,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.26829601395443764
+      },
+      {
+        "run_id": "seed_0/cvw_clmul",
+        "state_index": 2,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.984295691186462
+      },
+      {
+        "run_id": "seed_0/cvw_clmul",
+        "state_index": 6,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.9720658885686924
+      },
+      {
+        "run_id": "seed_0/cvw_clmul",
+        "state_index": 14,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.2061722167650439
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 2,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.013255612459196084
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 4,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.005888783838838806
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 5,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.00740324411338697
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 9,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.008698914026337694
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 11,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.016910892230246565
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 12,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.02077679857755849
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 13,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.0028385661995398237
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 15,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.0028385661995398237
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 1,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.5762345615010699
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 2,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.5183087043299719
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 4,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.30908155745121413
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 9,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.021988856481734743
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 10,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.021988856481734743
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 16,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.02097323835070482
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 17,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.08904902742039811
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 1,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.8334533986702413
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 2,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.6457881510909312
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 3,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.30908155745121413
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 5,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.2630452905909552
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 6,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0040556610681677435
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 7,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.04872789954177691
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 8,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.016605372273704948
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 9,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0040556610681677435
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 10,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.021412399734099793
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 11,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.021417730759062066
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 12,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.006711095586069239
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 13,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.021292920252839232
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 15,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.021988856481734743
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 16,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.021292920252839232
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 18,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.021988856481734743
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 1,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.7168339413819419
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 2,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.5317084999593512
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 4,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.6457892824378423
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 9,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.014694463343693806
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 10,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.014694463343693806
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 16,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.008165465586226987
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 17,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.03213505718091609
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 1,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.8349194982463518
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 2,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.06073735100284134
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 3,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.041319250831520965
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 5,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.04700572622371714
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 6,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.006925098883204841
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 7,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.0736534158430836
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 8,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.015385553794095327
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 9,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.007529770494244602
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 10,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.013568237370252692
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 11,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.011015427599687011
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 12,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.002739900958713201
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 13,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.012514422056562889
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 15,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.018434669533191415
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 16,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.02766168920218613
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 18,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.018434669533191415
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 1,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.7941236396070862
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 2,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.906653322092337
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 3,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.6272887801278817
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 4,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.15179673648996753
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 5,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.36337928511140183
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 8,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.02196425750608388
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 9,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.026481015097776464
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 10,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.035156994212494685
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 11,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0034738176021870716
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 12,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.035156994212494685
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 13,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.035156994212494685
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 14,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.010464508427643267
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 18,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.020908914792269705
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 19,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0022056558927780303
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 1,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.6975473278705976
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 2,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.5634897087730859
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 4,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.15558548406528466
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 5,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.03446118576967431
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 6,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.010400324472168236
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 7,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.012282282933961037
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 8,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0035620047487397687
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 9,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.019392993239895222
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 10,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.02586202229335933
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 16,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.00942181546623551
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 17,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.00942181546623551
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 18,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.00942181546623551
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 19,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0035620047487397687
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 1,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.203846671221003
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 2,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.04699503681203099
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 3,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.1374257946794642
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 4,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.02069014186886681
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 5,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.029771169073786873
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 8,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.10623587393452207
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 9,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.02003040245751778
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 10,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.10623587393452207
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 11,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.016302811825192862
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 12,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.10804194459410878
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 13,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.10804194459410878
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 14,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.021285593206308736
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 18,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.0204043886914871
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 19,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.016302811825192862
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 1,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.8774112484590776
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 2,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.4869496832541573
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 4,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.5524389647713588
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 5,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.46991837879840376
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 6,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.031918684394641544
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 7,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.050815125866447146
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 8,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.018671172591405855
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 9,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.06689407236206968
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 10,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.006411449594323742
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 16,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.006622771162859797
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 17,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.0055184046602335625
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 18,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.003970457098467824
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 19,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.007602291427687411
+      },
+      {
+        "run_id": "seed_0/ot_ascon_sbox",
+        "state_index": 2,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.0021464588307980315
+      },
+      {
+        "run_id": "seed_0/ot_ascon_sbox",
+        "state_index": 4,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.005110008216700174
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 2,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.020881564741765404
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 3,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.033500965374704435
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 4,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.033500965374704435
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 5,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.05437974835680571
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 6,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.008661784460824802
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 7,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.00784192252754075
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 8,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.008661784460824802
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 1,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.1922236815169509
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 2,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.16042854201236348
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 3,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.101750167550157
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 4,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.4023281945720093
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 5,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.4023281945720093
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 6,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.032063660400276514
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 9,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.011723060837484141
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 10,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0033052094162600893
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 11,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.00784192252754075
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 12,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.00784192252754075
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 13,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.002601746570173251
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 14,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.00784192252754075
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 15,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.002601746570173251
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 16,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0033052094162600893
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 17,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.04607402535704407
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 18,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.052602477091660625
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 19,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0031820569864415404
+      },
+      {
+        "run_id": "seed_0/ot_ascon_sbox",
+        "state_index": 2,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.006251161137046098
+      },
+      {
+        "run_id": "seed_0/ot_ascon_sbox",
+        "state_index": 4,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.009158390005507852
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 2,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.0040226963942317055
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 3,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.009755033095991643
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 4,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.003598662457714178
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 5,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.01428302531645639
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 6,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.004551014959846538
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 7,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.002623234897246349
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 8,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.002623234897246349
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 1,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.019917160639290252
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 2,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.020087399672543818
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 3,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.007427026320944836
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 4,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.03401815097189586
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 5,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.006063297396617949
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 6,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.01101766477490439
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 9,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.00947392745372277
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 10,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.009194787241514246
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 11,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.009958033044640689
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 12,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.02148839449976951
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 13,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.009194787241514246
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 14,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.00947392745372277
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 15,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.008712816613338798
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 16,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.009194787241514246
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 17,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.009944121060747537
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 18,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.02148839449976951
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 19,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.002242632858411689
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 3,
+        "project_id": "serv",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.007773315882691196
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 5,
+        "project_id": "serv",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.008981611637233733
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 12,
+        "project_id": "serv",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.019006538255514835
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 13,
+        "project_id": "serv",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.019006538255514835
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 18,
+        "project_id": "serv",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.009062493993339204
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 3,
+        "project_id": "serv",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.07172648277313139
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 5,
+        "project_id": "serv",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.07172648277313139
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 12,
+        "project_id": "serv",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.016709008011310495
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 13,
+        "project_id": "serv",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.00575114746164538
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 18,
+        "project_id": "serv",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.002413369401807344
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 1,
+        "project_id": "verilog-axis",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.12972957052827688
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 2,
+        "project_id": "verilog-axis",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.12972957052827688
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 3,
+        "project_id": "verilog-axis",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.003382899520601417
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 5,
+        "project_id": "verilog-axis",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.047948973599529
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 1,
+        "project_id": "verilog-axis",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.10434361931893517
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 2,
+        "project_id": "verilog-axis",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.47526418087191946
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 3,
+        "project_id": "verilog-axis",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.03102578139535593
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 5,
+        "project_id": "verilog-axis",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.026264257218225326
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 3,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.18037374067148282
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 4,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.03915315299601699
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 5,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.2919420338206559
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 8,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.014345470780590766
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 9,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.01492189601070199
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 10,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.01492189601070199
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 11,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0247411999078647
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 12,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.01492189601070199
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 13,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.006093256878900583
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 14,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.016480971422960743
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 15,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0051600784149639315
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 16,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0247411999078647
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 17,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.016466505350489314
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 18,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.004920971351905127
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 3,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.023778968359448975
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 4,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.0025431329511326323
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 5,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.028303364444146353
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 8,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.014887869987652578
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 9,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.019420808171876795
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 10,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.005124051454313582
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 11,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.005014026842591231
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 12,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.005238136206082605
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 13,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.0016824317811551276
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 14,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.019420808171876795
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 15,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.005900133862753155
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 16,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.01755550920948461
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 17,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.017465070566183898
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 18,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.005900133862753155
+      }
+    ]
+  },
+  "variance_audit": {
+    "candidate_index": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 19,
+      "varies": true,
+      "group": "history"
+    },
+    "remaining_budget": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 19,
+      "varies": true,
+      "group": "history"
+    },
+    "current_rung": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 3,
+      "varies": true,
+      "group": "history"
+    },
+    "highest_rung_so_far": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 3,
+      "varies": true,
+      "group": "history"
+    },
+    "distinct_actions_so_far": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 4,
+      "varies": true,
+      "group": "history"
+    },
+    "no_improvement_streak": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 19,
+      "varies": true,
+      "group": "history"
+    },
+    "compile_failures_so_far": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 10,
+      "varies": true,
+      "group": "history"
+    },
+    "last_compiled": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 1,
+      "varies": false,
+      "group": "history"
+    },
+    "duplicate_generations_so_far": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 10,
+      "varies": true,
+      "group": "history"
+    },
+    "truncated_generations_so_far": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 2,
+      "varies": true,
+      "group": "history"
+    },
+    "cumulative_tokens": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 112,
+      "varies": true,
+      "group": "history"
+    },
+    "last_step_tokens": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 111,
+      "varies": true,
+      "group": "history"
+    },
+    "last_edit_fraction": {
+      "defined": 106,
+      "of": 112,
+      "distinct": 105,
+      "varies": true,
+      "group": "history"
+    },
+    "min_novelty": {
+      "defined": 106,
+      "of": 112,
+      "distinct": 105,
+      "varies": true,
+      "group": "history"
+    },
+    "candidate_lines": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 40,
+      "varies": true,
+      "group": "history"
+    },
+    "language_reject_last": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 1,
+      "varies": false,
+      "group": "history"
+    },
+    "language_rejects_so_far": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 3,
+      "varies": true,
+      "group": "history"
+    },
+    "sim_pass_last": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 1,
+      "varies": false,
+      "group": "simulation"
+    },
+    "sim_mismatch_fraction": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 62,
+      "varies": true,
+      "group": "simulation"
+    },
+    "best_mismatch_fraction_so_far": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 21,
+      "varies": true,
+      "group": "simulation"
+    },
+    "mismatch_fraction_change": {
+      "defined": 98,
+      "of": 112,
+      "distinct": 65,
+      "varies": true,
+      "group": "simulation"
+    },
+    "sim_outputs_mismatching_fraction": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 6,
+      "varies": true,
+      "group": "simulation"
+    },
+    "sim_first_mismatch_index": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 13,
+      "varies": true,
+      "group": "simulation"
+    },
+    "sim_unknown": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 1,
+      "varies": false,
+      "group": "simulation"
+    },
+    "formal_reject_last": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 1,
+      "varies": false,
+      "group": "formal"
+    },
+    "formal_rejects_so_far": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 1,
+      "varies": false,
+      "group": "formal"
+    },
+    "formal_unknown_last": {
+      "defined": 100,
+      "of": 112,
+      "distinct": 2,
+      "varies": true,
+      "group": "formal"
+    },
+    "formal_cex_output_bit_fraction": {
+      "defined": 90,
+      "of": 112,
+      "distinct": 29,
+      "varies": true,
+      "group": "formal"
+    }
+  },
+  "parameters": {
+    "n_estimators": 100,
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "min_samples_leaf": 10,
+    "random_state": 0
+  },
+  "warning": "Exploratory predictor scoring only. No threshold selected; no claim about stopping usefulness.",
+  "formal_subset": {
+    "arms": [
+      "history",
+      "history_sim",
+      "history_sim_formal"
+    ],
+    "folds": [
+      {
+        "held_out_project": "core_usb_host",
+        "arm": "history",
+        "brier": 0.21729690119607226,
+        "constant_brier": 0.5917159763313609,
+        "states": 2,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "core_usb_host",
+        "arm": "history_sim",
+        "brier": 0.5095411533407628,
+        "constant_brier": 0.5917159763313609,
+        "states": 2,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "core_usb_host",
+        "arm": "history_sim_formal",
+        "brier": 0.1509399200494319,
+        "constant_brier": 0.5917159763313609,
+        "states": 2,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "cv32e40p",
+        "arm": "history",
+        "brier": 0.05055007321691115,
+        "constant_brier": 0.5917159763313609,
+        "states": 1,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "cv32e40p",
+        "arm": "history_sim",
+        "brier": 0.019417917207298577,
+        "constant_brier": 0.5917159763313609,
+        "states": 1,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "cv32e40p",
+        "arm": "history_sim_formal",
+        "brier": 0.11380456211703234,
+        "constant_brier": 0.5917159763313609,
+        "states": 1,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "cvw",
+        "arm": "history",
+        "brier": 0.3292598651532295,
+        "constant_brier": 0.1111111111111111,
+        "states": 11,
+        "tasks": 2
+      },
+      {
+        "held_out_project": "cvw",
+        "arm": "history_sim",
+        "brier": 0.32611001185694194,
+        "constant_brier": 0.1111111111111111,
+        "states": 11,
+        "tasks": 2
+      },
+      {
+        "held_out_project": "cvw",
+        "arm": "history_sim_formal",
+        "brier": 0.08589061651146049,
+        "constant_brier": 0.1111111111111111,
+        "states": 11,
+        "tasks": 2
+      },
+      {
+        "held_out_project": "family:jotego",
+        "arm": "history",
+        "brier": 0.09312802310033057,
+        "constant_brier": 0.11111111111111112,
+        "states": 22,
+        "tasks": 2
+      },
+      {
+        "held_out_project": "family:jotego",
+        "arm": "history_sim",
+        "brier": 0.11054160141948938,
+        "constant_brier": 0.11111111111111112,
+        "states": 22,
+        "tasks": 2
+      },
+      {
+        "held_out_project": "family:jotego",
+        "arm": "history_sim_formal",
+        "brier": 0.15705319157631467,
+        "constant_brier": 0.11111111111111112,
+        "states": 22,
+        "tasks": 2
+      },
+      {
+        "held_out_project": "openc906",
+        "arm": "history",
+        "brier": 0.10363208392216544,
+        "constant_brier": 0.11111111111111113,
+        "states": 27,
+        "tasks": 2
+      },
+      {
+        "held_out_project": "openc906",
+        "arm": "history_sim",
+        "brier": 0.06328082049561036,
+        "constant_brier": 0.11111111111111113,
+        "states": 27,
+        "tasks": 2
+      },
+      {
+        "held_out_project": "openc906",
+        "arm": "history_sim_formal",
+        "brier": 0.0843823014074295,
+        "constant_brier": 0.11111111111111113,
+        "states": 27,
+        "tasks": 2
+      },
+      {
+        "held_out_project": "opentitan",
+        "arm": "history",
+        "brier": 0.33910134225069893,
+        "constant_brier": 0.22589531680440766,
+        "states": 26,
+        "tasks": 3
+      },
+      {
+        "held_out_project": "opentitan",
+        "arm": "history_sim",
+        "brier": 0.32830921825938325,
+        "constant_brier": 0.22589531680440766,
+        "states": 26,
+        "tasks": 3
+      },
+      {
+        "held_out_project": "opentitan",
+        "arm": "history_sim_formal",
+        "brier": 0.33247092657927346,
+        "constant_brier": 0.22589531680440766,
+        "states": 26,
+        "tasks": 3
+      },
+      {
+        "held_out_project": "serv",
+        "arm": "history",
+        "brier": 0.0001891439155420397,
+        "constant_brier": 0.09467455621301776,
+        "states": 5,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "serv",
+        "arm": "history_sim",
+        "brier": 0.002121493531945167,
+        "constant_brier": 0.09467455621301776,
+        "states": 5,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "serv",
+        "arm": "history_sim_formal",
+        "brier": 1.5046391315318043e-06,
+        "constant_brier": 0.09467455621301776,
+        "states": 5,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "verilog-axis",
+        "arm": "history",
+        "brier": 0.8535970106659873,
+        "constant_brier": 0.5917159763313609,
+        "states": 4,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "verilog-axis",
+        "arm": "history_sim",
+        "brier": 0.7411550913054943,
+        "constant_brier": 0.5917159763313609,
+        "states": 4,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "verilog-axis",
+        "arm": "history_sim_formal",
+        "brier": 0.3470790994345339,
+        "constant_brier": 0.5917159763313609,
+        "states": 4,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "brier": 0.008716184329230312,
+        "constant_brier": 0.09467455621301775,
+        "states": 14,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "brier": 0.00022239173728222768,
+        "constant_brier": 0.09467455621301775,
+        "states": 14,
+        "tasks": 1
+      },
+      {
+        "held_out_project": "verilog_fixed_point_math_library",
+        "arm": "history_sim_formal",
+        "brier": 0.00047296511777074156,
+        "constant_brier": 0.09467455621301775,
+        "states": 14,
+        "tasks": 1
+      }
+    ],
+    "predictions": [
+      {
+        "run_id": "seed_0/usbh_crc16",
+        "state_index": 2,
+        "project_id": "core_usb_host",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.7592987236309888
+      },
+      {
+        "run_id": "seed_0/usbh_crc16",
+        "state_index": 3,
+        "project_id": "core_usb_host",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.38627636680141336
+      },
+      {
+        "run_id": "seed_0/usbh_crc16",
+        "state_index": 2,
+        "project_id": "core_usb_host",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.286178486356174
+      },
+      {
+        "run_id": "seed_0/usbh_crc16",
+        "state_index": 3,
+        "project_id": "core_usb_host",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.286178486356174
+      },
+      {
+        "run_id": "seed_0/usbh_crc16",
+        "state_index": 2,
+        "project_id": "core_usb_host",
+        "arm": "history_sim_formal",
+        "label": 1,
+        "probability": 0.6114901287619169
+      },
+      {
+        "run_id": "seed_0/usbh_crc16",
+        "state_index": 3,
+        "project_id": "core_usb_host",
+        "arm": "history_sim_formal",
+        "label": 1,
+        "probability": 0.6114901287619169
+      },
+      {
+        "run_id": "seed_0/cv32_ff_one",
+        "state_index": 2,
+        "project_id": "cv32e40p",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.7751665656159851
+      },
+      {
+        "run_id": "seed_0/cv32_ff_one",
+        "state_index": 2,
+        "project_id": "cv32e40p",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.8606518130462453
+      },
+      {
+        "run_id": "seed_0/cv32_ff_one",
+        "state_index": 2,
+        "project_id": "cv32e40p",
+        "arm": "history_sim_formal",
+        "label": 1,
+        "probability": 0.6626506823527987
+      },
+      {
+        "run_id": "seed_0/cvw_clmul",
+        "state_index": 2,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.9594231362368708
+      },
+      {
+        "run_id": "seed_0/cvw_clmul",
+        "state_index": 6,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.6616767893724678
+      },
+      {
+        "run_id": "seed_0/cvw_clmul",
+        "state_index": 14,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.014472010724225126
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 2,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.8327938127814151
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 4,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.8327938127814151
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 5,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.3336670678293057
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 9,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.034036119019413884
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 11,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.015803462532764097
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 12,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.04054265189777913
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 13,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.26829601395443764
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 15,
+        "project_id": "cvw",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.26829601395443764
+      },
+      {
+        "run_id": "seed_0/cvw_clmul",
+        "state_index": 2,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.984295691186462
+      },
+      {
+        "run_id": "seed_0/cvw_clmul",
+        "state_index": 6,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.9720658885686924
+      },
+      {
+        "run_id": "seed_0/cvw_clmul",
+        "state_index": 14,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.2061722167650439
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 2,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.013255612459196084
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 4,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.005888783838838806
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 5,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.00740324411338697
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 9,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.008698914026337694
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 11,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.016910892230246565
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 12,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.02077679857755849
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 13,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.0028385661995398237
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 15,
+        "project_id": "cvw",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.0028385661995398237
+      },
+      {
+        "run_id": "seed_0/cvw_clmul",
+        "state_index": 2,
+        "project_id": "cvw",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.35626013838998455
+      },
+      {
+        "run_id": "seed_0/cvw_clmul",
+        "state_index": 6,
+        "project_id": "cvw",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.5133499891479879
+      },
+      {
+        "run_id": "seed_0/cvw_clmul",
+        "state_index": 14,
+        "project_id": "cvw",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.323974618714163
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 2,
+        "project_id": "cvw",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.14451979639782933
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 4,
+        "project_id": "cvw",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.10235086118435405
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 5,
+        "project_id": "cvw",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.07939993065145307
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 9,
+        "project_id": "cvw",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.06467365073527676
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 11,
+        "project_id": "cvw",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.09292642262103035
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 12,
+        "project_id": "cvw",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.018700063396824663
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 13,
+        "project_id": "cvw",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.034098008313589785
+      },
+      {
+        "run_id": "seed_0/cvw_comparator16",
+        "state_index": 15,
+        "project_id": "cvw",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.034098008313589785
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 1,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.5762345615010699
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 2,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.5183087043299719
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 4,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.30908155745121413
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 9,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.021988856481734743
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 10,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.021988856481734743
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 16,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.02097323835070482
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 17,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.08904902742039811
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 1,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.8334533986702413
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 2,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.6457881510909312
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 3,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.30908155745121413
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 5,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.2630452905909552
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 6,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0040556610681677435
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 7,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.04872789954177691
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 8,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.016605372273704948
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 9,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0040556610681677435
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 10,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.021412399734099793
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 11,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.021417730759062066
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 12,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.006711095586069239
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 13,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.021292920252839232
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 15,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.021988856481734743
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 16,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.021292920252839232
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 18,
+        "project_id": "family:jotego",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.021988856481734743
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 1,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.7168339413819419
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 2,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.5317084999593512
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 4,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.6457892824378423
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 9,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.014694463343693806
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 10,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.014694463343693806
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 16,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.008165465586226987
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 17,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.03213505718091609
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 1,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.8349194982463518
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 2,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.06073735100284134
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 3,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.041319250831520965
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 5,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.04700572622371714
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 6,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.006925098883204841
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 7,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.0736534158430836
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 8,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.015385553794095327
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 9,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.007529770494244602
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 10,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.013568237370252692
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 11,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.011015427599687011
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 12,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.002739900958713201
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 13,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.012514422056562889
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 15,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.018434669533191415
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 16,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.02766168920218613
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 18,
+        "project_id": "family:jotego",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.018434669533191415
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 1,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.9573700988956099
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 2,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.8098381971812427
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 4,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.790567035527275
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 9,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.004832396572682418
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 10,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.004832396572682418
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 16,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.002383283162013945
+      },
+      {
+        "run_id": "seed_0/jt12_pg_detune",
+        "state_index": 17,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.014478871760886216
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 1,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.043814835486822294
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 2,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.003999164783228387
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 3,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0029307078745652386
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 5,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.004343628886524353
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 6,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.003128880736295383
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 7,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.016282126360077396
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 8,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.003128880736295383
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 9,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.00463400396718578
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 10,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.003128880736295383
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 11,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.003128880736295383
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 12,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.003128880736295383
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 13,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.003128880736295383
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 15,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.003128880736295383
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 16,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.003128880736295383
+      },
+      {
+        "run_id": "seed_0/jt12_pg_inc",
+        "state_index": 18,
+        "project_id": "family:jotego",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.003128880736295383
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 1,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.7941236396070862
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 2,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.906653322092337
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 3,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.6272887801278817
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 4,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.15179673648996753
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 5,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.36337928511140183
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 8,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.02196425750608388
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 9,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.026481015097776464
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 10,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.035156994212494685
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 11,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0034738176021870716
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 12,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.035156994212494685
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 13,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.035156994212494685
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 14,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.010464508427643267
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 18,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.020908914792269705
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 19,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0022056558927780303
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 1,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.6975473278705976
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 2,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.5634897087730859
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 4,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.15558548406528466
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 5,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.03446118576967431
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 6,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.010400324472168236
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 7,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.012282282933961037
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 8,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0035620047487397687
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 9,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.019392993239895222
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 10,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.02586202229335933
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 16,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.00942181546623551
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 17,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.00942181546623551
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 18,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.00942181546623551
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 19,
+        "project_id": "openc906",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0035620047487397687
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 1,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.203846671221003
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 2,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.04699503681203099
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 3,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.1374257946794642
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 4,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.02069014186886681
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 5,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.029771169073786873
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 8,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.10623587393452207
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 9,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.02003040245751778
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 10,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.10623587393452207
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 11,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.016302811825192862
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 12,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.10804194459410878
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 13,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.10804194459410878
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 14,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.021285593206308736
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 18,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.0204043886914871
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 19,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.016302811825192862
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 1,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.8774112484590776
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 2,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.4869496832541573
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 4,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.5524389647713588
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 5,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.46991837879840376
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 6,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.031918684394641544
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 7,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.050815125866447146
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 8,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.018671172591405855
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 9,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.06689407236206968
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 10,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.006411449594323742
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 16,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.006622771162859797
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 17,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.0055184046602335625
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 18,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.003970457098467824
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 19,
+        "project_id": "openc906",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.007602291427687411
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 1,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.010009567570049541
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 2,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0018456207472805988
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 3,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0026790865680359653
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 4,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0015439685853606022
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 5,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0019277967348378105
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 8,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.015757934832935118
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 9,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.020673653735395182
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 10,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.015757934832935118
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 11,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.02239954180501725
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 12,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.03827972559632588
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 13,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.03827972559632588
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 14,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.02400477926755814
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 18,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.020673653735395182
+      },
+      {
+        "run_id": "seed_0/c906_booth_code33",
+        "state_index": 19,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.02239954180501725
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 1,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.002983438829925485
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 2,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0018456207472805988
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 4,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.7432399393547989
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 5,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.8401848593703526
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 6,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.7057023494286554
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 7,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.008528423727329986
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 8,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.005716076005694996
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 9,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.6569901864643528
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 10,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.008831088686700567
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 16,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.00916743030896606
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 17,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.00916743030896606
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 18,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0053056061300971
+      },
+      {
+        "run_id": "seed_0/c906_plic_arb4",
+        "state_index": 19,
+        "project_id": "openc906",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0053056061300971
+      },
+      {
+        "run_id": "seed_0/ot_ascon_sbox",
+        "state_index": 2,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.0021464588307980315
+      },
+      {
+        "run_id": "seed_0/ot_ascon_sbox",
+        "state_index": 4,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.005110008216700174
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 2,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.020881564741765404
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 3,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.033500965374704435
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 4,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.033500965374704435
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 5,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.05437974835680571
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 6,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.008661784460824802
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 7,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.00784192252754075
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 8,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.008661784460824802
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 1,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.1922236815169509
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 2,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.16042854201236348
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 3,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.101750167550157
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 4,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.4023281945720093
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 5,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.4023281945720093
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 6,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.032063660400276514
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 9,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.011723060837484141
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 10,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0033052094162600893
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 11,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.00784192252754075
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 12,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.00784192252754075
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 13,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.002601746570173251
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 14,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.00784192252754075
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 15,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.002601746570173251
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 16,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0033052094162600893
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 17,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.04607402535704407
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 18,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.052602477091660625
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 19,
+        "project_id": "opentitan",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0031820569864415404
+      },
+      {
+        "run_id": "seed_0/ot_ascon_sbox",
+        "state_index": 2,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.006251161137046098
+      },
+      {
+        "run_id": "seed_0/ot_ascon_sbox",
+        "state_index": 4,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.009158390005507852
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 2,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.0040226963942317055
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 3,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.009755033095991643
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 4,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.003598662457714178
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 5,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.01428302531645639
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 6,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.004551014959846538
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 7,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.002623234897246349
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 8,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.002623234897246349
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 1,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.019917160639290252
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 2,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.020087399672543818
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 3,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.007427026320944836
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 4,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.03401815097189586
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 5,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.006063297396617949
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 6,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.01101766477490439
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 9,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.00947392745372277
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 10,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.009194787241514246
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 11,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.009958033044640689
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 12,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.02148839449976951
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 13,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.009194787241514246
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 14,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.00947392745372277
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 15,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.008712816613338798
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 16,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.009194787241514246
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 17,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.009944121060747537
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 18,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.02148839449976951
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 19,
+        "project_id": "opentitan",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.002242632858411689
+      },
+      {
+        "run_id": "seed_0/ot_ascon_sbox",
+        "state_index": 2,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 1,
+        "probability": 0.0022181302690461252
+      },
+      {
+        "run_id": "seed_0/ot_ascon_sbox",
+        "state_index": 4,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 1,
+        "probability": 0.0016385119691750864
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 2,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0009131393587473733
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 3,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0019898038398106976
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 4,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.001992632727885924
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 5,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0019898038398106976
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 6,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.001992632727885924
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 7,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.002097022983267387
+      },
+      {
+        "run_id": "seed_0/ot_hamming_dec22",
+        "state_index": 8,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.001992632727885924
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 1,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0011100896677166444
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 2,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0011100896677166444
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 3,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0009131393587473733
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 4,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.06457894750287428
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 5,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0019040179046551926
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 6,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.06466499334804152
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 9,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.02808792535042199
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 10,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.02565098183778351
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 11,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.002097022983267387
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 12,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.025615427882674555
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 13,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.02565098183778351
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 14,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.02565098183778351
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 15,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.02565098183778351
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 16,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.02565098183778351
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 17,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.002097022983267387
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 18,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.06457894750287428
+      },
+      {
+        "run_id": "seed_0/ot_hamming_enc22",
+        "state_index": 19,
+        "project_id": "opentitan",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.06466499334804152
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 3,
+        "project_id": "serv",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.007773315882691196
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 5,
+        "project_id": "serv",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.008981611637233733
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 12,
+        "project_id": "serv",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.019006538255514835
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 13,
+        "project_id": "serv",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.019006538255514835
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 18,
+        "project_id": "serv",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.009062493993339204
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 3,
+        "project_id": "serv",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.07172648277313139
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 5,
+        "project_id": "serv",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.07172648277313139
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 12,
+        "project_id": "serv",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.016709008011310495
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 13,
+        "project_id": "serv",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.00575114746164538
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 18,
+        "project_id": "serv",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.002413369401807344
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 3,
+        "project_id": "serv",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0012562833102141052
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 5,
+        "project_id": "serv",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0012562833102141052
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 12,
+        "project_id": "serv",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0011836196288390383
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 13,
+        "project_id": "serv",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0011836196288390383
+      },
+      {
+        "run_id": "seed_0/serv_rf_if",
+        "state_index": 18,
+        "project_id": "serv",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.0012509153828568409
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 1,
+        "project_id": "verilog-axis",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.12972957052827688
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 2,
+        "project_id": "verilog-axis",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.12972957052827688
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 3,
+        "project_id": "verilog-axis",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.003382899520601417
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 5,
+        "project_id": "verilog-axis",
+        "arm": "history",
+        "label": 1,
+        "probability": 0.047948973599529
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 1,
+        "project_id": "verilog-axis",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.10434361931893517
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 2,
+        "project_id": "verilog-axis",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.47526418087191946
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 3,
+        "project_id": "verilog-axis",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.03102578139535593
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 5,
+        "project_id": "verilog-axis",
+        "arm": "history_sim",
+        "label": 1,
+        "probability": 0.026264257218225326
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 1,
+        "project_id": "verilog-axis",
+        "arm": "history_sim_formal",
+        "label": 1,
+        "probability": 0.8808499652130763
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 2,
+        "project_id": "verilog-axis",
+        "arm": "history_sim_formal",
+        "label": 1,
+        "probability": 0.8808499652130763
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 3,
+        "project_id": "verilog-axis",
+        "arm": "history_sim_formal",
+        "label": 1,
+        "probability": 0.3756369132257459
+      },
+      {
+        "run_id": "seed_0/axis_priority_encoder",
+        "state_index": 5,
+        "project_id": "verilog-axis",
+        "arm": "history_sim_formal",
+        "label": 1,
+        "probability": 0.015066666198970239
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 3,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.18037374067148282
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 4,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.03915315299601699
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 5,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.2919420338206559
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 8,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.014345470780590766
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 9,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.01492189601070199
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 10,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.01492189601070199
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 11,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0247411999078647
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 12,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.01492189601070199
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 13,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.006093256878900583
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 14,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.016480971422960743
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 15,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0051600784149639315
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 16,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.0247411999078647
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 17,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.016466505350489314
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 18,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history",
+        "label": 0,
+        "probability": 0.004920971351905127
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 3,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.023778968359448975
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 4,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.0025431329511326323
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 5,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.028303364444146353
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 8,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.014887869987652578
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 9,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.019420808171876795
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 10,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.005124051454313582
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 11,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.005014026842591231
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 12,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.005238136206082605
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 13,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.0016824317811551276
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 14,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.019420808171876795
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 15,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.005900133862753155
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 16,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.01755550920948461
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 17,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.017465070566183898
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 18,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim",
+        "label": 0,
+        "probability": 0.005900133862753155
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 3,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.07214647499279118
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 4,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.008019903999729938
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 5,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.008853166043187876
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 8,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.007377326281924848
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 9,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.011661466750520077
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 10,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.010107522902708046
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 11,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.008019903999729938
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 12,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.010107522902708046
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 13,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.008019903999729938
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 14,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.011931849551558996
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 15,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.008853166043187876
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 16,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.017754096390692392
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 17,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.011661466750520077
+      },
+      {
+        "run_id": "seed_0/oc13_qadd",
+        "state_index": 18,
+        "project_id": "verilog_fixed_point_math_library",
+        "arm": "history_sim_formal",
+        "label": 0,
+        "probability": 0.008853166043187876
+      }
+    ]
+  },
+  "formal_subset_variance_audit": {
+    "candidate_index": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 19,
+      "varies": true,
+      "group": "history"
+    },
+    "remaining_budget": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 19,
+      "varies": true,
+      "group": "history"
+    },
+    "current_rung": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 3,
+      "varies": true,
+      "group": "history"
+    },
+    "highest_rung_so_far": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 3,
+      "varies": true,
+      "group": "history"
+    },
+    "distinct_actions_so_far": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 4,
+      "varies": true,
+      "group": "history"
+    },
+    "no_improvement_streak": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 19,
+      "varies": true,
+      "group": "history"
+    },
+    "compile_failures_so_far": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 10,
+      "varies": true,
+      "group": "history"
+    },
+    "last_compiled": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 1,
+      "varies": false,
+      "group": "history"
+    },
+    "duplicate_generations_so_far": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 10,
+      "varies": true,
+      "group": "history"
+    },
+    "truncated_generations_so_far": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 2,
+      "varies": true,
+      "group": "history"
+    },
+    "cumulative_tokens": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 112,
+      "varies": true,
+      "group": "history"
+    },
+    "last_step_tokens": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 111,
+      "varies": true,
+      "group": "history"
+    },
+    "last_edit_fraction": {
+      "defined": 106,
+      "of": 112,
+      "distinct": 105,
+      "varies": true,
+      "group": "history"
+    },
+    "min_novelty": {
+      "defined": 106,
+      "of": 112,
+      "distinct": 105,
+      "varies": true,
+      "group": "history"
+    },
+    "candidate_lines": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 40,
+      "varies": true,
+      "group": "history"
+    },
+    "language_reject_last": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 1,
+      "varies": false,
+      "group": "history"
+    },
+    "language_rejects_so_far": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 3,
+      "varies": true,
+      "group": "history"
+    },
+    "sim_pass_last": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 1,
+      "varies": false,
+      "group": "simulation"
+    },
+    "sim_mismatch_fraction": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 62,
+      "varies": true,
+      "group": "simulation"
+    },
+    "best_mismatch_fraction_so_far": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 21,
+      "varies": true,
+      "group": "simulation"
+    },
+    "mismatch_fraction_change": {
+      "defined": 98,
+      "of": 112,
+      "distinct": 65,
+      "varies": true,
+      "group": "simulation"
+    },
+    "sim_outputs_mismatching_fraction": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 6,
+      "varies": true,
+      "group": "simulation"
+    },
+    "sim_first_mismatch_index": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 13,
+      "varies": true,
+      "group": "simulation"
+    },
+    "sim_unknown": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 1,
+      "varies": false,
+      "group": "simulation"
+    },
+    "formal_reject_last": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 1,
+      "varies": false,
+      "group": "formal"
+    },
+    "formal_rejects_so_far": {
+      "defined": 112,
+      "of": 112,
+      "distinct": 1,
+      "varies": false,
+      "group": "formal"
+    },
+    "formal_unknown_last": {
+      "defined": 100,
+      "of": 112,
+      "distinct": 2,
+      "varies": true,
+      "group": "formal"
+    },
+    "formal_cex_output_bit_fraction": {
+      "defined": 90,
+      "of": 112,
+      "distinct": 29,
+      "varies": true,
+      "group": "formal"
+    }
+  },
+  "split_unit": "project or declared related-project family (jotego)",
+  "project_to_test_group": {
+    "verilog-axis": "verilog-axis",
+    "cv32e40p": "cv32e40p",
+    "cvw": "cvw",
+    "NyuziProcessor": "NyuziProcessor",
+    "verilog_fixed_point_math_library": "verilog_fixed_point_math_library",
+    "opentitan": "opentitan",
+    "present_encryptor": "present_encryptor",
+    "openc906": "openc906",
+    "jt12": "family:jotego",
+    "jt51": "family:jotego",
+    "serv": "serv",
+    "core_usb_host": "core_usb_host"
+  }
+}

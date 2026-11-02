@@ -1,0 +1,28 @@
+{
+  "status": "provisional development-selected candidate; not deployed or finally validated",
+  "retention_target": 0.95,
+  "model": "results/gbt/late-recovery-refit-mac-2026-11-02-r1/history.joblib",
+  "model_sha256": "be926cba51b0b0340d6bb01a0fb3cdf499bf1598421f0dae278df81cc708c09e",
+  "feature_contract": "text_input_comparison/v1",
+  "features": 15,
+  "cutoff": 0.2,
+  "stop_rule": "After failed candidate and already-paid reflection, stop if score < 0.2; verifier pass has priority.",
+  "target_mismatch": "Train on external combinational simulation AND formal success; evaluate with standard VerilogEval testbench success.",
+  "selection_evidence": {
+    "model": "B1-B7+repeats/history",
+    "features": 15,
+    "cutoff": 0.2,
+    "tokens": 1364751,
+    "saved_percent": 57.855123019099594,
+    "kept": 76,
+    "reference_successes": 80,
+    "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+  },
+  "proposed_future_seeds": [
+    0,
+    1,
+    2
+  ],
+  "setup": "same generator, model digest, prompts, checkers, action ladder and 20-attempt hard cap across stopping rules",
+  "final_evaluation_not_started": true
+}

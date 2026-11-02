@@ -1,0 +1,2716 @@
+{
+  "creator": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)",
+  "modules": {
+    "add": {
+      "attributes": {
+        "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:111.1-220.10",
+        "top": "00000000000000000000000000000001",
+        "dynports": "00000000000000000000000000000001",
+        "hdlname": "add"
+      },
+      "parameter_default_values": {
+        "N": "00000000000000000000000000010000"
+      },
+      "ports": {
+        "i_s_1": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "i_sf_1": {
+          "direction": "input",
+          "bits": [ 3, 4, 5, 6, 7, 8 ]
+        },
+        "i_mant_1": {
+          "direction": "input",
+          "bits": [ 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 ]
+        },
+        "i_nzn_1": {
+          "direction": "input",
+          "bits": [ 21 ]
+        },
+        "i_s_2": {
+          "direction": "input",
+          "bits": [ 22 ]
+        },
+        "i_sf_2": {
+          "direction": "input",
+          "bits": [ 23, 24, 25, 26, 27, 28 ]
+        },
+        "i_mant_2": {
+          "direction": "input",
+          "bits": [ 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40 ]
+        },
+        "i_nzn_2": {
+          "direction": "input",
+          "bits": [ 41 ]
+        },
+        "o_s": {
+          "direction": "output",
+          "bits": [ 42 ]
+        },
+        "o_sf": {
+          "direction": "output",
+          "bits": [ 43, 44, 45, 46, 47, 48, 49 ]
+        },
+        "o_mant": {
+          "direction": "output",
+          "bits": [ 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61 ]
+        },
+        "o_guard": {
+          "direction": "output",
+          "bits": [ 62 ]
+        },
+        "o_sticky": {
+          "direction": "output",
+          "bits": [ 63 ]
+        },
+        "o_nzn": {
+          "direction": "output",
+          "bits": [ 64 ]
+        }
+      },
+      "cells": {
+        "$add$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:192$122": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001111",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001111",
+            "Y_WIDTH": "00000000000000000000000000001111"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:192.21-192.92"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 78 ],
+            "B": [ 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 92 ],
+            "Y": [ 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107 ]
+          }
+        },
+        "$add$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:207$124": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:207.19-207.77"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 43, 44, 45, 46, 47, 48, 49, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:162$99": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:162.23-162.41"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2 ],
+            "B": [ 165 ],
+            "Y": [ 166 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:164$102": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:164.23-164.41"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 22 ],
+            "B": [ 167 ],
+            "Y": [ 168 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169$108": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169.52-169.71"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 169 ],
+            "B": [ 170 ],
+            "Y": [ 171 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169$110": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169.94-169.113"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 172 ],
+            "B": [ 173 ],
+            "Y": [ 174 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170$113": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170.50-170.69"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 175 ],
+            "B": [ 173 ],
+            "Y": [ 176 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170$115": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170.92-170.111"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 177 ],
+            "B": [ 170 ],
+            "Y": [ 178 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:211$130": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:211.26-211.49"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 179 ],
+            "B": [ 180 ],
+            "Y": [ 64 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:212$131": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:212.33-212.59"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 179 ],
+            "B": [ 107 ],
+            "Y": [ 181 ]
+          }
+        },
+        "$eq$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:209$125": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000101",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000101",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:209.25-209.40"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 182, 183, 184, 185, 186 ],
+            "B": [ "1", "1", "1", "1", "1" ],
+            "Y": [ 187 ]
+          }
+        },
+        "$flatten\\inst_normalizer_16.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:83$173": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:83.19-83.44"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 188, 189, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106 ],
+            "B": [ 107, 107, 107, 107, 107, 107, 107, 107, 107, 107, 107, 107, 107, 107, 107, 107 ],
+            "Y": [ 190 ]
+          }
+        },
+        "$flatten\\inst_normalizer_16.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:86$177": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:86.19-86.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 191, 192, 193, 194, 195, 196, 197, 198 ],
+            "B": [ 107, 107, 107, 107, 107, 107, 107, 107 ],
+            "Y": [ 199 ]
+          }
+        },
+        "$flatten\\inst_normalizer_16.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:89$181": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:89.19-89.47"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 200, 201, 202, 203 ],
+            "B": [ 107, 107, 107, 107 ],
+            "Y": [ 204 ]
+          }
+        },
+        "$flatten\\inst_normalizer_16.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:92$185": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:92.18-92.44"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 205, 206 ],
+            "B": [ 107, 107 ],
+            "Y": [ 207 ]
+          }
+        },
+        "$flatten\\inst_normalizer_16.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:96$189": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:96.19-96.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 208 ],
+            "B": [ 107 ],
+            "Y": [ 209 ]
+          }
+        },
+        "$flatten\\inst_normalizer_16.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:83$174": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:83.18-83.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 190 ],
+            "Y": [ 186, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240 ]
+          }
+        },
+        "$flatten\\inst_normalizer_16.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:84$176": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:84.17-84.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 241, 188, 189, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", 241 ],
+            "S": [ 186 ],
+            "Y": [ 242, 243, 244, 245, 246, 247, 248, 249, 250, 191, 192, 193, 194, 195, 196, 197, 198 ]
+          }
+        },
+        "$flatten\\inst_normalizer_16.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:86$178": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:86.18-86.53"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 199 ],
+            "Y": [ 185, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281 ]
+          }
+        },
+        "$flatten\\inst_normalizer_16.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:87$180": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:87.18-87.62"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 242, 243, 244, 245, 246, 247, 248, 249, 250, 191, 192, 193, 194, 195, 196, 197, 198 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0", 242, 243, 244, 245, 246, 247, 248, 249, 250 ],
+            "S": [ 185 ],
+            "Y": [ 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 200, 201, 202, 203 ]
+          }
+        },
+        "$flatten\\inst_normalizer_16.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:89$182": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:89.18-89.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 204 ],
+            "Y": [ 184, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325 ]
+          }
+        },
+        "$flatten\\inst_normalizer_16.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:91$184": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:91.18-91.64"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 200, 201, 202, 203 ],
+            "B": [ "0", "0", "0", "0", 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294 ],
+            "S": [ 184 ],
+            "Y": [ 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 205, 206 ]
+          }
+        },
+        "$flatten\\inst_normalizer_16.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:92$186": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:92.18-92.53"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 207 ],
+            "Y": [ 183, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371 ]
+          }
+        },
+        "$flatten\\inst_normalizer_16.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:94$188": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:94.18-94.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 205, 206 ],
+            "B": [ "0", "0", 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340 ],
+            "S": [ 183 ],
+            "Y": [ 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 208 ]
+          }
+        },
+        "$flatten\\inst_normalizer_16.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:96$190": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:96.18-96.43"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 209 ],
+            "Y": [ 182, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418 ]
+          }
+        },
+        "$flatten\\inst_normalizer_16.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:97$192": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:97.18-97.58"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 208 ],
+            "B": [ "0", 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387 ],
+            "S": [ 182 ],
+            "Y": [ 419, 420, 421, 62, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 422 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:34$137": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:34.21-34.42"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 423 ],
+            "B": [ 424 ],
+            "Y": [ 425 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:36$143": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:36.22-36.48"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 426 ],
+            "B": [ 427 ],
+            "Y": [ 428 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:38$151": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:38.19-38.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 429 ],
+            "B": [ 430 ],
+            "Y": [ 431 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:40$159": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:40.19-40.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 432 ],
+            "B": [ 433 ],
+            "Y": [ 434 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:42$167": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:42.19-42.43"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 435 ],
+            "B": [ 436 ],
+            "Y": [ 437 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:36$145": {
+          "hide_name": 1,
+          "type": "$logic_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:36.21-36.59"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 428 ],
+            "B": [ 438 ],
+            "Y": [ 439 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:38$153": {
+          "hide_name": 1,
+          "type": "$logic_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:38.18-38.56"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 431 ],
+            "B": [ 440 ],
+            "Y": [ 441 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:40$161": {
+          "hide_name": 1,
+          "type": "$logic_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:40.18-40.56"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 434 ],
+            "B": [ 442 ],
+            "Y": [ 443 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:42$169": {
+          "hide_name": 1,
+          "type": "$logic_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:42.18-42.54"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 437 ],
+            "B": [ 444 ],
+            "Y": [ 445 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ne$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:34$135": {
+          "hide_name": 1,
+          "type": "$reduce_bool",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:34.21-34.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459 ],
+            "Y": [ 423 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ne$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:36$141": {
+          "hide_name": 1,
+          "type": "$reduce_bool",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:36.22-36.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 460, 461, 462, 463, 464, 465, 466, 467 ],
+            "Y": [ 426 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ne$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:38$149": {
+          "hide_name": 1,
+          "type": "$reduce_bool",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:38.19-38.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 468, 469, 470, 471 ],
+            "Y": [ 429 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ne$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:40$157": {
+          "hide_name": 1,
+          "type": "$reduce_bool",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:40.19-40.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 472, 473 ],
+            "Y": [ 432 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:34$138": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:34.20-34.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 425 ],
+            "Y": [ 438, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:35$140": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:35.20-35.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459 ],
+            "B": [ 459, 459, 459, 459, 459, 459, 459, 459, 459, 459, 459, 459, 459, 459, 459, 459 ],
+            "S": [ 424 ],
+            "Y": [ 460, 461, 462, 463, 464, 465, 466, 467, 505, 506, 507, 508, 509, 510, 511, 512 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:36$146": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:36.20-36.68"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 439 ],
+            "Y": [ 440, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:37$148": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:37.20-37.71"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 460, 461, 462, 463, 464, 465, 466, 467, 505, 506, 507, 508, 509, 510, 511, 512 ],
+            "B": [ 505, 506, 507, 508, 509, 510, 511, 512, 459, 459, 459, 459, 459, 459, 459, 459 ],
+            "S": [ 427 ],
+            "Y": [ 468, 469, 470, 471, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:38$154": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:38.17-38.65"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 441 ],
+            "Y": [ 442, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574, 575, 576, 577, 578, 579, 580, 581, 582, 583, 584, 585, 586 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:39$156": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:39.20-39.71"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 468, 469, 470, 471, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555 ],
+            "B": [ 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555, 459, 459, 459, 459 ],
+            "S": [ 430 ],
+            "Y": [ 472, 473, 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 600 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:40$162": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:40.17-40.65"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 443 ],
+            "Y": [ 444, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 617, 618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628, 629, 630, 631 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:41$164": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:41.20-41.71"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 472, 473, 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 600 ],
+            "B": [ 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 600, 459, 459 ],
+            "S": [ 433 ],
+            "Y": [ 435, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:42$170": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:42.17-42.63"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 445 ],
+            "Y": [ 241, 647, 648, 649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660, 661, 662, 663, 664, 665, 666, 667, 668, 669, 670, 671, 672, 673, 674, 675, 676, 677 ]
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:43$172": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:43.21-43.67"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 435, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646 ],
+            "B": [ 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 459 ],
+            "S": [ 436 ],
+            "Y": [ 188, 189, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92 ]
+          }
+        },
+        "$gt$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:166$103": {
+          "hide_name": 1,
+          "type": "$gt",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000001",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000001",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:166.29-166.64"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3, 4, 5, 6, 7, 8 ],
+            "B": [ 23, 24, 25, 26, 27, 28 ],
+            "Y": [ 678 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:162$98": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:162.31-162.41"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "Y": [ 165 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:164$101": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:164.31-164.41"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 41 ],
+            "Y": [ 167 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169$107": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169.52-169.58"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2 ],
+            "Y": [ 169 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169$109": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169.94-169.100"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 22 ],
+            "Y": [ 172 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170$112": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170.50-170.56"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 22 ],
+            "Y": [ 175 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170$114": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170.92-170.98"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2 ],
+            "Y": [ 177 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:211$129": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:211.40-211.49"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 679 ],
+            "Y": [ 180 ]
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:161$97": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:161.23-161.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2 ],
+            "B": [ 21 ],
+            "Y": [ 170 ]
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:163$100": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:163.23-163.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 22 ],
+            "B": [ 41 ],
+            "Y": [ 173 ]
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:210$128": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:210.24-210.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 166 ],
+            "B": [ 168 ],
+            "Y": [ 679 ]
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:212$132": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:212.23-212.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 679 ],
+            "B": [ 181 ],
+            "Y": [ 42 ]
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:215$133": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:215.29-215.64"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 421 ],
+            "B": [ 420 ],
+            "Y": [ 680 ]
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:215$134": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:215.29-215.83"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 680 ],
+            "B": [ 419 ],
+            "Y": [ 63 ]
+          }
+        },
+        "$sub$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:172$117": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:172.27-172.58"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 681, 682, 683, 684, 685, 686 ],
+            "B": [ 687, 688, 689, 690, 691, 692 ],
+            "Y": [ 693, 694, 695, 696, 697, 698 ]
+          }
+        },
+        "$sub$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:207$123": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:207.19-207.73"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 681, 682, 683, 684, 685, 686, 686, "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ 182, 183, 184, 185, 186, "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139 ]
+          }
+        },
+        "$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:166$104": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:166.28-166.74"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 678 ],
+            "Y": [ 699, 700, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714, 715, 716, 717, 718, 719, 720, 721, 722, 723, 724, 725, 726, 727, 728, 729, 730 ]
+          }
+        },
+        "$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:167$105": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:167.29-167.61"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 23, 24, 25, 26, 27, 28 ],
+            "B": [ 3, 4, 5, 6, 7, 8 ],
+            "S": [ 699 ],
+            "Y": [ 681, 682, 683, 684, 685, 686 ]
+          }
+        },
+        "$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:168$106": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:168.30-168.62"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3, 4, 5, 6, 7, 8 ],
+            "B": [ 23, 24, 25, 26, 27, 28 ],
+            "S": [ 699 ],
+            "Y": [ 687, 688, 689, 690, 691, 692 ]
+          }
+        },
+        "$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169$111": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001110"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169.25-169.124"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 174, 22 ],
+            "B": [ 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 171, 2 ],
+            "S": [ 699 ],
+            "Y": [ 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78 ]
+          }
+        },
+        "$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170$116": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001110"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170.25-170.123"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 178, 2 ],
+            "B": [ 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 176, 22 ],
+            "S": [ 699 ],
+            "Y": [ 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459 ]
+          }
+        },
+        "$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:173$119": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:173.27-173.47"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 698 ],
+            "Y": [ 731, 732, 733, 734, 735, 736, 737, 738, 739, 740, 741, 742, 743, 744, 745, 746, 747, 748, 749, 750, 751, 752, 753, 754, 755, 756, 757, 758, 759, 760, 761, 762 ]
+          }
+        },
+        "$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:174$121": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:174.27-174.62"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 693, 694, 695, 696, 697, "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "0", "0", "0", "0", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 731 ],
+            "Y": [ 436, 433, 430, 427, 424, 763, 764, 765, 766, 767, 768, 769, 770, 771, 772, 773, 774, 775, 776, 777, 778, 779, 780, 781, 782, 783, 784, 785, 786, 787, 788, 789 ]
+          }
+        },
+        "$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:209$127": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:209.24-209.58"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ 107, "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 187 ],
+            "Y": [ 179, 790, 791, 792, 793, 794, 795, 796, 797, 798, 799, 800, 801, 802, 803, 804, 805, 806, 807, 808, 809, 810, 811, 812, 813, 814, 815, 816, 817, 818, 819, 820 ]
+          }
+        },
+        "inst_normalizer_16": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:200.26-205.6",
+            "module": "$paramod\\normalizer_16\\N=s32'00000000000000000000000000010000",
+            "module_dynports": "00000000000000000000000000000001",
+            "module_hdlname": "normalizer_16",
+            "module_src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:59.1-103.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        },
+        "inst_right_shifter_sticky_16_2": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:179.36-185.6",
+            "module": "$paramod\\right_shifter_sticky_16\\N=s32'00000000000000000000000000010000",
+            "module_dynports": "00000000000000000000000000000001",
+            "module_hdlname": "right_shifter_sticky_16",
+            "module_src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:8.1-50.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        }
+      },
+      "netnames": {
+        "$add$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:207$124_Y": {
+          "hide_name": 1,
+          "bits": [ 43, 44, 45, 46, 47, 48, 49, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:207.19-207.77"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169$108_Y": {
+          "hide_name": 1,
+          "bits": [ 171 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169.52-169.71"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169$110_Y": {
+          "hide_name": 1,
+          "bits": [ 174 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169.94-169.113"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170$113_Y": {
+          "hide_name": 1,
+          "bits": [ 176 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170.50-170.69"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170$115_Y": {
+          "hide_name": 1,
+          "bits": [ 178 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170.92-170.111"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:212$131_Y": {
+          "hide_name": 1,
+          "bits": [ 181 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:212.33-212.59"
+          }
+        },
+        "$eq$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:209$125_Y": {
+          "hide_name": 1,
+          "bits": [ 187 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:209.25-209.40"
+          }
+        },
+        "$flatten\\inst_normalizer_16.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:83$173_Y": {
+          "hide_name": 1,
+          "bits": [ 190 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:83.19-83.44"
+          }
+        },
+        "$flatten\\inst_normalizer_16.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:86$177_Y": {
+          "hide_name": 1,
+          "bits": [ 199 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:86.19-86.45"
+          }
+        },
+        "$flatten\\inst_normalizer_16.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:89$181_Y": {
+          "hide_name": 1,
+          "bits": [ 204 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:89.19-89.47"
+          }
+        },
+        "$flatten\\inst_normalizer_16.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:92$185_Y": {
+          "hide_name": 1,
+          "bits": [ 207 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:92.18-92.44"
+          }
+        },
+        "$flatten\\inst_normalizer_16.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:96$189_Y": {
+          "hide_name": 1,
+          "bits": [ 209 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:96.19-96.34"
+          }
+        },
+        "$flatten\\inst_normalizer_16.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:83$174_Y": {
+          "hide_name": 1,
+          "bits": [ 186, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240 ],
+          "signed": 1,
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:83.18-83.52"
+          }
+        },
+        "$flatten\\inst_normalizer_16.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:86$178_Y": {
+          "hide_name": 1,
+          "bits": [ 185, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281 ],
+          "signed": 1,
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:86.18-86.53"
+          }
+        },
+        "$flatten\\inst_normalizer_16.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:89$182_Y": {
+          "hide_name": 1,
+          "bits": [ 184, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325 ],
+          "signed": 1,
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:89.18-89.55"
+          }
+        },
+        "$flatten\\inst_normalizer_16.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:92$186_Y": {
+          "hide_name": 1,
+          "bits": [ 183, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371 ],
+          "signed": 1,
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:92.18-92.53"
+          }
+        },
+        "$flatten\\inst_normalizer_16.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:96$190_Y": {
+          "hide_name": 1,
+          "bits": [ 182, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418 ],
+          "signed": 1,
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:96.18-96.43"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:34$137_Y": {
+          "hide_name": 1,
+          "bits": [ 425 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:34.21-34.42"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:36$143_Y": {
+          "hide_name": 1,
+          "bits": [ 428 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:36.22-36.48"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:38$151_Y": {
+          "hide_name": 1,
+          "bits": [ 431 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:38.19-38.45"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:40$159_Y": {
+          "hide_name": 1,
+          "bits": [ 434 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:40.19-40.45"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:42$167_Y": {
+          "hide_name": 1,
+          "bits": [ 437 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:42.19-42.43"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:36$145_Y": {
+          "hide_name": 1,
+          "bits": [ 439 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:36.21-36.59"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:38$153_Y": {
+          "hide_name": 1,
+          "bits": [ 441 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:38.18-38.56"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:40$161_Y": {
+          "hide_name": 1,
+          "bits": [ 443 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:40.18-40.56"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$logic_or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:42$169_Y": {
+          "hide_name": 1,
+          "bits": [ 445 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:42.18-42.54"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ne$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:34$135_Y": {
+          "hide_name": 1,
+          "bits": [ 423 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:34.21-34.30"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ne$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:36$141_Y": {
+          "hide_name": 1,
+          "bits": [ 426 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:36.22-36.36"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ne$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:38$149_Y": {
+          "hide_name": 1,
+          "bits": [ 429 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:38.19-38.33"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ne$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:40$157_Y": {
+          "hide_name": 1,
+          "bits": [ 432 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:40.19-40.33"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:34$138_Y": {
+          "hide_name": 1,
+          "bits": [ 438, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504 ],
+          "signed": 1,
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:34.20-34.52"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:36$146_Y": {
+          "hide_name": 1,
+          "bits": [ 440, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543 ],
+          "signed": 1,
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:36.20-36.68"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:38$154_Y": {
+          "hide_name": 1,
+          "bits": [ 442, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574, 575, 576, 577, 578, 579, 580, 581, 582, 583, 584, 585, 586 ],
+          "signed": 1,
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:38.17-38.65"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:40$162_Y": {
+          "hide_name": 1,
+          "bits": [ 444, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 617, 618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628, 629, 630, 631 ],
+          "signed": 1,
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:40.17-40.65"
+          }
+        },
+        "$flatten\\inst_right_shifter_sticky_16_2.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:42$170_Y": {
+          "hide_name": 1,
+          "bits": [ 241, 647, 648, 649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660, 661, 662, 663, 664, 665, 666, 667, 668, 669, 670, 671, 672, 673, 674, 675, 676, 677 ],
+          "signed": 1,
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:42.17-42.63"
+          }
+        },
+        "$gt$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:166$103_Y": {
+          "hide_name": 1,
+          "bits": [ 678 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:166.29-166.64"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:162$98_Y": {
+          "hide_name": 1,
+          "bits": [ 165 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:162.31-162.41"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:164$101_Y": {
+          "hide_name": 1,
+          "bits": [ 167 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:164.31-164.41"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169$107_Y": {
+          "hide_name": 1,
+          "bits": [ 169 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169.52-169.58"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169$109_Y": {
+          "hide_name": 1,
+          "bits": [ 172 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:169.94-169.100"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170$112_Y": {
+          "hide_name": 1,
+          "bits": [ 175 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170.50-170.56"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170$114_Y": {
+          "hide_name": 1,
+          "bits": [ 177 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:170.92-170.98"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:211$129_Y": {
+          "hide_name": 1,
+          "bits": [ 180 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:211.40-211.49"
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:215$133_Y": {
+          "hide_name": 1,
+          "bits": [ 680 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:215.29-215.64"
+          }
+        },
+        "$sub$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:207$123_Y": {
+          "hide_name": 1,
+          "bits": [ 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:207.19-207.73"
+          }
+        },
+        "$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:166$104_Y": {
+          "hide_name": 1,
+          "bits": [ 699, 700, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714, 715, 716, 717, 718, 719, 720, 721, 722, 723, 724, 725, 726, 727, 728, 729, 730 ],
+          "signed": 1,
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:166.28-166.74"
+          }
+        },
+        "$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:173$119_Y": {
+          "hide_name": 1,
+          "bits": [ 731, 732, 733, 734, 735, 736, 737, 738, 739, 740, 741, 742, 743, 744, 745, 746, 747, 748, 749, 750, 751, 752, 753, 754, 755, 756, 757, 758, 759, 760, 761, 762 ],
+          "signed": 1,
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:173.27-173.47"
+          }
+        },
+        "$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:174$121_Y": {
+          "hide_name": 1,
+          "bits": [ 436, 433, 430, 427, 424, 763, 764, 765, 766, 767, 768, 769, 770, 771, 772, 773, 774, 775, 776, 777, 778, 779, 780, 781, 782, 783, 784, 785, 786, 787, 788, 789 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:174.27-174.62"
+          }
+        },
+        "$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:209$127_Y": {
+          "hide_name": 1,
+          "bits": [ 179, 790, 791, 792, 793, 794, 795, 796, 797, 798, 799, 800, 801, 802, 803, 804, 805, 806, 807, 808, 809, 810, 811, 812, 813, 814, 815, 816, 817, 818, 819, 820 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:209.24-209.58"
+          }
+        },
+        "X_nar": {
+          "hide_name": 0,
+          "bits": [ 166 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:130.8-130.13"
+          }
+        },
+        "X_not_zero": {
+          "hide_name": 0,
+          "bits": [ 170 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:129.8-129.18"
+          }
+        },
+        "Xi_nzn_2": {
+          "hide_name": 0,
+          "bits": [ 64 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:159.8-159.16"
+          }
+        },
+        "Y_nar": {
+          "hide_name": 0,
+          "bits": [ 168 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:132.8-132.13"
+          }
+        },
+        "Y_not_zero": {
+          "hide_name": 0,
+          "bits": [ 173 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:131.8-131.18"
+          }
+        },
+        "add_mant": {
+          "hide_name": 0,
+          "bits": [ 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:148.15-148.23"
+          }
+        },
+        "add_mant_shift": {
+          "hide_name": 0,
+          "bits": [ 241, 188, 189, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:153.13-153.27"
+          }
+        },
+        "add_sf": {
+          "hide_name": 0,
+          "bits": [ 43, 44, 45, 46, 47, 48, 49 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:156.16-156.22"
+          }
+        },
+        "check_larger": {
+          "hide_name": 0,
+          "bits": [ 699 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:133.8-133.20"
+          }
+        },
+        "count": {
+          "hide_name": 0,
+          "bits": [ 182, 183, 184, 185, 186 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:154.21-154.26"
+          }
+        },
+        "count_type": {
+          "hide_name": 0,
+          "bits": [ 107 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:152.8-152.18"
+          }
+        },
+        "grd_bit": {
+          "hide_name": 0,
+          "bits": [ 189 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:149.8-149.15"
+          }
+        },
+        "grd_tmp": {
+          "hide_name": 0,
+          "bits": [ 189 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:146.8-146.15"
+          }
+        },
+        "i_mant_1": {
+          "hide_name": 0,
+          "bits": [ 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:114.23-114.31"
+          }
+        },
+        "i_mant_2": {
+          "hide_name": 0,
+          "bits": [ 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:118.23-118.31"
+          }
+        },
+        "i_nzn_1": {
+          "hide_name": 0,
+          "bits": [ 21 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:115.16-115.23"
+          }
+        },
+        "i_nzn_2": {
+          "hide_name": 0,
+          "bits": [ 41 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:119.16-119.23"
+          }
+        },
+        "i_s_1": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:112.16-112.21"
+          }
+        },
+        "i_s_2": {
+          "hide_name": 0,
+          "bits": [ 22 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:116.16-116.21"
+          }
+        },
+        "i_sf_1": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6, 7, 8 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:113.25-113.31"
+          }
+        },
+        "i_sf_2": {
+          "hide_name": 0,
+          "bits": [ 23, 24, 25, 26, 27, 28 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:117.25-117.31"
+          }
+        },
+        "input_shifter": {
+          "hide_name": 0,
+          "bits": [ "0", "0", 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:141.15-141.28"
+          }
+        },
+        "inst_normalizer_16.count0": {
+          "hide_name": 0,
+          "bits": [ 182 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 count0",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:76.7-76.13"
+          }
+        },
+        "inst_normalizer_16.count1": {
+          "hide_name": 0,
+          "bits": [ 183 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 count1",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:74.7-74.13"
+          }
+        },
+        "inst_normalizer_16.count2": {
+          "hide_name": 0,
+          "bits": [ 184 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 count2",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:72.7-72.13"
+          }
+        },
+        "inst_normalizer_16.count3": {
+          "hide_name": 0,
+          "bits": [ 185 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 count3",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:70.7-70.13"
+          }
+        },
+        "inst_normalizer_16.count4": {
+          "hide_name": 0,
+          "bits": [ 186 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 count4",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:68.7-68.13"
+          }
+        },
+        "inst_normalizer_16.i_in": {
+          "hide_name": 0,
+          "bits": [ 241, 188, 189, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 i_in",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:60.19-60.23"
+          }
+        },
+        "inst_normalizer_16.i_ozb": {
+          "hide_name": 0,
+          "bits": [ 107 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 i_ozb",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:61.13-61.18"
+          }
+        },
+        "inst_normalizer_16.level0": {
+          "hide_name": 0,
+          "bits": [ 419, 420, 421, 62, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 422 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 level0",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:77.12-77.18"
+          }
+        },
+        "inst_normalizer_16.level1": {
+          "hide_name": 0,
+          "bits": [ 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 208 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 level1",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:75.12-75.18"
+          }
+        },
+        "inst_normalizer_16.level2": {
+          "hide_name": 0,
+          "bits": [ 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 205, 206 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 level2",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:73.12-73.18"
+          }
+        },
+        "inst_normalizer_16.level3": {
+          "hide_name": 0,
+          "bits": [ 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 200, 201, 202, 203 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 level3",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:71.13-71.19"
+          }
+        },
+        "inst_normalizer_16.level4": {
+          "hide_name": 0,
+          "bits": [ 242, 243, 244, 245, 246, 247, 248, 249, 250, 191, 192, 193, 194, 195, 196, 197, 198 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 level4",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:67.13-67.19"
+          }
+        },
+        "inst_normalizer_16.level5": {
+          "hide_name": 0,
+          "bits": [ 241, 188, 189, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 level5",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:66.13-66.19"
+          }
+        },
+        "inst_normalizer_16.o_count": {
+          "hide_name": 0,
+          "bits": [ 182, 183, 184, 185, 186 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 o_count",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:62.27-62.34"
+          }
+        },
+        "inst_normalizer_16.o_r": {
+          "hide_name": 0,
+          "bits": [ 419, 420, 421, 62, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 422 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 o_r",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:63.20-63.23"
+          }
+        },
+        "inst_normalizer_16.sCount": {
+          "hide_name": 0,
+          "bits": [ 182, 183, 184, 185, 186 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 sCount",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:78.20-78.26"
+          }
+        },
+        "inst_normalizer_16.sozb": {
+          "hide_name": 0,
+          "bits": [ 107 ],
+          "attributes": {
+            "hdlname": "inst_normalizer_16 sozb",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:69.7-69.11"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.Xpadded": {
+          "hide_name": 0,
+          "bits": [ "0", "0", 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 Xpadded",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:18.16-18.23"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.i_in": {
+          "hide_name": 0,
+          "bits": [ "0", "0", 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 i_in",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:9.22-9.26"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.i_padbit": {
+          "hide_name": 0,
+          "bits": [ 459 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 i_padbit",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:11.14-11.22"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.i_s": {
+          "hide_name": 0,
+          "bits": [ 436, 433, 430, 427, 424 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 i_s",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:10.28-10.31"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.level0": {
+          "hide_name": 0,
+          "bits": [ 188, 189, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 level0",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:29.16-29.22"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.level1": {
+          "hide_name": 0,
+          "bits": [ 435, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 level1",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:27.16-27.22"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.level2": {
+          "hide_name": 0,
+          "bits": [ 472, 473, 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 600 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 level2",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:25.16-25.22"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.level3": {
+          "hide_name": 0,
+          "bits": [ 468, 469, 470, 471, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 level3",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:23.16-23.22"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.level4": {
+          "hide_name": 0,
+          "bits": [ 460, 461, 462, 463, 464, 465, 466, 467, 505, 506, 507, 508, 509, 510, 511, 512 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 level4",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:21.16-21.22"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.level5": {
+          "hide_name": 0,
+          "bits": [ "0", "0", 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 level5",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:19.16-19.22"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.o_r": {
+          "hide_name": 0,
+          "bits": [ 188, 189, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 o_r",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:12.23-12.26"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.o_sticky": {
+          "hide_name": 0,
+          "bits": [ 241 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 o_sticky",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:13.15-13.23"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.ps": {
+          "hide_name": 0,
+          "bits": [ 436, 433, 430, 427, 424 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 ps",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:17.22-17.24"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.stk0": {
+          "hide_name": 0,
+          "bits": [ 241 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 stk0",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:28.8-28.12"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.stk1": {
+          "hide_name": 0,
+          "bits": [ 444 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 stk1",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:26.8-26.12"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.stk2": {
+          "hide_name": 0,
+          "bits": [ 442 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 stk2",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:24.8-24.12"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.stk3": {
+          "hide_name": 0,
+          "bits": [ 440 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 stk3",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:22.8-22.12"
+          }
+        },
+        "inst_right_shifter_sticky_16_2.stk4": {
+          "hide_name": 0,
+          "bits": [ 438 ],
+          "attributes": {
+            "hdlname": "inst_right_shifter_sticky_16_2 stk4",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:20.8-20.12"
+          }
+        },
+        "is_nar": {
+          "hide_name": 0,
+          "bits": [ 679 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:158.8-158.14"
+          }
+        },
+        "is_not_zero": {
+          "hide_name": 0,
+          "bits": [ 179 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:157.8-157.19"
+          }
+        },
+        "larger_mant": {
+          "hide_name": 0,
+          "bits": [ 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:136.16-136.27"
+          }
+        },
+        "larger_number": {
+          "hide_name": 0,
+          "bits": [ 681, 682, 683, 684, 685, 686 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:134.24-134.37"
+          }
+        },
+        "mant_offset": {
+          "hide_name": 0,
+          "bits": [ 436, 433, 430, 427, 424 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:140.21-140.32"
+          }
+        },
+        "norm_mant_tmp": {
+          "hide_name": 0,
+          "bits": [ 419, 420, 421, 62, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 422 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:155.15-155.28"
+          }
+        },
+        "o_guard": {
+          "hide_name": 0,
+          "bits": [ 62 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:123.16-123.23"
+          }
+        },
+        "o_mant": {
+          "hide_name": 0,
+          "bits": [ 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:122.24-122.30"
+          }
+        },
+        "o_nzn": {
+          "hide_name": 0,
+          "bits": [ 64 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:125.16-125.21"
+          }
+        },
+        "o_s": {
+          "hide_name": 0,
+          "bits": [ 42 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:120.16-120.19"
+          }
+        },
+        "o_sf": {
+          "hide_name": 0,
+          "bits": [ 43, 44, 45, 46, 47, 48, 49 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:121.24-121.28"
+          }
+        },
+        "o_sticky": {
+          "hide_name": 0,
+          "bits": [ 63 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:124.16-124.24"
+          }
+        },
+        "offset": {
+          "hide_name": 0,
+          "bits": [ 693, 694, 695, 696, 697, 698 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:138.24-138.30"
+          }
+        },
+        "pad_bit": {
+          "hide_name": 0,
+          "bits": [ 459 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:142.8-142.15"
+          }
+        },
+        "rnd_bit": {
+          "hide_name": 0,
+          "bits": [ 188 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:150.8-150.15"
+          }
+        },
+        "rnd_tmp": {
+          "hide_name": 0,
+          "bits": [ 188 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:147.8-147.15"
+          }
+        },
+        "shift_saturate": {
+          "hide_name": 0,
+          "bits": [ 731 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:139.8-139.22"
+          }
+        },
+        "shifted_mant": {
+          "hide_name": 0,
+          "bits": [ 188, 189, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:143.16-143.28"
+          }
+        },
+        "smaller_mant": {
+          "hide_name": 0,
+          "bits": [ 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:137.16-137.28"
+          }
+        },
+        "smaller_mant_sh": {
+          "hide_name": 0,
+          "bits": [ 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:145.16-145.31"
+          }
+        },
+        "smallest_number": {
+          "hide_name": 0,
+          "bits": [ 687, 688, 689, 690, 691, 692 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:135.24-135.39"
+          }
+        },
+        "stk_bit": {
+          "hide_name": 0,
+          "bits": [ 241 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:151.8-151.15"
+          }
+        },
+        "stk_tmp": {
+          "hide_name": 0,
+          "bits": [ 241 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r9/work/licence_audit/probe_work_licence_evidence/evidence_afasolino_posit_add/reference_assembled.sv:144.8-144.15"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-02",
+  "delivery_files_verified": 29,
+  "delivery_unchanged": true,
+  "checker_checkout": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-launch-b6-retry",
+  "checker_commit": "699ac43e448865c303f52c8c2ffd64048b16cc1a",
+  "checker": "formal_equivalence/v3",
+  "versions": {
+    "yosys": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)",
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)"
+  },
+  "probed": 8,
+  "compatibility_passed": [
+    "c910_pmp_comp_hit",
+    "abr_ntt_div2",
+    "abr_rej_bounded2",
+    "c910_compressor_42",
+    "cnn_calc_unit",
+    "jt51_mod"
+  ],
+  "failed": {
+    "cva5_fp_sticky": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_r7/cva5_fp_sticky/reference_assembled.sv:57: syntax error\n/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_r7/cva5_fp_sticky/reference_assembled.sv:57: error: Malformed statement\n",
+    "uhd_fixed_to_float": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_r7/uhd_fixed_to_float/reference_assembled.sv:132: error: parameter `WIDTH` not found in `xxs_to_xxf.pe0.binary_enc0`.\n2 error(s) during elaboration.\n"
+  },
+  "priority_passed": [
+    "c910_pmp_comp_hit"
+  ],
+  "compatibility_passed_but_deferred": [
+    "abr_ntt_div2",
+    "abr_rej_bounded2",
+    "c910_compressor_42",
+    "cnn_calc_unit",
+    "jt51_mod"
+  ],
+  "fully_qualified_tasks": 0,
+  "packages_built": 0,
+  "live_model_calls": 0,
+  "jobs_submitted": 0,
+  "note": "Compatibility and undefined-output screening only; no description/control/package correctness validation. Five borderline tasks remain deferred on usefulness, independently of tool acceptance."
+}

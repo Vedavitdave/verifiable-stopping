@@ -1,0 +1,172 @@
+{
+  "contract": {
+    "policy_id": "baseline-v1-ladder/give-up-off/formal-gate-v4+rtl_language-v1",
+    "checker_contract_id": "task_packager/v5+formal_gate/v4",
+    "cap": 20,
+    "success_definition": "icarus_and_formal"
+  },
+  "tasks": {
+    "axis_priority_encoder": {
+      "task_id": "axis_priority_encoder",
+      "project_id": "verilog-axis",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "cv32_ff_one": {
+      "task_id": "cv32_ff_one",
+      "project_id": "cv32e40p",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "cv32_popcnt": {
+      "task_id": "cv32_popcnt",
+      "project_id": "cv32e40p",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "cvw_aplusbeq0": {
+      "task_id": "cvw_aplusbeq0",
+      "project_id": "cvw",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "cvw_prioritythermometer": {
+      "task_id": "cvw_prioritythermometer",
+      "project_id": "cvw",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "nyuzi_oh_to_idx": {
+      "task_id": "nyuzi_oh_to_idx",
+      "project_id": "NyuziProcessor",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "oc13_qadd": {
+      "task_id": "oc13_qadd",
+      "project_id": "verilog_fixed_point_math_library",
+      "source": "OpenCores",
+      "formal_available_at_evaluation": true
+    },
+    "ot_onehot_enc": {
+      "task_id": "ot_onehot_enc",
+      "project_id": "opentitan",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "present_permutation": {
+      "task_id": "present_permutation",
+      "project_id": "present_encryptor",
+      "source": "OpenCores (freecores GitHub mirror)",
+      "formal_available_at_evaluation": true
+    },
+    "cvw_clmul": {
+      "task_id": "cvw_clmul",
+      "project_id": "cvw",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "cvw_comparator16": {
+      "task_id": "cvw_comparator16",
+      "project_id": "cvw",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "ot_ascon_sbox": {
+      "task_id": "ot_ascon_sbox",
+      "project_id": "opentitan",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "ot_hamming_dec22": {
+      "task_id": "ot_hamming_dec22",
+      "project_id": "opentitan",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "ot_hamming_enc22": {
+      "task_id": "ot_hamming_enc22",
+      "project_id": "opentitan",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "present_sbox": {
+      "task_id": "present_sbox",
+      "project_id": "present_encryptor",
+      "source": "OpenCores (freecores GitHub mirror)",
+      "formal_available_at_evaluation": true
+    },
+    "caliptra_axi_addr": {
+      "task_id": "caliptra_axi_addr",
+      "project_id": "caliptra-rtl",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "nyuzi_reciprocal_rom": {
+      "task_id": "nyuzi_reciprocal_rom",
+      "project_id": "NyuziProcessor",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "secworks_sha256_k": {
+      "task_id": "secworks_sha256_k",
+      "project_id": "secworks",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "zipcpu_iscachable": {
+      "task_id": "zipcpu_iscachable",
+      "project_id": "zipcpu",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "c906_booth_code33": {
+      "task_id": "c906_booth_code33",
+      "project_id": "openc906",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "c906_plic_arb4": {
+      "task_id": "c906_plic_arb4",
+      "project_id": "openc906",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "jt12_eg_final": {
+      "task_id": "jt12_eg_final",
+      "project_id": "jt12",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "jt12_pg_detune": {
+      "task_id": "jt12_pg_detune",
+      "project_id": "jt12",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "jt12_pg_inc": {
+      "task_id": "jt12_pg_inc",
+      "project_id": "jt12",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "jt51_lin2exp": {
+      "task_id": "jt51_lin2exp",
+      "project_id": "jt51",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "serv_rf_if": {
+      "task_id": "serv_rf_if",
+      "project_id": "serv",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "usbh_crc16": {
+      "task_id": "usbh_crc16",
+      "project_id": "core_usb_host",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    }
+  }
+}

@@ -1,0 +1,3555 @@
+[
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/rtl/abr_1r1w_be_ram.sv",
+  "modules": [
+   "abr_1r1w_be_ram",
+   "bytewrite_tdp_ram_rf"
+  ],
+  "logic_lines": 112,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=2",
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/rtl/abr_1r1w_ram.sv",
+  "modules": [
+   "abr_1r1w_ram",
+   "abr_1r1w_ram"
+  ],
+  "logic_lines": 61,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=2",
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/rtl/abr_2ff_sync.sv",
+  "modules": [
+   "abr_2ff_sync"
+  ],
+  "logic_lines": 20,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/rtl/abr_add_sub_mod.sv",
+  "modules": [
+   "abr_add_sub_mod"
+  ],
+  "logic_lines": 83,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/rtl/abr_adder.sv",
+  "modules": [
+   "abr_adder"
+  ],
+  "logic_lines": 17,
+  "input_bits": 17,
+  "output_bits": 9,
+  "ports": [
+   [
+    "a_i",
+    "input",
+    8
+   ],
+   [
+    "b_i",
+    "input",
+    8
+   ],
+   [
+    "cin_i",
+    "input",
+    1
+   ],
+   [
+    "s_o",
+    "output",
+    8
+   ],
+   [
+    "cout_o",
+    "output",
+    1
+   ]
+  ],
+  "params": {
+   "RADIX": 8
+  },
+  "deps": [],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.466,
+  "norm_sha": "a24c13e52da67e39",
+  "status": "shape_eligible",
+  "reasons": []
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/rtl/abr_ahb_defines_pkg.sv",
+  "modules": [],
+  "logic_lines": 7,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 7"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/rtl/abr_ahb_slv_sif.sv",
+  "modules": [
+   "abr_ahb_slv_sif"
+  ],
+  "logic_lines": 121,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/rtl/abr_icg.sv",
+  "modules": [],
+  "logic_lines": 16,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/rtl/abr_msg_buffer.sv",
+  "modules": [
+   "abr_msg_buffer"
+  ],
+  "logic_lines": 79,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/rtl/abr_ntt_add_sub_mod.sv",
+  "modules": [
+   "abr_ntt_add_sub_mod"
+  ],
+  "logic_lines": 93,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/rtl/abr_piso.sv",
+  "modules": [
+   "abr_piso"
+  ],
+  "logic_lines": 70,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/rtl/abr_piso_multi.sv",
+  "modules": [
+   "abr_piso_multi"
+  ],
+  "logic_lines": 83,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/rtl/abr_rd_lat_buffer.sv",
+  "modules": [
+   "abr_rd_lat_buffer"
+  ],
+  "logic_lines": 55,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/rtl/abr_recombiner.sv",
+  "modules": [
+   "abr_recombiner"
+  ],
+  "logic_lines": 34,
+  "input_bits": null,
+  "output_bits": null,
+  "ports": [
+   [
+    "mode",
+    "input",
+    1
+   ],
+   [
+    "share0_i",
+    "input",
+    null
+   ],
+   [
+    "share1_i",
+    "input",
+    null
+   ],
+   [
+    "data_o",
+    "output",
+    null
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "package:abr_params_pkg,ntt_defines_pkg"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.286,
+  "norm_sha": "b60bd526a1ca07f9",
+  "status": "hand_read_width",
+  "reasons": [
+   "A4 width unknown"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/rtl/abr_sample_buffer.sv",
+  "modules": [
+   "abr_sample_buffer"
+  ],
+  "logic_lines": 77,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/rtl/abr_splitter.sv",
+  "modules": [
+   "abr_splitter"
+  ],
+  "logic_lines": 97,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/uvmf/qvip_ahb_lite_slave_dir/config_policies/qvip_ahb_lite_slave_params_pkg.sv",
+  "modules": [],
+  "logic_lines": 17,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/uvmf/qvip_ahb_lite_slave_dir/uvm_tb/default_clk_gen.sv",
+  "modules": [
+   "default_clk_gen"
+  ],
+  "logic_lines": 15,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/uvmf/qvip_ahb_lite_slave_dir/uvm_tb/default_reset_gen.sv",
+  "modules": [
+   "default_reset_gen"
+  ],
+  "logic_lines": 16,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/uvmf/qvip_ahb_lite_slave_dir/uvm_tb/hdl_qvip_ahb_lite_slave.sv",
+  "modules": [
+   "hdl_qvip_ahb_lite_slave"
+  ],
+  "logic_lines": 76,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/uvmf/qvip_ahb_lite_slave_dir/uvm_tb/hvl_qvip_ahb_lite_slave.sv",
+  "modules": [
+   "hvl_qvip_ahb_lite_slave"
+  ],
+  "logic_lines": 8,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 8"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/uvmf/qvip_ahb_lite_slave_dir/uvm_tb/qvip_ahb_lite_slave_pkg.sv",
+  "modules": [],
+  "logic_lines": 14,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/uvmf/qvip_ahb_lite_slave_dir/uvmf/default_clk_gen.sv",
+  "modules": [
+   "default_clk_gen"
+  ],
+  "logic_lines": 15,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/uvmf/qvip_ahb_lite_slave_dir/uvmf/default_reset_gen.sv",
+  "modules": [
+   "default_reset_gen"
+  ],
+  "logic_lines": 16,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/uvmf/qvip_ahb_lite_slave_dir/uvmf/hdl_qvip_ahb_lite_slave.sv",
+  "modules": [
+   "hdl_qvip_ahb_lite_slave"
+  ],
+  "logic_lines": 137,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/uvmf/qvip_ahb_lite_slave_dir/uvmf/hvl_qvip_ahb_lite_slave.sv",
+  "modules": [
+   "hvl_qvip_ahb_lite_slave"
+  ],
+  "logic_lines": 8,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 8"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_libs/uvmf/qvip_ahb_lite_slave_dir/uvmf/qvip_ahb_lite_slave_pkg.sv",
+  "modules": [],
+  "logic_lines": 12,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim/rtl/abr_prim_alert_pkg.sv",
+  "modules": [],
+  "logic_lines": 19,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim/rtl/abr_prim_assert.sv",
+  "modules": [],
+  "logic_lines": 106,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim/rtl/abr_prim_buf.sv",
+  "modules": [
+   "abr_prim_buf"
+  ],
+  "logic_lines": 26,
+  "input_bits": 1,
+  "output_bits": 1,
+  "ports": [
+   [
+    "in_i",
+    "input",
+    1
+   ],
+   [
+    "out_o",
+    "output",
+    1
+   ]
+  ],
+  "params": {
+   "Width": 1
+  },
+  "deps": [
+   "include:abr_prim_module_name_macros.svh",
+   "package:abr_prim_pkg",
+   "submodule:abr_prim_xilinx_buf",
+   "macro:ABR_PRIM_MODULE_NAME"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.308,
+  "norm_sha": "e384222c750bd2f2",
+  "status": "dependency_blocked",
+  "reasons": [
+   "include:abr_prim_module_name_macros.svh",
+   "package:abr_prim_pkg",
+   "submodule:abr_prim_xilinx_buf",
+   "macro:ABR_PRIM_MODULE_NAME"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim/rtl/abr_prim_cipher_pkg.sv",
+  "modules": [],
+  "logic_lines": 275,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 275"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim/rtl/abr_prim_count.sv",
+  "modules": [
+   "abr_prim_count"
+  ],
+  "logic_lines": 172,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 172"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim/rtl/abr_prim_dom_and_2share.sv",
+  "modules": [
+   "abr_prim_dom_and_2share"
+  ],
+  "logic_lines": 83,
+  "input_bits": 323,
+  "output_bits": 192,
+  "ports": [
+   [
+    "clk_i",
+    "input",
+    1
+   ],
+   [
+    "rst_b",
+    "input",
+    1
+   ],
+   [
+    "a0_i",
+    "input",
+    64
+   ],
+   [
+    "a1_i",
+    "input",
+    64
+   ],
+   [
+    "b0_i",
+    "input",
+    64
+   ],
+   [
+    "b1_i",
+    "input",
+    64
+   ],
+   [
+    "z_valid_i",
+    "input",
+    1
+   ],
+   [
+    "z_i",
+    "input",
+    64
+   ],
+   [
+    "q0_o",
+    "output",
+    64
+   ],
+   [
+    "q1_o",
+    "output",
+    64
+   ],
+   [
+    "prd_o",
+    "output",
+    64
+   ]
+  ],
+  "params": {
+   "DW": 64,
+   "Pipeline": 0
+  },
+  "deps": [
+   "include:abr_prim_assert.sv",
+   "submodule:abr_prim_flop_en,abr_prim_xor2",
+   "macro:ABR_ASSERT,ABR_ASSUME,ABR_ASSUME_FPV"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.175,
+  "norm_sha": "6fc5e67e5c7a1483",
+  "status": "over_input_bound",
+  "reasons": [
+   "A4 323 input bits at defaults"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim/rtl/abr_prim_flop.sv",
+  "modules": [
+   "abr_prim_flop"
+  ],
+  "logic_lines": 37,
+  "input_bits": 3,
+  "output_bits": 1,
+  "ports": [
+   [
+    "clk_i",
+    "input",
+    1
+   ],
+   [
+    "rst_b",
+    "input",
+    1
+   ],
+   [
+    "d_i",
+    "input",
+    1
+   ],
+   [
+    "q_o",
+    "output",
+    1
+   ]
+  ],
+  "params": {
+   "Width": 1,
+   "ResetValue": 0
+  },
+  "deps": [
+   "include:abr_prim_module_name_macros.svh",
+   "package:abr_prim_pkg",
+   "submodule:abr_prim_xilinx_flop",
+   "macro:ABR_PRIM_MODULE_NAME"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.256,
+  "norm_sha": "ab4eafabadbd8a72",
+  "status": "dependency_blocked",
+  "reasons": [
+   "include:abr_prim_module_name_macros.svh",
+   "package:abr_prim_pkg",
+   "submodule:abr_prim_xilinx_flop",
+   "macro:ABR_PRIM_MODULE_NAME"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim/rtl/abr_prim_flop_en.sv",
+  "modules": [
+   "abr_prim_flop_en"
+  ],
+  "logic_lines": 43,
+  "input_bits": 4,
+  "output_bits": 1,
+  "ports": [
+   [
+    "clk_i",
+    "input",
+    1
+   ],
+   [
+    "rst_b",
+    "input",
+    1
+   ],
+   [
+    "en_i",
+    "input",
+    1
+   ],
+   [
+    "d_i",
+    "input",
+    1
+   ],
+   [
+    "q_o",
+    "output",
+    1
+   ]
+  ],
+  "params": {
+   "Width": 1,
+   "EnSecBuf": 0,
+   "ResetValue": 0
+  },
+  "deps": [
+   "include:abr_prim_module_name_macros.svh",
+   "package:abr_prim_pkg",
+   "submodule:abr_prim_xilinx_flop_en",
+   "macro:ABR_PRIM_MODULE_NAME"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.229,
+  "norm_sha": "165e6fe7505423f0",
+  "status": "dependency_blocked",
+  "reasons": [
+   "include:abr_prim_module_name_macros.svh",
+   "package:abr_prim_pkg",
+   "submodule:abr_prim_xilinx_flop_en",
+   "macro:ABR_PRIM_MODULE_NAME"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim/rtl/abr_prim_flop_macros.sv",
+  "modules": [],
+  "logic_lines": 44,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim/rtl/abr_prim_lfsr.sv",
+  "modules": [
+   "abr_prim_lfsr"
+  ],
+  "logic_lines": 486,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 486"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim/rtl/abr_prim_mubi_pkg.sv",
+  "modules": [],
+  "logic_lines": 259,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 259"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim/rtl/abr_prim_pkg.sv",
+  "modules": [],
+  "logic_lines": 7,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 7"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim/rtl/abr_prim_sec_anchor_buf.sv",
+  "modules": [
+   "abr_prim_sec_anchor_buf"
+  ],
+  "logic_lines": 14,
+  "input_bits": 1,
+  "output_bits": 1,
+  "ports": [
+   [
+    "in_i",
+    "input",
+    1
+   ],
+   [
+    "out_o",
+    "output",
+    1
+   ]
+  ],
+  "params": {
+   "Width": 1
+  },
+  "deps": [
+   "include:abr_prim_assert.sv",
+   "submodule:abr_prim_buf"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.421,
+  "norm_sha": "71ae56b8754c0c31",
+  "status": "dependency_blocked",
+  "reasons": [
+   "include:abr_prim_assert.sv",
+   "submodule:abr_prim_buf"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim/rtl/abr_prim_sparse_fsm_flop.sv",
+  "modules": [
+   "abr_prim_sparse_fsm_flop"
+  ],
+  "logic_lines": 47,
+  "input_bits": 2,
+  "output_bits": 0,
+  "ports": [
+   [
+    "clk_i",
+    "input",
+    1
+   ],
+   [
+    "rst_b",
+    "input",
+    1
+   ]
+  ],
+  "params": {
+   "Width": 1
+  },
+  "deps": [
+   "include:abr_prim_assert.sv",
+   "package:abr_prim_sparse_fsm_pkg",
+   "submodule:abr_prim_flop",
+   "macro:ABR_ASSERT_INIT_NET"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.225,
+  "norm_sha": "b6b8e6527dbf4978",
+  "status": "auto_excluded",
+  "reasons": [
+   "no inputs or outputs parsed"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim/rtl/abr_prim_sparse_fsm_pkg.sv",
+  "modules": [],
+  "logic_lines": 3,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 3"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim/rtl/abr_prim_xor2.sv",
+  "modules": [
+   "abr_prim_xor2"
+  ],
+  "logic_lines": 27,
+  "input_bits": 2,
+  "output_bits": 1,
+  "ports": [
+   [
+    "in0_i",
+    "input",
+    1
+   ],
+   [
+    "in1_i",
+    "input",
+    1
+   ],
+   [
+    "out_o",
+    "output",
+    1
+   ]
+  ],
+  "params": {
+   "Width": 1
+  },
+  "deps": [
+   "include:abr_prim_module_name_macros.svh",
+   "package:abr_prim_pkg",
+   "submodule:abr_prim_xilinx_xor2",
+   "macro:ABR_PRIM_MODULE_NAME"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.344,
+  "norm_sha": "f1ae25ffadc25904",
+  "status": "dependency_blocked",
+  "reasons": [
+   "include:abr_prim_module_name_macros.svh",
+   "package:abr_prim_pkg",
+   "submodule:abr_prim_xilinx_xor2",
+   "macro:ABR_PRIM_MODULE_NAME"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim_generic/rtl/abr_prim_generic_buf.sv",
+  "modules": [
+   "abr_prim_generic_buf"
+  ],
+  "logic_lines": 11,
+  "input_bits": 1,
+  "output_bits": 1,
+  "ports": [
+   [
+    "in_i",
+    "input",
+    1
+   ],
+   [
+    "out_o",
+    "output",
+    1
+   ]
+  ],
+  "params": {
+   "Width": 1
+  },
+  "deps": [
+   "include:abr_prim_assert.sv"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.52,
+  "norm_sha": "0ba204e49fee22ef",
+  "status": "dependency_blocked",
+  "reasons": [
+   "include:abr_prim_assert.sv"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim_generic/rtl/abr_prim_generic_flop.sv",
+  "modules": [
+   "abr_prim_generic_flop"
+  ],
+  "logic_lines": 18,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim_generic/rtl/abr_prim_generic_flop_en.sv",
+  "modules": [
+   "abr_prim_generic_flop_en"
+  ],
+  "logic_lines": 31,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_prim_generic/rtl/abr_prim_generic_xor2.sv",
+  "modules": [
+   "abr_prim_generic_xor2"
+  ],
+  "logic_lines": 10,
+  "input_bits": 2,
+  "output_bits": 1,
+  "ports": [
+   [
+    "in0_i",
+    "input",
+    1
+   ],
+   [
+    "in1_i",
+    "input",
+    1
+   ],
+   [
+    "out_o",
+    "output",
+    1
+   ]
+  ],
+  "params": {
+   "Width": 1
+  },
+  "deps": [
+   "include:abr_prim_assert.sv"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.584,
+  "norm_sha": "37089de2c354f5f0",
+  "status": "dependency_blocked",
+  "reasons": [
+   "include:abr_prim_assert.sv"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_sampler_top/rtl/abr_sampler_pkg.sv",
+  "modules": [],
+  "logic_lines": 72,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_sampler_top/rtl/abr_sampler_top.sv",
+  "modules": [
+   "abr_sampler_top"
+  ],
+  "logic_lines": 635,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 635"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_sha3/rtl/abr_keccak_2share.sv",
+  "modules": [
+   "abr_keccak_2share"
+  ],
+  "logic_lines": 339,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 339"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_sha3/rtl/abr_keccak_round.sv",
+  "modules": [
+   "abr_keccak_round"
+  ],
+  "logic_lines": 340,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 340"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_sha3/rtl/abr_sha3.sv",
+  "modules": [
+   "abr_sha3"
+  ],
+  "logic_lines": 266,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 266"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_sha3/rtl/abr_sha3_pkg.sv",
+  "modules": [],
+  "logic_lines": 74,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_sha3/rtl/abr_sha3pad.sv",
+  "modules": [
+   "abr_sha3pad"
+  ],
+  "logic_lines": 446,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 446"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_top/coverage/abr_top_cov_bind.sv",
+  "modules": [
+   "abr_top_cov_bind"
+  ],
+  "logic_lines": 5,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 5"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_top/coverage/abr_top_cov_if.sv",
+  "modules": [],
+  "logic_lines": 650,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A2 sequential/initial",
+   "A3 size 650"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_top/rtl/abr_ctrl.sv",
+  "modules": [
+   "abr_ctrl"
+  ],
+  "logic_lines": 1993,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 1993"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_top/rtl/abr_ctrl_pkg.sv",
+  "modules": [],
+  "logic_lines": 484,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 484"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_top/rtl/abr_mem_if.sv",
+  "modules": [],
+  "logic_lines": 107,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_top/rtl/abr_mem_top.sv",
+  "modules": [
+   "abr_mem_top"
+  ],
+  "logic_lines": 35,
+  "input_bits": 0,
+  "output_bits": 0,
+  "ports": [],
+  "params": {
+   "SRAM_LATENCY": 1,
+   "MASKING_EN": 0
+  },
+  "deps": [
+   "include:abr_config_defines.svh",
+   "package:abr_ctrl_pkg,abr_params_pkg",
+   "macro:ABR_MEM,ABR_MEM_BE"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.152,
+  "norm_sha": "c2c6c1ac6500f60d",
+  "status": "auto_excluded",
+  "reasons": [
+   "no inputs or outputs parsed"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_top/rtl/abr_params_pkg.sv",
+  "modules": [],
+  "logic_lines": 66,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_top/rtl/abr_reg.sv",
+  "modules": [
+   "abr_reg"
+  ],
+  "logic_lines": 2438,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 2438"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_top/rtl/abr_reg_pkg.sv",
+  "modules": [],
+  "logic_lines": 654,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 654"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_top/rtl/abr_reg_uvm.sv",
+  "modules": [],
+  "logic_lines": 838,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 838"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_top/rtl/abr_seq.sv",
+  "modules": [
+   "abr_seq"
+  ],
+  "logic_lines": 599,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 599"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_top/rtl/abr_top.sv",
+  "modules": [
+   "abr_top"
+  ],
+  "logic_lines": 1604,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 1604"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_top/uvmf/uvmf_template_output/project_benches/mldsa/rtl/verilog/verilog_dut.v",
+  "modules": [
+   "verilog_dut"
+  ],
+  "logic_lines": 16,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_top/uvmf/uvmf_template_output/verification_ip/environment_packages/mldsa_env_pkg/mldsa_env_pkg.sv",
+  "modules": [],
+  "logic_lines": 20,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/abr_top/uvmf/uvmf_template_output/verification_ip/environment_packages/mldsa_env_pkg/registers/mldsa_reg_model_top_pkg.sv",
+  "modules": [],
+  "logic_lines": 93,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/barrett_reduction/rtl/barrett_reduction.sv",
+  "modules": [
+   "barrett_reduction"
+  ],
+  "logic_lines": 25,
+  "input_bits": null,
+  "output_bits": null,
+  "ports": [
+   [
+    "x",
+    "input",
+    null
+   ],
+   [
+    "inv",
+    "output",
+    null
+   ],
+   [
+    "r",
+    "output",
+    null
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.301,
+  "norm_sha": "10f0ad1c96554cbb",
+  "status": "hand_read_width",
+  "reasons": [
+   "A4 width unknown"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/cbd_sampler/rtl/cbd_sampler.sv",
+  "modules": [
+   "cbd_sampler"
+  ],
+  "logic_lines": 23,
+  "input_bits": null,
+  "output_bits": null,
+  "ports": [
+   [
+    "data_i",
+    "input",
+    null
+   ],
+   [
+    "data_o",
+    "output",
+    3
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "package:abr_params_pkg"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.467,
+  "norm_sha": "f06a09584fd40c6a",
+  "status": "hand_read_width",
+  "reasons": [
+   "A4 width unknown"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/cbd_sampler/rtl/cbd_sampler_ctrl.sv",
+  "modules": [
+   "cbd_sampler_ctrl"
+  ],
+  "logic_lines": 43,
+  "input_bits": null,
+  "output_bits": null,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_b",
+    "input",
+    1
+   ],
+   [
+    "zeroize",
+    "input",
+    1
+   ],
+   [
+    "data_valid_i",
+    "input",
+    1
+   ],
+   [
+    "data_hold_o",
+    "output",
+    1
+   ],
+   [
+    "data_i",
+    "input",
+    null
+   ],
+   [
+    "data_valid_o",
+    "output",
+    1
+   ],
+   [
+    "data_o",
+    "output",
+    null
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "package:abr_params_pkg",
+   "submodule:cbd_sampler"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.311,
+  "norm_sha": "336476ed9cae9019",
+  "status": "hand_read_width",
+  "reasons": [
+   "A4 width unknown"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/compress/rtl/compress.sv",
+  "modules": [
+   "compress"
+  ],
+  "logic_lines": 31,
+  "input_bits": null,
+  "output_bits": null,
+  "ports": [
+   [
+    "op_i",
+    "input",
+    null
+   ],
+   [
+    "op_o",
+    "output",
+    null
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "package:abr_params_pkg,compress_defines_pkg",
+   "submodule:barrett_reduction"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.368,
+  "norm_sha": "cc2147b126acb342",
+  "status": "hand_read_width",
+  "reasons": [
+   "A4 width unknown"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/compress/rtl/compress_ctrl.sv",
+  "modules": [
+   "compress_ctrl"
+  ],
+  "logic_lines": 105,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/compress/rtl/compress_defines_pkg.sv",
+  "modules": [],
+  "logic_lines": 12,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/compress/rtl/compress_top.sv",
+  "modules": [
+   "compress_top"
+  ],
+  "logic_lines": 160,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 160"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/decompose/rtl/decompose.sv",
+  "modules": [
+   "decompose"
+  ],
+  "logic_lines": 199,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 199"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/decompose/rtl/decompose_ctrl.sv",
+  "modules": [
+   "decompose_ctrl"
+  ],
+  "logic_lines": 128,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/decompose/rtl/decompose_defines_pkg.sv",
+  "modules": [],
+  "logic_lines": 10,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/decompose/rtl/decompose_mod_2gamma2.sv",
+  "modules": [
+   "decompose_mod_2gamma2"
+  ],
+  "logic_lines": 71,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/decompose/rtl/decompose_r1_lut.sv",
+  "modules": [
+   "decompose_r1_lut"
+  ],
+  "logic_lines": 37,
+  "input_bits": 23,
+  "output_bits": 6,
+  "ports": [
+   [
+    "r",
+    "input",
+    23
+   ],
+   [
+    "r1",
+    "output",
+    4
+   ],
+   [
+    "r_corner",
+    "output",
+    1
+   ],
+   [
+    "z_nez",
+    "output",
+    1
+   ]
+  ],
+  "params": {
+   "REG_SIZE": 23
+  },
+  "deps": [
+   "package:abr_params_pkg"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.216,
+  "norm_sha": "36f3c89955228c56",
+  "status": "dependency_blocked",
+  "reasons": [
+   "package:abr_params_pkg"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/decompose/rtl/decompose_usehint.sv",
+  "modules": [
+   "decompose_usehint"
+  ],
+  "logic_lines": 92,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/decompose/rtl/decompose_w1_encode.sv",
+  "modules": [
+   "decompose_w1_encode"
+  ],
+  "logic_lines": 46,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/decompose/rtl/decompose_w1_mem.sv",
+  "modules": [
+   "decompose_w1_mem"
+  ],
+  "logic_lines": 45,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/decompress/rtl/decompress.sv",
+  "modules": [
+   "decompress"
+  ],
+  "logic_lines": 23,
+  "input_bits": null,
+  "output_bits": null,
+  "ports": [
+   [
+    "op_i",
+    "input",
+    null
+   ],
+   [
+    "op_o",
+    "output",
+    null
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "package:abr_params_pkg,decompress_defines_pkg"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.345,
+  "norm_sha": "6925ed11099a0e22",
+  "status": "hand_read_width",
+  "reasons": [
+   "A4 width unknown"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/decompress/rtl/decompress_ctrl.sv",
+  "modules": [
+   "decompress_ctrl"
+  ],
+  "logic_lines": 42,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/decompress/rtl/decompress_defines_pkg.sv",
+  "modules": [],
+  "logic_lines": 12,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/decompress/rtl/decompress_top.sv",
+  "modules": [
+   "decompress_top"
+  ],
+  "logic_lines": 241,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 241"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/exp_mask/rtl/exp_mask.sv",
+  "modules": [
+   "exp_mask"
+  ],
+  "logic_lines": 16,
+  "input_bits": 20,
+  "output_bits": 23,
+  "ports": [
+   [
+    "data_i",
+    "input",
+    20
+   ],
+   [
+    "data_o",
+    "output",
+    23
+   ]
+  ],
+  "params": {
+   "EXP_SAMPLE_W": 20,
+   "EXP_VLD_SAMPLE_W": 23
+  },
+  "deps": [
+   "package:abr_params_pkg"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.347,
+  "norm_sha": "4fc04a82a0711fd5",
+  "status": "dependency_blocked",
+  "reasons": [
+   "package:abr_params_pkg"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/exp_mask/rtl/exp_mask_ctrl.sv",
+  "modules": [
+   "exp_mask_ctrl"
+  ],
+  "logic_lines": 32,
+  "input_bits": 84,
+  "output_bits": 94,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_b",
+    "input",
+    1
+   ],
+   [
+    "zeroize",
+    "input",
+    1
+   ],
+   [
+    "data_valid_i",
+    "input",
+    1
+   ],
+   [
+    "data_hold_o",
+    "output",
+    1
+   ],
+   [
+    "data_i",
+    "input",
+    80
+   ],
+   [
+    "data_valid_o",
+    "output",
+    1
+   ],
+   [
+    "data_o",
+    "output",
+    92
+   ]
+  ],
+  "params": {
+   "EXP_NUM_SAMPLERS": 4,
+   "EXP_SAMPLE_W": 20,
+   "EXP_VLD_SAMPLES": 4,
+   "EXP_VLD_SAMPLE_W": 23
+  },
+  "deps": [
+   "package:abr_params_pkg",
+   "submodule:exp_mask"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.289,
+  "norm_sha": "6a69e5a264a4de40",
+  "status": "over_input_bound",
+  "reasons": [
+   "A4 84 input bits at defaults"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/makehint/rtl/hintgen.sv",
+  "modules": [
+   "hintgen"
+  ],
+  "logic_lines": 33,
+  "input_bits": 28,
+  "output_bits": 1,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "reset_n",
+    "input",
+    1
+   ],
+   [
+    "zeroize",
+    "input",
+    1
+   ],
+   [
+    "enable",
+    "input",
+    1
+   ],
+   [
+    "r",
+    "input",
+    23
+   ],
+   [
+    "z_neq_z",
+    "input",
+    1
+   ],
+   [
+    "h",
+    "output",
+    1
+   ]
+  ],
+  "params": {
+   "REG_SIZE": 23,
+   "MLDSA_Q": 8380417
+  },
+  "deps": [
+   "package:abr_params_pkg"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.293,
+  "norm_sha": "1f6d36d4677049d5",
+  "status": "dependency_blocked",
+  "reasons": [
+   "package:abr_params_pkg"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/makehint/rtl/makehint.sv",
+  "modules": [
+   "makehint"
+  ],
+  "logic_lines": 257,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 257"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/makehint/rtl/makehint_defines_pkg.sv",
+  "modules": [],
+  "logic_lines": 6,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 6"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/norm_check/rtl/norm_check.sv",
+  "modules": [
+   "norm_check"
+  ],
+  "logic_lines": 29,
+  "input_bits": null,
+  "output_bits": null,
+  "ports": [
+   [
+    "enable",
+    "input",
+    1
+   ],
+   [
+    "opa_i",
+    "input",
+    null
+   ],
+   [
+    "invalid",
+    "output",
+    1
+   ]
+  ],
+  "params": {
+   "MLDSA_Q": 8380417,
+   "GAMMA1": 524288,
+   "BETA": 120,
+   "GAMMA1_MINUS_BETA": 524168
+  },
+  "deps": [
+   "package:abr_params_pkg,norm_check_defines_pkg"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.362,
+  "norm_sha": "d1e224c42f0294e3",
+  "status": "hand_read_width",
+  "reasons": [
+   "A4 width unknown"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/norm_check/rtl/norm_check_ctrl.sv",
+  "modules": [
+   "norm_check_ctrl"
+  ],
+  "logic_lines": 112,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/norm_check/rtl/norm_check_defines_pkg.sv",
+  "modules": [],
+  "logic_lines": 8,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 8"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/norm_check/rtl/norm_check_top.sv",
+  "modules": [
+   "norm_check_top"
+  ],
+  "logic_lines": 73,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/rtl/ntt_buffer.sv",
+  "modules": [
+   "ntt_buffer"
+  ],
+  "logic_lines": 83,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/rtl/ntt_butterfly.sv",
+  "modules": [
+   "ntt_butterfly"
+  ],
+  "logic_lines": 276,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 276"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/rtl/ntt_ctrl.sv",
+  "modules": [
+   "ntt_ctrl"
+  ],
+  "logic_lines": 833,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 833"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/rtl/ntt_defines_pkg.sv",
+  "modules": [],
+  "logic_lines": 106,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/rtl/ntt_div2.sv",
+  "modules": [
+   "ntt_div2"
+  ],
+  "logic_lines": 13,
+  "input_bits": null,
+  "output_bits": null,
+  "ports": [
+   [
+    "op_i",
+    "input",
+    null
+   ],
+   [
+    "res_o",
+    "output",
+    null
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.41,
+  "norm_sha": "098e4a91dfdf6002",
+  "status": "hand_read_width",
+  "reasons": [
+   "A4 width unknown"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/rtl/ntt_hybrid_butterfly_2x2.sv",
+  "modules": [
+   "ntt_hybrid_butterfly_2x2"
+  ],
+  "logic_lines": 291,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 291"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/rtl/ntt_karatsuba_pairwm.sv",
+  "modules": [
+   "ntt_karatsuba_pairwm"
+  ],
+  "logic_lines": 131,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/rtl/ntt_mult_dsp.sv",
+  "modules": [
+   "ntt_mult_dsp"
+  ],
+  "logic_lines": 12,
+  "input_bits": 64,
+  "output_bits": 64,
+  "ports": [
+   [
+    "A_i",
+    "input",
+    32
+   ],
+   [
+    "B_i",
+    "input",
+    32
+   ],
+   [
+    "P_o",
+    "output",
+    64
+   ]
+  ],
+  "params": {
+   "RADIX": 32
+  },
+  "deps": [],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.532,
+  "norm_sha": "ae82a9e180de1883",
+  "status": "shape_eligible",
+  "reasons": []
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/rtl/ntt_shuffle_buffer.sv",
+  "modules": [
+   "ntt_shuffle_buffer"
+  ],
+  "logic_lines": 75,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/rtl/ntt_top.sv",
+  "modules": [
+   "ntt_top"
+  ],
+  "logic_lines": 422,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 422"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/rtl/ntt_twiddle_lookup.sv",
+  "modules": [
+   "ntt_twiddle_lookup"
+  ],
+  "logic_lines": 1392,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 1392"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/env/ntt_env.sv",
+  "modules": [],
+  "logic_lines": 26,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/interfaces/mem_if.sv",
+  "modules": [],
+  "logic_lines": 39,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/interfaces/ntt_if.sv",
+  "modules": [],
+  "logic_lines": 48,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/mem_agent/mem_agent.sv",
+  "modules": [],
+  "logic_lines": 22,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/mem_agent/mem_agent_config.sv",
+  "modules": [],
+  "logic_lines": 13,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/mem_agent/mem_driver.sv",
+  "modules": [],
+  "logic_lines": 34,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/mem_agent/mem_mon.sv",
+  "modules": [],
+  "logic_lines": 190,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A2 sequential/initial",
+   "A3 size 190"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/mem_agent/mem_sequencer.sv",
+  "modules": [],
+  "logic_lines": 1,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 1"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/mem_agent/mem_txn.sv",
+  "modules": [],
+  "logic_lines": 38,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/ntt_agent/ntt_agent.sv",
+  "modules": [],
+  "logic_lines": 22,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/ntt_agent/ntt_driver.sv",
+  "modules": [],
+  "logic_lines": 49,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/ntt_agent/ntt_mon.sv",
+  "modules": [],
+  "logic_lines": 71,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/ntt_agent/ntt_sequencer.sv",
+  "modules": [],
+  "logic_lines": 1,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 1"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/ntt_agent/ntt_txn.sv",
+  "modules": [],
+  "logic_lines": 46,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/scoreboard/ntt_sb.sv",
+  "modules": [],
+  "logic_lines": 521,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 521"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/sequences/mem_seq_lib.sv",
+  "modules": [],
+  "logic_lines": 21,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/sequences/ntt_seq/ntt_base_seq.sv",
+  "modules": [],
+  "logic_lines": 6,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 6"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/sequences/ntt_seq/ntt_fwd_seq.sv",
+  "modules": [],
+  "logic_lines": 23,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/sequences/ntt_seq/ntt_inv_seq.sv",
+  "modules": [],
+  "logic_lines": 40,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/sequences/ntt_seq_lib.sv",
+  "modules": [],
+  "logic_lines": 0,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/ntt_top/utb/sequences/ntt_virtual_seq.sv",
+  "modules": [],
+  "logic_lines": 21,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/pk_decode/rtl/pkdecode.sv",
+  "modules": [
+   "pkdecode"
+  ],
+  "logic_lines": 173,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 173"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/power2round/rtl/power2round_core.sv",
+  "modules": [
+   "power2round_core"
+  ],
+  "logic_lines": 21,
+  "input_bits": null,
+  "output_bits": null,
+  "ports": [
+   [
+    "r",
+    "input",
+    null
+   ],
+   [
+    "r0",
+    "output",
+    null
+   ],
+   [
+    "r1",
+    "output",
+    null
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "package:abr_params_pkg"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.331,
+  "norm_sha": "8ed89489104c0050",
+  "status": "hand_read_width",
+  "reasons": [
+   "A4 width unknown"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/power2round/rtl/power2round_ctrl.sv",
+  "modules": [
+   "power2round_ctrl"
+  ],
+  "logic_lines": 181,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 181"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/power2round/rtl/power2round_defines_pkg.sv",
+  "modules": [],
+  "logic_lines": 8,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 8"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/power2round/rtl/power2round_skencode.sv",
+  "modules": [
+   "power2round_skencode"
+  ],
+  "logic_lines": 13,
+  "input_bits": null,
+  "output_bits": null,
+  "ports": [
+   [
+    "r0",
+    "input",
+    null
+   ],
+   [
+    "r0_packed",
+    "output",
+    null
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "package:abr_params_pkg"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.478,
+  "norm_sha": "e86a70f89ca757aa",
+  "status": "hand_read_width",
+  "reasons": [
+   "A4 width unknown"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/power2round/rtl/power2round_top.sv",
+  "modules": [
+   "power2round_top"
+  ],
+  "logic_lines": 118,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/rej_bounded/rtl/rej_bounded2.sv",
+  "modules": [
+   "rej_bounded2"
+  ],
+  "logic_lines": 20,
+  "input_bits": 5,
+  "output_bits": 4,
+  "ports": [
+   [
+    "valid_i",
+    "input",
+    1
+   ],
+   [
+    "data_i",
+    "input",
+    4
+   ],
+   [
+    "valid_o",
+    "output",
+    1
+   ],
+   [
+    "data_o",
+    "output",
+    3
+   ]
+  ],
+  "params": {
+   "REJ_SAMPLE_W": 24,
+   "REJ_VALUE": 15
+  },
+  "deps": [],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.432,
+  "norm_sha": "654799a5793fb3a4",
+  "status": "shape_eligible",
+  "reasons": []
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/rej_bounded/rtl/rej_bounded_ctrl.sv",
+  "modules": [
+   "rej_bounded_ctrl"
+  ],
+  "logic_lines": 67,
+  "input_bits": 36,
+  "output_bits": 98,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_b",
+    "input",
+    1
+   ],
+   [
+    "zeroize",
+    "input",
+    1
+   ],
+   [
+    "data_valid_i",
+    "input",
+    1
+   ],
+   [
+    "data_hold_o",
+    "output",
+    1
+   ],
+   [
+    "data_i",
+    "input",
+    32
+   ],
+   [
+    "data_valid_o",
+    "output",
+    1
+   ],
+   [
+    "data_o",
+    "output",
+    96
+   ]
+  ],
+  "params": {
+   "REJ_NUM_SAMPLERS": 8,
+   "REJ_SAMPLE_W": 4,
+   "REJ_VLD_SAMPLES": 4,
+   "REJ_VLD_SAMPLES_W": 24,
+   "REJ_VALUE": 15,
+   "REJ_BUFFER_W": 3
+  },
+  "deps": [
+   "package:abr_params_pkg",
+   "submodule:abr_sample_buffer,rej_bounded2"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.255,
+  "norm_sha": "9f8a09c5af60b15d",
+  "status": "dependency_blocked",
+  "reasons": [
+   "package:abr_params_pkg",
+   "submodule:abr_sample_buffer,rej_bounded2"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/rej_sampler/rtl/rej_sampler.sv",
+  "modules": [
+   "rej_sampler"
+  ],
+  "logic_lines": 17,
+  "input_bits": null,
+  "output_bits": null,
+  "ports": [
+   [
+    "valid_i",
+    "input",
+    1
+   ],
+   [
+    "data_i",
+    "input",
+    null
+   ],
+   [
+    "valid_o",
+    "output",
+    1
+   ],
+   [
+    "data_o",
+    "output",
+    null
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.444,
+  "norm_sha": "37ca1f3edd9a3f8c",
+  "status": "hand_read_width",
+  "reasons": [
+   "A4 width unknown"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/rej_sampler/rtl/rej_sampler_ctrl.sv",
+  "modules": [
+   "rej_sampler_ctrl"
+  ],
+  "logic_lines": 61,
+  "input_bits": null,
+  "output_bits": null,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_b",
+    "input",
+    1
+   ],
+   [
+    "zeroize",
+    "input",
+    1
+   ],
+   [
+    "data_valid_i",
+    "input",
+    1
+   ],
+   [
+    "data_hold_o",
+    "output",
+    1
+   ],
+   [
+    "data_i",
+    "input",
+    null
+   ],
+   [
+    "data_valid_o",
+    "output",
+    1
+   ],
+   [
+    "data_o",
+    "output",
+    null
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "package:abr_params_pkg",
+   "submodule:abr_sample_buffer,rej_sampler"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.231,
+  "norm_sha": "e4856b1a5c9d3604",
+  "status": "hand_read_width",
+  "reasons": [
+   "A4 width unknown"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sample_in_ball/rtl/sample_in_ball.sv",
+  "modules": [
+   "sample_in_ball"
+  ],
+  "logic_lines": 12,
+  "input_bits": 17,
+  "output_bits": 1,
+  "ports": [
+   [
+    "valid_i",
+    "input",
+    1
+   ],
+   [
+    "data_i",
+    "input",
+    8
+   ],
+   [
+    "rej_value_i",
+    "input",
+    8
+   ],
+   [
+    "valid_o",
+    "output",
+    1
+   ]
+  ],
+  "params": {
+   "SIB_SAMPLE_W": 8
+  },
+  "deps": [],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.5,
+  "norm_sha": "418e84304b2adad1",
+  "status": "shape_eligible",
+  "reasons": []
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sample_in_ball/rtl/sample_in_ball_ctrl.sv",
+  "modules": [
+   "sample_in_ball_ctrl"
+  ],
+  "logic_lines": 190,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 190"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sample_in_ball/rtl/sample_in_ball_pkg.sv",
+  "modules": [],
+  "logic_lines": 11,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sample_in_ball/rtl/sample_in_ball_shuffler.sv",
+  "modules": [
+   "sample_in_ball_shuffler"
+  ],
+  "logic_lines": 73,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sample_in_ball/rtl/sib_mem.sv",
+  "modules": [
+   "sib_mem"
+  ],
+  "logic_lines": 46,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sig_decode_z/rtl/sigdecode_z_defines_pkg.sv",
+  "modules": [],
+  "logic_lines": 12,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sig_decode_z/rtl/sigdecode_z_top.sv",
+  "modules": [
+   "sigdecode_z_top"
+  ],
+  "logic_lines": 164,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 164"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sig_decode_z/rtl/sigdecode_z_unit.sv",
+  "modules": [
+   "sigdecode_z_unit"
+  ],
+  "logic_lines": 72,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sig_encode_z/rtl/sigencode_z_defines_pkg.sv",
+  "modules": [],
+  "logic_lines": 12,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sig_encode_z/rtl/sigencode_z_top.sv",
+  "modules": [
+   "sigencode_z_top"
+  ],
+  "logic_lines": 174,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 174"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sig_encode_z/rtl/sigencode_z_unit.sv",
+  "modules": [
+   "sigencode_z_unit"
+  ],
+  "logic_lines": 74,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sigdecode_h/rtl/sigdecode_h.sv",
+  "modules": [
+   "sigdecode_h"
+  ],
+  "logic_lines": 139,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sigdecode_h/rtl/sigdecode_h_ctrl.sv",
+  "modules": [
+   "sigdecode_h_ctrl"
+  ],
+  "logic_lines": 235,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 235"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sigdecode_h/rtl/sigdecode_h_defines_pkg.sv",
+  "modules": [],
+  "logic_lines": 7,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 7"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sk_decode/rtl/skdecode_ctrl.sv",
+  "modules": [
+   "skdecode_ctrl"
+  ],
+  "logic_lines": 297,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 297"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sk_decode/rtl/skdecode_defines_pkg.sv",
+  "modules": [],
+  "logic_lines": 7,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 7"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sk_decode/rtl/skdecode_s1s2_unpack.sv",
+  "modules": [
+   "skdecode_s1s2_unpack"
+  ],
+  "logic_lines": 33,
+  "input_bits": null,
+  "output_bits": null,
+  "ports": [
+   [
+    "data_i",
+    "input",
+    null
+   ],
+   [
+    "enable",
+    "input",
+    1
+   ],
+   [
+    "data_o",
+    "output",
+    null
+   ],
+   [
+    "valid_o",
+    "output",
+    1
+   ],
+   [
+    "error_o",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "package:abr_params_pkg"
+  ],
+  "license_header": [
+   "Apache License",
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.387,
+  "norm_sha": "95bf9db114b7c1ca",
+  "status": "hand_read_width",
+  "reasons": [
+   "A4 width unknown"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sk_decode/rtl/skdecode_t0_unpack.sv",
+  "modules": [
+   "skdecode_t0_unpack"
+  ],
+  "logic_lines": 76,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sk_decode/rtl/skdecode_top.sv",
+  "modules": [
+   "skdecode_top"
+  ],
+  "logic_lines": 270,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 270"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "src/sk_encode/rtl/skencode.sv",
+  "modules": [
+   "skencode"
+  ],
+  "logic_lines": 287,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 287"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "tools/templates/rdl/uvm/main.sv",
+  "modules": [],
+  "logic_lines": 23,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "chipsalliance_adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "path": "tools/templates/rdl/uvm/uvm_reg.sv",
+  "modules": [],
+  "logic_lines": 96,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "asram16_axi4/src_v/asram16_axi4.v",
+  "modules": [
+   "asram16_axi4"
+  ],
+  "logic_lines": 355,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 355"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "asram16_axi4/src_v/asram16_axi4_pmem.v",
+  "modules": [
+   "asram16_axi4_pmem",
+   "asram16_axi4_pmem_fifo2"
+  ],
+  "logic_lines": 280,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=2",
+   "A2 sequential/initial",
+   "A3 size 280"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "ftdi_async_bridge/rtl/ftdi_if.v",
+  "modules": [
+   "ftdi_if"
+  ],
+  "logic_lines": 340,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 340"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "ftdi_async_bridge/rtl/ftdi_sync.v",
+  "modules": [
+   "ftdi_sync"
+  ],
+  "logic_lines": 142,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "i2s/rtl/i2s.v",
+  "modules": [
+   "i2s"
+  ],
+  "logic_lines": 91,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "irq_ctrl/src_v/irq_ctrl.v",
+  "modules": [
+   "irq_ctrl"
+  ],
+  "logic_lines": 260,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 260"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "irq_ctrl/src_v/irq_ctrl_defs.v",
+  "modules": [],
+  "logic_lines": 49,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "sdram/rtl/sdram.v",
+  "modules": [
+   "sdram"
+  ],
+  "logic_lines": 464,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 464"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "spdif/rtl/spdif.v",
+  "modules": [
+   "spdif"
+  ],
+  "logic_lines": 110,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "spdif/rtl/spdif_core.v",
+  "modules": [
+   "spdif_core"
+  ],
+  "logic_lines": 172,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 172"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "spilite_axi4l/src_v/spi_lite.v",
+  "modules": [
+   "spi_lite",
+   "spi_lite_fifo"
+  ],
+  "logic_lines": 561,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=2",
+   "A2 sequential/initial",
+   "A3 size 561"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "spilite_axi4l/src_v/spi_lite_defs.v",
+  "modules": [],
+  "logic_lines": 131,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "uart/rtl/uart.v",
+  "modules": [
+   "uart"
+  ],
+  "logic_lines": 216,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 216"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "uart/rtl/uart_regs.v",
+  "modules": [
+   "uart_regs"
+  ],
+  "logic_lines": 140,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "uart/rtl/uart_regs_defs.v",
+  "modules": [],
+  "logic_lines": 55,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "uart/rtl/uart_wb.v",
+  "modules": [
+   "uart_wb"
+  ],
+  "logic_lines": 85,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "usb_device/src_v/usbf_crc16.v",
+  "modules": [
+   "usbf_crc16"
+  ],
+  "logic_lines": 34,
+  "input_bits": 24,
+  "output_bits": 16,
+  "ports": [
+   [
+    "crc_in_i",
+    "input",
+    16
+   ],
+   [
+    "din_i",
+    "input",
+    8
+   ],
+   [
+    "crc_out_o",
+    "output",
+    16
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [
+   "GNU General Public License"
+  ],
+  "overlap_top": 0.174,
+  "norm_sha": "d8d9087b843ba699",
+  "status": "shape_eligible",
+  "reasons": []
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "usb_device/src_v/usbf_defs.v",
+  "modules": [],
+  "logic_lines": 16,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "usb_device/src_v/usbf_device.v",
+  "modules": [
+   "usbf_device"
+  ],
+  "logic_lines": 1246,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 1246"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "usb_device/src_v/usbf_device_core.v",
+  "modules": [
+   "usbf_device_core"
+  ],
+  "logic_lines": 756,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 756"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "usb_device/src_v/usbf_device_defs.v",
+  "modules": [],
+  "logic_lines": 456,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=0",
+   "A3 size 456"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "usb_device/src_v/usbf_fifo.v",
+  "modules": [
+   "usbf_fifo"
+  ],
+  "logic_lines": 57,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "usb_device/src_v/usbf_sie_ep.v",
+  "modules": [
+   "usbf_sie_ep"
+  ],
+  "logic_lines": 122,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "usb_device/src_v/usbf_sie_rx.v",
+  "modules": [
+   "usbf_sie_rx"
+  ],
+  "logic_lines": 292,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 292"
+  ]
+ },
+ {
+  "repo": "ultraembedded_cores",
+  "commit": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+  "path": "usb_device/src_v/usbf_sie_tx.v",
+  "modules": [
+   "usbf_sie_tx"
+  ],
+  "logic_lines": 218,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 218"
+  ]
+ }
+]

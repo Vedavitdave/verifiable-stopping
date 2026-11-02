@@ -1,0 +1,234 @@
+{
+  "date": "2026-11-02",
+  "delivery_check": {
+    "date": "2026-11-02",
+    "delivery_files_verified": 30,
+    "unchanged_carryovers": [
+      "c910_pmp_comp_hit",
+      "cva5_fp_sticky",
+      "uhd_fixed_to_float"
+    ],
+    "source_hashes_roles_top_and_parameters_match_r7": true
+  },
+  "compatibility_passed": [
+    "c910_pmp_comp_hit",
+    "jku_alu16_flags"
+  ],
+  "failed": [
+    "cva5_fp_sticky",
+    "uhd_fixed_to_float"
+  ],
+  "rows": [
+    {
+      "id": "c910_pmp_comp_hit",
+      "ok": true,
+      "stage": "done",
+      "evidence_report": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_results_r7.json",
+      "evidence_report_sha256": "e82c2061f31b61c6a4af20478779c0e176a3683d62bf0be67b2403edba5de8f8",
+      "result": {
+        "id": "c910_pmp_comp_hit",
+        "top": "ct_pmp_comp_hit",
+        "params": {},
+        "flags": [
+          "strong"
+        ],
+        "assembled_sha256": "76258047c5b9a9e8b5fca19dcd5f782d66dc21b4490dedcb7a96a7904211291a",
+        "iverilog": {
+          "exit": 0,
+          "stderr": ""
+        },
+        "self_equivalence": {
+          "result": "EQUIVALENT",
+          "reason": null,
+          "error": "",
+          "elapsed_s": 0.117,
+          "interface": {
+            "addr_match_mode_x": {
+              "direction": "input",
+              "width": 2,
+              "offset": 0,
+              "upto": 0,
+              "signed": 0
+            },
+            "mmu_addr_ge_bottom_x": {
+              "direction": "input",
+              "width": 1,
+              "offset": 0,
+              "upto": 0,
+              "signed": 0
+            },
+            "mmu_addr_ge_upaddr_x": {
+              "direction": "output",
+              "width": 1,
+              "offset": 0,
+              "upto": 0,
+              "signed": 0
+            },
+            "mmu_pmp_pa_y": {
+              "direction": "input",
+              "width": 28,
+              "offset": 0,
+              "upto": 0,
+              "signed": 0
+            },
+            "pmp_mmu_hit_x": {
+              "direction": "output",
+              "width": 1,
+              "offset": 0,
+              "upto": 0,
+              "signed": 0
+            },
+            "pmpaddr_x_value": {
+              "direction": "input",
+              "width": 29,
+              "offset": 0,
+              "upto": 0,
+              "signed": 0
+            }
+          }
+        },
+        "xz_screen": {
+          "ok": true,
+          "mode": "random-4096+corners",
+          "input_bits": 60,
+          "vectors": 4098,
+          "expected_vectors": 4098,
+          "vectors_with_x_or_z": 0
+        },
+        "ok": true,
+        "stage": "done"
+      }
+    },
+    {
+      "id": "cva5_fp_sticky",
+      "ok": false,
+      "stage": "iverilog",
+      "evidence_report": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_results_r7.json",
+      "evidence_report_sha256": "e82c2061f31b61c6a4af20478779c0e176a3683d62bf0be67b2403edba5de8f8",
+      "result": {
+        "id": "cva5_fp_sticky",
+        "top": "fp_sticky_tracking",
+        "params": {
+          "INPUT_WIDTH": 24,
+          "SHIFT_WIDTH": 11
+        },
+        "flags": [
+          "strong",
+          "probe-risk"
+        ],
+        "assembled_sha256": "e3528a2fd3e53dc29016a306c633ec5c900abab248d0e521b95b3a641cd1c934",
+        "iverilog": {
+          "exit": 2,
+          "stderr": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_r7/cva5_fp_sticky/reference_assembled.sv:57: syntax error\n/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_r7/cva5_fp_sticky/reference_assembled.sv:57: error: Malformed statement\n"
+        },
+        "ok": false,
+        "stage": "iverilog"
+      }
+    },
+    {
+      "id": "uhd_fixed_to_float",
+      "ok": false,
+      "stage": "iverilog",
+      "evidence_report": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_results_r7.json",
+      "evidence_report_sha256": "e82c2061f31b61c6a4af20478779c0e176a3683d62bf0be67b2403edba5de8f8",
+      "result": {
+        "id": "uhd_fixed_to_float",
+        "top": "xxs_to_xxf",
+        "params": {
+          "FBITS": 32,
+          "QWIDTH": 16
+        },
+        "flags": [
+          "strong",
+          "related",
+          "probe-risk"
+        ],
+        "assembled_sha256": "742c4091c76d76f88438bd289cd72c33fc2b5800c1dd6c62fe890e2882a192e3",
+        "iverilog": {
+          "exit": 2,
+          "stderr": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_r7/uhd_fixed_to_float/reference_assembled.sv:132: error: parameter `WIDTH` not found in `xxs_to_xxf.pe0.binary_enc0`.\n2 error(s) during elaboration.\n"
+        },
+        "ok": false,
+        "stage": "iverilog"
+      }
+    },
+    {
+      "id": "jku_alu16_flags",
+      "ok": true,
+      "stage": "done",
+      "evidence_report": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_results_r8.json",
+      "evidence_report_sha256": "183228accdf6f51eba683401975c9701778bd9f2ac5066c5a5ce96aff78da277",
+      "result": {
+        "id": "jku_alu16_flags",
+        "top": "alu",
+        "params": {},
+        "flags": [
+          "moderate"
+        ],
+        "assembled_sha256": "6062b2e2cca75938709ebe7ba6251fae1b97e82b7c29aa9f8906937f02dbb940",
+        "iverilog": {
+          "exit": 0,
+          "stderr": ""
+        },
+        "self_equivalence": {
+          "result": "EQUIVALENT",
+          "reason": null,
+          "error": "",
+          "elapsed_s": 0.114,
+          "interface": {
+            "a": {
+              "direction": "input",
+              "width": 16,
+              "offset": 0,
+              "upto": 0,
+              "signed": 0
+            },
+            "b": {
+              "direction": "input",
+              "width": 16,
+              "offset": 0,
+              "upto": 0,
+              "signed": 0
+            },
+            "sel": {
+              "direction": "input",
+              "width": 4,
+              "offset": 0,
+              "upto": 0,
+              "signed": 0
+            },
+            "status": {
+              "direction": "output",
+              "width": 5,
+              "offset": 0,
+              "upto": 0,
+              "signed": 0
+            },
+            "y": {
+              "direction": "output",
+              "width": 16,
+              "offset": 0,
+              "upto": 0,
+              "signed": 0
+            }
+          }
+        },
+        "xz_screen": {
+          "ok": true,
+          "mode": "random-4096+corners",
+          "input_bits": 36,
+          "vectors": 4098,
+          "expected_vectors": 4098,
+          "vectors_with_x_or_z": 0
+        },
+        "ok": true,
+        "stage": "done"
+      }
+    }
+  ],
+  "qualified_for_collection": [],
+  "packages_created": 0,
+  "new_training_rows": 0,
+  "rules_changed": false,
+  "meaning": "Two compatibility-passing source candidates across R7 and R8, not two qualified tasks or two new live collections. Carried-over evidence reused only after comparing all source/dependency hashes, roles, tops and parameter values."
+}

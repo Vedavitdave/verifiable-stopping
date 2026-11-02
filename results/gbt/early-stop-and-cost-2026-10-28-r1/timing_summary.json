@@ -1,0 +1,86 @@
+{
+  "location": "local Mac CPU; not NSCC compute node",
+  "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "repetitions": 3,
+  "failed_decisions_per_repeat": 971,
+  "preparation": {
+    "count": 2913,
+    "median_ms": 2.089958,
+    "p95_ms": 19.128592200000003,
+    "max_ms": 97.201166,
+    "total_ms": 14491.912464
+  },
+  "prediction": {
+    "repair_history": {
+      "count": 2913,
+      "median_ms": 0.446459,
+      "p95_ms": 0.5432336000000004,
+      "max_ms": 5.40025,
+      "total_ms": 1366.627979
+    },
+    "repair_history_tests": {
+      "count": 2913,
+      "median_ms": 0.438458,
+      "p95_ms": 0.47078380000000003,
+      "max_ms": 5.385125,
+      "total_ms": 1308.203067
+    }
+  },
+  "preparation_plus_prediction": {
+    "repair_history": {
+      "count": 2913,
+      "median_ms": 2.546499,
+      "p95_ms": 19.694925200000007,
+      "max_ms": 98.119208,
+      "total_ms": 15858.540443
+    },
+    "repair_history_tests": {
+      "count": 2913,
+      "median_ms": 2.533374,
+      "p95_ms": 19.632325200000004,
+      "max_ms": 97.656874,
+      "total_ms": 15800.115531
+    }
+  },
+  "model_load_already_imported_dependencies": {
+    "repair_history": {
+      "count": 5,
+      "median_ms": 3.023083,
+      "p95_ms": 542.2715917999999,
+      "max_ms": 677.08,
+      "total_ms": 689.142417
+    },
+    "repair_history_tests": {
+      "count": 5,
+      "median_ms": 3.021708,
+      "p95_ms": 3.141925,
+      "max_ms": 3.16475,
+      "total_ms": 15.247166
+    }
+  },
+  "trajectory_json_read_separate": {
+    "count": 360,
+    "median_ms": 0.3294165,
+    "p95_ms": 1.329858,
+    "max_ms": 16.729458,
+    "total_ms": 200.991249
+  },
+  "recorded_nscc_generator_and_reflector_wall_latency": {
+    "count": 971,
+    "median_ms": 4287.9,
+    "p95_ms": 15511.45,
+    "max_ms": 29594.899999999998,
+    "total_ms": 5792120.8
+  },
+  "original_files_unchanged": true,
+  "all_probabilities_reproduced": true,
+  "limitations": [
+    "Warm-process, warm-filesystem local CPU measurements. Library imports/process startup are excluded.",
+    "Per-decision preparation includes current candidate file read/hash and recomputing features from cached prefix codes. Reading trajectory JSON is measured separately; live harness need not read it.",
+    "Both arms measured on the same feature preparation. Each per-arm total counts preparation once, not the two models together.",
+    "Recorded NSCC generation/reflection latency comes from another machine and historical runs; comparison is context, not a controlled speedup experiment.",
+    "No GPU-time, energy, queue, verifier-time or economic cost claim. No token-to-time conversion.",
+    "Thresholds, predictor parameters, labels and histories unchanged."
+  ]
+}

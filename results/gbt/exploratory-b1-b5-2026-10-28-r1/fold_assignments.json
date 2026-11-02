@@ -1,0 +1,1978 @@
+[
+  {
+    "scope": "all_decisions",
+    "held_out_group": "core_usb_host",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "usbh_crc16"
+    ],
+    "train_labels": {
+      "1": 36,
+      "0": 285
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "cvw",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "cvw_clmul",
+      "cvw_comparator16"
+    ],
+    "train_labels": {
+      "1": 43,
+      "0": 247
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "family:gisselquist",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "caliptra_axi_addr",
+      "zipcpu_iscachable"
+    ],
+    "train_labels": {
+      "1": 39,
+      "0": 285
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "family:jamieiles",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "j80_scancode_translator"
+    ],
+    "train_labels": {
+      "1": 42,
+      "0": 285
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "family:jotego",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm"
+    ],
+    "train_labels": {
+      "1": 42,
+      "0": 190
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "family:or_encoder_overlap",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "hazard3_onehot_encode",
+      "nyuzi_reciprocal_rom"
+    ],
+    "train_labels": {
+      "1": 35,
+      "0": 285
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "family:pulp-platform",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "cv32_ff_one",
+      "pulp_divsqrt_iteration"
+    ],
+    "train_labels": {
+      "1": 34,
+      "0": 285
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "openc906",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4"
+    ],
+    "train_labels": {
+      "1": 43,
+      "0": 209
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "opentitan",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22"
+    ],
+    "train_labels": {
+      "1": 38,
+      "0": 247
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "present_encryptor",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "present_sbox"
+    ],
+    "train_labels": {
+      "1": 41,
+      "0": 285
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "secworks",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "secworks_sha256_k"
+    ],
+    "train_labels": {
+      "1": 42,
+      "0": 285
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "serv",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "serv_rf_if"
+    ],
+    "train_labels": {
+      "1": 43,
+      "0": 266
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "verilog-axis",
+    "train_tasks": [
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "axis_priority_encoder"
+    ],
+    "train_labels": {
+      "1": 38,
+      "0": 285
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "verilog_fixed_point_math_library",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "oc13_qadd"
+    ],
+    "train_labels": {
+      "1": 43,
+      "0": 266
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "core_usb_host",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_pm",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "pulp_divsqrt_iteration",
+      "serv_rf_if",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "usbh_crc16"
+    ],
+    "train_labels": {
+      "1": 19,
+      "0": 123
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "cvw",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "hazard3_onehot_encode",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_pm",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "pulp_divsqrt_iteration",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "cvw_clmul",
+      "cvw_comparator16"
+    ],
+    "train_labels": {
+      "1": 21,
+      "0": 112
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "family:gisselquist",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_pm",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "pulp_divsqrt_iteration",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "caliptra_axi_addr",
+      "zipcpu_iscachable"
+    ],
+    "train_labels": {
+      "1": 17,
+      "0": 123
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "family:jotego",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "pulp_divsqrt_iteration",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_pm"
+    ],
+    "train_labels": {
+      "1": 21,
+      "0": 91
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "family:or_encoder_overlap",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_pm",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "pulp_divsqrt_iteration",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "hazard3_onehot_encode"
+    ],
+    "train_labels": {
+      "1": 17,
+      "0": 123
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "family:pulp-platform",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_pm",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "cv32_ff_one",
+      "pulp_divsqrt_iteration"
+    ],
+    "train_labels": {
+      "1": 16,
+      "0": 123
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "openc906",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_pm",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "pulp_divsqrt_iteration",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4"
+    ],
+    "train_labels": {
+      "1": 21,
+      "0": 86
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "opentitan",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_pm",
+      "oc13_qadd",
+      "pulp_divsqrt_iteration",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22"
+    ],
+    "train_labels": {
+      "1": 19,
+      "0": 99
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "serv",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_pm",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "pulp_divsqrt_iteration",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "serv_rf_if"
+    ],
+    "train_labels": {
+      "1": 21,
+      "0": 118
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "verilog-axis",
+    "train_tasks": [
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_pm",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "pulp_divsqrt_iteration",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "axis_priority_encoder"
+    ],
+    "train_labels": {
+      "1": 17,
+      "0": 123
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "verilog_fixed_point_math_library",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_pm",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "pulp_divsqrt_iteration",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "oc13_qadd"
+    ],
+    "train_labels": {
+      "1": 21,
+      "0": 109
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "core_usb_host",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "usbh_crc16"
+    ],
+    "train_labels": {
+      "1": 36,
+      "0": 266
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "cvw",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "cvw_clmul",
+      "cvw_comparator16"
+    ],
+    "train_labels": {
+      "1": 43,
+      "0": 228
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "family:gisselquist",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "caliptra_axi_addr",
+      "zipcpu_iscachable"
+    ],
+    "train_labels": {
+      "1": 39,
+      "0": 266
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "family:jamieiles",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "j80_scancode_translator"
+    ],
+    "train_labels": {
+      "1": 42,
+      "0": 266
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "family:jotego",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "nyuzi_reciprocal_rom",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm"
+    ],
+    "train_labels": {
+      "1": 42,
+      "0": 171
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "family:or_encoder_overlap",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "hazard3_onehot_encode",
+      "nyuzi_reciprocal_rom"
+    ],
+    "train_labels": {
+      "1": 35,
+      "0": 266
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "family:pulp-platform",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "cv32_ff_one",
+      "pulp_divsqrt_iteration"
+    ],
+    "train_labels": {
+      "1": 34,
+      "0": 266
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "openc906",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4"
+    ],
+    "train_labels": {
+      "1": 43,
+      "0": 190
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "opentitan",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22"
+    ],
+    "train_labels": {
+      "1": 38,
+      "0": 228
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "present_encryptor",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "present_sbox"
+    ],
+    "train_labels": {
+      "1": 41,
+      "0": 266
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "secworks",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "secworks_sha256_k"
+    ],
+    "train_labels": {
+      "1": 42,
+      "0": 266
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "serv",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "serv_rf_if"
+    ],
+    "train_labels": {
+      "1": 43,
+      "0": 247
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "verilog-axis",
+    "train_tasks": [
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "hazard3_onehot_encode",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "axis_priority_encoder"
+    ],
+    "train_labels": {
+      "1": 38,
+      "0": 266
+    }
+  },
+  {
+    "scope": "without_near_duplicate",
+    "held_out_group": "core_usb_host",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "usbh_crc16"
+    ],
+    "train_labels": {
+      "1": 30,
+      "0": 285
+    }
+  },
+  {
+    "scope": "without_near_duplicate",
+    "held_out_group": "cvw",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "cvw_clmul",
+      "cvw_comparator16"
+    ],
+    "train_labels": {
+      "1": 37,
+      "0": 247
+    }
+  },
+  {
+    "scope": "without_near_duplicate",
+    "held_out_group": "family:gisselquist",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "caliptra_axi_addr",
+      "zipcpu_iscachable"
+    ],
+    "train_labels": {
+      "1": 33,
+      "0": 285
+    }
+  },
+  {
+    "scope": "without_near_duplicate",
+    "held_out_group": "family:jamieiles",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "j80_scancode_translator"
+    ],
+    "train_labels": {
+      "1": 36,
+      "0": 285
+    }
+  },
+  {
+    "scope": "without_near_duplicate",
+    "held_out_group": "family:jotego",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "j80_scancode_translator",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm"
+    ],
+    "train_labels": {
+      "1": 36,
+      "0": 190
+    }
+  },
+  {
+    "scope": "without_near_duplicate",
+    "held_out_group": "family:or_encoder_overlap",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "nyuzi_reciprocal_rom"
+    ],
+    "train_labels": {
+      "1": 35,
+      "0": 285
+    }
+  },
+  {
+    "scope": "without_near_duplicate",
+    "held_out_group": "family:pulp-platform",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "cv32_ff_one",
+      "pulp_divsqrt_iteration"
+    ],
+    "train_labels": {
+      "1": 28,
+      "0": 285
+    }
+  },
+  {
+    "scope": "without_near_duplicate",
+    "held_out_group": "openc906",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4"
+    ],
+    "train_labels": {
+      "1": 37,
+      "0": 209
+    }
+  },
+  {
+    "scope": "without_near_duplicate",
+    "held_out_group": "opentitan",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22"
+    ],
+    "train_labels": {
+      "1": 32,
+      "0": 247
+    }
+  },
+  {
+    "scope": "without_near_duplicate",
+    "held_out_group": "present_encryptor",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "present_sbox"
+    ],
+    "train_labels": {
+      "1": 35,
+      "0": 285
+    }
+  },
+  {
+    "scope": "without_near_duplicate",
+    "held_out_group": "secworks",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "secworks_sha256_k"
+    ],
+    "train_labels": {
+      "1": 36,
+      "0": 285
+    }
+  },
+  {
+    "scope": "without_near_duplicate",
+    "held_out_group": "serv",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "serv_rf_if"
+    ],
+    "train_labels": {
+      "1": 37,
+      "0": 266
+    }
+  },
+  {
+    "scope": "without_near_duplicate",
+    "held_out_group": "verilog-axis",
+    "train_tasks": [
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "axis_priority_encoder"
+    ],
+    "train_labels": {
+      "1": 32,
+      "0": 285
+    }
+  },
+  {
+    "scope": "without_near_duplicate",
+    "held_out_group": "verilog_fixed_point_math_library",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_fcnvt_xtoh_sh",
+      "c906_ifu_pre_decd",
+      "c906_plic_arb4",
+      "caliptra_axi_addr",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "j80_scancode_translator",
+      "jt12_eg_final",
+      "jt12_eg_step",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "jt51_pm",
+      "nyuzi_reciprocal_rom",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "pulp_divsqrt_iteration",
+      "secworks_sha256_k",
+      "serv_rf_if",
+      "usbh_crc16",
+      "zipcpu_iscachable"
+    ],
+    "test_tasks": [
+      "oc13_qadd"
+    ],
+    "train_labels": {
+      "1": 37,
+      "0": 266
+    }
+  }
+]

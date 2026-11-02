@@ -1,0 +1,89 @@
+{
+  "termination": {
+    "policy": "fixed",
+    "n": 20
+  },
+  "action_policy": {
+    "policy": "ladder",
+    "monotonic": true,
+    "max_rung": 2,
+    "reset_after_no_improvement": 2,
+    "allow_reason_rung": true,
+    "escalate_on_repeat": true
+  },
+  "hard_cap": 20,
+  "schema_version": 1,
+  "registered_actions": [
+    "initial_generation",
+    "reason_then_generate",
+    "repair_in_place",
+    "reset_resample",
+    "waveform_window"
+  ],
+  "implemented_actions": [
+    "initial_generation",
+    "repair_in_place",
+    "reset_resample",
+    "reason_then_generate"
+  ],
+  "run_id": "seed_0",
+  "seed": 0,
+  "temperature": 0.0,
+  "model": "qwen2.5-coder:7b",
+  "problems": [
+    "j80_scancode_translator",
+    "hazard3_onehot_encode",
+    "pulp_divsqrt_iteration",
+    "c906_ifu_pre_decd",
+    "c906_fcnvt_xtoh_sh",
+    "jt51_pm",
+    "jt12_eg_step"
+  ],
+  "seed_scheme_version": 2,
+  "trajectory_schema_version": 3,
+  "problems_dir": "/home/users/ntu/dave0015/verifiable-stopping-b5-r2/external_sources/task_packages/v5_collection_b5_r1",
+  "success_gate": {
+    "contract": "formal_gate/v4",
+    "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
+    "formal_runs_on": "every compiled candidate",
+    "notice_policy": "formal-reject-notice/v1",
+    "notice_text": "FORMAL CHECK: FAILED. The simulation output above reports 0 mismatches on the sampled test vectors, but a formal equivalence check proved that your design's outputs differ from the required behaviour for at least one input that those sampled vectors did not include. The design is not correct yet.",
+    "notice_sha256": "53eaa553e3132869d1add81bc622966ca736196761fb8779fafd9ddbf5d55303",
+    "per_task_settings": "<problem>/gate_config.json",
+    "language_contract": {
+      "contract": "rtl_language/v1",
+      "frontend_unsupported": [
+        "break",
+        "continue",
+        "return",
+        "while"
+      ],
+      "pilot_policy": [
+        "initial",
+        "fork",
+        "join",
+        "join_any",
+        "join_none",
+        "wait",
+        "force",
+        "release",
+        "# (delay)",
+        "## (cycle delay)"
+      ],
+      "system_names": "any $name",
+      "notice_policy": "language-contract-notice/v1",
+      "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+      "probe_reports": {
+        "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+        "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+      },
+      "permitted": "not prohibited by this contract; no guarantee of tool support"
+    },
+    "language_notice_template": "LANGUAGE CHECK (pilot restriction): this candidate was not simulated or formally checked, because it uses construct(s) that this pilot's checking setup does not accept:\n{items}\nThis is a restriction of this pilot, not a finding that the Verilog is invalid or that the design's behaviour is wrong. The candidate counts as one attempt.",
+    "checker": "formal_equivalence/v3",
+    "replay_timeout_s": 10.0,
+    "structural_check": "Yosys `check` after proc and after flatten; multiple/conflicting drivers or a logic loop -> UNKNOWN unsupported_structure (not a proven functional error); Icarus feedback to the agent unchanged",
+    "structural_notice": null,
+    "proc": "proc -norom"
+  }
+}

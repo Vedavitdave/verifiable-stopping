@@ -1,0 +1,182 @@
+{
+ "schema": "hand_reads/v1",
+ "audit_id": "r9",
+ "author": "Claude (AI), 2026-11-02; not human-reviewed",
+ "yield": 0,
+ "rows": [
+  {
+   "repository": "CEJMU_tt08_cejmu@b102bf09ff95",
+   "files": "src/cla/*, src/rca/* (auto_excluded 4, excluded_licence 4, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "A5 no per-file licence; H1 plain adders"
+  },
+  {
+   "repository": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+   "files": "src/sobel_core.v and sv/* (auto_excluded 17, excluded_licence 4, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "A5; A4 72 inputs; wrapper sequential (same author as r8's rejected tt06 sobel)"
+  },
+  {
+   "repository": "MichaelMcCulloch1_tt09-verilog-Michael-ALU@0648e618dedc",
+   "files": "src/alu.v (excluded_licence 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "A5; duplicate ALU class"
+  },
+  {
+   "repository": "OnSachinSharma_tt10-verilog-MAC_Accelerator@634485fc8780",
+   "files": "src/project.v (shape_eligible 1)",
+   "disposition": "rejected",
+   "reason": "template example (ui_in + uio_in), not the author's design; design files sequential"
+  },
+  {
+   "repository": "RajuMachupalli_ttihp-iterative-MAC-unit@23c286cb0d2d",
+   "files": "all files (auto_excluded 3)",
+   "disposition": "rejected",
+   "reason": "no file passed A1-A3 (sequential, multi-module, size) or later rules"
+  },
+  {
+   "repository": "RebeccaRGB_intercal-alu@10f62d254ff4",
+   "files": "src/intercal-alu.v (excluded_licence 1, auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "A5 no per-file licence; A4 68 inputs"
+  },
+  {
+   "repository": "RebeccaRGB_ttihp-intercal-alu@d19afcd730b2",
+   "files": "src/intercal-alu.v (excluded_licence 1, auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "A5 no per-file licence; A4 68 inputs (copy of the tt09 repository)"
+  },
+  {
+   "repository": "RebeccaRGB_ttihp-ubcd@84f77f23d933",
+   "files": "same files (excluded_licence 4, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "A5; H6; copy of RebeccaRGB/ubcd"
+  },
+  {
+   "repository": "RebeccaRGB_ubcd@7bad7dc31494",
+   "files": "src/ascii.v, cistercian.v, kaktovik.v, ubcd.v (excluded_licence 4, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "A5 no per-file licence; H6 segment-decoding tables"
+  },
+  {
+   "repository": "ToyMath_AtomNPU-tt10@a2be5dcfa192",
+   "files": "src/project.v, tt_um_atomNPU.v (auto_excluded 1, shape_eligible 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "template example; NPU core sequential"
+  },
+  {
+   "repository": "alf19185_TT09-ALU@122513d6fdaa",
+   "files": "src/project_ALU.v (shape_eligible 1)",
+   "disposition": "rejected",
+   "reason": "duplicate class: 4-bit ALU with flags (jku_alu16_flags collected in B7); wrapper truncates results"
+  },
+  {
+   "repository": "bleeptrack_tt-prism@9463640a1c05",
+   "files": "all files (auto_excluded 2)",
+   "disposition": "rejected",
+   "reason": "no file passed A1-A3 (sequential, multi-module, size) or later rules"
+  },
+  {
+   "repository": "devesh-b_tt09-deveshb-8-bitMAC@b92c0054ea6c",
+   "files": "all files (auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "no file passed A1-A3 (sequential, multi-module, size) or later rules"
+  },
+  {
+   "repository": "fromafl_TT10_Verilog@51c8eef60a2a",
+   "files": "all files (auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "no file passed A1-A3 (sequential, multi-module, size) or later rules"
+  },
+  {
+   "repository": "goatgate_tt09-teeny-tiny-aes-template@eff95af44fb9",
+   "files": "src/project.v (auto_excluded 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "submodule ccu sequential cipher core"
+  },
+  {
+   "repository": "htfab_ttihp0p2-rotfpga-ff@79a800e1329a",
+   "files": "src/grid.v (excluded_licence 2, auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "A5; reconfigurable grid with configuration latches (state)"
+  },
+  {
+   "repository": "htfab_ttihp0p2-rotfpga@a741d3918807",
+   "files": "src/grid.v (excluded_licence 2, auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "A5; reconfigurable grid with configuration latches (state)"
+  },
+  {
+   "repository": "mroblesh1_tt09-ece-110@38103c87ac3e",
+   "files": "src/tt_um_mroblesh.v (auto_excluded 3, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "submodules sequential (frequency encoder/decoder)"
+  },
+  {
+   "repository": "ole-moller_Priority_encoder@ec678a1caed6",
+   "files": "src/top.v (auto_excluded 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "H6/H2: priority encoder to 7-segment (priority-encoder class collected + segment table)"
+  },
+  {
+   "repository": "rejunity_tt09-ternary-septenary-decoders@16f708da0124",
+   "files": "src/* (auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "sequential / multi-module"
+  },
+  {
+   "repository": "rejunity_tt10-ternary-dot-product@de8a79763d55",
+   "files": "src/* (auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "sequential / multi-module"
+  },
+  {
+   "repository": "save-buffer_tt10-hash-table@57780af6c8d3",
+   "files": "src/hash_table.v (dependency_blocked 1, auto_excluded 1)",
+   "disposition": "rejected",
+   "reason": "submodule probing_mem sequential"
+  },
+  {
+   "repository": "sebastienparadis_tt09-hamming-code-7-4@8e5bf7f93db4",
+   "files": "src/hamming_encoder.v, hamming_decoder.v (auto_excluded 1, shape_eligible 2)",
+   "disposition": "rejected",
+   "reason": "duplicate class: Hamming encode/decode (ot_hamming_*)"
+  },
+  {
+   "repository": "sifferman_tt09-subtractor@eff82c84a29d",
+   "files": "src/tt_um_shifter.v (shape_eligible 1)",
+   "disposition": "rejected",
+   "reason": "H1: a single variable shift in the template wrapper"
+  },
+  {
+   "repository": "stevej_tt09-lfsr-stevej@8cd502c8b731",
+   "files": "src/project.v (auto_excluded 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "LFSR (sequential; LFSR step rejected before)"
+  },
+  {
+   "repository": "stevej_ttihp0p3-lfsr-stevej@be2ea9822fcc",
+   "files": "src/project.v (auto_excluded 1, dependency_blocked 1)",
+   "disposition": "rejected",
+   "reason": "LFSR (sequential; LFSR step rejected before)"
+  },
+  {
+   "repository": "tt_um_fountaincoder_top_V2",
+   "files": "-",
+   "disposition": "rejected",
+   "reason": "clone failed: fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+  },
+  {
+   "repository": "tt_um_rebeccargb_hardware_utf8",
+   "files": "-",
+   "disposition": "rejected",
+   "reason": "clone failed: fatal: remote error: upload-pack: not our ref 50ac867c4024c375f1eb2a7632175463643b175c"
+  },
+  {
+   "repository": "58 projects (metadata)",
+   "files": "-",
+   "disposition": "pre-excluded (A1)",
+   "reason": "H1 plain adders/multipliers by metadata, dominated by one NYU ECE2204 4x4 array-multiplier lab; not cloned"
+  }
+ ]
+}

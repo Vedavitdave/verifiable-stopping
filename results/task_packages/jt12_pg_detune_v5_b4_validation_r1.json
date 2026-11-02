@@ -1,0 +1,242 @@
+{
+  "checks": {
+    "candidates": [
+      {
+        "exhaustive_distinguishing_share": 0.0,
+        "exhaustive_seconds": 0.543,
+        "expect": "correct",
+        "formal": "EQUIVALENT",
+        "formal_class": "equivalent",
+        "formal_reason": null,
+        "formal_seconds": 0.058,
+        "id": "P1",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "semantic_rewrite",
+        "language_violations": [],
+        "ok": true,
+        "sampled_icarus_passed": true,
+        "sampled_mismatches": 0,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 598,
+        "sampled_seconds": 0.022
+      },
+      {
+        "exhaustive_distinguishing_share": 0.21875,
+        "exhaustive_seconds": 0.531,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.082,
+        "id": "W1",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "offset_sign",
+        "language_violations": [],
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 96,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 598,
+        "sampled_seconds": 0.022
+      },
+      {
+        "exhaustive_distinguishing_share": 0.017578125,
+        "exhaustive_seconds": 0.551,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.081,
+        "id": "W2",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "limit_value",
+        "language_violations": [],
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 19,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 598,
+        "sampled_seconds": 0.021
+      },
+      {
+        "exhaustive_distinguishing_share": 0.375,
+        "exhaustive_seconds": 0.569,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.082,
+        "id": "W3",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "keycode_rule",
+        "language_violations": [],
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 209,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 598,
+        "sampled_seconds": 0.021
+      }
+    ],
+    "gate_preflight": {
+      "class": "equivalent",
+      "ok": true,
+      "reason": null,
+      "result": "EQUIVALENT"
+    },
+    "integrity": {
+      "hashes_match": true,
+      "rebuild_identical": true
+    },
+    "reference_self": {
+      "compile_ok": true,
+      "compile_output": null,
+      "icarus_passed": true,
+      "mismatches": 0,
+      "ok": true,
+      "samples": 598,
+      "x_ref_samples": 0
+    },
+    "scripted_gated_run": {
+      "decisions": [
+        "continue_fail",
+        "formal_reject",
+        "accept"
+      ],
+      "expectations": {
+        "decisions": true,
+        "diagnostic": true,
+        "disagreement_reported": true,
+        "features_state1": true,
+        "features_state2": true,
+        "gate_contract_v2": true,
+        "labels": true,
+        "language_features": true,
+        "language_label_from_later_success": true,
+        "language_not_progress": true,
+        "language_not_simulated": true,
+        "language_notice_shown": true,
+        "language_reject_first": true,
+        "language_violation_recorded": true,
+        "notice_on_reject_only": true,
+        "reject_not_progress": true,
+        "sim_pass_per_candidate": true,
+        "terminal": true
+      },
+      "features": [
+        {
+          "best_mismatch_fraction_so_far": 0.1605351170568562,
+          "candidate_index": 2,
+          "candidate_lines": 21,
+          "compile_failures_so_far": 0,
+          "cumulative_tokens": 600,
+          "current_rung": 0,
+          "distinct_actions_so_far": 2,
+          "duplicate_generations_so_far": 0,
+          "formal_cex_output_bit_fraction": 0.5454545454545454,
+          "formal_reject_last": 0,
+          "formal_rejects_so_far": 0,
+          "formal_unknown_last": 0,
+          "highest_rung_so_far": 0,
+          "language_reject_last": 0,
+          "language_rejects_so_far": 1,
+          "last_compiled": 1,
+          "last_edit_fraction": 0.021010789324247603,
+          "last_step_tokens": 300,
+          "min_novelty": 0.021010789324247603,
+          "mismatch_fraction_change": null,
+          "no_improvement_streak": 0,
+          "remaining_budget": 18,
+          "sim_first_mismatch_index": 75,
+          "sim_mismatch_fraction": 0.1605351170568562,
+          "sim_outputs_mismatching_fraction": 0.5,
+          "sim_pass_last": 0,
+          "sim_unknown": 0,
+          "truncated_generations_so_far": 0
+        },
+        {
+          "best_mismatch_fraction_so_far": 0.1605351170568562,
+          "candidate_index": 3,
+          "candidate_lines": 29,
+          "compile_failures_so_far": 0,
+          "cumulative_tokens": 900,
+          "current_rung": 0,
+          "distinct_actions_so_far": 2,
+          "duplicate_generations_so_far": 0,
+          "formal_cex_output_bit_fraction": 0.09090909090909091,
+          "formal_reject_last": 1,
+          "formal_rejects_so_far": 1,
+          "formal_unknown_last": 0,
+          "highest_rung_so_far": 0,
+          "language_reject_last": 0,
+          "language_rejects_so_far": 1,
+          "last_compiled": 1,
+          "last_edit_fraction": 0.20611394163964802,
+          "last_step_tokens": 300,
+          "min_novelty": 0.20611394163964802,
+          "mismatch_fraction_change": null,
+          "no_improvement_streak": 1,
+          "remaining_budget": 17,
+          "sim_first_mismatch_index": null,
+          "sim_mismatch_fraction": null,
+          "sim_outputs_mismatching_fraction": 0.0,
+          "sim_pass_last": 1,
+          "sim_unknown": 0,
+          "truncated_generations_so_far": 0
+        }
+      ],
+      "formal_reject_step": "exercised",
+      "formal_seconds": [
+        0.082,
+        0.087,
+        0.056
+      ],
+      "icarus_seconds": [
+        0.0206,
+        0.0196,
+        0.0201
+      ],
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "language_reject_step": "exercised",
+      "ok": true,
+      "rare_input": "00000000000000101",
+      "run_dir": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/task_validation/jt12_pg_detune_20261023T145804/scripted/run"
+    }
+  },
+  "package": {
+    "files": {
+      "jt12_pg_detune_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+      "jt12_pg_detune_prompt.txt": "ebec0c2c5c8453d22b2d3576eb1b9fba21ca9eb466b173105fd48663356d98bd",
+      "jt12_pg_detune_ref.sv": "06f0fbacd1d30e8bdd154bc9b980327643c0a69c694f36426c017aad83024a89",
+      "jt12_pg_detune_test.sv": "999fd8c0b954a406adac4e02fcb4ef50bd0fceb5398408ae2dce5d2cf9b8c3bf"
+    },
+    "test": {
+      "directed_vectors": 86,
+      "input_bits": 17,
+      "mode": "directed+uniform_random",
+      "random_vectors": 512,
+      "seed": 3226292308,
+      "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+      "share_of_input_space": 0.00455474853515625,
+      "vector_rule": "vector_rule/v1",
+      "vectors": 598,
+      "vectors_sha256": "818ba299c36eef8020bf8877cdc9d2409ccf4d08cb74fbc6ad49dd0e56c0c815"
+    }
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "candidates_ok": "4/4",
+    "gate_preflight": true,
+    "integrity": true,
+    "reference_self": true,
+    "sampled_test_missed": [],
+    "scripted_gated_run": true,
+    "stage_errors": []
+  },
+  "task_id": "jt12_pg_detune",
+  "work_dir": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/task_validation/jt12_pg_detune_20261023T145804"
+}

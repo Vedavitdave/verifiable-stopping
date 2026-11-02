@@ -1,0 +1,131 @@
+WARNING: The directory '/Users/vedavitdaveicloud.com/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+{
+  "output": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/gbt/checker-information-b1-b7-2026-11-02-r2",
+  "rows": 434,
+  "scopes": {
+    "all_decisions": {
+      "rows": 434,
+      "tasks": 35,
+      "groups": 16,
+      "labels": {
+        "1": 54,
+        "0": 380
+      },
+      "scores": {
+        "repair_history": {
+          "brier": 0.16071036275809145,
+          "constant_brier": 0.287826355225477
+        },
+        "repair_history_tests": {
+          "brier": 0.16278391566704545,
+          "constant_brier": 0.287826355225477
+        },
+        "repair_history_tests_formal": {
+          "brier": 0.17128546535302025,
+          "constant_brier": 0.287826355225477
+        }
+      }
+    },
+    "checked_only": {
+      "rows": 176,
+      "tasks": 28,
+      "groups": 13,
+      "labels": {
+        "1": 26,
+        "0": 150
+      },
+      "scores": {
+        "repair_history": {
+          "brier": 0.209951585722479,
+          "constant_brier": 0.2789728201583309
+        },
+        "repair_history_tests": {
+          "brier": 0.24029149273526493,
+          "constant_brier": 0.2789728201583309
+        },
+        "repair_history_tests_formal": {
+          "brier": 0.2651428984739027,
+          "constant_brier": 0.2789728201583309
+        }
+      }
+    },
+    "without_qadd": {
+      "rows": 415,
+      "tasks": 34,
+      "groups": 15,
+      "labels": {
+        "1": 54,
+        "0": 361
+      },
+      "scores": {
+        "repair_history": {
+          "brier": 0.1586651051921557,
+          "constant_brier": 0.29355107479124254
+        },
+        "repair_history_tests": {
+          "brier": 0.16673182121447425,
+          "constant_brier": 0.29355107479124254
+        },
+        "repair_history_tests_formal": {
+          "brier": 0.16944058216370628,
+          "constant_brier": 0.29355107479124254
+        }
+      }
+    },
+    "without_near_duplicate": {
+      "rows": 428,
+      "tasks": 34,
+      "groups": 16,
+      "labels": {
+        "1": 48,
+        "0": 380
+      },
+      "scores": {
+        "repair_history": {
+          "brier": 0.15846363373914296,
+          "constant_brier": 0.28261431999669406
+        },
+        "repair_history_tests": {
+          "brier": 0.17292186242363033,
+          "constant_brier": 0.28261431999669406
+        },
+        "repair_history_tests_formal": {
+          "brier": 0.17888958179592435,
+          "constant_brier": 0.28261431999669406
+        }
+      }
+    }
+  },
+  "final_fit_costs": [
+    {
+      "kind": "final_full_data_fit",
+      "scope": "all_decisions",
+      "arm": "repair_history",
+      "held_out_group": null,
+      "rows": 434,
+      "features": 15,
+      "wall_s": 0.039533875000017815,
+      "cpu_s": 0.039509999999999934
+    },
+    {
+      "kind": "final_full_data_fit",
+      "scope": "all_decisions",
+      "arm": "repair_history_tests",
+      "held_out_group": null,
+      "rows": 434,
+      "features": 18,
+      "wall_s": 0.04456320799999958,
+      "cpu_s": 0.04455899999999957
+    },
+    {
+      "kind": "final_full_data_fit",
+      "scope": "all_decisions",
+      "arm": "repair_history_tests_formal",
+      "held_out_group": null,
+      "rows": 434,
+      "features": 22,
+      "wall_s": 0.04593633299998601,
+      "cpu_s": 0.04593199999999875
+    }
+  ]
+}

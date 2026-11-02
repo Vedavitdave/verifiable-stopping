@@ -1,0 +1,136 @@
+{
+  "schema": "fit_readiness/v1",
+  "scopes": {
+    "all_states": {
+      "scope": "all_states",
+      "ready": false,
+      "checks": {
+        "R1_one_contract": true,
+        "R2_projects_sources": true,
+        "R3_both_outcomes": false,
+        "R4_project_separated": false,
+        "R5_repeats_handled": true,
+        "R6_no_dominant_project": true,
+        "R7_censoring_reported": true
+      },
+      "counts": {
+        "labelled_states": 112,
+        "positive": 17,
+        "negative": 95,
+        "projects": [
+          "cv32e40p",
+          "cvw",
+          "opentitan",
+          "present_encryptor",
+          "verilog-axis",
+          "verilog_fixed_point_math_library"
+        ],
+        "sources": [
+          "GitHub",
+          "OpenCores",
+          "OpenCores (freecores GitHub mirror)"
+        ],
+        "projects_with_positive": [
+          "cv32e40p",
+          "opentitan",
+          "present_encryptor",
+          "verilog-axis"
+        ],
+        "projects_with_negative": [
+          "cvw",
+          "opentitan",
+          "verilog_fixed_point_math_library"
+        ],
+        "runs_with_positive": 4,
+        "runs_with_negative": 5,
+        "held_out_projects_with_both_labels": [
+          "opentitan"
+        ],
+        "folds_with_both_labels_in_training": "6/6",
+        "rows_in_duplicate_groups": 0,
+        "effective_states_after_dedupe": 112,
+        "weight_share_by_project": {
+          "cv32e40p": 0.111,
+          "cvw": 0.222,
+          "opentitan": 0.333,
+          "present_encryptor": 0.111,
+          "verilog-axis": 0.111,
+          "verilog_fixed_point_math_library": 0.111
+        },
+        "censored_states": 15
+      },
+      "thresholds": {
+        "projects": 6,
+        "sources": 2,
+        "projects_per_label": 4,
+        "runs_per_label": 10,
+        "held_out_projects_with_both": 3,
+        "max_project_weight_share": 0.34
+      }
+    },
+    "after_evaluated": {
+      "scope": "after_evaluated",
+      "ready": false,
+      "checks": {
+        "R1_one_contract": true,
+        "R2_projects_sources": false,
+        "R3_both_outcomes": false,
+        "R4_project_separated": false,
+        "R5_repeats_handled": true,
+        "R6_no_dominant_project": false,
+        "R7_censoring_reported": true
+      },
+      "counts": {
+        "labelled_states": 56,
+        "positive": 7,
+        "negative": 49,
+        "projects": [
+          "cv32e40p",
+          "cvw",
+          "opentitan",
+          "verilog-axis",
+          "verilog_fixed_point_math_library"
+        ],
+        "sources": [
+          "GitHub",
+          "OpenCores"
+        ],
+        "projects_with_positive": [
+          "cv32e40p",
+          "opentitan",
+          "verilog-axis"
+        ],
+        "projects_with_negative": [
+          "cvw",
+          "opentitan",
+          "verilog_fixed_point_math_library"
+        ],
+        "runs_with_positive": 3,
+        "runs_with_negative": 5,
+        "held_out_projects_with_both_labels": [
+          "opentitan"
+        ],
+        "folds_with_both_labels_in_training": "5/5",
+        "rows_in_duplicate_groups": 0,
+        "effective_states_after_dedupe": 56,
+        "weight_share_by_project": {
+          "cv32e40p": 0.05,
+          "cvw": 0.146,
+          "opentitan": 0.418,
+          "verilog-axis": 0.201,
+          "verilog_fixed_point_math_library": 0.185
+        },
+        "censored_states": 15
+      },
+      "thresholds": {
+        "projects": 6,
+        "sources": 2,
+        "projects_per_label": 4,
+        "runs_per_label": 10,
+        "held_out_projects_with_both": 3,
+        "max_project_weight_share": 0.34
+      }
+    }
+  },
+  "note": "all_states covers every decision the loop faces; after_evaluated covers functional-repair continuations only. Whole-loop evaluation keeps every state type."
+}

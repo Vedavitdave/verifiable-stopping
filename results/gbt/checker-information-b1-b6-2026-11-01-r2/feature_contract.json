@@ -1,0 +1,79 @@
+{
+  "schema": "checker_information_comparison/v1",
+  "arms": {
+    "repair_history": [
+      "candidate_index",
+      "remaining_budget",
+      "current_rung",
+      "highest_rung_so_far",
+      "distinct_actions_so_far",
+      "no_improvement_streak",
+      "compile_failures_so_far",
+      "last_compiled",
+      "duplicate_generations_so_far",
+      "truncated_generations_so_far",
+      "cumulative_tokens",
+      "last_step_tokens",
+      "last_edit_fraction",
+      "min_novelty",
+      "candidate_lines"
+    ],
+    "repair_history_tests": [
+      "candidate_index",
+      "remaining_budget",
+      "current_rung",
+      "highest_rung_so_far",
+      "distinct_actions_so_far",
+      "no_improvement_streak",
+      "compile_failures_so_far",
+      "last_compiled",
+      "duplicate_generations_so_far",
+      "truncated_generations_so_far",
+      "cumulative_tokens",
+      "last_step_tokens",
+      "last_edit_fraction",
+      "min_novelty",
+      "candidate_lines",
+      "sim_mismatch_fraction",
+      "best_mismatch_fraction_so_far",
+      "mismatch_fraction_change"
+    ],
+    "repair_history_tests_formal": [
+      "candidate_index",
+      "remaining_budget",
+      "current_rung",
+      "highest_rung_so_far",
+      "distinct_actions_so_far",
+      "no_improvement_streak",
+      "compile_failures_so_far",
+      "last_compiled",
+      "duplicate_generations_so_far",
+      "truncated_generations_so_far",
+      "cumulative_tokens",
+      "last_step_tokens",
+      "last_edit_fraction",
+      "min_novelty",
+      "candidate_lines",
+      "sim_mismatch_fraction",
+      "best_mismatch_fraction_so_far",
+      "mismatch_fraction_change",
+      "formal_reject_last",
+      "formal_rejects_so_far",
+      "formal_unknown_last",
+      "formal_cex_output_bit_fraction"
+    ]
+  },
+  "parameters": {
+    "n_estimators": 100,
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "min_samples_leaf": 10,
+    "random_state": 0
+  },
+  "training_target": "Icarus AND formal success later under the recorded repair policy and budget",
+  "limitations": [
+    "Formal inputs unavailable by default on VerilogEval.",
+    "Language checks and output cap affect trajectories even if corresponding inputs are omitted.",
+    "No new threshold, tuning, benchmark replay or deployed controller."
+  ]
+}

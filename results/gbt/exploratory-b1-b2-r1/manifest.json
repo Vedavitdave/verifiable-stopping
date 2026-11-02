@@ -1,0 +1,100 @@
+{
+  "contract": {
+    "policy_id": "baseline-v1-ladder/give-up-off/formal-gate-v4+rtl_language-v1",
+    "checker_contract_id": "task_packager/v5+formal_gate/v4",
+    "cap": 20,
+    "success_definition": "icarus_and_formal"
+  },
+  "tasks": {
+    "axis_priority_encoder": {
+      "task_id": "axis_priority_encoder",
+      "project_id": "verilog-axis",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "cv32_ff_one": {
+      "task_id": "cv32_ff_one",
+      "project_id": "cv32e40p",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "cv32_popcnt": {
+      "task_id": "cv32_popcnt",
+      "project_id": "cv32e40p",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "cvw_aplusbeq0": {
+      "task_id": "cvw_aplusbeq0",
+      "project_id": "cvw",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "cvw_prioritythermometer": {
+      "task_id": "cvw_prioritythermometer",
+      "project_id": "cvw",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "nyuzi_oh_to_idx": {
+      "task_id": "nyuzi_oh_to_idx",
+      "project_id": "NyuziProcessor",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "oc13_qadd": {
+      "task_id": "oc13_qadd",
+      "project_id": "verilog_fixed_point_math_library",
+      "source": "OpenCores",
+      "formal_available_at_evaluation": true
+    },
+    "ot_onehot_enc": {
+      "task_id": "ot_onehot_enc",
+      "project_id": "opentitan",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "present_permutation": {
+      "task_id": "present_permutation",
+      "project_id": "present_encryptor",
+      "source": "OpenCores (freecores GitHub mirror)",
+      "formal_available_at_evaluation": true
+    },
+    "cvw_clmul": {
+      "task_id": "cvw_clmul",
+      "project_id": "cvw",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "cvw_comparator16": {
+      "task_id": "cvw_comparator16",
+      "project_id": "cvw",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "ot_ascon_sbox": {
+      "task_id": "ot_ascon_sbox",
+      "project_id": "opentitan",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "ot_hamming_dec22": {
+      "task_id": "ot_hamming_dec22",
+      "project_id": "opentitan",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "ot_hamming_enc22": {
+      "task_id": "ot_hamming_enc22",
+      "project_id": "opentitan",
+      "source": "GitHub",
+      "formal_available_at_evaluation": true
+    },
+    "present_sbox": {
+      "task_id": "present_sbox",
+      "project_id": "present_encryptor",
+      "source": "OpenCores (freecores GitHub mirror)",
+      "formal_available_at_evaluation": true
+    }
+  }
+}

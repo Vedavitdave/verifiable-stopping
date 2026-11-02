@@ -1,0 +1,206 @@
+{
+ "schema": "source_search_summary/v1",
+ "audit_id": "r6",
+ "author": "Claude (AI), 2026-10-28",
+ "S1_existing_pool": {
+  "enumerated_files_r4_r5": 5649,
+  "rows_shape_eligible_hand_read_or_dependency_blocked": 762,
+  "of_which_in_projects_at_cap": 240,
+  "re_cloned_at_recorded_commits": {
+   "SI-RISCV_e200_opensource@7fd27944f84c": "7fd27944f84cdc1a7162950cde173a43ee05ba19",
+   "SonalPinto_kronos@13678d47ccae": "13678d47ccae4f889690ec1e0ba648299c7027d8",
+   "Wren6991_Hazard3@8af992930f71": "8af992930f71a69b0e06c38734c1094f41a05ca0",
+   "YosysHQ_picorv32@ef203c2b0a3f": "ef203c2b0a3fb793280f5114941416c425c5b461",
+   "ZipCPU_wb2axip@2e8d3bc2d26d": "2e8d3bc2d26ddc33d1881022a2a2b9d3f0c16b9b",
+   "ZipCPU_zbasic@dc132be3af68": "dc132be3af68e430bf6f915880d1d7256e0f307f",
+   "alexforencich_verilog-ethernet@77320a9471d1": "77320a9471d19c7dd383914bc049e02d9f4f1ffb",
+   "alexforencich_verilog-pcie@25156a9a162c": "25156a9a162c41c60f11f41590c7d006d015ae5a",
+   "aolofsson_oh@7edfcb5f0506": "7edfcb5f0506fb854449fbe09598a7ec88bb2067",
+   "chipsalliance_Cores-VeeR-EH1@d04b1c7ae675": "d04b1c7ae675a63dc4307cacfd10547ec937b928",
+   "chipsalliance_Cores-VeeR-EL2@45c9b425f4c6": "45c9b425f4c666c095a17e21fce4d3b0721cbfa0",
+   "chipsalliance_caliptra-rtl@aef800ccfe09": "aef800ccfe0911168d6eaf4e8f76871026c4783f",
+   "dpretet_friscv@5bf6d1d0e63c": "5bf6d1d0e63c99278763eb3803e7fc717ea2f1ba",
+   "fpganinja_taxi@cc70b270b910": "cc70b270b910d369ab1ad7b3855e76399fd461f1",
+   "hdl-util_hdmi@83b1c9543a91": "83b1c9543a91b776671a44e68e130f81cae437b7",
+   "jamieiles_80x86@a12778b40ae9": "a12778b40ae905f82eb2c23ea4ac037f98099fae",
+   "jbush001_NyuziProcessor@ed5c1a50b77a": "ed5c1a50b77af80e54800e21bd8b62822c3f496a",
+   "jotego_jt51@2ca6601e6e69": "2ca6601e6e69e1a3a529920506ee0657ccd30513",
+   "lowRISC_ibex@65368a4c41d8": "65368a4c41d8e6c2e56ce816e418e21fc4e7b328",
+   "lowRISC_ibex@a896ef22777a": "a896ef22777a40ad3f5a2a3b97fecd5116480c4c",
+   "need.txt": "",
+   "no2fpga_no2usb@48e3f00ae3ab": "48e3f00ae3abf808285275402cb8fe486cfb76e4",
+   "olofk_serv@f200eb2ed7b6": "f200eb2ed7b69ac1c6b8eddd47654522aeee5ce8",
+   "olofk_subservient@d96fc2a9aec8": "d96fc2a9aec8a469c9a23748761d2fc9825960a8",
+   "openhwgroup_cv32e40p@b353438ff469": "b353438ff469c030c89f6804f3b24a2852880e8b",
+   "openhwgroup_cv32e40s@9d9cae78b01a": "9d9cae78b01a11458953133d1173c61933a2ba86",
+   "openhwgroup_cv32e40x@d952cd63bc1b": "d952cd63bc1b4eb58cd893c28ef8283c781e345e",
+   "openhwgroup_cva6@81245a47fad8": "81245a47fad8fe1a5d562d953ef2662e099def76",
+   "pulp-platform_common_cells@e73baaec2ca6": "e73baaec2ca665cd80c3c384e9258e35242b829c",
+   "pulp-platform_fpnew@77811635cb7e": "77811635cb7e8649f1d9484733ee6a0bdb44a0e6",
+   "secworks_sha512@e4cdf33418a3": "e4cdf33418a3aa95cee25e1f0b1d8a6ede51c1bd",
+   "siliconcompiler_lambdalib@015553763ba4": "015553763ba446432bae4267673804be040cc74c",
+   "smunaut_ice40-playground@d2fa0050129c": "d2fa0050129c14a7fc42f64f115366f6f2a51669",
+   "ultraembedded_biriscv@6af9c4be5a08": "6af9c4be5a0807d368eaad5e49af52322e31d073",
+   "ultraembedded_riscv@7ae6f803e30f": "7ae6f803e30f78c6ea3121e73c3adf50ff912730"
+  },
+  "method": "every non-capped row listed and triaged; trivial cell libraries (OH asiclib/stdlib gates and muxes, lambdalib) dismissed as a class (H1); remaining files hand-read, see hand_reads_r6.json"
+ },
+ "S2_openrtlset": {
+  "revision": "e2bf571c4a3f31016936dc264678eb97ecd414c6",
+  "rows_total": 131309,
+  "pages": 48,
+  "rows_visible_in_summaries": 754,
+  "plus_probe_rows": 20,
+  "distinct_repositories_seen": 98,
+  "excluded_generators": [
+   "lac-dcc/chimera",
+   "masc-ucsc/livehd_regression"
+  ],
+  "already_pinned": [
+   "jotego/jt51"
+  ],
+  "budget_repositories": 95,
+  "cloned": 92,
+  "clone_failed": [
+   "STARS-Design-Track-2023/Caravel_STARS_2023",
+   "ai-zimo/openroad",
+   "tilos-ai-institute/macroplacement"
+  ],
+  "clone_failure_note": "shallow clone with blob filter, 600 s timeout, while the workspace disk allowance was briefly exhausted; all three are large vendored-design / SoC repositories (openroad designs, macroplacement testcases, Caravel); not retried",
+  "enumeration_first_40": {
+   "files": 15444,
+   "repositories": 39,
+   "by_status": {
+    "excluded_licence": 2187,
+    "auto_excluded": 11746,
+    "hand_read_width": 7,
+    "shape_eligible": 775,
+    "over_input_bound": 9,
+    "dependency_blocked": 712,
+    "excluded_benchmark": 8
+   }
+  },
+  "enumeration_next_55": {
+   "files": 19603,
+   "repositories": 49,
+   "by_status": {
+    "auto_excluded": 16269,
+    "excluded_licence": 1415,
+    "over_input_bound": 92,
+    "shape_eligible": 681,
+    "dependency_blocked": 1121,
+    "hand_read_width": 25
+   }
+  },
+  "lead_files_traced_upstream": [
+   "ua1zdc/uhd-owl -> EttusResearch/uhd: fpga/usrp3/lib/vita_200/xxf_to_xxs.v, fpga/usrp3/lib/dsp/cic_dec_shifter.v (byte-identical)"
+  ],
+  "qualified": [
+   "uhd_float_to_fixed",
+   "uhd_cic_dec_shifter"
+  ],
+  "observation": "most sampled rows come from synthetic generators (chimera, livehd), standard-cell models or student repositories whose licence exists only at repository level; the dataset licence label is a repository claim, not per-file evidence"
+ },
+ "S3_deepcircuitx": {
+  "revision": "0677711f32c8117c266feed7a96dd02bd8df01ab",
+  "file": "deepcircuitX-annotation-data.zip (~1.04 GB)",
+  "attempts": {
+   "cloud workspace shell": "curl https://huggingface.co/... -> CONNECT tunnel failed, response 403 (egress proxy)",
+   "linked computer VM shell": "curl https://huggingface.co/... -> Received HTTP code 403 from proxy after CONNECT",
+   "WebFetch": "documentation page readable (counts only; no per-module repository, commit, path or licence fields documented); a 1 GB binary archive cannot be read through WebFetch"
+  },
+  "status": "not audited; handed to Codex (list the archive on the Mac)"
+ },
+ "S4_new_github": {
+  "declared": [
+   "syntacore/scr1",
+   "openrisc/mor1kx",
+   "openrisc/or1200",
+   "T-head-Semi/openc910",
+   "T-head-Semi/opene902",
+   "openhwgroup/cva5",
+   "rsd-devel/rsd",
+   "pulp-platform/snitch",
+   "aignacio/nox",
+   "riscv/riscv-crypto",
+   "chipsalliance/Cores-VeeR-EH2",
+   "nvdla/hw",
+   "MiSTer-devel/ao486_MiSTer",
+   "taneroksuz/riscv-fpu"
+  ],
+  "amendment_A1": [
+   "chipsalliance/adams-bridge",
+   "ultraembedded/cores"
+  ],
+  "amendment_A2": [
+   "openhwgroup/cv-hpdcache",
+   "chipsalliance/i3c-core",
+   "pulp-platform/ara",
+   "openhwgroup/cvfpu"
+  ],
+  "clones": {
+   "MiSTer-devel_ao486_MiSTer": "628ddbcb101f836812981b06367b5080161fad4f",
+   "T-head-Semi_openc910": "b91c90914c19f114d35c8f6b73408eb241ed847c",
+   "T-head-Semi_opene902": "991836411b405ac6a0a8d7668f2f5de6fa2a5b8c",
+   "aignacio_nox": "bb724edabec71ce1db125da53c98c1deed7e8a08",
+   "chipsalliance_Cores-VeeR-EH2": "32bdfe24c0194a5b625a70624144e4c6dec5f682",
+   "nvdla_hw": "8e06b1b9d85aab65b40d43d08eec5ea4681ff715",
+   "openhwgroup_cva5": "2acf79fa87a94869eb8650c9b5805f14a7d3d9f8",
+   "openrisc_mor1kx": "f46074a88576e1d7e2fc6cfae14a664dc593a2d8",
+   "openrisc_or1200": "83ac6b42d73f00daa88a996a1f6738d5a639a105",
+   "pulp-platform_snitch": "0fb308e47fc21c72f782a95438808e68aa016c35",
+   "riscv_riscv-crypto": "9cb90879050f68de8ba0b2f8bc34bec599ac8025",
+   "rsd-devel_rsd": "7b65f6ba0bce58d4d859082660123b7100aae975",
+   "syntacore_scr1": "ebb5e3551a9d93c0ee95f0b767dd878b8927e702",
+   "taneroksuz_riscv-fpu": "559e26713716b56087d10d10c10d0a7c0f8ee5d8",
+   "chipsalliance_adams-bridge": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+   "ultraembedded_cores": "cf4d771b5fbfa5ba9a34d58b127af54832c17545",
+   "chipsalliance_i3c-core": "e33a8bbca546546c46e1b89e221a746d927a50be",
+   "openhwgroup_cv-hpdcache": "9b065ccb7c61c37c0bc36b7bed7eab653bff00b8",
+   "openhwgroup_cvfpu": "77811635cb7e8649f1d9484733ee6a0bdb44a0e6",
+   "pulp-platform_ara": "34bd3bc152421b4601a7bf3d6e8e91ffb545c99e",
+   "EttusResearch_uhd (sparse: fpga/usrp3/lib/vita_200, fpga/usrp3/lib/dsp)": "d1be63490e3f3df22ff2f4ea1315f9aada468562"
+  },
+  "enumeration_S4": {
+   "files": 2088,
+   "repositories": 14,
+   "by_status": {
+    "auto_excluded": 1743,
+    "over_input_bound": 125,
+    "dependency_blocked": 65,
+    "shape_eligible": 76,
+    "excluded_licence": 49,
+    "hand_read_width": 30
+   }
+  },
+  "enumeration_S4b": {
+   "files": 186,
+   "repositories": 2,
+   "by_status": {
+    "auto_excluded": 155,
+    "shape_eligible": 5,
+    "hand_read_width": 13,
+    "dependency_blocked": 11,
+    "over_input_bound": 2
+   }
+  },
+  "enumeration_S4c": {
+   "files": 480,
+   "repositories": 4,
+   "by_status": {
+    "auto_excluded": 427,
+    "hand_read_width": 11,
+    "shape_eligible": 15,
+    "dependency_blocked": 23,
+    "over_input_bound": 3,
+    "excluded_licence": 1
+   }
+  }
+ },
+ "hand_reads": {
+  "qualified": 10,
+  "rejected": 52,
+  "overflow": 13,
+  "backlog": 4
+ }
+}

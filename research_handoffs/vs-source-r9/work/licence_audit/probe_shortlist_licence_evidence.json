@@ -1,0 +1,48 @@
+{
+ "schema": "tool_probe_shortlist/v2",
+ "audit_id": "r9-licence-audit-evidence",
+ "date": "2026-11-02",
+ "status": "EVIDENCE ONLY -- NOT A CANDIDATE. These files have no per-file licence header (rule A5 fails); probing them does not admit them. The result only informs the licence-policy review.",
+ "candidates": [
+  {
+   "id": "evidence_afasolino_posit_add",
+   "project": "tt06_posit",
+   "url": "https://github.com/afasolino/tt06_posit",
+   "commit": "7d8d4bdfd701fd1f2d709ccfa13ee79cec82a348",
+   "repository_licence": "Apache-2.0 (TinyTapeout template LICENSE, sha256 c71d239d...)",
+   "repository_licence_file": "pins/tt06_posit/7d8d4bdfd701/LICENSE",
+   "files": [
+    {
+     "path": "src/right_shifter_sticky_16.v",
+     "role": "submodule",
+     "local_file": "pins/tt06_posit/7d8d4bdfd701/src/right_shifter_sticky_16.v",
+     "sha256": "11e7cf15de494bd26e5d481e4f332a7b103a32cda4a9686c26dda9fff87c4774",
+     "license_header": []
+    },
+    {
+     "path": "src/normalizer_16.v",
+     "role": "submodule",
+     "local_file": "pins/tt06_posit/7d8d4bdfd701/src/normalizer_16.v",
+     "sha256": "a540584567323a6b6167aa4871b84df988cd1378df03235ec2aaaad41f5c5866",
+     "license_header": []
+    },
+    {
+     "path": "src/add.v",
+     "role": "top",
+     "local_file": "pins/tt06_posit/7d8d4bdfd701/src/add.v",
+     "sha256": "9a150d36f7841516442a45ddc889967cfafe57bb29aace87685add25365a0324",
+     "license_header": []
+    }
+   ],
+   "top": "add",
+   "params": {
+    "N": 16
+   },
+   "flags": [
+    "evidence-only",
+    "A5-fails",
+    "provenance: 'Based on paper' FloPoCo posit adder; structure resembles FloPoCo-generated operators"
+   ]
+  }
+ ]
+}

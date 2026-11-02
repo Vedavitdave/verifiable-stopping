@@ -1,0 +1,79 @@
+{
+  "scopes": {
+    "all_decisions": {
+      "rows": 328,
+      "tasks": 28,
+      "groups": 14,
+      "scores": {
+        "repair_history": {
+          "brier": 0.17055635791167012,
+          "constant_brier": 0.28939021849374735
+        },
+        "repair_history_tests": {
+          "brier": 0.16958114619034317,
+          "constant_brier": 0.28939021849374735
+        }
+      }
+    },
+    "checked_only": {
+      "rows": 144,
+      "tasks": 21,
+      "groups": 11,
+      "scores": {
+        "repair_history": {
+          "brier": 0.2237354597033643,
+          "constant_brier": 0.28423707055770847
+        },
+        "repair_history_tests": {
+          "brier": 0.23334750077026511,
+          "constant_brier": 0.28423707055770847
+        }
+      }
+    },
+    "without_qadd": {
+      "rows": 309,
+      "tasks": 27,
+      "groups": 13,
+      "scores": {
+        "repair_history": {
+          "brier": 0.16609739363287096,
+          "constant_brier": 0.29504864705020917
+        },
+        "repair_history_tests": {
+          "brier": 0.16498788554910007,
+          "constant_brier": 0.29504864705020917
+        }
+      }
+    },
+    "without_near_duplicate": {
+      "rows": 322,
+      "tasks": 27,
+      "groups": 14,
+      "scores": {
+        "repair_history": {
+          "brier": 0.16365181703431633,
+          "constant_brier": 0.286107589867899
+        },
+        "repair_history_tests": {
+          "brier": 0.1665664148486174,
+          "constant_brier": 0.286107589867899
+        }
+      }
+    }
+  },
+  "original_input_files_verified": 11235,
+  "original_files_unchanged": true,
+  "source_hashes": {
+    "results/gbt/exploratory-b1-b5-2026-10-28-r1/dataset_snapshot.json": "8bfc01f77e19d3378f863b84a312fe0965be64da94ccc50eed4d0d8930b802be",
+    "results/gbt/exploratory-b1-b5-2026-10-28-r1/grouping.json": "d0bef8c48c36954ad722524b5fa6e71130b3c25145713971368a4d60c8af6aa9"
+  },
+  "benchmark_evaluated": false,
+  "threshold_selected": false,
+  "parameters": {
+    "n_estimators": 100,
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "min_samples_leaf": 10,
+    "random_state": 0
+  }
+}

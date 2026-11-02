@@ -1,0 +1,778 @@
+[
+  {
+    "scope": "all_decisions",
+    "held_out_group": "core_usb_host",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "serv_rf_if"
+    ],
+    "test_tasks": [
+      "usbh_crc16"
+    ],
+    "train_labels": {
+      "1": 18,
+      "0": 209
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "cv32e40p",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "cv32_ff_one"
+    ],
+    "train_labels": {
+      "1": 20,
+      "0": 209
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "cvw",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "cvw_clmul",
+      "cvw_comparator16"
+    ],
+    "train_labels": {
+      "1": 25,
+      "0": 171
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "family:jotego",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp"
+    ],
+    "train_labels": {
+      "1": 24,
+      "0": 152
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "openc906",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "c906_booth_code33",
+      "c906_plic_arb4"
+    ],
+    "train_labels": {
+      "1": 25,
+      "0": 171
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "opentitan",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "oc13_qadd",
+      "present_sbox",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22"
+    ],
+    "train_labels": {
+      "1": 20,
+      "0": 171
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "present_encryptor",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "present_sbox"
+    ],
+    "train_labels": {
+      "1": 23,
+      "0": 209
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "serv",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "serv_rf_if"
+    ],
+    "train_labels": {
+      "1": 25,
+      "0": 190
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "verilog-axis",
+    "train_tasks": [
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "axis_priority_encoder"
+    ],
+    "train_labels": {
+      "1": 20,
+      "0": 209
+    }
+  },
+  {
+    "scope": "all_decisions",
+    "held_out_group": "verilog_fixed_point_math_library",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "oc13_qadd"
+    ],
+    "train_labels": {
+      "1": 25,
+      "0": 190
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "core_usb_host",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "serv_rf_if"
+    ],
+    "test_tasks": [
+      "usbh_crc16"
+    ],
+    "train_labels": {
+      "1": 7,
+      "0": 103
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "cv32e40p",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "cv32_ff_one"
+    ],
+    "train_labels": {
+      "1": 8,
+      "0": 103
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "cvw",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "cvw_clmul",
+      "cvw_comparator16"
+    ],
+    "train_labels": {
+      "1": 9,
+      "0": 92
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "family:jotego",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "jt12_pg_detune",
+      "jt12_pg_inc"
+    ],
+    "train_labels": {
+      "1": 9,
+      "0": 81
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "openc906",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "c906_booth_code33",
+      "c906_plic_arb4"
+    ],
+    "train_labels": {
+      "1": 9,
+      "0": 76
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "opentitan",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "oc13_qadd",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22"
+    ],
+    "train_labels": {
+      "1": 7,
+      "0": 79
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "serv",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "serv_rf_if"
+    ],
+    "train_labels": {
+      "1": 9,
+      "0": 98
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "verilog-axis",
+    "train_tasks": [
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "oc13_qadd",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "axis_priority_encoder"
+    ],
+    "train_labels": {
+      "1": 5,
+      "0": 103
+    }
+  },
+  {
+    "scope": "checked_candidates",
+    "held_out_group": "verilog_fixed_point_math_library",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "oc13_qadd"
+    ],
+    "train_labels": {
+      "1": 9,
+      "0": 89
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "core_usb_host",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "serv_rf_if"
+    ],
+    "test_tasks": [
+      "usbh_crc16"
+    ],
+    "train_labels": {
+      "1": 18,
+      "0": 190
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "cv32e40p",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "cv32_ff_one"
+    ],
+    "train_labels": {
+      "1": 20,
+      "0": 190
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "cvw",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "cvw_clmul",
+      "cvw_comparator16"
+    ],
+    "train_labels": {
+      "1": 25,
+      "0": 152
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "family:jotego",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp"
+    ],
+    "train_labels": {
+      "1": 24,
+      "0": 133
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "openc906",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "c906_booth_code33",
+      "c906_plic_arb4"
+    ],
+    "train_labels": {
+      "1": 25,
+      "0": 152
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "opentitan",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "present_sbox",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22"
+    ],
+    "train_labels": {
+      "1": 20,
+      "0": 152
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "present_encryptor",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "present_sbox"
+    ],
+    "train_labels": {
+      "1": 23,
+      "0": 190
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "serv",
+    "train_tasks": [
+      "axis_priority_encoder",
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "serv_rf_if"
+    ],
+    "train_labels": {
+      "1": 25,
+      "0": 171
+    }
+  },
+  {
+    "scope": "all_without_qadd",
+    "held_out_group": "verilog-axis",
+    "train_tasks": [
+      "c906_booth_code33",
+      "c906_plic_arb4",
+      "cv32_ff_one",
+      "cvw_clmul",
+      "cvw_comparator16",
+      "jt12_eg_final",
+      "jt12_pg_detune",
+      "jt12_pg_inc",
+      "jt51_lin2exp",
+      "ot_ascon_sbox",
+      "ot_hamming_dec22",
+      "ot_hamming_enc22",
+      "present_sbox",
+      "serv_rf_if",
+      "usbh_crc16"
+    ],
+    "test_tasks": [
+      "axis_priority_encoder"
+    ],
+    "train_labels": {
+      "1": 20,
+      "0": 190
+    }
+  }
+]

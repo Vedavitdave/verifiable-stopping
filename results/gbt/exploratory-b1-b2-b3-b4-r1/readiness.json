@@ -1,0 +1,366 @@
+{
+  "original_project_criteria": {
+    "schema": "fit_readiness/v1",
+    "scopes": {
+      "all_states": {
+        "scope": "all_states",
+        "ready": false,
+        "checks": {
+          "R1_one_contract": true,
+          "R2_projects_sources": true,
+          "R3_both_outcomes": true,
+          "R4_project_separated": false,
+          "R5_repeats_handled": true,
+          "R6_no_dominant_project": true,
+          "R7_censoring_reported": true
+        },
+        "counts": {
+          "labelled_states": 241,
+          "positive": 32,
+          "negative": 209,
+          "projects": [
+            "NyuziProcessor",
+            "caliptra-rtl",
+            "core_usb_host",
+            "cv32e40p",
+            "cvw",
+            "jt12",
+            "jt51",
+            "openc906",
+            "opentitan",
+            "present_encryptor",
+            "secworks",
+            "serv",
+            "verilog-axis",
+            "verilog_fixed_point_math_library",
+            "zipcpu"
+          ],
+          "sources": [
+            "GitHub",
+            "OpenCores",
+            "OpenCores (freecores GitHub mirror)"
+          ],
+          "projects_with_positive": [
+            "NyuziProcessor",
+            "caliptra-rtl",
+            "core_usb_host",
+            "cv32e40p",
+            "jt12",
+            "opentitan",
+            "present_encryptor",
+            "secworks",
+            "verilog-axis",
+            "zipcpu"
+          ],
+          "projects_with_negative": [
+            "cvw",
+            "jt12",
+            "jt51",
+            "openc906",
+            "opentitan",
+            "serv",
+            "verilog_fixed_point_math_library"
+          ],
+          "runs_with_positive": 10,
+          "runs_with_negative": 11,
+          "held_out_projects_with_both_labels": [
+            "jt12",
+            "opentitan"
+          ],
+          "folds_with_both_labels_in_training": "15/15",
+          "rows_in_duplicate_groups": 0,
+          "effective_states_after_dedupe": 241,
+          "weight_share_by_project": {
+            "NyuziProcessor": 0.048,
+            "caliptra-rtl": 0.048,
+            "core_usb_host": 0.048,
+            "cv32e40p": 0.048,
+            "cvw": 0.095,
+            "jt12": 0.143,
+            "jt51": 0.048,
+            "openc906": 0.095,
+            "opentitan": 0.143,
+            "present_encryptor": 0.048,
+            "secworks": 0.048,
+            "serv": 0.048,
+            "verilog-axis": 0.048,
+            "verilog_fixed_point_math_library": 0.048,
+            "zipcpu": 0.048
+          },
+          "censored_states": 15
+        },
+        "thresholds": {
+          "projects": 6,
+          "sources": 2,
+          "projects_per_label": 4,
+          "runs_per_label": 10,
+          "held_out_projects_with_both": 3,
+          "max_project_weight_share": 0.34
+        }
+      },
+      "after_evaluated": {
+        "scope": "after_evaluated",
+        "ready": false,
+        "checks": {
+          "R1_one_contract": true,
+          "R2_projects_sources": true,
+          "R3_both_outcomes": false,
+          "R4_project_separated": false,
+          "R5_repeats_handled": true,
+          "R6_no_dominant_project": true,
+          "R7_censoring_reported": true
+        },
+        "counts": {
+          "labelled_states": 116,
+          "positive": 13,
+          "negative": 103,
+          "projects": [
+            "caliptra-rtl",
+            "core_usb_host",
+            "cv32e40p",
+            "cvw",
+            "jt12",
+            "openc906",
+            "opentitan",
+            "serv",
+            "verilog-axis",
+            "verilog_fixed_point_math_library",
+            "zipcpu"
+          ],
+          "sources": [
+            "GitHub",
+            "OpenCores"
+          ],
+          "projects_with_positive": [
+            "caliptra-rtl",
+            "core_usb_host",
+            "cv32e40p",
+            "opentitan",
+            "verilog-axis",
+            "zipcpu"
+          ],
+          "projects_with_negative": [
+            "cvw",
+            "jt12",
+            "openc906",
+            "opentitan",
+            "serv",
+            "verilog_fixed_point_math_library"
+          ],
+          "runs_with_positive": 6,
+          "runs_with_negative": 10,
+          "held_out_projects_with_both_labels": [
+            "opentitan"
+          ],
+          "folds_with_both_labels_in_training": "11/11",
+          "rows_in_duplicate_groups": 0,
+          "effective_states_after_dedupe": 116,
+          "weight_share_by_project": {
+            "caliptra-rtl": 0.11,
+            "core_usb_host": 0.031,
+            "cv32e40p": 0.022,
+            "cvw": 0.064,
+            "jt12": 0.127,
+            "openc906": 0.156,
+            "opentitan": 0.183,
+            "serv": 0.029,
+            "verilog-axis": 0.088,
+            "verilog_fixed_point_math_library": 0.081,
+            "zipcpu": 0.11
+          },
+          "censored_states": 15
+        },
+        "thresholds": {
+          "projects": 6,
+          "sources": 2,
+          "projects_per_label": 4,
+          "runs_per_label": 10,
+          "held_out_projects_with_both": 3,
+          "max_project_weight_share": 0.34
+        }
+      }
+    },
+    "note": "all_states covers every decision the loop faces; after_evaluated covers functional-repair continuations only. Whole-loop evaluation keeps every state type."
+  },
+  "family_group_criteria": {
+    "schema": "fit_readiness/v1",
+    "scopes": {
+      "all_states": {
+        "scope": "all_states",
+        "ready": false,
+        "checks": {
+          "R1_one_contract": true,
+          "R2_projects_sources": true,
+          "R3_both_outcomes": true,
+          "R4_project_separated": false,
+          "R5_repeats_handled": true,
+          "R6_no_dominant_project": true,
+          "R7_censoring_reported": true
+        },
+        "counts": {
+          "labelled_states": 241,
+          "positive": 32,
+          "negative": 209,
+          "projects": [
+            "NyuziProcessor",
+            "caliptra-rtl",
+            "core_usb_host",
+            "cv32e40p",
+            "cvw",
+            "family:jotego",
+            "openc906",
+            "opentitan",
+            "present_encryptor",
+            "secworks",
+            "serv",
+            "verilog-axis",
+            "verilog_fixed_point_math_library",
+            "zipcpu"
+          ],
+          "sources": [
+            "GitHub",
+            "OpenCores",
+            "OpenCores (freecores GitHub mirror)"
+          ],
+          "projects_with_positive": [
+            "NyuziProcessor",
+            "caliptra-rtl",
+            "core_usb_host",
+            "cv32e40p",
+            "family:jotego",
+            "opentitan",
+            "present_encryptor",
+            "secworks",
+            "verilog-axis",
+            "zipcpu"
+          ],
+          "projects_with_negative": [
+            "cvw",
+            "family:jotego",
+            "openc906",
+            "opentitan",
+            "serv",
+            "verilog_fixed_point_math_library"
+          ],
+          "runs_with_positive": 10,
+          "runs_with_negative": 11,
+          "held_out_projects_with_both_labels": [
+            "family:jotego",
+            "opentitan"
+          ],
+          "folds_with_both_labels_in_training": "14/14",
+          "rows_in_duplicate_groups": 0,
+          "effective_states_after_dedupe": 241,
+          "weight_share_by_project": {
+            "NyuziProcessor": 0.048,
+            "caliptra-rtl": 0.048,
+            "core_usb_host": 0.048,
+            "cv32e40p": 0.048,
+            "cvw": 0.095,
+            "family:jotego": 0.19,
+            "openc906": 0.095,
+            "opentitan": 0.143,
+            "present_encryptor": 0.048,
+            "secworks": 0.048,
+            "serv": 0.048,
+            "verilog-axis": 0.048,
+            "verilog_fixed_point_math_library": 0.048,
+            "zipcpu": 0.048
+          },
+          "censored_states": 15
+        },
+        "thresholds": {
+          "projects": 6,
+          "sources": 2,
+          "projects_per_label": 4,
+          "runs_per_label": 10,
+          "held_out_projects_with_both": 3,
+          "max_project_weight_share": 0.34
+        }
+      },
+      "after_evaluated": {
+        "scope": "after_evaluated",
+        "ready": false,
+        "checks": {
+          "R1_one_contract": true,
+          "R2_projects_sources": true,
+          "R3_both_outcomes": false,
+          "R4_project_separated": false,
+          "R5_repeats_handled": true,
+          "R6_no_dominant_project": true,
+          "R7_censoring_reported": true
+        },
+        "counts": {
+          "labelled_states": 116,
+          "positive": 13,
+          "negative": 103,
+          "projects": [
+            "caliptra-rtl",
+            "core_usb_host",
+            "cv32e40p",
+            "cvw",
+            "family:jotego",
+            "openc906",
+            "opentitan",
+            "serv",
+            "verilog-axis",
+            "verilog_fixed_point_math_library",
+            "zipcpu"
+          ],
+          "sources": [
+            "GitHub",
+            "OpenCores"
+          ],
+          "projects_with_positive": [
+            "caliptra-rtl",
+            "core_usb_host",
+            "cv32e40p",
+            "opentitan",
+            "verilog-axis",
+            "zipcpu"
+          ],
+          "projects_with_negative": [
+            "cvw",
+            "family:jotego",
+            "openc906",
+            "opentitan",
+            "serv",
+            "verilog_fixed_point_math_library"
+          ],
+          "runs_with_positive": 6,
+          "runs_with_negative": 10,
+          "held_out_projects_with_both_labels": [
+            "opentitan"
+          ],
+          "folds_with_both_labels_in_training": "11/11",
+          "rows_in_duplicate_groups": 0,
+          "effective_states_after_dedupe": 116,
+          "weight_share_by_project": {
+            "caliptra-rtl": 0.11,
+            "core_usb_host": 0.031,
+            "cv32e40p": 0.022,
+            "cvw": 0.064,
+            "family:jotego": 0.127,
+            "openc906": 0.156,
+            "opentitan": 0.183,
+            "serv": 0.029,
+            "verilog-axis": 0.088,
+            "verilog_fixed_point_math_library": 0.081,
+            "zipcpu": 0.11
+          },
+          "censored_states": 15
+        },
+        "thresholds": {
+          "projects": 6,
+          "sources": 2,
+          "projects_per_label": 4,
+          "runs_per_label": 10,
+          "held_out_projects_with_both": 3,
+          "max_project_weight_share": 0.34
+        }
+      }
+    },
+    "note": "all_states covers every decision the loop faces; after_evaluated covers functional-repair continuations only. Whole-loop evaluation keeps every state type."
+  },
+  "note": "Criteria are not relaxed; exploratory fitting is not a claim that the evidence gate is satisfied."
+}

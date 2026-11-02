@@ -1,0 +1,383 @@
+{
+ "training_by_attempt": {
+  "<=2": {
+   "states": 66,
+   "later_success": 26,
+   "tasks": 35,
+   "tasks_with_later_success": 15
+  },
+  "<=5": {
+   "states": 84,
+   "later_success": 24,
+   "tasks": 29,
+   "tasks_with_later_success": 9
+  },
+  "<=8": {
+   "states": 64,
+   "later_success": 4,
+   "tasks": 23,
+   "tasks_with_later_success": 3
+  },
+  "<=12": {
+   "states": 80,
+   "later_success": 0,
+   "tasks": 20,
+   "tasks_with_later_success": 0
+  },
+  "<=16": {
+   "states": 80,
+   "later_success": 0,
+   "tasks": 20,
+   "tasks_with_later_success": 0
+  },
+  "<=20": {
+   "states": 60,
+   "later_success": 0,
+   "tasks": 20,
+   "tasks_with_later_success": 0
+  }
+ },
+ "training_by_no_improvement_streak": {
+  "<=0": {
+   "states": 63,
+   "later_success": 22,
+   "tasks": 35,
+   "tasks_with_later_success": 15
+  },
+  "<=2": {
+   "states": 86,
+   "later_success": 20,
+   "tasks": 31,
+   "tasks_with_later_success": 11
+  },
+  "<=4": {
+   "states": 63,
+   "later_success": 10,
+   "tasks": 27,
+   "tasks_with_later_success": 7
+  },
+  "<=7": {
+   "states": 70,
+   "later_success": 2,
+   "tasks": 22,
+   "tasks_with_later_success": 2
+  },
+  "<=10": {
+   "states": 54,
+   "later_success": 0,
+   "tasks": 19,
+   "tasks_with_later_success": 0
+  },
+  "<=15": {
+   "states": 72,
+   "later_success": 0,
+   "tasks": 16,
+   "tasks_with_later_success": 0
+  },
+  ">15": {
+   "states": 26,
+   "later_success": 0,
+   "tasks": 12,
+   "tasks_with_later_success": 0
+  }
+ },
+ "training_by_cumulative_tokens_10k": {
+  "<=10000": {
+   "states": 82,
+   "later_success": 34,
+   "tasks": 35,
+   "tasks_with_later_success": 15
+  },
+  "<=20000": {
+   "states": 59,
+   "later_success": 17,
+   "tasks": 28,
+   "tasks_with_later_success": 9
+  },
+  "<=30000": {
+   "states": 41,
+   "later_success": 2,
+   "tasks": 22,
+   "tasks_with_later_success": 2
+  },
+  "<=40000": {
+   "states": 37,
+   "later_success": 1,
+   "tasks": 21,
+   "tasks_with_later_success": 1
+  },
+  "<=60000": {
+   "states": 74,
+   "later_success": 0,
+   "tasks": 20,
+   "tasks_with_later_success": 0
+  },
+  ">60000": {
+   "states": 141,
+   "later_success": 0,
+   "tasks": 18,
+   "tasks_with_later_success": 0
+  }
+ },
+ "training_success_definition_flips": {
+  "label0_but_simulation_pass_later": 0,
+  "labelled_states": 434,
+  "censored_states": 15
+ },
+ "tokens_per_attempt_median": {
+  "training": 4800.0,
+  "development": 2740
+ },
+ "importances_top6": {
+  "history": [
+   [
+    0.76,
+    "cumulative_tokens"
+   ],
+   [
+    0.078,
+    "remaining_budget"
+   ],
+   [
+    0.066,
+    "min_novelty"
+   ],
+   [
+    0.025,
+    "candidate_lines"
+   ],
+   [
+    0.018,
+    "last_edit_fraction"
+   ],
+   [
+    0.013,
+    "last_step_tokens"
+   ]
+  ],
+  "history_text": [
+   [
+    0.695,
+    "cumulative_tokens"
+   ],
+   [
+    0.088,
+    "remaining_budget"
+   ],
+   [
+    0.051,
+    "min_novelty"
+   ],
+   [
+    0.029,
+    "candidate_index"
+   ],
+   [
+    0.018,
+    "candidate_lines"
+   ],
+   [
+    0.015,
+    "refl_max_similarity_to_earlier"
+   ]
+  ]
+ },
+ "counterfactual_probes_not_inputs": {
+  "Prob079_fsm3onehot reference_2 attempt 10": {
+   "history": {
+    "actual": 0.022087623790912753,
+    "with attempt-3 values for candidate_index+remaining_budget": 0.07850582346679952,
+    "with attempt-3 values for no_improvement_streak": 0.022087623790912753,
+    "with attempt-3 values for cumulative_tokens": 0.6906588278941079,
+    "with attempt-3 values for candidate_index+remaining_budget+no_improvement_streak+cumulative_tokens": 0.7998090920840076
+   },
+   "history_text": {
+    "actual": 0.02412899541925027,
+    "with attempt-3 values for candidate_index+remaining_budget": 0.10839475753588668,
+    "with attempt-3 values for no_improvement_streak": 0.02412899541925027,
+    "with attempt-3 values for cumulative_tokens": 0.5690867085419242,
+    "with attempt-3 values for candidate_index+remaining_budget+no_improvement_streak+cumulative_tokens": 0.7138311093809888
+   }
+  },
+  "Prob131_mt2015_q4 reference_2 attempt 6": {
+   "history": {
+    "actual": 0.1583680484921304,
+    "with attempt-3 values for candidate_index+remaining_budget": 0.28204453508920696,
+    "with attempt-3 values for no_improvement_streak": 0.1583680484921304,
+    "with attempt-3 values for cumulative_tokens": 0.802214682569244,
+    "with attempt-3 values for candidate_index+remaining_budget+no_improvement_streak+cumulative_tokens": 0.8056253753773511
+   },
+   "history_text": {
+    "actual": 0.2032924571086256,
+    "with attempt-3 values for candidate_index+remaining_budget": 0.430445716258629,
+    "with attempt-3 values for no_improvement_streak": 0.2032924571086256,
+    "with attempt-3 values for cumulative_tokens": 0.7612445808301331,
+    "with attempt-3 values for candidate_index+remaining_budget+no_improvement_streak+cumulative_tokens": 0.7709582374804158
+   }
+  }
+ },
+ "development_solve_attempts": {
+  "1": 36,
+  "2": 11,
+  "3": 6,
+  "5": 6,
+  "6": 4,
+  "7": 9,
+  "8": 2,
+  "9": 1,
+  "12": 1,
+  "18": 3,
+  "19": 1
+ },
+ "development_late_successes_after_8": [
+  [
+   1,
+   "Prob079_fsm3onehot",
+   18
+  ],
+  [
+   2,
+   "Prob079_fsm3onehot",
+   18
+  ],
+  [
+   3,
+   "Prob028_m2014_q4a",
+   12
+  ],
+  [
+   3,
+   "Prob079_fsm3onehot",
+   19
+  ],
+  [
+   4,
+   "Prob028_m2014_q4a",
+   9
+  ],
+  [
+   4,
+   "Prob079_fsm3onehot",
+   18
+  ]
+ ],
+ "development_repeat_determinism": {
+  "tasks": 30,
+  "distinct_candidate_sequences_among_4_repeats": {
+   "1": 19,
+   "3": 2,
+   "2": 4,
+   "4": 5
+  },
+  "repeat3_4_candidates_identical_to_a_repeat2_candidate": [
+   471,
+   530
+  ],
+  "seeds": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "development_runs_failing_after_8_with_earlier_near_miss_le_0.15": {
+  "Prob034_dff8": [
+   {
+    "repeat": 1,
+    "solved_at": null,
+    "tokens_after_attempt_8": 23486
+   },
+   {
+    "repeat": 2,
+    "solved_at": null,
+    "tokens_after_attempt_8": 23486
+   },
+   {
+    "repeat": 3,
+    "solved_at": null,
+    "tokens_after_attempt_8": 23486
+   },
+   {
+    "repeat": 4,
+    "solved_at": null,
+    "tokens_after_attempt_8": 23486
+   }
+  ],
+  "Prob079_fsm3onehot": [
+   {
+    "repeat": 1,
+    "solved_at": 18,
+    "tokens_after_attempt_8": 29755
+   },
+   {
+    "repeat": 2,
+    "solved_at": 18,
+    "tokens_after_attempt_8": 34407
+   },
+   {
+    "repeat": 3,
+    "solved_at": 19,
+    "tokens_after_attempt_8": 40166
+   },
+   {
+    "repeat": 4,
+    "solved_at": 18,
+    "tokens_after_attempt_8": 34407
+   }
+  ],
+  "Prob127_lemmings1": [
+   {
+    "repeat": 1,
+    "solved_at": null,
+    "tokens_after_attempt_8": 35344
+   },
+   {
+    "repeat": 2,
+    "solved_at": null,
+    "tokens_after_attempt_8": 35344
+   },
+   {
+    "repeat": 3,
+    "solved_at": null,
+    "tokens_after_attempt_8": 35344
+   },
+   {
+    "repeat": 4,
+    "solved_at": null,
+    "tokens_after_attempt_8": 35344
+   }
+  ],
+  "Prob147_circuit10": [
+   {
+    "repeat": 1,
+    "solved_at": null,
+    "tokens_after_attempt_8": 52764
+   },
+   {
+    "repeat": 2,
+    "solved_at": null,
+    "tokens_after_attempt_8": 52764
+   },
+   {
+    "repeat": 3,
+    "solved_at": null,
+    "tokens_after_attempt_8": 52764
+   },
+   {
+    "repeat": 4,
+    "solved_at": null,
+    "tokens_after_attempt_8": 52764
+   }
+  ]
+ },
+ "training_states_after_8_with_near_miss_le_0.15": {
+  "c906_booth_code33": {
+   "states": 11,
+   "later_successes": 0
+  },
+  "uhd_float_to_fixed": {
+   "states": 11,
+   "later_successes": 0
+  }
+ }
+}

@@ -1,0 +1,648 @@
+[
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_8bitALU",
+  "repo": "https://github.com/EdricOngKhaiJieh/8bitALU_verilog",
+  "commit": "f9bcfd7d3cb6da2972d1678d9ec5e9402ae9eecb",
+  "title": "8bit ALU",
+  "author": "David Parent,Chih-Kaun Ho, Edric Ong",
+  "description": "Building a simple 8-bit unsigned Arithmetic logic unit (ALU)",
+  "language": "Verilog",
+  "clock_hz": 1000,
+  "sources": [
+   "ALU_test.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_ALU",
+  "repo": "https://github.com/JoseKaisen/ALU_3bits",
+  "commit": "aef5319d47e2f6644e4df935d932ae1136e0cc20",
+  "title": "3-bit ALU",
+  "author": "Jos\u00e9 Ra\u00f1a G\u00e1mez",
+  "description": "This device is a 3-bit ALU that generates 5 operations in parallel. The operations that the ALU performs are: addition, subtraction, multiplication, division and modulo operation.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "ALU_3bits_Top.v",
+   "ALU_ArithmeticOperators.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_ALU_DECODERS",
+  "repo": "https://github.com/luisquezada93/-tt06-ALU-Decoders-Luis",
+  "commit": "c38b4b759d4850d8f1b0eb04eee6b5446128615c",
+  "title": "ALU with a Gray and Octal decoders",
+  "author": "Luis Antonio Quezada Santos, Santiago Robledo Acosta, Jos\u00e9 Miguel Rocha P\u00e9rez",
+  "description": "This is a simple 3 bit ALU with 4 operations: Substraction, Addition, XOR and AND which its output is conected to an Octal and Gray Decoders.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_ALU_DECODERS.v",
+   "Proyecto_Final.v",
+   "ALU3B.v",
+   "Decod_Octal.v",
+   "Decod_Gray.v",
+   "Mux2_1_14b.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_BoothMulti_hhrb98",
+  "repo": "https://github.com/HHRB98/UACJ-MIE-booth4",
+  "commit": "3bcd282f0393ee190bb0816c095b64208e07edb8",
+  "title": "UACJ-MIE-Booth 4",
+  "author": "UACJ Group A",
+  "description": "Booth 4 multiplier",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_BoothMulti_hhrb98.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_MATTHIAS_M_PAL_TOP_WRAPPER",
+  "repo": "https://github.com/matztron/tt06-PAL",
+  "commit": "f0a64eb707d595e4dfc36c524a60de3403d0d7da",
+  "title": "easy PAL",
+  "author": "Matthias Musch",
+  "description": "This is a simple PAL device with shift-register based (re)configuration",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "PAL.v",
+   "stride.v",
+   "crosspoint.v",
+   "reduce_and.v",
+   "reduce_or.v",
+   "sr.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_SteffenReith_PiMACTop",
+  "repo": "https://github.com/SteffenReith/TT06_PiMac",
+  "commit": "e63a5e0f3b42d21b8bef56ef695a7ba07ca16095",
+  "title": "PiMAC",
+  "author": "Steffen Reith",
+  "description": "A simple pipelined multiply and accumulate unit to compute a*b+c",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "PiMAC.v",
+   "SteffenReith_PiMACTop.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_adammaj",
+  "repo": "https://github.com/adam-maj/tt06",
+  "commit": "6f2bb55767ae02f1e8c20d589f19e0eb53114de7",
+  "title": "Tiny ALU",
+  "author": "Adam Majmudar",
+  "description": "A super simple ALU from my GPU design",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "alu.v",
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_alu",
+  "repo": "https://github.com/brtgio/UART_4-bits_ALU_System",
+  "commit": "d12b1162b3da999eca2c4b5d2e9b300988aa3903",
+  "title": "SumLatchUART_System",
+  "author": "Gilberto Ramos Valenzuela",
+  "description": " 4 bit adder",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "four_bit_alu.v",
+   "project.v",
+   "alu.v",
+   "latch_2x8.v",
+   "uart_tx.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_array_multiplier_hhrb98",
+  "repo": "https://github.com/HHRB98/Array-multiplier",
+  "commit": "f5291c90038acf79065f3d48129c7e8ce8fe0348",
+  "title": "Array Multiplier",
+  "author": "UACJ Group A",
+  "description": "Array Multiplier",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_array_multiplier_hhrb98.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_calculator_muehlbb",
+  "repo": "https://github.com/muehlbachler-b/jku-tt06-16bit-calculator-muehlb",
+  "commit": "4dccd9997c2671cc903a5778a8613520a09f1810",
+  "title": "16-bit calculator",
+  "author": "Benedikt Muehlbachler",
+  "description": "calculator using 16-bit ALU with 8-bit IO-data port reading/writing data",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_calculator_muehlbb.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_dgkaminski",
+  "repo": "https://github.com/dgkaminski/tto6-submission",
+  "commit": "775e124468f88ca72b5277bd402ab9832f296187",
+  "title": "4-Bit ALU",
+  "author": "Daniel Kaminski",
+  "description": "4-Bit ALU with Cornell ECE2300 op-code instructions.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "adder.v",
+   "alu.v",
+   "control.v",
+   "fullAdder.v",
+   "logical.v",
+   "shifter.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_fdc_chip",
+  "repo": "https://github.com/EduHolg/FDC_chip",
+  "commit": "d3279a5521e4e9e34c48c8815fae9ce8b2140421",
+  "title": "Frequency to digital converters (asynchronous and synchronous)",
+  "author": "Eduardo Holguin",
+  "description": "This chip combines asynchronous and synchronous frequency-to-digital converters, offering two options in a single package.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_FDC_chip.v",
+   "chip.v",
+   "FDC_sincronico.v",
+   "FDC_asincrono.v",
+   "demux.v",
+   "ripple_counter.v",
+   "reg_file.v",
+   "ff_d_fdc.v",
+   "counter.v",
+   "register.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_fountaincoder_top",
+  "repo": "https://github.com/Fountaincoder/multimac",
+  "commit": "fefdb132e3d6ca2aa991921569ef08645a1014db",
+  "title": "multimac",
+  "author": "Jonny Edwards",
+  "description": "a multi use multi-hit dot product accelerator",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v",
+   "deltamadd.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_fpu",
+  "repo": "https://github.com/fabricchip/tt06_um_fpu",
+  "commit": "a0db1e19141ae2860879177c93617f09242a575a",
+  "title": "Dgrid_FPU",
+  "author": "Aravind-Prasad-Abhinav-Prakash",
+  "description": "4 Input FPU for MAC at 40MHZ",
+  "language": "Verilog",
+  "clock_hz": 40000000,
+  "sources": [
+   "tt_um_fpu.v"
+  ],
+  "tiles": "4x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_gray_sobel",
+  "repo": "https://github.com/DianaNatali/tt06_grayscale_sobel",
+  "commit": "eaf1b96ea2117d0325263d196315ca10acfda84c",
+  "title": "Gray scale and Sobel filter",
+  "author": "Diana Natali Maldonado Ramirez",
+  "description": "This project performs grayscale conversion and Sobel filtering with the aim of detecting edges in an image.",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "tt_um_gray_sobel.sv",
+   "top_gray_sobel.sv",
+   "parameters.svh",
+   "sobel_control.sv",
+   "sobel_core.sv",
+   "gray_scale_core.sv",
+   "spi_core.sv",
+   "spi_control.sv",
+   "async_nreset_synchronizers.sv",
+   "LFSR.sv"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_lk_ans_top",
+  "repo": "https://github.com/LK/tt06-ans",
+  "commit": "4573843406d63b90c5c67fc616e9df3d7407973e",
+  "title": "ANS Encoder/Decoder",
+  "author": "Davide Asnaghi & Lenny Khazan",
+  "description": "Asymmetric Numeral Systems Encoder/Decoder",
+  "language": "Verilog",
+  "clock_hz": 25000000,
+  "sources": [
+   "project.v",
+   "loader.v",
+   "encoder.v",
+   "decoder.v"
+  ],
+  "tiles": "2x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_mayrmichael_wave_generator",
+  "repo": "https://github.com/MayrMichael/jku-tt06-wave-generator",
+  "commit": "d1394deb27e4bb8574b11e75e5b4c50c66330528",
+  "title": "Wave Generator",
+  "author": "Michael Mayr",
+  "description": "Generates various functions, such as a sine wave, a sawtooth wave, a triangular wave and a squared wave.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_mayrmichael_wave_generator.v",
+   "wave_generator.v",
+   "strobe_generator.v",
+   "sin_generator.v",
+   "cordic_convergence.v",
+   "cordic_iterative.v",
+   "cordic_slice.v",
+   "top_triangle_generator.v",
+   "counter.v",
+   "triangle_generator.v",
+   "square_puls_generator.v",
+   "spi_master_only_tx_single_cs.v",
+   "spi_master_only_tx.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_mult_2b",
+  "repo": "https://github.com/JuanManuelLopezPasten/Multiplicador-2-bits",
+  "commit": "2b7785c78756712bc2559d37d10868bd9484ee1c",
+  "title": "mult_2b",
+  "author": "Juan Manuel Lpez Pasten",
+  "description": "Multiplixador de 2 bits utilizando compyertas logicas",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_mult_2b.v",
+   "mult_2b.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_neurocore",
+  "repo": "https://github.com/kir486680/tt6_test",
+  "commit": "741cafb8f8a2537e174654d97a534f8a52da5f57",
+  "title": "Neurocore",
+  "author": "Kyrylo Kalashnikov",
+  "description": "2x2 systolic array multiplier using 16bit floats",
+  "language": "Verilog",
+  "clock_hz": 20000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "3x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_rejunity_1_58bit",
+  "repo": "https://github.com/rejunity/tiny-asic-1_58bit-matrix-mul",
+  "commit": "1ba434f7055f036d086b7e4eafff3b8afee1e976",
+  "title": "Ternary 1.58-bit x 8-bit matrix multiplier",
+  "author": "ReJ aka Renaldas Zioma",
+  "description": "Matrix multiplication block for 1.58 bit aka TERNARY weight LLMs",
+  "language": "Verilog",
+  "clock_hz": 48000000,
+  "sources": [
+   "config.v",
+   "1_58bit_mul.v"
+  ],
+  "tiles": "3x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_rejunity_fp4_mul_i8",
+  "repo": "https://github.com/rejunity/tiny-asic-4bit-matrix-mul",
+  "commit": "93309d34987ca0c131b35ac5ef3655d6ed03ac7e",
+  "title": "FP4 x 8-bit matrix multiplier",
+  "author": "ReJ aka Renaldas Zioma",
+  "description": "4-bit floating point (E3M0) x 8-bit matrix multiplier block",
+  "language": "Verilog",
+  "clock_hz": 48000000,
+  "sources": [
+   "config.v",
+   "fp4_mul_i8.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_s1pu11i_simple_nco",
+  "repo": "https://github.com/s1Pu11i/tt06_simple_nco",
+  "commit": "bf302604c0297232d7026f245a7d6e13b826d4f8",
+  "title": "Simple NCO",
+  "author": "s1Pu11i",
+  "description": "Simple NCO which can also output sine, square or sawtooth.",
+  "language": "SystemVerilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_s1pu11i_simple_nco.sv",
+   "simple_nco.sv"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_sap_1",
+  "repo": "https://github.com/kevinwguan/tt06-SAP-1_Computer-",
+  "commit": "5b67f826e2ca3df6ed1a60721ad1e4eb78dd762c",
+  "title": "SAP-1 Computer",
+  "author": "Jonathan Zhou, Rana Singh, Anika Agarwal",
+  "description": "Simple as Possible computer with multiplier and divider into ASIC",
+  "language": "Verilog",
+  "clock_hz": 10000000,
+  "sources": [
+   "tt_um_sap_1.v",
+   "sap_1.v",
+   "clock.v",
+   "pc.v",
+   "memory.v",
+   "reg_a.v",
+   "reg_b.v",
+   "adder.v",
+   "multiplier.v",
+   "divider.v",
+   "ir.v",
+   "controller.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_signed_unsigned_4x4_bit_multiplier",
+  "repo": "https://github.com/jorgenkraghjakobsen/tt06-signed_unsigned_4x4_bit_multiplier",
+  "commit": "458df24213c89872a5568cab7ee7961ac7fd8a4d",
+  "title": "Signed Unsigned multiplyer",
+  "author": "Ole Henrik Moller",
+  "description": "Do a 4x4 multiplication ",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "top.v",
+   "signed_unsigned_4x4_bit_multiplier.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_topTDC",
+  "repo": "https://github.com/jferrer08/latinpractice",
+  "commit": "ad02bf4051a0f0cce24b58344ec7c2722ad6a061",
+  "title": "Convertidor de Tiempo a Digital (TDC)",
+  "author": "Juan Vargas Ferrer & Luis Carlos Alvarez Sim\u00f3n",
+  "description": "El proyecto consiste en el dise\u00f1o de un circuito Front end o interfaz para convertir a digital la se\u00f1al proveniente de un sensor con salida en tiempo.",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_topTDC.v",
+   "topTDC.v",
+   "contadorTDC.v",
+   "RS232_TX.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt06",
+  "project": "tt_um_wallace_hhrb98",
+  "repo": "https://github.com/HHRB98/UACJ-MIE-Wallace",
+  "commit": "bd55b93734a75b8bdb379868bf2132549f2a2078",
+  "title": "UACJ-Wallace multiplier",
+  "author": "UACJ Group A",
+  "description": "Wallace multiplier",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "tt_um_wallace_hhrb98.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_8bitadder",
+  "repo": "https://github.com/jasonkaufmann/tt07-fulladder8bit",
+  "commit": "2b41da0954d1ae978194d643b684a6e1dd676a10",
+  "title": "Ripple Carry Adder 8 bit",
+  "author": "Jason Kaufmann",
+  "description": "Adds two 8 bit numbers together",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_DanielZhu123",
+  "repo": "https://github.com/DanielZhu123/tt07-verilog-Ztemplate",
+  "commit": "3ddd76c9f6fc1224fd3e5f96326baca0d900b30e",
+  "title": "calculator",
+  "author": "ZHU QUANHAO",
+  "description": "input two number and do all kinds of calculation base on it",
+  "language": "SystemVerilog",
+  "clock_hz": 100,
+  "sources": [
+   "project.sv"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_afasolino",
+  "repo": "https://github.com/afasolino/tt06_posit",
+  "commit": "7d8d4bdfd701fd1f2d709ccfa13ee79cec82a348",
+  "title": "integer to posit converter and adder ",
+  "author": "A. Fasolino, G.D. Licciardo, A. Torino, F. Del Prete, C. Parrella",
+  "description": "Our module executes a fixed to posit conversion and an addition",
+  "language": "Verilog",
+  "clock_hz": 30000000,
+  "sources": [
+   "add.v",
+   "data_posit_encoder.v",
+   "Fixed16toPosit16.v",
+   "LeadingZeroCounter_16b.v",
+   "normalizer_16.v",
+   "posit_top_open_hw.v",
+   "right_shifter_sticky_16.v",
+   "right_shifter_sticky_18.v",
+   "tt_um_afasolino.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_aidenfoxivey",
+  "repo": "https://github.com/aidenfoxivey/tt07-verilog-template",
+  "commit": "ad99cd0eea15a6364ec62136f5d11c1434b5e5a8",
+  "title": "CRC-8 CCITT",
+  "author": "Aiden Fox Ivey",
+  "description": "A simple parallel implementation of CRC-8 following CCITT specs. This implies 0x00 is the start value.",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_delay_line_tmng",
+  "repo": "https://github.com/TheZoq2/tt07_delay_line_tmng",
+  "commit": "e6e74ac1af72774bf6ff615e307de2f361247130",
+  "title": "Delay Line Time Multiplexed NAND Gate",
+  "author": "Frans Skarman (TheZoq2)",
+  "description": "A time multiplexed nand gate powered by a giant shift reigster",
+  "language": "Verilog",
+  "clock_hz": 0,
+  "sources": [
+   "spade.sv"
+  ],
+  "tiles": "1x2"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_dusterthefirst_project",
+  "repo": "https://github.com/DusterTheFirst/tt07-bep-decode",
+  "commit": "ae403d4944ff634e624b8e098ec300b116aa458b",
+  "title": "443MHz Manchester Decoding",
+  "author": "Zachary Kohnen",
+  "description": "A manchester decoder and parser for a 433 mhz transmission",
+  "language": "Verilog",
+  "clock_hz": 20000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_multiplier_mbm",
+  "repo": "https://github.com/sreeramtirumalasetty/major",
+  "commit": "6b0a6abe2462a443ed9aebd336ca2717c15b38c9",
+  "title": "Modified Booth Multiplier",
+  "author": "Varun Chandra Pendyala",
+  "description": "The proposed design multiplies two 8bit signed numbers using modified booth algorithm",
+  "language": "Verilog",
+  "clock_hz": 100000000,
+  "sources": [
+   "project.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_njp_micro",
+  "repo": "https://github.com/neilbluejohn/tt07-micro-mult",
+  "commit": "76516adea73d30b3385675bd5d65d8f6ea0e4eae",
+  "title": "MicroCode Multiplier",
+  "author": "Neil Powell",
+  "description": "microcode unit for shift and add multiplication",
+  "language": "Verilog",
+  "clock_hz": 1000,
+  "sources": [
+   "tt_um_njp_micro.v",
+   "ControlUnit.v",
+   "DataPath.v",
+   "Decoder.v",
+   "ALU.v",
+   "MicroCodeROM.v",
+   "Mux2to1V1.v",
+   "Mux2to1V2.v",
+   "ProgramCounter.v",
+   "RegEight.v",
+   "RegFour.v",
+   "TimingGenerator.v",
+   "UniversalShiftReg.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_rajum_iterativeMAC",
+  "repo": "https://github.com/RajuMachupalli/tt07_iterativeMAC",
+  "commit": "7d7c200b932afb45a44b5f1c498fb43aad20e78a",
+  "title": "Iterative MAC",
+  "author": "Raju Machupalli",
+  "description": "Iterative multiply and accumulation unit for ML accelerators",
+  "language": "Verilog",
+  "clock_hz": 50000000,
+  "sources": [
+   "tt_um_rajum_iterativeMAC.v",
+   "adder.v",
+   "multi.v"
+  ],
+  "tiles": "1x1"
+ },
+ {
+  "shuttle": "tt07",
+  "project": "tt_um_revenantx86_tinytpu",
+  "repo": "https://github.com/Revenantx86/tt07-tinytpu",
+  "commit": "cdc35f3558339f664cd42404c190f08a2e85b8d6",
+  "title": "TinyTPU",
+  "author": "Refik",
+  "description": "TPU Unit with 2x2 matrix multiplication support",
+  "language": "Verilog",
+  "clock_hz": 50000,
+  "sources": [
+   "tt_um_revenantx86_tinytpu.v",
+   "dff_mem.v",
+   "input_control.v",
+   "mac.v",
+   "output_control.v",
+   "systolic.v",
+   "tinytpu_top.v"
+  ],
+  "tiles": "1x2"
+ }
+]

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "exploratory-gbt-update",
+      "title": "GBT update using B1, B2 and B4",
+      "queries": [
+        {
+          "id": "family-held-out-results",
+          "source": {
+            "label": "Verified repair histories and held-out predictions",
+            "files": [
+              {
+                "label": "dataset_snapshot.json"
+              },
+              {
+                "label": "summary.json"
+              },
+              {
+                "label": "all_decisions_evaluation.json"
+              },
+              {
+                "label": "verification.json"
+              },
+              {
+                "label": "companion.ipynb"
+              }
+            ],
+            "metricDefinitions": [
+              {
+                "label": "Prediction error",
+                "definition": "Task-weighted Brier error on held-out source groups: mean squared error of continuation-success probabilities. Lower is better."
+              }
+            ],
+            "filters": [
+              "B1, B2 and B4 only; B3 is not downloaded",
+              "234 labelled decision states across 17 tasks",
+              "15 unresolved states excluded from fitting",
+              "jt12 and jt51 share the held-out jotego family",
+              "Every task contributes total weight one"
+            ],
+            "caveats": [
+              "Only six independent repair runs contribute positive continuation examples.",
+              "Exploratory probability prediction does not establish token savings or a usable stopping threshold.",
+              "The constant, preprocessing and GBT are fitted on training groups only.",
+              "Local input integrity was checked; an independent remote B4 checksum inventory was not supplied."
+            ],
+            "evidenceFlow": [
+              {
+                "kind": "validation",
+                "title": "Raw-record reconciliation",
+                "detail": "All 234 labels were independently checked against later accepted candidates; all 8,060 original input files remained unchanged."
+              },
+              {
+                "kind": "validation",
+                "title": "Family-separated testing",
+                "detail": "Ten project/family groups were held out one at a time, with no task or source project shared between training and testing."
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "predictor",
+              "label": "Predictor"
+            },
+            {
+              "field": "error",
+              "label": "Held-out prediction error"
+            }
+          ],
+          "rows": [
+            {
+              "predictor": "Training-only constant",
+              "error": 0.2531016208258451
+            },
+            {
+              "predictor": "history",
+              "error": 0.22259286280020282
+            },
+            {
+              "predictor": "history_sim",
+              "error": 0.18621549399772097
+            },
+            {
+              "predictor": "history_sim_formal",
+              "error": 0.19231625561606297
+            }
+          ],
+          "preview": {
+            "kind": "aggregate",
+            "note": "Four predictors scored on the same 234 labelled states with equal total weight per task.",
+            "totalRows": 234
+          },
+          "methods": [
+            {
+              "language": "calculation",
+              "code": "Task weight per state = 1 / labelled states for that task.\nPrediction error = sum(weight * (probability - label)^2) / sum(weight).\nEach held-out group is scored by a model and constant fitted on the other groups only."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

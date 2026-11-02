@@ -1,0 +1,88 @@
+{
+ "checker": "formal_equivalence/v3",
+ "fixture_sha256": "8820cb5a4228d20873d86817732c3d493c7a6f8e4911fdaf6ff6d40d19c8bf6c",
+ "schema": "loop_limit_probe/v1",
+ "tools": {
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "yosys": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)"
+ },
+ "variants": {
+  "V0": {
+   "cells": null,
+   "formal": {
+    "reason": "tool_error",
+    "result": "UNKNOWN/TIMEOUT"
+   },
+   "formal_error": "elaboration of candidate failed: /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V0/candidate.v:25: ERROR: 2nd expression of procedural for-loop is not constant!",
+   "icarus": {
+    "compile_ok": true,
+    "mismatch_total": 256,
+    "mismatches": 0,
+    "passed": true
+   },
+   "sha256": "8820cb5a4228d20873d86817732c3d493c7a6f8e4911fdaf6ff6d40d19c8bf6c"
+  },
+  "V1": {
+   "cells": [
+    "$adlatch",
+    "$and",
+    "$dlatch",
+    "$logic_not",
+    "$lt",
+    "$mux",
+    "$not",
+    "$reduce_or"
+   ],
+   "formal": {
+    "reason": "scope_violation",
+    "result": "UNKNOWN/TIMEOUT"
+   },
+   "formal_error": "stateful cells after proc: ['$adlatch', '$dlatch']",
+   "icarus": {
+    "compile_ok": true,
+    "mismatch_total": 256,
+    "mismatches": 0,
+    "passed": true
+   },
+   "sha256": "21c64381fc3c5d538f95a148ee9a49d9f27cf773ba37cf9091b14dbfaf330e78"
+  },
+  "V2": {
+   "cells": [
+    "$logic_not",
+    "$lt",
+    "$mux"
+   ],
+   "formal": {
+    "reason": "replay_mismatch",
+    "result": "UNKNOWN/TIMEOUT"
+   },
+   "formal_error": "iverilog did not reproduce the Yosys counterexample: {'simulator': 'Icarus Verilog version 13.0 (stable) (v13_0)', 'reference_outputs': {'y': '00000000'}, 'candidate_outputs': {'y': '00000000'}, 'outputs_differ': False, 'matches_yosys': False, 'confirmed': False}",
+   "icarus": {
+    "compile_ok": true,
+    "mismatch_total": 256,
+    "mismatches": 0,
+    "passed": true
+   },
+   "sha256": "585844f60b5ab4e35b809a0529dac204191399ff12464af51f1d6eb671e3a94d"
+  },
+  "V3": {
+   "cells": [
+    "$logic_not",
+    "$lt",
+    "$mux"
+   ],
+   "formal": {
+    "reason": null,
+    "result": "EQUIVALENT"
+   },
+   "formal_error": "",
+   "icarus": {
+    "compile_ok": true,
+    "mismatch_total": 256,
+    "mismatches": 0,
+    "passed": true
+   },
+   "sha256": "675cf7d21eb157e50cc1503f998e304fb02f4e7eb18583eb3c5b29a856d06bec"
+  }
+ }
+}

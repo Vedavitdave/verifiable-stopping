@@ -1,0 +1,150 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "abr_decompress",
+ "provenance": {
+  "source": "GitHub",
+  "project": "adams-bridge",
+  "project_url": "https://github.com/chipsalliance/adams-bridge",
+  "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+  "audit_id": "ABR-DECOMPRESS",
+  "upstream_file": "src/decompress/rtl/decompress.sv",
+  "local_file": "external_sources/source_audit/adams-bridge/1e4b5f8a82d6/src/decompress/rtl/decompress.sv",
+  "source_sha256": "75ecbe10cbc853dbbab8e40ca80d9c9897a0a34e9f9c6c280fcaa01b5ccbf02a",
+  "license": "Apache-2.0",
+  "license_evidence": "per-file SPDX Apache-2.0 header; repository LICENSE",
+  "screening_record": "work/source_wave_r6/r6_offline.json",
+  "relationship_group": "family:adams-bridge",
+  "relationship_note": "new source family (CHIPS Alliance Caliptra ML-DSA/ML-KEM accelerator); caliptra-rtl's collected axi_addr task is Gisselquist code, a different family"
+ },
+ "reference": {
+  "top": "decompress",
+  "parameters": {},
+  "core_module_name": "pkg_abr_decompress_core",
+  "wrapper_note": "Unmodified upstream files (support_files/v1), renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly.",
+  "support_files": [
+   {
+    "path": "src/abr_top/rtl/abr_params_pkg.sv",
+    "local_file": "external_sources/source_audit/adams-bridge/1e4b5f8a82d6/src/abr_top/rtl/abr_params_pkg.sv",
+    "sha256": "feb1d48ad1ca0345e3b137b1bf444e4202596082ac54edcd774f8351dadc2925",
+    "role": "package",
+    "license_evidence": "per-file header (Apache License, SPDX-License-Identifier: Apache-2.0); repository licence Apache-2.0"
+   },
+   {
+    "path": "src/decompress/rtl/decompress_defines_pkg.sv",
+    "local_file": "external_sources/source_audit/adams-bridge/1e4b5f8a82d6/src/decompress/rtl/decompress_defines_pkg.sv",
+    "sha256": "76ff49def09772f2b4123b52c0ee6182c172b760ac6a9c3bcc20adcc5e4e5cd6",
+    "role": "package",
+    "license_evidence": "per-file header (Apache License, SPDX-License-Identifier: Apache-2.0); repository licence Apache-2.0"
+   }
+  ]
+ },
+ "interface": [
+  {
+   "name": "op_i",
+   "direction": "input",
+   "width": 12
+  },
+  {
+   "name": "mode",
+   "direction": "input",
+   "width": 2
+  },
+  {
+   "name": "op_o",
+   "direction": "output",
+   "width": 12
+  }
+ ],
+ "description": "This circuit implements the ML-KEM decompression step for one 12-bit coefficient, with modulus q = 3329. It is purely combinational: the outputs depend only on the current inputs. op_i is an unsigned 12-bit value and mode selects the operation. For mode 0, 1 and 2 let d be 1, 5 and 11 respectively; op_o is floor((3329 * op_i + 2^(d-1)) / 2^d) reduced modulo 4096 (its low 12 bits). This uses op_i exactly as given, even when op_i >= 3329. For mode 3, op_o = op_i when op_i < 3329 and op_o = op_i - 3329 otherwise.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "one 24-bit product, explicit bit slices per mode",
+   "code": "module TopModule(input [11:0] op_i, input [1:0] mode, output reg [11:0] op_o);\n  wire [23:0] prod = 24'd3329 * {12'd0, op_i};\n  wire [11:0] red = (op_i < 12'd3329) ? op_i : (op_i - 12'd3329);\n  reg [23:0] t;\n  always @(*) begin\n    t = 24'd0;\n    case (mode)\n      2'd0: begin t = prod + 24'd1; op_o = t[12:1]; end\n      2'd1: begin t = prod + 24'd16; op_o = t[16:5]; end\n      2'd2: begin t = prod + 24'd1024; op_o = t[22:11]; end\n      default: op_o = red;\n    endcase\n  end\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "no_rounding",
+   "description": "the 2^(d-1) rounding term is left out",
+   "code": "module TopModule(input [11:0] op_i, input [1:0] mode, output reg [11:0] op_o);\n  wire [23:0] prod = 24'd3329 * {12'd0, op_i};\n  wire [11:0] red = (op_i < 12'd3329) ? op_i : (op_i - 12'd3329);\n  reg [23:0] t;\n  always @(*) begin\n    t = 24'd0;\n    case (mode)\n      2'd0: begin t = prod + 24'd0; op_o = t[12:1]; end\n      2'd1: begin t = prod + 24'd0; op_o = t[16:5]; end\n      2'd2: begin t = prod + 24'd0; op_o = t[22:11]; end\n      default: op_o = red;\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 216,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "mode3_unreduced",
+   "description": "mode 3 passes op_i through without subtracting 3329",
+   "code": "module TopModule(input [11:0] op_i, input [1:0] mode, output reg [11:0] op_o);\n  wire [23:0] prod = 24'd3329 * {12'd0, op_i};\n  wire [11:0] red = (op_i < 12'd3329) ? op_i : (op_i - 12'd3329);\n  reg [23:0] t;\n  always @(*) begin\n    t = 24'd0;\n    case (mode)\n      2'd0: begin t = prod + 24'd1; op_o = t[12:1]; end\n      2'd1: begin t = prod + 24'd16; op_o = t[16:5]; end\n      2'd2: begin t = prod + 24'd1024; op_o = t[22:11]; end\n      default: op_o = op_i;\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 36,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "d_for_mode1",
+   "description": "mode 1 uses d = 4 instead of 5",
+   "code": "module TopModule(input [11:0] op_i, input [1:0] mode, output reg [11:0] op_o);\n  wire [23:0] prod = 24'd3329 * {12'd0, op_i};\n  wire [11:0] red = (op_i < 12'd3329) ? op_i : (op_i - 12'd3329);\n  reg [23:0] t;\n  always @(*) begin\n    t = 24'd0;\n    case (mode)\n      2'd0: begin t = prod + 24'd1; op_o = t[12:1]; end\n      2'd1: begin t = prod + 24'd8; op_o = t[15:4]; end\n      2'd2: begin t = prod + 24'd1024; op_o = t[22:11]; end\n      default: op_o = red;\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 122,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "all four modes",
+   "op_i >= 3329 in every mode",
+   "12-bit truncation"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 16384,
+   "exhaustive": true,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 6144
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 767
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 4094
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r6). Injected bugs are validation controls only; live collection starts from descriptions."
+}

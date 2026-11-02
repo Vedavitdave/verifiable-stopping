@@ -1,0 +1,22 @@
+{
+  "contract": "formal_gate/v1",
+  "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
+  "formal_runs_on": "every compiled candidate",
+  "notice_policy": "formal-reject-notice/v1",
+  "notice_text": "FORMAL CHECK: FAILED. The simulation output above reports 0 mismatches on the sampled test vectors, but a formal equivalence check proved that your design's outputs differ from the required behaviour for at least one input that those sampled vectors did not include. The design is not correct yet.",
+  "notice_sha256": "53eaa553e3132869d1add81bc622966ca736196761fb8779fafd9ddbf5d55303",
+  "task": {
+    "reference_path": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/external_sources/task_packages/v2/oc02_bitscan_ref.sv",
+    "reference_top": "RefModule",
+    "candidate_top": "TopModule",
+    "expected_parameters": {},
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120,
+    "reference_sha256": "951b2cb34e05a3cfab9901ee6befcf1600293413902b940ec1cc625021ed9de9"
+  },
+  "preflight": {
+    "result": "EQUIVALENT",
+    "reason": null,
+    "class": "equivalent"
+  }
+}

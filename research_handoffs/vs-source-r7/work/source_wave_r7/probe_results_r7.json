@@ -1,0 +1,131 @@
+{
+ "schema": "tool_probe_results/v1",
+ "audit_id": "r7",
+ "tool_versions": {
+  "yosys": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)",
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)"
+ },
+ "checker": "formal_equivalence/v3",
+ "passed": [
+  "c910_pmp_comp_hit"
+ ],
+ "failed": {
+  "cva5_fp_sticky": "iverilog",
+  "uhd_fixed_to_float": "iverilog"
+ },
+ "rows": [
+  {
+   "id": "c910_pmp_comp_hit",
+   "top": "ct_pmp_comp_hit",
+   "params": {},
+   "flags": [
+    "strong"
+   ],
+   "assembled_sha256": "76258047c5b9a9e8b5fca19dcd5f782d66dc21b4490dedcb7a96a7904211291a",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "self_equivalence": {
+    "result": "EQUIVALENT",
+    "reason": null,
+    "error": "",
+    "elapsed_s": 0.117,
+    "interface": {
+     "addr_match_mode_x": {
+      "direction": "input",
+      "width": 2,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "mmu_addr_ge_bottom_x": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "mmu_addr_ge_upaddr_x": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "mmu_pmp_pa_y": {
+      "direction": "input",
+      "width": 28,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "pmp_mmu_hit_x": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "pmpaddr_x_value": {
+      "direction": "input",
+      "width": 29,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     }
+    }
+   },
+   "xz_screen": {
+    "ok": true,
+    "mode": "random-4096+corners",
+    "input_bits": 60,
+    "vectors": 4098,
+    "expected_vectors": 4098,
+    "vectors_with_x_or_z": 0
+   },
+   "ok": true,
+   "stage": "done"
+  },
+  {
+   "id": "cva5_fp_sticky",
+   "top": "fp_sticky_tracking",
+   "params": {
+    "INPUT_WIDTH": 24,
+    "SHIFT_WIDTH": 11
+   },
+   "flags": [
+    "strong",
+    "probe-risk"
+   ],
+   "assembled_sha256": "e3528a2fd3e53dc29016a306c633ec5c900abab248d0e521b95b3a641cd1c934",
+   "iverilog": {
+    "exit": 2,
+    "stderr": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_r7/cva5_fp_sticky/reference_assembled.sv:57: syntax error\n/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_r7/cva5_fp_sticky/reference_assembled.sv:57: error: Malformed statement\n"
+   },
+   "ok": false,
+   "stage": "iverilog"
+  },
+  {
+   "id": "uhd_fixed_to_float",
+   "top": "xxs_to_xxf",
+   "params": {
+    "FBITS": 32,
+    "QWIDTH": 16
+   },
+   "flags": [
+    "strong",
+    "related",
+    "probe-risk"
+   ],
+   "assembled_sha256": "742c4091c76d76f88438bd289cd72c33fc2b5800c1dd6c62fe890e2882a192e3",
+   "iverilog": {
+    "exit": 2,
+    "stderr": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r7/work/source_wave_r7/probe_work_r7/uhd_fixed_to_float/reference_assembled.sv:132: error: parameter `WIDTH` not found in `xxs_to_xxf.pe0.binary_enc0`.\n2 error(s) during elaboration.\n"
+   },
+   "ok": false,
+   "stage": "iverilog"
+  }
+ ],
+ "meaning": "PASS = both real tools accept and self-prove the pinned source with these parameters and the simulator shows no x/z outputs on the screened vectors. NOT task qualification."
+}

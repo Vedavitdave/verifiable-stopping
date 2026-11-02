@@ -1,0 +1,124 @@
+{
+  "batch": "pilot-a-r1",
+  "batch_inventory": {
+    "covers": "every file under results/ace/pilot_batch_a except diagnostics/",
+    "files": 1133,
+    "sha256": "c149579fe18e45446cbd1de34c4555fea700294b7a07711298e59884c294194b"
+  },
+  "counts": {
+    "candidate_frontend_unsupported:$clog2": 3,
+    "candidate_frontend_unsupported:break": 3
+  },
+  "note": "Diagnostic only. Not read by the dataset adapter; no record or label is changed.",
+  "schema": "pilot_diagnostics/v1",
+  "unknown_formal_results": [
+    {
+      "candidate_file": "seed_0/oc02_bitscan/candidates/iter_001.v",
+      "candidate_sha256": "974b1a83747128ef56f86673c888fe5be4b71de426220bf56504eb87b7e4d12b",
+      "cause": "candidate_frontend_unsupported:$clog2",
+      "construct": "$clog2",
+      "construct_lines": [
+        5
+      ],
+      "formal_reason": "tool_error",
+      "gate_decision": "continue_fail",
+      "icarus_pinned_test_pass": false,
+      "iteration": 1,
+      "label_effect": "unchanged: an Icarus-failing candidate, recorded as continue_fail",
+      "recorded_candidate_hash": "974b1a83747128ef56f86673c888fe5be4b71de426220bf56504eb87b7e4d12b",
+      "run": "seed_0/oc02_bitscan",
+      "run_termination": "success_gate_unresolved",
+      "yosys_error_line": "elaboration of candidate failed: candidates/iter_001.v:5: ERROR: Failed to evaluate system function `\\$clog2' with non-constant value."
+    },
+    {
+      "candidate_file": "seed_0/oc02_bitscan/candidates/iter_004.v",
+      "candidate_sha256": "82de17142fbda87b9596723ca69a133b461a65e1064350ceecaa6a165617188e",
+      "cause": "candidate_frontend_unsupported:break",
+      "construct": "break",
+      "construct_lines": [
+        13
+      ],
+      "formal_reason": "tool_error",
+      "gate_decision": "halt_unresolved",
+      "icarus_pinned_test_pass": true,
+      "iteration": 4,
+      "label_effect": "unchanged: the run stays censored as success_gate_unresolved",
+      "recorded_candidate_hash": "82de17142fbda87b9596723ca69a133b461a65e1064350ceecaa6a165617188e",
+      "run": "seed_0/oc02_bitscan",
+      "run_termination": "success_gate_unresolved",
+      "yosys_error_line": "elaboration of candidate failed: candidates/iter_004.v:13: ERROR: Can't resolve task name `\\break'."
+    },
+    {
+      "candidate_file": "seed_1/oc02_bitscan/candidates/iter_001.v",
+      "candidate_sha256": "974b1a83747128ef56f86673c888fe5be4b71de426220bf56504eb87b7e4d12b",
+      "cause": "candidate_frontend_unsupported:$clog2",
+      "construct": "$clog2",
+      "construct_lines": [
+        5
+      ],
+      "formal_reason": "tool_error",
+      "gate_decision": "continue_fail",
+      "icarus_pinned_test_pass": false,
+      "iteration": 1,
+      "label_effect": "unchanged: an Icarus-failing candidate, recorded as continue_fail",
+      "recorded_candidate_hash": "974b1a83747128ef56f86673c888fe5be4b71de426220bf56504eb87b7e4d12b",
+      "run": "seed_1/oc02_bitscan",
+      "run_termination": "success_gate_unresolved",
+      "yosys_error_line": "elaboration of candidate failed: candidates/iter_001.v:5: ERROR: Failed to evaluate system function `\\$clog2' with non-constant value."
+    },
+    {
+      "candidate_file": "seed_1/oc02_bitscan/candidates/iter_002.v",
+      "candidate_sha256": "daad4e112e8dbef8d951e0185896e6a54f1b067d89d5fca8a1647733e7b56124",
+      "cause": "candidate_frontend_unsupported:break",
+      "construct": "break",
+      "construct_lines": [
+        11
+      ],
+      "formal_reason": "tool_error",
+      "gate_decision": "halt_unresolved",
+      "icarus_pinned_test_pass": true,
+      "iteration": 2,
+      "label_effect": "unchanged: the run stays censored as success_gate_unresolved",
+      "recorded_candidate_hash": "daad4e112e8dbef8d951e0185896e6a54f1b067d89d5fca8a1647733e7b56124",
+      "run": "seed_1/oc02_bitscan",
+      "run_termination": "success_gate_unresolved",
+      "yosys_error_line": "elaboration of candidate failed: candidates/iter_002.v:11: ERROR: Can't resolve task name `\\break'."
+    },
+    {
+      "candidate_file": "seed_2/oc02_bitscan/candidates/iter_001.v",
+      "candidate_sha256": "974b1a83747128ef56f86673c888fe5be4b71de426220bf56504eb87b7e4d12b",
+      "cause": "candidate_frontend_unsupported:$clog2",
+      "construct": "$clog2",
+      "construct_lines": [
+        5
+      ],
+      "formal_reason": "tool_error",
+      "gate_decision": "continue_fail",
+      "icarus_pinned_test_pass": false,
+      "iteration": 1,
+      "label_effect": "unchanged: an Icarus-failing candidate, recorded as continue_fail",
+      "recorded_candidate_hash": "974b1a83747128ef56f86673c888fe5be4b71de426220bf56504eb87b7e4d12b",
+      "run": "seed_2/oc02_bitscan",
+      "run_termination": "success_gate_unresolved",
+      "yosys_error_line": "elaboration of candidate failed: candidates/iter_001.v:5: ERROR: Failed to evaluate system function `\\$clog2' with non-constant value."
+    },
+    {
+      "candidate_file": "seed_2/oc02_bitscan/candidates/iter_002.v",
+      "candidate_sha256": "8ebe2c7f24f40a826fdc5b7c89e014fc9818c8fb217374d9374a921aba31577c",
+      "cause": "candidate_frontend_unsupported:break",
+      "construct": "break",
+      "construct_lines": [
+        10
+      ],
+      "formal_reason": "tool_error",
+      "gate_decision": "halt_unresolved",
+      "icarus_pinned_test_pass": true,
+      "iteration": 2,
+      "label_effect": "unchanged: the run stays censored as success_gate_unresolved",
+      "recorded_candidate_hash": "8ebe2c7f24f40a826fdc5b7c89e014fc9818c8fb217374d9374a921aba31577c",
+      "run": "seed_2/oc02_bitscan",
+      "run_termination": "success_gate_unresolved",
+      "yosys_error_line": "elaboration of candidate failed: candidates/iter_002.v:10: ERROR: Can't resolve task name `\\break'."
+    }
+  ]
+}

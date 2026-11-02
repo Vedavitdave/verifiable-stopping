@@ -1,0 +1,242 @@
+{
+  "checks": {
+    "candidates": [
+      {
+        "exhaustive_distinguishing_share": 0.0,
+        "exhaustive_seconds": 0.526,
+        "expect": "correct",
+        "formal": "EQUIVALENT",
+        "formal_class": "equivalent",
+        "formal_reason": null,
+        "formal_seconds": 0.049,
+        "id": "P1",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "semantic_rewrite",
+        "language_violations": [],
+        "ok": true,
+        "sampled_icarus_passed": true,
+        "sampled_mismatches": 0,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 558,
+        "sampled_seconds": 0.022
+      },
+      {
+        "exhaustive_distinguishing_share": 0.9997406005859375,
+        "exhaustive_seconds": 0.548,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.1,
+        "id": "W1",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "lowest_priority",
+        "language_violations": [],
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 541,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 558,
+        "sampled_seconds": 0.022
+      },
+      {
+        "exhaustive_distinguishing_share": 0.491302490234375,
+        "exhaustive_seconds": 0.539,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.1,
+        "id": "W2",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "highest_priority",
+        "language_violations": [],
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 255,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 558,
+        "sampled_seconds": 0.024
+      },
+      {
+        "exhaustive_distinguishing_share": 0.935028076171875,
+        "exhaustive_seconds": 0.559,
+        "expect": "wrong",
+        "formal": "COUNTEREXAMPLE",
+        "formal_class": "counterexample",
+        "formal_reason": null,
+        "formal_seconds": 0.079,
+        "id": "W3",
+        "implied_miss_probability_pinned_random": null,
+        "kind": "xor_instead_of_or",
+        "language_violations": [],
+        "ok": true,
+        "sampled_icarus_passed": false,
+        "sampled_mismatches": 493,
+        "sampled_missed_a_wrong_candidate": false,
+        "sampled_samples": 558,
+        "sampled_seconds": 0.025
+      }
+    ],
+    "gate_preflight": {
+      "class": "equivalent",
+      "ok": true,
+      "reason": null,
+      "result": "EQUIVALENT"
+    },
+    "integrity": {
+      "hashes_match": true,
+      "rebuild_identical": true
+    },
+    "reference_self": {
+      "compile_ok": true,
+      "compile_output": null,
+      "icarus_passed": true,
+      "mismatches": 0,
+      "ok": true,
+      "samples": 558,
+      "x_ref_samples": 0
+    },
+    "scripted_gated_run": {
+      "decisions": [
+        "continue_fail",
+        "formal_reject",
+        "accept"
+      ],
+      "expectations": {
+        "decisions": true,
+        "diagnostic": true,
+        "disagreement_reported": true,
+        "features_state1": true,
+        "features_state2": true,
+        "gate_contract_v2": true,
+        "labels": true,
+        "language_features": true,
+        "language_label_from_later_success": true,
+        "language_not_progress": true,
+        "language_not_simulated": true,
+        "language_notice_shown": true,
+        "language_reject_first": true,
+        "language_violation_recorded": true,
+        "notice_on_reject_only": true,
+        "reject_not_progress": true,
+        "sim_pass_per_candidate": true,
+        "terminal": true
+      },
+      "features": [
+        {
+          "best_mismatch_fraction_so_far": 0.9695340501792115,
+          "candidate_index": 2,
+          "candidate_lines": 23,
+          "compile_failures_so_far": 0,
+          "cumulative_tokens": 600,
+          "current_rung": 0,
+          "distinct_actions_so_far": 2,
+          "duplicate_generations_so_far": 0,
+          "formal_cex_output_bit_fraction": 0.25,
+          "formal_reject_last": 0,
+          "formal_rejects_so_far": 0,
+          "formal_unknown_last": 0,
+          "highest_rung_so_far": 0,
+          "language_reject_last": 0,
+          "language_rejects_so_far": 1,
+          "last_compiled": 1,
+          "last_edit_fraction": 0.8517699115044248,
+          "last_step_tokens": 300,
+          "min_novelty": 0.8517699115044248,
+          "mismatch_fraction_change": null,
+          "no_improvement_streak": 0,
+          "remaining_budget": 18,
+          "sim_first_mismatch_index": 1,
+          "sim_mismatch_fraction": 0.9695340501792115,
+          "sim_outputs_mismatching_fraction": 1.0,
+          "sim_pass_last": 0,
+          "sim_unknown": 0,
+          "truncated_generations_so_far": 0
+        },
+        {
+          "best_mismatch_fraction_so_far": 0.9695340501792115,
+          "candidate_index": 3,
+          "candidate_lines": 12,
+          "compile_failures_so_far": 0,
+          "cumulative_tokens": 900,
+          "current_rung": 0,
+          "distinct_actions_so_far": 2,
+          "duplicate_generations_so_far": 0,
+          "formal_cex_output_bit_fraction": 0.25,
+          "formal_reject_last": 1,
+          "formal_rejects_so_far": 1,
+          "formal_unknown_last": 0,
+          "highest_rung_so_far": 0,
+          "language_reject_last": 0,
+          "language_rejects_so_far": 1,
+          "last_compiled": 1,
+          "last_edit_fraction": 0.8494423791821561,
+          "last_step_tokens": 300,
+          "min_novelty": 0.21224489795918366,
+          "mismatch_fraction_change": null,
+          "no_improvement_streak": 1,
+          "remaining_budget": 17,
+          "sim_first_mismatch_index": null,
+          "sim_mismatch_fraction": null,
+          "sim_outputs_mismatching_fraction": 0.0,
+          "sim_pass_last": 1,
+          "sim_unknown": 0,
+          "truncated_generations_so_far": 0
+        }
+      ],
+      "formal_reject_step": "exercised",
+      "formal_seconds": [
+        0.107,
+        0.082,
+        0.05
+      ],
+      "icarus_seconds": [
+        0.0233,
+        0.0236,
+        0.0221
+      ],
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "language_reject_step": "exercised",
+      "ok": true,
+      "rare_input": "0000000000000101",
+      "run_dir": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/task_validation/hazard3_onehot_encode_20261025T150303/scripted/run"
+    }
+  },
+  "package": {
+    "files": {
+      "hazard3_onehot_encode_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+      "hazard3_onehot_encode_prompt.txt": "ed08cc3c41a43583a39d65bec62e32b8dbfd39246c63d7579c195e251734bb64",
+      "hazard3_onehot_encode_ref.sv": "5dc677807b6dcfedfe3f8e37ba6cc685189bb6a3662d00d8760dc63420f53788",
+      "hazard3_onehot_encode_test.sv": "2d46b7b96ef659464787f4facf23e1f8e302b0096ee11a2b8369275fba06ab0c"
+    },
+    "test": {
+      "directed_vectors": 46,
+      "input_bits": 16,
+      "mode": "directed+uniform_random",
+      "random_vectors": 512,
+      "seed": 3179497821,
+      "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+      "share_of_input_space": 0.0084686279296875,
+      "vector_rule": "vector_rule/v1",
+      "vectors": 558,
+      "vectors_sha256": "4c3cde955e528f72763f53f1e39f688f818029cbe29d7b81368c0233c72063c2"
+    }
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "candidates_ok": "4/4",
+    "gate_preflight": true,
+    "integrity": true,
+    "reference_self": true,
+    "sampled_test_missed": [],
+    "scripted_gated_run": true,
+    "stage_errors": []
+  },
+  "task_id": "hazard3_onehot_encode",
+  "work_dir": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/external_sources/task_validation/hazard3_onehot_encode_20261025T150303"
+}

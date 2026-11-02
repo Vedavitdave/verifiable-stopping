@@ -1,0 +1,122 @@
+[
+  {
+    "batch": "collection_b1",
+    "candidate_hashes_checked": 52,
+    "runs": 9,
+    "report_totals": {
+      "candidates": 52,
+      "formal_rejections": 0,
+      "formal_s": 4.48,
+      "icarus_s": 5.73,
+      "language_rejections": 6,
+      "model_wall_s": 274.8,
+      "runs_expected": 9,
+      "runs_recorded": 9,
+      "runs_with_formal_rejection": 0,
+      "runs_with_language_rejection": 2,
+      "status": {
+        "action_exhausted": 0,
+        "cap": 1,
+        "interrupted": 0,
+        "other": 0,
+        "solved": 7,
+        "unresolved": 1
+      },
+      "tokens": 154009,
+      "truncated_calls": 0
+    },
+    "rows": 44,
+    "labelled": 29,
+    "censored": 15,
+    "labels": {
+      "1": 10,
+      "None": 15,
+      "0": 19
+    },
+    "all_rows_rebuilt_identically": true,
+    "timing_rounding_differences": [],
+    "scope": "Local downloaded files checked; no remote checksum inventory was supplied for B4."
+  },
+  {
+    "batch": "collection_b2",
+    "candidate_hashes_checked": 89,
+    "runs": 6,
+    "report_totals": {
+      "candidates": 89,
+      "formal_rejections": 0,
+      "formal_s": 8.02,
+      "icarus_s": 12.56,
+      "language_rejections": 3,
+      "model_wall_s": 785.7,
+      "runs_expected": 6,
+      "runs_recorded": 6,
+      "runs_with_formal_rejection": 0,
+      "runs_with_language_rejection": 2,
+      "status": {
+        "action_exhausted": 0,
+        "cap": 4,
+        "interrupted": 0,
+        "other": 0,
+        "solved": 2,
+        "unresolved": 0
+      },
+      "tokens": 424545,
+      "truncated_calls": 1
+    },
+    "rows": 83,
+    "labelled": 83,
+    "censored": 0,
+    "labels": {
+      "0": 76,
+      "1": 7
+    },
+    "all_rows_rebuilt_identically": true,
+    "timing_rounding_differences": [
+      {
+        "task": "cvw_comparator16",
+        "field": "icarus_s",
+        "rebuilt": 1.899,
+        "saved": 1.9,
+        "reason": "at most one millisecond at the recorded rounding precision; Python 3.11 vs 3.14 summation"
+      }
+    ],
+    "scope": "Local downloaded files checked; no remote checksum inventory was supplied for B4."
+  },
+  {
+    "batch": "collection_b4",
+    "candidate_hashes_checked": 130,
+    "runs": 8,
+    "report_totals": {
+      "candidates": 130,
+      "formal_rejections": 0,
+      "formal_s": 10.94,
+      "icarus_s": 11.31,
+      "language_rejections": 16,
+      "model_wall_s": 1137.9,
+      "runs_expected": 8,
+      "runs_recorded": 8,
+      "runs_with_formal_rejection": 0,
+      "runs_with_language_rejection": 2,
+      "status": {
+        "action_exhausted": 0,
+        "cap": 6,
+        "interrupted": 0,
+        "other": 0,
+        "solved": 2,
+        "unresolved": 0
+      },
+      "tokens": 670864,
+      "truncated_calls": 2
+    },
+    "rows": 122,
+    "labelled": 122,
+    "censored": 0,
+    "labels": {
+      "0": 114,
+      "1": 8
+    },
+    "all_rows_rebuilt_identically": true,
+    "timing_rounding_differences": [],
+    "scope": "Local downloaded files checked; no remote checksum inventory was supplied for B4."
+  }
+]

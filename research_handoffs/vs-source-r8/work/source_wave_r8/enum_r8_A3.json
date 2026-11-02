@@ -1,0 +1,4302 @@
+[
+ {
+  "repo": "AeroX2_tt06-jrb8-computer@b128befda85f",
+  "commit": "b128befda85fcb04d8c6914b6747ca0551debb1f",
+  "path": "src/alu.sv",
+  "modules": [
+   "alu"
+  ],
+  "logic_lines": 167,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 167"
+  ]
+ },
+ {
+  "repo": "AeroX2_tt06-jrb8-computer@b128befda85f",
+  "commit": "b128befda85fcb04d8c6914b6747ca0551debb1f",
+  "path": "src/cmp.sv",
+  "modules": [
+   "cmp"
+  ],
+  "logic_lines": 26,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "AeroX2_tt06-jrb8-computer@b128befda85f",
+  "commit": "b128befda85fcb04d8c6914b6747ca0551debb1f",
+  "path": "src/cu.sv",
+  "modules": [
+   "cu"
+  ],
+  "logic_lines": 155,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 155"
+  ]
+ },
+ {
+  "repo": "AeroX2_tt06-jrb8-computer@b128befda85f",
+  "commit": "b128befda85fcb04d8c6914b6747ca0551debb1f",
+  "path": "src/jmp.sv",
+  "modules": [
+   "jmp"
+  ],
+  "logic_lines": 63,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "AeroX2_tt06-jrb8-computer@b128befda85f",
+  "commit": "b128befda85fcb04d8c6914b6747ca0551debb1f",
+  "path": "src/spi.sv",
+  "modules": [
+   "spi"
+  ],
+  "logic_lines": 129,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "AeroX2_tt06-jrb8-computer@b128befda85f",
+  "commit": "b128befda85fcb04d8c6914b6747ca0551debb1f",
+  "path": "src/tt_um_aerox2_jrb8_computer.sv",
+  "modules": [
+   "tt_um_aerox2_jrb8_computer"
+  ],
+  "logic_lines": 203,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 203"
+  ]
+ },
+ {
+  "repo": "AlexHoferW23_jku-tt06-averagefilter@11bfa04aa870",
+  "commit": "11bfa04aa8700c687b1a24be29b2cee7ca6896b7",
+  "path": "src/tt_um_moving_average.v",
+  "modules": [
+   "tt_um_moving_average"
+  ],
+  "logic_lines": 80,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "AlexHoferW23_jku-tt06-averagefilter@11bfa04aa870",
+  "commit": "11bfa04aa8700c687b1a24be29b2cee7ca6896b7",
+  "path": "src/tt_um_moving_average_master.v",
+  "modules": [
+   "tt_um_moving_average_master"
+  ],
+  "logic_lines": 93,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "DeusJR_generador3f@c66fb9b5dba7",
+  "commit": "c66fb9b5dba770e2746fa7081f38bafcd1d37680",
+  "path": "src/g3f.v",
+  "modules": [
+   "g3f"
+  ],
+  "logic_lines": 35,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "DeusJR_generador3f@c66fb9b5dba7",
+  "commit": "c66fb9b5dba770e2746fa7081f38bafcd1d37680",
+  "path": "src/tt_um_g3f.v",
+  "modules": [
+   "tt_um_g3f"
+  ],
+  "logic_lines": 16,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:g3f"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.375,
+  "norm_sha": "92cb4f4d4408555a",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:g3f"
+  ]
+ },
+ {
+  "repo": "Electom_tt08_CSA_4bits@213ea903e947",
+  "commit": "213ea903e947a2fbc5415d67e893da5d43385ffe",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_Electom_cla_4bits"
+  ],
+  "logic_lines": 47,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "JamesTimothyMeech_TT06-beta@52f9da938c72",
+  "commit": "52f9da938c72d4fa6970acac83839390bc689288",
+  "path": "src/cells.v",
+  "modules": [
+   "buffer_cell",
+   "and_cell",
+   "or_cell",
+   "xor_cell",
+   "nand_cell",
+   "not_cell",
+   "mux_cell",
+   "dff_cell",
+   "dffsr_cell"
+  ],
+  "logic_lines": 77,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=9",
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "JamesTimothyMeech_TT06-beta@52f9da938c72",
+  "commit": "52f9da938c72d4fa6970acac83839390bc689288",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_wokwi_395134712676183041"
+  ],
+  "logic_lines": 115,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:dff_cell,not_cell"
+  ],
+  "license_header": [],
+  "overlap_top": 0.165,
+  "norm_sha": "cae37580d20375e5",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "NicoRathmayr_jku-tt06-Digitaler-Filter@9c7fb254f298",
+  "commit": "9c7fb254f298a02c8900c089bf1838d160e7b945",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_example"
+  ],
+  "logic_lines": 15,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.53,
+  "norm_sha": "b16bce67771decbe",
+  "status": "shape_eligible",
+  "reasons": []
+ },
+ {
+  "repo": "NicoRathmayr_jku-tt06-Digitaler-Filter@9c7fb254f298",
+  "commit": "9c7fb254f298a02c8900c089bf1838d160e7b945",
+  "path": "src/tt_um_digitaler_filter_rathmayr.v",
+  "modules": [
+   "tt_um_digitaler_filter_rathmayr"
+  ],
+  "logic_lines": 61,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "Ravenslofty_tt07-chess@345eb53a8432",
+  "commit": "345eb53a8432fd1dd7c0ba993eaaf76f79908fe0",
+  "path": "src/arb.sv",
+  "modules": [
+   "arb_unit",
+   "arb"
+  ],
+  "logic_lines": 64,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=2"
+  ]
+ },
+ {
+  "repo": "Ravenslofty_tt07-chess@345eb53a8432",
+  "commit": "345eb53a8432fd1dd7c0ba993eaaf76f79908fe0",
+  "path": "src/board.sv",
+  "modules": [
+   "board"
+  ],
+  "logic_lines": 132,
+  "input_bits": 18,
+  "output_bits": 8,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ],
+   [
+    "state_mode",
+    "input",
+    3
+   ],
+   [
+    "mask_mode",
+    "input",
+    2
+   ],
+   [
+    "wtm",
+    "input",
+    1
+   ],
+   [
+    "write_bus",
+    "input",
+    4
+   ],
+   [
+    "ss1",
+    "input",
+    6
+   ],
+   [
+    "data_out",
+    "output",
+    7
+   ],
+   [
+    "illegal",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:arb,square"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.147,
+  "norm_sha": "bd303a9b5b0190c8",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:arb,square"
+  ]
+ },
+ {
+  "repo": "Ravenslofty_tt07-chess@345eb53a8432",
+  "commit": "345eb53a8432fd1dd7c0ba993eaaf76f79908fe0",
+  "path": "src/spi_rxtx.sv",
+  "modules": [
+   "spi_rxtx"
+  ],
+  "logic_lines": 71,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "Ravenslofty_tt07-chess@345eb53a8432",
+  "commit": "345eb53a8432fd1dd7c0ba993eaaf76f79908fe0",
+  "path": "src/square.sv",
+  "modules": [
+   "square"
+  ],
+  "logic_lines": 278,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 278"
+  ]
+ },
+ {
+  "repo": "Ravenslofty_tt07-chess@345eb53a8432",
+  "commit": "345eb53a8432fd1dd7c0ba993eaaf76f79908fe0",
+  "path": "src/top.sv",
+  "modules": [
+   "tt_um_chess"
+  ],
+  "logic_lines": 242,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 242"
+  ]
+ },
+ {
+  "repo": "RebeccaRGB_hardware-utf8@18d5793bb77d",
+  "commit": "18d5793bb77dfba79794e0a83d0ae59432ace696",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_rebeccargb_hardware_utf8"
+  ],
+  "logic_lines": 47,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:hardware_utf8"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.24,
+  "norm_sha": "f701f4fe7853af10",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:hardware_utf8"
+  ]
+ },
+ {
+  "repo": "RebeccaRGB_hardware-utf8@18d5793bb77d",
+  "commit": "18d5793bb77dfba79794e0a83d0ae59432ace696",
+  "path": "src/utf8.v",
+  "modules": [
+   "hardware_utf8"
+  ],
+  "logic_lines": 502,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 502"
+  ]
+ },
+ {
+  "repo": "Richard28277_4bit_alu@cbe1d323580a",
+  "commit": "cbe1d323580ab6f76fbbe0389392dcea2947bb92",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_Richard28277"
+  ],
+  "logic_lines": 105,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "RobinH08_JKU-TT06-FlappyBird@f54fd427c14d",
+  "commit": "f54fd427c14ddd43bb08fd5228d63664ad9b856c",
+  "path": "src/action.v",
+  "modules": [
+   "action"
+  ],
+  "logic_lines": 106,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "RobinH08_JKU-TT06-FlappyBird@f54fd427c14d",
+  "commit": "f54fd427c14ddd43bb08fd5228d63664ad9b856c",
+  "path": "src/display.v",
+  "modules": [
+   "display"
+  ],
+  "logic_lines": 51,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "RobinH08_JKU-TT06-FlappyBird@f54fd427c14d",
+  "commit": "f54fd427c14ddd43bb08fd5228d63664ad9b856c",
+  "path": "src/get_input.v",
+  "modules": [
+   "get_input"
+  ],
+  "logic_lines": 51,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "RobinH08_JKU-TT06-FlappyBird@f54fd427c14d",
+  "commit": "f54fd427c14ddd43bb08fd5228d63664ad9b856c",
+  "path": "src/tt_um_flappy_bird.v",
+  "modules": [
+   "tt_um_flappy_bird"
+  ],
+  "logic_lines": 105,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "The-Chairman_tt07-verilog-template@7b4a2c96e89d",
+  "commit": "7b4a2c96e89d08e0067d8a5671f1c50d78d45145",
+  "path": "src/project.v",
+  "modules": [
+   "top",
+   "tt_um_The_Chairman_send_receive",
+   "my_design"
+  ],
+  "logic_lines": 270,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=3",
+   "A2 sequential/initial",
+   "A3 size 270"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt-micro-tiles-container@e84d855bbc12",
+  "commit": "e84d855bbc12778fc96a18afa38a397d89b070c6",
+  "path": "macros/rtl/tt_um_MichaelBell_shift_compute.v",
+  "modules": [
+   "tt_um_MichaelBell_shift_compute"
+  ],
+  "logic_lines": 7,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 7"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt-micro-tiles-container@e84d855bbc12",
+  "commit": "e84d855bbc12778fc96a18afa38a397d89b070c6",
+  "path": "macros/rtl/tt_um_micro_gfg_development_cic.v",
+  "modules": [
+   "tt_um_micro_gfg_development_cic"
+  ],
+  "logic_lines": 7,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 7"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt-micro-tiles-container@e84d855bbc12",
+  "commit": "e84d855bbc12778fc96a18afa38a397d89b070c6",
+  "path": "macros/rtl/tt_um_watbulb_sync_fifo.v",
+  "modules": [
+   "tt_um_watbulb_sync_fifo"
+  ],
+  "logic_lines": 7,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 7"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt-micro-tiles-container@e84d855bbc12",
+  "commit": "e84d855bbc12778fc96a18afa38a397d89b070c6",
+  "path": "macros/tt_um_MichaelBell_shift_compute.v",
+  "modules": [
+   "tt_um_MichaelBell_shift_compute"
+  ],
+  "logic_lines": 2008,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 2008"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt-micro-tiles-container@e84d855bbc12",
+  "commit": "e84d855bbc12778fc96a18afa38a397d89b070c6",
+  "path": "macros/tt_um_micro_gfg_development_cic.v",
+  "modules": [
+   "tt_um_micro_gfg_development_cic"
+  ],
+  "logic_lines": 1680,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 1680"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt-micro-tiles-container@e84d855bbc12",
+  "commit": "e84d855bbc12778fc96a18afa38a397d89b070c6",
+  "path": "macros/tt_um_watbulb_sync_fifo.v",
+  "modules": [
+   "tt_um_watbulb_sync_fifo"
+  ],
+  "logic_lines": 2194,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 2194"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt-micro-tiles-container@e84d855bbc12",
+  "commit": "e84d855bbc12778fc96a18afa38a397d89b070c6",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_micro_tiles_container"
+  ],
+  "logic_lines": 41,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:tt_um_MichaelBell_shift_compute,tt_um_micro_gfg_development_cic,tt_um_micro_test,tt_um_watbulb_sync_fifo"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.268,
+  "norm_sha": "d24e23f6a773748c",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:tt_um_MichaelBell_shift_compute,tt_um_micro_gfg_development_cic,tt_um_micro_test,tt_um_watbulb_sync_fifo"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt06-dffram-example@c77deb5d025a",
+  "commit": "c77deb5d025a2d9d9768a33aeeea6332ec20ea20",
+  "path": "macros/RAM32.nl.v",
+  "modules": [
+   "RAM32"
+  ],
+  "logic_lines": 13635,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 13635"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt06-dffram-example@c77deb5d025a",
+  "commit": "c77deb5d025a2d9d9768a33aeeea6332ec20ea20",
+  "path": "macros/RAM32.pnl.v",
+  "modules": [
+   "RAM32"
+  ],
+  "logic_lines": 31371,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 31371"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt06-dffram-example@c77deb5d025a",
+  "commit": "c77deb5d025a2d9d9768a33aeeea6332ec20ea20",
+  "path": "src/RAM32.v",
+  "modules": [
+   "RAM32"
+  ],
+  "logic_lines": 24,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt06-dffram-example@c77deb5d025a",
+  "commit": "c77deb5d025a2d9d9768a33aeeea6332ec20ea20",
+  "path": "src/dffram.v",
+  "modules": [
+   "tt_um_urish_dffram"
+  ],
+  "logic_lines": 47,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt08-micro-tiles-container-group2@94dc894a789e",
+  "commit": "94dc894a789e7e3273e5077a11b4ea235b98b7aa",
+  "path": "macros/rtl/tt_um_htfab_micro_maze.v",
+  "modules": [
+   "tt_um_htfab_micro_maze"
+  ],
+  "logic_lines": 7,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 7"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt08-micro-tiles-container-group2@94dc894a789e",
+  "commit": "94dc894a789e7e3273e5077a11b4ea235b98b7aa",
+  "path": "macros/rtl/tt_um_micro_gfg_development_nco.v",
+  "modules": [
+   "tt_um_micro_gfg_development_nco"
+  ],
+  "logic_lines": 7,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 7"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt08-micro-tiles-container-group2@94dc894a789e",
+  "commit": "94dc894a789e7e3273e5077a11b4ea235b98b7aa",
+  "path": "macros/rtl/tt_um_wokwi_408272151035187201.v",
+  "modules": [
+   "tt_um_wokwi_408272151035187201"
+  ],
+  "logic_lines": 7,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 7"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt08-micro-tiles-container-group2@94dc894a789e",
+  "commit": "94dc894a789e7e3273e5077a11b4ea235b98b7aa",
+  "path": "macros/tt_um_htfab_micro_maze.v",
+  "modules": [
+   "tt_um_htfab_micro_maze"
+  ],
+  "logic_lines": 2363,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 2363"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt08-micro-tiles-container-group2@94dc894a789e",
+  "commit": "94dc894a789e7e3273e5077a11b4ea235b98b7aa",
+  "path": "macros/tt_um_micro_gfg_development_nco.v",
+  "modules": [
+   "tt_um_micro_gfg_development_nco"
+  ],
+  "logic_lines": 2252,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 2252"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt08-micro-tiles-container-group2@94dc894a789e",
+  "commit": "94dc894a789e7e3273e5077a11b4ea235b98b7aa",
+  "path": "macros/tt_um_wokwi_408272151035187201.v",
+  "modules": [
+   "tt_um_wokwi_408272151035187201"
+  ],
+  "logic_lines": 1259,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 1259"
+  ]
+ },
+ {
+  "repo": "TinyTapeout_tt08-micro-tiles-container-group2@94dc894a789e",
+  "commit": "94dc894a789e7e3273e5077a11b4ea235b98b7aa",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_micro_tiles_container_group2"
+  ],
+  "logic_lines": 41,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:tt_um_htfab_micro_maze,tt_um_micro_gfg_development_nco,tt_um_micro_test,tt_um_wokwi_408272151035187201"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.268,
+  "norm_sha": "422df3920744743f",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:tt_um_htfab_micro_maze,tt_um_micro_gfg_development_nco,tt_um_micro_test,tt_um_wokwi_408272151035187201"
+  ]
+ },
+ {
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "commit": "dbdd7c07f17e7abcd619f34b3c8fa26e3e5d2ef4",
+  "path": "src/adder.v",
+  "modules": [
+   "adder"
+  ],
+  "logic_lines": 7,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 7"
+  ]
+ },
+ {
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "commit": "dbdd7c07f17e7abcd619f34b3c8fa26e3e5d2ef4",
+  "path": "src/adder5bit16way.v",
+  "modules": [
+   "adder5bit16way"
+  ],
+  "logic_lines": 11,
+  "input_bits": 16,
+  "output_bits": 5,
+  "ports": [
+   [
+    "in",
+    "input",
+    16
+   ],
+   [
+    "out",
+    "output",
+    5
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.263,
+  "norm_sha": "12a54ebede4fdb21",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "commit": "dbdd7c07f17e7abcd619f34b3c8fa26e3e5d2ef4",
+  "path": "src/cic.v",
+  "modules": [
+   "cic"
+  ],
+  "logic_lines": 40,
+  "input_bits": 8,
+  "output_bits": 24,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "dec_clk",
+    "input",
+    1
+   ],
+   [
+    "rst",
+    "input",
+    1
+   ],
+   [
+    "in",
+    "input",
+    5
+   ],
+   [
+    "out",
+    "output",
+    24
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:integrator,op_differentiator"
+  ],
+  "license_header": [],
+  "overlap_top": 0.296,
+  "norm_sha": "a9512c88fcc756a2",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "commit": "dbdd7c07f17e7abcd619f34b3c8fa26e3e5d2ef4",
+  "path": "src/ddr_to_sdr.v",
+  "modules": [
+   "ddr_to_sdr"
+  ],
+  "logic_lines": 28,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "commit": "dbdd7c07f17e7abcd619f34b3c8fa26e3e5d2ef4",
+  "path": "src/differentiator.v",
+  "modules": [
+   "differentiator"
+  ],
+  "logic_lines": 17,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "commit": "dbdd7c07f17e7abcd619f34b3c8fa26e3e5d2ef4",
+  "path": "src/i2s_bus.v",
+  "modules": [
+   "i2s_bus"
+  ],
+  "logic_lines": 36,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "commit": "dbdd7c07f17e7abcd619f34b3c8fa26e3e5d2ef4",
+  "path": "src/incrementor.v",
+  "modules": [
+   "incrementor"
+  ],
+  "logic_lines": 16,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "commit": "dbdd7c07f17e7abcd619f34b3c8fa26e3e5d2ef4",
+  "path": "src/integrator.v",
+  "modules": [
+   "integrator"
+  ],
+  "logic_lines": 15,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "commit": "dbdd7c07f17e7abcd619f34b3c8fa26e3e5d2ef4",
+  "path": "src/multi_ddr_to_sdr.v",
+  "modules": [
+   "multi_ddr_to_sdr"
+  ],
+  "logic_lines": 20,
+  "input_bits": 10,
+  "output_bits": 16,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst",
+    "input",
+    1
+   ],
+   [
+    "ddr_data",
+    "input",
+    8
+   ],
+   [
+    "sdr_data_0",
+    "output",
+    8
+   ],
+   [
+    "sdr_data_1",
+    "output",
+    8
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:ddr_to_sdr"
+  ],
+  "license_header": [],
+  "overlap_top": 0.434,
+  "norm_sha": "3fda882510cb1861",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "commit": "dbdd7c07f17e7abcd619f34b3c8fa26e3e5d2ef4",
+  "path": "src/mux.v",
+  "modules": [
+   "mux4to1"
+  ],
+  "logic_lines": 13,
+  "input_bits": 98,
+  "output_bits": 24,
+  "ports": [
+   [
+    "sel",
+    "input",
+    2
+   ],
+   [
+    "d0",
+    "input",
+    24
+   ],
+   [
+    "d1",
+    "input",
+    24
+   ],
+   [
+    "d2",
+    "input",
+    24
+   ],
+   [
+    "d3",
+    "input",
+    24
+   ],
+   [
+    "y",
+    "output",
+    24
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.519,
+  "norm_sha": "65923e7d8080d48f",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "commit": "dbdd7c07f17e7abcd619f34b3c8fa26e3e5d2ef4",
+  "path": "src/mux_shift.v",
+  "modules": [
+   "mux_shift"
+  ],
+  "logic_lines": 22,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "commit": "dbdd7c07f17e7abcd619f34b3c8fa26e3e5d2ef4",
+  "path": "src/op_differentiator.v",
+  "modules": [
+   "op_differentiator"
+  ],
+  "logic_lines": 69,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "commit": "dbdd7c07f17e7abcd619f34b3c8fa26e3e5d2ef4",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_16_mic_beamformer_arghunter"
+  ],
+  "logic_lines": 34,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:top_module"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.307,
+  "norm_sha": "3a188969eb66562a",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:top_module"
+  ]
+ },
+ {
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "commit": "dbdd7c07f17e7abcd619f34b3c8fa26e3e5d2ef4",
+  "path": "src/top_module.v",
+  "modules": [
+   "top_module"
+  ],
+  "logic_lines": 58,
+  "input_bits": 11,
+  "output_bits": 1,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "dec_clk",
+    "input",
+    1
+   ],
+   [
+    "rst",
+    "input",
+    1
+   ],
+   [
+    "in",
+    "input",
+    8
+   ],
+   [
+    "out",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:adder5bit16way,cic,i2s_bus,multi_ddr_to_sdr"
+  ],
+  "license_header": [],
+  "overlap_top": 0.302,
+  "norm_sha": "6e588d11679c4f23",
+  "status": "excluded_benchmark",
+  "reasons": [
+   "A6 overlap 0.302 ['top_module']"
+  ]
+ },
+ {
+  "repo": "arghunter_Customizable-PDM-Cross-Correlator-ASIC@afff7fd117bc",
+  "commit": "afff7fd117bc7b414bece84b478138da168af41a",
+  "path": "src/buffer.v",
+  "modules": [
+   "buffer"
+  ],
+  "logic_lines": 47,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_Customizable-PDM-Cross-Correlator-ASIC@afff7fd117bc",
+  "commit": "afff7fd117bc7b414bece84b478138da168af41a",
+  "path": "src/decimator.v",
+  "modules": [
+   "decimator"
+  ],
+  "logic_lines": 28,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_Customizable-PDM-Cross-Correlator-ASIC@afff7fd117bc",
+  "commit": "afff7fd117bc7b414bece84b478138da168af41a",
+  "path": "src/demux.v",
+  "modules": [
+   "demux1to2"
+  ],
+  "logic_lines": 17,
+  "input_bits": 16,
+  "output_bits": 16,
+  "ports": [
+   [
+    "sel",
+    "input",
+    8
+   ],
+   [
+    "d",
+    "input",
+    8
+   ],
+   [
+    "a",
+    "output",
+    8
+   ],
+   [
+    "b",
+    "output",
+    8
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.609,
+  "norm_sha": "742f69149b5a0878",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "arghunter_Customizable-PDM-Cross-Correlator-ASIC@afff7fd117bc",
+  "commit": "afff7fd117bc7b414bece84b478138da168af41a",
+  "path": "src/memory.v",
+  "modules": [
+   "memory"
+  ],
+  "logic_lines": 28,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_Customizable-PDM-Cross-Correlator-ASIC@afff7fd117bc",
+  "commit": "afff7fd117bc7b414bece84b478138da168af41a",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_pdm_correlator_arghunter"
+  ],
+  "logic_lines": 31,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:top_module"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.35,
+  "norm_sha": "2e1f62ed19b55973",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:top_module"
+  ]
+ },
+ {
+  "repo": "arghunter_Customizable-PDM-Cross-Correlator-ASIC@afff7fd117bc",
+  "commit": "afff7fd117bc7b414bece84b478138da168af41a",
+  "path": "src/spi_port.v",
+  "modules": [
+   "spi_port"
+  ],
+  "logic_lines": 29,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_Customizable-PDM-Cross-Correlator-ASIC@afff7fd117bc",
+  "commit": "afff7fd117bc7b414bece84b478138da168af41a",
+  "path": "src/top_module.v",
+  "modules": [
+   "top_module"
+  ],
+  "logic_lines": 82,
+  "input_bits": 6,
+  "output_bits": 11,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst",
+    "input",
+    1
+   ],
+   [
+    "spi_mosi",
+    "input",
+    1
+   ],
+   [
+    "spi_cs_n",
+    "input",
+    1
+   ],
+   [
+    "mic_data_1",
+    "input",
+    1
+   ],
+   [
+    "mic_data_2",
+    "input",
+    1
+   ],
+   [
+    "out",
+    "output",
+    8
+   ],
+   [
+    "mic_clk",
+    "output",
+    1
+   ],
+   [
+    "pos",
+    "output",
+    1
+   ],
+   [
+    "neg",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:buffer,decimator,demux1to2,memory,spi_port"
+  ],
+  "license_header": [],
+  "overlap_top": 0.212,
+  "norm_sha": "227bc708377744f9",
+  "status": "excluded_benchmark",
+  "reasons": [
+   "A6 overlap 0.212 ['top_module']"
+  ]
+ },
+ {
+  "repo": "arghunter_Customizable-PDM-Pitch-Filter-ASIC@46eff6807644",
+  "commit": "46eff68076441968f33cb253346c14714afb6984",
+  "path": "src/decimator.v",
+  "modules": [
+   "decimator"
+  ],
+  "logic_lines": 24,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_Customizable-PDM-Pitch-Filter-ASIC@46eff6807644",
+  "commit": "46eff68076441968f33cb253346c14714afb6984",
+  "path": "src/demux.v",
+  "modules": [
+   "demux1to2"
+  ],
+  "logic_lines": 17,
+  "input_bits": 16,
+  "output_bits": 16,
+  "ports": [
+   [
+    "sel",
+    "input",
+    8
+   ],
+   [
+    "d",
+    "input",
+    8
+   ],
+   [
+    "a",
+    "output",
+    8
+   ],
+   [
+    "b",
+    "output",
+    8
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.609,
+  "norm_sha": "742f69149b5a0878",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ],
+  "duplicate_of": "arghunter_Customizable-PDM-Cross-Correlator-ASIC@afff7fd117bc/src/demux.v"
+ },
+ {
+  "repo": "arghunter_Customizable-PDM-Pitch-Filter-ASIC@46eff6807644",
+  "commit": "46eff68076441968f33cb253346c14714afb6984",
+  "path": "src/filter.v",
+  "modules": [
+   "filter"
+  ],
+  "logic_lines": 23,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_Customizable-PDM-Pitch-Filter-ASIC@46eff6807644",
+  "commit": "46eff68076441968f33cb253346c14714afb6984",
+  "path": "src/i2s_bus.v",
+  "modules": [
+   "i2s_bus"
+  ],
+  "logic_lines": 50,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_Customizable-PDM-Pitch-Filter-ASIC@46eff6807644",
+  "commit": "46eff68076441968f33cb253346c14714afb6984",
+  "path": "src/memory.v",
+  "modules": [
+   "memory"
+  ],
+  "logic_lines": 28,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_Customizable-PDM-Pitch-Filter-ASIC@46eff6807644",
+  "commit": "46eff68076441968f33cb253346c14714afb6984",
+  "path": "src/mux_shift.v",
+  "modules": [
+   "mux_shift"
+  ],
+  "logic_lines": 22,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_Customizable-PDM-Pitch-Filter-ASIC@46eff6807644",
+  "commit": "46eff68076441968f33cb253346c14714afb6984",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_pdm_pitch_filter_arghunter"
+  ],
+  "logic_lines": 28,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:top_module"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.4,
+  "norm_sha": "98c622b8df4ece69",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:top_module"
+  ]
+ },
+ {
+  "repo": "arghunter_Customizable-PDM-Pitch-Filter-ASIC@46eff6807644",
+  "commit": "46eff68076441968f33cb253346c14714afb6984",
+  "path": "src/spi_port.v",
+  "modules": [
+   "spi_port"
+  ],
+  "logic_lines": 29,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_Customizable-PDM-Pitch-Filter-ASIC@46eff6807644",
+  "commit": "46eff68076441968f33cb253346c14714afb6984",
+  "path": "src/top_module.v",
+  "modules": [
+   "top_module"
+  ],
+  "logic_lines": 71,
+  "input_bits": 5,
+  "output_bits": 2,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst",
+    "input",
+    1
+   ],
+   [
+    "spi_mosi",
+    "input",
+    1
+   ],
+   [
+    "spi_cs_n",
+    "input",
+    1
+   ],
+   [
+    "mic_data",
+    "input",
+    1
+   ],
+   [
+    "out",
+    "output",
+    1
+   ],
+   [
+    "mic_clk",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:decimator,demux1to2,filter,i2s_bus,memory,spi_port"
+  ],
+  "license_header": [],
+  "overlap_top": 0.205,
+  "norm_sha": "139020de507d2679",
+  "status": "excluded_benchmark",
+  "reasons": [
+   "A6 overlap 0.205 ['top_module']"
+  ]
+ },
+ {
+  "repo": "arghunter_DDC-Digital-to-DIgital-Converter@73d05d45cedb",
+  "commit": "73d05d45cedb8eda8526502c03179d0eb99dc122",
+  "path": "src/cic3_interpolator.v",
+  "modules": [
+   "cic3_interpolator"
+  ],
+  "logic_lines": 56,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_DDC-Digital-to-DIgital-Converter@73d05d45cedb",
+  "commit": "73d05d45cedb8eda8526502c03179d0eb99dc122",
+  "path": "src/ddc_top_level.v",
+  "modules": [
+   "ddc_top_level"
+  ],
+  "logic_lines": 77,
+  "input_bits": 5,
+  "output_bits": 4,
+  "ports": [
+   [
+    "rst",
+    "input",
+    1
+   ],
+   [
+    "bclk",
+    "input",
+    1
+   ],
+   [
+    "lrclk",
+    "input",
+    1
+   ],
+   [
+    "sdin",
+    "input",
+    1
+   ],
+   [
+    "lfsr_en",
+    "input",
+    1
+   ],
+   [
+    "pdm_out_left",
+    "output",
+    1
+   ],
+   [
+    "pdm_out_right",
+    "output",
+    1
+   ],
+   [
+    "clk_out_left",
+    "output",
+    1
+   ],
+   [
+    "clk_out_right",
+    "output",
+    1
+   ]
+  ],
+  "params": {
+   "CIC_ORDER": 3,
+   "CIC_INTERPOLATION": 64,
+   "DATA_WIDTH": 16
+  },
+  "deps": [
+   "submodule:cic3_interpolator,i2s_rx_64x,lfsr16,mod2_dsm"
+  ],
+  "license_header": [],
+  "overlap_top": 0.158,
+  "norm_sha": "03d2a273fcf35237",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "arghunter_DDC-Digital-to-DIgital-Converter@73d05d45cedb",
+  "commit": "73d05d45cedb8eda8526502c03179d0eb99dc122",
+  "path": "src/i2s_rx_64x.v",
+  "modules": [
+   "i2s_rx_64x"
+  ],
+  "logic_lines": 46,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_DDC-Digital-to-DIgital-Converter@73d05d45cedb",
+  "commit": "73d05d45cedb8eda8526502c03179d0eb99dc122",
+  "path": "src/lfsr.v",
+  "modules": [
+   "lfsr16"
+  ],
+  "logic_lines": 22,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_DDC-Digital-to-DIgital-Converter@73d05d45cedb",
+  "commit": "73d05d45cedb8eda8526502c03179d0eb99dc122",
+  "path": "src/mod2_dsm.v",
+  "modules": [
+   "mod2_dsm"
+  ],
+  "logic_lines": 27,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arghunter_DDC-Digital-to-DIgital-Converter@73d05d45cedb",
+  "commit": "73d05d45cedb8eda8526502c03179d0eb99dc122",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_ddc_arghunter"
+  ],
+  "logic_lines": 31,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:ddc_top_level"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.376,
+  "norm_sha": "eb8425ce671ceab8",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:ddc_top_level"
+  ]
+ },
+ {
+  "repo": "arizaga1_Latin_bomba@62d773d6f0c1",
+  "commit": "62d773d6f0c1fd22684e322ba0ab0db1bfea99cb",
+  "path": "src/bomba1.v",
+  "modules": [
+   "bomba1"
+  ],
+  "logic_lines": 68,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "arizaga1_Latin_bomba@62d773d6f0c1",
+  "commit": "62d773d6f0c1fd22684e322ba0ab0db1bfea99cb",
+  "path": "src/tt_um_bomba1.v",
+  "modules": [
+   "tt_um_bomba1"
+  ],
+  "logic_lines": 16,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:bomba1"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.41,
+  "norm_sha": "d4f2931aa278f883",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:bomba1"
+  ]
+ },
+ {
+  "repo": "calsokk_tt6_drEEm_tEEm_ppca@29e983233831",
+  "commit": "29e983233831642bf9d758f3defe10faa38c00e2",
+  "path": "src/controls.v",
+  "modules": [
+   "controls"
+  ],
+  "logic_lines": 47,
+  "input_bits": 9,
+  "output_bits": 10,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "reset",
+    "input",
+    1
+   ],
+   [
+    "move_left",
+    "input",
+    1
+   ],
+   [
+    "move_right",
+    "input",
+    1
+   ],
+   [
+    "aim_left",
+    "input",
+    1
+   ],
+   [
+    "aim_right",
+    "input",
+    1
+   ],
+   [
+    "shoot",
+    "input",
+    1
+   ],
+   [
+    "start_new_game",
+    "input",
+    1
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "left_x",
+    "output",
+    1
+   ],
+   [
+    "right_x",
+    "output",
+    1
+   ],
+   [
+    "left_aim",
+    "output",
+    1
+   ],
+   [
+    "right_aim",
+    "output",
+    1
+   ],
+   [
+    "shoot_out",
+    "output",
+    1
+   ],
+   [
+    "select",
+    "output",
+    5
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:dffre,one_pulse"
+  ],
+  "license_header": [],
+  "overlap_top": 0.222,
+  "norm_sha": "ff014f01bfa3f550",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "calsokk_tt6_drEEm_tEEm_ppca@29e983233831",
+  "commit": "29e983233831642bf9d758f3defe10faa38c00e2",
+  "path": "src/ff_lib.v",
+  "modules": [
+   "dff",
+   "dffr",
+   "dffre"
+  ],
+  "logic_lines": 35,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=3",
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "calsokk_tt6_drEEm_tEEm_ppca@29e983233831",
+  "commit": "29e983233831642bf9d758f3defe10faa38c00e2",
+  "path": "src/one_pulse.v",
+  "modules": [
+   "one_pulse"
+  ],
+  "logic_lines": 17,
+  "input_bits": 4,
+  "output_bits": 1,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "reset",
+    "input",
+    1
+   ],
+   [
+    "en",
+    "input",
+    1
+   ],
+   [
+    "in",
+    "input",
+    1
+   ],
+   [
+    "out",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:dffr"
+  ],
+  "license_header": [],
+  "overlap_top": 0.453,
+  "norm_sha": "d06ccc8f4b75bab6",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "calsokk_tt6_drEEm_tEEm_ppca@29e983233831",
+  "commit": "29e983233831642bf9d758f3defe10faa38c00e2",
+  "path": "src/pos_aim.v",
+  "modules": [
+   "pos_aim"
+  ],
+  "logic_lines": 79,
+  "input_bits": 7,
+  "output_bits": 19,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "reset",
+    "input",
+    1
+   ],
+   [
+    "left_x",
+    "input",
+    1
+   ],
+   [
+    "right_x",
+    "input",
+    1
+   ],
+   [
+    "left_aim",
+    "input",
+    1
+   ],
+   [
+    "right_aim",
+    "input",
+    1
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "x_pos",
+    "output",
+    5
+   ],
+   [
+    "aim_pos",
+    "output",
+    3
+   ],
+   [
+    "run",
+    "output",
+    5
+   ],
+   [
+    "rise",
+    "output",
+    5
+   ],
+   [
+    "dir",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:dffre"
+  ],
+  "license_header": [],
+  "overlap_top": 0.281,
+  "norm_sha": "ede5514d6d855547",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "calsokk_tt6_drEEm_tEEm_ppca@29e983233831",
+  "commit": "29e983233831642bf9d758f3defe10faa38c00e2",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_ppca"
+  ],
+  "logic_lines": 66,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:controls,pos_aim,target_gen,trajectory_calc"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.232,
+  "norm_sha": "7600660ee348a470",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:controls,pos_aim,target_gen,trajectory_calc"
+  ]
+ },
+ {
+  "repo": "calsokk_tt6_drEEm_tEEm_ppca@29e983233831",
+  "commit": "29e983233831642bf9d758f3defe10faa38c00e2",
+  "path": "src/target_gen.v",
+  "modules": [
+   "target_gen"
+  ],
+  "logic_lines": 47,
+  "input_bits": 5,
+  "output_bits": 10,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "reset",
+    "input",
+    1
+   ],
+   [
+    "result_valid",
+    "input",
+    1
+   ],
+   [
+    "start_new_game",
+    "input",
+    1
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "target_x",
+    "output",
+    5
+   ],
+   [
+    "target_y",
+    "output",
+    5
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:dffre"
+  ],
+  "license_header": [],
+  "overlap_top": 0.275,
+  "norm_sha": "1747df914546c2c4",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "calsokk_tt6_drEEm_tEEm_ppca@29e983233831",
+  "commit": "29e983233831642bf9d758f3defe10faa38c00e2",
+  "path": "src/trajectory_calc.v",
+  "modules": [
+   "trajectory_calc"
+  ],
+  "logic_lines": 136,
+  "input_bits": 30,
+  "output_bits": 7,
+  "ports": [
+   [
+    "x_pos",
+    "input",
+    5
+   ],
+   [
+    "rise_in",
+    "input",
+    5
+   ],
+   [
+    "run_in",
+    "input",
+    5
+   ],
+   [
+    "direction_in",
+    "input",
+    1
+   ],
+   [
+    "shoot",
+    "input",
+    1
+   ],
+   [
+    "target_x",
+    "input",
+    5
+   ],
+   [
+    "target_y",
+    "input",
+    5
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst",
+    "input",
+    1
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "result_valid",
+    "output",
+    1
+   ],
+   [
+    "hit",
+    "output",
+    1
+   ],
+   [
+    "positionx",
+    "output",
+    5
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:dffre"
+  ],
+  "license_header": [],
+  "overlap_top": 0.176,
+  "norm_sha": "2e4cb353af8460fe",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "ccattuto_tt08-sr-latch@39def64a3648",
+  "commit": "39def64a3648573854a12fad811a9771b0d83ec2",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_cattuto_sr_latch",
+   "INV",
+   "INV",
+   "d_latch"
+  ],
+  "logic_lines": 73,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=4"
+  ]
+ },
+ {
+  "repo": "couchand_tt06-dual-deque@5283a24440b2",
+  "commit": "5283a24440b233609b8f9e1e7ecf4588fa725cf4",
+  "path": "src/deque.v",
+  "modules": [
+   "deque"
+  ],
+  "logic_lines": 77,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "couchand_tt06-dual-deque@5283a24440b2",
+  "commit": "5283a24440b233609b8f9e1e7ecf4588fa725cf4",
+  "path": "src/dual_deque.v",
+  "modules": [
+   "dual_deque"
+  ],
+  "logic_lines": 47,
+  "input_bits": 14,
+  "output_bits": 12,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ],
+   [
+    "d0_empty",
+    "output",
+    1
+   ],
+   [
+    "d0_full",
+    "output",
+    1
+   ],
+   [
+    "d1_empty",
+    "output",
+    1
+   ],
+   [
+    "d1_full",
+    "output",
+    1
+   ],
+   [
+    "deque_select",
+    "input",
+    1
+   ],
+   [
+    "end_select",
+    "input",
+    1
+   ],
+   [
+    "push",
+    "input",
+    1
+   ],
+   [
+    "pop",
+    "input",
+    1
+   ],
+   [
+    "data_in",
+    "input",
+    8
+   ],
+   [
+    "data_out",
+    "output",
+    8
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:deque"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.226,
+  "norm_sha": "896e9711e72f670e",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:deque"
+  ]
+ },
+ {
+  "repo": "couchand_tt06-dual-deque@5283a24440b2",
+  "commit": "5283a24440b233609b8f9e1e7ecf4588fa725cf4",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_couchand_dual_deque"
+  ],
+  "logic_lines": 27,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:dual_deque"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.348,
+  "norm_sha": "961a2f5e08d5196e",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:dual_deque"
+  ]
+ },
+ {
+  "repo": "davidparent_tt_um_davidparent_hdl@f929339876a8",
+  "commit": "f929339876a82f6db0d1d81bbce323bc26d724f5",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_davidparent_hdl"
+  ],
+  "logic_lines": 60,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "diferential_tt08-muxpga@657f0cb0e7ab",
+  "commit": "657f0cb0e7ab650246a923e8eb298a7425950be3",
+  "path": "src/fpga.sv",
+  "modules": [
+   "tt_um_emilian_muxpga",
+   "emilian_mux_in",
+   "emilian_cell"
+  ],
+  "logic_lines": 160,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=3",
+   "A2 sequential/initial",
+   "A3 size 160"
+  ]
+ },
+ {
+  "repo": "diferential_tt08-muxpga@657f0cb0e7ab",
+  "commit": "657f0cb0e7ab650246a923e8eb298a7425950be3",
+  "path": "src/fpga.v",
+  "modules": [
+   "tt_um_emilian_muxpga",
+   "emilian_mux_in",
+   "emilian_cell"
+  ],
+  "logic_lines": 187,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=3",
+   "A2 sequential/initial",
+   "A3 size 187"
+  ]
+ },
+ {
+  "repo": "diferential_tt08-muxpga@657f0cb0e7ab",
+  "commit": "657f0cb0e7ab650246a923e8eb298a7425950be3",
+  "path": "src/fpga_nobuf.v",
+  "modules": [
+   "tt_um_emilian_muxpga",
+   "emilian_mux_in",
+   "emilian_cell"
+  ],
+  "logic_lines": 184,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=3",
+   "A2 sequential/initial",
+   "A3 size 184"
+  ]
+ },
+ {
+  "repo": "diferential_tt08-muxpga@657f0cb0e7ab",
+  "commit": "657f0cb0e7ab650246a923e8eb298a7425950be3",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_example"
+  ],
+  "logic_lines": 15,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.514,
+  "norm_sha": "3974cfa3a284ba4f",
+  "status": "shape_eligible",
+  "reasons": []
+ },
+ {
+  "repo": "dpetrisko_tt07-dll@28cf9aeaa0ad",
+  "commit": "28cf9aeaa0ad132bfae5e6cdf17be13591af99f8",
+  "path": "src/bsg_clk_dly_gen.sv",
+  "modules": [
+   "bsg_clk_dly_gen"
+  ],
+  "logic_lines": 130,
+  "input_bits": null,
+  "output_bits": null,
+  "ports": [
+   [
+    "ext_clk_i",
+    "input",
+    1
+   ],
+   [
+    "ext_reset_i",
+    "input",
+    1
+   ],
+   [
+    "tag_clk_i",
+    "input",
+    1
+   ],
+   [
+    "tag_en_i",
+    "input",
+    1
+   ],
+   [
+    "tag_data_i",
+    "input",
+    1
+   ],
+   [
+    "osc_clk_o",
+    "output",
+    1
+   ],
+   [
+    "ds_clk_o",
+    "output",
+    1
+   ],
+   [
+    "gen_clk_o",
+    "output",
+    1
+   ],
+   [
+    "dly_clk_o",
+    "output",
+    1
+   ],
+   [
+    "mon_clk_o",
+    "output",
+    1
+   ],
+   [
+    "div_clk_o",
+    "output",
+    1
+   ],
+   [
+    "ds_reset_o",
+    "output",
+    1
+   ],
+   [
+    "mon_reset_o",
+    "output",
+    1
+   ],
+   [
+    "div_count_o",
+    "output",
+    null
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "include:bsg_defines.sv,bsg_chip_defines.svh,bsg_clk_gen.svh",
+   "package:bsg_chip_pkg,bsg_tag_pkg",
+   "submodule:bsg_clk_gen_osc_v3,bsg_counter_clear_up,bsg_counter_clock_downsample,bsg_dmc_dly_line_v3,bsg_lfsr_div30,bsg_tag_master_decentralized",
+   "macro:BSG_CLKBUF,BSG_CLKMUX2,BSG_CLKMUX4,BSG_DATABUF,BSG_TAG_CLIENT_SYNC,BSG_TAG_CLIENT_UNSYNC,declare_bsg_clk_gen_ds_tag_payload_s"
+  ],
+  "license_header": [],
+  "overlap_top": 0.144,
+  "norm_sha": "4fa1eb8049394fe1",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "dpetrisko_tt07-dll@28cf9aeaa0ad",
+  "commit": "28cf9aeaa0ad132bfae5e6cdf17be13591af99f8",
+  "path": "src/bsg_defines.sv",
+  "modules": [
+   "fn"
+  ],
+  "logic_lines": 122,
+  "input_bits": 0,
+  "output_bits": 0,
+  "ports": [],
+  "params": {},
+  "deps": [
+   "macro:__abstract"
+  ],
+  "license_header": [],
+  "overlap_top": 0.055,
+  "norm_sha": "d895fb610b258fd9",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "dpetrisko_tt07-dll@28cf9aeaa0ad",
+  "commit": "28cf9aeaa0ad132bfae5e6cdf17be13591af99f8",
+  "path": "src/bsg_lfsr_div30.sv",
+  "modules": [
+   "bsg_lfsr_div30"
+  ],
+  "logic_lines": 25,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "dpetrisko_tt07-dll@28cf9aeaa0ad",
+  "commit": "28cf9aeaa0ad132bfae5e6cdf17be13591af99f8",
+  "path": "src/bsg_nonsynth_delay_line.sv",
+  "modules": [
+   "bsg_nonsynth_delay_line"
+  ],
+  "logic_lines": 10,
+  "input_bits": 1,
+  "output_bits": 1,
+  "ports": [
+   [
+    "i",
+    "input",
+    1
+   ],
+   [
+    "o",
+    "output",
+    1
+   ]
+  ],
+  "params": {
+   "width_p": 1
+  },
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.469,
+  "norm_sha": "94928b415c34d3b1",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "dpetrisko_tt07-dll@28cf9aeaa0ad",
+  "commit": "28cf9aeaa0ad132bfae5e6cdf17be13591af99f8",
+  "path": "src/project.sv2v.v",
+  "modules": [
+   "bsg_clkbuf_width_p1_strength_p4_harden_p1",
+   "bsg_buf_width_p1_harden_p1",
+   "bsg_counter_clear_up_max_val_p63_init_val_p0",
+   "bsg_tag_master_decentralized_els_p1024_local_els_p11_lg_width_p4",
+   "bsg_mux2_gatestack_width_p2_harden_p1",
+   "bsg_dff_width_p2_harden_p1",
+   "bsg_tag_client_unsync_width_p2",
+   "bsg_mux2_gatestack_width_p3_harden_p1",
+   "bsg_dff_width_p3_harden_p1",
+   "bsg_sync_sync_unit",
+   "bsg_launch_sync_sync_posedge_1_unit",
+   "bsg_launch_sync_sync_width_p1",
+   "bsg_dff_en_width_p3_harden_p1",
+   "bsg_tag_client_width_p3",
+   "bsg_mux2_gatestack_width_p1_harden_p1",
+   "bsg_dff_width_p1_harden_p1",
+   "bsg_tag_client_unsync_width_p1",
+   "bsg_dff_en_width_p1_harden_p1",
+   "bsg_tag_client_width_p1",
+   "bsg_mux2_gatestack_width_p5_harden_p1",
+   "bsg_dff_width_p5_harden_p1",
+   "bsg_tag_client_unsync_width_p5",
+   "bsg_decode_num_out_p25",
+   "bsg_rp_clk_gen_osc_v3_row",
+   "bsg_rp_clk_gen_osc_v3_col",
+   "bsg_rp_clk_gen_osc_v3",
+   "bsg_clk_gen_osc_v3_num_taps_p25",
+   "bsg_dff_width_p1_harden_p0_strength_p2",
+   "bsg_xnor_width_p2_harden_p1",
+   "bsg_muxi2_gatestack_width_p2_harden_p1",
+   "bsg_dff_width_p2_harden_p0_strength_p4",
+   "bsg_nand_width_p2_harden_p1",
+   "bsg_nor3_width_p1_harden_p1",
+   "bsg_reduce_width_p2_and_p1_harden_p1",
+   "bsg_buf_width_p1",
+   "bsg_strobe_width_p2_harden_p0",
+   "bsg_counter_clock_downsample_width_p2",
+   "bsg_mux_width_p1_els_p4_harden_p1_balanced_p1",
+   "bsg_rp_dly_line_unit_v3",
+   "bsg_rp_dly_line_ctl_reg",
+   "bsg_rp_dly_line_v3",
+   "bsg_dmc_dly_line_v3_num_taps_p25",
+   "bsg_mux_width_p1_els_p2_harden_p1_balanced_p1",
+   "bsg_lfsr_div30",
+   "bsg_counter_clear_up_max_val_p255_init_val_p0_disable_overflow_warning_p1",
+   "bsg_buf_width_p8_harden_p1",
+   "bsg_clk_dly_gen",
+   "tt_um_dpetrisko_ttdll"
+  ],
+  "logic_lines": 2778,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=48",
+   "A2 sequential/initial",
+   "A3 size 2778"
+  ]
+ },
+ {
+  "repo": "dpetrisko_tt07-dll@28cf9aeaa0ad",
+  "commit": "28cf9aeaa0ad132bfae5e6cdf17be13591af99f8",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_dpetrisko_ttdll"
+  ],
+  "logic_lines": 94,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:bsg_clk_dly_gen"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.189,
+  "norm_sha": "cdaa12f90deaaf80",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:bsg_clk_dly_gen"
+  ]
+ },
+ {
+  "repo": "dpetrisko_tt07-dll@28cf9aeaa0ad",
+  "commit": "28cf9aeaa0ad132bfae5e6cdf17be13591af99f8",
+  "path": "v/tt_um_dpetrisko_ttdll.nl.v",
+  "modules": [
+   "tt_um_dpetrisko_ttdll"
+  ],
+  "logic_lines": 5612,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 5612"
+  ]
+ },
+ {
+  "repo": "dpetrisko_tt07-dll@28cf9aeaa0ad",
+  "commit": "28cf9aeaa0ad132bfae5e6cdf17be13591af99f8",
+  "path": "v/tt_um_dpetrisko_ttdll.pnl.v",
+  "modules": [
+   "tt_um_dpetrisko_ttdll"
+  ],
+  "logic_lines": 13211,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 13211"
+  ]
+ },
+ {
+  "repo": "emmyz00_Obstacle-Detector@04e008c35a39",
+  "commit": "04e008c35a39bcf573038b9d03fb13908f7f1412",
+  "path": "src/obstacle_detection.v",
+  "modules": [
+   "obstacle_detection"
+  ],
+  "logic_lines": 28,
+  "input_bits": 3,
+  "output_bits": 4,
+  "ports": [
+   [
+    "reset",
+    "input",
+    1
+   ],
+   [
+    "sensor_left",
+    "input",
+    1
+   ],
+   [
+    "sensor_right",
+    "input",
+    1
+   ],
+   [
+    "left_buzz",
+    "output",
+    2
+   ],
+   [
+    "right_buzz",
+    "output",
+    2
+   ]
+  ],
+  "params": {
+   "THRESHOLD": 1
+  },
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.422,
+  "norm_sha": "519e122ba7e68a99",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "emmyz00_Obstacle-Detector@04e008c35a39",
+  "commit": "04e008c35a39bcf573038b9d03fb13908f7f1412",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_emmyxu_obstacle_detection"
+  ],
+  "logic_lines": 30,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:obstacle_detection"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.392,
+  "norm_sha": "bcdb849ba68a343d",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:obstacle_detection"
+  ]
+ },
+ {
+  "repo": "ericsmi_tt06-weste-problem-4.11@aa2e74a86281",
+  "commit": "aa2e74a86281efc4c1ed4c5f07e6874e7aa1dae3",
+  "path": "src/and.v",
+  "modules": [
+   "and_pa_h1",
+   "and_pa_h5",
+   "and_pa_h20",
+   "and_pb_h1",
+   "and_pb_h5",
+   "and_pb_h20",
+   "and_pc_h1",
+   "and_pc_h5",
+   "and_pc_h20",
+   "and_pd_h1",
+   "and_pd_h5",
+   "and_pd_h20"
+  ],
+  "logic_lines": 228,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=12",
+   "A3 size 228"
+  ]
+ },
+ {
+  "repo": "ericsmi_tt06-weste-problem-4.11@aa2e74a86281",
+  "commit": "aa2e74a86281efc4c1ed4c5f07e6874e7aa1dae3",
+  "path": "src/osc.v",
+  "modules": [
+   "ring_osc_part_a_h1",
+   "ring_osc_part_a_h5",
+   "ring_osc_part_a_h20",
+   "ring_osc_part_b_h1",
+   "ring_osc_part_b_h5",
+   "ring_osc_part_b_h20",
+   "ring_osc_part_c_h1",
+   "ring_osc_part_c_h5",
+   "ring_osc_part_c_h20",
+   "ring_osc_part_d_h1",
+   "ring_osc_part_d_h5",
+   "ring_osc_part_d_h20"
+  ],
+  "logic_lines": 264,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=12",
+   "A3 size 264"
+  ]
+ },
+ {
+  "repo": "ericsmi_tt06-weste-problem-4.11@aa2e74a86281",
+  "commit": "aa2e74a86281efc4c1ed4c5f07e6874e7aa1dae3",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_ericsmi_weste_problem_4_11",
+   "divider",
+   "dff",
+   "invh"
+  ],
+  "logic_lines": 132,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=4",
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "gfg-development_tt08-tiny-mandelbrot@10eeed2afdf5",
+  "commit": "10eeed2afdf5cfaf34288f3fe2b833865a597fbc",
+  "path": "fpga/src/debounce.v",
+  "modules": [
+   "debounce"
+  ],
+  "logic_lines": 21,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "gfg-development_tt08-tiny-mandelbrot@10eeed2afdf5",
+  "commit": "10eeed2afdf5cfaf34288f3fe2b833865a597fbc",
+  "path": "fpga/src/framebuffer.v",
+  "modules": [
+   "framebuffer"
+  ],
+  "logic_lines": 43,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "gfg-development_tt08-tiny-mandelbrot@10eeed2afdf5",
+  "commit": "10eeed2afdf5cfaf34288f3fe2b833865a597fbc",
+  "path": "fpga/src/tb.v",
+  "modules": [
+   "tb_toplevel"
+  ],
+  "logic_lines": 37,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "gfg-development_tt08-tiny-mandelbrot@10eeed2afdf5",
+  "commit": "10eeed2afdf5cfaf34288f3fe2b833865a597fbc",
+  "path": "fpga/src/toplevel.v",
+  "modules": [
+   "toplevel"
+  ],
+  "logic_lines": 155,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 155"
+  ]
+ },
+ {
+  "repo": "gfg-development_tt08-tiny-mandelbrot@10eeed2afdf5",
+  "commit": "10eeed2afdf5cfaf34288f3fe2b833865a597fbc",
+  "path": "src/adder.v",
+  "modules": [
+   "adder"
+  ],
+  "logic_lines": 27,
+  "input_bits": 16,
+  "output_bits": 8,
+  "ports": [
+   [
+    "ina",
+    "input",
+    8
+   ],
+   [
+    "inb",
+    "input",
+    8
+   ],
+   [
+    "out",
+    "output",
+    8
+   ]
+  ],
+  "params": {
+   "WIDTH": 8
+  },
+  "deps": [
+   "submodule:sky130_fd_sc_hd__fa_1,sky130_fd_sc_hd__ha_1"
+  ],
+  "license_header": [
+   "Apache License"
+  ],
+  "overlap_top": 0.341,
+  "norm_sha": "978e532af1773cc0",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:sky130_fd_sc_hd__fa_1,sky130_fd_sc_hd__ha_1"
+  ]
+ },
+ {
+  "repo": "gfg-development_tt08-tiny-mandelbrot@10eeed2afdf5",
+  "commit": "10eeed2afdf5cfaf34288f3fe2b833865a597fbc",
+  "path": "src/bit_serial_mult.v",
+  "modules": [
+   "bit_serial_mult"
+  ],
+  "logic_lines": 43,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "gfg-development_tt08-tiny-mandelbrot@10eeed2afdf5",
+  "commit": "10eeed2afdf5cfaf34288f3fe2b833865a597fbc",
+  "path": "src/color_map.v",
+  "modules": [
+   "color_map"
+  ],
+  "logic_lines": 107,
+  "input_bits": 4,
+  "output_bits": 6,
+  "ports": [
+   [
+    "gray",
+    "input",
+    4
+   ],
+   [
+    "R",
+    "output",
+    2
+   ],
+   [
+    "G",
+    "output",
+    2
+   ],
+   [
+    "B",
+    "output",
+    2
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [
+   "Apache License"
+  ],
+  "overlap_top": 0.384,
+  "norm_sha": "403daeaf894d3892",
+  "status": "shape_eligible",
+  "reasons": []
+ },
+ {
+  "repo": "gfg-development_tt08-tiny-mandelbrot@10eeed2afdf5",
+  "commit": "10eeed2afdf5cfaf34288f3fe2b833865a597fbc",
+  "path": "src/mandelbrot.v",
+  "modules": [
+   "mandelbrot"
+  ],
+  "logic_lines": 128,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "gfg-development_tt08-tiny-mandelbrot@10eeed2afdf5",
+  "commit": "10eeed2afdf5cfaf34288f3fe2b833865a597fbc",
+  "path": "src/mandelbrot_alu.v",
+  "modules": [
+   "mandelbrot_alu"
+  ],
+  "logic_lines": 68,
+  "input_bits": 36,
+  "output_bits": 19,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ],
+   [
+    "start",
+    "input",
+    1
+   ],
+   [
+    "first_iteration",
+    "input",
+    1
+   ],
+   [
+    "finished",
+    "output",
+    1
+   ],
+   [
+    "in_cr",
+    "input",
+    8
+   ],
+   [
+    "in_ci",
+    "input",
+    8
+   ],
+   [
+    "in_zr",
+    "input",
+    8
+   ],
+   [
+    "in_zi",
+    "input",
+    8
+   ],
+   [
+    "out_zr",
+    "output",
+    8
+   ],
+   [
+    "out_zi",
+    "output",
+    8
+   ],
+   [
+    "size",
+    "output",
+    1
+   ],
+   [
+    "overflow",
+    "output",
+    1
+   ]
+  ],
+  "params": {
+   "WIDTH": 8
+  },
+  "deps": [
+   "submodule:radix4_serial_mult"
+  ],
+  "license_header": [
+   "Apache License"
+  ],
+  "overlap_top": 0.183,
+  "norm_sha": "c0b4a25ef9c93581",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:radix4_serial_mult"
+  ]
+ },
+ {
+  "repo": "gfg-development_tt08-tiny-mandelbrot@10eeed2afdf5",
+  "commit": "10eeed2afdf5cfaf34288f3fe2b833865a597fbc",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_gfg_development_tinymandelbrot"
+  ],
+  "logic_lines": 148,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "gfg-development_tt08-tiny-mandelbrot@10eeed2afdf5",
+  "commit": "10eeed2afdf5cfaf34288f3fe2b833865a597fbc",
+  "path": "src/radix4_serial_mult.v",
+  "modules": [
+   "radix4_serial_mult"
+  ],
+  "logic_lines": 65,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "gfg-development_tt08-tiny-mandelbrot@10eeed2afdf5",
+  "commit": "10eeed2afdf5cfaf34288f3fe2b833865a597fbc",
+  "path": "src/upper_adder.v",
+  "modules": [
+   "upper_adder"
+  ],
+  "logic_lines": 31,
+  "input_bits": 16,
+  "output_bits": 6,
+  "ports": [
+   [
+    "ina",
+    "input",
+    8
+   ],
+   [
+    "inb",
+    "input",
+    8
+   ],
+   [
+    "out",
+    "output",
+    6
+   ]
+  ],
+  "params": {
+   "WIDTH": 8,
+   "RESULT_WIDTH": 6
+  },
+  "deps": [
+   "submodule:sky130_fd_sc_hd__fa_1"
+  ],
+  "license_header": [
+   "Apache License"
+  ],
+  "overlap_top": 0.303,
+  "norm_sha": "0f6f7d23d6a6028b",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:sky130_fd_sc_hd__fa_1"
+  ]
+ },
+ {
+  "repo": "gfg-development_tt08-tiny-mandelbrot@10eeed2afdf5",
+  "commit": "10eeed2afdf5cfaf34288f3fe2b833865a597fbc",
+  "path": "src/vga_rp2040_framebuffer.v",
+  "modules": [
+   "vga_rp2040_framebuffer"
+  ],
+  "logic_lines": 78,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "gfg-development_tt08-tiny-mandelbrot@10eeed2afdf5",
+  "commit": "10eeed2afdf5cfaf34288f3fe2b833865a597fbc",
+  "path": "src/vga_timing.v",
+  "modules": [
+   "vga_timing"
+  ],
+  "logic_lines": 36,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "htfab_unigate-wokwi@f1e4d11192b8",
+  "commit": "f1e4d11192b8ca69e88a1bd06dddcefdf2ec2c82",
+  "path": "src/tt_um_wokwi_395614106833794049.v",
+  "modules": [
+   "tt_um_wokwi_395614106833794049"
+  ],
+  "logic_lines": 28,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.152,
+  "norm_sha": "3d19a1a6b2c71b4f",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "ignaciosim_tt06-triple-watchdog@f62814ae2822",
+  "commit": "f62814ae28226e335956c1094d540f5c12c07506",
+  "path": "src/triple_watchdog.v",
+  "modules": [
+   "tt_um_triple_watchdog"
+  ],
+  "logic_lines": 32,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:watchdog"
+  ],
+  "license_header": [],
+  "overlap_top": 0.339,
+  "norm_sha": "53b8033f06936cc8",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "ignaciosim_tt06-triple-watchdog@f62814ae2822",
+  "commit": "f62814ae28226e335956c1094d540f5c12c07506",
+  "path": "src/watchdog.v",
+  "modules": [
+   "watchdog"
+  ],
+  "logic_lines": 46,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "jadebuilds_tt06-mcu-voting@5c0d9a802c65",
+  "commit": "5c0d9a802c65c19bf274ae9fb816f97101aac0e0",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_voting_thingey"
+  ],
+  "logic_lines": 38,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.3,
+  "norm_sha": "f36f23178a6766ee",
+  "status": "shape_eligible",
+  "reasons": []
+ },
+ {
+  "repo": "jayjaywong12_tt08@f659691d9b9b",
+  "commit": "f659691d9b9bbba12d365b2e1f3c8f9170aa8da1",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_jayjaywong12"
+  ],
+  "logic_lines": 105,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "jorga20j_8bit_PRNG@ff230145093f",
+  "commit": "ff230145093fbf3b18cbd81b27f574ced76244da",
+  "path": "src/tt_um_jorga20j_prng.v",
+  "modules": [
+   "tt_um_jorga20j_prng"
+  ],
+  "logic_lines": 38,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "kb2ghz_tt_um_kb2ghz_xalu@6c15857217bd",
+  "commit": "6c15857217bd40ae0933da728c792ea150fa438f",
+  "path": "src/tt_um_kb2ghz_xalu.v",
+  "modules": [
+   "tt_um_kb2ghz_xalu"
+  ],
+  "logic_lines": 101,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.134,
+  "norm_sha": "a694f336e50cae84",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "maxluppe_tt07_maxluppe_NIST@3995571b501a",
+  "commit": "3995571b501ae64a9cd4ae20d9cfe6c24268517b",
+  "path": "src/NIST01.v",
+  "modules": [
+   "Sn_counter",
+   "Sn_modulus",
+   "LT30",
+   "NIST01"
+  ],
+  "logic_lines": 78,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=4",
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "maxluppe_tt07_maxluppe_NIST@3995571b501a",
+  "commit": "3995571b501ae64a9cd4ae20d9cfe6c24268517b",
+  "path": "src/NIST02.v",
+  "modules": [
+   "C_8_squared",
+   "Accumulator",
+   "LT81",
+   "NIST02"
+  ],
+  "logic_lines": 123,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=4",
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "maxluppe_tt07_maxluppe_NIST@3995571b501a",
+  "commit": "3995571b501ae64a9cd4ae20d9cfe6c24268517b",
+  "path": "src/NIST03.v",
+  "modules": [
+   "Vobs_counter",
+   "min_val",
+   "max_val",
+   "min_max",
+   "NIST03"
+  ],
+  "logic_lines": 373,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=5",
+   "A2 sequential/initial",
+   "A3 size 373"
+  ]
+ },
+ {
+  "repo": "maxluppe_tt07_maxluppe_NIST@3995571b501a",
+  "commit": "3995571b501ae64a9cd4ae20d9cfe6c24268517b",
+  "path": "src/NIST04.v",
+  "modules": [
+   "Blk_shifter",
+   "long_run",
+   "multiply_invPI0",
+   "multiply_invPI1",
+   "multiply_invPI2",
+   "multiply_invPI3",
+   "sum_vi_square_PIi",
+   "valid_sum",
+   "NIST04"
+  ],
+  "logic_lines": 499,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=9",
+   "A2 sequential/initial",
+   "A3 size 499"
+  ]
+ },
+ {
+  "repo": "maxluppe_tt07_maxluppe_NIST@3995571b501a",
+  "commit": "3995571b501ae64a9cd4ae20d9cfe6c24268517b",
+  "path": "src/NIST_SP_800_22.v",
+  "modules": [
+   "NIST_SP_800_22"
+  ],
+  "logic_lines": 27,
+  "input_bits": 3,
+  "output_bits": 4,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rstn",
+    "input",
+    1
+   ],
+   [
+    "RND_in",
+    "input",
+    1
+   ],
+   [
+    "error1",
+    "output",
+    1
+   ],
+   [
+    "error2",
+    "output",
+    1
+   ],
+   [
+    "error3",
+    "output",
+    1
+   ],
+   [
+    "error4",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:NIST01,NIST02,NIST03,NIST04"
+  ],
+  "license_header": [],
+  "overlap_top": 0.257,
+  "norm_sha": "f571a9c76df9f958",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "maxluppe_tt07_maxluppe_NIST@3995571b501a",
+  "commit": "3995571b501ae64a9cd4ae20d9cfe6c24268517b",
+  "path": "src/NIST_commum.v",
+  "modules": [
+   "counter",
+   "GT5",
+   "reseter"
+  ],
+  "logic_lines": 30,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=3",
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "maxluppe_tt07_maxluppe_NIST@3995571b501a",
+  "commit": "3995571b501ae64a9cd4ae20d9cfe6c24268517b",
+  "path": "src/alfsr.v",
+  "modules": [
+   "alfsr"
+  ],
+  "logic_lines": 201,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 201"
+  ]
+ },
+ {
+  "repo": "maxluppe_tt07_maxluppe_NIST@3995571b501a",
+  "commit": "3995571b501ae64a9cd4ae20d9cfe6c24268517b",
+  "path": "src/alfsr_delay_line.v",
+  "modules": [
+   "delay_line"
+  ],
+  "logic_lines": 82,
+  "input_bits": 4,
+  "output_bits": 1,
+  "ports": [
+   [
+    "line_in",
+    "input",
+    1
+   ],
+   [
+    "s0",
+    "input",
+    1
+   ],
+   [
+    "s1",
+    "input",
+    1
+   ],
+   [
+    "s2",
+    "input",
+    1
+   ],
+   [
+    "line_out",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:buf02,mux21,mux21_ni"
+  ],
+  "license_header": [],
+  "overlap_top": 0.147,
+  "norm_sha": "a381c8dad44f4509",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "maxluppe_tt07_maxluppe_NIST@3995571b501a",
+  "commit": "3995571b501ae64a9cd4ae20d9cfe6c24268517b",
+  "path": "src/alfsr_modules.v",
+  "modules": [
+   "buf02",
+   "buf04",
+   "xnor2",
+   "xor2",
+   "mux21",
+   "mux21_ni",
+   "dffs_ni",
+   "dffr",
+   "dff1"
+  ],
+  "logic_lines": 94,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=9"
+  ]
+ },
+ {
+  "repo": "maxluppe_tt07_maxluppe_NIST@3995571b501a",
+  "commit": "3995571b501ae64a9cd4ae20d9cfe6c24268517b",
+  "path": "src/tt_um_maxluppe_NIST.v",
+  "modules": [
+   "tt_um_maxluppe_NIST"
+  ],
+  "logic_lines": 58,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ }
+]

@@ -1,0 +1,301 @@
+{
+ "schema": "hand_reads/v1",
+ "audit_id": "r7",
+ "author": "Claude (AI), 2026-11-02; not human-reviewed",
+ "rows": [
+  {
+   "source": "S1",
+   "repository": "T-head-Semi/openc910",
+   "files": "pmp/rtl/ct_pmp_comp_hit.v (+ cpu/rtl/cpu_cfig.h)",
+   "disposition": "pending_real_tool_checks",
+   "reason": "PMP OFF/TOR/NA4/NAPOT match, 60 inputs, new class; `PA_WIDTH from a define-only header (unit_prelude)"
+  },
+  {
+   "source": "S1 (r6 backlog)",
+   "repository": "openhwgroup/cva5",
+   "files": "fp_unit/fp_sticky_tracking.sv",
+   "disposition": "pending_real_tool_checks",
+   "reason": "sticky bit of a right shift, 35 inputs; SV array/default constructs need the probe"
+  },
+  {
+   "source": "S1 (r6 backlog)",
+   "repository": "EttusResearch/uhd",
+   "files": "vita_200/xxs_to_xxf.v (+ priority_encoder, priority_encoder_one_hot, binary_encoder)",
+   "disposition": "pending_real_tool_checks",
+   "reason": "Q15 to float32; RELATED inverse of collected uhd_float_to_fixed (same ettus group); possible parameter-name mismatch WIDTH vs SIZE"
+  },
+  {
+   "source": "S1 (r6 overflow)",
+   "repository": "chipsalliance/adams-bridge",
+   "files": "ntt_top/rtl/ntt_div2.sv",
+   "disposition": "pending_real_tool_checks (H1-borderline)",
+   "reason": "halving mod q, 23 inputs, no package import"
+  },
+  {
+   "source": "S1 (r6 overflow)",
+   "repository": "chipsalliance/adams-bridge",
+   "files": "rej_bounded/rtl/rej_bounded2.sv",
+   "disposition": "pending_real_tool_checks (H1-borderline)",
+   "reason": "valid if <15, value mod 5; 5 inputs"
+  },
+  {
+   "source": "S1 (r6 overflow)",
+   "repository": "T-head-Semi/openc910",
+   "files": "common/rtl/compressor_42.v",
+   "disposition": "pending_real_tool_checks (H1-borderline)",
+   "reason": "4:2 carry-save compressor, 40 inputs"
+  },
+  {
+   "source": "S1 (r6 overflow)",
+   "repository": "8krisv/cnn-accelerator",
+   "files": "hardware/rtl/CALC_UNIT.v",
+   "disposition": "pending_real_tool_checks (H1-borderline)",
+   "reason": "five product-minus-one sizes, 54 inputs, new family, GPL-3 header"
+  },
+  {
+   "source": "S1 (r6 overflow)",
+   "repository": "jotego/jt51",
+   "files": "hdl/jt51_mod.v",
+   "disposition": "pending_real_tool_checks (H1-borderline)",
+   "reason": "YM2151 algorithm routing, 7 inputs; jotego family"
+  },
+  {
+   "source": "S1",
+   "repository": "chipsalliance/adams-bridge",
+   "files": "exp_mask, power2round_core, hintgen, compress",
+   "disposition": "rejected",
+   "reason": "import abr_params_pkg: packed-array parameter rejected by Icarus 13 and Yosys 0.69 (Codex, 2026-10-28)"
+  },
+  {
+   "source": "S1",
+   "repository": "openhwgroup/cva5",
+   "files": "divider/on_the_fly.sv",
+   "disposition": "rejected",
+   "reason": "H3: 'X default for unlisted quotient digits; A7: fpu_types imports cva5_config whose functions use return"
+  },
+  {
+   "source": "S1",
+   "repository": "openhwgroup/cva5",
+   "files": "fp_roundup.sv, fp_prenormalize.sv",
+   "disposition": "rejected",
+   "reason": "A7: cva5_config functions use return"
+  },
+  {
+   "source": "S1",
+   "repository": "openhwgroup/cv32e40p",
+   "files": "cv32e40p_compressed_decoder.sv",
+   "disposition": "rejected",
+   "reason": "A3: ~600 lines (limit 150); RISC-V compressed-instruction class has no admissible source"
+  },
+  {
+   "source": "S1",
+   "repository": "Wren6991/Hazard3",
+   "files": "hazard3_instr_decompress.v",
+   "disposition": "rejected",
+   "reason": "A2: sequential micro-op sequencer"
+  },
+  {
+   "source": "S1",
+   "repository": "lowRISC/ibex",
+   "files": "ibex_compressed_decoder.sv",
+   "disposition": "rejected",
+   "reason": "A2 sequential, functions with return, ~950 lines"
+  },
+  {
+   "source": "S1",
+   "repository": "olofk/serv",
+   "files": "serv_compdec.v",
+   "disposition": "rejected",
+   "reason": "A2: registered output"
+  },
+  {
+   "source": "S1",
+   "repository": "T-head-Semi/openc910",
+   "files": "ct_vfmau_lza_simd_half.v",
+   "disposition": "rejected",
+   "reason": "duplicate class: leading-zero anticipation (c910_fadd_close_s0, B6)"
+  },
+  {
+   "source": "S1",
+   "repository": "T-head-Semi/openc910",
+   "files": "ct_rtu_compare_iid.v",
+   "disposition": "rejected",
+   "reason": "duplicate class: magnitude comparator (cvw_comparator16)"
+  },
+  {
+   "source": "S1",
+   "repository": "T-head-Semi/openc910",
+   "files": "ct_mmu_sysmap.v",
+   "disposition": "rejected",
+   "reason": "H6: constant region table; plus submodule and macro dependencies"
+  },
+  {
+   "source": "S1",
+   "repository": "EttusResearch/uhd",
+   "files": "float_to_iq.v / iq_to_float.v / cic_int_shifter.v / round.v / clip.v / usrp1 mrfm shifter.v",
+   "disposition": "rejected",
+   "reason": "duplicate or sibling classes of collected uhd tasks; round/clip have degenerate defaults; mrfm shifter is a shifter sibling (GPL-2)"
+  },
+  {
+   "source": "S1",
+   "repository": "dpretet/friscv (vendored Berkeley HardFloat)",
+   "files": "compareRecFN.v, recFNToFN.v, fNToRecFN.v ...",
+   "disposition": "rejected",
+   "reason": "A7: needs the multi-module HardFloat_primitives.v (support_files/v1 = one module per file)"
+  },
+  {
+   "source": "S1",
+   "repository": "OpenCores verilog_fixed_point_math_library",
+   "files": "qmult.v (OC-14)",
+   "disposition": "rejected",
+   "reason": "real-tool reject already on record (r1_tools.json): Yosys multiple_drivers -> unsupported structure"
+  },
+  {
+   "source": "S1",
+   "repository": "pulp-platform/common_cells",
+   "files": "cc_onehot.sv",
+   "disposition": "rejected",
+   "reason": "real-tool reject already on record (r1_tools.json): Yosys width-detection error; also tiny"
+  },
+  {
+   "source": "S1",
+   "repository": "jotego/jt51",
+   "files": "jt51_exp2lin.v",
+   "disposition": "rejected",
+   "reason": "H1 (one shift) and inverse of collected jt51_lin2exp"
+  },
+  {
+   "source": "S1",
+   "repository": "aolofsson/oh",
+   "files": "oh_csa42/62/92",
+   "disposition": "rejected",
+   "reason": "short-form licence line not recognised by the source-audit detector (rule unchanged); compressor class taken by c910_compressor_42"
+  },
+  {
+   "source": "S1",
+   "repository": "openhwgroup/cvw, lowRISC/opentitan, T-head-Semi/openc906, jotego/jt12",
+   "files": "various",
+   "disposition": "rejected",
+   "reason": "project cap (4 each)"
+  },
+  {
+   "source": "S1",
+   "repository": "secworks/sha512, chipsalliance/caliptra-rtl",
+   "files": "sha512_k/h_constants, prim_secded_*, ecc_adder, ecc_mult_dsp",
+   "disposition": "rejected",
+   "reason": "H6 tables; SECDED duplicates; H1 plain adder / multiplier"
+  },
+  {
+   "source": "S2",
+   "repository": "OpenRTLSet rows (12 pages)",
+   "files": "masc-ucsc/livehd_regression, lac-dcc/chimera, nlwmode/ifpga-mapper, uwsampl/lakeroad-evaluation",
+   "disposition": "rejected",
+   "reason": "machine-generated or benchmark-microbenchmark code (excluded by rule)"
+  },
+  {
+   "source": "S2",
+   "repository": "OpenRTLSet rows",
+   "files": "fanhao1023/pdsd, riteshlalwani/iiitb_lfsr, benisonpin/caravel_mgmt_soc_litex, ai-zimo/openroad",
+   "disposition": "rejected",
+   "reason": "standard-cell models"
+  },
+  {
+   "source": "S2",
+   "repository": "kernelpanics/grad @3bc95ccf",
+   "files": "118 files",
+   "disposition": "rejected",
+   "reason": "A5: no per-file licence"
+  },
+  {
+   "source": "S2",
+   "repository": "stineje/springerbookarith04 @a00c6635",
+   "files": "74 files",
+   "disposition": "rejected",
+   "reason": "A5: no per-file licence (also Harris/Stine, related to capped cvw)"
+  },
+  {
+   "source": "S2",
+   "repository": "jhshi/openofdm @ea638eb2",
+   "files": "267 files",
+   "disposition": "rejected",
+   "reason": "A5 no per-file licence; the rest sequential/size"
+  },
+  {
+   "source": "S2",
+   "repository": "wangty6/cpu, wangxuan95/fpga-ftdi245fifo, AloriumTechnology/XLR8Pong",
+   "files": "all files",
+   "disposition": "rejected",
+   "reason": "A5 or A2"
+  },
+  {
+   "source": "S3",
+   "repository": "zeju-0727/DeepCirCuitX_Dataset",
+   "files": "deepcircuitX-annotation-data.zip (1.04 GB)",
+   "disposition": "rejected",
+   "reason": "inaccessible: huggingface.co CONNECT 403 from both shells; no per-module repository/commit/licence fields shown"
+  },
+  {
+   "source": "S4",
+   "repository": "vortexgpgpu/vortex @50cb1745",
+   "files": "om/VX_om_stencil_op.sv, tex/VX_tex_wrap.sv, tex/VX_tex_format.sv",
+   "disposition": "rejected",
+   "reason": "A7: include chain VX_*_define.vh -> VX_define.vh -> VX_platform/VX_config/VX_types/dpi_util plus a package: more than 3 support files (stencil_op would otherwise be a good new class)"
+  },
+  {
+   "source": "S4",
+   "repository": "vortexgpgpu/vortex",
+   "files": "om/VX_om_logic_op.sv",
+   "disposition": "rejected",
+   "reason": "A2 via VX_shift_register; H1 (bitwise op select)"
+  },
+  {
+   "source": "S4",
+   "repository": "vortexgpgpu/vortex",
+   "files": "libs/VX_scan, VX_bits_insert, VX_onehot_shift, VX_transpose, VX_reduce_tree, VX_ks_adder, VX_lzc, VX_find_first, VX_priority_encoder",
+   "disposition": "rejected",
+   "reason": "duplicate classes (XOR scan = Gray decode; OR/AND scan = thermometer), wiring, plain addition, or degenerate N=1 defaults"
+  },
+  {
+   "source": "S4",
+   "repository": "vortexgpgpu/vortex",
+   "files": "tcu/* and fpu/*",
+   "disposition": "rejected",
+   "reason": ">64 inputs or package dependencies"
+  },
+  {
+   "source": "S4",
+   "repository": "VerticalResearchGroup/miaow @dbc5d7cc",
+   "files": "93 files",
+   "disposition": "rejected",
+   "reason": "A5: no per-file licence"
+  },
+  {
+   "source": "S4",
+   "repository": "trivialmips/nontrivial-mips @8e83643c",
+   "files": "usb_host_controller/usbh_crc16.v, usbh_crc5.v",
+   "disposition": "rejected",
+   "reason": "vendored copies of ultraembedded core_usb_host (usbh_crc16 collected in B4)"
+  },
+  {
+   "source": "S4 A1",
+   "repository": "ghutchis/tv80",
+   "files": "-",
+   "disposition": "rejected",
+   "reason": "clone failed: GitHub asked for credentials (repository not public at that name); not retried"
+  },
+  {
+   "source": "S4 A1",
+   "repository": "freecores/8b10b_encdec @e55026d5",
+   "files": "*.vhd",
+   "disposition": "rejected",
+   "reason": "VHDL only"
+  },
+  {
+   "source": "S4 A1",
+   "repository": "danshanley/FPU @aff7125b",
+   "files": "fpu.v",
+   "disposition": "rejected",
+   "reason": "A1 7 modules, A2 sequential, A3 473 lines"
+  }
+ ]
+}

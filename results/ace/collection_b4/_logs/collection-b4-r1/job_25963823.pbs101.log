@@ -1,0 +1,212 @@
+=== job start: Sat Oct 24 16:37:32 +08 2026 ===
+host: x1000c3s4b0n1  job: 25963823.pbs101  batch: collection-b4-r1
+git HEAD: 06228d3b9592dc0bab439cf8272e34e9876e9f9f (= reviewed commit; tracked checkout clean)
+untracked/modified code is checked again by pilot_batch.py (loaded modules + stray code files)
+NVIDIA A100-SXM4-40GB, 40960 MiB, 570.124.06
+=== starting ollama serve (log: /home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/_logs/collection-b4-r1/ollama_serve_25963823.pbs101.log) ===
+=== preflight (Sat Oct 24 16:37:51 +08 2026) ===
+{
+ "passed": true,
+ "problems": [],
+ "tools": {
+  "python": "3.11.15",
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "vvp": "Icarus Verilog runtime version 13.0 (stable) (v13_0)",
+  "yosys": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]"
+ },
+ "ollama": {
+  "ollama": "0.33.1",
+  "model": "qwen2.5-coder:7b",
+  "model_present": true,
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "model_details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "qwen2",
+   "families": [
+    "qwen2"
+   ],
+   "parameter_size": "7.6B",
+   "quantization_level": "Q4_K_M",
+   "context_length": 32768,
+   "embedding_length": 3584
+  }
+ }
+}
+=== seed 0 (Sat Oct 24 16:38:15 +08 2026) ===
+ACE harness | run seed_0 | 8 problem(s)
+{
+  "termination": {
+    "policy": "fixed",
+    "n": 20
+  },
+  "action_policy": {
+    "policy": "ladder",
+    "monotonic": true,
+    "max_rung": 2,
+    "reset_after_no_improvement": 2,
+    "allow_reason_rung": true,
+    "escalate_on_repeat": true
+  },
+  "hard_cap": 20,
+  "schema_version": 1,
+  "registered_actions": [
+    "initial_generation",
+    "reason_then_generate",
+    "repair_in_place",
+    "reset_resample",
+    "waveform_window"
+  ],
+  "implemented_actions": [
+    "initial_generation",
+    "repair_in_place",
+    "reset_resample",
+    "reason_then_generate"
+  ],
+  "run_id": "seed_0",
+  "seed": 0,
+  "temperature": 0.0,
+  "model": "qwen2.5-coder:7b",
+  "problems": [
+    "jt12_pg_detune",
+    "jt12_eg_final",
+    "jt12_pg_inc",
+    "jt51_lin2exp",
+    "usbh_crc16",
+    "c906_booth_code33",
+    "c906_plic_arb4",
+    "serv_rf_if"
+  ],
+  "seed_scheme_version": 2,
+  "trajectory_schema_version": 3,
+  "problems_dir": "/home/users/ntu/dave0015/verifiable-stopping-b4/external_sources/task_packages/v5_collection_b4_r1",
+  "success_gate": {
+    "contract": "formal_gate/v4",
+    "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
+    "formal_runs_on": "every compiled candidate",
+    "notice_policy": "formal-reject-notice/v1",
+    "notice_text": "FORMAL CHECK: FAILED. The simulation output above reports 0 mismatches on the sampled test vectors, but a formal equivalence check proved that your design's outputs differ from the required behaviour for at least one input that those sampled vectors did not include. The design is not correct yet.",
+    "notice_sha256": "53eaa553e3132869d1add81bc622966ca736196761fb8779fafd9ddbf5d55303",
+    "per_task_settings": "<problem>/gate_config.json",
+    "language_contract": {
+      "contract": "rtl_language/v1",
+      "frontend_unsupported": [
+        "break",
+        "continue",
+        "return",
+        "while"
+      ],
+      "pilot_policy": [
+        "initial",
+        "fork",
+        "join",
+        "join_any",
+        "join_none",
+        "wait",
+        "force",
+        "release",
+        "# (delay)",
+        "## (cycle delay)"
+      ],
+      "system_names": "any $name",
+      "notice_policy": "language-contract-notice/v1",
+      "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+      "probe_reports": {
+        "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+        "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+      },
+      "permitted": "not prohibited by this contract; no guarantee of tool support"
+    },
+    "language_notice_template": "LANGUAGE CHECK (pilot restriction): this candidate was not simulated or formally checked, because it uses construct(s) that this pilot's checking setup does not accept:\n{items}\nThis is a restriction of this pilot, not a finding that the Verilog is invalid or that the design's behaviour is wrong. The candidate counts as one attempt.",
+    "checker": "formal_equivalence/v3",
+    "replay_timeout_s": 10.0,
+    "structural_check": "Yosys `check` after proc and after flatten; multiple/conflicting drivers or a logic loop -> UNKNOWN unsupported_structure (not a proven functional error); Icarus feedback to the agent unchanged",
+    "structural_notice": null,
+    "proc": "proc -norom"
+  }
+}
+  jt12_pg_detune: fail after 20 iteration(s) -- hard_safety_cap(20)
+  jt12_eg_final: PASS after 2 iteration(s) -- verifier_pass
+  jt12_pg_inc: fail after 20 iteration(s) -- hard_safety_cap(20)
+  jt51_lin2exp: fail after 20 iteration(s) -- hard_safety_cap(20)
+  usbh_crc16: PASS after 8 iteration(s) -- verifier_pass
+  c906_booth_code33: fail after 20 iteration(s) -- hard_safety_cap(20)
+  c906_plic_arb4: fail after 20 iteration(s) -- hard_safety_cap(20)
+  serv_rf_if: fail after 20 iteration(s) -- hard_safety_cap(20)
+
+2/8 solved | /home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0
+=== report (Sat Oct 24 16:57:42 +08 2026) ===
+# collection_b4 report
+
+`/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1` · git `06228d3b9592` · pipeline ok: **True**
+
+Fourth collection batch: eight new combinational tasks from five projects, one run each (seed 0), same collection contract as b1-b3. jt12 and jt51 share held-out family jotego. Exploratory data, not an evaluation result.
+
+| Run | Status | Cands | Solved at | 1st Icarus pass | Language rejects | Formal rejects | Tokens | Icarus s | Formal s | Model s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| seed_0/c906_booth_code33 | cap | 20 | - | - | 0 | 0 | 82,661 | 2.208 | 2.941 | 122.69 |
+| seed_0/c906_plic_arb4 | cap | 20 | - | - | 0 | 0 | 115,512 | 2.092 | 2.391 | 217.971 |
+| seed_0/jt12_eg_final | solved | 2 | 2 | 2 | 0 | 0 | 4,548 | 0.264 | 0.259 | 7.138 |
+| seed_0/jt12_pg_detune | cap | 20 | - | - | 1 $signed | 0 | 148,038 | 1.883 | 1.693 | 305.409 |
+| seed_0/jt12_pg_inc | cap | 20 | - | - | 0 | 0 | 79,302 | 2.463 | 2.957 | 130.191 |
+| seed_0/jt51_lin2exp | cap | 20 | - | - | 15 break,return,while | 0 | 68,161 | 0.232 | 0 | 105.648 |
+| seed_0/serv_rf_if | cap | 20 | - | - | 0 | 0 | 152,797 | 1.564 | 0.197 | 221.746 |
+| seed_0/usbh_crc16 | solved | 8 | 8 | 8 | 0 | 0 | 19,845 | 0.599 | 0.503 | 27.145 |
+
+**Totals:** 8/8 runs; status {'solved': 2, 'cap': 6, 'action_exhausted': 0, 'unresolved': 0, 'interrupted': 0, 'other': 0}; 130 candidates; 16 language rejections (pilot restriction, not functional failures) in 2 runs; 0 formal rejections in 0 runs; 670,864 tokens; model 1137.9 s; Icarus 11.31 s; Yosys 10.94 s; truncated calls 2.
+
+**Unresolved (gate halts):** none  
+**Missing runs:** none  
+**Errors:** none  
+**Task identity problems:** none  
+**Config problems:** none
+
+## Dataset adapter (no fitting)
+
+```
+{
+ "ok": true,
+ "problems": [],
+ "rows": 122,
+ "labelled": 122,
+ "censored": 0,
+ "label_counts": {
+  "0": 114,
+  "1": 8
+ },
+ "censor_reasons": {},
+ "terminal_counts": {
+  "cap": 6,
+  "success": 2
+ },
+ "disagreement_counts": {},
+ "phase_counts": {
+  "after_compile_failure/label=0": 44,
+  "after_compile_failure/label=1": 6,
+  "after_evaluated/label=0": 54,
+  "after_evaluated/label=1": 2,
+  "after_language_reject/label=0": 16
+ },
+ "duplicate_state_groups": 0,
+ "duplicate_groups_with_conflicting_labels": 0,
+ "independent": {
+  "sources": 1,
+  "projects": 5,
+  "tasks_with_states": 8,
+  "runs_with_states": 8,
+  "runs_with_negative_states": 6
+ },
+ "note": "pipeline validation only; no model was fitted"
+}
+```
+
+=================== END OF JOB ===================
+git HEAD:   06228d3b9592dc0bab439cf8272e34e9876e9f9f (reviewed: 06228d3b9592dc0bab439cf8272e34e9876e9f9f)
+model digest pinned: dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364
+batch root: /home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1
+logs:       /home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/_logs/collection-b4-r1
+seed	exit	seconds	started
+0	0	1167	2026-10-24T16:38:15+08:00
+report exit: 0   overall: 0
+=== job end: Sat Oct 24 16:57:45 +08 2026 ===
+=== stopping ollama (pid 2858595) ===

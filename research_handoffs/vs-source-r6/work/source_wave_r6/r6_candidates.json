@@ -1,0 +1,228 @@
+{
+ "schema": "source_audit/v1",
+ "audit_id": "source-audit-r6",
+ "declared": "2026-10-28: declared in work/source_wave_r6/declaration_r6.json (with amendments A1-A3) before screening; candidates chosen from the S1-S4 enumerations (enum_*.json) and hand reads (hand_reads_r6.json)",
+ "repos": {
+  "openc910": {
+   "source": "GitHub",
+   "url": "https://github.com/T-head-Semi/openc910",
+   "commit": "b91c90914c19f114d35c8f6b73408eb241ed847c",
+   "license": "Apache-2.0",
+   "license_evidence": "per-file Apache-2.0 header (T-Head Semiconductor); repository LICENSE"
+  },
+  "adams-bridge": {
+   "source": "GitHub",
+   "url": "https://github.com/chipsalliance/adams-bridge",
+   "commit": "1e4b5f8a82d6552e742bfd00e03af51ad15fb81a",
+   "license": "Apache-2.0",
+   "license_evidence": "per-file SPDX Apache-2.0 header; repository LICENSE"
+  },
+  "cva5": {
+   "source": "GitHub",
+   "url": "https://github.com/openhwgroup/cva5",
+   "commit": "2acf79fa87a94869eb8650c9b5805f14a7d3d9f8",
+   "license": "Apache-2.0",
+   "license_evidence": "per-file Apache-2.0 header (SFU Reconfigurable Computing Lab); repository LICENSE"
+  },
+  "Hazard3": {
+   "source": "GitHub",
+   "url": "https://github.com/Wren6991/Hazard3",
+   "commit": "8af992930f71a69b0e06c38734c1094f41a05ca0",
+   "license": "Apache-2.0",
+   "license_evidence": "per-file SPDX Apache-2.0 header; repository LICENSE"
+  },
+  "uhd": {
+   "source": "GitHub",
+   "url": "https://github.com/EttusResearch/uhd",
+   "commit": "d1be63490e3f3df22ff2f4ea1315f9aada468562",
+   "license": "LGPL-3.0-or-later",
+   "license_evidence": "per-file SPDX LGPL-3.0-or-later header (Ettus Research); fpga/usrp3/LICENSE.md: Ettus code under usrp3 is LGPLv3 (repository LICENSE.md defers to per-file statements)"
+  }
+ },
+ "candidates": [
+  {
+   "id": "C910-FADD-CLOSE-S0",
+   "project": "github:openc910",
+   "repo": "openc910",
+   "path": "C910_RTL_FACTORY/gen_rtl/vfalu/rtl/ct_fadd_close_s0_h.v",
+   "top": "ct_fadd_close_s0_h",
+   "defaults": {},
+   "input_bits": 22,
+   "function": "c910 fadd close s0",
+   "family": "arithmetic+leading-one anticipation",
+   "manual_flags": [],
+   "relationship_group": "family:thead",
+   "note": "same vendor as openc906 (b4/b5, at its cap); openc910 is a separate project",
+   "support_files": []
+  },
+  {
+   "id": "C910-DECD-SPECIAL",
+   "project": "github:openc910",
+   "repo": "openc910",
+   "path": "C910_RTL_FACTORY/gen_rtl/idu/rtl/ct_idu_id_decd_special.v",
+   "top": "ct_idu_id_decd_special",
+   "defaults": {},
+   "input_bits": 38,
+   "function": "c910 decd special",
+   "family": "instruction decoder",
+   "manual_flags": [],
+   "relationship_group": "family:thead",
+   "note": "same vendor as openc906 (b4/b5, at its cap); openc910 is a separate project",
+   "support_files": []
+  },
+  {
+   "id": "ABR-BARRETT",
+   "project": "github:adams-bridge",
+   "repo": "adams-bridge",
+   "path": "src/barrett_reduction/rtl/barrett_reduction.sv",
+   "top": "barrett_reduction",
+   "defaults": {
+    "prime": 3329,
+    "REG_SIZE": 12
+   },
+   "input_bits": 24,
+   "function": "abr barrett",
+   "family": "constant division",
+   "manual_flags": [],
+   "relationship_group": "family:adams-bridge",
+   "note": "new source family (CHIPS Alliance Caliptra ML-DSA/ML-KEM accelerator); caliptra-rtl's collected axi_addr task is Gisselquist code, a different family",
+   "support_files": []
+  },
+  {
+   "id": "CVA5-FP-SPECIAL",
+   "project": "github:cva5",
+   "repo": "cva5",
+   "path": "core/execution_units/fp_unit/fp_special_case_detection.sv",
+   "top": "fp_special_case_detection",
+   "defaults": {
+    "FRAC_W": 52,
+    "EXPO_W": 11,
+    "SUBNORMAL": 1
+   },
+   "input_bits": 63,
+   "function": "cva5 fp special",
+   "family": "floating-point classification",
+   "manual_flags": [],
+   "relationship_group": "family:cva5-sfu",
+   "note": "new source family (CVA5, formerly Taiga, Simon Fraser University)",
+   "support_files": []
+  },
+  {
+   "id": "ABR-DECOMPRESS",
+   "project": "github:adams-bridge",
+   "repo": "adams-bridge",
+   "path": "src/decompress/rtl/decompress.sv",
+   "top": "decompress",
+   "defaults": {},
+   "input_bits": 14,
+   "function": "abr decompress",
+   "family": "fixed-point rounding",
+   "manual_flags": [],
+   "relationship_group": "family:adams-bridge",
+   "note": "new source family (CHIPS Alliance Caliptra ML-DSA/ML-KEM accelerator); caliptra-rtl's collected axi_addr task is Gisselquist code, a different family",
+   "support_files": [
+    "src/abr_top/rtl/abr_params_pkg.sv",
+    "src/decompress/rtl/decompress_defines_pkg.sv"
+   ]
+  },
+  {
+   "id": "ABR-DECOMPOSE-R1",
+   "project": "github:adams-bridge",
+   "repo": "adams-bridge",
+   "path": "src/decompose/rtl/decompose_r1_lut.sv",
+   "top": "decompose_r1_lut",
+   "defaults": {
+    "REG_SIZE": 23
+   },
+   "input_bits": 23,
+   "function": "abr decompose r1",
+   "family": "range binning",
+   "manual_flags": [],
+   "relationship_group": "family:adams-bridge",
+   "note": "new source family (CHIPS Alliance Caliptra ML-DSA/ML-KEM accelerator); caliptra-rtl's collected axi_addr task is Gisselquist code, a different family",
+   "support_files": [
+    "src/abr_top/rtl/abr_params_pkg.sv"
+   ]
+  },
+  {
+   "id": "ABR-NORM-CHECK",
+   "project": "github:adams-bridge",
+   "repo": "adams-bridge",
+   "path": "src/norm_check/rtl/norm_check.sv",
+   "top": "norm_check",
+   "defaults": {
+    "MLDSA_Q": 8380417,
+    "GAMMA1": 524288,
+    "BETA": 120,
+    "GAMMA1_MINUS_BETA": 524168,
+    "GAMMA2_MINUS_BETA": 261768
+   },
+   "input_bits": 26,
+   "function": "abr norm check",
+   "family": "range check",
+   "manual_flags": [],
+   "relationship_group": "family:adams-bridge",
+   "note": "new source family (CHIPS Alliance Caliptra ML-DSA/ML-KEM accelerator); caliptra-rtl's collected axi_addr task is Gisselquist code, a different family",
+   "support_files": [
+    "src/norm_check/rtl/norm_check_defines_pkg.sv",
+    "src/abr_top/rtl/abr_params_pkg.sv"
+   ]
+  },
+  {
+   "id": "HAZARD3-SHIFT-BARREL",
+   "project": "github:Hazard3",
+   "repo": "Hazard3",
+   "path": "hdl/arith/hazard3_shift_barrel.v",
+   "top": "hazard3_shift_barrel",
+   "defaults": {
+    "EXTENSION_ZBB": 0
+   },
+   "input_bits": 40,
+   "function": "hazard3 shift barrel",
+   "family": "barrel shifter",
+   "manual_flags": [],
+   "relationship_group": "family:wren6991",
+   "note": "Hazard3 2/4 (b5 hazard3_onehot_encode)",
+   "support_files": [
+    "hdl/hazard3_config.vh",
+    "hdl/hazard3_width_const.vh"
+   ]
+  },
+  {
+   "id": "UHD-FLOAT-TO-FIXED",
+   "project": "github:uhd",
+   "repo": "uhd",
+   "path": "fpga/usrp3/lib/vita_200/xxf_to_xxs.v",
+   "top": "xxf_to_xxs",
+   "defaults": {
+    "FBITS": 32,
+    "QWIDTH": 16
+   },
+   "input_bits": 32,
+   "function": "uhd float to fixed",
+   "family": "float-to-fixed conversion",
+   "manual_flags": [],
+   "relationship_group": "family:ettus",
+   "note": "new source family; lead from an OpenRTLSet row whose repository is the fork ua1zdc/uhd-owl; the pinned file is the byte-identical upstream EttusResearch/uhd file",
+   "support_files": []
+  },
+  {
+   "id": "UHD-CIC-DEC-SHIFTER",
+   "project": "github:uhd",
+   "repo": "uhd",
+   "path": "fpga/usrp3/lib/dsp/cic_dec_shifter.v",
+   "top": "cic_dec_shifter",
+   "defaults": {
+    "bw": 16,
+    "maxbitgain": 28
+   },
+   "input_bits": 52,
+   "function": "uhd cic dec shifter",
+   "family": "gain normalisation (log-scaled slice)",
+   "manual_flags": [],
+   "relationship_group": "family:ettus",
+   "note": "new source family; lead from an OpenRTLSet row whose repository is the fork ua1zdc/uhd-owl; the pinned file is the byte-identical upstream EttusResearch/uhd file",
+   "support_files": []
+  }
+ ]
+}

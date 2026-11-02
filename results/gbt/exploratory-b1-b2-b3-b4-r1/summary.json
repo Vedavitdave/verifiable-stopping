@@ -1,0 +1,153 @@
+{
+  "batches": [
+    "collection_b1",
+    "collection_b2",
+    "collection_b3",
+    "collection_b4"
+  ],
+  "missing_batch": null,
+  "scopes": {
+    "all_decisions": {
+      "rows": 241,
+      "tasks": 21,
+      "projects": 15,
+      "groups": 14,
+      "labels": {
+        "1": 32,
+        "0": 209
+      },
+      "phases": {
+        "after_evaluated": 116,
+        "after_compile_failure": 104,
+        "after_language_reject": 21
+      },
+      "positive_runs": 10,
+      "negative_runs": 11,
+      "comparison": [
+        {
+          "arm": "history",
+          "brier": 0.19784503186937963,
+          "constant_brier": 0.27811033228673576,
+          "groups_better_than_constant": 11,
+          "held_out_groups": 14
+        },
+        {
+          "arm": "history_sim",
+          "brier": 0.17991171514094165,
+          "constant_brier": 0.27811033228673576,
+          "groups_better_than_constant": 11,
+          "held_out_groups": 14
+        },
+        {
+          "arm": "history_sim_formal",
+          "brier": 0.18788781874703187,
+          "constant_brier": 0.27811033228673576,
+          "groups_better_than_constant": 11,
+          "held_out_groups": 14
+        }
+      ]
+    },
+    "checked_candidates": {
+      "rows": 116,
+      "tasks": 16,
+      "projects": 11,
+      "groups": 11,
+      "labels": {
+        "1": 13,
+        "0": 103
+      },
+      "phases": {
+        "after_evaluated": 116
+      },
+      "positive_runs": 6,
+      "negative_runs": 10,
+      "comparison": [
+        {
+          "arm": "history",
+          "brier": 0.2188604484492001,
+          "constant_brier": 0.26992620322290656,
+          "groups_better_than_constant": 7,
+          "held_out_groups": 11
+        },
+        {
+          "arm": "history_sim",
+          "brier": 0.26967926342088694,
+          "constant_brier": 0.26992620322290656,
+          "groups_better_than_constant": 5,
+          "held_out_groups": 11
+        },
+        {
+          "arm": "history_sim_formal",
+          "brier": 0.2945764462446462,
+          "constant_brier": 0.26992620322290656,
+          "groups_better_than_constant": 5,
+          "held_out_groups": 11
+        }
+      ]
+    },
+    "all_without_qadd": {
+      "rows": 222,
+      "tasks": 20,
+      "projects": 14,
+      "groups": 13,
+      "labels": {
+        "1": 32,
+        "0": 190
+      },
+      "phases": {
+        "after_evaluated": 102,
+        "after_compile_failure": 99,
+        "after_language_reject": 21
+      },
+      "positive_runs": 10,
+      "negative_runs": 10,
+      "comparison": [
+        {
+          "arm": "history",
+          "brier": 0.19121274640386246,
+          "constant_brier": 0.282513730694678,
+          "groups_better_than_constant": 9,
+          "held_out_groups": 13
+        },
+        {
+          "arm": "history_sim",
+          "brier": 0.19003984964177004,
+          "constant_brier": 0.282513730694678,
+          "groups_better_than_constant": 11,
+          "held_out_groups": 13
+        },
+        {
+          "arm": "history_sim_formal",
+          "brier": 0.19649760861997392,
+          "constant_brier": 0.282513730694678,
+          "groups_better_than_constant": 11,
+          "held_out_groups": 13
+        }
+      ]
+    }
+  },
+  "raw_rows": 256,
+  "censored": 15,
+  "parameters": {
+    "n_estimators": 100,
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "min_samples_leaf": 10,
+    "random_state": 0
+  },
+  "python": "3.14.6",
+  "sklearn": "1.9.1",
+  "git_commit": "790143757bd3a516f547d13314dcf2ff45a58e5b",
+  "original_files_unchanged": true,
+  "original_files_checked": 9062,
+  "duplicate_state_groups": 0,
+  "limitations": [
+    "Exploratory project/family-held-out prediction; no stopping threshold or live stopping test.",
+    "Rows from one repair run are correlated; weighting gives each task total weight one.",
+    "Labels mean success within this recorded repair policy and 20-candidate budget, not eventual solvability.",
+    "qadd has known description ambiguity; all_without_qadd is a declared sensitivity analysis.",
+    "checked_candidates predicts only decisions after evaluated candidates, not compile/language rejects.",
+    "formal features require the same information at deployment; not guaranteed on external benchmarks.",
+    "B4 local download checked internally; no remote file inventory comparison was supplied for B3/B4."
+  ]
+}

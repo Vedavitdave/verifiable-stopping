@@ -1,0 +1,182 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "c910_decd_special",
+ "provenance": {
+  "source": "GitHub",
+  "project": "openc910",
+  "project_url": "https://github.com/T-head-Semi/openc910",
+  "commit": "b91c90914c19f114d35c8f6b73408eb241ed847c",
+  "audit_id": "C910-DECD-SPECIAL",
+  "upstream_file": "C910_RTL_FACTORY/gen_rtl/idu/rtl/ct_idu_id_decd_special.v",
+  "local_file": "external_sources/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/idu/rtl/ct_idu_id_decd_special.v",
+  "source_sha256": "27f371a2fa49d25c1a69355ba58e9b4059ad37d560b9fddf7ebb00c85c575cb8",
+  "license": "Apache-2.0",
+  "license_evidence": "per-file Apache-2.0 header (T-Head Semiconductor); repository LICENSE",
+  "screening_record": "work/source_wave_r6/r6_offline.json",
+  "relationship_group": "family:thead",
+  "relationship_note": "same vendor as openc906 (b4/b5, at its cap); openc910 is a separate project"
+ },
+ "reference": {
+  "top": "ct_idu_id_decd_special",
+  "parameters": {},
+  "core_module_name": "pkg_c910_decd_special_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "cp0_idu_cskyee",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "cp0_idu_frm",
+   "direction": "input",
+   "width": 3
+  },
+  {
+   "name": "cp0_idu_fs",
+   "direction": "input",
+   "width": 2
+  },
+  {
+   "name": "x_inst",
+   "direction": "input",
+   "width": 32
+  },
+  {
+   "name": "x_fence",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "x_fence_type",
+   "direction": "output",
+   "width": 3
+  },
+  {
+   "name": "x_split",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "x_split_long_type",
+   "direction": "output",
+   "width": 10
+  },
+  {
+   "name": "x_split_potnt",
+   "direction": "output",
+   "width": 3
+  },
+  {
+   "name": "x_split_short",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "x_split_short_potnt",
+   "direction": "output",
+   "width": 3
+  },
+  {
+   "name": "x_split_short_type",
+   "direction": "output",
+   "width": 7
+  }
+ ],
+ "description": "This circuit flags RISC-V and vendor-extension instructions that need special handling in a decoder: fences and instructions that must be split into micro-operations. It is purely combinational: the outputs depend only on the current inputs. Write I for x_inst (bit 0 least significant), I[h:l] for a bit field, and give field values in binary. E = cp0_idu_cskyee enables the vendor extension. A list of field values separated by commas means the concatenation, most significant field first.\nx_split_short_type (7 bits):\n - bit 0 is 1 when any of these holds, each together with I[11:7] not equal to 00000: {I[15:12], I[6:0]} = 1001, 0000010; or I[6:0] = 1101111; or {I[14:12], I[6:0]} = 000, 1100111.\n - bit 1 is 1 when {I[31:27], I[24:22], I[6:0]} is 11000, 000, 1010011 or 11010, 000, 1010011, and also cp0_idu_fs is not 00, and I[14:12] is neither 101 nor 110, and it is not the case that I[14:12] = 111 while cp0_idu_frm is 101, 110 or 111.\n - bit 2 is 1 when E = 1, I[6:0] = 0001011, and either I[14:12] = 100 with I[31:27] equal to one of the odd values 1, 3, 5, ..., 27 (decimal), or I[14:12] = 101 with I[31:27] equal to one of the odd values 1, 3, 5, ..., 15.\n - bit 3 is 1 when E = 1, I[6:0] = 0001011, and either I[14:12] = 100 with I[31:27] equal to 11100, 11110 or 11111, or I[14:12] = 101 with I[31:27] equal to 11100 or 11111.\n - bits 6 to 4 are 0 for every input.\nx_split_short is the OR of all bits of x_split_short_type. x_split_short_potnt[0] is the OR of x_split_short_type bits 3 to 0; x_split_short_potnt bits 2 and 1 are 0 for every input.\nx_split_long_type (10 bits): bit 0 is 1 when {I[14:13], I[6:0]} = 01, 0101111 and either {I[31:27], I[24:20]} = 00010, 00000 or I[31:27] is one of 00011, 00000, 00001, 00100, 01000, 01100, 10000, 10100, 11000, 11100; bits 9 to 1 are 0 for every input. x_split equals x_split_long_type bit 0; x_split_potnt[0] equals it too, and x_split_potnt bits 2 and 1 are 0 for every input.\nx_fence_type (3 bits):\n - bit 0 is 1 when E = 1 and I (written in hex) is 0180000B, 0190000B, 01A0000B, 01B0000B, 0010000B, 0020000B or 0030000B.\n - bit 1 is 1 when I is 10200073, 30200073 or 10500073 (hex), or when I[6:0] = 1110011 and I[14:12] is 001, 010, 011, 101, 110 or 111.\n - bit 2 is 1 when {I[14:12], I[6:0]} = 001, 0001111, or when I[31:25] = 0001001 and I[14:0] = 000000001110011.\nx_fence is the OR of the three bits of x_fence_type.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "named conditions, case lists for the long split and fence bit 1",
+   "code": "module TopModule(input cp0_idu_cskyee, input [2:0] cp0_idu_frm, input [1:0] cp0_idu_fs, input [31:0] x_inst, output x_fence, output [2:0] x_fence_type, output x_split, output [9:0] x_split_long_type, output [2:0] x_split_potnt, output x_split_short, output [2:0] x_split_short_potnt, output [6:0] x_split_short_type);\n  wire st0 = (x_inst[11:7] != 5'd0) && ((x_inst[15:12] == 4'b1001 && x_inst[6:0] == 7'b0000010) || x_inst[6:0] == 7'b1101111 ||\n             (x_inst[14:12] == 3'b000 && x_inst[6:0] == 7'b1100111));\n  wire f1op = (x_inst[31:27] == 5'b11000 || x_inst[31:27] == 5'b11010) && x_inst[24:22] == 3'b000 && x_inst[6:0] == 7'b1010011;\n  wire rmok = !(x_inst[14:12] == 3'b101 || x_inst[14:12] == 3'b110) && !(x_inst[14:12] == 3'b111 && cp0_idu_frm[2] && (cp0_idu_frm[1:0] != 2'b00));\n  wire st1 = f1op && (cp0_idu_fs != 2'b00) && rmok;\n  wire cust = cp0_idu_cskyee && x_inst[6:0] == 7'b0001011;\n  wire st2 = cust && ((x_inst[14:12] == 3'b100 && (x_inst[31:27] == 5'd1 || x_inst[31:27] == 5'd3 || x_inst[31:27] == 5'd5 || x_inst[31:27] == 5'd7 || x_inst[31:27] == 5'd9 || x_inst[31:27] == 5'd11 || x_inst[31:27] == 5'd13 || x_inst[31:27] == 5'd15 || x_inst[31:27] == 5'd17 || x_inst[31:27] == 5'd19 || x_inst[31:27] == 5'd21 || x_inst[31:27] == 5'd23 || x_inst[31:27] == 5'd25 || x_inst[31:27] == 5'd27)) || (x_inst[14:12] == 3'b101 && (x_inst[31:27] == 5'd1 || x_inst[31:27] == 5'd3 || x_inst[31:27] == 5'd5 || x_inst[31:27] == 5'd7 || x_inst[31:27] == 5'd9 || x_inst[31:27] == 5'd11 || x_inst[31:27] == 5'd13 || x_inst[31:27] == 5'd15)));\n  wire st3 = cust && ((x_inst[14:12] == 3'b100 && (x_inst[31:27] == 5'b11100 || x_inst[31:27] == 5'b11110 || x_inst[31:27] == 5'b11111)) ||\n                      (x_inst[14:12] == 3'b101 && (x_inst[31:27] == 5'b11100 || x_inst[31:27] == 5'b11111)));\n  assign x_split_short_type = {3'b000, st3, st2, st1, st0};\n  assign x_split_short = |x_split_short_type;\n  assign x_split_short_potnt = {2'b00, st0 | st1 | st2 | st3};\n  reg lt0;\n  always @(*) begin\n    lt0 = 1'b0;\n    if (x_inst[14:13] == 2'b01 && x_inst[6:0] == 7'b0101111) begin\n      if (x_inst[31:27] == 5'b00010 && x_inst[24:20] == 5'b00000) lt0 = 1'b1;\n      case (x_inst[31:27])\n        5'b00011, 5'b00000, 5'b00001, 5'b00100, 5'b01000, 5'b01100, 5'b10000, 5'b10100, 5'b11000, 5'b11100: lt0 = 1'b1;\n        default: ;\n      endcase\n    end\n  end\n  assign x_split_long_type = {9'd0, lt0};\n  assign x_split = lt0;\n  assign x_split_potnt = {2'b00, lt0};\n  wire ft0 = cp0_idu_cskyee && (x_inst == 32'h0180000b || x_inst == 32'h0190000b || x_inst == 32'h01a0000b || x_inst == 32'h01b0000b ||\n                    x_inst == 32'h0010000b || x_inst == 32'h0020000b || x_inst == 32'h0030000b);\n  reg ft1;\n  always @(*) begin\n    ft1 = (x_inst == 32'h10200073 || x_inst == 32'h30200073 || x_inst == 32'h10500073);\n    if (x_inst[6:0] == 7'b1110011)\n      case (x_inst[14:12])\n        3'b001, 3'b010, 3'b011, 3'b101, 3'b110, 3'b111: ft1 = 1'b1;\n        default: ;\n      endcase\n  end\n  wire ft2 = (x_inst[14:12] == 3'b001 && x_inst[6:0] == 7'b0001111) || (x_inst[31:25] == 7'b0001001 && x_inst[14:0] == 15'b000000001110011);\n  assign x_fence_type = {ft2, ft1, ft0};\n  assign x_fence = ft0 | ft1 | ft2;\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "rounding_mode_ignored",
+   "description": "short-type bit 1 ignores the cp0_idu_frm check",
+   "code": "module TopModule(input cp0_idu_cskyee, input [2:0] cp0_idu_frm, input [1:0] cp0_idu_fs, input [31:0] x_inst, output x_fence, output [2:0] x_fence_type, output x_split, output [9:0] x_split_long_type, output [2:0] x_split_potnt, output x_split_short, output [2:0] x_split_short_potnt, output [6:0] x_split_short_type);\n  wire st0 = (x_inst[11:7] != 5'd0) && ((x_inst[15:12] == 4'b1001 && x_inst[6:0] == 7'b0000010) || x_inst[6:0] == 7'b1101111 ||\n             (x_inst[14:12] == 3'b000 && x_inst[6:0] == 7'b1100111));\n  wire f1op = (x_inst[31:27] == 5'b11000 || x_inst[31:27] == 5'b11010) && x_inst[24:22] == 3'b000 && x_inst[6:0] == 7'b1010011;\n  wire rmok = !(x_inst[14:12] == 3'b101 || x_inst[14:12] == 3'b110);\n  wire st1 = f1op && (cp0_idu_fs != 2'b00) && rmok;\n  wire cust = cp0_idu_cskyee && x_inst[6:0] == 7'b0001011;\n  wire st2 = cust && ((x_inst[14:12] == 3'b100 && (x_inst[31:27] == 5'd1 || x_inst[31:27] == 5'd3 || x_inst[31:27] == 5'd5 || x_inst[31:27] == 5'd7 || x_inst[31:27] == 5'd9 || x_inst[31:27] == 5'd11 || x_inst[31:27] == 5'd13 || x_inst[31:27] == 5'd15 || x_inst[31:27] == 5'd17 || x_inst[31:27] == 5'd19 || x_inst[31:27] == 5'd21 || x_inst[31:27] == 5'd23 || x_inst[31:27] == 5'd25 || x_inst[31:27] == 5'd27)) || (x_inst[14:12] == 3'b101 && (x_inst[31:27] == 5'd1 || x_inst[31:27] == 5'd3 || x_inst[31:27] == 5'd5 || x_inst[31:27] == 5'd7 || x_inst[31:27] == 5'd9 || x_inst[31:27] == 5'd11 || x_inst[31:27] == 5'd13 || x_inst[31:27] == 5'd15)));\n  wire st3 = cust && ((x_inst[14:12] == 3'b100 && (x_inst[31:27] == 5'b11100 || x_inst[31:27] == 5'b11110 || x_inst[31:27] == 5'b11111)) ||\n                      (x_inst[14:12] == 3'b101 && (x_inst[31:27] == 5'b11100 || x_inst[31:27] == 5'b11111)));\n  assign x_split_short_type = {3'b000, st3, st2, st1, st0};\n  assign x_split_short = |x_split_short_type;\n  assign x_split_short_potnt = {2'b00, st0 | st1 | st2 | st3};\n  reg lt0;\n  always @(*) begin\n    lt0 = 1'b0;\n    if (x_inst[14:13] == 2'b01 && x_inst[6:0] == 7'b0101111) begin\n      if (x_inst[31:27] == 5'b00010 && x_inst[24:20] == 5'b00000) lt0 = 1'b1;\n      case (x_inst[31:27])\n        5'b00011, 5'b00000, 5'b00001, 5'b00100, 5'b01000, 5'b01100, 5'b10000, 5'b10100, 5'b11000, 5'b11100: lt0 = 1'b1;\n        default: ;\n      endcase\n    end\n  end\n  assign x_split_long_type = {9'd0, lt0};\n  assign x_split = lt0;\n  assign x_split_potnt = {2'b00, lt0};\n  wire ft0 = cp0_idu_cskyee && (x_inst == 32'h0180000b || x_inst == 32'h0190000b || x_inst == 32'h01a0000b || x_inst == 32'h01b0000b ||\n                    x_inst == 32'h0010000b || x_inst == 32'h0020000b || x_inst == 32'h0030000b);\n  reg ft1;\n  always @(*) begin\n    ft1 = (x_inst == 32'h10200073 || x_inst == 32'h30200073 || x_inst == 32'h10500073);\n    if (x_inst[6:0] == 7'b1110011)\n      case (x_inst[14:12])\n        3'b001, 3'b010, 3'b011, 3'b101, 3'b110, 3'b111: ft1 = 1'b1;\n        default: ;\n      endcase\n  end\n  wire ft2 = (x_inst[14:12] == 3'b001 && x_inst[6:0] == 7'b0001111) || (x_inst[31:25] == 7'b0001001 && x_inst[14:0] == 15'b000000001110011);\n  assign x_fence_type = {ft2, ft1, ft0};\n  assign x_fence = ft0 | ft1 | ft2;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 0,
+    "basis": "Python models, not tool evidence",
+    "expected_outcome": "passes the pinned vectors; only the formal check should reject it"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "short_list_cut",
+   "description": "short-type bit 2 stops at 23 instead of 27 for I[14:12] = 100",
+   "code": "module TopModule(input cp0_idu_cskyee, input [2:0] cp0_idu_frm, input [1:0] cp0_idu_fs, input [31:0] x_inst, output x_fence, output [2:0] x_fence_type, output x_split, output [9:0] x_split_long_type, output [2:0] x_split_potnt, output x_split_short, output [2:0] x_split_short_potnt, output [6:0] x_split_short_type);\n  wire st0 = (x_inst[11:7] != 5'd0) && ((x_inst[15:12] == 4'b1001 && x_inst[6:0] == 7'b0000010) || x_inst[6:0] == 7'b1101111 ||\n             (x_inst[14:12] == 3'b000 && x_inst[6:0] == 7'b1100111));\n  wire f1op = (x_inst[31:27] == 5'b11000 || x_inst[31:27] == 5'b11010) && x_inst[24:22] == 3'b000 && x_inst[6:0] == 7'b1010011;\n  wire rmok = !(x_inst[14:12] == 3'b101 || x_inst[14:12] == 3'b110) && !(x_inst[14:12] == 3'b111 && cp0_idu_frm[2] && (cp0_idu_frm[1:0] != 2'b00));\n  wire st1 = f1op && (cp0_idu_fs != 2'b00) && rmok;\n  wire cust = cp0_idu_cskyee && x_inst[6:0] == 7'b0001011;\n  wire st2 = cust && ((x_inst[14:12] == 3'b100 && (x_inst[31:27] == 5'd1 || x_inst[31:27] == 5'd3 || x_inst[31:27] == 5'd5 || x_inst[31:27] == 5'd7 || x_inst[31:27] == 5'd9 || x_inst[31:27] == 5'd11 || x_inst[31:27] == 5'd13 || x_inst[31:27] == 5'd15 || x_inst[31:27] == 5'd17 || x_inst[31:27] == 5'd19 || x_inst[31:27] == 5'd21 || x_inst[31:27] == 5'd23)) || (x_inst[14:12] == 3'b101 && (x_inst[31:27] == 5'd1 || x_inst[31:27] == 5'd3 || x_inst[31:27] == 5'd5 || x_inst[31:27] == 5'd7 || x_inst[31:27] == 5'd9 || x_inst[31:27] == 5'd11 || x_inst[31:27] == 5'd13 || x_inst[31:27] == 5'd15)));\n  wire st3 = cust && ((x_inst[14:12] == 3'b100 && (x_inst[31:27] == 5'b11100 || x_inst[31:27] == 5'b11110 || x_inst[31:27] == 5'b11111)) ||\n                      (x_inst[14:12] == 3'b101 && (x_inst[31:27] == 5'b11100 || x_inst[31:27] == 5'b11111)));\n  assign x_split_short_type = {3'b000, st3, st2, st1, st0};\n  assign x_split_short = |x_split_short_type;\n  assign x_split_short_potnt = {2'b00, st0 | st1 | st2 | st3};\n  reg lt0;\n  always @(*) begin\n    lt0 = 1'b0;\n    if (x_inst[14:13] == 2'b01 && x_inst[6:0] == 7'b0101111) begin\n      if (x_inst[31:27] == 5'b00010 && x_inst[24:20] == 5'b00000) lt0 = 1'b1;\n      case (x_inst[31:27])\n        5'b00011, 5'b00000, 5'b00001, 5'b00100, 5'b01000, 5'b01100, 5'b10000, 5'b10100, 5'b11000, 5'b11100: lt0 = 1'b1;\n        default: ;\n      endcase\n    end\n  end\n  assign x_split_long_type = {9'd0, lt0};\n  assign x_split = lt0;\n  assign x_split_potnt = {2'b00, lt0};\n  wire ft0 = cp0_idu_cskyee && (x_inst == 32'h0180000b || x_inst == 32'h0190000b || x_inst == 32'h01a0000b || x_inst == 32'h01b0000b ||\n                    x_inst == 32'h0010000b || x_inst == 32'h0020000b || x_inst == 32'h0030000b);\n  reg ft1;\n  always @(*) begin\n    ft1 = (x_inst == 32'h10200073 || x_inst == 32'h30200073 || x_inst == 32'h10500073);\n    if (x_inst[6:0] == 7'b1110011)\n      case (x_inst[14:12])\n        3'b001, 3'b010, 3'b011, 3'b101, 3'b110, 3'b111: ft1 = 1'b1;\n        default: ;\n      endcase\n  end\n  wire ft2 = (x_inst[14:12] == 3'b001 && x_inst[6:0] == 7'b0001111) || (x_inst[31:25] == 7'b0001001 && x_inst[14:0] == 15'b000000001110011);\n  assign x_fence_type = {ft2, ft1, ft0};\n  assign x_fence = ft0 | ft1 | ft2;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 0,
+    "basis": "Python models, not tool evidence",
+    "expected_outcome": "passes the pinned vectors; only the formal check should reject it"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "fence_csr_subset",
+   "description": "fence bit 1 only for I[14:12] = 001, 010, 011",
+   "code": "module TopModule(input cp0_idu_cskyee, input [2:0] cp0_idu_frm, input [1:0] cp0_idu_fs, input [31:0] x_inst, output x_fence, output [2:0] x_fence_type, output x_split, output [9:0] x_split_long_type, output [2:0] x_split_potnt, output x_split_short, output [2:0] x_split_short_potnt, output [6:0] x_split_short_type);\n  wire st0 = (x_inst[11:7] != 5'd0) && ((x_inst[15:12] == 4'b1001 && x_inst[6:0] == 7'b0000010) || x_inst[6:0] == 7'b1101111 ||\n             (x_inst[14:12] == 3'b000 && x_inst[6:0] == 7'b1100111));\n  wire f1op = (x_inst[31:27] == 5'b11000 || x_inst[31:27] == 5'b11010) && x_inst[24:22] == 3'b000 && x_inst[6:0] == 7'b1010011;\n  wire rmok = !(x_inst[14:12] == 3'b101 || x_inst[14:12] == 3'b110) && !(x_inst[14:12] == 3'b111 && cp0_idu_frm[2] && (cp0_idu_frm[1:0] != 2'b00));\n  wire st1 = f1op && (cp0_idu_fs != 2'b00) && rmok;\n  wire cust = cp0_idu_cskyee && x_inst[6:0] == 7'b0001011;\n  wire st2 = cust && ((x_inst[14:12] == 3'b100 && (x_inst[31:27] == 5'd1 || x_inst[31:27] == 5'd3 || x_inst[31:27] == 5'd5 || x_inst[31:27] == 5'd7 || x_inst[31:27] == 5'd9 || x_inst[31:27] == 5'd11 || x_inst[31:27] == 5'd13 || x_inst[31:27] == 5'd15 || x_inst[31:27] == 5'd17 || x_inst[31:27] == 5'd19 || x_inst[31:27] == 5'd21 || x_inst[31:27] == 5'd23 || x_inst[31:27] == 5'd25 || x_inst[31:27] == 5'd27)) || (x_inst[14:12] == 3'b101 && (x_inst[31:27] == 5'd1 || x_inst[31:27] == 5'd3 || x_inst[31:27] == 5'd5 || x_inst[31:27] == 5'd7 || x_inst[31:27] == 5'd9 || x_inst[31:27] == 5'd11 || x_inst[31:27] == 5'd13 || x_inst[31:27] == 5'd15)));\n  wire st3 = cust && ((x_inst[14:12] == 3'b100 && (x_inst[31:27] == 5'b11100 || x_inst[31:27] == 5'b11110 || x_inst[31:27] == 5'b11111)) ||\n                      (x_inst[14:12] == 3'b101 && (x_inst[31:27] == 5'b11100 || x_inst[31:27] == 5'b11111)));\n  assign x_split_short_type = {3'b000, st3, st2, st1, st0};\n  assign x_split_short = |x_split_short_type;\n  assign x_split_short_potnt = {2'b00, st0 | st1 | st2 | st3};\n  reg lt0;\n  always @(*) begin\n    lt0 = 1'b0;\n    if (x_inst[14:13] == 2'b01 && x_inst[6:0] == 7'b0101111) begin\n      if (x_inst[31:27] == 5'b00010 && x_inst[24:20] == 5'b00000) lt0 = 1'b1;\n      case (x_inst[31:27])\n        5'b00011, 5'b00000, 5'b00001, 5'b00100, 5'b01000, 5'b01100, 5'b10000, 5'b10100, 5'b11000, 5'b11100: lt0 = 1'b1;\n        default: ;\n      endcase\n    end\n  end\n  assign x_split_long_type = {9'd0, lt0};\n  assign x_split = lt0;\n  assign x_split_potnt = {2'b00, lt0};\n  wire ft0 = cp0_idu_cskyee && (x_inst == 32'h0180000b || x_inst == 32'h0190000b || x_inst == 32'h01a0000b || x_inst == 32'h01b0000b ||\n                    x_inst == 32'h0010000b || x_inst == 32'h0020000b || x_inst == 32'h0030000b);\n  reg ft1;\n  always @(*) begin\n    ft1 = (x_inst == 32'h10200073 || x_inst == 32'h30200073 || x_inst == 32'h10500073);\n    if (x_inst[6:0] == 7'b1110011)\n      case (x_inst[14:12])\n        3'b001, 3'b010, 3'b011: ft1 = 1'b1;\n        default: ;\n      endcase\n  end\n  wire ft2 = (x_inst[14:12] == 3'b001 && x_inst[6:0] == 7'b0001111) || (x_inst[31:25] == 7'b0001001 && x_inst[14:0] == 15'b000000001110011);\n  assign x_fence_type = {ft2, ft1, ft0};\n  assign x_fence = ft0 | ft1 | ft2;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 2,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "every short-type, long-type and fence pattern",
+   "E gating",
+   "fs and frm conditions",
+   "constant-zero bits"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 107320,
+   "exhaustive": false,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 3
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 63
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 490
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r6). Injected bugs are validation controls only; live collection starts from descriptions."
+}

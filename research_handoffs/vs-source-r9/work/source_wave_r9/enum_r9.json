@@ -1,0 +1,5167 @@
+[
+ {
+  "repo": "CEJMU_tt08_cejmu@b102bf09ff95",
+  "commit": "b102bf09ff9597b6fe32307178cec65dbadd2a3d",
+  "path": "src/baverage/baverage.sv",
+  "modules": [
+   "baverage"
+  ],
+  "logic_lines": 39,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "CEJMU_tt08_cejmu@b102bf09ff95",
+  "commit": "b102bf09ff9597b6fe32307178cec65dbadd2a3d",
+  "path": "src/cla/cla.sv",
+  "modules": [
+   "cla"
+  ],
+  "logic_lines": 41,
+  "input_bits": 64,
+  "output_bits": 33,
+  "ports": [
+   [
+    "a",
+    "input",
+    32
+   ],
+   [
+    "b",
+    "input",
+    32
+   ],
+   [
+    "z",
+    "output",
+    33
+   ]
+  ],
+  "params": {
+   "WIDTH": 32
+  },
+  "deps": [
+   "submodule:cla_full_adder"
+  ],
+  "license_header": [],
+  "overlap_top": 0.292,
+  "norm_sha": "af65a6aaab067e66",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "CEJMU_tt08_cejmu@b102bf09ff95",
+  "commit": "b102bf09ff9597b6fe32307178cec65dbadd2a3d",
+  "path": "src/cla/cla_full_adder.sv",
+  "modules": [
+   "cla_full_adder"
+  ],
+  "logic_lines": 12,
+  "input_bits": 3,
+  "output_bits": 3,
+  "ports": [
+   [
+    "a",
+    "input",
+    1
+   ],
+   [
+    "b",
+    "input",
+    1
+   ],
+   [
+    "ci",
+    "input",
+    1
+   ],
+   [
+    "s",
+    "output",
+    1
+   ],
+   [
+    "p",
+    "output",
+    1
+   ],
+   [
+    "g",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.545,
+  "norm_sha": "58015d6524429c16",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "CEJMU_tt08_cejmu@b102bf09ff95",
+  "commit": "b102bf09ff9597b6fe32307178cec65dbadd2a3d",
+  "path": "src/coin_acceptor/coin_acceptor.sv",
+  "modules": [
+   "coin_acceptor"
+  ],
+  "logic_lines": 52,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "CEJMU_tt08_cejmu@b102bf09ff95",
+  "commit": "b102bf09ff9597b6fe32307178cec65dbadd2a3d",
+  "path": "src/io_serdes/io_serdes.sv",
+  "modules": [
+   "io_serdes"
+  ],
+  "logic_lines": 57,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "CEJMU_tt08_cejmu@b102bf09ff95",
+  "commit": "b102bf09ff9597b6fe32307178cec65dbadd2a3d",
+  "path": "src/rca/rca.sv",
+  "modules": [
+   "rca"
+  ],
+  "logic_lines": 26,
+  "input_bits": 12,
+  "output_bits": 7,
+  "ports": [
+   [
+    "a",
+    "input",
+    6
+   ],
+   [
+    "b",
+    "input",
+    6
+   ],
+   [
+    "s",
+    "output",
+    7
+   ]
+  ],
+  "params": {
+   "WIDTH": 6
+  },
+  "deps": [
+   "submodule:rca_fulladder"
+  ],
+  "license_header": [],
+  "overlap_top": 0.333,
+  "norm_sha": "234d1c5886e11169",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "CEJMU_tt08_cejmu@b102bf09ff95",
+  "commit": "b102bf09ff9597b6fe32307178cec65dbadd2a3d",
+  "path": "src/rca/rca_fulladder.sv",
+  "modules": [
+   "rca_fulladder"
+  ],
+  "logic_lines": 10,
+  "input_bits": 3,
+  "output_bits": 2,
+  "ports": [
+   [
+    "a",
+    "input",
+    1
+   ],
+   [
+    "b",
+    "input",
+    1
+   ],
+   [
+    "c_in",
+    "input",
+    1
+   ],
+   [
+    "s",
+    "output",
+    1
+   ],
+   [
+    "c_out",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.568,
+  "norm_sha": "e986e862dc86a071",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "CEJMU_tt08_cejmu@b102bf09ff95",
+  "commit": "b102bf09ff9597b6fe32307178cec65dbadd2a3d",
+  "path": "src/tt_um_cejmu.sv",
+  "modules": [
+   "tt_um_cejmu"
+  ],
+  "logic_lines": 49,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {
+   "WIDTH": 24
+  },
+  "deps": [
+   "submodule:cla,io_serdes,rca"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.246,
+  "norm_sha": "3bfb76b291c8a84e",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:cla,io_serdes,rca"
+  ]
+ },
+ {
+  "repo": "CEJMU_tt08_cejmu@b102bf09ff95",
+  "commit": "b102bf09ff9597b6fe32307178cec65dbadd2a3d",
+  "path": "src/tt_um_cejmu.v",
+  "modules": [
+   "cla_full_adder",
+   "rca_fulladder",
+   "tt_um_cejmu"
+  ],
+  "logic_lines": 3677,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=3",
+   "A2 sequential/initial",
+   "A3 size 3677"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/LFSR.v",
+  "modules": [
+   "LFSR"
+  ],
+  "logic_lines": 74,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/apr/tt_um_gray_sobel.nl.v",
+  "modules": [
+   "tt_um_gray_sobel"
+  ],
+  "logic_lines": 11610,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 11610"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/apr/tt_um_gray_sobel.v",
+  "modules": [
+   "tt_um_gray_sobel"
+  ],
+  "logic_lines": 26683,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 26683"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/async_nreset_synchronizers.v",
+  "modules": [
+   "spi_dep_async_nreset_synchronizer",
+   "spi_dep_signal_synchronizer"
+  ],
+  "logic_lines": 34,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=2",
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/gray_scale_core.v",
+  "modules": [
+   "gray_scale_core"
+  ],
+  "logic_lines": 32,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/pdk_verilog/primitives.v",
+  "modules": [
+   "sky130_ef_sc_hd__decap_12",
+   "sky130_ef_sc_hd__decap_12",
+   "sky130_ef_sc_hd__fakediode_2",
+   "sky130_ef_sc_hd__fakediode_2",
+   "sky130_ef_sc_hd__fill_8",
+   "sky130_ef_sc_hd__fill_8",
+   "sky130_ef_sc_hd__fill_12",
+   "sky130_ef_sc_hd__fill_12"
+  ],
+  "logic_lines": 863,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=8",
+   "A3 size 863"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/pdk_verilog/sky130_fd_sc_hd.v",
+  "modules": [
+   "sky130_fd_sc_hd__a2bb2o",
+   "sky130_fd_sc_hd__a2bb2o",
+   "sky130_fd_sc_hd__a2bb2o",
+   "sky130_fd_sc_hd__a2bb2o",
+   "sky130_fd_sc_hd__a2bb2o_1",
+   "sky130_fd_sc_hd__a2bb2o_1",
+   "sky130_fd_sc_hd__a2bb2o_2",
+   "sky130_fd_sc_hd__a2bb2o_2",
+   "sky130_fd_sc_hd__a2bb2o_4",
+   "sky130_fd_sc_hd__a2bb2o_4",
+   "sky130_fd_sc_hd__a2bb2oi",
+   "sky130_fd_sc_hd__a2bb2oi",
+   "sky130_fd_sc_hd__a2bb2oi",
+   "sky130_fd_sc_hd__a2bb2oi",
+   "sky130_fd_sc_hd__a2bb2oi_1",
+   "sky130_fd_sc_hd__a2bb2oi_1",
+   "sky130_fd_sc_hd__a2bb2oi_2",
+   "sky130_fd_sc_hd__a2bb2oi_2",
+   "sky130_fd_sc_hd__a2bb2oi_4",
+   "sky130_fd_sc_hd__a2bb2oi_4",
+   "sky130_fd_sc_hd__a21bo",
+   "sky130_fd_sc_hd__a21bo",
+   "sky130_fd_sc_hd__a21bo",
+   "sky130_fd_sc_hd__a21bo",
+   "sky130_fd_sc_hd__a21bo_1",
+   "sky130_fd_sc_hd__a21bo_1",
+   "sky130_fd_sc_hd__a21bo_2",
+   "sky130_fd_sc_hd__a21bo_2",
+   "sky130_fd_sc_hd__a21bo_4",
+   "sky130_fd_sc_hd__a21bo_4",
+   "sky130_fd_sc_hd__a21boi",
+   "sky130_fd_sc_hd__a21boi",
+   "sky130_fd_sc_hd__a21boi",
+   "sky130_fd_sc_hd__a21boi",
+   "sky130_fd_sc_hd__a21boi_0",
+   "sky130_fd_sc_hd__a21boi_0",
+   "sky130_fd_sc_hd__a21boi_1",
+   "sky130_fd_sc_hd__a21boi_1",
+   "sky130_fd_sc_hd__a21boi_2",
+   "sky130_fd_sc_hd__a21boi_2",
+   "sky130_fd_sc_hd__a21boi_4",
+   "sky130_fd_sc_hd__a21boi_4",
+   "sky130_fd_sc_hd__a21o",
+   "sky130_fd_sc_hd__a21o",
+   "sky130_fd_sc_hd__a21o",
+   "sky130_fd_sc_hd__a21o",
+   "sky130_fd_sc_hd__a21o_1",
+   "sky130_fd_sc_hd__a21o_1",
+   "sky130_fd_sc_hd__a21o_2",
+   "sky130_fd_sc_hd__a21o_2",
+   "sky130_fd_sc_hd__a21o_4",
+   "sky130_fd_sc_hd__a21o_4",
+   "sky130_fd_sc_hd__a21oi",
+   "sky130_fd_sc_hd__a21oi",
+   "sky130_fd_sc_hd__a21oi",
+   "sky130_fd_sc_hd__a21oi",
+   "sky130_fd_sc_hd__a21oi_1",
+   "sky130_fd_sc_hd__a21oi_1",
+   "sky130_fd_sc_hd__a21oi_2",
+   "sky130_fd_sc_hd__a21oi_2",
+   "sky130_fd_sc_hd__a21oi_4",
+   "sky130_fd_sc_hd__a21oi_4",
+   "sky130_fd_sc_hd__a22o",
+   "sky130_fd_sc_hd__a22o",
+   "sky130_fd_sc_hd__a22o",
+   "sky130_fd_sc_hd__a22o",
+   "sky130_fd_sc_hd__a22o_1",
+   "sky130_fd_sc_hd__a22o_1",
+   "sky130_fd_sc_hd__a22o_2",
+   "sky130_fd_sc_hd__a22o_2",
+   "sky130_fd_sc_hd__a22o_4",
+   "sky130_fd_sc_hd__a22o_4",
+   "sky130_fd_sc_hd__a22oi",
+   "sky130_fd_sc_hd__a22oi",
+   "sky130_fd_sc_hd__a22oi",
+   "sky130_fd_sc_hd__a22oi",
+   "sky130_fd_sc_hd__a22oi_1",
+   "sky130_fd_sc_hd__a22oi_1",
+   "sky130_fd_sc_hd__a22oi_2",
+   "sky130_fd_sc_hd__a22oi_2",
+   "sky130_fd_sc_hd__a22oi_4",
+   "sky130_fd_sc_hd__a22oi_4",
+   "sky130_fd_sc_hd__a31o",
+   "sky130_fd_sc_hd__a31o",
+   "sky130_fd_sc_hd__a31o",
+   "sky130_fd_sc_hd__a31o",
+   "sky130_fd_sc_hd__a31o_1",
+   "sky130_fd_sc_hd__a31o_1",
+   "sky130_fd_sc_hd__a31o_2",
+   "sky130_fd_sc_hd__a31o_2",
+   "sky130_fd_sc_hd__a31o_4",
+   "sky130_fd_sc_hd__a31o_4",
+   "sky130_fd_sc_hd__a31oi",
+   "sky130_fd_sc_hd__a31oi",
+   "sky130_fd_sc_hd__a31oi",
+   "sky130_fd_sc_hd__a31oi",
+   "sky130_fd_sc_hd__a31oi_1",
+   "sky130_fd_sc_hd__a31oi_1",
+   "sky130_fd_sc_hd__a31oi_2",
+   "sky130_fd_sc_hd__a31oi_2",
+   "sky130_fd_sc_hd__a31oi_4",
+   "sky130_fd_sc_hd__a31oi_4",
+   "sky130_fd_sc_hd__a32o",
+   "sky130_fd_sc_hd__a32o",
+   "sky130_fd_sc_hd__a32o",
+   "sky130_fd_sc_hd__a32o",
+   "sky130_fd_sc_hd__a32o_1",
+   "sky130_fd_sc_hd__a32o_1",
+   "sky130_fd_sc_hd__a32o_2",
+   "sky130_fd_sc_hd__a32o_2",
+   "sky130_fd_sc_hd__a32o_4",
+   "sky130_fd_sc_hd__a32o_4",
+   "sky130_fd_sc_hd__a32oi",
+   "sky130_fd_sc_hd__a32oi",
+   "sky130_fd_sc_hd__a32oi",
+   "sky130_fd_sc_hd__a32oi",
+   "sky130_fd_sc_hd__a32oi_1",
+   "sky130_fd_sc_hd__a32oi_1",
+   "sky130_fd_sc_hd__a32oi_2",
+   "sky130_fd_sc_hd__a32oi_2",
+   "sky130_fd_sc_hd__a32oi_4",
+   "sky130_fd_sc_hd__a32oi_4",
+   "sky130_fd_sc_hd__a41o",
+   "sky130_fd_sc_hd__a41o",
+   "sky130_fd_sc_hd__a41o",
+   "sky130_fd_sc_hd__a41o",
+   "sky130_fd_sc_hd__a41o_1",
+   "sky130_fd_sc_hd__a41o_1",
+   "sky130_fd_sc_hd__a41o_2",
+   "sky130_fd_sc_hd__a41o_2",
+   "sky130_fd_sc_hd__a41o_4",
+   "sky130_fd_sc_hd__a41o_4",
+   "sky130_fd_sc_hd__a41oi",
+   "sky130_fd_sc_hd__a41oi",
+   "sky130_fd_sc_hd__a41oi",
+   "sky130_fd_sc_hd__a41oi",
+   "sky130_fd_sc_hd__a41oi_1",
+   "sky130_fd_sc_hd__a41oi_1",
+   "sky130_fd_sc_hd__a41oi_2",
+   "sky130_fd_sc_hd__a41oi_2",
+   "sky130_fd_sc_hd__a41oi_4",
+   "sky130_fd_sc_hd__a41oi_4",
+   "sky130_fd_sc_hd__a211o",
+   "sky130_fd_sc_hd__a211o",
+   "sky130_fd_sc_hd__a211o",
+   "sky130_fd_sc_hd__a211o",
+   "sky130_fd_sc_hd__a211o_1",
+   "sky130_fd_sc_hd__a211o_1",
+   "sky130_fd_sc_hd__a211o_2",
+   "sky130_fd_sc_hd__a211o_2",
+   "sky130_fd_sc_hd__a211o_4",
+   "sky130_fd_sc_hd__a211o_4",
+   "sky130_fd_sc_hd__a211oi",
+   "sky130_fd_sc_hd__a211oi",
+   "sky130_fd_sc_hd__a211oi",
+   "sky130_fd_sc_hd__a211oi",
+   "sky130_fd_sc_hd__a211oi_1",
+   "sky130_fd_sc_hd__a211oi_1",
+   "sky130_fd_sc_hd__a211oi_2",
+   "sky130_fd_sc_hd__a211oi_2",
+   "sky130_fd_sc_hd__a211oi_4",
+   "sky130_fd_sc_hd__a211oi_4",
+   "sky130_fd_sc_hd__a221o",
+   "sky130_fd_sc_hd__a221o",
+   "sky130_fd_sc_hd__a221o",
+   "sky130_fd_sc_hd__a221o",
+   "sky130_fd_sc_hd__a221o_1",
+   "sky130_fd_sc_hd__a221o_1",
+   "sky130_fd_sc_hd__a221o_2",
+   "sky130_fd_sc_hd__a221o_2",
+   "sky130_fd_sc_hd__a221o_4",
+   "sky130_fd_sc_hd__a221o_4",
+   "sky130_fd_sc_hd__a221oi",
+   "sky130_fd_sc_hd__a221oi",
+   "sky130_fd_sc_hd__a221oi",
+   "sky130_fd_sc_hd__a221oi",
+   "sky130_fd_sc_hd__a221oi_1",
+   "sky130_fd_sc_hd__a221oi_1",
+   "sky130_fd_sc_hd__a221oi_2",
+   "sky130_fd_sc_hd__a221oi_2",
+   "sky130_fd_sc_hd__a221oi_4",
+   "sky130_fd_sc_hd__a221oi_4",
+   "sky130_fd_sc_hd__a222oi",
+   "sky130_fd_sc_hd__a222oi",
+   "sky130_fd_sc_hd__a222oi",
+   "sky130_fd_sc_hd__a222oi",
+   "sky130_fd_sc_hd__a222oi_1",
+   "sky130_fd_sc_hd__a222oi_1",
+   "sky130_fd_sc_hd__a311o",
+   "sky130_fd_sc_hd__a311o",
+   "sky130_fd_sc_hd__a311o",
+   "sky130_fd_sc_hd__a311o",
+   "sky130_fd_sc_hd__a311o_1",
+   "sky130_fd_sc_hd__a311o_1",
+   "sky130_fd_sc_hd__a311o_2",
+   "sky130_fd_sc_hd__a311o_2",
+   "sky130_fd_sc_hd__a311o_4",
+   "sky130_fd_sc_hd__a311o_4",
+   "sky130_fd_sc_hd__a311oi",
+   "sky130_fd_sc_hd__a311oi",
+   "sky130_fd_sc_hd__a311oi",
+   "sky130_fd_sc_hd__a311oi",
+   "sky130_fd_sc_hd__a311oi_1",
+   "sky130_fd_sc_hd__a311oi_1",
+   "sky130_fd_sc_hd__a311oi_2",
+   "sky130_fd_sc_hd__a311oi_2",
+   "sky130_fd_sc_hd__a311oi_4",
+   "sky130_fd_sc_hd__a311oi_4",
+   "sky130_fd_sc_hd__a2111o",
+   "sky130_fd_sc_hd__a2111o",
+   "sky130_fd_sc_hd__a2111o",
+   "sky130_fd_sc_hd__a2111o",
+   "sky130_fd_sc_hd__a2111o_1",
+   "sky130_fd_sc_hd__a2111o_1",
+   "sky130_fd_sc_hd__a2111o_2",
+   "sky130_fd_sc_hd__a2111o_2",
+   "sky130_fd_sc_hd__a2111o_4",
+   "sky130_fd_sc_hd__a2111o_4",
+   "sky130_fd_sc_hd__a2111oi",
+   "sky130_fd_sc_hd__a2111oi",
+   "sky130_fd_sc_hd__a2111oi",
+   "sky130_fd_sc_hd__a2111oi",
+   "sky130_fd_sc_hd__a2111oi_0",
+   "sky130_fd_sc_hd__a2111oi_0",
+   "sky130_fd_sc_hd__a2111oi_1",
+   "sky130_fd_sc_hd__a2111oi_1",
+   "sky130_fd_sc_hd__a2111oi_2",
+   "sky130_fd_sc_hd__a2111oi_2",
+   "sky130_fd_sc_hd__a2111oi_4",
+   "sky130_fd_sc_hd__a2111oi_4",
+   "sky130_fd_sc_hd__and2",
+   "sky130_fd_sc_hd__and2",
+   "sky130_fd_sc_hd__and2",
+   "sky130_fd_sc_hd__and2",
+   "sky130_fd_sc_hd__and2_0",
+   "sky130_fd_sc_hd__and2_0",
+   "sky130_fd_sc_hd__and2_1",
+   "sky130_fd_sc_hd__and2_1",
+   "sky130_fd_sc_hd__and2_2",
+   "sky130_fd_sc_hd__and2_2",
+   "sky130_fd_sc_hd__and2_4",
+   "sky130_fd_sc_hd__and2_4",
+   "sky130_fd_sc_hd__and2b",
+   "sky130_fd_sc_hd__and2b",
+   "sky130_fd_sc_hd__and2b",
+   "sky130_fd_sc_hd__and2b",
+   "sky130_fd_sc_hd__and2b_1",
+   "sky130_fd_sc_hd__and2b_1",
+   "sky130_fd_sc_hd__and2b_2",
+   "sky130_fd_sc_hd__and2b_2",
+   "sky130_fd_sc_hd__and2b_4",
+   "sky130_fd_sc_hd__and2b_4",
+   "sky130_fd_sc_hd__and3",
+   "sky130_fd_sc_hd__and3",
+   "sky130_fd_sc_hd__and3",
+   "sky130_fd_sc_hd__and3",
+   "sky130_fd_sc_hd__and3_1",
+   "sky130_fd_sc_hd__and3_1",
+   "sky130_fd_sc_hd__and3_2",
+   "sky130_fd_sc_hd__and3_2",
+   "sky130_fd_sc_hd__and3_4",
+   "sky130_fd_sc_hd__and3_4",
+   "sky130_fd_sc_hd__and3b",
+   "sky130_fd_sc_hd__and3b",
+   "sky130_fd_sc_hd__and3b",
+   "sky130_fd_sc_hd__and3b",
+   "sky130_fd_sc_hd__and3b_1",
+   "sky130_fd_sc_hd__and3b_1",
+   "sky130_fd_sc_hd__and3b_2",
+   "sky130_fd_sc_hd__and3b_2",
+   "sky130_fd_sc_hd__and3b_4",
+   "sky130_fd_sc_hd__and3b_4",
+   "sky130_fd_sc_hd__and4",
+   "sky130_fd_sc_hd__and4",
+   "sky130_fd_sc_hd__and4",
+   "sky130_fd_sc_hd__and4",
+   "sky130_fd_sc_hd__and4_1",
+   "sky130_fd_sc_hd__and4_1",
+   "sky130_fd_sc_hd__and4_2",
+   "sky130_fd_sc_hd__and4_2",
+   "sky130_fd_sc_hd__and4_4",
+   "sky130_fd_sc_hd__and4_4",
+   "sky130_fd_sc_hd__and4b",
+   "sky130_fd_sc_hd__and4b",
+   "sky130_fd_sc_hd__and4b",
+   "sky130_fd_sc_hd__and4b",
+   "sky130_fd_sc_hd__and4b_1",
+   "sky130_fd_sc_hd__and4b_1",
+   "sky130_fd_sc_hd__and4b_2",
+   "sky130_fd_sc_hd__and4b_2",
+   "sky130_fd_sc_hd__and4b_4",
+   "sky130_fd_sc_hd__and4b_4",
+   "sky130_fd_sc_hd__and4bb",
+   "sky130_fd_sc_hd__and4bb",
+   "sky130_fd_sc_hd__and4bb",
+   "sky130_fd_sc_hd__and4bb",
+   "sky130_fd_sc_hd__and4bb_1",
+   "sky130_fd_sc_hd__and4bb_1",
+   "sky130_fd_sc_hd__and4bb_2",
+   "sky130_fd_sc_hd__and4bb_2",
+   "sky130_fd_sc_hd__and4bb_4",
+   "sky130_fd_sc_hd__and4bb_4",
+   "sky130_fd_sc_hd__buf",
+   "sky130_fd_sc_hd__buf",
+   "sky130_fd_sc_hd__buf",
+   "sky130_fd_sc_hd__buf",
+   "sky130_fd_sc_hd__buf_1",
+   "sky130_fd_sc_hd__buf_1",
+   "sky130_fd_sc_hd__buf_2",
+   "sky130_fd_sc_hd__buf_2",
+   "sky130_fd_sc_hd__buf_4",
+   "sky130_fd_sc_hd__buf_4",
+   "sky130_fd_sc_hd__buf_6",
+   "sky130_fd_sc_hd__buf_6",
+   "sky130_fd_sc_hd__buf_8",
+   "sky130_fd_sc_hd__buf_8",
+   "sky130_fd_sc_hd__buf_12",
+   "sky130_fd_sc_hd__buf_12",
+   "sky130_fd_sc_hd__buf_16",
+   "sky130_fd_sc_hd__buf_16",
+   "sky130_fd_sc_hd__bufbuf",
+   "sky130_fd_sc_hd__bufbuf",
+   "sky130_fd_sc_hd__bufbuf",
+   "sky130_fd_sc_hd__bufbuf",
+   "sky130_fd_sc_hd__bufbuf_8",
+   "sky130_fd_sc_hd__bufbuf_8",
+   "sky130_fd_sc_hd__bufbuf_16",
+   "sky130_fd_sc_hd__bufbuf_16",
+   "sky130_fd_sc_hd__bufinv",
+   "sky130_fd_sc_hd__bufinv",
+   "sky130_fd_sc_hd__bufinv",
+   "sky130_fd_sc_hd__bufinv",
+   "sky130_fd_sc_hd__bufinv_8",
+   "sky130_fd_sc_hd__bufinv_8",
+   "sky130_fd_sc_hd__bufinv_16",
+   "sky130_fd_sc_hd__bufinv_16",
+   "sky130_fd_sc_hd__clkbuf",
+   "sky130_fd_sc_hd__clkbuf",
+   "sky130_fd_sc_hd__clkbuf",
+   "sky130_fd_sc_hd__clkbuf",
+   "sky130_fd_sc_hd__clkbuf_1",
+   "sky130_fd_sc_hd__clkbuf_1",
+   "sky130_fd_sc_hd__clkbuf_2",
+   "sky130_fd_sc_hd__clkbuf_2",
+   "sky130_fd_sc_hd__clkbuf_4",
+   "sky130_fd_sc_hd__clkbuf_4",
+   "sky130_fd_sc_hd__clkbuf_8",
+   "sky130_fd_sc_hd__clkbuf_8",
+   "sky130_fd_sc_hd__clkbuf_16",
+   "sky130_fd_sc_hd__clkbuf_16",
+   "sky130_fd_sc_hd__clkdlybuf4s15",
+   "sky130_fd_sc_hd__clkdlybuf4s15",
+   "sky130_fd_sc_hd__clkdlybuf4s15",
+   "sky130_fd_sc_hd__clkdlybuf4s15",
+   "sky130_fd_sc_hd__clkdlybuf4s15_1",
+   "sky130_fd_sc_hd__clkdlybuf4s15_1",
+   "sky130_fd_sc_hd__clkdlybuf4s15_2",
+   "sky130_fd_sc_hd__clkdlybuf4s15_2",
+   "sky130_fd_sc_hd__clkdlybuf4s18",
+   "sky130_fd_sc_hd__clkdlybuf4s18",
+   "sky130_fd_sc_hd__clkdlybuf4s18",
+   "sky130_fd_sc_hd__clkdlybuf4s18",
+   "sky130_fd_sc_hd__clkdlybuf4s18_1",
+   "sky130_fd_sc_hd__clkdlybuf4s18_1",
+   "sky130_fd_sc_hd__clkdlybuf4s18_2",
+   "sky130_fd_sc_hd__clkdlybuf4s18_2",
+   "sky130_fd_sc_hd__clkdlybuf4s25",
+   "sky130_fd_sc_hd__clkdlybuf4s25",
+   "sky130_fd_sc_hd__clkdlybuf4s25",
+   "sky130_fd_sc_hd__clkdlybuf4s25",
+   "sky130_fd_sc_hd__clkdlybuf4s25_1",
+   "sky130_fd_sc_hd__clkdlybuf4s25_1",
+   "sky130_fd_sc_hd__clkdlybuf4s25_2",
+   "sky130_fd_sc_hd__clkdlybuf4s25_2",
+   "sky130_fd_sc_hd__clkdlybuf4s50",
+   "sky130_fd_sc_hd__clkdlybuf4s50",
+   "sky130_fd_sc_hd__clkdlybuf4s50",
+   "sky130_fd_sc_hd__clkdlybuf4s50",
+   "sky130_fd_sc_hd__clkdlybuf4s50_1",
+   "sky130_fd_sc_hd__clkdlybuf4s50_1",
+   "sky130_fd_sc_hd__clkdlybuf4s50_2",
+   "sky130_fd_sc_hd__clkdlybuf4s50_2",
+   "sky130_fd_sc_hd__clkinv",
+   "sky130_fd_sc_hd__clkinv",
+   "sky130_fd_sc_hd__clkinv",
+   "sky130_fd_sc_hd__clkinv",
+   "sky130_fd_sc_hd__clkinv_1",
+   "sky130_fd_sc_hd__clkinv_1",
+   "sky130_fd_sc_hd__clkinv_2",
+   "sky130_fd_sc_hd__clkinv_2",
+   "sky130_fd_sc_hd__clkinv_4",
+   "sky130_fd_sc_hd__clkinv_4",
+   "sky130_fd_sc_hd__clkinv_8",
+   "sky130_fd_sc_hd__clkinv_8",
+   "sky130_fd_sc_hd__clkinv_16",
+   "sky130_fd_sc_hd__clkinv_16",
+   "sky130_fd_sc_hd__clkinvlp",
+   "sky130_fd_sc_hd__clkinvlp",
+   "sky130_fd_sc_hd__clkinvlp",
+   "sky130_fd_sc_hd__clkinvlp",
+   "sky130_fd_sc_hd__clkinvlp_2",
+   "sky130_fd_sc_hd__clkinvlp_2",
+   "sky130_fd_sc_hd__clkinvlp_4",
+   "sky130_fd_sc_hd__clkinvlp_4",
+   "sky130_fd_sc_hd__conb",
+   "sky130_fd_sc_hd__conb",
+   "sky130_fd_sc_hd__conb",
+   "sky130_fd_sc_hd__conb",
+   "sky130_fd_sc_hd__conb_1",
+   "sky130_fd_sc_hd__conb_1",
+   "sky130_fd_sc_hd__decap",
+   "sky130_fd_sc_hd__decap",
+   "sky130_fd_sc_hd__decap",
+   "sky130_fd_sc_hd__decap",
+   "sky130_fd_sc_hd__decap_3",
+   "sky130_fd_sc_hd__decap_3",
+   "sky130_fd_sc_hd__decap_4",
+   "sky130_fd_sc_hd__decap_4",
+   "sky130_fd_sc_hd__decap_6",
+   "sky130_fd_sc_hd__decap_6",
+   "sky130_fd_sc_hd__decap_8",
+   "sky130_fd_sc_hd__decap_8",
+   "sky130_fd_sc_hd__decap_12",
+   "sky130_fd_sc_hd__decap_12",
+   "sky130_fd_sc_hd__dfbbn",
+   "sky130_fd_sc_hd__dfbbn",
+   "sky130_fd_sc_hd__dfbbn",
+   "sky130_fd_sc_hd__dfbbn",
+   "sky130_fd_sc_hd__dfbbn_1",
+   "sky130_fd_sc_hd__dfbbn_1",
+   "sky130_fd_sc_hd__dfbbn_2",
+   "sky130_fd_sc_hd__dfbbn_2",
+   "sky130_fd_sc_hd__dfbbp",
+   "sky130_fd_sc_hd__dfbbp",
+   "sky130_fd_sc_hd__dfbbp",
+   "sky130_fd_sc_hd__dfbbp",
+   "sky130_fd_sc_hd__dfbbp_1",
+   "sky130_fd_sc_hd__dfbbp_1",
+   "sky130_fd_sc_hd__dfrbp",
+   "sky130_fd_sc_hd__dfrbp",
+   "sky130_fd_sc_hd__dfrbp",
+   "sky130_fd_sc_hd__dfrbp",
+   "sky130_fd_sc_hd__dfrbp_1",
+   "sky130_fd_sc_hd__dfrbp_1",
+   "sky130_fd_sc_hd__dfrbp_2",
+   "sky130_fd_sc_hd__dfrbp_2",
+   "sky130_fd_sc_hd__dfrtn",
+   "sky130_fd_sc_hd__dfrtn",
+   "sky130_fd_sc_hd__dfrtn",
+   "sky130_fd_sc_hd__dfrtn",
+   "sky130_fd_sc_hd__dfrtn_1",
+   "sky130_fd_sc_hd__dfrtn_1",
+   "sky130_fd_sc_hd__dfrtp",
+   "sky130_fd_sc_hd__dfrtp",
+   "sky130_fd_sc_hd__dfrtp",
+   "sky130_fd_sc_hd__dfrtp",
+   "sky130_fd_sc_hd__dfrtp_1",
+   "sky130_fd_sc_hd__dfrtp_1",
+   "sky130_fd_sc_hd__dfrtp_2",
+   "sky130_fd_sc_hd__dfrtp_2",
+   "sky130_fd_sc_hd__dfrtp_4",
+   "sky130_fd_sc_hd__dfrtp_4",
+   "sky130_fd_sc_hd__dfsbp",
+   "sky130_fd_sc_hd__dfsbp",
+   "sky130_fd_sc_hd__dfsbp",
+   "sky130_fd_sc_hd__dfsbp",
+   "sky130_fd_sc_hd__dfsbp_1",
+   "sky130_fd_sc_hd__dfsbp_1",
+   "sky130_fd_sc_hd__dfsbp_2",
+   "sky130_fd_sc_hd__dfsbp_2",
+   "sky130_fd_sc_hd__dfstp",
+   "sky130_fd_sc_hd__dfstp",
+   "sky130_fd_sc_hd__dfstp",
+   "sky130_fd_sc_hd__dfstp",
+   "sky130_fd_sc_hd__dfstp_1",
+   "sky130_fd_sc_hd__dfstp_1",
+   "sky130_fd_sc_hd__dfstp_2",
+   "sky130_fd_sc_hd__dfstp_2",
+   "sky130_fd_sc_hd__dfstp_4",
+   "sky130_fd_sc_hd__dfstp_4",
+   "sky130_fd_sc_hd__dfxbp",
+   "sky130_fd_sc_hd__dfxbp",
+   "sky130_fd_sc_hd__dfxbp",
+   "sky130_fd_sc_hd__dfxbp",
+   "sky130_fd_sc_hd__dfxbp_1",
+   "sky130_fd_sc_hd__dfxbp_1",
+   "sky130_fd_sc_hd__dfxbp_2",
+   "sky130_fd_sc_hd__dfxbp_2",
+   "sky130_fd_sc_hd__dfxtp",
+   "sky130_fd_sc_hd__dfxtp",
+   "sky130_fd_sc_hd__dfxtp",
+   "sky130_fd_sc_hd__dfxtp",
+   "sky130_fd_sc_hd__dfxtp_1",
+   "sky130_fd_sc_hd__dfxtp_1",
+   "sky130_fd_sc_hd__dfxtp_2",
+   "sky130_fd_sc_hd__dfxtp_2",
+   "sky130_fd_sc_hd__dfxtp_4",
+   "sky130_fd_sc_hd__dfxtp_4",
+   "sky130_fd_sc_hd__diode",
+   "sky130_fd_sc_hd__diode",
+   "sky130_fd_sc_hd__diode",
+   "sky130_fd_sc_hd__diode",
+   "sky130_fd_sc_hd__diode_2",
+   "sky130_fd_sc_hd__diode_2",
+   "sky130_fd_sc_hd__dlclkp",
+   "sky130_fd_sc_hd__dlclkp",
+   "sky130_fd_sc_hd__dlclkp",
+   "sky130_fd_sc_hd__dlclkp",
+   "sky130_fd_sc_hd__dlclkp_1",
+   "sky130_fd_sc_hd__dlclkp_1",
+   "sky130_fd_sc_hd__dlclkp_2",
+   "sky130_fd_sc_hd__dlclkp_2",
+   "sky130_fd_sc_hd__dlclkp_4",
+   "sky130_fd_sc_hd__dlclkp_4",
+   "sky130_fd_sc_hd__dlrbn",
+   "sky130_fd_sc_hd__dlrbn",
+   "sky130_fd_sc_hd__dlrbn",
+   "sky130_fd_sc_hd__dlrbn",
+   "sky130_fd_sc_hd__dlrbn_1",
+   "sky130_fd_sc_hd__dlrbn_1",
+   "sky130_fd_sc_hd__dlrbn_2",
+   "sky130_fd_sc_hd__dlrbn_2",
+   "sky130_fd_sc_hd__dlrbp",
+   "sky130_fd_sc_hd__dlrbp",
+   "sky130_fd_sc_hd__dlrbp",
+   "sky130_fd_sc_hd__dlrbp",
+   "sky130_fd_sc_hd__dlrbp_1",
+   "sky130_fd_sc_hd__dlrbp_1",
+   "sky130_fd_sc_hd__dlrbp_2",
+   "sky130_fd_sc_hd__dlrbp_2",
+   "sky130_fd_sc_hd__dlrtn",
+   "sky130_fd_sc_hd__dlrtn",
+   "sky130_fd_sc_hd__dlrtn",
+   "sky130_fd_sc_hd__dlrtn",
+   "sky130_fd_sc_hd__dlrtn_1",
+   "sky130_fd_sc_hd__dlrtn_1",
+   "sky130_fd_sc_hd__dlrtn_2",
+   "sky130_fd_sc_hd__dlrtn_2",
+   "sky130_fd_sc_hd__dlrtn_4",
+   "sky130_fd_sc_hd__dlrtn_4",
+   "sky130_fd_sc_hd__dlrtp",
+   "sky130_fd_sc_hd__dlrtp",
+   "sky130_fd_sc_hd__dlrtp",
+   "sky130_fd_sc_hd__dlrtp",
+   "sky130_fd_sc_hd__dlrtp_1",
+   "sky130_fd_sc_hd__dlrtp_1",
+   "sky130_fd_sc_hd__dlrtp_2",
+   "sky130_fd_sc_hd__dlrtp_2",
+   "sky130_fd_sc_hd__dlrtp_4",
+   "sky130_fd_sc_hd__dlrtp_4",
+   "sky130_fd_sc_hd__dlxbn",
+   "sky130_fd_sc_hd__dlxbn",
+   "sky130_fd_sc_hd__dlxbn",
+   "sky130_fd_sc_hd__dlxbn",
+   "sky130_fd_sc_hd__dlxbn_1",
+   "sky130_fd_sc_hd__dlxbn_1",
+   "sky130_fd_sc_hd__dlxbn_2",
+   "sky130_fd_sc_hd__dlxbn_2",
+   "sky130_fd_sc_hd__dlxbp",
+   "sky130_fd_sc_hd__dlxbp",
+   "sky130_fd_sc_hd__dlxbp",
+   "sky130_fd_sc_hd__dlxbp",
+   "sky130_fd_sc_hd__dlxbp_1",
+   "sky130_fd_sc_hd__dlxbp_1",
+   "sky130_fd_sc_hd__dlxtn",
+   "sky130_fd_sc_hd__dlxtn",
+   "sky130_fd_sc_hd__dlxtn",
+   "sky130_fd_sc_hd__dlxtn",
+   "sky130_fd_sc_hd__dlxtn_1",
+   "sky130_fd_sc_hd__dlxtn_1",
+   "sky130_fd_sc_hd__dlxtn_2",
+   "sky130_fd_sc_hd__dlxtn_2",
+   "sky130_fd_sc_hd__dlxtn_4",
+   "sky130_fd_sc_hd__dlxtn_4",
+   "sky130_fd_sc_hd__dlxtp",
+   "sky130_fd_sc_hd__dlxtp",
+   "sky130_fd_sc_hd__dlxtp",
+   "sky130_fd_sc_hd__dlxtp",
+   "sky130_fd_sc_hd__dlxtp_1",
+   "sky130_fd_sc_hd__dlxtp_1",
+   "sky130_fd_sc_hd__dlygate4sd1",
+   "sky130_fd_sc_hd__dlygate4sd1",
+   "sky130_fd_sc_hd__dlygate4sd1",
+   "sky130_fd_sc_hd__dlygate4sd1",
+   "sky130_fd_sc_hd__dlygate4sd1_1",
+   "sky130_fd_sc_hd__dlygate4sd1_1",
+   "sky130_fd_sc_hd__dlygate4sd2",
+   "sky130_fd_sc_hd__dlygate4sd2",
+   "sky130_fd_sc_hd__dlygate4sd2",
+   "sky130_fd_sc_hd__dlygate4sd2",
+   "sky130_fd_sc_hd__dlygate4sd2_1",
+   "sky130_fd_sc_hd__dlygate4sd2_1",
+   "sky130_fd_sc_hd__dlygate4sd3",
+   "sky130_fd_sc_hd__dlygate4sd3",
+   "sky130_fd_sc_hd__dlygate4sd3",
+   "sky130_fd_sc_hd__dlygate4sd3",
+   "sky130_fd_sc_hd__dlygate4sd3_1",
+   "sky130_fd_sc_hd__dlygate4sd3_1",
+   "sky130_fd_sc_hd__dlymetal6s2s",
+   "sky130_fd_sc_hd__dlymetal6s2s",
+   "sky130_fd_sc_hd__dlymetal6s2s",
+   "sky130_fd_sc_hd__dlymetal6s2s",
+   "sky130_fd_sc_hd__dlymetal6s2s_1",
+   "sky130_fd_sc_hd__dlymetal6s2s_1",
+   "sky130_fd_sc_hd__dlymetal6s4s",
+   "sky130_fd_sc_hd__dlymetal6s4s",
+   "sky130_fd_sc_hd__dlymetal6s4s",
+   "sky130_fd_sc_hd__dlymetal6s4s",
+   "sky130_fd_sc_hd__dlymetal6s4s_1",
+   "sky130_fd_sc_hd__dlymetal6s4s_1",
+   "sky130_fd_sc_hd__dlymetal6s6s",
+   "sky130_fd_sc_hd__dlymetal6s6s",
+   "sky130_fd_sc_hd__dlymetal6s6s",
+   "sky130_fd_sc_hd__dlymetal6s6s",
+   "sky130_fd_sc_hd__dlymetal6s6s_1",
+   "sky130_fd_sc_hd__dlymetal6s6s_1",
+   "sky130_fd_sc_hd__ebufn",
+   "sky130_fd_sc_hd__ebufn",
+   "sky130_fd_sc_hd__ebufn",
+   "sky130_fd_sc_hd__ebufn",
+   "sky130_fd_sc_hd__ebufn_1",
+   "sky130_fd_sc_hd__ebufn_1",
+   "sky130_fd_sc_hd__ebufn_2",
+   "sky130_fd_sc_hd__ebufn_2",
+   "sky130_fd_sc_hd__ebufn_4",
+   "sky130_fd_sc_hd__ebufn_4",
+   "sky130_fd_sc_hd__ebufn_8",
+   "sky130_fd_sc_hd__ebufn_8",
+   "sky130_fd_sc_hd__edfxbp",
+   "sky130_fd_sc_hd__edfxbp",
+   "sky130_fd_sc_hd__edfxbp",
+   "sky130_fd_sc_hd__edfxbp",
+   "sky130_fd_sc_hd__edfxbp_1",
+   "sky130_fd_sc_hd__edfxbp_1",
+   "sky130_fd_sc_hd__edfxtp",
+   "sky130_fd_sc_hd__edfxtp",
+   "sky130_fd_sc_hd__edfxtp",
+   "sky130_fd_sc_hd__edfxtp",
+   "sky130_fd_sc_hd__edfxtp_1",
+   "sky130_fd_sc_hd__edfxtp_1",
+   "sky130_fd_sc_hd__einvn",
+   "sky130_fd_sc_hd__einvn",
+   "sky130_fd_sc_hd__einvn",
+   "sky130_fd_sc_hd__einvn",
+   "sky130_fd_sc_hd__einvn_0",
+   "sky130_fd_sc_hd__einvn_0",
+   "sky130_fd_sc_hd__einvn_1",
+   "sky130_fd_sc_hd__einvn_1",
+   "sky130_fd_sc_hd__einvn_2",
+   "sky130_fd_sc_hd__einvn_2",
+   "sky130_fd_sc_hd__einvn_4",
+   "sky130_fd_sc_hd__einvn_4",
+   "sky130_fd_sc_hd__einvn_8",
+   "sky130_fd_sc_hd__einvn_8",
+   "sky130_fd_sc_hd__einvp",
+   "sky130_fd_sc_hd__einvp",
+   "sky130_fd_sc_hd__einvp",
+   "sky130_fd_sc_hd__einvp",
+   "sky130_fd_sc_hd__einvp_1",
+   "sky130_fd_sc_hd__einvp_1",
+   "sky130_fd_sc_hd__einvp_2",
+   "sky130_fd_sc_hd__einvp_2",
+   "sky130_fd_sc_hd__einvp_4",
+   "sky130_fd_sc_hd__einvp_4",
+   "sky130_fd_sc_hd__einvp_8",
+   "sky130_fd_sc_hd__einvp_8",
+   "sky130_fd_sc_hd__fa",
+   "sky130_fd_sc_hd__fa",
+   "sky130_fd_sc_hd__fa",
+   "sky130_fd_sc_hd__fa",
+   "sky130_fd_sc_hd__fa_1",
+   "sky130_fd_sc_hd__fa_1",
+   "sky130_fd_sc_hd__fa_2",
+   "sky130_fd_sc_hd__fa_2",
+   "sky130_fd_sc_hd__fa_4",
+   "sky130_fd_sc_hd__fa_4",
+   "sky130_fd_sc_hd__fah",
+   "sky130_fd_sc_hd__fah",
+   "sky130_fd_sc_hd__fah",
+   "sky130_fd_sc_hd__fah",
+   "sky130_fd_sc_hd__fah_1",
+   "sky130_fd_sc_hd__fah_1",
+   "sky130_fd_sc_hd__fahcin",
+   "sky130_fd_sc_hd__fahcin",
+   "sky130_fd_sc_hd__fahcin",
+   "sky130_fd_sc_hd__fahcin",
+   "sky130_fd_sc_hd__fahcin_1",
+   "sky130_fd_sc_hd__fahcin_1",
+   "sky130_fd_sc_hd__fahcon",
+   "sky130_fd_sc_hd__fahcon",
+   "sky130_fd_sc_hd__fahcon",
+   "sky130_fd_sc_hd__fahcon",
+   "sky130_fd_sc_hd__fahcon_1",
+   "sky130_fd_sc_hd__fahcon_1",
+   "sky130_fd_sc_hd__fill",
+   "sky130_fd_sc_hd__fill",
+   "sky130_fd_sc_hd__fill",
+   "sky130_fd_sc_hd__fill",
+   "sky130_fd_sc_hd__fill_1",
+   "sky130_fd_sc_hd__fill_1",
+   "sky130_fd_sc_hd__fill_2",
+   "sky130_fd_sc_hd__fill_2",
+   "sky130_fd_sc_hd__fill_4",
+   "sky130_fd_sc_hd__fill_4",
+   "sky130_fd_sc_hd__fill_8",
+   "sky130_fd_sc_hd__fill_8",
+   "sky130_fd_sc_hd__ha",
+   "sky130_fd_sc_hd__ha",
+   "sky130_fd_sc_hd__ha",
+   "sky130_fd_sc_hd__ha",
+   "sky130_fd_sc_hd__ha_1",
+   "sky130_fd_sc_hd__ha_1",
+   "sky130_fd_sc_hd__ha_2",
+   "sky130_fd_sc_hd__ha_2",
+   "sky130_fd_sc_hd__ha_4",
+   "sky130_fd_sc_hd__ha_4",
+   "sky130_fd_sc_hd__inv",
+   "sky130_fd_sc_hd__inv",
+   "sky130_fd_sc_hd__inv",
+   "sky130_fd_sc_hd__inv",
+   "sky130_fd_sc_hd__inv_1",
+   "sky130_fd_sc_hd__inv_1",
+   "sky130_fd_sc_hd__inv_2",
+   "sky130_fd_sc_hd__inv_2",
+   "sky130_fd_sc_hd__inv_4",
+   "sky130_fd_sc_hd__inv_4",
+   "sky130_fd_sc_hd__inv_6",
+   "sky130_fd_sc_hd__inv_6",
+   "sky130_fd_sc_hd__inv_8",
+   "sky130_fd_sc_hd__inv_8",
+   "sky130_fd_sc_hd__inv_12",
+   "sky130_fd_sc_hd__inv_12",
+   "sky130_fd_sc_hd__inv_16",
+   "sky130_fd_sc_hd__inv_16",
+   "sky130_fd_sc_hd__lpflow_bleeder",
+   "sky130_fd_sc_hd__lpflow_bleeder",
+   "sky130_fd_sc_hd__lpflow_bleeder",
+   "sky130_fd_sc_hd__lpflow_bleeder",
+   "sky130_fd_sc_hd__lpflow_bleeder_1",
+   "sky130_fd_sc_hd__lpflow_bleeder_1",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr_1",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr_1",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr_2",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr_2",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr_4",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr_4",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr_8",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr_8",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr_16",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr_16",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr_1",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr_1",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr_2",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr_2",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr_4",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr_4",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr_8",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr_8",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr_16",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr_16",
+   "sky130_fd_sc_hd__lpflow_decapkapwr",
+   "sky130_fd_sc_hd__lpflow_decapkapwr",
+   "sky130_fd_sc_hd__lpflow_decapkapwr",
+   "sky130_fd_sc_hd__lpflow_decapkapwr",
+   "sky130_fd_sc_hd__lpflow_decapkapwr_3",
+   "sky130_fd_sc_hd__lpflow_decapkapwr_3",
+   "sky130_fd_sc_hd__lpflow_decapkapwr_4",
+   "sky130_fd_sc_hd__lpflow_decapkapwr_4",
+   "sky130_fd_sc_hd__lpflow_decapkapwr_6",
+   "sky130_fd_sc_hd__lpflow_decapkapwr_6",
+   "sky130_fd_sc_hd__lpflow_decapkapwr_8",
+   "sky130_fd_sc_hd__lpflow_decapkapwr_8",
+   "sky130_fd_sc_hd__lpflow_decapkapwr_12",
+   "sky130_fd_sc_hd__lpflow_decapkapwr_12",
+   "sky130_fd_sc_hd__lpflow_inputiso0n",
+   "sky130_fd_sc_hd__lpflow_inputiso0n",
+   "sky130_fd_sc_hd__lpflow_inputiso0n",
+   "sky130_fd_sc_hd__lpflow_inputiso0n",
+   "sky130_fd_sc_hd__lpflow_inputiso0n_1",
+   "sky130_fd_sc_hd__lpflow_inputiso0n_1",
+   "sky130_fd_sc_hd__lpflow_inputiso0p",
+   "sky130_fd_sc_hd__lpflow_inputiso0p",
+   "sky130_fd_sc_hd__lpflow_inputiso0p",
+   "sky130_fd_sc_hd__lpflow_inputiso0p",
+   "sky130_fd_sc_hd__lpflow_inputiso0p_1",
+   "sky130_fd_sc_hd__lpflow_inputiso0p_1",
+   "sky130_fd_sc_hd__lpflow_inputiso1n",
+   "sky130_fd_sc_hd__lpflow_inputiso1n",
+   "sky130_fd_sc_hd__lpflow_inputiso1n",
+   "sky130_fd_sc_hd__lpflow_inputiso1n",
+   "sky130_fd_sc_hd__lpflow_inputiso1n_1",
+   "sky130_fd_sc_hd__lpflow_inputiso1n_1",
+   "sky130_fd_sc_hd__lpflow_inputiso1p",
+   "sky130_fd_sc_hd__lpflow_inputiso1p",
+   "sky130_fd_sc_hd__lpflow_inputiso1p",
+   "sky130_fd_sc_hd__lpflow_inputiso1p",
+   "sky130_fd_sc_hd__lpflow_inputiso1p_1",
+   "sky130_fd_sc_hd__lpflow_inputiso1p_1",
+   "sky130_fd_sc_hd__lpflow_inputisolatch",
+   "sky130_fd_sc_hd__lpflow_inputisolatch",
+   "sky130_fd_sc_hd__lpflow_inputisolatch",
+   "sky130_fd_sc_hd__lpflow_inputisolatch",
+   "sky130_fd_sc_hd__lpflow_inputisolatch_1",
+   "sky130_fd_sc_hd__lpflow_inputisolatch_1",
+   "sky130_fd_sc_hd__lpflow_isobufsrc",
+   "sky130_fd_sc_hd__lpflow_isobufsrc",
+   "sky130_fd_sc_hd__lpflow_isobufsrc",
+   "sky130_fd_sc_hd__lpflow_isobufsrc",
+   "sky130_fd_sc_hd__lpflow_isobufsrc_1",
+   "sky130_fd_sc_hd__lpflow_isobufsrc_1",
+   "sky130_fd_sc_hd__lpflow_isobufsrc_2",
+   "sky130_fd_sc_hd__lpflow_isobufsrc_2",
+   "sky130_fd_sc_hd__lpflow_isobufsrc_4",
+   "sky130_fd_sc_hd__lpflow_isobufsrc_4",
+   "sky130_fd_sc_hd__lpflow_isobufsrc_8",
+   "sky130_fd_sc_hd__lpflow_isobufsrc_8",
+   "sky130_fd_sc_hd__lpflow_isobufsrc_16",
+   "sky130_fd_sc_hd__lpflow_isobufsrc_16",
+   "sky130_fd_sc_hd__lpflow_isobufsrckapwr",
+   "sky130_fd_sc_hd__lpflow_isobufsrckapwr",
+   "sky130_fd_sc_hd__lpflow_isobufsrckapwr",
+   "sky130_fd_sc_hd__lpflow_isobufsrckapwr",
+   "sky130_fd_sc_hd__lpflow_isobufsrckapwr_16",
+   "sky130_fd_sc_hd__lpflow_isobufsrckapwr_16",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4",
+   "sky130_fd_sc_hd__macro_sparecell",
+   "sky130_fd_sc_hd__macro_sparecell",
+   "sky130_fd_sc_hd__macro_sparecell",
+   "sky130_fd_sc_hd__macro_sparecell",
+   "sky130_fd_sc_hd__maj3",
+   "sky130_fd_sc_hd__maj3",
+   "sky130_fd_sc_hd__maj3",
+   "sky130_fd_sc_hd__maj3",
+   "sky130_fd_sc_hd__maj3_1",
+   "sky130_fd_sc_hd__maj3_1",
+   "sky130_fd_sc_hd__maj3_2",
+   "sky130_fd_sc_hd__maj3_2",
+   "sky130_fd_sc_hd__maj3_4",
+   "sky130_fd_sc_hd__maj3_4",
+   "sky130_fd_sc_hd__mux2",
+   "sky130_fd_sc_hd__mux2",
+   "sky130_fd_sc_hd__mux2",
+   "sky130_fd_sc_hd__mux2",
+   "sky130_fd_sc_hd__mux2_1",
+   "sky130_fd_sc_hd__mux2_1",
+   "sky130_fd_sc_hd__mux2_2",
+   "sky130_fd_sc_hd__mux2_2",
+   "sky130_fd_sc_hd__mux2_4",
+   "sky130_fd_sc_hd__mux2_4",
+   "sky130_fd_sc_hd__mux2_8",
+   "sky130_fd_sc_hd__mux2_8",
+   "sky130_fd_sc_hd__mux2i",
+   "sky130_fd_sc_hd__mux2i",
+   "sky130_fd_sc_hd__mux2i",
+   "sky130_fd_sc_hd__mux2i",
+   "sky130_fd_sc_hd__mux2i_1",
+   "sky130_fd_sc_hd__mux2i_1",
+   "sky130_fd_sc_hd__mux2i_2",
+   "sky130_fd_sc_hd__mux2i_2",
+   "sky130_fd_sc_hd__mux2i_4",
+   "sky130_fd_sc_hd__mux2i_4",
+   "sky130_fd_sc_hd__mux4",
+   "sky130_fd_sc_hd__mux4",
+   "sky130_fd_sc_hd__mux4",
+   "sky130_fd_sc_hd__mux4",
+   "sky130_fd_sc_hd__mux4_1",
+   "sky130_fd_sc_hd__mux4_1",
+   "sky130_fd_sc_hd__mux4_2",
+   "sky130_fd_sc_hd__mux4_2",
+   "sky130_fd_sc_hd__mux4_4",
+   "sky130_fd_sc_hd__mux4_4",
+   "sky130_fd_sc_hd__nand2",
+   "sky130_fd_sc_hd__nand2",
+   "sky130_fd_sc_hd__nand2",
+   "sky130_fd_sc_hd__nand2",
+   "sky130_fd_sc_hd__nand2_1",
+   "sky130_fd_sc_hd__nand2_1",
+   "sky130_fd_sc_hd__nand2_2",
+   "sky130_fd_sc_hd__nand2_2",
+   "sky130_fd_sc_hd__nand2_4",
+   "sky130_fd_sc_hd__nand2_4",
+   "sky130_fd_sc_hd__nand2_8",
+   "sky130_fd_sc_hd__nand2_8",
+   "sky130_fd_sc_hd__nand2b",
+   "sky130_fd_sc_hd__nand2b",
+   "sky130_fd_sc_hd__nand2b",
+   "sky130_fd_sc_hd__nand2b",
+   "sky130_fd_sc_hd__nand2b_1",
+   "sky130_fd_sc_hd__nand2b_1",
+   "sky130_fd_sc_hd__nand2b_2",
+   "sky130_fd_sc_hd__nand2b_2",
+   "sky130_fd_sc_hd__nand2b_4",
+   "sky130_fd_sc_hd__nand2b_4",
+   "sky130_fd_sc_hd__nand3",
+   "sky130_fd_sc_hd__nand3",
+   "sky130_fd_sc_hd__nand3",
+   "sky130_fd_sc_hd__nand3",
+   "sky130_fd_sc_hd__nand3_1",
+   "sky130_fd_sc_hd__nand3_1",
+   "sky130_fd_sc_hd__nand3_2",
+   "sky130_fd_sc_hd__nand3_2",
+   "sky130_fd_sc_hd__nand3_4",
+   "sky130_fd_sc_hd__nand3_4",
+   "sky130_fd_sc_hd__nand3b",
+   "sky130_fd_sc_hd__nand3b",
+   "sky130_fd_sc_hd__nand3b",
+   "sky130_fd_sc_hd__nand3b",
+   "sky130_fd_sc_hd__nand3b_1",
+   "sky130_fd_sc_hd__nand3b_1",
+   "sky130_fd_sc_hd__nand3b_2",
+   "sky130_fd_sc_hd__nand3b_2",
+   "sky130_fd_sc_hd__nand3b_4",
+   "sky130_fd_sc_hd__nand3b_4",
+   "sky130_fd_sc_hd__nand4",
+   "sky130_fd_sc_hd__nand4",
+   "sky130_fd_sc_hd__nand4",
+   "sky130_fd_sc_hd__nand4",
+   "sky130_fd_sc_hd__nand4_1",
+   "sky130_fd_sc_hd__nand4_1",
+   "sky130_fd_sc_hd__nand4_2",
+   "sky130_fd_sc_hd__nand4_2",
+   "sky130_fd_sc_hd__nand4_4",
+   "sky130_fd_sc_hd__nand4_4",
+   "sky130_fd_sc_hd__nand4b",
+   "sky130_fd_sc_hd__nand4b",
+   "sky130_fd_sc_hd__nand4b",
+   "sky130_fd_sc_hd__nand4b",
+   "sky130_fd_sc_hd__nand4b_1",
+   "sky130_fd_sc_hd__nand4b_1",
+   "sky130_fd_sc_hd__nand4b_2",
+   "sky130_fd_sc_hd__nand4b_2",
+   "sky130_fd_sc_hd__nand4b_4",
+   "sky130_fd_sc_hd__nand4b_4",
+   "sky130_fd_sc_hd__nand4bb",
+   "sky130_fd_sc_hd__nand4bb",
+   "sky130_fd_sc_hd__nand4bb",
+   "sky130_fd_sc_hd__nand4bb",
+   "sky130_fd_sc_hd__nand4bb_1",
+   "sky130_fd_sc_hd__nand4bb_1",
+   "sky130_fd_sc_hd__nand4bb_2",
+   "sky130_fd_sc_hd__nand4bb_2",
+   "sky130_fd_sc_hd__nand4bb_4",
+   "sky130_fd_sc_hd__nand4bb_4",
+   "sky130_fd_sc_hd__nor2",
+   "sky130_fd_sc_hd__nor2",
+   "sky130_fd_sc_hd__nor2",
+   "sky130_fd_sc_hd__nor2",
+   "sky130_fd_sc_hd__nor2_1",
+   "sky130_fd_sc_hd__nor2_1",
+   "sky130_fd_sc_hd__nor2_2",
+   "sky130_fd_sc_hd__nor2_2",
+   "sky130_fd_sc_hd__nor2_4",
+   "sky130_fd_sc_hd__nor2_4",
+   "sky130_fd_sc_hd__nor2_8",
+   "sky130_fd_sc_hd__nor2_8",
+   "sky130_fd_sc_hd__nor2b",
+   "sky130_fd_sc_hd__nor2b",
+   "sky130_fd_sc_hd__nor2b",
+   "sky130_fd_sc_hd__nor2b",
+   "sky130_fd_sc_hd__nor2b_1",
+   "sky130_fd_sc_hd__nor2b_1",
+   "sky130_fd_sc_hd__nor2b_2",
+   "sky130_fd_sc_hd__nor2b_2",
+   "sky130_fd_sc_hd__nor2b_4",
+   "sky130_fd_sc_hd__nor2b_4",
+   "sky130_fd_sc_hd__nor3",
+   "sky130_fd_sc_hd__nor3",
+   "sky130_fd_sc_hd__nor3",
+   "sky130_fd_sc_hd__nor3",
+   "sky130_fd_sc_hd__nor3_1",
+   "sky130_fd_sc_hd__nor3_1",
+   "sky130_fd_sc_hd__nor3_2",
+   "sky130_fd_sc_hd__nor3_2",
+   "sky130_fd_sc_hd__nor3_4",
+   "sky130_fd_sc_hd__nor3_4",
+   "sky130_fd_sc_hd__nor3b",
+   "sky130_fd_sc_hd__nor3b",
+   "sky130_fd_sc_hd__nor3b",
+   "sky130_fd_sc_hd__nor3b",
+   "sky130_fd_sc_hd__nor3b_1",
+   "sky130_fd_sc_hd__nor3b_1",
+   "sky130_fd_sc_hd__nor3b_2",
+   "sky130_fd_sc_hd__nor3b_2",
+   "sky130_fd_sc_hd__nor3b_4",
+   "sky130_fd_sc_hd__nor3b_4",
+   "sky130_fd_sc_hd__nor4",
+   "sky130_fd_sc_hd__nor4",
+   "sky130_fd_sc_hd__nor4",
+   "sky130_fd_sc_hd__nor4",
+   "sky130_fd_sc_hd__nor4_1",
+   "sky130_fd_sc_hd__nor4_1",
+   "sky130_fd_sc_hd__nor4_2",
+   "sky130_fd_sc_hd__nor4_2",
+   "sky130_fd_sc_hd__nor4_4",
+   "sky130_fd_sc_hd__nor4_4",
+   "sky130_fd_sc_hd__nor4b",
+   "sky130_fd_sc_hd__nor4b",
+   "sky130_fd_sc_hd__nor4b",
+   "sky130_fd_sc_hd__nor4b",
+   "sky130_fd_sc_hd__nor4b_1",
+   "sky130_fd_sc_hd__nor4b_1",
+   "sky130_fd_sc_hd__nor4b_2",
+   "sky130_fd_sc_hd__nor4b_2",
+   "sky130_fd_sc_hd__nor4b_4",
+   "sky130_fd_sc_hd__nor4b_4",
+   "sky130_fd_sc_hd__nor4bb",
+   "sky130_fd_sc_hd__nor4bb",
+   "sky130_fd_sc_hd__nor4bb",
+   "sky130_fd_sc_hd__nor4bb",
+   "sky130_fd_sc_hd__nor4bb_1",
+   "sky130_fd_sc_hd__nor4bb_1",
+   "sky130_fd_sc_hd__nor4bb_2",
+   "sky130_fd_sc_hd__nor4bb_2",
+   "sky130_fd_sc_hd__nor4bb_4",
+   "sky130_fd_sc_hd__nor4bb_4",
+   "sky130_fd_sc_hd__o2bb2a",
+   "sky130_fd_sc_hd__o2bb2a",
+   "sky130_fd_sc_hd__o2bb2a",
+   "sky130_fd_sc_hd__o2bb2a",
+   "sky130_fd_sc_hd__o2bb2a_1",
+   "sky130_fd_sc_hd__o2bb2a_1",
+   "sky130_fd_sc_hd__o2bb2a_2",
+   "sky130_fd_sc_hd__o2bb2a_2",
+   "sky130_fd_sc_hd__o2bb2a_4",
+   "sky130_fd_sc_hd__o2bb2a_4",
+   "sky130_fd_sc_hd__o2bb2ai",
+   "sky130_fd_sc_hd__o2bb2ai",
+   "sky130_fd_sc_hd__o2bb2ai",
+   "sky130_fd_sc_hd__o2bb2ai",
+   "sky130_fd_sc_hd__o2bb2ai_1",
+   "sky130_fd_sc_hd__o2bb2ai_1",
+   "sky130_fd_sc_hd__o2bb2ai_2",
+   "sky130_fd_sc_hd__o2bb2ai_2",
+   "sky130_fd_sc_hd__o2bb2ai_4",
+   "sky130_fd_sc_hd__o2bb2ai_4",
+   "sky130_fd_sc_hd__o21a",
+   "sky130_fd_sc_hd__o21a",
+   "sky130_fd_sc_hd__o21a",
+   "sky130_fd_sc_hd__o21a",
+   "sky130_fd_sc_hd__o21a_1",
+   "sky130_fd_sc_hd__o21a_1",
+   "sky130_fd_sc_hd__o21a_2",
+   "sky130_fd_sc_hd__o21a_2",
+   "sky130_fd_sc_hd__o21a_4",
+   "sky130_fd_sc_hd__o21a_4",
+   "sky130_fd_sc_hd__o21ai",
+   "sky130_fd_sc_hd__o21ai",
+   "sky130_fd_sc_hd__o21ai",
+   "sky130_fd_sc_hd__o21ai",
+   "sky130_fd_sc_hd__o21ai_0",
+   "sky130_fd_sc_hd__o21ai_0",
+   "sky130_fd_sc_hd__o21ai_1",
+   "sky130_fd_sc_hd__o21ai_1",
+   "sky130_fd_sc_hd__o21ai_2",
+   "sky130_fd_sc_hd__o21ai_2",
+   "sky130_fd_sc_hd__o21ai_4",
+   "sky130_fd_sc_hd__o21ai_4",
+   "sky130_fd_sc_hd__o21ba",
+   "sky130_fd_sc_hd__o21ba",
+   "sky130_fd_sc_hd__o21ba",
+   "sky130_fd_sc_hd__o21ba",
+   "sky130_fd_sc_hd__o21ba_1",
+   "sky130_fd_sc_hd__o21ba_1",
+   "sky130_fd_sc_hd__o21ba_2",
+   "sky130_fd_sc_hd__o21ba_2",
+   "sky130_fd_sc_hd__o21ba_4",
+   "sky130_fd_sc_hd__o21ba_4",
+   "sky130_fd_sc_hd__o21bai",
+   "sky130_fd_sc_hd__o21bai",
+   "sky130_fd_sc_hd__o21bai",
+   "sky130_fd_sc_hd__o21bai",
+   "sky130_fd_sc_hd__o21bai_1",
+   "sky130_fd_sc_hd__o21bai_1",
+   "sky130_fd_sc_hd__o21bai_2",
+   "sky130_fd_sc_hd__o21bai_2",
+   "sky130_fd_sc_hd__o21bai_4",
+   "sky130_fd_sc_hd__o21bai_4",
+   "sky130_fd_sc_hd__o22a",
+   "sky130_fd_sc_hd__o22a",
+   "sky130_fd_sc_hd__o22a",
+   "sky130_fd_sc_hd__o22a",
+   "sky130_fd_sc_hd__o22a_1",
+   "sky130_fd_sc_hd__o22a_1",
+   "sky130_fd_sc_hd__o22a_2",
+   "sky130_fd_sc_hd__o22a_2",
+   "sky130_fd_sc_hd__o22a_4",
+   "sky130_fd_sc_hd__o22a_4",
+   "sky130_fd_sc_hd__o22ai",
+   "sky130_fd_sc_hd__o22ai",
+   "sky130_fd_sc_hd__o22ai",
+   "sky130_fd_sc_hd__o22ai",
+   "sky130_fd_sc_hd__o22ai_1",
+   "sky130_fd_sc_hd__o22ai_1",
+   "sky130_fd_sc_hd__o22ai_2",
+   "sky130_fd_sc_hd__o22ai_2",
+   "sky130_fd_sc_hd__o22ai_4",
+   "sky130_fd_sc_hd__o22ai_4",
+   "sky130_fd_sc_hd__o31a",
+   "sky130_fd_sc_hd__o31a",
+   "sky130_fd_sc_hd__o31a",
+   "sky130_fd_sc_hd__o31a",
+   "sky130_fd_sc_hd__o31a_1",
+   "sky130_fd_sc_hd__o31a_1",
+   "sky130_fd_sc_hd__o31a_2",
+   "sky130_fd_sc_hd__o31a_2",
+   "sky130_fd_sc_hd__o31a_4",
+   "sky130_fd_sc_hd__o31a_4",
+   "sky130_fd_sc_hd__o31ai",
+   "sky130_fd_sc_hd__o31ai",
+   "sky130_fd_sc_hd__o31ai",
+   "sky130_fd_sc_hd__o31ai",
+   "sky130_fd_sc_hd__o31ai_1",
+   "sky130_fd_sc_hd__o31ai_1",
+   "sky130_fd_sc_hd__o31ai_2",
+   "sky130_fd_sc_hd__o31ai_2",
+   "sky130_fd_sc_hd__o31ai_4",
+   "sky130_fd_sc_hd__o31ai_4",
+   "sky130_fd_sc_hd__o32a",
+   "sky130_fd_sc_hd__o32a",
+   "sky130_fd_sc_hd__o32a",
+   "sky130_fd_sc_hd__o32a",
+   "sky130_fd_sc_hd__o32a_1",
+   "sky130_fd_sc_hd__o32a_1",
+   "sky130_fd_sc_hd__o32a_2",
+   "sky130_fd_sc_hd__o32a_2",
+   "sky130_fd_sc_hd__o32a_4",
+   "sky130_fd_sc_hd__o32a_4",
+   "sky130_fd_sc_hd__o32ai",
+   "sky130_fd_sc_hd__o32ai",
+   "sky130_fd_sc_hd__o32ai",
+   "sky130_fd_sc_hd__o32ai",
+   "sky130_fd_sc_hd__o32ai_1",
+   "sky130_fd_sc_hd__o32ai_1",
+   "sky130_fd_sc_hd__o32ai_2",
+   "sky130_fd_sc_hd__o32ai_2",
+   "sky130_fd_sc_hd__o32ai_4",
+   "sky130_fd_sc_hd__o32ai_4",
+   "sky130_fd_sc_hd__o41a",
+   "sky130_fd_sc_hd__o41a",
+   "sky130_fd_sc_hd__o41a",
+   "sky130_fd_sc_hd__o41a",
+   "sky130_fd_sc_hd__o41a_1",
+   "sky130_fd_sc_hd__o41a_1",
+   "sky130_fd_sc_hd__o41a_2",
+   "sky130_fd_sc_hd__o41a_2",
+   "sky130_fd_sc_hd__o41a_4",
+   "sky130_fd_sc_hd__o41a_4",
+   "sky130_fd_sc_hd__o41ai",
+   "sky130_fd_sc_hd__o41ai",
+   "sky130_fd_sc_hd__o41ai",
+   "sky130_fd_sc_hd__o41ai",
+   "sky130_fd_sc_hd__o41ai_1",
+   "sky130_fd_sc_hd__o41ai_1",
+   "sky130_fd_sc_hd__o41ai_2",
+   "sky130_fd_sc_hd__o41ai_2",
+   "sky130_fd_sc_hd__o41ai_4",
+   "sky130_fd_sc_hd__o41ai_4",
+   "sky130_fd_sc_hd__o211a",
+   "sky130_fd_sc_hd__o211a",
+   "sky130_fd_sc_hd__o211a",
+   "sky130_fd_sc_hd__o211a",
+   "sky130_fd_sc_hd__o211a_1",
+   "sky130_fd_sc_hd__o211a_1",
+   "sky130_fd_sc_hd__o211a_2",
+   "sky130_fd_sc_hd__o211a_2",
+   "sky130_fd_sc_hd__o211a_4",
+   "sky130_fd_sc_hd__o211a_4",
+   "sky130_fd_sc_hd__o211ai",
+   "sky130_fd_sc_hd__o211ai",
+   "sky130_fd_sc_hd__o211ai",
+   "sky130_fd_sc_hd__o211ai",
+   "sky130_fd_sc_hd__o211ai_1",
+   "sky130_fd_sc_hd__o211ai_1",
+   "sky130_fd_sc_hd__o211ai_2",
+   "sky130_fd_sc_hd__o211ai_2",
+   "sky130_fd_sc_hd__o211ai_4",
+   "sky130_fd_sc_hd__o211ai_4",
+   "sky130_fd_sc_hd__o221a",
+   "sky130_fd_sc_hd__o221a",
+   "sky130_fd_sc_hd__o221a",
+   "sky130_fd_sc_hd__o221a",
+   "sky130_fd_sc_hd__o221a_1",
+   "sky130_fd_sc_hd__o221a_1",
+   "sky130_fd_sc_hd__o221a_2",
+   "sky130_fd_sc_hd__o221a_2",
+   "sky130_fd_sc_hd__o221a_4",
+   "sky130_fd_sc_hd__o221a_4",
+   "sky130_fd_sc_hd__o221ai",
+   "sky130_fd_sc_hd__o221ai",
+   "sky130_fd_sc_hd__o221ai",
+   "sky130_fd_sc_hd__o221ai",
+   "sky130_fd_sc_hd__o221ai_1",
+   "sky130_fd_sc_hd__o221ai_1",
+   "sky130_fd_sc_hd__o221ai_2",
+   "sky130_fd_sc_hd__o221ai_2",
+   "sky130_fd_sc_hd__o221ai_4",
+   "sky130_fd_sc_hd__o221ai_4",
+   "sky130_fd_sc_hd__o311a",
+   "sky130_fd_sc_hd__o311a",
+   "sky130_fd_sc_hd__o311a",
+   "sky130_fd_sc_hd__o311a",
+   "sky130_fd_sc_hd__o311a_1",
+   "sky130_fd_sc_hd__o311a_1",
+   "sky130_fd_sc_hd__o311a_2",
+   "sky130_fd_sc_hd__o311a_2",
+   "sky130_fd_sc_hd__o311a_4",
+   "sky130_fd_sc_hd__o311a_4",
+   "sky130_fd_sc_hd__o311ai",
+   "sky130_fd_sc_hd__o311ai",
+   "sky130_fd_sc_hd__o311ai",
+   "sky130_fd_sc_hd__o311ai",
+   "sky130_fd_sc_hd__o311ai_0",
+   "sky130_fd_sc_hd__o311ai_0",
+   "sky130_fd_sc_hd__o311ai_1",
+   "sky130_fd_sc_hd__o311ai_1",
+   "sky130_fd_sc_hd__o311ai_2",
+   "sky130_fd_sc_hd__o311ai_2",
+   "sky130_fd_sc_hd__o311ai_4",
+   "sky130_fd_sc_hd__o311ai_4",
+   "sky130_fd_sc_hd__o2111a",
+   "sky130_fd_sc_hd__o2111a",
+   "sky130_fd_sc_hd__o2111a",
+   "sky130_fd_sc_hd__o2111a",
+   "sky130_fd_sc_hd__o2111a_1",
+   "sky130_fd_sc_hd__o2111a_1",
+   "sky130_fd_sc_hd__o2111a_2",
+   "sky130_fd_sc_hd__o2111a_2",
+   "sky130_fd_sc_hd__o2111a_4",
+   "sky130_fd_sc_hd__o2111a_4",
+   "sky130_fd_sc_hd__o2111ai",
+   "sky130_fd_sc_hd__o2111ai",
+   "sky130_fd_sc_hd__o2111ai",
+   "sky130_fd_sc_hd__o2111ai",
+   "sky130_fd_sc_hd__o2111ai_1",
+   "sky130_fd_sc_hd__o2111ai_1",
+   "sky130_fd_sc_hd__o2111ai_2",
+   "sky130_fd_sc_hd__o2111ai_2",
+   "sky130_fd_sc_hd__o2111ai_4",
+   "sky130_fd_sc_hd__o2111ai_4",
+   "sky130_fd_sc_hd__or2",
+   "sky130_fd_sc_hd__or2",
+   "sky130_fd_sc_hd__or2",
+   "sky130_fd_sc_hd__or2",
+   "sky130_fd_sc_hd__or2_0",
+   "sky130_fd_sc_hd__or2_0",
+   "sky130_fd_sc_hd__or2_1",
+   "sky130_fd_sc_hd__or2_1",
+   "sky130_fd_sc_hd__or2_2",
+   "sky130_fd_sc_hd__or2_2",
+   "sky130_fd_sc_hd__or2_4",
+   "sky130_fd_sc_hd__or2_4",
+   "sky130_fd_sc_hd__or2b",
+   "sky130_fd_sc_hd__or2b",
+   "sky130_fd_sc_hd__or2b",
+   "sky130_fd_sc_hd__or2b",
+   "sky130_fd_sc_hd__or2b_1",
+   "sky130_fd_sc_hd__or2b_1",
+   "sky130_fd_sc_hd__or2b_2",
+   "sky130_fd_sc_hd__or2b_2",
+   "sky130_fd_sc_hd__or2b_4",
+   "sky130_fd_sc_hd__or2b_4",
+   "sky130_fd_sc_hd__or3",
+   "sky130_fd_sc_hd__or3",
+   "sky130_fd_sc_hd__or3",
+   "sky130_fd_sc_hd__or3",
+   "sky130_fd_sc_hd__or3_1",
+   "sky130_fd_sc_hd__or3_1",
+   "sky130_fd_sc_hd__or3_2",
+   "sky130_fd_sc_hd__or3_2",
+   "sky130_fd_sc_hd__or3_4",
+   "sky130_fd_sc_hd__or3_4",
+   "sky130_fd_sc_hd__or3b",
+   "sky130_fd_sc_hd__or3b",
+   "sky130_fd_sc_hd__or3b",
+   "sky130_fd_sc_hd__or3b",
+   "sky130_fd_sc_hd__or3b_1",
+   "sky130_fd_sc_hd__or3b_1",
+   "sky130_fd_sc_hd__or3b_2",
+   "sky130_fd_sc_hd__or3b_2",
+   "sky130_fd_sc_hd__or3b_4",
+   "sky130_fd_sc_hd__or3b_4",
+   "sky130_fd_sc_hd__or4",
+   "sky130_fd_sc_hd__or4",
+   "sky130_fd_sc_hd__or4",
+   "sky130_fd_sc_hd__or4",
+   "sky130_fd_sc_hd__or4_1",
+   "sky130_fd_sc_hd__or4_1",
+   "sky130_fd_sc_hd__or4_2",
+   "sky130_fd_sc_hd__or4_2",
+   "sky130_fd_sc_hd__or4_4",
+   "sky130_fd_sc_hd__or4_4",
+   "sky130_fd_sc_hd__or4b",
+   "sky130_fd_sc_hd__or4b",
+   "sky130_fd_sc_hd__or4b",
+   "sky130_fd_sc_hd__or4b",
+   "sky130_fd_sc_hd__or4b_1",
+   "sky130_fd_sc_hd__or4b_1",
+   "sky130_fd_sc_hd__or4b_2",
+   "sky130_fd_sc_hd__or4b_2",
+   "sky130_fd_sc_hd__or4b_4",
+   "sky130_fd_sc_hd__or4b_4",
+   "sky130_fd_sc_hd__or4bb",
+   "sky130_fd_sc_hd__or4bb",
+   "sky130_fd_sc_hd__or4bb",
+   "sky130_fd_sc_hd__or4bb",
+   "sky130_fd_sc_hd__or4bb_1",
+   "sky130_fd_sc_hd__or4bb_1",
+   "sky130_fd_sc_hd__or4bb_2",
+   "sky130_fd_sc_hd__or4bb_2",
+   "sky130_fd_sc_hd__or4bb_4",
+   "sky130_fd_sc_hd__or4bb_4",
+   "sky130_fd_sc_hd__probe_p",
+   "sky130_fd_sc_hd__probe_p",
+   "sky130_fd_sc_hd__probe_p",
+   "sky130_fd_sc_hd__probe_p",
+   "sky130_fd_sc_hd__probe_p_8",
+   "sky130_fd_sc_hd__probe_p_8",
+   "sky130_fd_sc_hd__probec_p",
+   "sky130_fd_sc_hd__probec_p",
+   "sky130_fd_sc_hd__probec_p",
+   "sky130_fd_sc_hd__probec_p",
+   "sky130_fd_sc_hd__probec_p_8",
+   "sky130_fd_sc_hd__probec_p_8",
+   "sky130_fd_sc_hd__sdfbbn",
+   "sky130_fd_sc_hd__sdfbbn",
+   "sky130_fd_sc_hd__sdfbbn",
+   "sky130_fd_sc_hd__sdfbbn",
+   "sky130_fd_sc_hd__sdfbbn_1",
+   "sky130_fd_sc_hd__sdfbbn_1",
+   "sky130_fd_sc_hd__sdfbbn_2",
+   "sky130_fd_sc_hd__sdfbbn_2",
+   "sky130_fd_sc_hd__sdfbbp",
+   "sky130_fd_sc_hd__sdfbbp",
+   "sky130_fd_sc_hd__sdfbbp",
+   "sky130_fd_sc_hd__sdfbbp",
+   "sky130_fd_sc_hd__sdfbbp_1",
+   "sky130_fd_sc_hd__sdfbbp_1",
+   "sky130_fd_sc_hd__sdfrbp",
+   "sky130_fd_sc_hd__sdfrbp",
+   "sky130_fd_sc_hd__sdfrbp",
+   "sky130_fd_sc_hd__sdfrbp",
+   "sky130_fd_sc_hd__sdfrbp_1",
+   "sky130_fd_sc_hd__sdfrbp_1",
+   "sky130_fd_sc_hd__sdfrbp_2",
+   "sky130_fd_sc_hd__sdfrbp_2",
+   "sky130_fd_sc_hd__sdfrtn",
+   "sky130_fd_sc_hd__sdfrtn",
+   "sky130_fd_sc_hd__sdfrtn",
+   "sky130_fd_sc_hd__sdfrtn",
+   "sky130_fd_sc_hd__sdfrtn_1",
+   "sky130_fd_sc_hd__sdfrtn_1",
+   "sky130_fd_sc_hd__sdfrtp",
+   "sky130_fd_sc_hd__sdfrtp",
+   "sky130_fd_sc_hd__sdfrtp",
+   "sky130_fd_sc_hd__sdfrtp",
+   "sky130_fd_sc_hd__sdfrtp_1",
+   "sky130_fd_sc_hd__sdfrtp_1",
+   "sky130_fd_sc_hd__sdfrtp_2",
+   "sky130_fd_sc_hd__sdfrtp_2",
+   "sky130_fd_sc_hd__sdfrtp_4",
+   "sky130_fd_sc_hd__sdfrtp_4",
+   "sky130_fd_sc_hd__sdfsbp",
+   "sky130_fd_sc_hd__sdfsbp",
+   "sky130_fd_sc_hd__sdfsbp",
+   "sky130_fd_sc_hd__sdfsbp",
+   "sky130_fd_sc_hd__sdfsbp_1",
+   "sky130_fd_sc_hd__sdfsbp_1",
+   "sky130_fd_sc_hd__sdfsbp_2",
+   "sky130_fd_sc_hd__sdfsbp_2",
+   "sky130_fd_sc_hd__sdfstp",
+   "sky130_fd_sc_hd__sdfstp",
+   "sky130_fd_sc_hd__sdfstp",
+   "sky130_fd_sc_hd__sdfstp",
+   "sky130_fd_sc_hd__sdfstp_1",
+   "sky130_fd_sc_hd__sdfstp_1",
+   "sky130_fd_sc_hd__sdfstp_2",
+   "sky130_fd_sc_hd__sdfstp_2",
+   "sky130_fd_sc_hd__sdfstp_4",
+   "sky130_fd_sc_hd__sdfstp_4",
+   "sky130_fd_sc_hd__sdfxbp",
+   "sky130_fd_sc_hd__sdfxbp",
+   "sky130_fd_sc_hd__sdfxbp",
+   "sky130_fd_sc_hd__sdfxbp",
+   "sky130_fd_sc_hd__sdfxbp_1",
+   "sky130_fd_sc_hd__sdfxbp_1",
+   "sky130_fd_sc_hd__sdfxbp_2",
+   "sky130_fd_sc_hd__sdfxbp_2",
+   "sky130_fd_sc_hd__sdfxtp",
+   "sky130_fd_sc_hd__sdfxtp",
+   "sky130_fd_sc_hd__sdfxtp",
+   "sky130_fd_sc_hd__sdfxtp",
+   "sky130_fd_sc_hd__sdfxtp_1",
+   "sky130_fd_sc_hd__sdfxtp_1",
+   "sky130_fd_sc_hd__sdfxtp_2",
+   "sky130_fd_sc_hd__sdfxtp_2",
+   "sky130_fd_sc_hd__sdfxtp_4",
+   "sky130_fd_sc_hd__sdfxtp_4",
+   "sky130_fd_sc_hd__sdlclkp",
+   "sky130_fd_sc_hd__sdlclkp",
+   "sky130_fd_sc_hd__sdlclkp",
+   "sky130_fd_sc_hd__sdlclkp",
+   "sky130_fd_sc_hd__sdlclkp_1",
+   "sky130_fd_sc_hd__sdlclkp_1",
+   "sky130_fd_sc_hd__sdlclkp_2",
+   "sky130_fd_sc_hd__sdlclkp_2",
+   "sky130_fd_sc_hd__sdlclkp_4",
+   "sky130_fd_sc_hd__sdlclkp_4",
+   "sky130_fd_sc_hd__sedfxbp",
+   "sky130_fd_sc_hd__sedfxbp",
+   "sky130_fd_sc_hd__sedfxbp",
+   "sky130_fd_sc_hd__sedfxbp",
+   "sky130_fd_sc_hd__sedfxbp_1",
+   "sky130_fd_sc_hd__sedfxbp_1",
+   "sky130_fd_sc_hd__sedfxbp_2",
+   "sky130_fd_sc_hd__sedfxbp_2",
+   "sky130_fd_sc_hd__sedfxtp",
+   "sky130_fd_sc_hd__sedfxtp",
+   "sky130_fd_sc_hd__sedfxtp",
+   "sky130_fd_sc_hd__sedfxtp",
+   "sky130_fd_sc_hd__sedfxtp_1",
+   "sky130_fd_sc_hd__sedfxtp_1",
+   "sky130_fd_sc_hd__sedfxtp_2",
+   "sky130_fd_sc_hd__sedfxtp_2",
+   "sky130_fd_sc_hd__sedfxtp_4",
+   "sky130_fd_sc_hd__sedfxtp_4",
+   "sky130_fd_sc_hd__tap",
+   "sky130_fd_sc_hd__tap",
+   "sky130_fd_sc_hd__tap",
+   "sky130_fd_sc_hd__tap",
+   "sky130_fd_sc_hd__tap_1",
+   "sky130_fd_sc_hd__tap_1",
+   "sky130_fd_sc_hd__tap_2",
+   "sky130_fd_sc_hd__tap_2",
+   "sky130_fd_sc_hd__tapvgnd2",
+   "sky130_fd_sc_hd__tapvgnd2",
+   "sky130_fd_sc_hd__tapvgnd2",
+   "sky130_fd_sc_hd__tapvgnd2",
+   "sky130_fd_sc_hd__tapvgnd2_1",
+   "sky130_fd_sc_hd__tapvgnd2_1",
+   "sky130_fd_sc_hd__tapvgnd",
+   "sky130_fd_sc_hd__tapvgnd",
+   "sky130_fd_sc_hd__tapvgnd",
+   "sky130_fd_sc_hd__tapvgnd",
+   "sky130_fd_sc_hd__tapvgnd_1",
+   "sky130_fd_sc_hd__tapvgnd_1",
+   "sky130_fd_sc_hd__tapvpwrvgnd",
+   "sky130_fd_sc_hd__tapvpwrvgnd",
+   "sky130_fd_sc_hd__tapvpwrvgnd",
+   "sky130_fd_sc_hd__tapvpwrvgnd",
+   "sky130_fd_sc_hd__tapvpwrvgnd_1",
+   "sky130_fd_sc_hd__tapvpwrvgnd_1",
+   "sky130_fd_sc_hd__xnor2",
+   "sky130_fd_sc_hd__xnor2",
+   "sky130_fd_sc_hd__xnor2",
+   "sky130_fd_sc_hd__xnor2",
+   "sky130_fd_sc_hd__xnor2_1",
+   "sky130_fd_sc_hd__xnor2_1",
+   "sky130_fd_sc_hd__xnor2_2",
+   "sky130_fd_sc_hd__xnor2_2",
+   "sky130_fd_sc_hd__xnor2_4",
+   "sky130_fd_sc_hd__xnor2_4",
+   "sky130_fd_sc_hd__xnor3",
+   "sky130_fd_sc_hd__xnor3",
+   "sky130_fd_sc_hd__xnor3",
+   "sky130_fd_sc_hd__xnor3",
+   "sky130_fd_sc_hd__xnor3_1",
+   "sky130_fd_sc_hd__xnor3_1",
+   "sky130_fd_sc_hd__xnor3_2",
+   "sky130_fd_sc_hd__xnor3_2",
+   "sky130_fd_sc_hd__xnor3_4",
+   "sky130_fd_sc_hd__xnor3_4",
+   "sky130_fd_sc_hd__xor2",
+   "sky130_fd_sc_hd__xor2",
+   "sky130_fd_sc_hd__xor2",
+   "sky130_fd_sc_hd__xor2",
+   "sky130_fd_sc_hd__xor2_1",
+   "sky130_fd_sc_hd__xor2_1",
+   "sky130_fd_sc_hd__xor2_2",
+   "sky130_fd_sc_hd__xor2_2",
+   "sky130_fd_sc_hd__xor2_4",
+   "sky130_fd_sc_hd__xor2_4",
+   "sky130_fd_sc_hd__xor3",
+   "sky130_fd_sc_hd__xor3",
+   "sky130_fd_sc_hd__xor3",
+   "sky130_fd_sc_hd__xor3",
+   "sky130_fd_sc_hd__xor3_1",
+   "sky130_fd_sc_hd__xor3_1",
+   "sky130_fd_sc_hd__xor3_2",
+   "sky130_fd_sc_hd__xor3_2",
+   "sky130_fd_sc_hd__xor3_4",
+   "sky130_fd_sc_hd__xor3_4"
+  ],
+  "logic_lines": 46433,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=1524",
+   "A3 size 46433"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/sobel_control.v",
+  "modules": [
+   "sobel_control"
+  ],
+  "logic_lines": 151,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial",
+   "A3 size 151"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/sobel_core.v",
+  "modules": [
+   "sobel_core"
+  ],
+  "logic_lines": 42,
+  "input_bits": 72,
+  "output_bits": 8,
+  "ports": [
+   [
+    "pix0_0",
+    "input",
+    8
+   ],
+   [
+    "pix0_1",
+    "input",
+    8
+   ],
+   [
+    "pix0_2",
+    "input",
+    8
+   ],
+   [
+    "pix1_0",
+    "input",
+    8
+   ],
+   [
+    "pix1_1",
+    "input",
+    8
+   ],
+   [
+    "pix1_2",
+    "input",
+    8
+   ],
+   [
+    "pix2_0",
+    "input",
+    8
+   ],
+   [
+    "pix2_1",
+    "input",
+    8
+   ],
+   [
+    "pix2_2",
+    "input",
+    8
+   ],
+   [
+    "out_sobel_core_o",
+    "output",
+    8
+   ]
+  ],
+  "params": {
+   "PIXEL_WIDTH_OUT": 8,
+   "MAX_PIXEL_BITS": 24,
+   "SOBEL_COUNTER_MAX_BITS": 3,
+   "MAX_GRADIENT_WIDTH": 10,
+   "MAX_PIXEL_VAL": 256,
+   "MAX_GRADIENT_SUM_WIDTH": 11,
+   "MAX_RESOLUTION_BITS": 24,
+   "ZERO_PAD_WIDTH": 16
+  },
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.311,
+  "norm_sha": "5599d811057a1a13",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/spi_control.v",
+  "modules": [
+   "spi_control"
+  ],
+  "logic_lines": 70,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/spi_core.v",
+  "modules": [
+   "spi_core"
+  ],
+  "logic_lines": 50,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/sv/LFSR.sv",
+  "modules": [
+   "LFSR"
+  ],
+  "logic_lines": 63,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/sv/async_nreset_synchronizers.sv",
+  "modules": [
+   "spi_dep_async_nreset_synchronizer",
+   "spi_dep_signal_synchronizer"
+  ],
+  "logic_lines": 30,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=2",
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/sv/gray_scale_core.sv",
+  "modules": [
+   "gray_scale_core"
+  ],
+  "logic_lines": 29,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/sv/sobel_control.sv",
+  "modules": [
+   "sobel_control"
+  ],
+  "logic_lines": 145,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/sv/sobel_core.sv",
+  "modules": [
+   "sobel_core"
+  ],
+  "logic_lines": 33,
+  "input_bits": null,
+  "output_bits": null,
+  "ports": [
+   [
+    "pix0_0",
+    "input",
+    null
+   ],
+   [
+    "pix0_1",
+    "input",
+    null
+   ],
+   [
+    "pix0_2",
+    "input",
+    null
+   ],
+   [
+    "pix1_0",
+    "input",
+    null
+   ],
+   [
+    "pix1_1",
+    "input",
+    null
+   ],
+   [
+    "pix1_2",
+    "input",
+    null
+   ],
+   [
+    "pix2_0",
+    "input",
+    null
+   ],
+   [
+    "pix2_1",
+    "input",
+    null
+   ],
+   [
+    "pix2_2",
+    "input",
+    null
+   ],
+   [
+    "out_sobel_core_o",
+    "output",
+    null
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "include:../src/parameters.svh,parameters.svh"
+  ],
+  "license_header": [],
+  "overlap_top": 0.371,
+  "norm_sha": "2be15b421505861d",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/sv/spi_control.sv",
+  "modules": [
+   "spi_control"
+  ],
+  "logic_lines": 69,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/sv/spi_core.sv",
+  "modules": [
+   "spi_core"
+  ],
+  "logic_lines": 58,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/sv/top_gray_sobel.sv",
+  "modules": [
+   "top_gray_sobel"
+  ],
+  "logic_lines": 71,
+  "input_bits": null,
+  "output_bits": null,
+  "ports": [
+   [
+    "clk_i",
+    "input",
+    1
+   ],
+   [
+    "nreset_i",
+    "input",
+    1
+   ],
+   [
+    "select_i",
+    "input",
+    2
+   ],
+   [
+    "start_sobel_i",
+    "input",
+    1
+   ],
+   [
+    "px_rdy_i",
+    "input",
+    1
+   ],
+   [
+    "in_pixel_i",
+    "input",
+    null
+   ],
+   [
+    "out_pixel_o",
+    "output",
+    null
+   ],
+   [
+    "px_rdy_o",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "include:../src/parameters.svh,parameters.svh",
+   "submodule:gray_scale_core,sobel_control"
+  ],
+  "license_header": [],
+  "overlap_top": 0.275,
+  "norm_sha": "d027a29c742cf613",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/sv/tt_um_gray_sobel.sv",
+  "modules": [
+   "tt_um_gray_sobel"
+  ],
+  "logic_lines": 125,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "include:../src/parameters.svh,parameters.svh",
+   "submodule:LFSR,spi_control,spi_dep_async_nreset_synchronizer,spi_dep_signal_synchronizer,top_gray_sobel"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.162,
+  "norm_sha": "49bec6b3a2463137",
+  "status": "dependency_blocked",
+  "reasons": [
+   "include:../src/parameters.svh,parameters.svh",
+   "submodule:LFSR,spi_control,spi_dep_async_nreset_synchronizer,spi_dep_signal_synchronizer,top_gray_sobel"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/top_gray_sobel.v",
+  "modules": [
+   "top_gray_sobel"
+  ],
+  "logic_lines": 81,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "DianaNatali_ttihp_grayscale_sobel@187883bbacab",
+  "commit": "187883bbacab761c84bb4344992dd58050c20738",
+  "path": "src/tt_um_gray_sobel.v",
+  "modules": [
+   "tt_um_gray_sobel"
+  ],
+  "logic_lines": 129,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {
+   "MAX_PIXEL_BITS": 24
+  },
+  "deps": [
+   "submodule:LFSR,spi_control,spi_dep_async_nreset_synchronizer,spi_dep_signal_synchronizer,top_gray_sobel"
+  ],
+  "license_header": [],
+  "overlap_top": 0.16,
+  "norm_sha": "e29db6b6b5385ca3",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "MichaelMcCulloch1_tt09-verilog-Michael-ALU@0648e618dedc",
+  "commit": "0648e618dedc0d3d33b031926681e6615c1c4658",
+  "path": "src/alu.v",
+  "modules": [
+   "alu"
+  ],
+  "logic_lines": 35,
+  "input_bits": 20,
+  "output_bits": 8,
+  "ports": [
+   [
+    "a",
+    "input",
+    8
+   ],
+   [
+    "b",
+    "input",
+    8
+   ],
+   [
+    "alu_op",
+    "input",
+    4
+   ],
+   [
+    "out",
+    "output",
+    8
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "include:alu_op.vh",
+   "macro:ALU_ADD,ALU_AND,ALU_COPY_B,ALU_OR,ALU_SLL,ALU_SLT,ALU_SLTU,ALU_SRA,ALU_SRL,ALU_SUB,ALU_XOR,ALU_XXX"
+  ],
+  "license_header": [],
+  "overlap_top": 0.416,
+  "norm_sha": "51a06f961c947b1a",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "MichaelMcCulloch1_tt09-verilog-Michael-ALU@0648e618dedc",
+  "commit": "0648e618dedc0d3d33b031926681e6615c1c4658",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_michaelmcculloch_alu"
+  ],
+  "logic_lines": 23,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:alu"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.311,
+  "norm_sha": "d4b9c890bd6739f3",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:alu"
+  ]
+ },
+ {
+  "repo": "OnSachinSharma_tt10-verilog-MAC_Accelerator@634485fc8780",
+  "commit": "634485fc87803e544b85202e61cf2105585e5055",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_MAC_Accelerator_OnSachinSharma"
+  ],
+  "logic_lines": 15,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.514,
+  "norm_sha": "46a30c2738efe414",
+  "status": "shape_eligible",
+  "reasons": []
+ },
+ {
+  "repo": "RajuMachupalli_ttihp-iterative-MAC-unit@23c286cb0d2d",
+  "commit": "23c286cb0d2d40d64b019e3da6be49bcdcc21345",
+  "path": "src/adder.v",
+  "modules": [
+   "adder"
+  ],
+  "logic_lines": 7,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 7"
+  ]
+ },
+ {
+  "repo": "RajuMachupalli_ttihp-iterative-MAC-unit@23c286cb0d2d",
+  "commit": "23c286cb0d2d40d64b019e3da6be49bcdcc21345",
+  "path": "src/multi.v",
+  "modules": [
+   "multi"
+  ],
+  "logic_lines": 7,
+  "status": "auto_excluded",
+  "reasons": [
+   "A3 size 7"
+  ]
+ },
+ {
+  "repo": "RajuMachupalli_ttihp-iterative-MAC-unit@23c286cb0d2d",
+  "commit": "23c286cb0d2d40d64b019e3da6be49bcdcc21345",
+  "path": "src/tt_um_rajum_iterativeMAC.v",
+  "modules": [
+   "tt_um_rajum_iterativeMAC"
+  ],
+  "logic_lines": 94,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "RebeccaRGB_intercal-alu@10f62d254ff4",
+  "commit": "10f62d254ff49abc4dcdba236e8a1f71e5609848",
+  "path": "src/intercal-alu.v",
+  "modules": [
+   "intercal_alu"
+  ],
+  "logic_lines": 98,
+  "input_bits": 68,
+  "output_bits": 32,
+  "ports": [
+   [
+    "s",
+    "input",
+    4
+   ],
+   [
+    "a",
+    "input",
+    32
+   ],
+   [
+    "b",
+    "input",
+    32
+   ],
+   [
+    "f",
+    "output",
+    32
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.089,
+  "norm_sha": "ee5fe86ec50a80ef",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "RebeccaRGB_intercal-alu@10f62d254ff4",
+  "commit": "10f62d254ff49abc4dcdba236e8a1f71e5609848",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_rebeccargb_intercal_alu"
+  ],
+  "logic_lines": 38,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "RebeccaRGB_ttihp-intercal-alu@d19afcd730b2",
+  "commit": "d19afcd730b28aa5692a16ae96bd4a5d3d06e93f",
+  "path": "src/intercal-alu.v",
+  "modules": [
+   "intercal_alu"
+  ],
+  "logic_lines": 98,
+  "input_bits": 68,
+  "output_bits": 32,
+  "ports": [
+   [
+    "s",
+    "input",
+    4
+   ],
+   [
+    "a",
+    "input",
+    32
+   ],
+   [
+    "b",
+    "input",
+    32
+   ],
+   [
+    "f",
+    "output",
+    32
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.093,
+  "norm_sha": "8932b543476deb2a",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "RebeccaRGB_ttihp-intercal-alu@d19afcd730b2",
+  "commit": "d19afcd730b28aa5692a16ae96bd4a5d3d06e93f",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_rebeccargb_intercal_alu"
+  ],
+  "logic_lines": 38,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "RebeccaRGB_ttihp-ubcd@84f77f23d933",
+  "commit": "84f77f23d9333964dc1ef0cf8e8c914bb060b0bc",
+  "path": "src/ascii.v",
+  "modules": [
+   "ascii_decoder"
+  ],
+  "logic_lines": 115,
+  "input_bits": 14,
+  "output_bits": 8,
+  "ports": [
+   [
+    "D0",
+    "input",
+    1
+   ],
+   [
+    "D1",
+    "input",
+    1
+   ],
+   [
+    "D2",
+    "input",
+    1
+   ],
+   [
+    "D3",
+    "input",
+    1
+   ],
+   [
+    "D4",
+    "input",
+    1
+   ],
+   [
+    "D5",
+    "input",
+    1
+   ],
+   [
+    "D6",
+    "input",
+    1
+   ],
+   [
+    "X6",
+    "input",
+    1
+   ],
+   [
+    "X7",
+    "input",
+    1
+   ],
+   [
+    "X9",
+    "input",
+    1
+   ],
+   [
+    "LC",
+    "input",
+    1
+   ],
+   [
+    "FS",
+    "input",
+    1
+   ],
+   [
+    "ABI",
+    "input",
+    1
+   ],
+   [
+    "AL",
+    "input",
+    1
+   ],
+   [
+    "Qa",
+    "output",
+    1
+   ],
+   [
+    "Qb",
+    "output",
+    1
+   ],
+   [
+    "Qc",
+    "output",
+    1
+   ],
+   [
+    "Qd",
+    "output",
+    1
+   ],
+   [
+    "Qe",
+    "output",
+    1
+   ],
+   [
+    "Qf",
+    "output",
+    1
+   ],
+   [
+    "Qg",
+    "output",
+    1
+   ],
+   [
+    "LTR",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.135,
+  "norm_sha": "5e6e3690db5afe07",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "RebeccaRGB_ttihp-ubcd@84f77f23d933",
+  "commit": "84f77f23d9333964dc1ef0cf8e8c914bb060b0bc",
+  "path": "src/cistercian.v",
+  "modules": [
+   "dual_cistercian_decoder"
+  ],
+  "logic_lines": 59,
+  "input_bits": 12,
+  "output_bits": 10,
+  "ports": [
+   [
+    "A1",
+    "input",
+    1
+   ],
+   [
+    "B1",
+    "input",
+    1
+   ],
+   [
+    "C1",
+    "input",
+    1
+   ],
+   [
+    "D1",
+    "input",
+    1
+   ],
+   [
+    "A2",
+    "input",
+    1
+   ],
+   [
+    "B2",
+    "input",
+    1
+   ],
+   [
+    "C2",
+    "input",
+    1
+   ],
+   [
+    "D2",
+    "input",
+    1
+   ],
+   [
+    "LT1",
+    "input",
+    1
+   ],
+   [
+    "LT2",
+    "input",
+    1
+   ],
+   [
+    "BI",
+    "input",
+    1
+   ],
+   [
+    "AL",
+    "input",
+    1
+   ],
+   [
+    "U1",
+    "output",
+    1
+   ],
+   [
+    "V1",
+    "output",
+    1
+   ],
+   [
+    "W1",
+    "output",
+    1
+   ],
+   [
+    "X1",
+    "output",
+    1
+   ],
+   [
+    "Y1",
+    "output",
+    1
+   ],
+   [
+    "U2",
+    "output",
+    1
+   ],
+   [
+    "V2",
+    "output",
+    1
+   ],
+   [
+    "W2",
+    "output",
+    1
+   ],
+   [
+    "X2",
+    "output",
+    1
+   ],
+   [
+    "Y2",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.235,
+  "norm_sha": "009b480b566c907c",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "RebeccaRGB_ttihp-ubcd@84f77f23d933",
+  "commit": "84f77f23d9333964dc1ef0cf8e8c914bb060b0bc",
+  "path": "src/kaktovik.v",
+  "modules": [
+   "kaktovik_decoder"
+  ],
+  "logic_lines": 53,
+  "input_bits": 10,
+  "output_bits": 10,
+  "ports": [
+   [
+    "A",
+    "input",
+    1
+   ],
+   [
+    "B",
+    "input",
+    1
+   ],
+   [
+    "C",
+    "input",
+    1
+   ],
+   [
+    "D",
+    "input",
+    1
+   ],
+   [
+    "E",
+    "input",
+    1
+   ],
+   [
+    "RBI",
+    "input",
+    1
+   ],
+   [
+    "VBI",
+    "input",
+    1
+   ],
+   [
+    "LT",
+    "input",
+    1
+   ],
+   [
+    "BI",
+    "input",
+    1
+   ],
+   [
+    "AL",
+    "input",
+    1
+   ],
+   [
+    "Qa",
+    "output",
+    1
+   ],
+   [
+    "Qb",
+    "output",
+    1
+   ],
+   [
+    "Qc",
+    "output",
+    1
+   ],
+   [
+    "Qd",
+    "output",
+    1
+   ],
+   [
+    "Qe",
+    "output",
+    1
+   ],
+   [
+    "Qf",
+    "output",
+    1
+   ],
+   [
+    "Qg",
+    "output",
+    1
+   ],
+   [
+    "Qh",
+    "output",
+    1
+   ],
+   [
+    "RBO",
+    "output",
+    1
+   ],
+   [
+    "V",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.212,
+  "norm_sha": "78c5aa6d1472fe97",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "RebeccaRGB_ttihp-ubcd@84f77f23d933",
+  "commit": "84f77f23d9333964dc1ef0cf8e8c914bb060b0bc",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_rebeccargb_universal_decoder"
+  ],
+  "logic_lines": 58,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:ascii_decoder,dual_cistercian_decoder,kaktovik_decoder,universal_bcd_decoder"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.107,
+  "norm_sha": "044910c01bb55f90",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:ascii_decoder,dual_cistercian_decoder,kaktovik_decoder,universal_bcd_decoder"
+  ]
+ },
+ {
+  "repo": "RebeccaRGB_ttihp-ubcd@84f77f23d933",
+  "commit": "84f77f23d9333964dc1ef0cf8e8c914bb060b0bc",
+  "path": "src/ubcd.v",
+  "modules": [
+   "universal_bcd_decoder"
+  ],
+  "logic_lines": 75,
+  "input_bits": 14,
+  "output_bits": 8,
+  "ports": [
+   [
+    "A",
+    "input",
+    1
+   ],
+   [
+    "B",
+    "input",
+    1
+   ],
+   [
+    "C",
+    "input",
+    1
+   ],
+   [
+    "D",
+    "input",
+    1
+   ],
+   [
+    "V0",
+    "input",
+    1
+   ],
+   [
+    "V1",
+    "input",
+    1
+   ],
+   [
+    "V2",
+    "input",
+    1
+   ],
+   [
+    "X6",
+    "input",
+    1
+   ],
+   [
+    "X7",
+    "input",
+    1
+   ],
+   [
+    "X9",
+    "input",
+    1
+   ],
+   [
+    "RBI",
+    "input",
+    1
+   ],
+   [
+    "LT",
+    "input",
+    1
+   ],
+   [
+    "BI",
+    "input",
+    1
+   ],
+   [
+    "AL",
+    "input",
+    1
+   ],
+   [
+    "Qa",
+    "output",
+    1
+   ],
+   [
+    "Qb",
+    "output",
+    1
+   ],
+   [
+    "Qc",
+    "output",
+    1
+   ],
+   [
+    "Qd",
+    "output",
+    1
+   ],
+   [
+    "Qe",
+    "output",
+    1
+   ],
+   [
+    "Qf",
+    "output",
+    1
+   ],
+   [
+    "Qg",
+    "output",
+    1
+   ],
+   [
+    "RBO",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.18,
+  "norm_sha": "92500f2d23edcfb1",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "RebeccaRGB_ubcd@7bad7dc31494",
+  "commit": "7bad7dc31494ec76d25e18ca9df7bba5f506cc73",
+  "path": "src/ascii.v",
+  "modules": [
+   "ascii_decoder"
+  ],
+  "logic_lines": 115,
+  "input_bits": 14,
+  "output_bits": 8,
+  "ports": [
+   [
+    "D0",
+    "input",
+    1
+   ],
+   [
+    "D1",
+    "input",
+    1
+   ],
+   [
+    "D2",
+    "input",
+    1
+   ],
+   [
+    "D3",
+    "input",
+    1
+   ],
+   [
+    "D4",
+    "input",
+    1
+   ],
+   [
+    "D5",
+    "input",
+    1
+   ],
+   [
+    "D6",
+    "input",
+    1
+   ],
+   [
+    "X6",
+    "input",
+    1
+   ],
+   [
+    "X7",
+    "input",
+    1
+   ],
+   [
+    "X9",
+    "input",
+    1
+   ],
+   [
+    "LC",
+    "input",
+    1
+   ],
+   [
+    "FS",
+    "input",
+    1
+   ],
+   [
+    "ABI",
+    "input",
+    1
+   ],
+   [
+    "AL",
+    "input",
+    1
+   ],
+   [
+    "Qa",
+    "output",
+    1
+   ],
+   [
+    "Qb",
+    "output",
+    1
+   ],
+   [
+    "Qc",
+    "output",
+    1
+   ],
+   [
+    "Qd",
+    "output",
+    1
+   ],
+   [
+    "Qe",
+    "output",
+    1
+   ],
+   [
+    "Qf",
+    "output",
+    1
+   ],
+   [
+    "Qg",
+    "output",
+    1
+   ],
+   [
+    "LTR",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.135,
+  "norm_sha": "5e6e3690db5afe07",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ],
+  "duplicate_of": "RebeccaRGB_ttihp-ubcd@84f77f23d933/src/ascii.v"
+ },
+ {
+  "repo": "RebeccaRGB_ubcd@7bad7dc31494",
+  "commit": "7bad7dc31494ec76d25e18ca9df7bba5f506cc73",
+  "path": "src/cistercian.v",
+  "modules": [
+   "dual_cistercian_decoder"
+  ],
+  "logic_lines": 59,
+  "input_bits": 12,
+  "output_bits": 10,
+  "ports": [
+   [
+    "A1",
+    "input",
+    1
+   ],
+   [
+    "B1",
+    "input",
+    1
+   ],
+   [
+    "C1",
+    "input",
+    1
+   ],
+   [
+    "D1",
+    "input",
+    1
+   ],
+   [
+    "A2",
+    "input",
+    1
+   ],
+   [
+    "B2",
+    "input",
+    1
+   ],
+   [
+    "C2",
+    "input",
+    1
+   ],
+   [
+    "D2",
+    "input",
+    1
+   ],
+   [
+    "LT1",
+    "input",
+    1
+   ],
+   [
+    "LT2",
+    "input",
+    1
+   ],
+   [
+    "BI",
+    "input",
+    1
+   ],
+   [
+    "AL",
+    "input",
+    1
+   ],
+   [
+    "U1",
+    "output",
+    1
+   ],
+   [
+    "V1",
+    "output",
+    1
+   ],
+   [
+    "W1",
+    "output",
+    1
+   ],
+   [
+    "X1",
+    "output",
+    1
+   ],
+   [
+    "Y1",
+    "output",
+    1
+   ],
+   [
+    "U2",
+    "output",
+    1
+   ],
+   [
+    "V2",
+    "output",
+    1
+   ],
+   [
+    "W2",
+    "output",
+    1
+   ],
+   [
+    "X2",
+    "output",
+    1
+   ],
+   [
+    "Y2",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.235,
+  "norm_sha": "009b480b566c907c",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ],
+  "duplicate_of": "RebeccaRGB_ttihp-ubcd@84f77f23d933/src/cistercian.v"
+ },
+ {
+  "repo": "RebeccaRGB_ubcd@7bad7dc31494",
+  "commit": "7bad7dc31494ec76d25e18ca9df7bba5f506cc73",
+  "path": "src/kaktovik.v",
+  "modules": [
+   "kaktovik_decoder"
+  ],
+  "logic_lines": 53,
+  "input_bits": 10,
+  "output_bits": 10,
+  "ports": [
+   [
+    "A",
+    "input",
+    1
+   ],
+   [
+    "B",
+    "input",
+    1
+   ],
+   [
+    "C",
+    "input",
+    1
+   ],
+   [
+    "D",
+    "input",
+    1
+   ],
+   [
+    "E",
+    "input",
+    1
+   ],
+   [
+    "RBI",
+    "input",
+    1
+   ],
+   [
+    "VBI",
+    "input",
+    1
+   ],
+   [
+    "LT",
+    "input",
+    1
+   ],
+   [
+    "BI",
+    "input",
+    1
+   ],
+   [
+    "AL",
+    "input",
+    1
+   ],
+   [
+    "Qa",
+    "output",
+    1
+   ],
+   [
+    "Qb",
+    "output",
+    1
+   ],
+   [
+    "Qc",
+    "output",
+    1
+   ],
+   [
+    "Qd",
+    "output",
+    1
+   ],
+   [
+    "Qe",
+    "output",
+    1
+   ],
+   [
+    "Qf",
+    "output",
+    1
+   ],
+   [
+    "Qg",
+    "output",
+    1
+   ],
+   [
+    "Qh",
+    "output",
+    1
+   ],
+   [
+    "RBO",
+    "output",
+    1
+   ],
+   [
+    "V",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.212,
+  "norm_sha": "78c5aa6d1472fe97",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ],
+  "duplicate_of": "RebeccaRGB_ttihp-ubcd@84f77f23d933/src/kaktovik.v"
+ },
+ {
+  "repo": "RebeccaRGB_ubcd@7bad7dc31494",
+  "commit": "7bad7dc31494ec76d25e18ca9df7bba5f506cc73",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_rebeccargb_universal_decoder"
+  ],
+  "logic_lines": 58,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:ascii_decoder,dual_cistercian_decoder,kaktovik_decoder,universal_bcd_decoder"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.107,
+  "norm_sha": "044910c01bb55f90",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:ascii_decoder,dual_cistercian_decoder,kaktovik_decoder,universal_bcd_decoder"
+  ],
+  "duplicate_of": "RebeccaRGB_ttihp-ubcd@84f77f23d933/src/project.v"
+ },
+ {
+  "repo": "RebeccaRGB_ubcd@7bad7dc31494",
+  "commit": "7bad7dc31494ec76d25e18ca9df7bba5f506cc73",
+  "path": "src/ubcd.v",
+  "modules": [
+   "universal_bcd_decoder"
+  ],
+  "logic_lines": 75,
+  "input_bits": 14,
+  "output_bits": 8,
+  "ports": [
+   [
+    "A",
+    "input",
+    1
+   ],
+   [
+    "B",
+    "input",
+    1
+   ],
+   [
+    "C",
+    "input",
+    1
+   ],
+   [
+    "D",
+    "input",
+    1
+   ],
+   [
+    "V0",
+    "input",
+    1
+   ],
+   [
+    "V1",
+    "input",
+    1
+   ],
+   [
+    "V2",
+    "input",
+    1
+   ],
+   [
+    "X6",
+    "input",
+    1
+   ],
+   [
+    "X7",
+    "input",
+    1
+   ],
+   [
+    "X9",
+    "input",
+    1
+   ],
+   [
+    "RBI",
+    "input",
+    1
+   ],
+   [
+    "LT",
+    "input",
+    1
+   ],
+   [
+    "BI",
+    "input",
+    1
+   ],
+   [
+    "AL",
+    "input",
+    1
+   ],
+   [
+    "Qa",
+    "output",
+    1
+   ],
+   [
+    "Qb",
+    "output",
+    1
+   ],
+   [
+    "Qc",
+    "output",
+    1
+   ],
+   [
+    "Qd",
+    "output",
+    1
+   ],
+   [
+    "Qe",
+    "output",
+    1
+   ],
+   [
+    "Qf",
+    "output",
+    1
+   ],
+   [
+    "Qg",
+    "output",
+    1
+   ],
+   [
+    "RBO",
+    "output",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [],
+  "overlap_top": 0.18,
+  "norm_sha": "92500f2d23edcfb1",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ],
+  "duplicate_of": "RebeccaRGB_ttihp-ubcd@84f77f23d933/src/ubcd.v"
+ },
+ {
+  "repo": "ToyMath_AtomNPU-tt10@a2be5dcfa192",
+  "commit": "a2be5dcfa192f701b5c7c4d63f25e63f07bccca2",
+  "path": "src/atom_npu_core.v",
+  "modules": [
+   "atom_npu_core"
+  ],
+  "logic_lines": 58,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "ToyMath_AtomNPU-tt10@a2be5dcfa192",
+  "commit": "a2be5dcfa192f701b5c7c4d63f25e63f07bccca2",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_example"
+  ],
+  "logic_lines": 15,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.514,
+  "norm_sha": "3974cfa3a284ba4f",
+  "status": "shape_eligible",
+  "reasons": []
+ },
+ {
+  "repo": "ToyMath_AtomNPU-tt10@a2be5dcfa192",
+  "commit": "a2be5dcfa192f701b5c7c4d63f25e63f07bccca2",
+  "path": "src/tt_um_atomNPU.v",
+  "modules": [
+   "tt_um_atomNPU"
+  ],
+  "logic_lines": 30,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:atom_npu_core"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.353,
+  "norm_sha": "8fdcdd36ef793c8e",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:atom_npu_core"
+  ]
+ },
+ {
+  "repo": "alf19185_TT09-ALU@122513d6fdaa",
+  "commit": "122513d6fdaae91c74c9da48c1016db803fdd631",
+  "path": "src/project_ALU.v",
+  "modules": [
+   "tt_um_alf19185_ALU"
+  ],
+  "logic_lines": 69,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.277,
+  "norm_sha": "3daffc85f8a22a86",
+  "status": "shape_eligible",
+  "reasons": []
+ },
+ {
+  "repo": "bleeptrack_tt-prism@9463640a1c05",
+  "commit": "9463640a1c0536040459fce64a34a3c19c331d6f",
+  "path": "src/hvsync_generator.v",
+  "modules": [
+   "hvsync_generator"
+  ],
+  "logic_lines": 45,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "bleeptrack_tt-prism@9463640a1c05",
+  "commit": "9463640a1c0536040459fce64a34a3c19c331d6f",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_bleeptrack_prism"
+  ],
+  "logic_lines": 59,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "devesh-b_tt09-deveshb-8-bitMAC@b92c0054ea6c",
+  "commit": "b92c0054ea6cb14cb6d40aae77717146285595ab",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_db_MAC",
+   "BVPPG_gate",
+   "feynman_gate",
+   "peres_gate",
+   "reversible_12bit_adder",
+   "reversible_16bit_adder",
+   "reversible_4bit_adder",
+   "reversible_6bit_adder",
+   "reversible_full_adder",
+   "vedic_2bit_multiplier",
+   "vedic_4bit_multiplier",
+   "vedic_8bit_multiplier"
+  ],
+  "logic_lines": 201,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=12",
+   "A2 sequential/initial",
+   "A3 size 201"
+  ]
+ },
+ {
+  "repo": "fromafl_TT10_Verilog@51c8eef60a2a",
+  "commit": "51c8eef60a2a4a9a94c5cd6e33fc7ef0ba08a4d9",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_project"
+  ],
+  "logic_lines": 25,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "goatgate_tt09-teeny-tiny-aes-template@eff95af44fb9",
+  "commit": "eff95af44fb95384442bd1eda467f2bc2fe256b5",
+  "path": "src/ccu.v",
+  "modules": [
+   "ccu"
+  ],
+  "logic_lines": 23,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "goatgate_tt09-teeny-tiny-aes-template@eff95af44fb9",
+  "commit": "eff95af44fb95384442bd1eda467f2bc2fe256b5",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_ccu_goatgate"
+  ],
+  "logic_lines": 26,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:ccu"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.354,
+  "norm_sha": "f42e44fbee59b8de",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:ccu"
+  ]
+ },
+ {
+  "repo": "htfab_ttihp0p2-rotfpga-ff@79a800e1329a",
+  "commit": "79a800e1329adf0ec908da70b6bf13b7af68373b",
+  "path": "src/grid.v",
+  "modules": [
+   "p12_grid"
+  ],
+  "logic_lines": 82,
+  "input_bits": 17,
+  "output_bits": 9,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ],
+   [
+    "in_se",
+    "input",
+    1
+   ],
+   [
+    "in_sc",
+    "input",
+    1
+   ],
+   [
+    "in_cfg_lbc",
+    "input",
+    2
+   ],
+   [
+    "in_lb",
+    "input",
+    1
+   ],
+   [
+    "in_ff_gate",
+    "input",
+    1
+   ],
+   [
+    "in_l_gate",
+    "input",
+    1
+   ],
+   [
+    "ins",
+    "input",
+    8
+   ],
+   [
+    "out_sc",
+    "output",
+    1
+   ],
+   [
+    "outs",
+    "output",
+    8
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:p12_tile"
+  ],
+  "license_header": [],
+  "overlap_top": 0.192,
+  "norm_sha": "94475287f6d37f89",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "htfab_ttihp0p2-rotfpga-ff@79a800e1329a",
+  "commit": "79a800e1329adf0ec908da70b6bf13b7af68373b",
+  "path": "src/tile.v",
+  "modules": [
+   "p12_tile"
+  ],
+  "logic_lines": 73,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "htfab_ttihp0p2-rotfpga-ff@79a800e1329a",
+  "commit": "79a800e1329adf0ec908da70b6bf13b7af68373b",
+  "path": "src/tt_um_htfab_rotfpga2_ff.v",
+  "modules": [
+   "tt_um_htfab_rotfpga2_ff"
+  ],
+  "logic_lines": 28,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:p12_grid"
+  ],
+  "license_header": [],
+  "overlap_top": 0.36,
+  "norm_sha": "b1f19eb6f0211489",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "htfab_ttihp0p2-rotfpga@a741d3918807",
+  "commit": "a741d391880766f4d3451ffd902b95e0b45efe74",
+  "path": "src/grid.v",
+  "modules": [
+   "p12_grid"
+  ],
+  "logic_lines": 77,
+  "input_bits": 17,
+  "output_bits": 9,
+  "ports": [
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ],
+   [
+    "in_se",
+    "input",
+    1
+   ],
+   [
+    "in_sc",
+    "input",
+    1
+   ],
+   [
+    "in_cfg",
+    "input",
+    2
+   ],
+   [
+    "in_lb",
+    "input",
+    1
+   ],
+   [
+    "in_lbc",
+    "input",
+    2
+   ],
+   [
+    "ins",
+    "input",
+    8
+   ],
+   [
+    "out_sc",
+    "output",
+    1
+   ],
+   [
+    "outs",
+    "output",
+    8
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:p12_tile"
+  ],
+  "license_header": [],
+  "overlap_top": 0.192,
+  "norm_sha": "fc05a4c6cfc1e098",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "htfab_ttihp0p2-rotfpga@a741d3918807",
+  "commit": "a741d391880766f4d3451ffd902b95e0b45efe74",
+  "path": "src/tile.v",
+  "modules": [
+   "p12_tile"
+  ],
+  "logic_lines": 71,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "htfab_ttihp0p2-rotfpga@a741d3918807",
+  "commit": "a741d391880766f4d3451ffd902b95e0b45efe74",
+  "path": "src/tt_um_htfab_rotfpga2.v",
+  "modules": [
+   "tt_um_htfab_rotfpga2"
+  ],
+  "logic_lines": 27,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:p12_grid"
+  ],
+  "license_header": [],
+  "overlap_top": 0.341,
+  "norm_sha": "920dc0c5ee21716b",
+  "status": "excluded_licence",
+  "reasons": [
+   "A5 no per-file licence"
+  ]
+ },
+ {
+  "repo": "mroblesh1_tt09-ece-110@38103c87ac3e",
+  "commit": "38103c87ac3e918a13c8f2b22fa8ea9fad19a7c1",
+  "path": "src/FrequencyDecoder.v",
+  "modules": [
+   "FrequencyDecoder"
+  ],
+  "logic_lines": 37,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "mroblesh1_tt09-ece-110@38103c87ac3e",
+  "commit": "38103c87ac3e918a13c8f2b22fa8ea9fad19a7c1",
+  "path": "src/FrequencyEncoder.v",
+  "modules": [
+   "FrequencyEncoder"
+  ],
+  "logic_lines": 27,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "mroblesh1_tt09-ece-110@38103c87ac3e",
+  "commit": "38103c87ac3e918a13c8f2b22fa8ea9fad19a7c1",
+  "path": "src/lif.v",
+  "modules": [
+   "lif"
+  ],
+  "logic_lines": 20,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "mroblesh1_tt09-ece-110@38103c87ac3e",
+  "commit": "38103c87ac3e918a13c8f2b22fa8ea9fad19a7c1",
+  "path": "src/tt_um_mroblesh.v",
+  "modules": [
+   "tt_um_mroblesh"
+  ],
+  "logic_lines": 37,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:FrequencyDecoder,FrequencyEncoder"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.331,
+  "norm_sha": "6678ce402b26cf12",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:FrequencyDecoder,FrequencyEncoder"
+  ]
+ },
+ {
+  "repo": "ole-moller_Priority_encoder@ec678a1caed6",
+  "commit": "ec678a1caed6440f1b787021852a5e430215dbbb",
+  "path": "src/priority_encoder_to_7_segment_decoder.v",
+  "modules": [
+   "priority_encoder_to_7_segment_decoder"
+  ],
+  "logic_lines": 22,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "ole-moller_Priority_encoder@ec678a1caed6",
+  "commit": "ec678a1caed6440f1b787021852a5e430215dbbb",
+  "path": "src/top.v",
+  "modules": [
+   "tt_um_ole_moller_priority_encoder_to_7_segment_decoder"
+  ],
+  "logic_lines": 19,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:priority_encoder_to_7_segment_decoder"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.452,
+  "norm_sha": "1cc4ff6057f19164",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:priority_encoder_to_7_segment_decoder"
+  ]
+ },
+ {
+  "repo": "rejunity_tt09-ternary-septenary-decoders@16f708da0124",
+  "commit": "16f708da01248a5f1bffa11cd1e22741de76bc70",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_rejunity_decoder",
+   "unpack_33333_weights",
+   "unpack_676_weights",
+   "unpack_775_weights"
+  ],
+  "logic_lines": 823,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=4",
+   "A3 size 823"
+  ]
+ },
+ {
+  "repo": "rejunity_tt10-ternary-dot-product@de8a79763d55",
+  "commit": "de8a79763d55b123bfd3d8a24ce90ae1ebe5bf14",
+  "path": "src/dot.v",
+  "modules": [
+   "synapse_mul",
+   "synapse_alt",
+   "tt_um_rejunity_ternary_dot"
+  ],
+  "logic_lines": 329,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=3",
+   "A2 sequential/initial",
+   "A3 size 329"
+  ]
+ },
+ {
+  "repo": "save-buffer_tt10-hash-table@57780af6c8d3",
+  "commit": "57780af6c8d3f66f57b8f5db88939f25c930caf8",
+  "path": "src/hash_table.v",
+  "modules": [
+   "tt_um_save_buffer_hash_table"
+  ],
+  "logic_lines": 40,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "submodule:probing_mem"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.267,
+  "norm_sha": "da6fd41b12b0bf5c",
+  "status": "dependency_blocked",
+  "reasons": [
+   "submodule:probing_mem"
+  ]
+ },
+ {
+  "repo": "save-buffer_tt10-hash-table@57780af6c8d3",
+  "commit": "57780af6c8d3f66f57b8f5db88939f25c930caf8",
+  "path": "src/probing_mem.v",
+  "modules": [
+   "probing_mem"
+  ],
+  "logic_lines": 86,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "sebastienparadis_tt09-hamming-code-7-4@8e5bf7f93db4",
+  "commit": "8e5bf7f93db4b2f5e1fcbcbb2a1486fafc8a3762",
+  "path": "src/hamming_controller.v",
+  "modules": [
+   "tt_um_sebastienparadis_hamming_top",
+   "hamming_controller"
+  ],
+  "logic_lines": 47,
+  "status": "auto_excluded",
+  "reasons": [
+   "A1 modules=2"
+  ]
+ },
+ {
+  "repo": "sebastienparadis_tt09-hamming-code-7-4@8e5bf7f93db4",
+  "commit": "8e5bf7f93db4b2f5e1fcbcbb2a1486fafc8a3762",
+  "path": "src/hamming_decoder.v",
+  "modules": [
+   "hamming_decoder"
+  ],
+  "logic_lines": 12,
+  "input_bits": 7,
+  "output_bits": 7,
+  "ports": [
+   [
+    "code",
+    "input",
+    7
+   ],
+   [
+    "data_out",
+    "output",
+    7
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.38,
+  "norm_sha": "585c60fbb4618db9",
+  "status": "shape_eligible",
+  "reasons": []
+ },
+ {
+  "repo": "sebastienparadis_tt09-hamming-code-7-4@8e5bf7f93db4",
+  "commit": "8e5bf7f93db4b2f5e1fcbcbb2a1486fafc8a3762",
+  "path": "src/hamming_encoder.v",
+  "modules": [
+   "hamming_encoder"
+  ],
+  "logic_lines": 10,
+  "input_bits": 4,
+  "output_bits": 7,
+  "ports": [
+   [
+    "data",
+    "input",
+    4
+   ],
+   [
+    "code",
+    "output",
+    7
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.409,
+  "norm_sha": "22a26eb008bbf816",
+  "status": "shape_eligible",
+  "reasons": []
+ },
+ {
+  "repo": "sifferman_tt09-subtractor@eff82c84a29d",
+  "commit": "eff82c84a29d608d232f264d04f3061a6b8e7c18",
+  "path": "src/tt_um_shifter.v",
+  "modules": [
+   "tt_um_shifter"
+  ],
+  "logic_lines": 15,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.489,
+  "norm_sha": "8f759969f854746f",
+  "status": "shape_eligible",
+  "reasons": []
+ },
+ {
+  "repo": "stevej_tt09-lfsr-stevej@8cd502c8b731",
+  "commit": "8cd502c8b73138fe0652e7cdf9cc4d417fe530de",
+  "path": "src/lfsr.sv",
+  "modules": [
+   "lfsr"
+  ],
+  "logic_lines": 27,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "stevej_tt09-lfsr-stevej@8cd502c8b731",
+  "commit": "8cd502c8b73138fe0652e7cdf9cc4d417fe530de",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_lfsr_stevej"
+  ],
+  "logic_lines": 22,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "include:lfsr.sv",
+   "submodule:lfsr"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.411,
+  "norm_sha": "08e83ce7130046e6",
+  "status": "dependency_blocked",
+  "reasons": [
+   "include:lfsr.sv",
+   "submodule:lfsr"
+  ]
+ },
+ {
+  "repo": "stevej_ttihp0p3-lfsr-stevej@be2ea9822fcc",
+  "commit": "be2ea9822fccf9362a6cf3d8f213a3192a6caa49",
+  "path": "src/lfsr.v",
+  "modules": [
+   "lfsr"
+  ],
+  "logic_lines": 27,
+  "status": "auto_excluded",
+  "reasons": [
+   "A2 sequential/initial"
+  ]
+ },
+ {
+  "repo": "stevej_ttihp0p3-lfsr-stevej@be2ea9822fcc",
+  "commit": "be2ea9822fccf9362a6cf3d8f213a3192a6caa49",
+  "path": "src/project.v",
+  "modules": [
+   "tt_um_lfsr_stevej"
+  ],
+  "logic_lines": 22,
+  "input_bits": 19,
+  "output_bits": 24,
+  "ports": [
+   [
+    "ui_in",
+    "input",
+    8
+   ],
+   [
+    "uo_out",
+    "output",
+    8
+   ],
+   [
+    "uio_in",
+    "input",
+    8
+   ],
+   [
+    "uio_out",
+    "output",
+    8
+   ],
+   [
+    "uio_oe",
+    "output",
+    8
+   ],
+   [
+    "ena",
+    "input",
+    1
+   ],
+   [
+    "clk",
+    "input",
+    1
+   ],
+   [
+    "rst_n",
+    "input",
+    1
+   ]
+  ],
+  "params": {},
+  "deps": [
+   "include:lfsr.v",
+   "submodule:lfsr"
+  ],
+  "license_header": [
+   "SPDX-License-Identifier: Apache-2.0"
+  ],
+  "overlap_top": 0.416,
+  "norm_sha": "50ca9f4a0d01b9da",
+  "status": "dependency_blocked",
+  "reasons": [
+   "include:lfsr.v",
+   "submodule:lfsr"
+  ]
+ }
+]

@@ -1,0 +1,154 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "c910_fadd_close_s0",
+ "provenance": {
+  "source": "GitHub",
+  "project": "openc910",
+  "project_url": "https://github.com/T-head-Semi/openc910",
+  "commit": "b91c90914c19f114d35c8f6b73408eb241ed847c",
+  "audit_id": "C910-FADD-CLOSE-S0",
+  "upstream_file": "C910_RTL_FACTORY/gen_rtl/vfalu/rtl/ct_fadd_close_s0_h.v",
+  "local_file": "external_sources/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/vfalu/rtl/ct_fadd_close_s0_h.v",
+  "source_sha256": "9b1c64cd88600a546c1df2b3a3aa9a48cef9c20ef294ba2f55d5dac8f244efe2",
+  "license": "Apache-2.0",
+  "license_evidence": "per-file Apache-2.0 header (T-Head Semiconductor); repository LICENSE",
+  "screening_record": "work/source_wave_r6/r6_offline.json",
+  "relationship_group": "family:thead",
+  "relationship_note": "same vendor as openc906 (b4/b5, at its cap); openc910 is a separate project"
+ },
+ "reference": {
+  "top": "ct_fadd_close_s0_h",
+  "parameters": {},
+  "core_module_name": "pkg_c910_fadd_close_s0_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "close_adder0",
+   "direction": "input",
+   "width": 11
+  },
+  {
+   "name": "close_adder1",
+   "direction": "input",
+   "width": 11
+  },
+  {
+   "name": "close_eq",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "close_op_chg",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "close_sum",
+   "direction": "output",
+   "width": 11
+  },
+  {
+   "name": "ff1_pred",
+   "direction": "output",
+   "width": 4
+  },
+  {
+   "name": "ff1_pred_onehot",
+   "direction": "output",
+   "width": 11
+  }
+ ],
+ "description": "This circuit is the first step of the close path of a half-precision floating-point adder: it subtracts two 11-bit significands and predicts where the leading 1 of the difference will be. It is purely combinational: the outputs depend only on the current inputs. Let a = close_adder0 and b = close_adder1, both unsigned 11-bit numbers; bit 0 is the least significant bit.\n - close_op_chg is 1 exactly when a < b. close_eq is 1 exactly when a = b.\n - close_sum is the absolute difference |a - b| (it fits in 11 bits for every input).\n - Leading-one prediction: let c be the bitwise NOT of b (11 bits). For each bit position i (0 to 10) let T[i] = a[i] XOR c[i], G[i] = a[i] AND c[i], and Z[i] = (NOT a[i]) AND (NOT c[i]). Form an 11-bit vector F:\n   F[10] = (G[10] AND NOT Z[9]) OR (Z[10] AND NOT G[9]);\n   F[0] = G[0] OR Z[0];\n   for i = 1 to 9: if T[i+1] = 1 then F[i] = (G[i] AND NOT Z[i-1]) OR (Z[i] AND NOT G[i-1]); otherwise F[i] = (G[i] AND NOT G[i-1]) OR (Z[i] AND NOT Z[i-1]).\n - If F is all zeros, ff1_pred = 0 and ff1_pred_onehot = 0. Otherwise let k be the position of the most significant 1 in F; ff1_pred = 10 - k (a 4-bit number) and ff1_pred_onehot has exactly bit k set.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "comparisons, a generate loop for F and an ascending priority loop",
+   "code": "module TopModule(input [10:0] close_adder0, input [10:0] close_adder1, output close_eq, output close_op_chg, output [10:0] close_sum, output reg [3:0] ff1_pred, output reg [10:0] ff1_pred_onehot);\n  wire lt = close_adder0 < close_adder1;\n  assign close_op_chg = lt;\n  assign close_eq = (close_adder0 == close_adder1);\n  assign close_sum = lt ? (close_adder1 - close_adder0) : (close_adder0 - close_adder1);\n  wire [10:0] c = ~close_adder1;\n  wire [10:0] t = close_adder0 ^ c;\n  wire [10:0] g = close_adder0 & c;\n  wire [10:0] z = ~close_adder0 & ~c;\n  wire [10:0] f;\n  assign f[10] = (g[10] & ~z[9]) | (z[10] & ~g[9]);\n  assign f[0] = g[0] | z[0];\n  genvar i;\n  generate for (i = 1; i < 10; i = i + 1) begin : gf\n    assign f[i] = t[i+1] ? ((g[i] & ~z[i-1]) | (z[i] & ~g[i-1])) : ((g[i] & ~g[i-1]) | (z[i] & ~z[i-1]));\n  end endgenerate\n  integer k;\n  always @(*) begin\n    ff1_pred = 4'd0;\n    ff1_pred_onehot = 11'd0;\n    for (k = 0; k < 11; k = k + 1)\n      if (f[k]) begin\n        ff1_pred = 10 - k;\n        ff1_pred_onehot = 11'd1 << k;\n      end\n  end\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "signed_difference",
+   "description": "close_sum is a - b modulo 2^11 instead of |a - b|",
+   "code": "module TopModule(input [10:0] close_adder0, input [10:0] close_adder1, output close_eq, output close_op_chg, output [10:0] close_sum, output reg [3:0] ff1_pred, output reg [10:0] ff1_pred_onehot);\n  wire lt = close_adder0 < close_adder1;\n  assign close_op_chg = lt;\n  assign close_eq = (close_adder0 == close_adder1);\n  assign close_sum = close_adder0 - close_adder1;\n  wire [10:0] c = ~close_adder1;\n  wire [10:0] t = close_adder0 ^ c;\n  wire [10:0] g = close_adder0 & c;\n  wire [10:0] z = ~close_adder0 & ~c;\n  wire [10:0] f;\n  assign f[10] = (g[10] & ~z[9]) | (z[10] & ~g[9]);\n  assign f[0] = g[0] | z[0];\n  genvar i;\n  generate for (i = 1; i < 10; i = i + 1) begin : gf\n    assign f[i] = t[i+1] ? ((g[i] & ~z[i-1]) | (z[i] & ~g[i-1])) : ((g[i] & ~g[i-1]) | (z[i] & ~z[i-1]));\n  end endgenerate\n  integer k;\n  always @(*) begin\n    ff1_pred = 4'd0;\n    ff1_pred_onehot = 11'd0;\n    for (k = 0; k < 11; k = k + 1)\n      if (f[k]) begin\n        ff1_pred = 10 - k;\n        ff1_pred_onehot = 11'd1 << k;\n      end\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 301,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "f0_condition",
+   "description": "F[0] = G[0] when T[1] = 1, else Z[0]",
+   "code": "module TopModule(input [10:0] close_adder0, input [10:0] close_adder1, output close_eq, output close_op_chg, output [10:0] close_sum, output reg [3:0] ff1_pred, output reg [10:0] ff1_pred_onehot);\n  wire lt = close_adder0 < close_adder1;\n  assign close_op_chg = lt;\n  assign close_eq = (close_adder0 == close_adder1);\n  assign close_sum = lt ? (close_adder1 - close_adder0) : (close_adder0 - close_adder1);\n  wire [10:0] c = ~close_adder1;\n  wire [10:0] t = close_adder0 ^ c;\n  wire [10:0] g = close_adder0 & c;\n  wire [10:0] z = ~close_adder0 & ~c;\n  wire [10:0] f;\n  assign f[10] = (g[10] & ~z[9]) | (z[10] & ~g[9]);\n  assign f[0] = t[1] ? g[0] : z[0];\n  genvar i;\n  generate for (i = 1; i < 10; i = i + 1) begin : gf\n    assign f[i] = t[i+1] ? ((g[i] & ~z[i-1]) | (z[i] & ~g[i-1])) : ((g[i] & ~g[i-1]) | (z[i] & ~z[i-1]));\n  end endgenerate\n  integer k;\n  always @(*) begin\n    ff1_pred = 4'd0;\n    ff1_pred_onehot = 11'd0;\n    for (k = 0; k < 11; k = k + 1)\n      if (f[k]) begin\n        ff1_pred = 10 - k;\n        ff1_pred_onehot = 11'd1 << k;\n      end\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 2,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "pred_not_reversed",
+   "description": "ff1_pred = k instead of 10 - k",
+   "code": "module TopModule(input [10:0] close_adder0, input [10:0] close_adder1, output close_eq, output close_op_chg, output [10:0] close_sum, output reg [3:0] ff1_pred, output reg [10:0] ff1_pred_onehot);\n  wire lt = close_adder0 < close_adder1;\n  assign close_op_chg = lt;\n  assign close_eq = (close_adder0 == close_adder1);\n  assign close_sum = lt ? (close_adder1 - close_adder0) : (close_adder0 - close_adder1);\n  wire [10:0] c = ~close_adder1;\n  wire [10:0] t = close_adder0 ^ c;\n  wire [10:0] g = close_adder0 & c;\n  wire [10:0] z = ~close_adder0 & ~c;\n  wire [10:0] f;\n  assign f[10] = (g[10] & ~z[9]) | (z[10] & ~g[9]);\n  assign f[0] = g[0] | z[0];\n  genvar i;\n  generate for (i = 1; i < 10; i = i + 1) begin : gf\n    assign f[i] = t[i+1] ? ((g[i] & ~z[i-1]) | (z[i] & ~g[i-1])) : ((g[i] & ~g[i-1]) | (z[i] & ~z[i-1]));\n  end endgenerate\n  integer k;\n  always @(*) begin\n    ff1_pred = 4'd0;\n    ff1_pred_onehot = 11'd0;\n    for (k = 0; k < 11; k = k + 1)\n      if (f[k]) begin\n        ff1_pred = k;\n        ff1_pred_onehot = 11'd1 << k;\n      end\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 609,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "compare/equality/absolute difference",
+   "F bit 10, bit 0 and bits 1-9 under both T cases",
+   "F all zero"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 130000,
+   "exhaustive": false,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 61964
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 2867
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 120142
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r6). Injected bugs are validation controls only; live collection starts from descriptions."
+}

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "source-family-gbt-recheck",
+      "title": "GBT assessment with related-source families",
+      "queries": [
+        {
+          "id": "conservative-source-family-test",
+          "source": {
+            "label": "Verified histories and source-family assessment",
+            "files": [
+              {
+                "label": "dataset_snapshot.json"
+              },
+              {
+                "label": "summary.json"
+              },
+              {
+                "label": "all_decisions_evaluation.json"
+              },
+              {
+                "label": "verification.json"
+              },
+              {
+                "label": "companion.ipynb"
+              },
+              {
+                "label": "source_groups.json"
+              }
+            ],
+            "metricDefinitions": [
+              {
+                "label": "Prediction error",
+                "definition": "Task-weighted Brier error on held-out source groups: mean squared error of continuation-success probabilities. Lower is better."
+              }
+            ],
+            "filters": [
+              "B1, B2, B3 and B4 only",
+              "241 labelled decision states across 21 tasks",
+              "15 unresolved states excluded",
+              "jt12/jt51 share jotego; Caliptra/ZipCPU share Gisselquist; CV32e40p is PULP",
+              "Every represented task contributes total weight one"
+            ],
+            "caveats": [
+              "Ten repair runs contribute positive continuations; states within each run are correlated.",
+              "The full readiness gate is still unmet: too few held-out groups contain both outcomes.",
+              "The feature ranking changes in checked-only and qadd-exclusion comparisons.",
+              "No live stopping controller or token-savings test was run.",
+              "Local inputs were checked; no independent remote B3/B4 checksum inventory was supplied.",
+              "Shared authorship motivates conservative grouping; it does not prove identical task behaviour or prove prior memorisation."
+            ],
+            "evidenceFlow": [
+              {
+                "kind": "validation",
+                "title": "Record and label reconciliation",
+                "detail": "All 241 labels match later accepted candidates; 9,062 original input files stayed unchanged. B3 contributed seven positive states from four successful runs and eleven hash-verified candidates."
+              },
+              {
+                "kind": "validation",
+                "title": "Family-separated testing",
+                "detail": "Thirteen source project/family groups held out in turn, including the combined Gisselquist family. No task or source project crosses a split."
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "predictor",
+              "label": "Predictor"
+            },
+            {
+              "field": "error",
+              "label": "Held-out prediction error"
+            }
+          ],
+          "rows": [
+            {
+              "predictor": "Training-only constant",
+              "error": 0.2812227185154655
+            },
+            {
+              "predictor": "history",
+              "error": 0.19979108955100927
+            },
+            {
+              "predictor": "history_sim",
+              "error": 0.18777838852694473
+            },
+            {
+              "predictor": "history_sim_formal",
+              "error": 0.19085304105318857
+            }
+          ],
+          "preview": {
+            "kind": "aggregate",
+            "note": "Four predictors evaluated on the same 241 labelled states, with total weight one per task.",
+            "totalRows": 241
+          },
+          "methods": [
+            {
+              "language": "calculation",
+              "code": "Task weight per state = 1 / labelled states for that task.\nPrediction error = sum(weight * (probability - label)^2) / sum(weight).\nEach held-out group is scored by a model and constant fitted on the other groups only."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

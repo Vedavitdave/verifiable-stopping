@@ -1,0 +1,98 @@
+"""Writes hand_reads_r6.json: every file read by hand in r6 and its disposition (Claude, 2026-10-28; not human-reviewed)."""
+import json, pathlib
+Q, O, R, B = "qualified", "overflow", "rejected", "backlog"
+rows = [
+ # ---- S4 openc910 / opene902 (family thead; openc906 already 4/4)
+ ("S4", "T-head-Semi/openc910", "vfalu/rtl/ct_fadd_close_s0_h.v", Q, "c910_fadd_close_s0: FP16 close-path subtract + leading-one anticipation, 22 inputs"),
+ ("S4", "T-head-Semi/openc910", "idu/rtl/ct_idu_id_decd_special.v", Q, "c910_decd_special: fence / split decoder with CSR conditions, 38 inputs"),
+ ("S4", "T-head-Semi/openc910", "vfalu/rtl/ct_fadd_close_s1_h.v", R, "H3: casez default assigns X to both outputs; reachable"),
+ ("S4", "T-head-Semi/openc910", "vfalu/rtl/ct_fadd_onehot_sel_h.v", R, "H3: X output for non-one-hot select, reachable"),
+ ("S4", "T-head-Semi/openc910", "idu/rtl/ct_idu_rf_pipe2_decd.v", R, "H3: default X when no immediate selector is set (reachable)"),
+ ("S4", "T-head-Semi/openc910", "vfmau/rtl/ct_vfmau_lza_simd_half.v", O, "same function class as c910_fadd_close_s0 (leading-zero anticipation); one per class"),
+ ("S4", "T-head-Semi/openc910", "common/rtl/compressor_42.v", O, "H1 borderline: bitwise 4:2 carry-save compressor; family thead has a free slot"),
+ ("S4", "T-head-Semi/openc910", "common/rtl/compressor_32.v", R, "H1: per-bit full adder"),
+ ("S4", "T-head-Semi/openc910", "rtu/rtl/ct_rtu_compare_iid.v", O, "duplicate class: magnitude comparator (cvw_comparator16) with a wrap bit"),
+ ("S4", "T-head-Semi/openc910", "common/rtl/booth_code.v, booth_code_v1.v", R, "duplicate: radix-4 Booth selector (c906_booth_code33), same vendor"),
+ ("S4", "T-head-Semi/openc910", "plic/rtl/plic_granu2_arb.v", R, "duplicate: PLIC arbitration (c906_plic_arb4), same vendor"),
+ ("S4", "T-head-Semi/openc910", "rtu/rtl/ct_rtu_encode_{8,32,64}.v", R, "duplicate: one-hot to index (nyuzi_oh_to_idx)"),
+ ("S4", "T-head-Semi/openc910", "rtu/rtl/ct_rtu_expand_{8,32,64,96}.v", R, "duplicate: index to one-hot (ot_onehot_enc)"),
+ ("S4", "T-head-Semi/openc910", "vfdsu/rtl/ct_vfdsu_ff1.v, vfmau/rtl/ct_vfmau_ff1_10bit.v", R, "duplicate: find-first-one"),
+ ("S4", "T-head-Semi/openc910", "vfalu/rtl/ct_fcnvt_{dtoh,dtos,htos,stod,stoh}_sh.v", R, "duplicate class: FP conversion alignment shifter (c906_fcnvt_xtoh_sh)"),
+ ("S4", "T-head-Semi/openc910", "vfmau/rtl/ct_vfmau_lza_32.v, lza_42.v, mmu/rtl/ct_mmu_sysmap_hit.v, had/rtl/ct_had_io.v, ciu/rtl/ct_piu_other_io_dummy.v", R, "H1 trivial / constants"),
+ ("S4", "T-head-Semi/openc910", "clk/rtl/gated_clk_cell.v, common/rtl/BUFGCE.v", R, "clock cells"),
+ ("S4", "T-head-Semi/opene902", "iu/rtl/cr_iu_special.v, ifu/rtl/cr_ifu_ifdp.v, iu/rtl/cr_iu_hs_split.v, had/rtl/cr_had_trace.v", R, "H1: control glue / constants"),
+ ("S4", "T-head-Semi/opene902", "clic/rtl/cr_clic_ff1_onehot.v", R, "duplicate: find-first-one"),
+ # ---- S4b adams-bridge (new family; project cap 4 used)
+ ("S4b", "chipsalliance/adams-bridge", "src/barrett_reduction/rtl/barrett_reduction.sv", Q, "abr_barrett: exact div/mod by 3329 (checked over all 2^24 inputs)"),
+ ("S4b", "chipsalliance/adams-bridge", "src/decompress/rtl/decompress.sv", Q, "abr_decompress (2 packages)"),
+ ("S4b", "chipsalliance/adams-bridge", "src/decompose/rtl/decompose_r1_lut.sv", Q, "abr_decompose_r1 (1 package)"),
+ ("S4b", "chipsalliance/adams-bridge", "src/norm_check/rtl/norm_check.sv", Q, "abr_norm_check (2 packages)"),
+ ("S4b", "chipsalliance/adams-bridge", "src/compress/rtl/compress.sv", O, "project at cap; also contains barrett_reduction as a submodule and relies on the width of a size cast (2*12)'(op_i << d) whose tool interpretation should be probed first"),
+ ("S4b", "chipsalliance/adams-bridge", "src/power2round/rtl/power2round_core.sv", O, "project at cap; nearly trivial (r0 = low 13 bits, r1 = rounded shift)"),
+ ("S4b", "chipsalliance/adams-bridge", "src/exp_mask/rtl/exp_mask.sv", O, "project at cap; small modular subtraction"),
+ ("S4b", "chipsalliance/adams-bridge", "src/ntt_top/rtl/ntt_div2.sv, src/rej_bounded/rtl/rej_bounded2.sv", O, "project at cap; small"),
+ ("S4b", "chipsalliance/adams-bridge", "src/makehint/rtl/hintgen.sv", O, "project at cap; unused clk/reset_n/zeroize ports"),
+ ("S4b", "chipsalliance/adams-bridge", "src/rej_sampler/rtl/rej_sampler.sv, src/sample_in_ball/rtl/sample_in_ball.sv, src/power2round/rtl/power2round_skencode.sv", R, "H1: one comparison / one subtraction"),
+ ("S4b", "chipsalliance/adams-bridge", "src/sk_decode/rtl/skdecode_s1s2_unpack.sv", R, "H6: small constant table"),
+ ("S4b", "chipsalliance/adams-bridge", "src/cbd_sampler/rtl/cbd_sampler.sv", R, "H1: 4-input popcount difference"),
+ ("S4b", "chipsalliance/adams-bridge", "src/libs/rtl/abr_adder.sv, src/ntt_top/rtl/ntt_mult_dsp.sv", R, "H1: plain adder / plain multiplier"),
+ ("S4b", "ultraembedded/cores", "usb_device/src_v/usbf_crc16.v", R, "duplicate: USB CRC-16 (usbh_crc16, same author)"),
+ # ---- S4 others
+ ("S4", "openhwgroup/cva5", "core/execution_units/fp_unit/fp_special_case_detection.sv", Q, "cva5_fp_special: double-precision classification (low difficulty)"),
+ ("S4", "openhwgroup/cva5", "core/execution_units/fp_unit/fp_sticky_tracking.sv", B, "sticky-bit of a right shift; reference uses '{default:..} on an unpacked array, size casts and $clog2: needs a Yosys probe before packaging"),
+ ("S4", "openhwgroup/cva5", "core/execution_units/load_store_unit/amo_alu.sv", R, "H3: default 'x for unused AMO codes; package riscv_types"),
+ ("S4", "openhwgroup/cva5", "core/mmu/perms_check.sv", R, "A7: csr_types imports cva5_config, whose functions use return (not accepted by the gate's Yosys flow per the language probes)"),
+ ("S4", "openhwgroup/cva5", "core/common_components/{clz,one_hot_to_integer,priority_encoder}.sv", R, "duplicate classes (find-first-one / one-hot to index / priority encoder)"),
+ ("S4", "MiSTer-devel/ao486_MiSTer", "rtl/ao486/pipeline/condition.v", R, "duplicate class: x86 condition test (j80_jump_test)"),
+ ("S4", "MiSTer-devel/ao486_MiSTer", "rtl/ao486/memory/tlb_memtype.v", R, "H1: one range compare"),
+ ("S4", "aignacio/nox", "synth/prim/rtl/prim_secded_*.sv (29 files)", R, "vendored OpenTitan SECDED (duplicate of ot_hamming_*)"),
+ ("S4", "chipsalliance/Cores-VeeR-EH2", "design/lsu/eh2_lsu_amo.sv, design/dec/eh2_dec_trigger.sv", R, "A4: > 64 inputs (XLEN 32 operands, packet structs)"),
+ ("S4", "pulp-platform/snitch", "hw/ip/snitch_ssr/src/snitch_ssr_switch.sv", R, "shipped defaults are 0 (degenerate)"),
+ ("S4", "openrisc/or1200, openrisc/mor1kx", "or1200_cfgr.v, mor1kx_branch_predictor_simple.v", R, "constants / H1"),
+ ("S4", "syntacore/scr1, rsd-devel/rsd, riscv/riscv-crypto, taneroksuz/riscv-fpu, nvdla/hw", "(all files)", R, "no file passed A1-A5 (sequential, packages, or no per-file licence)"),
+ # ---- S4c
+ ("S4c", "openhwgroup/cv-hpdcache, chipsalliance/i3c-core", "prim_secded_* and utilities", R, "vendored SECDED duplicates; utilities trivial or sequential"),
+ ("S4c", "pulp-platform/ara", "hardware/src/sldu/p2_stride_gen.sv", R, "sequential through FFL macros (missed by the automatic A2 regex)"),
+ ("S4c", "pulp-platform/ara", "hardware/src/cva6_accel_first_pass_decoder.sv", R, "A7: four packages (> 3 support files)"),
+ ("S4c", "openhwgroup/cvfpu", "(all files)", R, "same commit as the already screened pulp-platform/fpnew"),
+ # ---- S1 existing pool
+ ("S1", "Wren6991/Hazard3 @8af99293", "hdl/arith/hazard3_shift_barrel.v", Q, "hazard3_shift_barrel (2 include files); CORRECTION: the 2026-10-26 multi-file screen listed this as > 64 inputs; at the shipped configuration it has 40 (W_DATA 32, W_SHAMT 5, three controls)"),
+ ("S1", "Wren6991/Hazard3 @8af99293", "hdl/arith/hazard3_branchcmp.v", R, "A4: 96 inputs"),
+ ("S1", "SI-RISCV/e200_opensource @7fd27944", "rtl/e203/core/e203_exu_*, e203_ifu_litebpu.v (hand_read_width rows)", R, "A4: every one exceeds 64 inputs once e203_defines.v is resolved (XLEN 32 operands); confirms the 2026-10-26 multi-file screen"),
+ ("S1", "jamieiles/80x86 @a12778b4", "rtl/alu/*.sv", R, "task files included into ALU.sv, not modules; ALU.sv itself > 64 inputs"),
+ ("S1", "pulp-platform/fpnew @77811635", "src/fpnew_classifier.sv, src/fpnew_rounding.sv", R, "A7: fpnew_pkg functions use return; rounding is 9 inputs at the shipped AbsWidth=2"),
+ ("S1", "dpretet/friscv (vendored Berkeley HardFloat)", "compareRecFN.v, fNToRecFN.v, recFNToFN.v, recFNToIN.v, recFNToRecFN.v", B, "need countLeadingZeros etc. from the multi-module HardFloat_primitives.v (support_files/v1 needs one module per file); expWidth=sigWidth=3 defaults"),
+ ("S1", "chipsalliance/caliptra-rtl @aef800cc", "src/aes/rtl/aes_mix_single_column.sv", R, "A7: aes_pkg functions use return; also vendored OpenTitan code"),
+ ("S1", "chipsalliance/caliptra-rtl @aef800cc", "src/ecc/rtl/ecc_adder.sv", R, "H1: plain adder"),
+ ("S1", "openhwgroup/cva6 @81245a47", "core/pmp/src/pmp_entry.sv, raw_checker.sv", R, "A4 / packages + lzc submodule"),
+ ("S1", "openhwgroup/cv32e40s @9d9cae78", "rtl/cv32e40s_pc_target.sv", R, "A4: > 64 inputs"),
+ ("S1", "pulp-platform/common_cells @e73baaec", "src/cc_sub_per_hash.sv", R, "functions use return; output is a seeded XOR network (not describable as a function)"),
+ ("S1", "SonalPinto/kronos @13678d47", "rtl/core/kronos_lsu.sv", R, "A4: decode struct > 64 bits"),
+ ("S1", "jotego/jt51 @2ca6601e", "hdl/jt51_mod.v", O, "jotego family already 6 tasks; 7-input routing table"),
+ ("S1", "r4/r5 overflow lists", "hazard3_onehot_priority, jt51_exp2lin, usbh_crc5, taxi_penc, cvw x5, opentitan, openc906, jt12", O, "unchanged from r5: duplicate classes or projects at the cap"),
+ # ---- S2 OpenRTLSet leads
+ ("S2", "ua1zdc/uhd-owl (fork) -> EttusResearch/uhd @d1be6349", "fpga/usrp3/lib/vita_200/xxf_to_xxs.v", Q, "uhd_float_to_fixed: traced to the byte-identical upstream file"),
+ ("S2", "ua1zdc/uhd-owl (fork) -> EttusResearch/uhd @d1be6349", "fpga/usrp3/lib/dsp/cic_dec_shifter.v", Q, "uhd_cic_dec_shifter: traced to the byte-identical upstream file"),
+ ("S2", "ua1zdc/uhd-owl (fork)", "usrp3/lib/vita_200/float_to_iq.v", O, "same class as uhd_float_to_fixed (float to int16)"),
+ ("S2", "ua1zdc/uhd-owl (fork)", "usrp3/lib/vita_200/iq_to_float.v, xxs_to_xxf.v", B, "int16 to float; needs binary_encoder / priority_encoder submodule; inverse of a selected task (related)"),
+ ("S2", "ua1zdc/uhd-owl (fork)", "usrp3/lib/dsp/cic_int_shifter.v, usrp2/sdr_lib/cic_*_shifter.v", O, "sibling / older copies of uhd_cic_dec_shifter"),
+ ("S2", "ua1zdc/uhd-owl (fork)", "usrp3/lib/dsp/round.v, clip.v; usrp2/sdr_lib/clip_and_round.v", R, "shipped parameter defaults are 0 (degenerate); usable only with chosen widths (parameter variants)"),
+ ("S2", "ua1zdc/uhd-owl (fork)", "usrp1/toplevel/mrfm/shifter.v", B, "GPL-2.0-or-later per-file; not read further"),
+ ("S2", "ua1zdc/uhd-owl (fork)", "priority_enc.v, priority_encoder_one_hot.v, gray2bin.v, decoder_3_8.v, conj.v, join/split_complex.v, axi_bit_reduce.v", R, "duplicates or wiring"),
+ ("S2", "mister-devel/arcade-1943_mister", "jt_gng/modules/jt12/hdl/*.v", R, "vendored jotego jt12 (collected functions)"),
+ ("S2", "mister-devel/arcade-1943_mister", "jt_gng/modules/jt12/jt49/hdl/jt49_exp.v", R, "H6: lookup table; jotego family"),
+ ("S2", "alexforencich/verilog-axi, verilog-cam", "rtl/priority_encoder.v", R, "duplicate (axis_priority_encoder, same author)"),
+ ("S2", "maxboss10086/opendv_pioneer", "*_bb.v", R, "Altera black-box stubs"),
+ ("S2", "8krisv/cnn-accelerator @516c8a5c", "hardware/rtl/CALC_UNIT.v", O, "per-file GPL header; five products-minus-one of size fields (H1 borderline, student project); not selected"),
+ ("S2", "8krisv/cnn-accelerator @516c8a5c", "hardware/rtl/{DEMUX_*,MUX_2_1,CONV_SELECTOR,STRIDE_CLEAR}.v and nios_sys copies", R, "H1: muxes/demuxes; Qsys copies duplicate rtl/"),
+ ("S2", "google/skywater-pdk-libs-*, gf180 libs, sky130 copies in student repos", "cell models", R, "H1: single standard cells"),
+ ("S2", "tart-telescope/fpga-correlator", "src/tart_spi/verilog/mfsr/mfsr32.v", R, "H1/LFSR step of 10 lines"),
+]
+out = [{"source": s, "repository": r, "files": f, "disposition": d, "reason": why} for s, r, f, d, why in rows]
+counts = {}
+for o in out:
+    counts[o["disposition"]] = counts.get(o["disposition"], 0) + 1
+pathlib.Path(__file__).with_name("hand_reads_r6.json").write_text(json.dumps(
+    {"schema": "hand_reads/v1", "author": "Claude (AI), 2026-10-28; not human-reviewed", "rows_by_disposition": counts,
+     "rows": out}, indent=1) + "\n")
+print(counts)

@@ -1,0 +1,49 @@
+{
+ "schema": "source_search_declaration/v1",
+ "audit_id": "r7",
+ "declared": "2026-11-01 23:40 (Asia/Singapore). Written before any r7 candidate file was screened or hand-read. Before this, only dataset ACCESS was probed (huggingface.co CONNECT 403 from both shells; DeepCircuitX tree page lists only one 1.04 GB zip) and earlier wave records were read.",
+ "author": "Claude (AI); not human-reviewed",
+ "purpose": "Next collection wave after B6. Aim 8-12 genuinely new combinational tasks; a count, not a quota. Fewer is reported honestly.",
+ "base": "collection-b6-launch dc7a56c (snapshot of URECA/vs-launch-b6, sha256 96ba8f87... of the tar); work in URECA/vs-source-r7 only",
+ "workflow_D112": [
+  "1 provenance, licence, dependencies, duplicate functions, benchmark overlap, project/family limits",
+  "2 minimal real-tool compatibility probe with the pinned Icarus/Yosys flow (iverilog -g2012 compile at fixed parameters + checker formal_equivalence/v3 self-equivalence of the assembled reference, every dependency included)",
+  "3 only after a probe pass: description, interface, frozen P1 + >=3 wrong controls, package",
+  "4 full package validation; failed reports kept"
+ ],
+ "tool_availability": "neither the cloud workspace nor the linked computer's Linux VM has Icarus or Yosys, and installs are not allowed: this wave therefore STOPS AT STEP 2 with a pinned shortlist labelled 'awaiting real-tool checks' and one Mac probe script. No description, control or package is written for any candidate.",
+ "search_budget": {
+  "S1_existing_pool": "r6 overflow (13) and backlog (4) rows; the unrun r7 probe shortlist prepared during B6 preparation (5); uncollected eligible rows of r1-r5 registries; the OpenCores pilot manifest; plus re-reads of pinned pool clones for function classes NOT yet collected: RISC-V compressed-instruction expansion (cv32e40p, Hazard3, ibex, serv at their recorded commits), and any cva5 enum_s4 row not hand-read in r6",
+  "S2_openrtlset": "huggingface.co refused (403) from both shells. Lead-only route: datasets-server /rows through WebFetch, 12 pages of 100 rows at offsets floor((i+0.3)*131309/12), i=0..11 = 3282, 14225, 25167, 36109, 47052, 57994, 68937, 79879, 90822, 101764, 112706, 123649 (disjoint from r6's 48 offsets). Repository budget: up to 15 repositories not cloned in r4-r6, in order of first appearance, excluding generators and benchmark repositories. Dataset text is never a reference; every lead is traced to an upstream clone at a recorded commit.",
+  "S3_deepcircuitx": "inaccessible: CONNECT 403 from both shells; the dataset is one 1.04 GB zip with no per-module repository/commit/licence fields shown. Recorded; a Mac listing command is handed over.",
+  "S4_new_github": {
+   "rule": "shallow clone at default-branch head, commit recorded; r6 automatic screen (A1-A7) then hand read of shape_eligible / hand_read_width / resolvable dependency_blocked rows",
+   "repos": [
+    "vortexgpgpu/vortex",
+    "VerticalResearchGroup/miaow",
+    "trivialmips/nontrivial-mips"
+   ]
+  }
+ },
+ "automatic_rules": "unchanged from r6: A1 one module per file; A2 combinational; A3 10-150 logic lines; A4 <=64 input bits at shipped or declared defaults; A5 per-file licence statement plus repository licence; A6 VerilogEval separation; A7 dependencies resolvable (single file, or support_files/v1 with <=3 same-commit one-module-per-file support files)",
+ "hand_rules": "unchanged r6 H1-H7 (non-trivial; no near-copies; fully specified for all binary inputs; variety; overflow listed; no new lookup tables; no VerilogEval/CVDP/ResBench sources)",
+ "known_tool_blocks": "packages with packed-array parameters (abr_params_pkg: Icarus 13 and Yosys 0.69 reject); package functions using return; multi-module helper files; '{default:...} on unpacked arrays unproven",
+ "duplicate_rule": "r6 list plus everything collected in B6: FP16 close-path subtract / leading-zero anticipation (c910_fadd_close_s0), fence/split decode (c910_decd_special), Barrett reduction / divide by constant (abr_barrett), FP classification (cva5_fp_special), barrel shift (hazard3_shift_barrel), float to fixed (uhd_float_to_fixed), CIC gain shifter (uhd_cic_dec_shifter), x86 condition test (j80_jump_test). At most one task per function class in r7.",
+ "caps": {
+  "project_cap": "4 per project across B1-B6 plus r7",
+  "family_rule": "existing families receive at most 3 new tasks in r7; new families preferred; groups preserved: thead (openc906, openc910), jotego (jt12, jt51), pulp-platform (cv32e40p, fpu_div_sqrt_mvp, and conservatively cva6/common_cells), gisselquist (zipcpu, caliptra-rtl), Hazard3/NyuziProcessor functional overlap, wren6991, ettus, adams-bridge, cva5-sfu, jamieiles"
+ },
+ "selection_never_uses": "any model run, solve rate, GBT output or evaluation result",
+ "amendments": [
+  {
+   "id": "A1",
+   "declared": "2026-11-02 00:25 (Asia/Singapore), after S2 (12 pages, 0 usable leads), S3 (inaccessible), declared S4 repos (0 candidates) and S1 hand reads, BEFORE any file of the repositories below was cloned or read",
+   "reason": "yield far below 8; three more repositories from new author families believed to hold small per-file-licensed combinational modules (Z80 ALU, 8b/10b coding, floating-point datapath). Rules unchanged.",
+   "S4b_repos": [
+    "ghutchis/tv80",
+    "freecores/8b10b_encdec",
+    "danshanley/FPU"
+   ]
+  }
+ ]
+}

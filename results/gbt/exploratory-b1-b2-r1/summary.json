@@ -1,0 +1,167 @@
+{
+  "scopes": {
+    "all_decisions": {
+      "rows": 112,
+      "tasks": 9,
+      "projects": 6,
+      "labels": {
+        "1": 17,
+        "0": 95
+      },
+      "results": [
+        {
+          "comparison": "main",
+          "arm": "history",
+          "brier": 0.2692204698610533,
+          "constant_brier": 0.3138818027210884,
+          "projects_better_than_constant": 5,
+          "projects": 6
+        },
+        {
+          "comparison": "main",
+          "arm": "history_sim",
+          "brier": 0.31206649653179325,
+          "constant_brier": 0.3138818027210884,
+          "projects_better_than_constant": 3,
+          "projects": 6
+        },
+        {
+          "comparison": "formal_subset",
+          "arm": "history",
+          "brier": 0.2692204698610533,
+          "constant_brier": 0.3138818027210884,
+          "projects_better_than_constant": 5,
+          "projects": 6
+        },
+        {
+          "comparison": "formal_subset",
+          "arm": "history_sim",
+          "brier": 0.31206649653179325,
+          "constant_brier": 0.3138818027210884,
+          "projects_better_than_constant": 3,
+          "projects": 6
+        },
+        {
+          "comparison": "formal_subset",
+          "arm": "history_sim_formal",
+          "brier": 0.30630090801055565,
+          "constant_brier": 0.3138818027210884,
+          "projects_better_than_constant": 3,
+          "projects": 6
+        }
+      ]
+    },
+    "checked_candidates": {
+      "rows": 56,
+      "tasks": 8,
+      "projects": 5,
+      "labels": {
+        "1": 7,
+        "0": 49
+      },
+      "results": [
+        {
+          "comparison": "main",
+          "arm": "history",
+          "brier": 0.30369369418227216,
+          "constant_brier": 0.29801020408163265,
+          "projects_better_than_constant": 3,
+          "projects": 5
+        },
+        {
+          "comparison": "main",
+          "arm": "history_sim",
+          "brier": 0.2648878132280884,
+          "constant_brier": 0.29801020408163265,
+          "projects_better_than_constant": 3,
+          "projects": 5
+        },
+        {
+          "comparison": "formal_subset",
+          "arm": "history",
+          "brier": 0.30369369418227216,
+          "constant_brier": 0.29801020408163265,
+          "projects_better_than_constant": 3,
+          "projects": 5
+        },
+        {
+          "comparison": "formal_subset",
+          "arm": "history_sim",
+          "brier": 0.2648878132280884,
+          "constant_brier": 0.29801020408163265,
+          "projects_better_than_constant": 3,
+          "projects": 5
+        },
+        {
+          "comparison": "formal_subset",
+          "arm": "history_sim_formal",
+          "brier": 0.23956821363199704,
+          "constant_brier": 0.29801020408163265,
+          "projects_better_than_constant": 4,
+          "projects": 5
+        }
+      ]
+    },
+    "all_without_qadd": {
+      "rows": 93,
+      "tasks": 8,
+      "projects": 5,
+      "labels": {
+        "1": 17,
+        "0": 76
+      },
+      "results": [
+        {
+          "comparison": "main",
+          "arm": "history",
+          "brier": 0.29446463477147583,
+          "constant_brier": 0.34356009070294785,
+          "projects_better_than_constant": 4,
+          "projects": 5
+        },
+        {
+          "comparison": "main",
+          "arm": "history_sim",
+          "brier": 0.31096447219321205,
+          "constant_brier": 0.34356009070294785,
+          "projects_better_than_constant": 4,
+          "projects": 5
+        },
+        {
+          "comparison": "formal_subset",
+          "arm": "history",
+          "brier": 0.29446463477147583,
+          "constant_brier": 0.34356009070294785,
+          "projects_better_than_constant": 4,
+          "projects": 5
+        },
+        {
+          "comparison": "formal_subset",
+          "arm": "history_sim",
+          "brier": 0.31096447219321205,
+          "constant_brier": 0.34356009070294785,
+          "projects_better_than_constant": 4,
+          "projects": 5
+        },
+        {
+          "comparison": "formal_subset",
+          "arm": "history_sim_formal",
+          "brier": 0.3098678126763202,
+          "constant_brier": 0.34356009070294785,
+          "projects_better_than_constant": 3,
+          "projects": 5
+        }
+      ]
+    }
+  },
+  "python": "3.14.6",
+  "sklearn": "1.9.1",
+  "original_files_unchanged": true,
+  "original_files_checked": 4918,
+  "limitations": [
+    "Exploratory only: nine tasks with labelled states from fifteen attempted tasks.",
+    "No stopping threshold or savings evaluation.",
+    "qadd has documented ambiguity; without-qadd is sensitivity analysis.",
+    "Checked-only scores do not cover all decisions."
+  ]
+}

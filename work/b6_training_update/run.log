@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/work/b6_training_update/run.py", line 114, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/work/b6_training_update/run.py", line 54, in main
+    m,d,a=v.verify_batch(b,root);audits.append(a)
+          ~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/work/fit_gbt_b1_b5_2026_10_28.py", line 43, in verify_batch
+    for k,v in PB._expected_config(0,cfg['problems_dir']).items():assert_equal(cfg[k],v,batch+': '+k)
+                                                                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/work/fit_gbt_b1_b5_2026_10_28.py", line 32, in assert_equal
+    if a!=b:raise ValueError(why)
+            ^^^^^^^^^^^^^^^^^^^^^
+ValueError: collection_b6: problems

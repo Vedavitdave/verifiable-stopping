@@ -1,0 +1,925 @@
+{
+  "target": "PROVISIONAL >=95% of recorded full-budget successes retained; maximise token savings",
+  "chosen_from_development_data": true,
+  "reference_successes": 80,
+  "minimum_kept": 76,
+  "tie_break": "fewer input columns, then lower cutoff, then model name",
+  "all_grid_points": [
+    {
+      "model": "B1-B5/repair_history",
+      "features": 15,
+      "cutoff": 0,
+      "tokens": 3238237,
+      "saved_percent": 0.0,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history",
+      "features": 15,
+      "cutoff": 0.005,
+      "tokens": 3238237,
+      "saved_percent": 0.0,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history",
+      "features": 15,
+      "cutoff": 0.01,
+      "tokens": 2474957,
+      "saved_percent": 23.57085043497434,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history",
+      "features": 15,
+      "cutoff": 0.02,
+      "tokens": 2299633,
+      "saved_percent": 28.985031052390546,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history",
+      "features": 15,
+      "cutoff": 0.03,
+      "tokens": 1524873,
+      "saved_percent": 52.91039537871996,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history",
+      "features": 15,
+      "cutoff": 0.05,
+      "tokens": 1502748,
+      "saved_percent": 53.59363752560421,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history",
+      "features": 15,
+      "cutoff": 0.075,
+      "tokens": 1490590,
+      "saved_percent": 53.96908873562991,
+      "kept": 74,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history",
+      "features": 15,
+      "cutoff": 0.1,
+      "tokens": 1345403,
+      "saved_percent": 58.45260862623705,
+      "kept": 73,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history",
+      "features": 15,
+      "cutoff": 0.15,
+      "tokens": 1296681,
+      "saved_percent": 59.95719275642888,
+      "kept": 73,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history",
+      "features": 15,
+      "cutoff": 0.2,
+      "tokens": 1296681,
+      "saved_percent": 59.95719275642888,
+      "kept": 73,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history",
+      "features": 15,
+      "cutoff": 0.3,
+      "tokens": 1296681,
+      "saved_percent": 59.95719275642888,
+      "kept": 73,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history",
+      "features": 15,
+      "cutoff": 0.5,
+      "tokens": 1157642,
+      "saved_percent": 64.25085625295493,
+      "kept": 72,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history",
+      "features": 15,
+      "cutoff": 0.75,
+      "tokens": 518598,
+      "saved_percent": 83.98517464904515,
+      "kept": 51,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history",
+      "features": 15,
+      "cutoff": 1,
+      "tokens": 152033,
+      "saved_percent": 95.30506877662135,
+      "kept": 36,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history_tests",
+      "features": 18,
+      "cutoff": 0,
+      "tokens": 3238237,
+      "saved_percent": 0.0,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history_tests",
+      "features": 18,
+      "cutoff": 0.005,
+      "tokens": 3238237,
+      "saved_percent": 0.0,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history_tests",
+      "features": 18,
+      "cutoff": 0.01,
+      "tokens": 2856672,
+      "saved_percent": 11.783109142412986,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history_tests",
+      "features": 18,
+      "cutoff": 0.02,
+      "tokens": 2231776,
+      "saved_percent": 31.080523136509157,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history_tests",
+      "features": 18,
+      "cutoff": 0.03,
+      "tokens": 1923863,
+      "saved_percent": 40.58918479407159,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history_tests",
+      "features": 18,
+      "cutoff": 0.05,
+      "tokens": 1710315,
+      "saved_percent": 47.18376079329586,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history_tests",
+      "features": 18,
+      "cutoff": 0.075,
+      "tokens": 1467116,
+      "saved_percent": 54.693989352848476,
+      "kept": 73,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history_tests",
+      "features": 18,
+      "cutoff": 0.1,
+      "tokens": 1382293,
+      "saved_percent": 57.313408499748476,
+      "kept": 73,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history_tests",
+      "features": 18,
+      "cutoff": 0.15,
+      "tokens": 1360757,
+      "saved_percent": 57.97846173705013,
+      "kept": 73,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history_tests",
+      "features": 18,
+      "cutoff": 0.2,
+      "tokens": 1360757,
+      "saved_percent": 57.97846173705013,
+      "kept": 73,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history_tests",
+      "features": 18,
+      "cutoff": 0.3,
+      "tokens": 1237622,
+      "saved_percent": 61.780993793845234,
+      "kept": 72,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history_tests",
+      "features": 18,
+      "cutoff": 0.5,
+      "tokens": 850862,
+      "saved_percent": 73.72452973639669,
+      "kept": 57,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history_tests",
+      "features": 18,
+      "cutoff": 0.75,
+      "tokens": 574422,
+      "saved_percent": 82.2612736498286,
+      "kept": 51,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history_tests",
+      "features": 18,
+      "cutoff": 1,
+      "tokens": 152033,
+      "saved_percent": 95.30506877662135,
+      "kept": 36,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B7/history",
+      "features": 15,
+      "cutoff": 0,
+      "tokens": 3238237,
+      "saved_percent": 0.0,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history",
+      "features": 15,
+      "cutoff": 0.005,
+      "tokens": 3238237,
+      "saved_percent": 0.0,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history",
+      "features": 15,
+      "cutoff": 0.01,
+      "tokens": 3175532,
+      "saved_percent": 1.936393167022673,
+      "kept": 79,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history",
+      "features": 15,
+      "cutoff": 0.02,
+      "tokens": 1927453,
+      "saved_percent": 40.478322000520656,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history",
+      "features": 15,
+      "cutoff": 0.03,
+      "tokens": 1783823,
+      "saved_percent": 44.913760172587736,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history",
+      "features": 15,
+      "cutoff": 0.05,
+      "tokens": 1540316,
+      "saved_percent": 52.43350008044501,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history",
+      "features": 15,
+      "cutoff": 0.075,
+      "tokens": 1434119,
+      "saved_percent": 55.71296974248642,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history",
+      "features": 15,
+      "cutoff": 0.1,
+      "tokens": 1405981,
+      "saved_percent": 56.58189934831824,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history",
+      "features": 15,
+      "cutoff": 0.15,
+      "tokens": 1376269,
+      "saved_percent": 57.499435649706925,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history",
+      "features": 15,
+      "cutoff": 0.2,
+      "tokens": 1324666,
+      "saved_percent": 59.092987943748405,
+      "kept": 74,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history",
+      "features": 15,
+      "cutoff": 0.3,
+      "tokens": 1317706,
+      "saved_percent": 59.30791971063267,
+      "kept": 73,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history",
+      "features": 15,
+      "cutoff": 0.5,
+      "tokens": 1137242,
+      "saved_percent": 64.88082867313294,
+      "kept": 68,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history",
+      "features": 15,
+      "cutoff": 0.75,
+      "tokens": 482954,
+      "saved_percent": 85.08589704830128,
+      "kept": 52,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history",
+      "features": 15,
+      "cutoff": 1,
+      "tokens": 152033,
+      "saved_percent": 95.30506877662135,
+      "kept": 36,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history_text",
+      "features": 23,
+      "cutoff": 0,
+      "tokens": 3238237,
+      "saved_percent": 0.0,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history_text",
+      "features": 23,
+      "cutoff": 0.005,
+      "tokens": 3238237,
+      "saved_percent": 0.0,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history_text",
+      "features": 23,
+      "cutoff": 0.01,
+      "tokens": 3229869,
+      "saved_percent": 0.2584122162769433,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history_text",
+      "features": 23,
+      "cutoff": 0.02,
+      "tokens": 2051923,
+      "saved_percent": 36.63456380740508,
+      "kept": 79,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history_text",
+      "features": 23,
+      "cutoff": 0.03,
+      "tokens": 1811201,
+      "saved_percent": 44.068300127507655,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history_text",
+      "features": 23,
+      "cutoff": 0.05,
+      "tokens": 1670692,
+      "saved_percent": 48.4073586954877,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history_text",
+      "features": 23,
+      "cutoff": 0.075,
+      "tokens": 1469540,
+      "saved_percent": 54.619133806450854,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history_text",
+      "features": 23,
+      "cutoff": 0.1,
+      "tokens": 1428622,
+      "saved_percent": 55.88272260492361,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history_text",
+      "features": 23,
+      "cutoff": 0.15,
+      "tokens": 1389331,
+      "saved_percent": 57.09606801478706,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history_text",
+      "features": 23,
+      "cutoff": 0.2,
+      "tokens": 1377813,
+      "saved_percent": 57.45175538417973,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history_text",
+      "features": 23,
+      "cutoff": 0.3,
+      "tokens": 1324666,
+      "saved_percent": 59.092987943748405,
+      "kept": 74,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history_text",
+      "features": 23,
+      "cutoff": 0.5,
+      "tokens": 1033971,
+      "saved_percent": 68.06994052628019,
+      "kept": 68,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history_text",
+      "features": 23,
+      "cutoff": 0.75,
+      "tokens": 376549,
+      "saved_percent": 88.37178995854843,
+      "kept": 52,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history_text",
+      "features": 23,
+      "cutoff": 1,
+      "tokens": 152033,
+      "saved_percent": 95.30506877662135,
+      "kept": 36,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history",
+      "features": 15,
+      "cutoff": 0,
+      "tokens": 3238237,
+      "saved_percent": 0.0,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history",
+      "features": 15,
+      "cutoff": 0.005,
+      "tokens": 3238237,
+      "saved_percent": 0.0,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history",
+      "features": 15,
+      "cutoff": 0.01,
+      "tokens": 3168772,
+      "saved_percent": 2.1451487337091137,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history",
+      "features": 15,
+      "cutoff": 0.02,
+      "tokens": 2092855,
+      "saved_percent": 35.37054267491848,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history",
+      "features": 15,
+      "cutoff": 0.03,
+      "tokens": 1819235,
+      "saved_percent": 43.82020216556108,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history",
+      "features": 15,
+      "cutoff": 0.05,
+      "tokens": 1710871,
+      "saved_percent": 47.16659095674591,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history",
+      "features": 15,
+      "cutoff": 0.075,
+      "tokens": 1551812,
+      "saved_percent": 52.078492093074104,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history",
+      "features": 15,
+      "cutoff": 0.1,
+      "tokens": 1445847,
+      "saved_percent": 55.35079736288604,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history",
+      "features": 15,
+      "cutoff": 0.15,
+      "tokens": 1383979,
+      "saved_percent": 57.26134313208082,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history",
+      "features": 15,
+      "cutoff": 0.2,
+      "tokens": 1364751,
+      "saved_percent": 57.855123019099594,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history",
+      "features": 15,
+      "cutoff": 0.3,
+      "tokens": 1322358,
+      "saved_percent": 59.16426129403129,
+      "kept": 74,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history",
+      "features": 15,
+      "cutoff": 0.5,
+      "tokens": 1137603,
+      "saved_percent": 64.86968063177586,
+      "kept": 67,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history",
+      "features": 15,
+      "cutoff": 0.75,
+      "tokens": 570573,
+      "saved_percent": 82.38013462263571,
+      "kept": 55,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history",
+      "features": 15,
+      "cutoff": 1,
+      "tokens": 152033,
+      "saved_percent": 95.30506877662135,
+      "kept": 36,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history_text",
+      "features": 23,
+      "cutoff": 0,
+      "tokens": 3238237,
+      "saved_percent": 0.0,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history_text",
+      "features": 23,
+      "cutoff": 0.005,
+      "tokens": 3238237,
+      "saved_percent": 0.0,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history_text",
+      "features": 23,
+      "cutoff": 0.01,
+      "tokens": 3026633,
+      "saved_percent": 6.534543333301423,
+      "kept": 80,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history_text",
+      "features": 23,
+      "cutoff": 0.02,
+      "tokens": 2186891,
+      "saved_percent": 32.466616865905735,
+      "kept": 79,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history_text",
+      "features": 23,
+      "cutoff": 0.03,
+      "tokens": 1871979,
+      "saved_percent": 42.191414649391014,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history_text",
+      "features": 23,
+      "cutoff": 0.05,
+      "tokens": 1718633,
+      "saved_percent": 46.92689262706837,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history_text",
+      "features": 23,
+      "cutoff": 0.075,
+      "tokens": 1551812,
+      "saved_percent": 52.078492093074104,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history_text",
+      "features": 23,
+      "cutoff": 0.1,
+      "tokens": 1456933,
+      "saved_percent": 55.00845058592067,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history_text",
+      "features": 23,
+      "cutoff": 0.15,
+      "tokens": 1377813,
+      "saved_percent": 57.45175538417973,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history_text",
+      "features": 23,
+      "cutoff": 0.2,
+      "tokens": 1364751,
+      "saved_percent": 57.855123019099594,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history_text",
+      "features": 23,
+      "cutoff": 0.3,
+      "tokens": 1348714,
+      "saved_percent": 58.35036163196208,
+      "kept": 74,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history_text",
+      "features": 23,
+      "cutoff": 0.5,
+      "tokens": 1063213,
+      "saved_percent": 67.1669182953564,
+      "kept": 68,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history_text",
+      "features": 23,
+      "cutoff": 0.75,
+      "tokens": 435472,
+      "saved_percent": 86.5521887372666,
+      "kept": 52,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history_text",
+      "features": 23,
+      "cutoff": 1,
+      "tokens": 152033,
+      "saved_percent": 95.30506877662135,
+      "kept": 36,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    }
+  ],
+  "best_grid_point_per_model": [
+    {
+      "model": "B1-B5/repair_history",
+      "features": 15,
+      "cutoff": 0.05,
+      "tokens": 1502748,
+      "saved_percent": 53.59363752560421,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B5/repair_history_tests",
+      "features": 18,
+      "cutoff": 0.05,
+      "tokens": 1710315,
+      "saved_percent": 47.18376079329586,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json"
+    },
+    {
+      "model": "B1-B7+repeats/history",
+      "features": 15,
+      "cutoff": 0.2,
+      "tokens": 1364751,
+      "saved_percent": 57.855123019099594,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7+repeats/history_text",
+      "features": 23,
+      "cutoff": 0.2,
+      "tokens": 1364751,
+      "saved_percent": 57.855123019099594,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history",
+      "features": 15,
+      "cutoff": 0.15,
+      "tokens": 1376269,
+      "saved_percent": 57.499435649706925,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    },
+    {
+      "model": "B1-B7/history_text",
+      "features": 23,
+      "cutoff": 0.2,
+      "tokens": 1377813,
+      "saved_percent": 57.45175538417973,
+      "kept": 76,
+      "reference_successes": 80,
+      "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+    }
+  ],
+  "candidate": {
+    "model": "B1-B7+repeats/history",
+    "features": 15,
+    "cutoff": 0.2,
+    "tokens": 1364751,
+    "saved_percent": 57.855123019099594,
+    "kept": 76,
+    "reference_successes": 80,
+    "source": "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json"
+  },
+  "source_hashes": {
+    "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json": "51a626084e6590ed60f74834f6c6fab8e4d3493c4e0247f5ae3da31cc8903129",
+    "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json": "e89d0c202129cd65c855e83cea026a6f6618eec95f884cfae77d2409c8bacaa6"
+  }
+}

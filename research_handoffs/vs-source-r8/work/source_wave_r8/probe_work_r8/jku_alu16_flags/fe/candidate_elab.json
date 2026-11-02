@@ -1,0 +1,2033 @@
+{
+  "creator": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)",
+  "modules": {
+    "alu": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:24.1-114.10"
+      },
+      "ports": {
+        "sel": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5 ]
+        },
+        "a": {
+          "direction": "input",
+          "bits": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ]
+        },
+        "b": {
+          "direction": "input",
+          "bits": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ]
+        },
+        "y": {
+          "direction": "output",
+          "bits": [ 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 ]
+        },
+        "status": {
+          "direction": "output",
+          "bits": [ 54, 55, 53, 56, 57 ]
+        }
+      },
+      "cells": {
+        "$add$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:61$5": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:61.10-61.15"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89 ]
+          }
+        },
+        "$add$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:83$18": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:83.10-83.15"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+            "Y": [ 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:62$7": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:62.18-62.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "B": [ 106 ],
+            "Y": [ 107 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:63$9": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:63.18-63.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 108 ],
+            "B": [ 73 ],
+            "Y": [ 109 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:67$12": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:67.18-67.29"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 110 ],
+            "B": [ 111 ],
+            "Y": [ 112 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:68$14": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:68.18-68.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "B": [ 113 ],
+            "Y": [ 114 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:71$15": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:71.10-71.15"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+            "Y": [ 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85$21": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85.18-85.29"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "B": [ 37 ],
+            "Y": [ 131 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85$23": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85.18-85.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 131 ],
+            "B": [ 132 ],
+            "Y": [ 133 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85$26": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85.39-85.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 134 ],
+            "B": [ 135 ],
+            "Y": [ 136 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85$27": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85.39-85.58"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 136 ],
+            "B": [ 105 ],
+            "Y": [ 137 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90$32": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90.18-90.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "B": [ 138 ],
+            "Y": [ 139 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90$34": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90.18-90.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 139 ],
+            "B": [ 140 ],
+            "Y": [ 141 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90$36": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90.40-90.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 142 ],
+            "B": [ 37 ],
+            "Y": [ 143 ]
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90$37": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90.40-90.58"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 143 ],
+            "B": [ 144 ],
+            "Y": [ 145 ]
+          }
+        },
+        "$eq$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:106$42": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:106.6-106.17"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 ],
+            "Y": [ 146 ]
+          }
+        },
+        "$ge$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:99$39": {
+          "hide_name": 1,
+          "type": "$ge",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:99.6-99.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 147 ]
+          }
+        },
+        "$gt$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:84$20": {
+          "hide_name": 1,
+          "type": "$gt",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:84.18-84.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163 ],
+            "Y": [ 164 ]
+          }
+        },
+        "$le$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:99$40": {
+          "hide_name": 1,
+          "type": "$le",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:99.16-99.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "0", "1", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 165 ]
+          }
+        },
+        "$logic_and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:99$41": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:99.6-99.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 147 ],
+            "B": [ 165 ],
+            "Y": [ 166 ]
+          }
+        },
+        "$lt$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:89$30": {
+          "hide_name": 1,
+          "type": "$lt",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:89.18-89.21"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+            "Y": [ 167 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:39$2": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:39.10-39.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "Y": [ 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:62$6": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:62.24-62.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 73 ],
+            "Y": [ 106 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:63$8": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:63.18-63.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "Y": [ 108 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:67$11": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:67.18-67.23"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6 ],
+            "Y": [ 110 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:68$13": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:68.24-68.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 111 ],
+            "Y": [ 113 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85$22": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85.30-85.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 105 ],
+            "Y": [ 132 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85$24": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85.39-85.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "Y": [ 134 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85$25": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85.46-85.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 37 ],
+            "Y": [ 135 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90$31": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90.24-90.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 37 ],
+            "Y": [ 138 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90$33": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90.31-90.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 144 ],
+            "Y": [ 140 ]
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90$35": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90.40-90.46"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "Y": [ 142 ]
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:75$16": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:75.10-75.15"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+            "Y": [ 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199 ]
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85$28": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85.18-85.58"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 133 ],
+            "B": [ 137 ],
+            "Y": [ 200 ]
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90$38": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90.18-90.58"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 141 ],
+            "B": [ 145 ],
+            "Y": [ 201 ]
+          }
+        },
+        "$procmux$44": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:106.6-106.17|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:106.3-110.6"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ "1" ],
+            "S": [ 146 ],
+            "Y": [ 55 ]
+          }
+        },
+        "$procmux$47": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:99.6-99.24|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:99.3-103.6"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1" ],
+            "B": [ "0" ],
+            "S": [ 166 ],
+            "Y": [ 54 ]
+          }
+        },
+        "$procmux$50": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000100",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:86.9-86.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ 201, 200, 114, 109 ],
+            "S": [ 202, 203, 204, 205 ],
+            "Y": [ 57 ]
+          }
+        },
+        "$procmux$51_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:86.9-86.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "0", "1", "1" ],
+            "Y": [ 202 ]
+          }
+        },
+        "$procmux$52_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:81.9-81.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "1", "0", "1" ],
+            "Y": [ 203 ]
+          }
+        },
+        "$procmux$53_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:64.9-64.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "1", "1", "0" ],
+            "Y": [ 204 ]
+          }
+        },
+        "$procmux$54_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:59.9-59.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "1", "1", "0" ],
+            "Y": [ 205 ]
+          }
+        },
+        "$procmux$56": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000110",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:86.9-86.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ 167, 164, 112, 107, 6, 21 ],
+            "S": [ 206, 207, 208, 209, 210, 211 ],
+            "Y": [ 56 ]
+          }
+        },
+        "$procmux$57_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:86.9-86.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "0", "1", "1" ],
+            "Y": [ 206 ]
+          }
+        },
+        "$procmux$58_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:81.9-81.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "1", "0", "1" ],
+            "Y": [ 207 ]
+          }
+        },
+        "$procmux$59_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:64.9-64.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "1", "1", "0" ],
+            "Y": [ 208 ]
+          }
+        },
+        "$procmux$60_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:59.9-59.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "1", "1", "0" ],
+            "Y": [ 209 ]
+          }
+        },
+        "$procmux$61_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:46.9-46.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "1", "0", "0" ],
+            "Y": [ 210 ]
+          }
+        },
+        "$procmux$62_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:41.9-41.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "1", "0", "0" ],
+            "Y": [ 211 ]
+          }
+        },
+        "$procmux$64": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000001100",
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:86.9-86.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 144, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 111, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 6, 21, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, "0", "0", 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183 ],
+            "S": [ 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269 ],
+            "Y": [ 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 ]
+          }
+        },
+        "$procmux$65_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:86.9-86.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "0", "1", "1" ],
+            "Y": [ 258 ]
+          }
+        },
+        "$procmux$66_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:81.9-81.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "1", "0", "1" ],
+            "Y": [ 259 ]
+          }
+        },
+        "$procmux$67_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:77.9-77.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "1", "0", "1" ],
+            "Y": [ 260 ]
+          }
+        },
+        "$procmux$68_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:73.9-73.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "0", "0", "1" ],
+            "Y": [ 261 ]
+          }
+        },
+        "$procmux$69_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:69.9-69.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "0", "0", "1" ],
+            "Y": [ 262 ]
+          }
+        },
+        "$procmux$70_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:64.9-64.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "1", "1", "0" ],
+            "Y": [ 263 ]
+          }
+        },
+        "$procmux$71_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:59.9-59.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "1", "1", "0" ],
+            "Y": [ 264 ]
+          }
+        },
+        "$procmux$72_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:55.9-55.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "0", "1", "0" ],
+            "Y": [ 265 ]
+          }
+        },
+        "$procmux$73_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:51.9-51.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "0", "1", "0" ],
+            "Y": [ 266 ]
+          }
+        },
+        "$procmux$74_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:46.9-46.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "1", "0", "0" ],
+            "Y": [ 267 ]
+          }
+        },
+        "$procmux$75_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:41.9-41.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "1", "0", "0" ],
+            "Y": [ 268 ]
+          }
+        },
+        "$procmux$76_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:37.9-37.9|/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:33.3-96.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "0", "0", "0" ],
+            "Y": [ 269 ]
+          }
+        },
+        "$sub$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:66$10": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:66.10-66.15"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 111, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285 ]
+          }
+        },
+        "$sub$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:84$19": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:84.20-84.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1" ],
+            "B": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+            "Y": [ 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163 ]
+          }
+        },
+        "$sub$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:88$29": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:88.10-88.15"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+            "Y": [ 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 144 ]
+          }
+        },
+        "$xor$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:79$17": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:79.10-79.15"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+            "Y": [ 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242 ]
+          }
+        }
+      },
+      "netnames": {
+        "$add$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:61$5_Y": {
+          "hide_name": 1,
+          "bits": [ 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:61.10-61.15"
+          }
+        },
+        "$add$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:83$18_Y": {
+          "hide_name": 1,
+          "bits": [ 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:83.10-83.15"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:62$7_Y": {
+          "hide_name": 1,
+          "bits": [ 107 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:62.18-62.30"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:63$9_Y": {
+          "hide_name": 1,
+          "bits": [ 109 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:63.18-63.30"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:67$12_Y": {
+          "hide_name": 1,
+          "bits": [ 112 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:67.18-67.29"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:68$14_Y": {
+          "hide_name": 1,
+          "bits": [ 114 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:68.18-68.30"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:71$15_Y": {
+          "hide_name": 1,
+          "bits": [ 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:71.10-71.15"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85$21_Y": {
+          "hide_name": 1,
+          "bits": [ 131 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85.18-85.29"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85$23_Y": {
+          "hide_name": 1,
+          "bits": [ 133 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85.18-85.36"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85$26_Y": {
+          "hide_name": 1,
+          "bits": [ 136 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85.39-85.52"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85$27_Y": {
+          "hide_name": 1,
+          "bits": [ 137 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85.39-85.58"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90$32_Y": {
+          "hide_name": 1,
+          "bits": [ 139 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90.18-90.30"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90$34_Y": {
+          "hide_name": 1,
+          "bits": [ 141 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90.18-90.37"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90$36_Y": {
+          "hide_name": 1,
+          "bits": [ 143 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90.40-90.52"
+          }
+        },
+        "$and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90$37_Y": {
+          "hide_name": 1,
+          "bits": [ 145 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90.40-90.58"
+          }
+        },
+        "$eq$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:106$42_Y": {
+          "hide_name": 1,
+          "bits": [ 146 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:106.6-106.17"
+          }
+        },
+        "$ge$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:99$39_Y": {
+          "hide_name": 1,
+          "bits": [ 147 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:99.6-99.12"
+          }
+        },
+        "$gt$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:84$20_Y": {
+          "hide_name": 1,
+          "bits": [ 164 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:84.18-84.30"
+          }
+        },
+        "$le$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:99$40_Y": {
+          "hide_name": 1,
+          "bits": [ 165 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:99.16-99.24"
+          }
+        },
+        "$logic_and$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:99$41_Y": {
+          "hide_name": 1,
+          "bits": [ 166 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:99.6-99.24"
+          }
+        },
+        "$lt$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:89$30_Y": {
+          "hide_name": 1,
+          "bits": [ 167 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:89.18-89.21"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:39$2_Y": {
+          "hide_name": 1,
+          "bits": [ 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:39.10-39.12"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:62$6_Y": {
+          "hide_name": 1,
+          "bits": [ 106 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:62.24-62.30"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:63$8_Y": {
+          "hide_name": 1,
+          "bits": [ 108 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:63.18-63.24"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:67$11_Y": {
+          "hide_name": 1,
+          "bits": [ 110 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:67.18-67.23"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:68$13_Y": {
+          "hide_name": 1,
+          "bits": [ 113 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:68.24-68.30"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85$22_Y": {
+          "hide_name": 1,
+          "bits": [ 132 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85.30-85.36"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85$24_Y": {
+          "hide_name": 1,
+          "bits": [ 134 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85.39-85.45"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85$25_Y": {
+          "hide_name": 1,
+          "bits": [ 135 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85.46-85.52"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90$31_Y": {
+          "hide_name": 1,
+          "bits": [ 138 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90.24-90.30"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90$33_Y": {
+          "hide_name": 1,
+          "bits": [ 140 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90.31-90.37"
+          }
+        },
+        "$not$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90$35_Y": {
+          "hide_name": 1,
+          "bits": [ 142 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90.40-90.46"
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:75$16_Y": {
+          "hide_name": 1,
+          "bits": [ 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:75.10-75.15"
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85$28_Y": {
+          "hide_name": 1,
+          "bits": [ 200 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:85.18-85.58"
+          }
+        },
+        "$or$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90$38_Y": {
+          "hide_name": 1,
+          "bits": [ 201 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:90.18-90.58"
+          }
+        },
+        "$procmux$51_CMP": {
+          "hide_name": 1,
+          "bits": [ 202 ],
+          "attributes": {
+          }
+        },
+        "$procmux$52_CMP": {
+          "hide_name": 1,
+          "bits": [ 203 ],
+          "attributes": {
+          }
+        },
+        "$procmux$53_CMP": {
+          "hide_name": 1,
+          "bits": [ 204 ],
+          "attributes": {
+          }
+        },
+        "$procmux$54_CMP": {
+          "hide_name": 1,
+          "bits": [ 205 ],
+          "attributes": {
+          }
+        },
+        "$procmux$57_CMP": {
+          "hide_name": 1,
+          "bits": [ 206 ],
+          "attributes": {
+          }
+        },
+        "$procmux$58_CMP": {
+          "hide_name": 1,
+          "bits": [ 207 ],
+          "attributes": {
+          }
+        },
+        "$procmux$59_CMP": {
+          "hide_name": 1,
+          "bits": [ 208 ],
+          "attributes": {
+          }
+        },
+        "$procmux$60_CMP": {
+          "hide_name": 1,
+          "bits": [ 209 ],
+          "attributes": {
+          }
+        },
+        "$procmux$61_CMP": {
+          "hide_name": 1,
+          "bits": [ 210 ],
+          "attributes": {
+          }
+        },
+        "$procmux$62_CMP": {
+          "hide_name": 1,
+          "bits": [ 211 ],
+          "attributes": {
+          }
+        },
+        "$procmux$65_CMP": {
+          "hide_name": 1,
+          "bits": [ 258 ],
+          "attributes": {
+          }
+        },
+        "$procmux$66_CMP": {
+          "hide_name": 1,
+          "bits": [ 259 ],
+          "attributes": {
+          }
+        },
+        "$procmux$67_CMP": {
+          "hide_name": 1,
+          "bits": [ 260 ],
+          "attributes": {
+          }
+        },
+        "$procmux$68_CMP": {
+          "hide_name": 1,
+          "bits": [ 261 ],
+          "attributes": {
+          }
+        },
+        "$procmux$69_CMP": {
+          "hide_name": 1,
+          "bits": [ 262 ],
+          "attributes": {
+          }
+        },
+        "$procmux$70_CMP": {
+          "hide_name": 1,
+          "bits": [ 263 ],
+          "attributes": {
+          }
+        },
+        "$procmux$71_CMP": {
+          "hide_name": 1,
+          "bits": [ 264 ],
+          "attributes": {
+          }
+        },
+        "$procmux$72_CMP": {
+          "hide_name": 1,
+          "bits": [ 265 ],
+          "attributes": {
+          }
+        },
+        "$procmux$73_CMP": {
+          "hide_name": 1,
+          "bits": [ 266 ],
+          "attributes": {
+          }
+        },
+        "$procmux$74_CMP": {
+          "hide_name": 1,
+          "bits": [ 267 ],
+          "attributes": {
+          }
+        },
+        "$procmux$75_CMP": {
+          "hide_name": 1,
+          "bits": [ 268 ],
+          "attributes": {
+          }
+        },
+        "$procmux$76_CMP": {
+          "hide_name": 1,
+          "bits": [ 269 ],
+          "attributes": {
+          }
+        },
+        "$sub$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:66$10_Y": {
+          "hide_name": 1,
+          "bits": [ 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 111, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:66.10-66.15"
+          }
+        },
+        "$sub$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:84$19_Y": {
+          "hide_name": 1,
+          "bits": [ 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:84.20-84.30"
+          }
+        },
+        "$sub$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:88$29_Y": {
+          "hide_name": 1,
+          "bits": [ 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 144 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:88.10-88.15"
+          }
+        },
+        "$xor$/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:79$17_Y": {
+          "hide_name": 1,
+          "bits": [ 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:79.10-79.15"
+          }
+        },
+        "a": {
+          "hide_name": 0,
+          "bits": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:26.20-26.21"
+          }
+        },
+        "b": {
+          "hide_name": 0,
+          "bits": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:27.20-27.21"
+          }
+        },
+        "sel": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:25.19-25.22"
+          }
+        },
+        "status": {
+          "hide_name": 0,
+          "bits": [ 54, 55, 53, 56, 57 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:29.19-29.25"
+          }
+        },
+        "y": {
+          "hide_name": 0,
+          "bits": [ 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/vs-source-r8/work/source_wave_r8/probe_work_r8/jku_alu16_flags/reference_assembled.sv:28.20-28.21"
+          }
+        }
+      }
+    }
+  }
+}

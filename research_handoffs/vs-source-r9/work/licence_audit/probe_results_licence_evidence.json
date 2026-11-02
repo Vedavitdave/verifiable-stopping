@@ -1,0 +1,149 @@
+{
+ "schema": "tool_probe_results/v1",
+ "audit_id": "r9-licence-audit-evidence",
+ "tool_versions": {
+  "yosys": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)",
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)"
+ },
+ "checker": "formal_equivalence/v3",
+ "passed": [
+  "evidence_afasolino_posit_add"
+ ],
+ "failed": {},
+ "rows": [
+  {
+   "id": "evidence_afasolino_posit_add",
+   "top": "add",
+   "params": {
+    "N": 16
+   },
+   "flags": [
+    "evidence-only",
+    "A5-fails",
+    "provenance: 'Based on paper' FloPoCo posit adder; structure resembles FloPoCo-generated operators"
+   ],
+   "assembled_sha256": "6c9a380acbdd13317a83bf61fa30c9f2bb2f2878f295560f3fda2d58c78a7759",
+   "iverilog": {
+    "exit": 0,
+    "stderr": ""
+   },
+   "self_equivalence": {
+    "result": "EQUIVALENT",
+    "reason": null,
+    "error": "",
+    "elapsed_s": 0.903,
+    "interface": {
+     "i_mant_1": {
+      "direction": "input",
+      "width": 12,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "i_mant_2": {
+      "direction": "input",
+      "width": 12,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "i_nzn_1": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "i_nzn_2": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "i_s_1": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "i_s_2": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "i_sf_1": {
+      "direction": "input",
+      "width": 6,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "i_sf_2": {
+      "direction": "input",
+      "width": 6,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "o_guard": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "o_mant": {
+      "direction": "output",
+      "width": 12,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "o_nzn": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "o_s": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "o_sf": {
+      "direction": "output",
+      "width": 7,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     },
+     "o_sticky": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+     }
+    }
+   },
+   "xz_screen": {
+    "ok": true,
+    "mode": "random-4096+corners",
+    "input_bits": 40,
+    "vectors": 4098,
+    "expected_vectors": 4098,
+    "vectors_with_x_or_z": 0
+   },
+   "ok": true,
+   "stage": "done"
+  }
+ ],
+ "meaning": "PASS = both real tools accept and self-prove the pinned source with these parameters and the simulator shows no x/z outputs on the screened vectors. NOT task qualification."
+}

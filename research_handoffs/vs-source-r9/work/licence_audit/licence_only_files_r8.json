@@ -1,0 +1,2183 @@
+[
+ {
+  "source_list": "A1",
+  "repo": "DianaNatali_tt06_grayscale_sobel@eaf1b96ea211",
+  "author_family": "DianaNatali",
+  "path": "src/sobel_core.sv",
+  "sha256": "b7f124ed83e20a47d180be637465cc3ed18d4e1056e80b8caa0a889d2c548e3c",
+  "modules": [
+   "sobel_core"
+  ],
+  "input_bits": null,
+  "logic_lines": 25,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "unknown width",
+  "A7": "resolvable only if every dependency also had licence evidence (they also lack per-file headers)",
+  "dependencies": [
+   {
+    "include": "include:../src/parameters.svh,parameters.svh"
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "DianaNatali_tt06_grayscale_sobel@eaf1b96ea211",
+  "author_family": "DianaNatali",
+  "path": "src/top_gray_sobel.sv",
+  "sha256": "df7e1faa71ff7a79c64d0cbffc92ba5d938a4305f0188fcf19fb01b991b8959b",
+  "modules": [
+   "top_gray_sobel"
+  ],
+  "input_bits": null,
+  "logic_lines": 71,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "unknown width",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "gray_scale_core",
+    "file": "src/gray_scale_core.sv",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "sobel_control",
+    "file": "src/sobel_control.sv",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "include": "include:../src/parameters.svh,parameters.svh"
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "DianaNatali_tt06_grayscale_sobel@eaf1b96ea211",
+  "author_family": "DianaNatali",
+  "path": "src/tt_um_gray_sobel.sv",
+  "sha256": "1503043dcb4d13e4e2b521d2cb9d5f36752cbaa8228e82bf984689165a753dcb",
+  "modules": [
+   "tt_um_gray_sobel"
+  ],
+  "input_bits": 19,
+  "logic_lines": 125,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL 6 dependencies (>3)",
+  "dependencies": [
+   {
+    "module": "LFSR",
+    "file": "src/LFSR.sv",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "spi_control",
+    "file": "src/spi_control.sv",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "spi_dep_async_nreset_synchronizer",
+    "file": "src/async_nreset_synchronizers.sv",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=2",
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "spi_dep_signal_synchronizer",
+    "file": "src/async_nreset_synchronizers.sv",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=2",
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "top_gray_sobel",
+    "file": "src/top_gray_sobel.sv",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   },
+   {
+    "include": "include:../src/parameters.svh,parameters.svh"
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "DusterTheFirst_tt07-bep-decode@ae403d4944ff",
+  "author_family": "DusterTheFirst",
+  "path": "src/data_multiplex.v",
+  "sha256": "ac93ce864a089582235e677890c536620aa8ab07869d5d5b7403d4a254b7b9d0",
+  "modules": [
+   "data_multiplex"
+  ],
+  "input_bits": 8,
+  "logic_lines": 49,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "serial_decode",
+    "file": "src/serial_decode.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "include": "include:serial_decode.v"
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "DusterTheFirst_tt07-bep-decode@ae403d4944ff",
+  "author_family": "DusterTheFirst",
+  "path": "src/data_validate.v",
+  "sha256": "10756b9caf57f1f11d17454f9a186f8e41161e8ab269e85b7859f043434c3ca4",
+  "modules": [
+   "data_validate"
+  ],
+  "input_bits": 96,
+  "logic_lines": 16,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "FAIL 96 inputs",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "EduHolg_FDC_chip@d3279a5521e4",
+  "author_family": "EduHolg",
+  "path": "src/FDC_asincrono.v",
+  "sha256": "6521f50fbba931a3edeaa7ad9e2ee6fb12430e6e0052607778ec29057c1301ad",
+  "modules": [
+   "fdc_asincrono"
+  ],
+  "input_bits": 3,
+  "logic_lines": 24,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "reg_file",
+    "file": "src/reg_file.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "ripple_counter",
+    "file": "src/ripple_counter.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "EduHolg_FDC_chip@d3279a5521e4",
+  "author_family": "EduHolg",
+  "path": "src/FDC_sincronico.v",
+  "sha256": "e123f17fabb7d6d4b3556d4f36a6afac17cd1e6aeaa2dd6a28fd665d94618670",
+  "modules": [
+   "fdc_sincronico"
+  ],
+  "input_bits": 3,
+  "logic_lines": 11,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "counter",
+    "file": "src/counter.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "register",
+    "file": "src/register.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "EduHolg_FDC_chip@d3279a5521e4",
+  "author_family": "EduHolg",
+  "path": "src/chip.v",
+  "sha256": "7fa4bc48b8ffeb65cf2873f8d9638dc55481af5034fbb9968724da2781785e94",
+  "modules": [
+   "chip"
+  ],
+  "input_bits": 4,
+  "logic_lines": 29,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "demux",
+    "file": "src/demux.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A3 size 8"
+    ]
+   },
+   {
+    "module": "fdc_asincrono",
+    "file": "src/FDC_asincrono.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   },
+   {
+    "module": "fdc_sincronico",
+    "file": "src/FDC_sincronico.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "EduHolg_FDC_chip@d3279a5521e4",
+  "author_family": "EduHolg",
+  "path": "src/ripple_counter.v",
+  "sha256": "83684611c68d9295c0578a9868bd55b7302ec11a6228baf88698c328af9b3729",
+  "modules": [
+   "ripple_counter"
+  ],
+  "input_bits": 2,
+  "logic_lines": 18,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "ff_d_fdc",
+    "file": "src/ff_d_fdc.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "HHRB98_UACJ-MIE-booth4@3bcd282f0393",
+  "author_family": "HHRB98",
+  "path": "src/tt_um_BoothMulti_hhrb98.v",
+  "sha256": "cb221906cc23f464d71abc09721032b9c8a928ed3a81f7a76b0eedd51de47bd1",
+  "modules": [
+   "tt_um_BoothMulti_hhrb98"
+  ],
+  "input_bits": 19,
+  "logic_lines": 41,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H1/H2: 4x4 multiplier (Booth recoding) then absolute value; 8 functional inputs; multiplier/Booth classes"
+ },
+ {
+  "source_list": "A1",
+  "repo": "JoseKaisen_ALU_3bits@aef5319d47e2",
+  "author_family": "JoseKaisen",
+  "path": "src/ALU_3bits_Top.v",
+  "sha256": "fe6330fc8167845fa2ab6b51b782747eb46e35c703dab33b1389de2cfe9ff44b",
+  "modules": [
+   "ALU"
+  ],
+  "input_bits": 9,
+  "logic_lines": 20,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "resolvable only if every dependency also had licence evidence (they also lack per-file headers)",
+  "dependencies": [
+   {
+    "module": "arithmetic_operators",
+    "file": "src/ALU_ArithmeticOperators.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H2: 3-bit ALU (ALU class collected)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "JoseKaisen_ALU_3bits@aef5319d47e2",
+  "author_family": "JoseKaisen",
+  "path": "src/ALU_ArithmeticOperators.v",
+  "sha256": "d51558abbdf24950d629226aaec87112aab931897c18eaa20571dd567667bfce",
+  "modules": [
+   "arithmetic_operators"
+  ],
+  "input_bits": 6,
+  "logic_lines": 11,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H1: add/subtract of 3-bit values"
+ },
+ {
+  "source_list": "A1",
+  "repo": "Revenantx86_tt07-tinytpu@cdc35f355833",
+  "author_family": "Revenantx86",
+  "path": "src/systolic.v",
+  "sha256": "49cab473cf49657bc22ad6c7bc84e60c2dc983afabbbae5c671a52a721cc93aa",
+  "modules": [
+   "systolic"
+  ],
+  "input_bits": 35,
+  "logic_lines": 70,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "mac",
+    "file": "src/mac.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "afasolino_tt06_posit@7d8d4bdfd701",
+  "author_family": "afasolino",
+  "path": "src/Fixed16toPosit16.v",
+  "sha256": "e39bd76e6f5b9dc1eb291dede8f8f4471d1583868da945817bbb91efb31e17d5",
+  "modules": [
+   "Fixed16toPosit16"
+  ],
+  "input_bits": 16,
+  "logic_lines": 77,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "LeadingZeroCounter_16b",
+    "file": "src/LeadingZeroCounter_16b.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=4"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "afasolino_tt06_posit@7d8d4bdfd701",
+  "author_family": "afasolino",
+  "path": "src/add.v",
+  "sha256": "9a150d36f7841516442a45ddc889967cfafe57bb29aace87685add25365a0324",
+  "modules": [
+   "add"
+  ],
+  "input_bits": 40,
+  "logic_lines": 94,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "resolvable only if every dependency also had licence evidence (they also lack per-file headers)",
+  "dependencies": [
+   {
+    "module": "normalizer_16",
+    "file": "src/normalizer_16.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   },
+   {
+    "module": "right_shifter_sticky_16",
+    "file": "src/right_shifter_sticky_16.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   }
+  ],
+  "header_first_lines": [
+   "/*",
+   "*/"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "Based on paper: ; FloPoCo",
+  "hand_rules": "USEFUL: posit (16,1) addition core (alignment, sticky, normalisation); new class"
+ },
+ {
+  "source_list": "A1",
+  "repo": "afasolino_tt06_posit@7d8d4bdfd701",
+  "author_family": "afasolino",
+  "path": "src/data_posit_encoder.v",
+  "sha256": "2daa96feb80dd9df2b615fff109febda2d3d0b8a90e61e134df6ecf2281d2b47",
+  "modules": [
+   "data_posit_encoder"
+  ],
+  "input_bits": 23,
+  "logic_lines": 54,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "resolvable only if every dependency also had licence evidence (they also lack per-file headers)",
+  "dependencies": [
+   {
+    "module": "right_shifter_sticky_18",
+    "file": "src/right_shifter_sticky_18.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   }
+  ],
+  "header_first_lines": [
+   "/*",
+   "*/"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "Based on paper: ; FloPoCo",
+  "hand_rules": "USEFUL (second task, same family): posit regime/exponent encoding with rounding; new class"
+ },
+ {
+  "source_list": "A1",
+  "repo": "afasolino_tt06_posit@7d8d4bdfd701",
+  "author_family": "afasolino",
+  "path": "src/normalizer_16.v",
+  "sha256": "a540584567323a6b6167aa4871b84df988cd1378df03235ec2aaaad41f5c5866",
+  "modules": [
+   "normalizer_16"
+  ],
+  "input_bits": 18,
+  "logic_lines": 35,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [
+   "/*",
+   "*/"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "Based on paper: ; FloPoCo",
+  "hand_rules": "H2-borderline: leading-zero normalisation shifter (LZC class collected)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "afasolino_tt06_posit@7d8d4bdfd701",
+  "author_family": "afasolino",
+  "path": "src/posit_top_open_hw.v",
+  "sha256": "0f13d9eb1b52f5c69ef22a74b6741c2e7222b11e7112503f6baeb8d7a01a2697",
+  "modules": [
+   "posit_top_open_hw"
+  ],
+  "input_bits": 32,
+  "logic_lines": 75,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "resolvable only if every dependency also had licence evidence (they also lack per-file headers)",
+  "dependencies": [
+   {
+    "module": "Fixed16toPosit16",
+    "file": "src/Fixed16toPosit16.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   },
+   {
+    "module": "add",
+    "file": "src/add.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   },
+   {
+    "module": "data_posit_encoder",
+    "file": "src/data_posit_encoder.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "A7: top instantiates 3 submodules, one of which (Fixed16toPosit16) needs LeadingZeroCounter_16b.v, a 4-module file"
+ },
+ {
+  "source_list": "A1",
+  "repo": "afasolino_tt06_posit@7d8d4bdfd701",
+  "author_family": "afasolino",
+  "path": "src/right_shifter_sticky_16.v",
+  "sha256": "11e7cf15de494bd26e5d481e4f332a7b103a32cda4a9686c26dda9fff87c4774",
+  "modules": [
+   "right_shifter_sticky_16"
+  ],
+  "input_bits": 22,
+  "logic_lines": 36,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [
+   "/*",
+   "*/"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "Based on paper: ; FloPoCo",
+  "hand_rules": "H2-borderline: right shift with sticky (same class as the failed cva5_fp_sticky)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "afasolino_tt06_posit@7d8d4bdfd701",
+  "author_family": "afasolino",
+  "path": "src/right_shifter_sticky_18.v",
+  "sha256": "fd1294f57bb7d064cf4375b3d2f17eabd13438143c839f4d9f297c07e5575b67",
+  "modules": [
+   "right_shifter_sticky_18"
+  ],
+  "input_bits": 20,
+  "logic_lines": 32,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [
+   "/*",
+   "*/"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "Based on paper: ; FloPoCo",
+  "hand_rules": "H2: 18-bit variant of right_shifter_sticky_16"
+ },
+ {
+  "source_list": "A1",
+  "repo": "brtgio_UART_4-bits_ALU_System@d12b1162b3da",
+  "author_family": "brtgio",
+  "path": "src/four_bit_alu.v",
+  "sha256": "0c6c76a3a64f30bbae4092e18ce5c94c5ebf9d58812b6bbb0056583ea9ad3fe4",
+  "modules": [
+   "four_bit_alu"
+  ],
+  "input_bits": 13,
+  "logic_lines": 39,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "alu",
+    "file": "src/alu.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "latch_2x8",
+    "file": "src/latch_2x8.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "uart_tx",
+    "file": "src/uart_tx.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "brtgio_UART_4-bits_ALU_System@d12b1162b3da",
+  "author_family": "brtgio",
+  "path": "src/fourbit_adder.v",
+  "sha256": "33b718407057b4a583bcd299cc76b054b40c3fce63dc42c9b498a808ee17dcdd",
+  "modules": [
+   "fourbit_adder"
+  ],
+  "input_bits": 8,
+  "logic_lines": 16,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H1: 4-bit adder"
+ },
+ {
+  "source_list": "A1",
+  "repo": "brtgio_UART_4-bits_ALU_System@d12b1162b3da",
+  "author_family": "brtgio",
+  "path": "src/project.v",
+  "sha256": "ff1ebac6fd61139b1e7043122c7b73431562d1e47f92f5919150bc770348679c",
+  "modules": [
+   "tt_um_alu"
+  ],
+  "input_bits": 19,
+  "logic_lines": 27,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "resolvable only if every dependency also had licence evidence (they also lack per-file headers)",
+  "dependencies": [
+   {
+    "module": "four_bit_alu",
+    "file": "src/four_bit_alu.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "A7/A2: four_bit_alu uses latch_2x8 and uart_tx (sequential)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "dgkaminski_tto6-submission@775e124468f8",
+  "author_family": "dgkaminski",
+  "path": "src/adder.v",
+  "sha256": "219f53beafeebb12c9ab2636517249a5550fd18b7bc0cf1c447babb02742d5db",
+  "modules": [
+   "adder"
+  ],
+  "input_bits": 9,
+  "logic_lines": 36,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "fullAdder",
+    "file": "src/fullAdder.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A3 size 9"
+    ]
+   }
+  ],
+  "header_first_lines": [
+   "// inputs",
+   "// outputs"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "dgkaminski_tto6-submission@775e124468f8",
+  "author_family": "dgkaminski",
+  "path": "src/alu.v",
+  "sha256": "3fb9c676b0fd659d69d47704e150e03fb3b7fc2c9719b2cc266d494ce37ee9c4",
+  "modules": [
+   "alu"
+  ],
+  "input_bits": 11,
+  "logic_lines": 51,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL 4 dependencies (>3)",
+  "dependencies": [
+   {
+    "module": "adder",
+    "file": "src/adder.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   },
+   {
+    "module": "control",
+    "file": "src/control.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   },
+   {
+    "module": "logical",
+    "file": "src/logical.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A3 size 6"
+    ]
+   },
+   {
+    "module": "shifter",
+    "file": "src/shifter.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "dgkaminski_tto6-submission@775e124468f8",
+  "author_family": "dgkaminski",
+  "path": "src/control.v",
+  "sha256": "4565f9cc7f760359029ac3a2bb3447562a660187c45423b4947cea0488fcebdb",
+  "modules": [
+   "control"
+  ],
+  "input_bits": 3,
+  "logic_lines": 105,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [
+   "// inputs",
+   "// constants for the function select",
+   "// good practice that helps readablity",
+   "// and save you from typing lots of numerical constants"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H6: opcode decode table (3 inputs)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "dgkaminski_tto6-submission@775e124468f8",
+  "author_family": "dgkaminski",
+  "path": "src/shifter.v",
+  "sha256": "eb97337615428450d825caf88f0e8b766c0c3804952e04a10e0ea85b5e3ee038",
+  "modules": [
+   "shifter"
+  ],
+  "input_bits": 6,
+  "logic_lines": 26,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [
+   "// inputs",
+   "// outputs"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H1: small shifter"
+ },
+ {
+  "source_list": "A1",
+  "repo": "kevinwguan_tt06-SAP-1_Computer-@5b67f826e2ca",
+  "author_family": "kevinwguan",
+  "path": "src/tt_um_sap_1.v",
+  "sha256": "b56d1824a4eea4db0e9db14b6145df025d57364372e87d6a44730d8727a1329f",
+  "modules": [
+   "tt_um_sap_1"
+  ],
+  "input_bits": 19,
+  "logic_lines": 19,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "sap_1",
+    "file": "src/sap_1.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "luisquezada93_-tt06-ALU-Decoders-Luis@c38b4b759d48",
+  "author_family": "luisquezada93",
+  "path": "src/ALU3B.v",
+  "sha256": "eb337561c73669e55a49726a0de5588208350a779999222a5303111a48f9c883",
+  "modules": [
+   "ALU3B"
+  ],
+  "input_bits": 8,
+  "logic_lines": 16,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H2: 3-bit ALU"
+ },
+ {
+  "source_list": "A1",
+  "repo": "luisquezada93_-tt06-ALU-Decoders-Luis@c38b4b759d48",
+  "author_family": "luisquezada93",
+  "path": "src/Decod_Gray.v",
+  "sha256": "f54da5fd0650d06438eb034d5d600c9591d81ebb5f4b93e4380ad611e981683a",
+  "modules": [
+   "Decod_Gray"
+  ],
+  "input_bits": 4,
+  "logic_lines": 27,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H2/H6: Gray decode table"
+ },
+ {
+  "source_list": "A1",
+  "repo": "luisquezada93_-tt06-ALU-Decoders-Luis@c38b4b759d48",
+  "author_family": "luisquezada93",
+  "path": "src/Decod_Octal.v",
+  "sha256": "d521e6a452cf611b39e1c02868c1819d5dec024dd29dc9f62d879daea03df0db",
+  "modules": [
+   "Decod_Octal"
+  ],
+  "input_bits": 4,
+  "logic_lines": 27,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H6: octal-to-segment table"
+ },
+ {
+  "source_list": "A1",
+  "repo": "luisquezada93_-tt06-ALU-Decoders-Luis@c38b4b759d48",
+  "author_family": "luisquezada93",
+  "path": "src/Mux2_1_14b.v",
+  "sha256": "79e8aa79e086aa5e0b94f3ac5e7fbe63071e127f216ae0782968b23b768c9650",
+  "modules": [
+   "Mux2_1_14b"
+  ],
+  "input_bits": 29,
+  "logic_lines": 14,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H1: 2:1 mux"
+ },
+ {
+  "source_list": "A1",
+  "repo": "luisquezada93_-tt06-ALU-Decoders-Luis@c38b4b759d48",
+  "author_family": "luisquezada93",
+  "path": "src/Proyecto_Final.v",
+  "sha256": "1a9d98fa650964310395d8288dd20d205c3b3b870382d3b4cb2e3e627dfd9283",
+  "modules": [
+   "Proyecto_Final"
+  ],
+  "input_bits": 9,
+  "logic_lines": 18,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL 4 dependencies (>3)",
+  "dependencies": [
+   {
+    "module": "ALU3B",
+    "file": "src/ALU3B.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   },
+   {
+    "module": "Decod_Gray",
+    "file": "src/Decod_Gray.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   },
+   {
+    "module": "Decod_Octal",
+    "file": "src/Decod_Octal.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   },
+   {
+    "module": "Mux2_1_14b",
+    "file": "src/Mux2_1_14b.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   }
+  ],
+  "header_first_lines": [
+   "//Variables de apoyo de se\u00f1ales tipo Wire"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "matztron_tt06-PAL@f0a64eb707d5",
+  "author_family": "matztron",
+  "path": "src/PAL.v",
+  "sha256": "dcfdb120d1f30df5c3b3103fd0ca6ea4e66d184226945ddeed15ef8fb9380d76",
+  "modules": [
+   "PAL"
+  ],
+  "input_bits": 12,
+  "logic_lines": 73,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL 4 dependencies (>3)",
+  "dependencies": [
+   {
+    "module": "crosspoint",
+    "file": "src/crosspoint.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   },
+   {
+    "module": "reduce_and",
+    "file": "src/reduce_and.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   },
+   {
+    "module": "reduce_or",
+    "file": "src/reduce_or.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   },
+   {
+    "module": "sr",
+    "file": "src/sr.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "matztron_tt06-PAL@f0a64eb707d5",
+  "author_family": "matztron",
+  "path": "src/crosspoint.v",
+  "sha256": "b1c92e696f8267a27ffdb09d32e1046ad38492dd3dae20202d9c875a5e4c2220",
+  "modules": [
+   "crosspoint"
+  ],
+  "input_bits": 2,
+  "logic_lines": 15,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H1: single gate"
+ },
+ {
+  "source_list": "A1",
+  "repo": "matztron_tt06-PAL@f0a64eb707d5",
+  "author_family": "matztron",
+  "path": "src/reduce_and.v",
+  "sha256": "89daae815bac20b07fe3219783bc4bf136b9efaec659e8a7356cb23d18672a75",
+  "modules": [
+   "reduce_and"
+  ],
+  "input_bits": 4,
+  "logic_lines": 19,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "resolvable only if every dependency also had licence evidence (they also lack per-file headers)",
+  "dependencies": [
+   {
+    "module": "stride",
+    "file": "src/stride.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H1: AND reduction"
+ },
+ {
+  "source_list": "A1",
+  "repo": "matztron_tt06-PAL@f0a64eb707d5",
+  "author_family": "matztron",
+  "path": "src/reduce_or.v",
+  "sha256": "bde154cc3fa539cb462a3e51975b68ed359049295ae2d1c63d2e84a37bd43fd4",
+  "modules": [
+   "reduce_or"
+  ],
+  "input_bits": 4,
+  "logic_lines": 10,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H1: OR reduction"
+ },
+ {
+  "source_list": "A1",
+  "repo": "matztron_tt06-PAL@f0a64eb707d5",
+  "author_family": "matztron",
+  "path": "src/stride.v",
+  "sha256": "05af0d5b4559912dcb074c882a4b03527e3b2af58b75cf949c187d1aac90f721",
+  "modules": [
+   "stride"
+  ],
+  "input_bits": null,
+  "logic_lines": 16,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "unknown width",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [
+   "//parameter OPERATION = \"and\", // either put \"and\" or \"or\""
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "neilbluejohn_tt07-micro-mult@76516adea73d",
+  "author_family": "neilbluejohn",
+  "path": "src/ALU.v",
+  "sha256": "8f32ce0e486250c59cca63e202abebb84dd6a41cb8aa3697a18f6bdce814e726",
+  "modules": [
+   "ALU"
+  ],
+  "input_bits": 19,
+  "logic_lines": 12,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [
+   "// ALU for instructions specified"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H2: 8-bit ALU without flags (ALU class collected)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "neilbluejohn_tt07-micro-mult@76516adea73d",
+  "author_family": "neilbluejohn",
+  "path": "src/ControlUnit.v",
+  "sha256": "5c895bc42d882c386dd5fbd47f9650a71460f068b704f646feab66eeb436d235",
+  "modules": [
+   "ControlUnit"
+  ],
+  "input_bits": 3,
+  "logic_lines": 10,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL 5 dependencies (>3)",
+  "dependencies": [
+   {
+    "module": "Decoder",
+    "file": "src/Decoder.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   },
+   {
+    "module": "MicroCodeROM",
+    "file": "src/MicroCodeROM.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   },
+   {
+    "module": "ProgramCounter",
+    "file": "src/ProgramCounter.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial",
+     "A3 size 7"
+    ]
+   },
+   {
+    "module": "RegFour",
+    "file": "src/RegFour.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial",
+     "A3 size 8"
+    ]
+   },
+   {
+    "module": "TimingGenerator",
+    "file": "src/TimingGenerator.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial",
+     "A3 size 8"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "neilbluejohn_tt07-micro-mult@76516adea73d",
+  "author_family": "neilbluejohn",
+  "path": "src/DataPath.v",
+  "sha256": "558511537a8f3281e0f6d17ef29849c30ff43d0bb6cc2ec9e049f24bf2245a1b",
+  "modules": [
+   "DataPath"
+  ],
+  "input_bits": 23,
+  "logic_lines": 15,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL 6 dependencies (>3)",
+  "dependencies": [
+   {
+    "module": "ALU",
+    "file": "src/ALU.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   },
+   {
+    "module": "Mux2to1V1",
+    "file": "src/Mux2to1V1.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A3 size 3"
+    ]
+   },
+   {
+    "module": "Mux2to1V2",
+    "file": "src/Mux2to1V2.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A3 size 4"
+    ]
+   },
+   {
+    "module": "RegEight",
+    "file": "src/RegEight.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial",
+     "A3 size 8"
+    ]
+   },
+   {
+    "module": "RegFour",
+    "file": "src/RegFour.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial",
+     "A3 size 8"
+    ]
+   },
+   {
+    "module": "UniversalShiftReg",
+    "file": "src/UniversalShiftReg.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   }
+  ],
+  "header_first_lines": [
+   "// Datapath Unit"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "neilbluejohn_tt07-micro-mult@76516adea73d",
+  "author_family": "neilbluejohn",
+  "path": "src/Decoder.v",
+  "sha256": "f2f1f782721fcc3ff34d52efa20b3a3af29ab310378d2149eefd847e20f64a92",
+  "modules": [
+   "Decoder"
+  ],
+  "input_bits": 6,
+  "logic_lines": 38,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [
+   "// Decode each instruction with a 4-to-1 decoder",
+   "// Produce the control signals C0 to C12 from a control truth table",
+   "// For execution commands (register enables) AND with T2"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H6: microcode decode table"
+ },
+ {
+  "source_list": "A1",
+  "repo": "neilbluejohn_tt07-micro-mult@76516adea73d",
+  "author_family": "neilbluejohn",
+  "path": "src/MicroCodeROM.v",
+  "sha256": "a707e764bfcdf91517c90ea85281ebfeef128f7871b84de7118312676705a67d",
+  "modules": [
+   "MicroCodeROM"
+  ],
+  "input_bits": 5,
+  "logic_lines": 37,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H6: ROM table"
+ },
+ {
+  "source_list": "A1",
+  "repo": "sreeramtirumalasetty_major@6b0a6abe2462",
+  "author_family": "sreeramtirumalasetty",
+  "path": "src/booth_encoding.v",
+  "sha256": "878bf425188df8eaa39464dbe4a1e75d665cb509351252e10d73d422d63d8495",
+  "modules": [
+   "booth_encoding"
+  ],
+  "input_bits": 3,
+  "logic_lines": 20,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "decoder_3_8",
+    "file": "src/project.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=5",
+     "A2 sequential/initial",
+     "A3 size 241"
+    ]
+   }
+  ],
+  "header_first_lines": [
+   "//////////////////////////////////////////////////////////////////////////////////",
+   "// Company:",
+   "// Engineer:",
+   "//"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A1",
+  "repo": "sreeramtirumalasetty_major@6b0a6abe2462",
+  "author_family": "sreeramtirumalasetty",
+  "path": "src/cla.v",
+  "sha256": "b0709a1efca188da56508eb8ae112438d4513c3893bc4e0689a0d9da2786f919",
+  "modules": [
+   "cla"
+  ],
+  "input_bits": 31,
+  "logic_lines": 62,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [
+   "//////////////////////////////////////////////////////////////////////////////////",
+   "// Company:",
+   "// Engineer:",
+   "//"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H1: plain 15-bit carry-lookahead adder"
+ },
+ {
+  "source_list": "A1",
+  "repo": "sreeramtirumalasetty_major@6b0a6abe2462",
+  "author_family": "sreeramtirumalasetty",
+  "path": "src/decoder_3_8.v",
+  "sha256": "3b56993afa24696dc1a5ebb49d104b7b9ed093a7e0e7e138843cf1f37dd7f569",
+  "modules": [
+   "decoder_3_8"
+  ],
+  "input_bits": 3,
+  "logic_lines": 18,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [
+   "//////////////////////////////////////////////////////////////////////////////////",
+   "// Company:",
+   "// Engineer:",
+   "//"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H1/H2: 3-to-8 decoder (index-to-one-hot class)"
+ },
+ {
+  "source_list": "A3",
+  "repo": "JamesTimothyMeech_TT06-beta@52f9da938c72",
+  "author_family": "JamesTimothyMeech",
+  "path": "src/project.v",
+  "sha256": "eeb9a99998f590b90a579863444dea6e9c4cbf4e95785a93f9119376546a6055",
+  "modules": [
+   "tt_um_wokwi_395134712676183041"
+  ],
+  "input_bits": 19,
+  "logic_lines": 115,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "dff_cell",
+    "file": "src/cells.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=9",
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "not_cell",
+    "file": "src/cells.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=9",
+     "A2 sequential/initial"
+    ]
+   }
+  ],
+  "header_first_lines": [
+   "/* Automatically generated from https://wokwi.com/projects/395134712676183041 */"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A3",
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "author_family": "arghunter",
+  "path": "src/adder5bit16way.v",
+  "sha256": "963a9dcff8db16f3facb3a0337cb75bb6c5ae0f45efd15749c670c47aaf96c96",
+  "modules": [
+   "adder5bit16way"
+  ],
+  "input_bits": 16,
+  "logic_lines": 11,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H2: population count of 16 bits (popcount class)"
+ },
+ {
+  "source_list": "A3",
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "author_family": "arghunter",
+  "path": "src/cic.v",
+  "sha256": "44bf7d11e57674f31259cd72fb3f2872dee7b188ed69b3dfadb14465c5a44b34",
+  "modules": [
+   "cic"
+  ],
+  "input_bits": 8,
+  "logic_lines": 40,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "integrator",
+    "file": "src/integrator.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "op_differentiator",
+    "file": "src/op_differentiator.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   }
+  ],
+  "header_first_lines": [
+   "// `include \"incrementor.v\"",
+   "// `include \"integrator.v\"",
+   "// `include \"op_differentiator.v\""
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A3",
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "author_family": "arghunter",
+  "path": "src/multi_ddr_to_sdr.v",
+  "sha256": "a8f269745c0ff2f11db453e9f4c20bc08b19c459e4c6b666a3a2f8428578251e",
+  "modules": [
+   "multi_ddr_to_sdr"
+  ],
+  "input_bits": 10,
+  "logic_lines": 20,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "ddr_to_sdr",
+    "file": "src/ddr_to_sdr.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   }
+  ],
+  "header_first_lines": [
+   "// `include \"ddr_to_sdr.v\""
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A3",
+  "repo": "arghunter_CIC-Filter-Verilog@dbdd7c07f17e",
+  "author_family": "arghunter",
+  "path": "src/mux.v",
+  "sha256": "93fc4379405810d1b0220def762ffb251de13c28e411f87f7bc68ae9efa1b0e0",
+  "modules": [
+   "mux4to1"
+  ],
+  "input_bits": 98,
+  "logic_lines": 13,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "FAIL 98 inputs",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A3",
+  "repo": "arghunter_Customizable-PDM-Cross-Correlator-ASIC@afff7fd117bc",
+  "author_family": "arghunter",
+  "path": "src/demux.v",
+  "sha256": "0cb20913133c56bbe8ef7174210a7f00a6f5ee39a482b858321054b473588796",
+  "modules": [
+   "demux1to2"
+  ],
+  "input_bits": 16,
+  "logic_lines": 17,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [
+   "// Using a continuous assignment to implement the multiplexer logic"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H1: demultiplexer"
+ },
+ {
+  "source_list": "A3",
+  "repo": "arghunter_Customizable-PDM-Pitch-Filter-ASIC@46eff6807644",
+  "author_family": "arghunter",
+  "path": "src/demux.v",
+  "sha256": "0cb20913133c56bbe8ef7174210a7f00a6f5ee39a482b858321054b473588796",
+  "modules": [
+   "demux1to2"
+  ],
+  "input_bits": 16,
+  "logic_lines": 17,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [
+   "// Using a continuous assignment to implement the multiplexer logic"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H1; duplicate of the cross-correlator demux"
+ },
+ {
+  "source_list": "A3",
+  "repo": "arghunter_DDC-Digital-to-DIgital-Converter@73d05d45cedb",
+  "author_family": "arghunter",
+  "path": "src/ddc_top_level.v",
+  "sha256": "dc2345665984cbe08587c2950faf9e4b04b3f26b90ddd7d58e642c90f2b22133",
+  "modules": [
+   "ddc_top_level"
+  ],
+  "input_bits": 5,
+  "logic_lines": 77,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL 4 dependencies (>3)",
+  "dependencies": [
+   {
+    "module": "cic3_interpolator",
+    "file": "src/cic3_interpolator.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "i2s_rx_64x",
+    "file": "src/i2s_rx_64x.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "lfsr16",
+    "file": "src/lfsr.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "mod2_dsm",
+    "file": "src/mod2_dsm.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A3",
+  "repo": "calsokk_tt6_drEEm_tEEm_ppca@29e983233831",
+  "author_family": "calsokk",
+  "path": "src/controls.v",
+  "sha256": "83f28bac7dce2d48908144a4348c5de1ccab31f44fc28c8ddbaec5c5c6942302",
+  "modules": [
+   "controls"
+  ],
+  "input_bits": 9,
+  "logic_lines": 47,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "dffre",
+    "file": "src/ff_lib.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=3",
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "one_pulse",
+    "file": "src/one_pulse.v",
+    "status": "excluded_licence",
+    "reasons": [
+     "A5 no per-file licence"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A3",
+  "repo": "calsokk_tt6_drEEm_tEEm_ppca@29e983233831",
+  "author_family": "calsokk",
+  "path": "src/one_pulse.v",
+  "sha256": "085f6a59370f4d6d4faa1b50d1eb96bbe651efbc6421d2582beb30e53bfeff74",
+  "modules": [
+   "one_pulse"
+  ],
+  "input_bits": 4,
+  "logic_lines": 17,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "dffr",
+    "file": "src/ff_lib.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=3",
+     "A2 sequential/initial"
+    ]
+   }
+  ],
+  "header_first_lines": [
+   "//  one_pulse",
+   "//  26-Jan-2007 David Black-Schaffer",
+   "//   Simple one_pulse module.",
+   "//   Asserts out for one cycle when the input goes high."
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A3",
+  "repo": "calsokk_tt6_drEEm_tEEm_ppca@29e983233831",
+  "author_family": "calsokk",
+  "path": "src/pos_aim.v",
+  "sha256": "57f75bd7c44f0cfde0d35a24ef5a6b49a30ed063075b5c6cadfdefcf0ab1c11b",
+  "modules": [
+   "pos_aim"
+  ],
+  "input_bits": 7,
+  "logic_lines": 79,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "dffre",
+    "file": "src/ff_lib.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=3",
+     "A2 sequential/initial"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A3",
+  "repo": "calsokk_tt6_drEEm_tEEm_ppca@29e983233831",
+  "author_family": "calsokk",
+  "path": "src/target_gen.v",
+  "sha256": "1b03aa2b7077aaf7b0da787064e4b611a53a982c6bc65738e21666ef795929f9",
+  "modules": [
+   "target_gen"
+  ],
+  "input_bits": 5,
+  "logic_lines": 47,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "dffre",
+    "file": "src/ff_lib.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=3",
+     "A2 sequential/initial"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A3",
+  "repo": "calsokk_tt6_drEEm_tEEm_ppca@29e983233831",
+  "author_family": "calsokk",
+  "path": "src/trajectory_calc.v",
+  "sha256": "34d0c60f6ec5696d30b34e2683f7a3caee7658412c33aeddd5ae1bdaa1f120cc",
+  "modules": [
+   "trajectory_calc"
+  ],
+  "input_bits": 30,
+  "logic_lines": 136,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "dffre",
+    "file": "src/ff_lib.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=3",
+     "A2 sequential/initial"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A3",
+  "repo": "dpetrisko_tt07-dll@28cf9aeaa0ad",
+  "author_family": "dpetrisko",
+  "path": "src/bsg_clk_dly_gen.sv",
+  "sha256": "aace810732f0e0f6b86f444f7f822f77bf6ff9d10b915e2a43f97c39c2039596",
+  "modules": [
+   "bsg_clk_dly_gen"
+  ],
+  "input_bits": null,
+  "logic_lines": 130,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "unknown width",
+  "A7": "FAIL 7 dependencies (>3)",
+  "dependencies": [
+   {
+    "module": "bsg_clk_gen_osc_v3",
+    "file": null,
+    "status": "NOT FOUND in repo",
+    "reasons": null
+   },
+   {
+    "module": "bsg_counter_clear_up",
+    "file": null,
+    "status": "NOT FOUND in repo",
+    "reasons": null
+   },
+   {
+    "module": "bsg_counter_clock_downsample",
+    "file": null,
+    "status": "NOT FOUND in repo",
+    "reasons": null
+   },
+   {
+    "module": "bsg_dmc_dly_line_v3",
+    "file": null,
+    "status": "NOT FOUND in repo",
+    "reasons": null
+   },
+   {
+    "module": "bsg_lfsr_div30",
+    "file": "src/project.sv2v.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=48",
+     "A2 sequential/initial",
+     "A3 size 2778"
+    ]
+   },
+   {
+    "module": "bsg_tag_master_decentralized",
+    "file": null,
+    "status": "NOT FOUND in repo",
+    "reasons": null
+   },
+   {
+    "include": "include:bsg_defines.sv,bsg_chip_defines.svh,bsg_clk_gen.svh"
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "bsg_chip_defines; bsg_chip_pkg; bsg_chip_tag_lines_s; bsg_chip_tag_local_els_gp; bsg_clk_dly_gen; bsg_clk_gen; bsg_clk_gen_ds_tag_payload_s; bsg_clk_gen_osc_v; bsg_counter_clear_up; bsg_counter_clock_",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A3",
+  "repo": "dpetrisko_tt07-dll@28cf9aeaa0ad",
+  "author_family": "dpetrisko",
+  "path": "src/bsg_defines.sv",
+  "sha256": "e25ffb9ea3528a873fbfc6416c3726ef478dd958dbf66c031ba0510cc21c5a3a",
+  "modules": [
+   "fn"
+  ],
+  "input_bits": 0,
+  "logic_lines": 122,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not a module (defines); BaseJump STL derived"
+ },
+ {
+  "source_list": "A3",
+  "repo": "dpetrisko_tt07-dll@28cf9aeaa0ad",
+  "author_family": "dpetrisko",
+  "path": "src/bsg_nonsynth_delay_line.sv",
+  "sha256": "f723ed3e793495d17199d32292f9548b72cb677deb6d5bf25ba46adb18f02331",
+  "modules": [
+   "bsg_nonsynth_delay_line"
+  ],
+  "input_bits": 1,
+  "logic_lines": 10,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "bsg_nonsynth_delay_line",
+  "hand_rules": "simulation-only delay model (non-synthesisable); BaseJump-derived"
+ },
+ {
+  "source_list": "A3",
+  "repo": "emmyz00_Obstacle-Detector@04e008c35a39",
+  "author_family": "emmyz00",
+  "path": "src/obstacle_detection.v",
+  "sha256": "25df107c545517ca6bc700f551d72ef8f6cbc8f9073fd91e5c5787c0be8b7749",
+  "modules": [
+   "obstacle_detection"
+  ],
+  "input_bits": 3,
+  "logic_lines": 28,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H1: 3-input logic"
+ },
+ {
+  "source_list": "A3",
+  "repo": "htfab_unigate-wokwi@f1e4d11192b8",
+  "author_family": "htfab",
+  "path": "src/tt_um_wokwi_395614106833794049.v",
+  "sha256": "465b3d12d8dbf1ae12ff2209fa1222de033a436ad7e724a087de8690db20cffd",
+  "modules": [
+   "tt_um_wokwi_395614106833794049"
+  ],
+  "input_bits": 19,
+  "logic_lines": 28,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "generated from a Wokwi schematic (generated code)"
+ },
+ {
+  "source_list": "A3",
+  "repo": "ignaciosim_tt06-triple-watchdog@f62814ae2822",
+  "author_family": "ignaciosim",
+  "path": "src/triple_watchdog.v",
+  "sha256": "eb519961c9633a06c18294ba61f9504a6edd246c6d2a5241d939c42ffe60444b",
+  "modules": [
+   "tt_um_triple_watchdog"
+  ],
+  "input_bits": 19,
+  "logic_lines": 32,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "watchdog",
+    "file": "src/watchdog.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A2 sequential/initial"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A3",
+  "repo": "kb2ghz_tt_um_kb2ghz_xalu@6c15857217bd",
+  "author_family": "kb2ghz",
+  "path": "src/tt_um_kb2ghz_xalu.v",
+  "sha256": "db9848d67d5a39d892244ecfca1afa2f2f459dd22e86e494c0cc640309017945",
+  "modules": [
+   "tt_um_kb2ghz_xalu"
+  ],
+  "input_bits": 19,
+  "logic_lines": 101,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "pass (single file)",
+  "dependencies": [],
+  "header_first_lines": [
+   "// 4-bit ALU slice design",
+   "// Mike McCann 7/5/2024",
+   "// tested on an Altera/Intel Cyclone II EP2C20F484C7 FPGA"
+  ],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "H2-borderline: 4-bit bit-slice ALU with left/right carries, ones'-complement mode, equality and +/-zero detect; ALU class collected"
+ },
+ {
+  "source_list": "A3",
+  "repo": "maxluppe_tt07_maxluppe_NIST@3995571b501a",
+  "author_family": "maxluppe",
+  "path": "src/NIST_SP_800_22.v",
+  "sha256": "0c6e7a238b1c7a92ed58fdc8325ee0f853042c8a737c96c37cfe67bb0ec3b7d5",
+  "modules": [
+   "NIST_SP_800_22"
+  ],
+  "input_bits": 3,
+  "logic_lines": 27,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL 4 dependencies (>3)",
+  "dependencies": [
+   {
+    "module": "NIST01",
+    "file": "src/NIST01.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=4",
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "NIST02",
+    "file": "src/NIST02.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=4",
+     "A2 sequential/initial"
+    ]
+   },
+   {
+    "module": "NIST03",
+    "file": "src/NIST03.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=5",
+     "A2 sequential/initial",
+     "A3 size 373"
+    ]
+   },
+   {
+    "module": "NIST04",
+    "file": "src/NIST04.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=9",
+     "A2 sequential/initial",
+     "A3 size 499"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ },
+ {
+  "source_list": "A3",
+  "repo": "maxluppe_tt07_maxluppe_NIST@3995571b501a",
+  "author_family": "maxluppe",
+  "path": "src/alfsr_delay_line.v",
+  "sha256": "a09de79f5c91fa420a14078539c4948cad88b4594409a1b9d077b0ec5c250b16",
+  "modules": [
+   "delay_line"
+  ],
+  "input_bits": 4,
+  "logic_lines": 82,
+  "A1_A3_A6": "pass (enumerator)",
+  "A4": "pass",
+  "A7": "FAIL: a dependency is sequential, multi-module or absent",
+  "dependencies": [
+   {
+    "module": "buf02",
+    "file": "src/alfsr_modules.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=9"
+    ]
+   },
+   {
+    "module": "mux21",
+    "file": "src/alfsr_modules.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=9"
+    ]
+   },
+   {
+    "module": "mux21_ni",
+    "file": "src/alfsr_modules.v",
+    "status": "auto_excluded",
+    "reasons": [
+     "A1 modules=9"
+    ]
+   }
+  ],
+  "header_first_lines": [],
+  "template_placeholder_header": false,
+  "derived_from_note": "",
+  "hand_rules": "not reached (fails A4 or A7)"
+ }
+]

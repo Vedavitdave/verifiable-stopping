@@ -1,0 +1,426 @@
+{
+  "all_decisions": {
+    "rows": 434,
+    "tasks": 35,
+    "arms": {
+      "history": {
+        "brier": 0.16071036275809145,
+        "per_group_brier": {
+          "core_usb_host": 0.31069080729342496,
+          "cvw": 0.2476789042820274,
+          "family:ettus": 0.15378237157760452,
+          "family:gisselquist": 0.1529063083715911,
+          "family:jamieiles": 0.04569886965040109,
+          "family:jotego": 0.09459319044203147,
+          "family:muehlbachler-jku": 0.46906375742483875,
+          "family:or_encoder_overlap": 0.3170586526835774,
+          "family:pulp-platform": 0.17836305811924802,
+          "family:thead": 0.1048397079344067,
+          "opentitan": 0.20137119338743373,
+          "present_encryptor": 0.05870248489391863,
+          "secworks": 0.03234436159325251,
+          "serv": 0.07714072845188884,
+          "verilog-axis": 0.1523018965457131,
+          "verilog_fixed_point_math_library": 0.15673186957275195
+        }
+      },
+      "history_text": {
+        "brier": 0.14945861757557266,
+        "per_group_brier": {
+          "core_usb_host": 0.30925042525195023,
+          "cvw": 0.25152892019076706,
+          "family:ettus": 0.14822101268000276,
+          "family:gisselquist": 0.2123173759070896,
+          "family:jamieiles": 0.014051609183611327,
+          "family:jotego": 0.08464154968898394,
+          "family:muehlbachler-jku": 0.5339579584932201,
+          "family:or_encoder_overlap": 0.22675965858351008,
+          "family:pulp-platform": 0.2020789432863767,
+          "family:thead": 0.09213079396405313,
+          "opentitan": 0.168085721787548,
+          "present_encryptor": 0.0202615124669201,
+          "secworks": 0.011149968609680665,
+          "serv": 0.06612003574324193,
+          "verilog-axis": 0.13995263362810798,
+          "verilog_fixed_point_math_library": 0.1707139706443891
+        }
+      },
+      "history_text_previous_reflection": {
+        "brier": 0.14827785646473743,
+        "per_group_brier": {
+          "core_usb_host": 0.2564857621916542,
+          "cvw": 0.24072651103890363,
+          "family:ettus": 0.1500693138503772,
+          "family:gisselquist": 0.19051653766072366,
+          "family:jamieiles": 0.03365391396978392,
+          "family:jotego": 0.0806559032741825,
+          "family:muehlbachler-jku": 0.5159512453593433,
+          "family:or_encoder_overlap": 0.2402115383302528,
+          "family:pulp-platform": 0.1906711318492838,
+          "family:thead": 0.09618054290311645,
+          "opentitan": 0.17597227010435015,
+          "present_encryptor": 0.017511800567449776,
+          "secworks": 0.021943872698190068,
+          "serv": 0.0888808332038145,
+          "verilog-axis": 0.13540489623015048,
+          "verilog_fixed_point_math_library": 0.1701750179761283
+        }
+      },
+      "history_sim_formal": {
+        "brier": 0.17128546535302025,
+        "per_group_brier": {
+          "core_usb_host": 0.25088289383287954,
+          "cvw": 0.2376959179844739,
+          "family:ettus": 0.1547648860073644,
+          "family:gisselquist": 0.3301496809889615,
+          "family:jamieiles": 0.03351554318681383,
+          "family:jotego": 0.08396333270907147,
+          "family:muehlbachler-jku": 0.49776164076484786,
+          "family:or_encoder_overlap": 0.2686864295821545,
+          "family:pulp-platform": 0.3553509394112961,
+          "family:thead": 0.10720785752110878,
+          "opentitan": 0.1811052946551188,
+          "present_encryptor": 0.10009430147922131,
+          "secworks": 0.02995554019902009,
+          "serv": 0.0748888788838663,
+          "verilog-axis": 0.10235689510295456,
+          "verilog_fixed_point_math_library": 0.14600257350790288
+        }
+      },
+      "history_sim_formal_text": {
+        "brier": 0.16767384040877076,
+        "per_group_brier": {
+          "core_usb_host": 0.2220812826744539,
+          "cvw": 0.24126099133661882,
+          "family:ettus": 0.14636768253350596,
+          "family:gisselquist": 0.30337548545758347,
+          "family:jamieiles": 0.015576858027926714,
+          "family:jotego": 0.08034016146792186,
+          "family:muehlbachler-jku": 0.5980511395108158,
+          "family:or_encoder_overlap": 0.254778946735698,
+          "family:pulp-platform": 0.3955785066803798,
+          "family:thead": 0.10275332292543891,
+          "opentitan": 0.15400010240164297,
+          "present_encryptor": 0.041325821937821666,
+          "secworks": 0.013785623142566816,
+          "serv": 0.06591899540531966,
+          "verilog-axis": 0.14235479516728966,
+          "verilog_fixed_point_math_library": 0.16867318972697942
+        }
+      }
+    }
+  },
+  "checked_only": {
+    "rows": 176,
+    "tasks": 28,
+    "arms": {
+      "history": {
+        "brier": 0.209951585722479,
+        "per_group_brier": {
+          "core_usb_host": 0.20104463105252404,
+          "cvw": 0.32869887436894274,
+          "family:ettus": 0.09898531655373184,
+          "family:gisselquist": 0.26941420133098143,
+          "family:jotego": 0.13162999158263003,
+          "family:muehlbachler-jku": 0.5698111586279954,
+          "family:or_encoder_overlap": 0.5211402477146557,
+          "family:pulp-platform": 0.1701701105245737,
+          "family:thead": 0.13018344388405173,
+          "opentitan": 0.2751288904925953,
+          "serv": 0.01587052840128133,
+          "verilog-axis": 0.1661339534875652,
+          "verilog_fixed_point_math_library": 0.01740587426023717
+        }
+      },
+      "history_text": {
+        "brier": 0.20007688981534846,
+        "per_group_brier": {
+          "core_usb_host": 0.1299833190186552,
+          "cvw": 0.32218074058473,
+          "family:ettus": 0.08661950436573437,
+          "family:gisselquist": 0.30363801283617836,
+          "family:jotego": 0.11561189562390828,
+          "family:muehlbachler-jku": 0.5942575558188625,
+          "family:or_encoder_overlap": 0.500534356725184,
+          "family:pulp-platform": 0.1556046647600864,
+          "family:thead": 0.1262846182154387,
+          "opentitan": 0.23852428175818444,
+          "serv": 0.011783328499576404,
+          "verilog-axis": 0.16011641404212562,
+          "verilog_fixed_point_math_library": 0.022456879252361527
+        }
+      },
+      "history_text_previous_reflection": {
+        "brier": 0.21047536434192726,
+        "per_group_brier": {
+          "core_usb_host": 0.18370726812809188,
+          "cvw": 0.38258587932054455,
+          "family:ettus": 0.07723086261310948,
+          "family:gisselquist": 0.3325778187805392,
+          "family:jotego": 0.12007604546153632,
+          "family:muehlbachler-jku": 0.5994915554542781,
+          "family:or_encoder_overlap": 0.560568257229942,
+          "family:pulp-platform": 0.23860479962589043,
+          "family:thead": 0.11636833839014413,
+          "opentitan": 0.20248141366864209,
+          "serv": 0.0076151034885928864,
+          "verilog-axis": 0.10282826922611293,
+          "verilog_fixed_point_math_library": 0.03428202401529227
+        }
+      },
+      "history_sim_formal": {
+        "brier": 0.2651428984739027,
+        "per_group_brier": {
+          "core_usb_host": 0.06520852440010165,
+          "cvw": 0.2746510127542268,
+          "family:ettus": 0.11528531040367632,
+          "family:gisselquist": 0.4829829881537928,
+          "family:jotego": 0.12159283397775549,
+          "family:muehlbachler-jku": 0.6538624070571124,
+          "family:or_encoder_overlap": 0.46223971156254823,
+          "family:pulp-platform": 0.6425430846890852,
+          "family:thead": 0.1708738835592917,
+          "opentitan": 0.3035783709853867,
+          "serv": 0.0028315487521933516,
+          "verilog-axis": 0.2084854192044926,
+          "verilog_fixed_point_math_library": 0.06657824292424908
+        }
+      },
+      "history_sim_formal_text": {
+        "brier": 0.26228713146822874,
+        "per_group_brier": {
+          "core_usb_host": 0.04886494688649825,
+          "cvw": 0.27702971980942237,
+          "family:ettus": 0.12282668124750679,
+          "family:gisselquist": 0.4762040039346117,
+          "family:jotego": 0.12790495835416474,
+          "family:muehlbachler-jku": 0.6349982630644573,
+          "family:or_encoder_overlap": 0.4688324099860799,
+          "family:pulp-platform": 0.6425430846890852,
+          "family:thead": 0.16372107524613635,
+          "opentitan": 0.2795963059619043,
+          "serv": 0.0027677867411806142,
+          "verilog-axis": 0.24980257692759789,
+          "verilog_fixed_point_math_library": 0.06418298848609742
+        }
+      }
+    }
+  },
+  "without_qadd": {
+    "rows": 415,
+    "tasks": 34,
+    "arms": {
+      "history": {
+        "brier": 0.1586651051921557,
+        "per_group_brier": {
+          "core_usb_host": 0.2851016048421599,
+          "cvw": 0.25504974871015235,
+          "family:ettus": 0.15592832063339873,
+          "family:gisselquist": 0.15953195764490896,
+          "family:jamieiles": 0.04370943529977673,
+          "family:jotego": 0.08808824540062607,
+          "family:muehlbachler-jku": 0.48069885545139396,
+          "family:or_encoder_overlap": 0.2959965328651276,
+          "family:pulp-platform": 0.15995804092402077,
+          "family:thead": 0.10893562975844795,
+          "opentitan": 0.2154032903938814,
+          "present_encryptor": 0.029032499015746026,
+          "secworks": 0.04582230547386395,
+          "serv": 0.07553019237646744,
+          "verilog-axis": 0.1485041977590057
+        }
+      },
+      "history_text": {
+        "brier": 0.14359836037843343,
+        "per_group_brier": {
+          "core_usb_host": 0.2734932794508899,
+          "cvw": 0.245716501890283,
+          "family:ettus": 0.1313710150138846,
+          "family:gisselquist": 0.1849089419381821,
+          "family:jamieiles": 0.012082699846308238,
+          "family:jotego": 0.0805539260555761,
+          "family:muehlbachler-jku": 0.5608909507446733,
+          "family:or_encoder_overlap": 0.20025924768026057,
+          "family:pulp-platform": 0.20404728005735323,
+          "family:thead": 0.09654362126732148,
+          "opentitan": 0.1749207627724573,
+          "present_encryptor": 0.007930969485211587,
+          "secworks": 0.01154130572913912,
+          "serv": 0.06838978114403224,
+          "verilog-axis": 0.1312588521042163
+        }
+      },
+      "history_text_previous_reflection": {
+        "brier": 0.14271292535121408,
+        "per_group_brier": {
+          "core_usb_host": 0.2380901721892471,
+          "cvw": 0.24427914039108176,
+          "family:ettus": 0.14588240179863712,
+          "family:gisselquist": 0.15202619690908892,
+          "family:jamieiles": 0.02510662891975907,
+          "family:jotego": 0.07889187668480535,
+          "family:muehlbachler-jku": 0.545205014965092,
+          "family:or_encoder_overlap": 0.20128550939293358,
+          "family:pulp-platform": 0.2079507977951004,
+          "family:thead": 0.09343391468501934,
+          "opentitan": 0.1914641254521793,
+          "present_encryptor": 0.007768487172444819,
+          "secworks": 0.021977860438349067,
+          "serv": 0.09024960670871687,
+          "verilog-axis": 0.11792705032054704
+        }
+      },
+      "history_sim_formal": {
+        "brier": 0.16944058216370628,
+        "per_group_brier": {
+          "core_usb_host": 0.26206651266951997,
+          "cvw": 0.24779546136462655,
+          "family:ettus": 0.16783211481303728,
+          "family:gisselquist": 0.23979464660676178,
+          "family:jamieiles": 0.03515851087142966,
+          "family:jotego": 0.08740084346500036,
+          "family:muehlbachler-jku": 0.49928679418435357,
+          "family:or_encoder_overlap": 0.2628061849924292,
+          "family:pulp-platform": 0.3700155096884569,
+          "family:thead": 0.10850930199931053,
+          "opentitan": 0.17175755460502662,
+          "present_encryptor": 0.07178894831718931,
+          "secworks": 0.03266768296490798,
+          "serv": 0.07364476458306207,
+          "verilog-axis": 0.14782972145224213
+        }
+      },
+      "history_sim_formal_text": {
+        "brier": 0.16184219738321207,
+        "per_group_brier": {
+          "core_usb_host": 0.22753644343315327,
+          "cvw": 0.23078048007150698,
+          "family:ettus": 0.12751469596845605,
+          "family:gisselquist": 0.3060228718445052,
+          "family:jamieiles": 0.014333884356474674,
+          "family:jotego": 0.07523351243282068,
+          "family:muehlbachler-jku": 0.5917591113547839,
+          "family:or_encoder_overlap": 0.24086043214686248,
+          "family:pulp-platform": 0.3845805848421505,
+          "family:thead": 0.09891713822669117,
+          "opentitan": 0.14538253908473983,
+          "present_encryptor": 0.016639756062697207,
+          "secworks": 0.012361309116591055,
+          "serv": 0.06692439389443822,
+          "verilog-axis": 0.17273259147926467
+        }
+      }
+    }
+  },
+  "without_near_duplicate": {
+    "rows": 428,
+    "tasks": 34,
+    "arms": {
+      "history": {
+        "brier": 0.15846363373914296,
+        "per_group_brier": {
+          "core_usb_host": 0.3393426018159297,
+          "cvw": 0.2422396324982803,
+          "family:ettus": 0.14343468945731075,
+          "family:gisselquist": 0.16491887821994722,
+          "family:jamieiles": 0.029599575522469616,
+          "family:jotego": 0.08752370221808072,
+          "family:muehlbachler-jku": 0.4526635442597456,
+          "family:or_encoder_overlap": 0.285784892068682,
+          "family:pulp-platform": 0.2814599000847934,
+          "family:thead": 0.09880466791573413,
+          "opentitan": 0.18673171499586655,
+          "present_encryptor": 0.058614058530265425,
+          "secworks": 0.05610684922435057,
+          "serv": 0.08980496202493618,
+          "verilog-axis": 0.19284788915002204,
+          "verilog_fixed_point_math_library": 0.1561380482388918
+        }
+      },
+      "history_text": {
+        "brier": 0.1454810765807474,
+        "per_group_brier": {
+          "core_usb_host": 0.3342182383518658,
+          "cvw": 0.22545129348525356,
+          "family:ettus": 0.14059139230325227,
+          "family:gisselquist": 0.18383027717791087,
+          "family:jamieiles": 0.006696862576502766,
+          "family:jotego": 0.07470240324123495,
+          "family:muehlbachler-jku": 0.5186800058252314,
+          "family:or_encoder_overlap": 0.17391980345281746,
+          "family:pulp-platform": 0.3031668958538972,
+          "family:thead": 0.08603147783805022,
+          "opentitan": 0.1815862742424011,
+          "present_encryptor": 0.018475069336105165,
+          "secworks": 0.010169063308745176,
+          "serv": 0.07131349424802642,
+          "verilog-axis": 0.1833399443572604,
+          "verilog_fixed_point_math_library": 0.15435101415444732
+        }
+      },
+      "history_text_previous_reflection": {
+        "brier": 0.14903462453335756,
+        "per_group_brier": {
+          "core_usb_host": 0.3041757556627349,
+          "cvw": 0.23016655571266206,
+          "family:ettus": 0.14093810726159983,
+          "family:gisselquist": 0.1490186546237556,
+          "family:jamieiles": 0.015975824426872696,
+          "family:jotego": 0.07735128096104806,
+          "family:muehlbachler-jku": 0.5207748536552724,
+          "family:or_encoder_overlap": 0.20224956988123688,
+          "family:pulp-platform": 0.3265238324361892,
+          "family:thead": 0.09109491968365611,
+          "opentitan": 0.1825404189438176,
+          "present_encryptor": 0.016875857005178536,
+          "secworks": 0.03664702674076516,
+          "serv": 0.09565920017804143,
+          "verilog-axis": 0.17685490703612478,
+          "verilog_fixed_point_math_library": 0.15302698921494606
+        }
+      },
+      "history_sim_formal": {
+        "brier": 0.17888958179592435,
+        "per_group_brier": {
+          "core_usb_host": 0.3127717166012043,
+          "cvw": 0.22738370554055973,
+          "family:ettus": 0.15405447530502198,
+          "family:gisselquist": 0.3263197742156973,
+          "family:jamieiles": 0.03072626883880696,
+          "family:jotego": 0.08706802608833195,
+          "family:muehlbachler-jku": 0.497761249779227,
+          "family:or_encoder_overlap": 0.3221290606379966,
+          "family:pulp-platform": 0.39915279725744895,
+          "family:thead": 0.1059180610316908,
+          "opentitan": 0.19088092093684714,
+          "present_encryptor": 0.10431020182100123,
+          "secworks": 0.02726504643169594,
+          "serv": 0.08493696226052427,
+          "verilog-axis": 0.18216928124610632,
+          "verilog_fixed_point_math_library": 0.14774808160704392
+        }
+      },
+      "history_sim_formal_text": {
+        "brier": 0.17125030926360668,
+        "per_group_brier": {
+          "core_usb_host": 0.28912958985378273,
+          "cvw": 0.218749453575743,
+          "family:ettus": 0.12730404690747096,
+          "family:gisselquist": 0.29512300256975943,
+          "family:jamieiles": 0.014205328904310857,
+          "family:jotego": 0.07333806497319251,
+          "family:muehlbachler-jku": 0.6279391280705124,
+          "family:or_encoder_overlap": 0.28301187646220055,
+          "family:pulp-platform": 0.47910099184820537,
+          "family:thead": 0.09927140998896146,
+          "opentitan": 0.16612389272819822,
+          "present_encryptor": 0.03014535184060526,
+          "secworks": 0.013335525506022624,
+          "serv": 0.0641975365293875,
+          "verilog-axis": 0.1815150323313194,
+          "verilog_fixed_point_math_library": 0.16216434125344767
+        }
+      }
+    }
+  }
+}

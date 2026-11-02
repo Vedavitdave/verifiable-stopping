@@ -1,0 +1,19 @@
+{
+ "schema": "source_family_groups/v1-proposal",
+ "date": "2026-10-28",
+ "author": "Claude (AI); proposal only, task_specs/source_families.json NOT edited",
+ "add_project_to_family": {
+  "openc906": "family:thead",
+  "openc910": "family:thead",
+  "adams-bridge": "family:adams-bridge",
+  "cva5": "family:cva5-sfu",
+  "uhd": "family:ettus",
+  "Hazard3": "family:wren6991 (already)"
+ },
+ "notes": [
+  "openc906 (b4/b5, 4 tasks) and openc910 (r6, 2 tasks) are the same vendor (T-Head) and share code (booth_code, plic arbiters); hold them out together.",
+  "adams-bridge is CHIPS Alliance Caliptra-team code; the collected caliptra_axi_addr is Gisselquist code vendored into caliptra-rtl, so caliptra-rtl stays in family:gisselquist.",
+  "uhd tasks were found through an OpenRTLSet row from the fork ua1zdc/uhd-owl; the family is Ettus Research upstream.",
+  "j80_jump_test (vs-multifile) joins family:jamieiles with j80_scancode_translator."
+ ]
+}

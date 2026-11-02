@@ -1,0 +1,197 @@
+{
+  "batches": [
+    "collection_b1",
+    "collection_b2",
+    "collection_b3",
+    "collection_b4",
+    "collection_b5"
+  ],
+  "missing_batch": null,
+  "scopes": {
+    "all_decisions": {
+      "rows": 328,
+      "tasks": 28,
+      "projects": 18,
+      "groups": 14,
+      "labels": {
+        "1": 43,
+        "0": 285
+      },
+      "phases": {
+        "after_evaluated": 144,
+        "after_compile_failure": 162,
+        "after_language_reject": 22
+      },
+      "positive_runs": 13,
+      "negative_runs": 15,
+      "comparison": [
+        {
+          "arm": "history",
+          "brier": 0.1923471523030633,
+          "constant_brier": 0.2893902184937474,
+          "groups_better_than_constant": 9,
+          "held_out_groups": 14
+        },
+        {
+          "arm": "history_sim",
+          "brier": 0.1933248617880548,
+          "constant_brier": 0.2893902184937474,
+          "groups_better_than_constant": 12,
+          "held_out_groups": 14
+        },
+        {
+          "arm": "history_sim_formal",
+          "brier": 0.19181083293713844,
+          "constant_brier": 0.2893902184937474,
+          "groups_better_than_constant": 12,
+          "held_out_groups": 14
+        }
+      ]
+    },
+    "checked_candidates": {
+      "rows": 144,
+      "tasks": 21,
+      "projects": 14,
+      "groups": 11,
+      "labels": {
+        "1": 21,
+        "0": 123
+      },
+      "phases": {
+        "after_evaluated": 144
+      },
+      "positive_runs": 8,
+      "negative_runs": 13,
+      "comparison": [
+        {
+          "arm": "history",
+          "brier": 0.22373537104968233,
+          "constant_brier": 0.28423707055770847,
+          "groups_better_than_constant": 8,
+          "held_out_groups": 11
+        },
+        {
+          "arm": "history_sim",
+          "brier": 0.2508989155201334,
+          "constant_brier": 0.28423707055770847,
+          "groups_better_than_constant": 8,
+          "held_out_groups": 11
+        },
+        {
+          "arm": "history_sim_formal",
+          "brier": 0.2689775032894988,
+          "constant_brier": 0.28423707055770847,
+          "groups_better_than_constant": 8,
+          "held_out_groups": 11
+        }
+      ]
+    },
+    "all_without_qadd": {
+      "rows": 309,
+      "tasks": 27,
+      "projects": 17,
+      "groups": 13,
+      "labels": {
+        "1": 43,
+        "0": 266
+      },
+      "phases": {
+        "after_evaluated": 130,
+        "after_compile_failure": 157,
+        "after_language_reject": 22
+      },
+      "positive_runs": 13,
+      "negative_runs": 14,
+      "comparison": [
+        {
+          "arm": "history",
+          "brier": 0.18734271001046385,
+          "constant_brier": 0.29504864705020917,
+          "groups_better_than_constant": 10,
+          "held_out_groups": 13
+        },
+        {
+          "arm": "history_sim",
+          "brier": 0.1884211954276176,
+          "constant_brier": 0.29504864705020917,
+          "groups_better_than_constant": 9,
+          "held_out_groups": 13
+        },
+        {
+          "arm": "history_sim_formal",
+          "brier": 0.18756430496483378,
+          "constant_brier": 0.29504864705020917,
+          "groups_better_than_constant": 10,
+          "held_out_groups": 13
+        }
+      ]
+    },
+    "without_near_duplicate": {
+      "rows": 322,
+      "tasks": 27,
+      "projects": 17,
+      "groups": 14,
+      "labels": {
+        "1": 37,
+        "0": 285
+      },
+      "phases": {
+        "after_evaluated": 140,
+        "after_compile_failure": 160,
+        "after_language_reject": 22
+      },
+      "positive_runs": 12,
+      "negative_runs": 15,
+      "comparison": [
+        {
+          "arm": "history",
+          "brier": 0.1839852823200682,
+          "constant_brier": 0.2861075898678991,
+          "groups_better_than_constant": 9,
+          "held_out_groups": 14
+        },
+        {
+          "arm": "history_sim",
+          "brier": 0.1839325240210551,
+          "constant_brier": 0.2861075898678991,
+          "groups_better_than_constant": 9,
+          "held_out_groups": 14
+        },
+        {
+          "arm": "history_sim_formal",
+          "brier": 0.18646649618442027,
+          "constant_brier": 0.2861075898678991,
+          "groups_better_than_constant": 10,
+          "held_out_groups": 14
+        }
+      ]
+    }
+  },
+  "raw_rows": 343,
+  "censored": 15,
+  "parameters": {
+    "n_estimators": 100,
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "min_samples_leaf": 10,
+    "random_state": 0
+  },
+  "python": "3.14.6",
+  "sklearn": "1.9.1",
+  "git_commit": "5abbf592a8d3c5ce71307a3cb94a3c1c58f1a34a",
+  "original_files_unchanged": true,
+  "original_files_checked": 11235,
+  "duplicate_state_groups": 0,
+  "limitations": [
+    "Exploratory project/family-held-out prediction; no stopping threshold or live stopping test.",
+    "Rows from one repair run are correlated; weighting gives each task total weight one.",
+    "Labels mean success within this recorded repair policy and 20-candidate budget, not eventual solvability.",
+    "qadd has known description ambiguity; all_without_qadd is a declared sensitivity analysis.",
+    "checked_candidates predicts only decisions after evaluated candidates, not compile/language rejects.",
+    "formal features require the same information at deployment; not guaranteed on external benchmarks.",
+    "Local downloads checked internally; no independently supplied remote inventories for B3/B4/B5.",
+    "B5 has 15 truncated calls: cap labels describe this output limit and repair policy, not intrinsic solvability.",
+    "Hazard3 and Nyuzi are held out together because of a known OR-encoder near-duplicate; an additional scope excludes the Hazard3 task.",
+    "External-source diagnostic fits only. No VerilogEval evaluation or stopping claim."
+  ]
+}
