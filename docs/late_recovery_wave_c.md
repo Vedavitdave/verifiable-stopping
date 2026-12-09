@@ -1,6 +1,18 @@
-# Late-recovery wave C (C1 prepared; C2 manifest for inspection only)
+# Late-recovery wave C (C1 ran and was audited; C2 prepared)
 
-Status: C1 launch setup prepared for review. Not committed, not bundled, not submitted. No model call has been made.
+Status: C1 ran as `late-recovery-c1-r1` (NSCC job 26428159, launch commit `2cfc364`) and passed an independent audit
+(`verifiable-stopping/work/late_recovery_c1_review`). C2 launch setup is prepared for review: not committed, not bundled, not submitted.
+
+## C1 outcome (audited)
+- **Runs:** 10 of 10 reached attempt 9.
+- **Late successes:** 3 runs in 3 distinct tasks and 3 families:
+  - cvw_clmul at attempt 19, a temperature-0.8 rewrite at the top rung;
+  - c906_plic_arb4 at attempt 14, an in-place repair at temperature 0;
+  - ot_hamming_enc22 at attempt 18, a temperature-0.8 rewrite at the top rung.
+- **Other runs:** 6 capped at 20. serv_rf_if was **censored**: an Icarus pass at attempt 13 failed the formal interface check (six 1-bit outputs declared 6 bits wide), giving `success_gate_unresolved`.
+- **Truncated calls:** 7. cvw_clmul attempts 6–8 (code) and ot_hamming_dec22 attempts 5, 10, 13 and 20 (reasoning). Both tasks stay in C2 because the list is frozen; this is recorded as a limitation.
+- **Diversity gate:** 10 comparable, 10 diverging: pass.
+- **Measured cost:** 974,886 tokens; 1,828 s of model time (533 tokens/s); runs 1,889 s; job 33.0 min.
 
 ## Purpose and what is already known (external training data only)
 - **Prior runs:** of 51 external runs (43 tasks, 17 source families), 26 reached attempt 9. Of those, 25 capped at 20 and 1 halted on an unresolved gate at attempt 15. They cover 21 tasks in 7 families: cvw, ettus, jotego, thead, opentitan, serv and fixed_point.
@@ -37,6 +49,17 @@ One job: preflight both sub-batches (no model call), then run 10 runs, each (tas
 - **Counts:** given at run, task and family level, with the exact denominator `late / runs reaching 9`.
 - **Integrity:** the report also checks schedule completeness (no missing, extra or duplicate runs) and that every prior file under `results/` is unchanged (sha256 inventory taken before the preflight).
 
+## C2 schedule (frozen; prepared after the C1 audit and gate)
+The same ten tasks, packages, policy, success rule and 20-attempt cap, with the NEXT new seed of each:
+- **Seed 2** (`late_recovery_c2_s2`) for the six C1 seed-1 tasks.
+- **Seed 4** (`late_recovery_c2_s4`) for the four C1 seed-3 tasks.
+
+The locks are identical to C1's task entries and inputs, and the input tars are byte-identical to C1's. `schedule-check --stage c2` accepts C1's recorded seeds and refuses any recorded C2 seed. The job runs from a fresh checkout `verifiable-stopping-late-recovery-c2`, made from the C1 checkout at `2cfc364`.
+
+After C2, `late_recovery_c.py wave-report --c1-root … --c2-root … --out …` gives the single wave-level count and applies the frozen decision rule (`expand` / `replicate` / `end` / `no_decision`).
+
+**Note for review:** C1 alone already meets the expansion rule (late successes from 3 distinct tasks), pending only a clean audit. C2 therefore cannot turn the decision into `end` or `replicate`; it can only add replication evidence, i.e. whether late successes recur on the same tasks with a new seed. Whether that evidence is worth the run is a decision to make before submission.
+
 ## C2 diversity gate (applied to C1 before any C2 setup)
 - **Comparison:** each C1 run is compared with every earlier run of the same task over their shared attempts (1..min of the two lengths), using actual candidate files. Contents are normalised by removing comments and whitespace, and each file must match its recorded exact hash.
 - **Comparable task:** shares ≥3 attempts with every earlier run.
@@ -50,9 +73,9 @@ One job: preflight both sub-batches (no model call), then run 10 runs, each (tas
 - **Late successes from exactly 1 task:** audit, then at most one replication wave.
 - **0 late successes:** record the exact number of runs (and tasks and families) that reached attempt 9, and end this repeat campaign as planned. Do not raise temperature, add seeds or relax targets.
 
-## Time and cost (C1)
-- **Estimated generation time:** 28.6–31.2 min (0.98–1.07M tokens projected from each task's prior runs, at the measured 569 tokens/s from stages A/B).
-- **Expected total runtime:** about 32–34 min, adding Ollama start-up (22 s in stage B), two preflights (stage B: 12 s for 4 tasks), runs at 1.05 × model time (stage B: 435 s wall / 414 s model) and reports.
-- **Stress case** (every run uses as many tokens as the largest run on record, 259k): about 81 min.
+## Time and cost (C2, updated from C1's measured job)
+- **Estimated generation time:** about 30.2 min, from 965k tokens (the mean of each task's runs, including C1) at C1's measured 533 tokens/s. If every task repeats its largest run (1.13M tokens), about 35.3 min.
+- **Expected total runtime:** about 32.7–38.0 min (runs at 1.033 × model time plus 89 s of overhead, both measured in C1). C1 itself took 33.0 min against a projection of 32–34.
+- **Stress case** (every run 260k tokens): about 85 min.
 - **Requested walltime:** 03:00:00 on 1×A100, 16 CPUs, 110 GB, queue normal, project personal-dave0015.
-- **Verified charge:** none. The SU rate per GPU-hour has not been checked, and earlier jobs' charges are not recorded locally. Check the NSCC portal before submission.
+- **Verified charge:** none. The SU rate has not been checked; check the NSCC portal (C1's PBS accounting record was not copied back).

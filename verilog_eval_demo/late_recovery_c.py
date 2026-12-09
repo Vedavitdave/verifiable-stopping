@@ -7,6 +7,8 @@
                             combined C1 report over both sub-batches: first VERIFIED success per run (Icarus pass AND
                             formal-gate accept on the same candidate), runs/tasks/families reaching attempt 9 and
                             succeeding at attempts 9-20, schedule completeness, prior results unchanged
+  wave-report --c1-root R1 --c2-root R2 --out D
+                            the single wave-level count and frozen decision over C1 + C2
   gate --root R             C2 diversity gate over candidate prefixes shared with earlier runs (actual candidate
                             content, normalised; file bytes must match the recorded exact hash)
 No model call, no fitting, nothing overwritten. See docs/late_recovery_wave_c.md.
@@ -52,25 +54,28 @@ def stage_pairs(sched: dict, stage: str = "c1") -> list:
     subs = sched["stages"][stage]["sub_batches"]
     out = []
     for sub, seed in sorted(subs.items()):
-        if stage == "c1":
+        if sub in PB.BATCHES:                               # registered sub-batch: the config is authoritative
             cfg = PB.BATCHES[sub]
             if cfg.seeds != (seed,):
                 raise WaveCError(f"{sub}: config seeds {cfg.seeds} != schedule ({seed},)")
             tasks = cfg.tasks
+        elif stage == "c1":
+            raise WaveCError(f"{sub}: C1 sub-batch is not registered")
         else:
             tasks = tuple(t for t, v in sorted(sched["tasks"].items()) if v["c2_seed"] == seed)
         out += [(sub, t, seed) for t in tasks]
     return out
 
 
-def recorded_seeds(results_root=RESULTS / "ace", tasks=None) -> dict:
-    """{task: sorted base seeds} found in recorded trajectories (preflight scratch and wave-C roots excluded)."""
+def recorded_seeds(results_root=RESULTS / "ace", tasks=None, include_wave_c=False) -> dict:
+    """{task: sorted base seeds} found in recorded trajectories (preflight scratch excluded; wave-C roots excluded
+    unless include_wave_c, which the C2 check uses so that C1's recorded seeds are seen)."""
     found = {}
     root = pathlib.Path(results_root)
     for p in sorted(root.rglob("trajectory.jsonl")):
         rel = str(p.relative_to(root.parent.parent)) if root.parent.parent in p.parents else str(p)
         t = p.parent.name
-        if (tasks and t not in tasks) or "/preflight/" in str(p) or rel.startswith(WAVE_C_PREFIXES):
+        if (tasks and t not in tasks) or "/preflight/" in str(p) or (rel.startswith(WAVE_C_PREFIXES) and not include_wave_c):
             continue
         for line in p.read_text().splitlines():
             r = json.loads(line) if line.strip() else {}
@@ -80,44 +85,60 @@ def recorded_seeds(results_root=RESULTS / "ace", tasks=None) -> dict:
     return {t: sorted(s) for t, s in found.items()}
 
 
-def check_schedule(sched=None, found=None) -> dict:
+def check_schedule(sched=None, found=None, stage="c1") -> dict:
+    """stage c1: no wave-C seed may be recorded yet. stage c2: C1's seeds may be recorded (C1 ran); C2's may not."""
+    if stage not in ("c1", "c2"):
+        raise WaveCError(f"unknown stage {stage!r}")
     sched = sched or load_schedule()
     tasks = sched["tasks"]
     c1, c2 = stage_pairs(sched, "c1"), stage_pairs(sched, "c2")
     problems = []
-    for stage, pairs in (("c1", c1), ("c2", c2)):
+    for st, pairs in (("c1", c1), ("c2", c2)):
         keys = [(t, s) for _, t, s in pairs]
         if len(keys) != len(set(keys)):
-            problems.append(f"{stage}: a (task, seed) is scheduled twice")
+            problems.append(f"{st}: a (task, seed) is scheduled twice")
         if sorted(t for t, _ in keys) != sorted(tasks):
-            problems.append(f"{stage}: tasks differ from the schedule or a task appears twice")
+            problems.append(f"{st}: tasks differ from the schedule or a task appears twice")
         for t, s in keys:
-            want = tasks[t]["c1_seed" if stage == "c1" else "c2_seed"]
+            want = tasks[t]["c1_seed" if st == "c1" else "c2_seed"]
             if s != want:
-                problems.append(f"{stage}: {t} seed {s} != scheduled {want}")
+                problems.append(f"{st}: {t} seed {s} != scheduled {want}")
             if s in tasks[t]["prior_seeds"]:
-                problems.append(f"{stage}: {t} seed {s} repeats a prior seed")
+                problems.append(f"{st}: {t} seed {s} repeats a prior seed")
     for t, v in tasks.items():
         if v["c1_seed"] != max(v["prior_seeds"]) + 1 or v["c2_seed"] != v["c1_seed"] + 1:
             problems.append(f"{t}: seeds are not the first/second new seeds after {v['prior_seeds']}")
     base = PB.BATCHES["collection_b7"]
-    for sub in sched["stages"]["c1"]["sub_batches"]:
+    check_subs = list(sched["stages"]["c1"]["sub_batches"])
+    if stage == "c2":
+        missing = [s for s in sched["stages"]["c2"]["sub_batches"] if s not in PB.BATCHES]
+        if missing:
+            problems.append(f"c2 sub-batches not registered: {missing}")
+        check_subs += [s for s in sched["stages"]["c2"]["sub_batches"] if s in PB.BATCHES]
+        c1_dir = {PB.BATCHES[s].package_dir for s in sched["stages"]["c1"]["sub_batches"]}
+        for s in sched["stages"]["c2"]["sub_batches"]:
+            if s in PB.BATCHES and {PB.BATCHES[s].package_dir} != c1_dir:
+                problems.append(f"{s}: package directory differs from C1")
+    for sub in check_subs:
         cfg = PB.BATCHES[sub]
         for attr in ("policy", "package_version", "gate_contract", "language_contract", "checker"):
             if getattr(cfg, attr) != getattr(base, attr):
                 problems.append(f"{sub}: {attr} differs from collection_b7")
-    found = found if found is not None else recorded_seeds(tasks=set(tasks))
+    found = found if found is not None else recorded_seeds(tasks=set(tasks), include_wave_c=(stage == "c2"))
     for t, seeds in found.items():
-        extra = set(seeds) - set(tasks[t]["prior_seeds"])
+        allowed = set(tasks[t]["prior_seeds"]) | ({tasks[t]["c1_seed"]} if stage == "c2" else set())
+        extra = set(seeds) - allowed
         if extra:
             problems.append(f"{t}: recorded seeds {sorted(extra)} are not in the schedule's prior seeds")
-        clash = {tasks[t]["c1_seed"], tasks[t]["c2_seed"]} & set(seeds)
+        pending = {tasks[t]["c2_seed"]} | ({tasks[t]["c1_seed"]} if stage == "c1" else set())
+        clash = pending & set(seeds)
         if clash:
             problems.append(f"{t}: wave-C seed(s) {sorted(clash)} already recorded")
     if problems:
         raise WaveCError("; ".join(problems))
-    return {"c1_runs": len(c1), "c2_runs": len(c2),
+    return {"stage_checked": stage, "c1_runs": len(c1), "c2_runs": len(c2),
             "c1": [{"sub_batch": b, "task": t, "seed": s} for b, t, s in c1],
+            "c2": [{"sub_batch": b, "task": t, "seed": s} for b, t, s in c2],
             "recorded_seeds_seen": found}
 
 
@@ -297,22 +318,69 @@ def divergence_gate(stage_root, *, sched=None, prior_root=RESULTS / "ace", opera
             "note": "Divergence is about whether the new seed explored different candidates; it never uses outcomes."}
 
 
+# ------------------------------------------------------------------ combined C1 + C2 (the wave)
+
+DECISIONS = {"expand": "verified late successes from >=2 distinct tasks with a clean audit: propose a larger collection for review",
+             "replicate": "late successes from exactly 1 task: audit, then at most one replication wave",
+             "end": "0 late successes: record the exact denominator that reached attempt 9 and end this repeat campaign",
+             "no_decision": "a stage report is not clean: fix and audit first; no decision"}
+
+
+def wave_report(c1_root, c2_root, *, sched=None, c2_inventory_before=None, results=RESULTS) -> dict:
+    """The single wave-level count and decision over C1 + C2 (frozen rule; outcomes enter only here)."""
+    sched = sched or load_schedule()
+    r1 = stage_report(c1_root, stage="c1", sched=sched)
+    r2 = stage_report(c2_root, stage="c2", sched=sched, inventory_before=c2_inventory_before, results=results)
+    runs = [dict(r, stage="c1") for r in r1["runs"]] + [dict(r, stage="c2") for r in r2["runs"]]
+    problems = [f"c1: {p}" for p in r1["problems"]] + [f"c2: {p}" for p in r2["problems"]]
+    keys = [(r["task"], r["seed"]) for r in runs]
+    if len(keys) != len(set(keys)):
+        problems.append("a (task, seed) appears in both stages")
+    want = {(t, v["c1_seed"]) for t, v in sched["tasks"].items()} | {(t, v["c2_seed"]) for t, v in sched["tasks"].items()}
+    if set(keys) != want:
+        problems.append(f"wave runs differ from the schedule: missing {sorted(want - set(keys))}, extra {sorted(set(keys) - want)}")
+    by_task = {}
+    for r in runs:
+        by_task.setdefault(r["task"], {"family": r["family"]})[r["stage"]] = {
+            "seed": r["seed"], "status": r["status"], "first_verified_success_at": r["first_verified_success_at"],
+            "reached_attempt_9": r["reached_attempt_9"], "late_success": r["late_success"]}
+    late_tasks = sorted(t for t, v in by_task.items() if any(v.get(s, {}).get("late_success") for s in ("c1", "c2")))
+    ok = r1["ok"] and r2["ok"] and not problems
+    decision = ("no_decision" if not ok else "expand" if len(late_tasks) >= 2 else "replicate" if late_tasks else "end")
+    reached = [r for r in runs if r["reached_attempt_9"]]
+    return {"schema": "late_recovery_c_wave/v1", "ok": ok, "problems": problems,
+            "runs": len(runs), "runs_reaching_attempt_9": len(reached),
+            "tasks_reaching_attempt_9": sorted({r["task"] for r in reached}),
+            "families_reaching_attempt_9": sorted({r["family"] for r in reached}),
+            "late_success_runs": sum(r["late_success"] for r in runs),
+            "late_success_count_denominator_runs_reaching_9": f"{sum(r['late_success'] for r in runs)}/{len(reached)}",
+            "late_success_tasks": late_tasks,
+            "late_success_families": sorted({by_task[t]["family"] for t in late_tasks}),
+            "tasks_late_in_both_stages": sorted(t for t, v in by_task.items() if all(v.get(s, {}).get("late_success") for s in ("c1", "c2"))),
+            "censored_runs": sorted(f"{r['task']}/seed_{r['seed']}" for r in runs if r["status"] == "unresolved"),
+            "by_task": by_task, "decision": decision, "decision_rule": DECISIONS[decision],
+            "stage_reports_ok": {"c1": r1["ok"], "c2": r2["ok"]}, "c2_prior_results": r2["prior_results"],
+            "note": "Descriptive counts for selected hard tasks; no population rate. Each (task, seed) once."}
+
+
 # ------------------------------------------------------------------ CLI
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("schedule-check")
+    p = sub.add_parser("schedule-check"); p.add_argument("--stage", default="c1", choices=("c1", "c2"))
     p = sub.add_parser("inventory"); p.add_argument("--out", type=pathlib.Path, required=True)
     p = sub.add_parser("report"); p.add_argument("--root", type=pathlib.Path, required=True)
-    p.add_argument("--inventory-before", type=pathlib.Path, required=True); p.add_argument("--stage", default="c1")
+    p.add_argument("--inventory-before", type=pathlib.Path, required=True); p.add_argument("--stage", default="c1", choices=("c1", "c2"))
+    p = sub.add_parser("wave-report"); p.add_argument("--c1-root", type=pathlib.Path, required=True)
+    p.add_argument("--c2-root", type=pathlib.Path, required=True); p.add_argument("--out", type=pathlib.Path, required=True)
     p = sub.add_parser("gate"); p.add_argument("--root", type=pathlib.Path, required=True)
     p.add_argument("--report", type=pathlib.Path, required=True)
     p.add_argument("--prior-root", type=pathlib.Path, required=True,
                    help="results/ace of the FULL local repository holding every earlier run of these tasks")
     a = ap.parse_args(argv)
     if a.cmd == "schedule-check":
-        print(json.dumps(check_schedule(), indent=1)); return 0
+        print(json.dumps(check_schedule(stage=a.stage), indent=1)); return 0
     if a.cmd == "inventory":
         inv = results_inventory()
         PB._write_new(a.out, PB._dump(inv)); print(f"{len(inv)} prior result files -> {a.out}"); return 0
@@ -320,6 +388,13 @@ def main(argv=None) -> int:
         rep = stage_report(a.root, stage=a.stage, inventory_before=a.inventory_before)
         write_report(rep, a.root / f"{a.stage}_report")
         print((a.root / f"{a.stage}_report" / "report.md").read_text()); return 0 if rep["ok"] else 1
+    if a.cmd == "wave-report":
+        rep = wave_report(a.c1_root, a.c2_root)
+        a.out.mkdir(parents=True, exist_ok=False)
+        PB._write_new(a.out / "wave_report.json", PB._dump(rep))
+        print(json.dumps({k: rep[k] for k in ("ok", "problems", "late_success_count_denominator_runs_reaching_9",
+                                                "late_success_tasks", "late_success_families", "decision", "decision_rule")}, indent=1))
+        return 0 if rep["ok"] else 1
     if a.cmd == "gate":
         rep = json.loads(a.report.read_text())
         out = divergence_gate(a.root, prior_root=a.prior_root, operational_ok=bool(rep.get("ok")))

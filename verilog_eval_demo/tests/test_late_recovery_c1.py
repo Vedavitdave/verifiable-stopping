@@ -50,7 +50,7 @@ class ScheduleTest(unittest.TestCase):
             self.assertEqual(sorted(int(s) for s in v["prior_runs"]), v["prior_seeds"])
 
     def test_each_pair_once_and_never_a_prior_seed(self):
-        out = LRC.check_schedule(found={})
+        out = LRC.check_schedule(found={}, stage="c1")
         self.assertEqual((out["c1_runs"], out["c2_runs"]), (10, 10))
         pairs = [(r["task"], r["seed"]) for r in out["c1"]]
         self.assertEqual(len(pairs), len(set(pairs)))
@@ -73,8 +73,9 @@ class ScheduleTest(unittest.TestCase):
             self.assertEqual((cfg.package_version, cfg.gate_contract, cfg.language_contract, cfg.checker),
                              ("v5", "formal_gate/v4", "rtl_language/v1", FE.CHECKER_V3))
             self.assertEqual(cfg.pbs_script, "nscc/run_late_recovery_c1.pbs")
-        self.assertNotIn("late_recovery_c2_s2", PB.BATCHES)
-        self.assertNotIn("late_recovery_c2_s4", PB.BATCHES)
+        for c2 in ("late_recovery_c2_s2", "late_recovery_c2_s4"):      # C2, if registered, never uses the C1 runner
+            if c2 in PB.BATCHES:
+                self.assertEqual(PB.BATCHES[c2].pbs_script, "nscc/run_late_recovery_c2.pbs")
 
     def test_new_seeds_change_derived_seeds(self):
         from ace.seeds import SeedBook
