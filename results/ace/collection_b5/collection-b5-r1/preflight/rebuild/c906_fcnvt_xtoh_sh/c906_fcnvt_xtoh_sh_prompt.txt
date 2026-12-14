@@ -1,0 +1,22 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  xtoh_sh_cnt (12 bits)
+ - input  xtoh_sh_src (52 bits)
+ - output xtoh_sh_f_v (11 bits)
+ - output xtoh_sh_f_x (54 bits)
+
+This circuit is the alignment shifter of a floating-point narrowing conversion. It is purely combinational: the outputs depend only on the current inputs. Read xtoh_sh_cnt as a 12-bit unsigned number in hex and let S = xtoh_sh_src (52 bits, bit 0 least significant).
+ - When xtoh_sh_cnt = FF1 - k for k = 0 to 9 (that is, FF1 down to FE8), let n = 9 - k. Then xtoh_sh_f_v (11 bits) = 2^n + (the top n bits of S, that is S[51:52-n], read as a number; this part is 0 when n = 0), and xtoh_sh_f_x (54 bits) = the low 52 - n bits of S, S[51-n:0], followed by 2 + n zero bits.
+ - When xtoh_sh_cnt = FE7: xtoh_sh_f_v = 0 and xtoh_sh_f_x = a 1, then all 52 bits of S, then one 0 (bit 53 is 1).
+ - When xtoh_sh_cnt = FE6: xtoh_sh_f_v = 0 and xtoh_sh_f_x = the two bits 01 followed by all 52 bits of S (bit 53 is 0, bit 52 is 1).
+ - For every other value of xtoh_sh_cnt: xtoh_sh_f_v = 0 and xtoh_sh_f_x has only bit 51 set.
+For example, xtoh_sh_cnt = FF1 gives xtoh_sh_f_v = 200 + S[51:43] (hex) and xtoh_sh_f_x = S[42:0] followed by 11 zero bits; xtoh_sh_cnt = FE8 gives xtoh_sh_f_v = 1 and xtoh_sh_f_x = S followed by 2 zero bits.

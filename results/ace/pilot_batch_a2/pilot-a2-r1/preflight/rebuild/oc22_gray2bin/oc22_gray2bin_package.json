@@ -1,0 +1,125 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "behaviour specified for binary (0/1) inputs only"
+    }
+  },
+  "files": {
+    "oc22_gray2bin_gate.json": "878d7aec1a170f7a6ebe67bddd0a73e38fb8088fd01d3a3d9f9de27a9573575c",
+    "oc22_gray2bin_prompt.txt": "afa4000847db478a778a63ae79a651bce99340f79f84045f46dc701295fd4376",
+    "oc22_gray2bin_ref.sv": "de5de734f3d6775276f03d292b6a5bb5295587ad74757fa8ead277543df16263",
+    "oc22_gray2bin_test.sv": "4434961c0d25bba021351819ef43d611d311bc43ac17ddca76071a4cd21af160"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "gray",
+        "width": 4
+      },
+      {
+        "direction": "output",
+        "name": "bin",
+        "width": 4
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v3",
+  "packager": "task_packager/v3",
+  "problem_id": "oc22_gray2bin",
+  "provenance": {
+    "checker_audit": "results/checker_audit/audit-r1 (formal + exhaustive Icarus agreed on this module's controls and mutants)",
+    "license": "BSD, declared on the project overview page; the file has no header",
+    "local_file": "external_sources/opencores_pilot/OC-22_gray2bin/gray2bin.v",
+    "oc_id": "OC-22",
+    "prior_use": "formal PoC controls (D-48/D-49), mutation pilot (D-50) and formal-repair runs r1-r3 (D-62..D-67); its OPSUB01/OBO01 mutants and audit fixtures are NOT part of this task",
+    "project": "cdc_ufifo",
+    "project_url": "https://opencores.org/projects/cdc_ufifo",
+    "screening_record": "docs/opencores_pilot_manifest.md (OC-22)",
+    "source": "OpenCores",
+    "source_sha256": "81a28a217f587c82c0cb04c7a1dc34ca7e43ae6bb67101ad78f5761331055e09",
+    "upstream_file": "gray2bin.v, trunk Rev 2 (subdirectory not recorded in the screening manifest)"
+  },
+  "reference": {
+    "core_module_name": "pkg_oc22_gray2bin_core",
+    "parameters": {
+      "lpm_size": 4
+    },
+    "top": "gray2bin",
+    "wrapper_note": "RefModule exposes the same zero-based ports as the source and fixes lpm_size=4 (the shipped default) explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "oc22_gray2bin.json",
+    "sha256": "778680f48d2e9f76f8facb3c357fe57fe251a80361d5d88f8d90da2053b37d99"
+  },
+  "success_contract": {
+    "gate_contract": "formal_gate/v2",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate"
+  },
+  "task_id": "oc22_gray2bin",
+  "test": {
+    "input_bits": 4,
+    "mode": "every_input",
+    "seed": 2529133350,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 1.0,
+    "vectors": 16,
+    "vectors_sha256": "c9e33bc2186d0ffa09e3cb6fcbe20a3a21eb8d56d88d7a6eef6570bf29959b69"
+  }
+}

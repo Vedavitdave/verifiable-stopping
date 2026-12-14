@@ -1,0 +1,450 @@
+{
+  "creator": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+  "modules": {
+    "TopModule": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:50.1-52.10"
+      },
+      "ports": {
+        "a": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9 ]
+        },
+        "y": {
+          "direction": "output",
+          "bits": [ 10, 11, 12, 13, 14, 15, 16, 17 ]
+        }
+      },
+      "cells": {
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$18": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.19-45.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 10 ],
+            "B": [ 18 ],
+            "Y": [ 11 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$20": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.19-45.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 11 ],
+            "B": [ 19 ],
+            "Y": [ 12 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$22": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.19-45.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 12 ],
+            "B": [ 20 ],
+            "Y": [ 13 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$24": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.19-45.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13 ],
+            "B": [ 21 ],
+            "Y": [ 14 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$26": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.19-45.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 14 ],
+            "B": [ 22 ],
+            "Y": [ 15 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$28": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.19-45.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 15 ],
+            "B": [ 23 ],
+            "Y": [ 16 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$30": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.19-45.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 16 ],
+            "B": [ 24 ],
+            "Y": [ 17 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:43$16": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:43.17-43.22"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2 ],
+            "Y": [ 10 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$17": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.28-45.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 18 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$19": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.28-45.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4 ],
+            "Y": [ 19 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$21": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.28-45.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5 ],
+            "Y": [ 20 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$23": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.28-45.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6 ],
+            "Y": [ 21 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$25": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.28-45.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 7 ],
+            "Y": [ 22 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$27": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.28-45.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 8 ],
+            "Y": [ 23 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$29": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.28-45.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 9 ],
+            "Y": [ 24 ]
+          }
+        },
+        "core": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:51.45-51.64",
+            "module": "$paramod\\pkg_cvw_prioritythermometer_core\\N=s32'00000000000000000000000000001000",
+            "module_dynports": "00000000000000000000000000000001",
+            "module_hdlname": "pkg_cvw_prioritythermometer_core",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:33.1-47.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        }
+      },
+      "netnames": {
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$17_Y": {
+          "hide_name": 1,
+          "bits": [ 18 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.28-45.33"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$19_Y": {
+          "hide_name": 1,
+          "bits": [ 19 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.28-45.33"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$21_Y": {
+          "hide_name": 1,
+          "bits": [ 20 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.28-45.33"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$23_Y": {
+          "hide_name": 1,
+          "bits": [ 21 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.28-45.33"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$25_Y": {
+          "hide_name": 1,
+          "bits": [ 22 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.28-45.33"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$27_Y": {
+          "hide_name": 1,
+          "bits": [ 23 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.28-45.33"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45$29_Y": {
+          "hide_name": 1,
+          "bits": [ 24 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:45.28-45.33"
+          }
+        },
+        "a": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:50.30-50.31"
+          }
+        },
+        "core.a": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9 ],
+          "attributes": {
+            "hdlname": "core a",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:34.25-34.26"
+          }
+        },
+        "core.y": {
+          "hide_name": 0,
+          "bits": [ 10, 11, 12, 13, 14, 15, 16, 17 ],
+          "attributes": {
+            "hdlname": "core y",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:35.25-35.26"
+          }
+        },
+        "y": {
+          "hide_name": 0,
+          "bits": [ 10, 11, 12, 13, 14, 15, 16, 17 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_prioritythermometer/preflight/preflight/ref/gate_reference.v:50.46-50.47"
+          }
+        }
+      }
+    }
+  }
+}

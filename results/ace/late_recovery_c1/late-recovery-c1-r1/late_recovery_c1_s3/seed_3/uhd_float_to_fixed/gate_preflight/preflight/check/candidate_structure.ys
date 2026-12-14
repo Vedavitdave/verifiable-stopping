@@ -1,0 +1,8 @@
+read_verilog -sv /home/users/ntu/dave0015/verifiable-stopping-late-recovery-c1/results/ace/late_recovery_c1/late-recovery-c1-r1/late_recovery_c1_s3/seed_3/uhd_float_to_fixed/gate_preflight/preflight_src/gate_reference.v
+hierarchy -check -top TopModule
+proc -norom
+log STRUCTURE_PLACEMENT after_proc
+check
+flatten
+log STRUCTURE_PLACEMENT after_flatten
+check

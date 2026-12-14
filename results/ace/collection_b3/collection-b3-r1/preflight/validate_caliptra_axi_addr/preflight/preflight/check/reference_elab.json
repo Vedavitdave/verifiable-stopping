@@ -1,0 +1,1245 @@
+{
+  "creator": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+  "modules": {
+    "TopModule": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:242.1-244.10"
+      },
+      "ports": {
+        "i_last_addr": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ]
+        },
+        "i_size": {
+          "direction": "input",
+          "bits": [ 34, 35, 36 ]
+        },
+        "i_burst": {
+          "direction": "input",
+          "bits": [ 37, 38 ]
+        },
+        "i_len": {
+          "direction": "input",
+          "bits": [ 39, 40, 41, 42, 43, 44, 45, 46 ]
+        },
+        "o_next_addr": {
+          "direction": "output",
+          "bits": [ 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ]
+        }
+      },
+      "cells": {
+        "$flatten\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:151$24": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001100",
+            "Y_WIDTH": "00000000000000000000000000001100"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:151.34-151.79"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 ],
+            "B": [ 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70 ],
+            "Y": [ 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:209$29": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001100",
+            "Y_WIDTH": "00000000000000000000000000001100"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:209.45-209.80"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 ],
+            "B": [ 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94 ],
+            "Y": [ 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:210$30": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001100",
+            "Y_WIDTH": "00000000000000000000000000001100"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:210.36-210.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118 ],
+            "B": [ "1", 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129 ],
+            "Y": [ 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141 ]
+          }
+        },
+        "$flatten\\core.$ne$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156$26": {
+          "hide_name": 1,
+          "type": "$reduce_bool",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156.13-156.29"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 37, 38 ],
+            "Y": [ 142 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:209$28": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001100",
+            "Y_WIDTH": "00000000000000000000000000001100"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:209.70-209.80"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1", 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129 ],
+            "Y": [ 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94 ]
+          }
+        },
+        "$flatten\\core.$or$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:209$31": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001100",
+            "Y_WIDTH": "00000000000000000000000000001100"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:209.44-210.61"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106 ],
+            "B": [ 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141 ],
+            "Y": [ 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154 ]
+          }
+        },
+        "$flatten\\core.$procmux$34": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001100"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:206.13-206.23|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:206.9-212.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118 ],
+            "B": [ 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154 ],
+            "S": [ 38 ],
+            "Y": [ 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58 ]
+          }
+        },
+        "$flatten\\core.$procmux$37": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000100",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:179.74-179.74|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x" ],
+            "B": [ "0", 73, 73, 73 ],
+            "S": [ 155, 156, 157, 158 ],
+            "Y": [ 159 ]
+          }
+        },
+        "$flatten\\core.$procmux$38_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:179.74-179.74|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "B": [ "1", "1" ],
+            "Y": [ 155 ]
+          }
+        },
+        "$flatten\\core.$procmux$39_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:178.55-178.55|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "B": [ "0", "1" ],
+            "Y": [ 156 ]
+          }
+        },
+        "$flatten\\core.$procmux$40_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:177.63-177.63|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "B": [ "1", "0" ],
+            "Y": [ 157 ]
+          }
+        },
+        "$flatten\\core.$procmux$41_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.42-176.42|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "Y": [ 158 ]
+          }
+        },
+        "$flatten\\core.$procmux$42": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156.13-156.29|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156.9-200.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x" ],
+            "B": [ 159 ],
+            "S": [ 142 ],
+            "Y": [ 160 ]
+          }
+        },
+        "$flatten\\core.$procmux$45": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000100",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:179.74-179.74|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x" ],
+            "B": [ "0", "0", 72, 72 ],
+            "S": [ 161, 162, 163, 164 ],
+            "Y": [ 165 ]
+          }
+        },
+        "$flatten\\core.$procmux$46_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:179.74-179.74|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "B": [ "1", "1" ],
+            "Y": [ 161 ]
+          }
+        },
+        "$flatten\\core.$procmux$47_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:178.55-178.55|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "B": [ "0", "1" ],
+            "Y": [ 162 ]
+          }
+        },
+        "$flatten\\core.$procmux$48_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:177.63-177.63|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "B": [ "1", "0" ],
+            "Y": [ 163 ]
+          }
+        },
+        "$flatten\\core.$procmux$49_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.42-176.42|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "Y": [ 164 ]
+          }
+        },
+        "$flatten\\core.$procmux$50": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156.13-156.29|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156.9-200.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x" ],
+            "B": [ 165 ],
+            "S": [ 142 ],
+            "Y": [ 166 ]
+          }
+        },
+        "$flatten\\core.$procmux$53": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000100",
+            "WIDTH": "00000000000000000000000000001001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:179.74-179.74|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 74, 75, 76, 77, 78, 79, 80, 81, 82, 74, 75, 76, 77, 78, 79, 80, 81, 82, 74, 75, 76, 77, 78, 79, 80, 81, 82, 74, 75, 76, 77, 78, 79, 80, 81, 82 ],
+            "S": [ 167, 168, 169, 170 ],
+            "Y": [ 171, 172, 173, 174, 175, 176, 177, 178, 179 ]
+          }
+        },
+        "$flatten\\core.$procmux$54_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:179.74-179.74|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "B": [ "1", "1" ],
+            "Y": [ 167 ]
+          }
+        },
+        "$flatten\\core.$procmux$55_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:178.55-178.55|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "B": [ "0", "1" ],
+            "Y": [ 168 ]
+          }
+        },
+        "$flatten\\core.$procmux$56_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:177.63-177.63|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "B": [ "1", "0" ],
+            "Y": [ 169 ]
+          }
+        },
+        "$flatten\\core.$procmux$57_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.42-176.42|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "Y": [ 170 ]
+          }
+        },
+        "$flatten\\core.$procmux$58": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156.13-156.29|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156.9-200.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 171, 172, 173, 174, 175, 176, 177, 178, 179 ],
+            "S": [ 142 ],
+            "Y": [ 180, 181, 182, 183, 184, 185, 186, 187, 188 ]
+          }
+        },
+        "$flatten\\core.$procmux$61": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000100",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:179.74-179.74|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x" ],
+            "B": [ "0", "0", "0", 71 ],
+            "S": [ 189, 190, 191, 192 ],
+            "Y": [ 193 ]
+          }
+        },
+        "$flatten\\core.$procmux$62_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:179.74-179.74|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "B": [ "1", "1" ],
+            "Y": [ 189 ]
+          }
+        },
+        "$flatten\\core.$procmux$63_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:178.55-178.55|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "B": [ "0", "1" ],
+            "Y": [ 190 ]
+          }
+        },
+        "$flatten\\core.$procmux$64_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:177.63-177.63|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "B": [ "1", "0" ],
+            "Y": [ 191 ]
+          }
+        },
+        "$flatten\\core.$procmux$65_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.42-176.42|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:176.25-181.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "Y": [ 192 ]
+          }
+        },
+        "$flatten\\core.$procmux$66": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156.13-156.29|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156.9-200.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x" ],
+            "B": [ 193 ],
+            "S": [ 142 ],
+            "Y": [ 194 ]
+          }
+        },
+        "$flatten\\core.$procmux$69": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001100"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156.13-156.29|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156.9-200.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 194, 166, 160, 180, 181, 182, 183, 184, 185, 186, 187, 188 ],
+            "S": [ 142 ],
+            "Y": [ 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206 ]
+          }
+        },
+        "$flatten\\core.$procmux$72": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001100"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156.13-156.29|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156.9-200.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206 ],
+            "S": [ 142 ],
+            "Y": [ 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218 ]
+          }
+        },
+        "$flatten\\core.$procmux$75": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001100"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156.13-156.29|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156.9-200.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 ],
+            "B": [ 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218 ],
+            "S": [ 142 ],
+            "Y": [ 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118 ]
+          }
+        },
+        "$flatten\\core.$shl$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:142$21": {
+          "hide_name": 1,
+          "type": "$shl",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000001100"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:142.44-142.91"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 39, 40, 41, 42, "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ 34, 35 ],
+            "Y": [ 219, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129 ]
+          }
+        },
+        "$flatten\\core.$ternary$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:87$18": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:87.48-87.67"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "0", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 34 ],
+            "Y": [ 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251 ]
+          }
+        },
+        "$flatten\\core.$ternary$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:87$19": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:87.29-87.68"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251 ],
+            "B": [ "0", "0", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 35 ],
+            "Y": [ 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271 ]
+          }
+        },
+        "core": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:243.50-243.160",
+            "module": "$paramod$6648458bd9bc2edd447afbf8aff5a713854dd05b\\pkg_caliptra_axi_addr_core",
+            "module_dynports": "00000000000000000000000000000001",
+            "module_hdlname": "pkg_caliptra_axi_addr_core",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:49.1-238.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        }
+      },
+      "netnames": {
+        "$flatten\\core.$2\\aligned_addr[11:0]": {
+          "hide_name": 1,
+          "bits": [ 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:155.9-200.55"
+          }
+        },
+        "$flatten\\core.$3\\aligned_addr[11:0]": {
+          "hide_name": 1,
+          "bits": [ 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:155.9-200.55"
+          }
+        },
+        "$flatten\\core.$4\\aligned_addr[11:0]": {
+          "hide_name": 1,
+          "bits": [ 194, 166, 160, 180, 181, 182, 183, 184, 185, 186, 187, 188 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:155.9-200.55"
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:209$29_Y": {
+          "hide_name": 1,
+          "bits": [ 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:209.45-209.80"
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:210$30_Y": {
+          "hide_name": 1,
+          "bits": [ 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:210.36-210.60"
+          }
+        },
+        "$flatten\\core.$ne$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156$26_Y": {
+          "hide_name": 1,
+          "bits": [ 142 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:156.13-156.29"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:209$28_Y": {
+          "hide_name": 1,
+          "bits": [ 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:209.70-209.80"
+          }
+        },
+        "$flatten\\core.$or$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:209$31_Y": {
+          "hide_name": 1,
+          "bits": [ 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:209.44-210.61"
+          }
+        },
+        "$flatten\\core.$procmux$37_Y": {
+          "hide_name": 1,
+          "bits": [ 159 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$38_CMP": {
+          "hide_name": 1,
+          "bits": [ 155 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$39_CMP": {
+          "hide_name": 1,
+          "bits": [ 156 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$40_CMP": {
+          "hide_name": 1,
+          "bits": [ 157 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$41_CMP": {
+          "hide_name": 1,
+          "bits": [ 158 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$45_Y": {
+          "hide_name": 1,
+          "bits": [ 165 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$46_CMP": {
+          "hide_name": 1,
+          "bits": [ 161 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$47_CMP": {
+          "hide_name": 1,
+          "bits": [ 162 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$48_CMP": {
+          "hide_name": 1,
+          "bits": [ 163 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$49_CMP": {
+          "hide_name": 1,
+          "bits": [ 164 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$53_Y": {
+          "hide_name": 1,
+          "bits": [ 171, 172, 173, 174, 175, 176, 177, 178, 179 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$54_CMP": {
+          "hide_name": 1,
+          "bits": [ 167 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$55_CMP": {
+          "hide_name": 1,
+          "bits": [ 168 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$56_CMP": {
+          "hide_name": 1,
+          "bits": [ 169 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$57_CMP": {
+          "hide_name": 1,
+          "bits": [ 170 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$61_Y": {
+          "hide_name": 1,
+          "bits": [ 193 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$62_CMP": {
+          "hide_name": 1,
+          "bits": [ 189 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$63_CMP": {
+          "hide_name": 1,
+          "bits": [ 190 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$64_CMP": {
+          "hide_name": 1,
+          "bits": [ 191 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$65_CMP": {
+          "hide_name": 1,
+          "bits": [ 192 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$shl$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:142$21_Y": {
+          "hide_name": 1,
+          "bits": [ 219, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:142.44-142.91"
+          }
+        },
+        "$flatten\\core.$ternary$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:87$18_Y": {
+          "hide_name": 1,
+          "bits": [ 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251 ],
+          "signed": 1,
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:87.48-87.67"
+          }
+        },
+        "$flatten\\core.$ternary$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:87$19_Y": {
+          "hide_name": 1,
+          "bits": [ 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271 ],
+          "signed": 1,
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:87.29-87.68"
+          }
+        },
+        "core.aligned_addr": {
+          "hide_name": 0,
+          "bits": [ 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118 ],
+          "attributes": {
+            "hdlname": "core aligned_addr",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:76.48-76.60"
+          }
+        },
+        "core.crossblk_addr": {
+          "hide_name": 0,
+          "bits": [ 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58 ],
+          "attributes": {
+            "hdlname": "core crossblk_addr",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:76.33-76.46"
+          }
+        },
+        "core.i_burst": {
+          "hide_name": 0,
+          "bits": [ 37, 38 ],
+          "attributes": {
+            "hdlname": "core i_burst",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:60.49-60.56"
+          }
+        },
+        "core.i_last_addr": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ],
+          "attributes": {
+            "hdlname": "core i_last_addr",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:58.49-58.60"
+          }
+        },
+        "core.i_len": {
+          "hide_name": 0,
+          "bits": [ 39, 40, 41, 42, 43, 44, 45, 46 ],
+          "attributes": {
+            "hdlname": "core i_len",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:61.49-61.54"
+          }
+        },
+        "core.i_size": {
+          "hide_name": 0,
+          "bits": [ 34, 35, 36 ],
+          "attributes": {
+            "hdlname": "core i_size",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:59.49-59.55"
+          }
+        },
+        "core.increment": {
+          "hide_name": 0,
+          "bits": [ 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70 ],
+          "attributes": {
+            "hdlname": "core increment",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:75.44-75.53"
+          }
+        },
+        "core.o_next_addr": {
+          "hide_name": 0,
+          "bits": [ 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ],
+          "attributes": {
+            "hdlname": "core o_next_addr",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:62.49-62.60"
+          }
+        },
+        "core.unaligned_addr": {
+          "hide_name": 0,
+          "bits": [ 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82 ],
+          "attributes": {
+            "hdlname": "core unaligned_addr",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:76.62-76.76"
+          }
+        },
+        "core.unused": {
+          "hide_name": 0,
+          "bits": [ "0" ],
+          "attributes": {
+            "hdlname": "core unused",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:233.17-233.23"
+          }
+        },
+        "core.wrap_mask": {
+          "hide_name": 0,
+          "bits": [ "1", 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129 ],
+          "attributes": {
+            "hdlname": "core wrap_mask",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:75.33-75.42"
+          }
+        },
+        "i_burst": {
+          "hide_name": 0,
+          "bits": [ 37, 38 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:242.76-242.83"
+          }
+        },
+        "i_last_addr": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:242.31-242.42"
+          }
+        },
+        "i_len": {
+          "hide_name": 0,
+          "bits": [ 39, 40, 41, 42, 43, 44, 45, 46 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:242.97-242.102"
+          }
+        },
+        "i_size": {
+          "hide_name": 0,
+          "bits": [ 34, 35, 36 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:242.56-242.62"
+          }
+        },
+        "o_next_addr": {
+          "hide_name": 0,
+          "bits": [ 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_caliptra_axi_addr/preflight/preflight/ref/gate_reference.v:242.118-242.129"
+          }
+        }
+      }
+    }
+  }
+}

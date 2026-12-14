@@ -1,0 +1,202 @@
+$ yosys -s /home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight/check/formal.ys
+--- exit 0
+--- stdout
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]
+
+-- Executing script file `/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight/check/formal.ys' --
+
+1. Executing Verilog-2005 frontend: /home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight/ref/gate_reference.v
+Parsing SystemVerilog input from `/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight/ref/gate_reference.v' to AST representation.
+Generating RTLIL representation for module `\pkg_jt12_pg_inc_core'.
+Generating RTLIL representation for module `\TopModule'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     \pkg_jt12_pg_inc_core
+
+2.2. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     \pkg_jt12_pg_inc_core
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight/ref/gate_reference.v:36$1 in module pkg_jt12_pg_inc_core.
+Marked 1 switch rules as full_case in process $proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight/ref/gate_reference.v:36$1 in module pkg_jt12_pg_inc_core.
+Removed a total of 1 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 2 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\pkg_jt12_pg_inc_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight/ref/gate_reference.v:36$1'.
+     1/1: $1\phinc_pure[16:0]
+
+3.7. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\pkg_jt12_pg_inc_core.\phinc_pure' from process `\pkg_jt12_pg_inc_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight/ref/gate_reference.v:36$1'.
+No latch inferred for signal `\pkg_jt12_pg_inc_core.\fnum_mod' from process `\pkg_jt12_pg_inc_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight/ref/gate_reference.v:36$1'.
+
+3.8. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.9. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.10. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\pkg_jt12_pg_inc_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight/ref/gate_reference.v:36$1'.
+Removing empty process `pkg_jt12_pg_inc_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight/ref/gate_reference.v:36$1'.
+Cleaned up 1 empty switch.
+
+3.11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module TopModule.
+Optimizing module pkg_jt12_pg_inc_core.
+<suppressed ~1 debug messages>
+
+4. Executing FLATTEN pass (flatten design).
+Deleting now unused module pkg_jt12_pg_inc_core.
+<suppressed ~1 debug messages>
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \TopModule..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+Renaming module \TopModule to \gold.
+
+6. Executing Verilog-2005 frontend: /home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight_src/gate_reference.v
+Parsing SystemVerilog input from `/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight_src/gate_reference.v' to AST representation.
+Generating RTLIL representation for module `\pkg_jt12_pg_inc_core'.
+Generating RTLIL representation for module `\TopModule'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     \pkg_jt12_pg_inc_core
+
+7.2. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     \pkg_jt12_pg_inc_core
+Removed 0 unused modules.
+
+8. Executing PROC pass (convert processes to netlists).
+
+8.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight_src/gate_reference.v:36$13 in module pkg_jt12_pg_inc_core.
+Marked 1 switch rules as full_case in process $proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight_src/gate_reference.v:36$13 in module pkg_jt12_pg_inc_core.
+Removed a total of 1 dead cases.
+
+8.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 2 assignments to connections.
+
+8.4. Executing PROC_INIT pass (extract init attributes).
+
+8.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\pkg_jt12_pg_inc_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight_src/gate_reference.v:36$13'.
+     1/1: $1\phinc_pure[16:0]
+
+8.7. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\pkg_jt12_pg_inc_core.\phinc_pure' from process `\pkg_jt12_pg_inc_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight_src/gate_reference.v:36$13'.
+No latch inferred for signal `\pkg_jt12_pg_inc_core.\fnum_mod' from process `\pkg_jt12_pg_inc_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight_src/gate_reference.v:36$13'.
+
+8.8. Executing PROC_DFF pass (convert process syncs to FFs).
+
+8.9. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.10. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\pkg_jt12_pg_inc_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight_src/gate_reference.v:36$13'.
+Removing empty process `pkg_jt12_pg_inc_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_inc/scripted/run/jt12_pg_inc/gate_preflight/preflight_src/gate_reference.v:36$13'.
+Cleaned up 1 empty switch.
+
+8.11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module TopModule.
+Optimizing module pkg_jt12_pg_inc_core.
+<suppressed ~1 debug messages>
+
+9. Executing FLATTEN pass (flatten design).
+Deleting now unused module pkg_jt12_pg_inc_core.
+<suppressed ~1 debug messages>
+
+10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \TopModule..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+Renaming module \TopModule to \gate.
+
+11. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter" with gold cell "gold" and gate cell "gate".
+
+11.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+11.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+12. Executing HIERARCHY pass (managing design hierarchy).
+
+12.1. Analyzing design hierarchy..
+Top module:  \miter
+
+12.2. Analyzing design hierarchy..
+Top module:  \miter
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+Module miter directly or indirectly contains formal properties -> setting "keep" attribute.
+
+13. Executing JSON backend.
+
+14. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 27 cells to SAT database.
+Import proof for assert: $auto$miter.cc:241:create_miter_equiv$26 when 1'1.
+Import show expression: \in_block
+Import show expression: \in_fnum
+Import show expression: \in_pm_offset
+Import show expression: \gate_phinc_pure
+Import show expression: \gold_phinc_pure
+Import show expression: \trigger
+
+Solving problem with 1172 variables and 3316 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 2e9ab02285, time: 0.01s, user: 0.01s, system: 0.01s, MEM: 50.05 MB peak
+Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]
+Time spent: 55% 1x sat (0 sec), 17% 4x read_verilog (0 sec), ...
+
+--- stderr

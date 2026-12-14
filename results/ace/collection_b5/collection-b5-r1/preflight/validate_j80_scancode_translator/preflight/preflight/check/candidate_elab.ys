@@ -1,0 +1,6 @@
+read_verilog -sv /home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_j80_scancode_translator/preflight/preflight_src/gate_reference.v
+hierarchy -check -top TopModule
+proc -norom
+flatten
+opt_clean
+write_json /home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_j80_scancode_translator/preflight/preflight/check/candidate_elab.json

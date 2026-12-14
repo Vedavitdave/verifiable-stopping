@@ -1,0 +1,179 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "draft_model_check": {
+        "candidates": {
+          "P1": [
+            "correct",
+            0
+          ],
+          "W1": [
+            "wrong",
+            28672
+          ],
+          "W2": [
+            "wrong",
+            2304
+          ],
+          "W3": [
+            "wrong",
+            49152
+          ]
+        },
+        "description_vs_reference": 0,
+        "universe": 131072
+      },
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "binary inputs only",
+      "scope_check": [
+        "keycode bit 0: both values of fnum[10] stated",
+        "offset a for all four d",
+        "all 8 table entries",
+        "u for every g (0-7) incl. 'rounded down'",
+        "limit for all four d; magnitude = min",
+        "sign rule for both detune[2] values"
+      ]
+    }
+  },
+  "files": {
+    "jt12_pg_detune_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "jt12_pg_detune_prompt.txt": "ebec0c2c5c8453d22b2d3576eb1b9fba21ca9eb466b173105fd48663356d98bd",
+    "jt12_pg_detune_ref.sv": "06f0fbacd1d30e8bdd154bc9b980327643c0a69c694f36426c017aad83024a89",
+    "jt12_pg_detune_test.sv": "999fd8c0b954a406adac4e02fcb4ef50bd0fceb5398408ae2dce5d2cf9b8c3bf"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "block",
+        "width": 3
+      },
+      {
+        "direction": "input",
+        "name": "fnum",
+        "width": 11
+      },
+      {
+        "direction": "input",
+        "name": "detune",
+        "width": 3
+      },
+      {
+        "direction": "output",
+        "name": "keycode",
+        "width": 5
+      },
+      {
+        "direction": "output",
+        "name": "detune_signed",
+        "width": 6
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "jt12_pg_detune",
+  "provenance": {
+    "audit_id": "JT12-PG-DETUNE",
+    "commit": "efa4068a12c9771643fb98bcaaea58c860f5b000",
+    "license": "GPL-3.0-or-later",
+    "license_evidence": "LICENSE + per-file GPL header",
+    "local_file": "external_sources/source_audit/jt12/efa4068a12c9/hdl/jt12_pg_dt.v",
+    "project": "jt12",
+    "project_url": "https://github.com/jotego/jt12",
+    "relationship_group": "jotego",
+    "relationship_note": "author group jotego (jt12, jt51)",
+    "screening_record": "verilog_eval_demo/task_specs/source_audit/r4_offline.json",
+    "source": "GitHub",
+    "source_sha256": "ea54be76a10628d35263a75140e4f028cbaf54abb9d0721f2d3f18bece90f6e3",
+    "upstream_file": "hdl/jt12_pg_dt.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_jt12_pg_detune_core",
+    "parameters": {},
+    "top": "jt12_pg_dt",
+    "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "jt12_pg_detune.json",
+    "sha256": "c04707f688bbdc5f3b0b312737fb0d93186f299e84d3d5a02edf70389e1cf28b"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "jt12_pg_detune",
+  "test": {
+    "directed_vectors": 86,
+    "input_bits": 17,
+    "mode": "directed+uniform_random",
+    "random_vectors": 512,
+    "seed": 3226292308,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 0.00455474853515625,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 598,
+    "vectors_sha256": "818ba299c36eef8020bf8877cdc9d2409ccf4d08cb74fbc6ad49dd0e56c0c815"
+  }
+}

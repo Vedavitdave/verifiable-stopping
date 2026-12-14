@@ -1,0 +1,2076 @@
+{
+  "creator": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+  "modules": {
+    "TopModule": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:98.1-100.10"
+      },
+      "ports": {
+        "significand": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5, 6, 7 ]
+        },
+        "reciprocal_estimate": {
+          "direction": "output",
+          "bits": [ 8, 9, 10, 11, 12, 13 ]
+        }
+      },
+      "cells": {
+        "$flatten\\core.$procmux$10_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:83.47-83.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "0", "0", "1", "1", "1" ],
+            "Y": [ 14 ]
+          }
+        },
+        "$flatten\\core.$procmux$11_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:82.47-82.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "1", "1", "0", "1", "1" ],
+            "Y": [ 15 ]
+          }
+        },
+        "$flatten\\core.$procmux$12_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:81.47-81.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "1", "1", "0", "1", "1" ],
+            "Y": [ 16 ]
+          }
+        },
+        "$flatten\\core.$procmux$13_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:80.47-80.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "0", "1", "0", "1", "1" ],
+            "Y": [ 17 ]
+          }
+        },
+        "$flatten\\core.$procmux$14_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:79.47-79.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "0", "1", "0", "1", "1" ],
+            "Y": [ 18 ]
+          }
+        },
+        "$flatten\\core.$procmux$15_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:78.47-78.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "1", "0", "0", "1", "1" ],
+            "Y": [ 19 ]
+          }
+        },
+        "$flatten\\core.$procmux$16_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:77.47-77.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "1", "0", "0", "1", "1" ],
+            "Y": [ 20 ]
+          }
+        },
+        "$flatten\\core.$procmux$17_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:76.47-76.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "0", "0", "0", "1", "1" ],
+            "Y": [ 21 ]
+          }
+        },
+        "$flatten\\core.$procmux$18_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:75.47-75.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "0", "0", "0", "1", "1" ],
+            "Y": [ 22 ]
+          }
+        },
+        "$flatten\\core.$procmux$19_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:74.47-74.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "1", "1", "1", "0", "1" ],
+            "Y": [ 23 ]
+          }
+        },
+        "$flatten\\core.$procmux$2": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000001000000",
+            "WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:90.47-90.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x" ],
+            "B": [ "0", "0", "0", "0", "0", "0", "1", "0", "0", "0", "0", "0", "1", "0", "0", "0", "0", "0", "0", "1", "0", "0", "0", "0", "0", "1", "0", "0", "0", "0", "1", "1", "0", "0", "0", "0", "1", "1", "0", "0", "0", "0", "0", "0", "1", "0", "0", "0", "0", "0", "1", "0", "0", "0", "1", "0", "1", "0", "0", "0", "0", "1", "1", "0", "0", "0", "0", "1", "1", "0", "0", "0", "1", "1", "1", "0", "0", "0", "1", "1", "1", "0", "0", "0", "0", "0", "0", "1", "0", "0", "1", "0", "0", "1", "0", "0", "1", "0", "0", "1", "0", "0", "0", "1", "0", "1", "0", "0", "1", "1", "0", "1", "0", "0", "1", "1", "0", "1", "0", "0", "0", "0", "1", "1", "0", "0", "1", "0", "1", "1", "0", "0", "0", "1", "1", "1", "0", "0", "0", "1", "1", "1", "0", "0", "1", "1", "1", "1", "0", "0", "0", "0", "0", "0", "1", "0", "1", "0", "0", "0", "1", "0", "1", "0", "0", "0", "1", "0", "0", "1", "0", "0", "1", "0", "1", "1", "0", "0", "1", "0", "0", "0", "1", "0", "1", "0", "1", "0", "1", "0", "1", "0", "0", "1", "1", "0", "1", "0", "1", "1", "1", "0", "1", "0", "0", "0", "0", "1", "1", "0", "1", "0", "0", "1", "1", "0", "0", "1", "0", "1", "1", "0", "1", "1", "0", "1", "1", "0", "0", "0", "1", "1", "1", "0", "1", "0", "1", "1", "1", "0", "0", "1", "1", "1", "1", "0", "1", "1", "1", "1", "1", "0", "0", "0", "0", "0", "0", "1", "1", "0", "0", "0", "0", "1", "0", "1", "0", "0", "0", "1", "1", "1", "0", "0", "0", "1", "1", "0", "1", "0", "0", "1", "0", "1", "1", "0", "0", "1", "1", "1", "1", "0", "0", "1", "1", "0", "0", "1", "0", "1", "0", "1", "0", "1", "0", "1", "1", "1", "0", "1", "0", "1", "1", "0", "1", "1", "0", "1", "0", "1", "1", "1", "0", "1", "0", "0", "0", "0", "1", "1", "1", "0", "0", "0", "1", "1", "1", "1", "0", "0", "1", "1", "1", "0", "1", "0", "1", "1", "0", "1", "1", "0", "1", "1", "0", "0", "0", "1", "1", "1", "0", "1", "0", "1", "1", "1", "0", "0", "1", "1", "1", "1", "0", "1", "1", "1", "1", "1", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 24, 25, 26, 27, 28, 29, 30, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77 ],
+            "Y": [ 8, 9, 10, 11, 12, 13 ]
+          }
+        },
+        "$flatten\\core.$procmux$20_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:73.47-73.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "1", "1", "1", "0", "1" ],
+            "Y": [ 31 ]
+          }
+        },
+        "$flatten\\core.$procmux$21_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:72.47-72.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "0", "1", "1", "0", "1" ],
+            "Y": [ 32 ]
+          }
+        },
+        "$flatten\\core.$procmux$22_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:71.47-71.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "0", "1", "1", "0", "1" ],
+            "Y": [ 33 ]
+          }
+        },
+        "$flatten\\core.$procmux$23_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:70.47-70.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "1", "0", "1", "0", "1" ],
+            "Y": [ 34 ]
+          }
+        },
+        "$flatten\\core.$procmux$24_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:69.47-69.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "1", "0", "1", "0", "1" ],
+            "Y": [ 35 ]
+          }
+        },
+        "$flatten\\core.$procmux$25_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:68.47-68.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "0", "0", "1", "0", "1" ],
+            "Y": [ 36 ]
+          }
+        },
+        "$flatten\\core.$procmux$26_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:67.47-67.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "0", "0", "1", "0", "1" ],
+            "Y": [ 37 ]
+          }
+        },
+        "$flatten\\core.$procmux$27_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:66.48-66.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "1", "1", "0", "0", "1" ],
+            "Y": [ 38 ]
+          }
+        },
+        "$flatten\\core.$procmux$28_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:65.48-65.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "1", "1", "0", "0", "1" ],
+            "Y": [ 39 ]
+          }
+        },
+        "$flatten\\core.$procmux$29_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:64.48-64.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "0", "1", "0", "0", "1" ],
+            "Y": [ 40 ]
+          }
+        },
+        "$flatten\\core.$procmux$30_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:63.48-63.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "0", "1", "0", "0", "1" ],
+            "Y": [ 41 ]
+          }
+        },
+        "$flatten\\core.$procmux$31_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:62.48-62.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "1", "0", "0", "0", "1" ],
+            "Y": [ 42 ]
+          }
+        },
+        "$flatten\\core.$procmux$32_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:61.48-61.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "1", "0", "0", "0", "1" ],
+            "Y": [ 43 ]
+          }
+        },
+        "$flatten\\core.$procmux$33_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:60.48-60.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "0", "0", "0", "0", "1" ],
+            "Y": [ 44 ]
+          }
+        },
+        "$flatten\\core.$procmux$34_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:59.48-59.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "0", "0", "0", "0", "1" ],
+            "Y": [ 45 ]
+          }
+        },
+        "$flatten\\core.$procmux$35_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:58.48-58.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "1", "1", "1", "1", "0" ],
+            "Y": [ 46 ]
+          }
+        },
+        "$flatten\\core.$procmux$36_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:57.48-57.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "1", "1", "1", "1", "0" ],
+            "Y": [ 47 ]
+          }
+        },
+        "$flatten\\core.$procmux$37_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:56.48-56.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "0", "1", "1", "1", "0" ],
+            "Y": [ 48 ]
+          }
+        },
+        "$flatten\\core.$procmux$38_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:55.48-55.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "0", "1", "1", "1", "0" ],
+            "Y": [ 49 ]
+          }
+        },
+        "$flatten\\core.$procmux$39_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:54.48-54.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "1", "0", "1", "1", "0" ],
+            "Y": [ 50 ]
+          }
+        },
+        "$flatten\\core.$procmux$3_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:90.47-90.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "1", "1", "1", "1", "1" ],
+            "Y": [ 24 ]
+          }
+        },
+        "$flatten\\core.$procmux$40_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:53.48-53.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "1", "0", "1", "1", "0" ],
+            "Y": [ 51 ]
+          }
+        },
+        "$flatten\\core.$procmux$41_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:52.48-52.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "0", "0", "1", "1", "0" ],
+            "Y": [ 52 ]
+          }
+        },
+        "$flatten\\core.$procmux$42_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:51.48-51.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "0", "0", "1", "1", "0" ],
+            "Y": [ 53 ]
+          }
+        },
+        "$flatten\\core.$procmux$43_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:50.48-50.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "1", "1", "0", "1", "0" ],
+            "Y": [ 54 ]
+          }
+        },
+        "$flatten\\core.$procmux$44_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:49.48-49.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "1", "1", "0", "1", "0" ],
+            "Y": [ 55 ]
+          }
+        },
+        "$flatten\\core.$procmux$45_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:48.48-48.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "0", "1", "0", "1", "0" ],
+            "Y": [ 56 ]
+          }
+        },
+        "$flatten\\core.$procmux$46_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:47.48-47.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "0", "1", "0", "1", "0" ],
+            "Y": [ 57 ]
+          }
+        },
+        "$flatten\\core.$procmux$47_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:46.48-46.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "1", "0", "0", "1", "0" ],
+            "Y": [ 58 ]
+          }
+        },
+        "$flatten\\core.$procmux$48_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:45.48-45.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "1", "0", "0", "1", "0" ],
+            "Y": [ 59 ]
+          }
+        },
+        "$flatten\\core.$procmux$49_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:44.48-44.48|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "0", "0", "0", "1", "0" ],
+            "Y": [ 60 ]
+          }
+        },
+        "$flatten\\core.$procmux$4_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:89.47-89.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "1", "1", "1", "1", "1" ],
+            "Y": [ 25 ]
+          }
+        },
+        "$flatten\\core.$procmux$50_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:43.47-43.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "0", "0", "0", "1", "0" ],
+            "Y": [ 61 ]
+          }
+        },
+        "$flatten\\core.$procmux$51_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:42.47-42.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "1", "1", "1", "0", "0" ],
+            "Y": [ 62 ]
+          }
+        },
+        "$flatten\\core.$procmux$52_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:41.47-41.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "1", "1", "1", "0", "0" ],
+            "Y": [ 63 ]
+          }
+        },
+        "$flatten\\core.$procmux$53_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:40.47-40.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "0", "1", "1", "0", "0" ],
+            "Y": [ 64 ]
+          }
+        },
+        "$flatten\\core.$procmux$54_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:39.47-39.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "0", "1", "1", "0", "0" ],
+            "Y": [ 65 ]
+          }
+        },
+        "$flatten\\core.$procmux$55_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:38.47-38.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "1", "0", "1", "0", "0" ],
+            "Y": [ 66 ]
+          }
+        },
+        "$flatten\\core.$procmux$56_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:37.47-37.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "1", "0", "1", "0", "0" ],
+            "Y": [ 67 ]
+          }
+        },
+        "$flatten\\core.$procmux$57_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:36.47-36.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "0", "0", "1", "0", "0" ],
+            "Y": [ 68 ]
+          }
+        },
+        "$flatten\\core.$procmux$58_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:35.47-35.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "0", "0", "1", "0", "0" ],
+            "Y": [ 69 ]
+          }
+        },
+        "$flatten\\core.$procmux$59_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:34.47-34.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "1", "1", "0", "0", "0" ],
+            "Y": [ 70 ]
+          }
+        },
+        "$flatten\\core.$procmux$5_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:88.47-88.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "0", "1", "1", "1", "1" ],
+            "Y": [ 26 ]
+          }
+        },
+        "$flatten\\core.$procmux$60_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:33.47-33.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "1", "1", "0", "0", "0" ],
+            "Y": [ 71 ]
+          }
+        },
+        "$flatten\\core.$procmux$61_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:32.47-32.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "0", "1", "0", "0", "0" ],
+            "Y": [ 72 ]
+          }
+        },
+        "$flatten\\core.$procmux$62_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:31.47-31.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "0", "1", "0", "0", "0" ],
+            "Y": [ 73 ]
+          }
+        },
+        "$flatten\\core.$procmux$63_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:30.47-30.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "1", "0", "0", "0", "0" ],
+            "Y": [ 74 ]
+          }
+        },
+        "$flatten\\core.$procmux$64_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:29.47-29.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "1", "0", "0", "0", "0" ],
+            "Y": [ 75 ]
+          }
+        },
+        "$flatten\\core.$procmux$65_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:28.46-28.46|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "0", "0", "0", "0", "0" ],
+            "Y": [ 76 ]
+          }
+        },
+        "$flatten\\core.$procmux$66_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.27-27.27|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "Y": [ 77 ]
+          }
+        },
+        "$flatten\\core.$procmux$6_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:87.47-87.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "0", "1", "1", "1", "1" ],
+            "Y": [ 27 ]
+          }
+        },
+        "$flatten\\core.$procmux$7_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:86.47-86.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "1", "0", "1", "1", "1" ],
+            "Y": [ 28 ]
+          }
+        },
+        "$flatten\\core.$procmux$8_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:85.47-85.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "0", "1", "0", "1", "1", "1" ],
+            "Y": [ 29 ]
+          }
+        },
+        "$flatten\\core.$procmux$9_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:84.47-84.47|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:27.9-93.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7 ],
+            "B": [ "1", "0", "0", "1", "1", "1" ],
+            "Y": [ 30 ]
+          }
+        },
+        "core": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_module_not_derived": "00000000000000000000000000000001",
+            "cell_src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:99.33-99.108",
+            "module": "pkg_nyuzi_reciprocal_rom_core",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:21.1-95.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        }
+      },
+      "netnames": {
+        "$flatten\\core.$procmux$10_CMP": {
+          "hide_name": 1,
+          "bits": [ 14 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$11_CMP": {
+          "hide_name": 1,
+          "bits": [ 15 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$12_CMP": {
+          "hide_name": 1,
+          "bits": [ 16 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$13_CMP": {
+          "hide_name": 1,
+          "bits": [ 17 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$14_CMP": {
+          "hide_name": 1,
+          "bits": [ 18 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$15_CMP": {
+          "hide_name": 1,
+          "bits": [ 19 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$16_CMP": {
+          "hide_name": 1,
+          "bits": [ 20 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$17_CMP": {
+          "hide_name": 1,
+          "bits": [ 21 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$18_CMP": {
+          "hide_name": 1,
+          "bits": [ 22 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$19_CMP": {
+          "hide_name": 1,
+          "bits": [ 23 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$20_CMP": {
+          "hide_name": 1,
+          "bits": [ 31 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$21_CMP": {
+          "hide_name": 1,
+          "bits": [ 32 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$22_CMP": {
+          "hide_name": 1,
+          "bits": [ 33 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$23_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$24_CMP": {
+          "hide_name": 1,
+          "bits": [ 35 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$25_CMP": {
+          "hide_name": 1,
+          "bits": [ 36 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$26_CMP": {
+          "hide_name": 1,
+          "bits": [ 37 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$27_CMP": {
+          "hide_name": 1,
+          "bits": [ 38 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$28_CMP": {
+          "hide_name": 1,
+          "bits": [ 39 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$29_CMP": {
+          "hide_name": 1,
+          "bits": [ 40 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$30_CMP": {
+          "hide_name": 1,
+          "bits": [ 41 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$31_CMP": {
+          "hide_name": 1,
+          "bits": [ 42 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$32_CMP": {
+          "hide_name": 1,
+          "bits": [ 43 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$33_CMP": {
+          "hide_name": 1,
+          "bits": [ 44 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$34_CMP": {
+          "hide_name": 1,
+          "bits": [ 45 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$35_CMP": {
+          "hide_name": 1,
+          "bits": [ 46 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$36_CMP": {
+          "hide_name": 1,
+          "bits": [ 47 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$37_CMP": {
+          "hide_name": 1,
+          "bits": [ 48 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$38_CMP": {
+          "hide_name": 1,
+          "bits": [ 49 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$39_CMP": {
+          "hide_name": 1,
+          "bits": [ 50 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$3_CMP": {
+          "hide_name": 1,
+          "bits": [ 24 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$40_CMP": {
+          "hide_name": 1,
+          "bits": [ 51 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$41_CMP": {
+          "hide_name": 1,
+          "bits": [ 52 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$42_CMP": {
+          "hide_name": 1,
+          "bits": [ 53 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$43_CMP": {
+          "hide_name": 1,
+          "bits": [ 54 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$44_CMP": {
+          "hide_name": 1,
+          "bits": [ 55 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$45_CMP": {
+          "hide_name": 1,
+          "bits": [ 56 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$46_CMP": {
+          "hide_name": 1,
+          "bits": [ 57 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$47_CMP": {
+          "hide_name": 1,
+          "bits": [ 58 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$48_CMP": {
+          "hide_name": 1,
+          "bits": [ 59 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$49_CMP": {
+          "hide_name": 1,
+          "bits": [ 60 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$4_CMP": {
+          "hide_name": 1,
+          "bits": [ 25 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$50_CMP": {
+          "hide_name": 1,
+          "bits": [ 61 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$51_CMP": {
+          "hide_name": 1,
+          "bits": [ 62 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$52_CMP": {
+          "hide_name": 1,
+          "bits": [ 63 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$53_CMP": {
+          "hide_name": 1,
+          "bits": [ 64 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$54_CMP": {
+          "hide_name": 1,
+          "bits": [ 65 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$55_CMP": {
+          "hide_name": 1,
+          "bits": [ 66 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$56_CMP": {
+          "hide_name": 1,
+          "bits": [ 67 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$57_CMP": {
+          "hide_name": 1,
+          "bits": [ 68 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$58_CMP": {
+          "hide_name": 1,
+          "bits": [ 69 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$59_CMP": {
+          "hide_name": 1,
+          "bits": [ 70 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$5_CMP": {
+          "hide_name": 1,
+          "bits": [ 26 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$60_CMP": {
+          "hide_name": 1,
+          "bits": [ 71 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$61_CMP": {
+          "hide_name": 1,
+          "bits": [ 72 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$62_CMP": {
+          "hide_name": 1,
+          "bits": [ 73 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$63_CMP": {
+          "hide_name": 1,
+          "bits": [ 74 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$64_CMP": {
+          "hide_name": 1,
+          "bits": [ 75 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$65_CMP": {
+          "hide_name": 1,
+          "bits": [ 76 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$66_CMP": {
+          "hide_name": 1,
+          "bits": [ 77 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$6_CMP": {
+          "hide_name": 1,
+          "bits": [ 27 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$7_CMP": {
+          "hide_name": 1,
+          "bits": [ 28 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$8_CMP": {
+          "hide_name": 1,
+          "bits": [ 29 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$9_CMP": {
+          "hide_name": 1,
+          "bits": [ 30 ],
+          "attributes": {
+          }
+        },
+        "core.reciprocal_estimate": {
+          "hide_name": 0,
+          "bits": [ 8, 9, 10, 11, 12, 13 ],
+          "attributes": {
+            "hdlname": "core reciprocal_estimate",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:23.23-23.42"
+          }
+        },
+        "core.significand": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7 ],
+          "attributes": {
+            "hdlname": "core significand",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:22.17-22.28"
+          }
+        },
+        "reciprocal_estimate": {
+          "hide_name": 0,
+          "bits": [ 8, 9, 10, 11, 12, 13 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:98.56-98.75"
+          }
+        },
+        "significand": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/preflight/validate_nyuzi_reciprocal_rom/scripted/run/nyuzi_reciprocal_rom/gate_preflight/preflight/ref/gate_reference.v:98.30-98.41"
+          }
+        }
+      }
+    }
+  }
+}

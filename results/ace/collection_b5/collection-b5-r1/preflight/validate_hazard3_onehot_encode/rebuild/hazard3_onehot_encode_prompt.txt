@@ -1,0 +1,15 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  req (16 bits)
+ - output gnt (4 bits)
+
+This circuit turns a 16-bit request vector into a 4-bit position number. It is purely combinational: the outputs depend only on the current inputs. Number the bits of req from 0 (least significant) to 15. gnt is the bitwise OR of the 4-bit position numbers of every bit of req that is 1, and gnt = 0 when req is all zeros. So when exactly one bit of req is 1, gnt is that bit's position; when several bits are 1, their position numbers are ORed together bit by bit (they are not added and no bit takes priority). For example (hex), req = 0020 gives gnt = 5; req = 0006 (bits 1 and 2) gives gnt = 3; req = 8001 gives gnt = F; req = 0100 gives gnt = 8.

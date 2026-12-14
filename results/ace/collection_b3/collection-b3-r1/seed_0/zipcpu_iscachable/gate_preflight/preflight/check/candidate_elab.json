@@ -1,0 +1,336 @@
+{
+  "creator": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+  "modules": {
+    "TopModule": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:72.1-74.10"
+      },
+      "ports": {
+        "i_addr": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ]
+        },
+        "o_cachable": {
+          "direction": "output",
+          "bits": [ 34 ]
+        }
+      },
+      "cells": {
+        "$flatten\\core.$eq$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:61$13": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:61.26-61.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", 32, 33 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "1", "0" ],
+            "Y": [ 35 ]
+          }
+        },
+        "$flatten\\core.$eq$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:63$16": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:63.31-63.65"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", 26, 27, 28, 29, 30, 31, 32, 33 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "1", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 36 ]
+          }
+        },
+        "$flatten\\core.$eq$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:65$19": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:65.31-65.65"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "1", "0", "0", "0" ],
+            "Y": [ 37 ]
+          }
+        },
+        "$flatten\\core.$procmux$22": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:65.12-65.66|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:65.8-66.22"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ "1" ],
+            "S": [ 37 ],
+            "Y": [ 38 ]
+          }
+        },
+        "$flatten\\core.$procmux$25": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:63.12-63.66|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:63.8-66.22"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 38 ],
+            "B": [ "x" ],
+            "S": [ 36 ],
+            "Y": [ 39 ]
+          }
+        },
+        "$flatten\\core.$procmux$28": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:61.7-61.61|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:61.3-66.22"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 39 ],
+            "B": [ "x" ],
+            "S": [ 35 ],
+            "Y": [ 40 ]
+          }
+        },
+        "$flatten\\core.$procmux$31": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:63.12-63.66|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:63.8-66.22"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40 ],
+            "B": [ "1" ],
+            "S": [ 36 ],
+            "Y": [ 41 ]
+          }
+        },
+        "$flatten\\core.$procmux$34": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:61.7-61.61|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:61.3-66.22"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 41 ],
+            "B": [ "x" ],
+            "S": [ 35 ],
+            "Y": [ 42 ]
+          }
+        },
+        "$flatten\\core.$procmux$37": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:61.7-61.61|/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:61.3-66.22"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 42 ],
+            "B": [ "1" ],
+            "S": [ 35 ],
+            "Y": [ 34 ]
+          }
+        },
+        "core": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:73.214-73.261",
+            "module": "$paramod$b23a4b21628b77f3e4b846f74688444576810b0b\\pkg_zipcpu_iscachable_core",
+            "module_dynports": "00000000000000000000000000000001",
+            "module_hdlname": "pkg_zipcpu_iscachable_core",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:41.1-69.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        }
+      },
+      "netnames": {
+        "$flatten\\core.$2\\o_cachable[0:0]": {
+          "hide_name": 1,
+          "bits": [ 42 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:58.2-67.5"
+          }
+        },
+        "$flatten\\core.$3\\o_cachable[0:0]": {
+          "hide_name": 1,
+          "bits": [ 40 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:58.2-67.5"
+          }
+        },
+        "$flatten\\core.$eq$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:61$13_Y": {
+          "hide_name": 1,
+          "bits": [ 35 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:61.26-61.60"
+          }
+        },
+        "$flatten\\core.$eq$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:63$16_Y": {
+          "hide_name": 1,
+          "bits": [ 36 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:63.31-63.65"
+          }
+        },
+        "$flatten\\core.$eq$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:65$19_Y": {
+          "hide_name": 1,
+          "bits": [ 37 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:65.31-65.65"
+          }
+        },
+        "$flatten\\core.$procmux$22_Y": {
+          "hide_name": 1,
+          "bits": [ 38 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$25_Y": {
+          "hide_name": 1,
+          "bits": [ 39 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$31_Y": {
+          "hide_name": 1,
+          "bits": [ 41 ],
+          "attributes": {
+          }
+        },
+        "core.i_addr": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ],
+          "attributes": {
+            "hdlname": "core i_addr",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:52.23-52.29"
+          }
+        },
+        "core.o_cachable": {
+          "hide_name": 0,
+          "bits": [ 34 ],
+          "attributes": {
+            "hdlname": "core o_cachable",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:53.16-53.26"
+          }
+        },
+        "i_addr": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:72.36-72.42"
+          }
+        },
+        "o_cachable": {
+          "hide_name": 0,
+          "bits": [ 34 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight_src/gate_reference.v:72.56-72.66"
+          }
+        }
+      }
+    }
+  }
+}

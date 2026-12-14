@@ -1,0 +1,8 @@
+read_verilog -sv /home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt12_pg_detune/gate_preflight/preflight_src/gate_reference.v
+hierarchy -check -top TopModule
+proc -norom
+log STRUCTURE_PLACEMENT after_proc
+check
+flatten
+log STRUCTURE_PLACEMENT after_flatten
+check

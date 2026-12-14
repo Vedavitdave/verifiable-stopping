@@ -1,0 +1,163 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "draft_model_check": {
+        "candidates": {
+          "P1": {
+            "distinguishing_inputs": 0,
+            "expect": "correct"
+          },
+          "W1": {
+            "distinguishing_inputs": 65519,
+            "expect": "wrong"
+          },
+          "W2": {
+            "distinguishing_inputs": 32198,
+            "expect": "wrong"
+          },
+          "W3": {
+            "distinguishing_inputs": 61278,
+            "expect": "wrong"
+          }
+        },
+        "description_vs_reference_disagreements": 0,
+        "exhaustive": true,
+        "inputs_checked": 65536
+      },
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "binary inputs only",
+      "scope_check": [
+        "OR of positions stated, incl. all-zero input",
+        "multi-bit case stated explicitly (no priority)"
+      ]
+    }
+  },
+  "files": {
+    "hazard3_onehot_encode_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "hazard3_onehot_encode_prompt.txt": "ed08cc3c41a43583a39d65bec62e32b8dbfd39246c63d7579c195e251734bb64",
+    "hazard3_onehot_encode_ref.sv": "5dc677807b6dcfedfe3f8e37ba6cc685189bb6a3662d00d8760dc63420f53788",
+    "hazard3_onehot_encode_test.sv": "2d46b7b96ef659464787f4facf23e1f8e302b0096ee11a2b8369275fba06ab0c"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "req",
+        "width": 16
+      },
+      {
+        "direction": "output",
+        "name": "gnt",
+        "width": 4
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "hazard3_onehot_encode",
+  "provenance": {
+    "audit_id": "HAZARD3-ONEHOT-ENCODE",
+    "commit": "8af992930f71a69b0e06c38734c1094f41a05ca0",
+    "license": "Apache-2.0",
+    "license_evidence": "per-file SPDX Apache-2.0; repository LICENSE",
+    "local_file": "external_sources/source_audit/Hazard3/8af992930f71/hdl/arith/hazard3_onehot_encode.v",
+    "project": "Hazard3",
+    "project_url": "https://github.com/Wren6991/Hazard3",
+    "relationship_group": "wren6991",
+    "relationship_note": "new author (also RISCBoy, not used)",
+    "screening_record": "verilog_eval_demo/task_specs/source_audit/r5_offline.json",
+    "source": "GitHub",
+    "source_sha256": "be599236007909aa47da934129af2ce0cc27fd195f2f4dbbb0eb3a2e31c752d6",
+    "upstream_file": "hdl/arith/hazard3_onehot_encode.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_hazard3_onehot_encode_core",
+    "parameters": {
+      "W_REQ": 16
+    },
+    "top": "hazard3_onehot_encode",
+    "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "hazard3_onehot_encode.json",
+    "sha256": "b8ee0ed983bee467f00369081ec5cd3d255848e11f0164faee1dcaf32c517dbe"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "hazard3_onehot_encode",
+  "test": {
+    "directed_vectors": 46,
+    "input_bits": 16,
+    "mode": "directed+uniform_random",
+    "random_vectors": 512,
+    "seed": 3179497821,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 0.0084686279296875,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 558,
+    "vectors_sha256": "4c3cde955e528f72763f53f1e39f688f818029cbe29d7b81368c0233c72063c2"
+  }
+}

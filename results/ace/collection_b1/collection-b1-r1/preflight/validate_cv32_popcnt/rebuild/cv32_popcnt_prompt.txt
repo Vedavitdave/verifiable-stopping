@@ -1,0 +1,15 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  in_i (32 bits)
+ - output result_o (6 bits)
+
+This circuit counts the 1 bits of a 32-bit word. It is purely combinational: the output depends only on the current input. result_o is the number of bits of in_i that are 1, from 0 to 32, as an unsigned 6-bit number. For example, in_i = 00000000 (hex) gives 0, in_i = 0000000F gives 4, and in_i = FFFFFFFF gives 32.

@@ -1,0 +1,421 @@
+=== job start: Wed Dec  9 15:04:00 +08 2026 ===
+host: x1000c2s2b0n0  job: 26440784.pbs101  stage batch: late-recovery-c2-r1
+git HEAD: c6678f8ae8465851364a312c7220dc5ca8101b8b (= reviewed commit; tracked checkout clean)
+untracked/modified code is checked again by pilot_batch.py (loaded modules + stray code files)
+NVIDIA A100-SXM4-40GB, 40960 MiB, 580.178.04
+=== starting ollama serve (log: /home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/_logs/late-recovery-c2-r1/ollama_serve_26440784.pbs101.log) ===
+=== schedule check and prior-results inventory (Wed Dec  9 15:04:24 +08 2026) ===
+2604 prior result files -> /home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/_logs/late-recovery-c2-r1/prior_results_before.json
+=== preflight late_recovery_c2_s2 (Wed Dec  9 15:04:30 +08 2026) ===
+{
+ "passed": true,
+ "problems": [],
+ "tools": {
+  "python": "3.11.15",
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "vvp": "Icarus Verilog runtime version 13.0 (stable) (v13_0)",
+  "yosys": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]"
+ },
+ "ollama": {
+  "ollama": "0.33.1",
+  "model": "qwen2.5-coder:7b",
+  "model_present": true,
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "model_details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "qwen2",
+   "families": [
+    "qwen2"
+   ],
+   "parameter_size": "7.6B",
+   "quantization_level": "Q4_K_M",
+   "context_length": 32768,
+   "embedding_length": 3584
+  }
+ }
+}
+=== preflight late_recovery_c2_s4 (Wed Dec  9 15:05:12 +08 2026) ===
+{
+ "passed": true,
+ "problems": [],
+ "tools": {
+  "python": "3.11.15",
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "vvp": "Icarus Verilog runtime version 13.0 (stable) (v13_0)",
+  "yosys": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]"
+ },
+ "ollama": {
+  "ollama": "0.33.1",
+  "model": "qwen2.5-coder:7b",
+  "model_present": true,
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "model_details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "qwen2",
+   "families": [
+    "qwen2"
+   ],
+   "parameter_size": "7.6B",
+   "quantization_level": "Q4_K_M",
+   "context_length": 32768,
+   "embedding_length": 3584
+  }
+ }
+}
+=== late_recovery_c2_s2 seed 2 (Wed Dec  9 15:05:22 +08 2026) ===
+ACE harness | run seed_2 | 6 problem(s)
+{
+  "termination": {
+    "policy": "fixed",
+    "n": 20
+  },
+  "action_policy": {
+    "policy": "ladder",
+    "monotonic": true,
+    "max_rung": 2,
+    "reset_after_no_improvement": 2,
+    "allow_reason_rung": true,
+    "escalate_on_repeat": true
+  },
+  "hard_cap": 20,
+  "schema_version": 1,
+  "registered_actions": [
+    "initial_generation",
+    "reason_then_generate",
+    "repair_in_place",
+    "reset_resample",
+    "waveform_window"
+  ],
+  "implemented_actions": [
+    "initial_generation",
+    "repair_in_place",
+    "reset_resample",
+    "reason_then_generate"
+  ],
+  "run_id": "seed_2",
+  "seed": 2,
+  "temperature": 0.0,
+  "model": "qwen2.5-coder:7b",
+  "problems": [
+    "cvw_clmul",
+    "jt12_pg_detune",
+    "jt12_pg_inc",
+    "c906_plic_arb4",
+    "ot_hamming_dec22",
+    "serv_rf_if"
+  ],
+  "seed_scheme_version": 2,
+  "trajectory_schema_version": 3,
+  "problems_dir": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/external_sources/task_packages/v5_late_recovery_c",
+  "success_gate": {
+    "contract": "formal_gate/v4",
+    "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
+    "formal_runs_on": "every compiled candidate",
+    "notice_policy": "formal-reject-notice/v1",
+    "notice_text": "FORMAL CHECK: FAILED. The simulation output above reports 0 mismatches on the sampled test vectors, but a formal equivalence check proved that your design's outputs differ from the required behaviour for at least one input that those sampled vectors did not include. The design is not correct yet.",
+    "notice_sha256": "53eaa553e3132869d1add81bc622966ca736196761fb8779fafd9ddbf5d55303",
+    "per_task_settings": "<problem>/gate_config.json",
+    "language_contract": {
+      "contract": "rtl_language/v1",
+      "frontend_unsupported": [
+        "break",
+        "continue",
+        "return",
+        "while"
+      ],
+      "pilot_policy": [
+        "initial",
+        "fork",
+        "join",
+        "join_any",
+        "join_none",
+        "wait",
+        "force",
+        "release",
+        "# (delay)",
+        "## (cycle delay)"
+      ],
+      "system_names": "any $name",
+      "notice_policy": "language-contract-notice/v1",
+      "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+      "probe_reports": {
+        "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+        "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+      },
+      "permitted": "not prohibited by this contract; no guarantee of tool support"
+    },
+    "language_notice_template": "LANGUAGE CHECK (pilot restriction): this candidate was not simulated or formally checked, because it uses construct(s) that this pilot's checking setup does not accept:\n{items}\nThis is a restriction of this pilot, not a finding that the Verilog is invalid or that the design's behaviour is wrong. The candidate counts as one attempt.",
+    "checker": "formal_equivalence/v3",
+    "replay_timeout_s": 10.0,
+    "structural_check": "Yosys `check` after proc and after flatten; multiple/conflicting drivers or a logic loop -> UNKNOWN unsupported_structure (not a proven functional error); Icarus feedback to the agent unchanged",
+    "structural_notice": null,
+    "proc": "proc -norom"
+  }
+}
+  cvw_clmul: PASS after 7 iteration(s) -- verifier_pass
+  jt12_pg_detune: fail after 20 iteration(s) -- hard_safety_cap(20)
+  jt12_pg_inc: PASS after 9 iteration(s) -- verifier_pass
+  c906_plic_arb4: fail after 20 iteration(s) -- hard_safety_cap(20)
+  ot_hamming_dec22: fail after 5 iteration(s) -- top_action_exhausted_repeat
+  serv_rf_if: fail after 20 iteration(s) -- hard_safety_cap(20)
+
+2/6 solved | /home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/seed_2
+=== late_recovery_c2_s4 seed 4 (Wed Dec  9 15:22:48 +08 2026) ===
+ACE harness | run seed_4 | 4 problem(s)
+{
+  "termination": {
+    "policy": "fixed",
+    "n": 20
+  },
+  "action_policy": {
+    "policy": "ladder",
+    "monotonic": true,
+    "max_rung": 2,
+    "reset_after_no_improvement": 2,
+    "allow_reason_rung": true,
+    "escalate_on_repeat": true
+  },
+  "hard_cap": 20,
+  "schema_version": 1,
+  "registered_actions": [
+    "initial_generation",
+    "reason_then_generate",
+    "repair_in_place",
+    "reset_resample",
+    "waveform_window"
+  ],
+  "implemented_actions": [
+    "initial_generation",
+    "repair_in_place",
+    "reset_resample",
+    "reason_then_generate"
+  ],
+  "run_id": "seed_4",
+  "seed": 4,
+  "temperature": 0.0,
+  "model": "qwen2.5-coder:7b",
+  "problems": [
+    "cvw_comparator16",
+    "uhd_float_to_fixed",
+    "c906_booth_code33",
+    "ot_hamming_enc22"
+  ],
+  "seed_scheme_version": 2,
+  "trajectory_schema_version": 3,
+  "problems_dir": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/external_sources/task_packages/v5_late_recovery_c",
+  "success_gate": {
+    "contract": "formal_gate/v4",
+    "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
+    "formal_runs_on": "every compiled candidate",
+    "notice_policy": "formal-reject-notice/v1",
+    "notice_text": "FORMAL CHECK: FAILED. The simulation output above reports 0 mismatches on the sampled test vectors, but a formal equivalence check proved that your design's outputs differ from the required behaviour for at least one input that those sampled vectors did not include. The design is not correct yet.",
+    "notice_sha256": "53eaa553e3132869d1add81bc622966ca736196761fb8779fafd9ddbf5d55303",
+    "per_task_settings": "<problem>/gate_config.json",
+    "language_contract": {
+      "contract": "rtl_language/v1",
+      "frontend_unsupported": [
+        "break",
+        "continue",
+        "return",
+        "while"
+      ],
+      "pilot_policy": [
+        "initial",
+        "fork",
+        "join",
+        "join_any",
+        "join_none",
+        "wait",
+        "force",
+        "release",
+        "# (delay)",
+        "## (cycle delay)"
+      ],
+      "system_names": "any $name",
+      "notice_policy": "language-contract-notice/v1",
+      "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+      "probe_reports": {
+        "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+        "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+      },
+      "permitted": "not prohibited by this contract; no guarantee of tool support"
+    },
+    "language_notice_template": "LANGUAGE CHECK (pilot restriction): this candidate was not simulated or formally checked, because it uses construct(s) that this pilot's checking setup does not accept:\n{items}\nThis is a restriction of this pilot, not a finding that the Verilog is invalid or that the design's behaviour is wrong. The candidate counts as one attempt.",
+    "checker": "formal_equivalence/v3",
+    "replay_timeout_s": 10.0,
+    "structural_check": "Yosys `check` after proc and after flatten; multiple/conflicting drivers or a logic loop -> UNKNOWN unsupported_structure (not a proven functional error); Icarus feedback to the agent unchanged",
+    "structural_notice": null,
+    "proc": "proc -norom"
+  }
+}
+  cvw_comparator16: fail after 20 iteration(s) -- hard_safety_cap(20)
+  uhd_float_to_fixed: PASS after 4 iteration(s) -- verifier_pass
+  c906_booth_code33: PASS after 4 iteration(s) -- verifier_pass
+  ot_hamming_enc22: PASS after 14 iteration(s) -- verifier_pass
+
+3/4 solved | /home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s4/seed_4
+=== reports (Wed Dec  9 15:27:27 +08 2026) ===
+# late_recovery_c2_s2 report
+
+`/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2` · git `c6678f8ae846` · pipeline ok: **True**
+
+Late-recovery wave C, stage C2 (seed-2 part): the six C1 seed-1 tasks, seed 2 only. Same packages, policy and checker as C1/B7; no learned stopping. Replication of selected hard tasks, not new independent tasks or benchmark evaluation.
+
+| Run | Status | Cands | Solved at | 1st Icarus pass | Language rejects | Formal rejects | Tokens | Icarus s | Formal s | Model s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| seed_2/c906_plic_arb4 | cap | 20 | - | - | 0 | 0 | 113,281 | 2.06 | 2.763 | 217.864 |
+| seed_2/cvw_clmul | solved | 7 | 7 | 7 | 0 | 0 | 15,419 | 3.191 | 1.632 | 31.772 |
+| seed_2/jt12_pg_detune | cap | 20 | - | - | 0 | 0 | 139,271 | 1.27 | 1.763 | 254.388 |
+| seed_2/jt12_pg_inc | solved | 9 | 9 | 9 | 0 | 0 | 32,987 | 0.839 | 2.596 | 63.1 |
+| seed_2/ot_hamming_dec22 | action_exhausted | 5 | - | - | 0 | 0 | 59,533 | 0.367 | 0.202 | 142.099 |
+| seed_2/serv_rf_if | cap | 20 | - | - | 0 | 0 | 184,421 | 1.559 | 0.288 | 310.907 |
+
+**Totals:** 6/6 runs; status {'solved': 2, 'cap': 3, 'action_exhausted': 1, 'unresolved': 0, 'interrupted': 0, 'other': 0}; 81 candidates; 0 language rejections (pilot restriction, not functional failures) in 0 runs; 0 formal rejections in 0 runs; 544,912 tokens; model 1020.1 s; Icarus 9.29 s; Yosys 9.24 s; truncated calls 2.
+
+**Unresolved (gate halts):** none  
+**Missing runs:** none  
+**Errors:** none  
+**Task identity problems:** none  
+**Config problems:** none
+
+## Dataset adapter (no fitting)
+
+```
+{
+ "ok": true,
+ "problems": [],
+ "rows": 76,
+ "labelled": 76,
+ "censored": 0,
+ "label_counts": {
+  "0": 62,
+  "1": 14
+ },
+ "censor_reasons": {},
+ "terminal_counts": {
+  "cap": 3,
+  "success": 2,
+  "action_exhaustion": 1
+ },
+ "disagreement_counts": {},
+ "phase_counts": {
+  "after_compile_failure/label=0": 31,
+  "after_compile_failure/label=1": 5,
+  "after_evaluated/label=0": 31,
+  "after_evaluated/label=1": 9
+ },
+ "duplicate_state_groups": 0,
+ "duplicate_groups_with_conflicting_labels": 0,
+ "independent": {
+  "sources": 1,
+  "projects": 5,
+  "tasks_with_states": 6,
+  "runs_with_states": 6,
+  "runs_with_negative_states": 4
+ },
+ "note": "pipeline validation only; no model was fitted"
+}
+```
+
+# late_recovery_c2_s4 report
+
+`/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s4` · git `c6678f8ae846` · pipeline ok: **True**
+
+Late-recovery wave C, stage C2 (seed-4 part): the four C1 seed-3 tasks, seed 4 only. Same packages, policy and checker as C1/B7; no learned stopping. Replication of selected hard tasks, not new independent tasks or benchmark evaluation.
+
+| Run | Status | Cands | Solved at | 1st Icarus pass | Language rejects | Formal rejects | Tokens | Icarus s | Formal s | Model s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| seed_4/c906_booth_code33 | solved | 4 | 4 | 4 | 0 | 0 | 13,850 | 0.472 | 0.681 | 27.349 |
+| seed_4/cvw_comparator16 | cap | 20 | - | - | 2 $signed | 0 | 64,506 | 1.774 | 1.44 | 96.793 |
+| seed_4/ot_hamming_enc22 | solved | 14 | 14 | 14 | 0 | 0 | 66,886 | 1.392 | 2.1 | 129.279 |
+| seed_4/uhd_float_to_fixed | solved | 4 | 4 | 4 | 0 | 0 | 9,475 | 0.345 | 0.499 | 14.747 |
+
+**Totals:** 4/4 runs; status {'solved': 3, 'cap': 1, 'action_exhausted': 0, 'unresolved': 0, 'interrupted': 0, 'other': 0}; 42 candidates; 2 language rejections (pilot restriction, not functional failures) in 1 runs; 0 formal rejections in 0 runs; 154,717 tokens; model 268.2 s; Icarus 3.98 s; Yosys 4.72 s; truncated calls 0.
+
+**Unresolved (gate halts):** none  
+**Missing runs:** none  
+**Errors:** none  
+**Task identity problems:** none  
+**Config problems:** none
+
+## Dataset adapter (no fitting)
+
+```
+{
+ "ok": true,
+ "problems": [],
+ "rows": 38,
+ "labelled": 38,
+ "censored": 0,
+ "label_counts": {
+  "0": 19,
+  "1": 19
+ },
+ "censor_reasons": {},
+ "terminal_counts": {
+  "success": 3,
+  "cap": 1
+ },
+ "disagreement_counts": {},
+ "phase_counts": {
+  "after_compile_failure/label=0": 6,
+  "after_compile_failure/label=1": 1,
+  "after_evaluated/label=0": 11,
+  "after_evaluated/label=1": 18,
+  "after_language_reject/label=0": 2
+ },
+ "duplicate_state_groups": 0,
+ "duplicate_groups_with_conflicting_labels": 0,
+ "independent": {
+  "sources": 1,
+  "projects": 4,
+  "tasks_with_states": 4,
+  "runs_with_states": 4,
+  "runs_with_negative_states": 1
+ },
+ "note": "pipeline validation only; no model was fitted"
+}
+```
+
+# Wave C C2 report
+
+ok: **True**  problems: none
+
+| Task | Family | Seed | Status | Candidates | First verified success | Reached 9 | Late (9-20) | Tokens |
+|---|---|---|---|---|---|---|---|---|
+| cvw_clmul | cvw | 2 | solved | 7 | 7 | False | False | 15,419 |
+| cvw_comparator16 | cvw | 4 | cap | 20 | - | True | False | 64,506 |
+| uhd_float_to_fixed | family:ettus | 4 | solved | 4 | 4 | False | False | 9,475 |
+| jt12_pg_detune | family:jotego | 2 | cap | 20 | - | True | False | 139,271 |
+| jt12_pg_inc | family:jotego | 2 | solved | 9 | 9 | True | True | 32,987 |
+| c906_booth_code33 | family:thead | 4 | solved | 4 | 4 | False | False | 13,850 |
+| c906_plic_arb4 | family:thead | 2 | cap | 20 | - | True | False | 113,281 |
+| ot_hamming_dec22 | opentitan | 2 | action_exhausted | 5 | - | False | False | 59,533 |
+| ot_hamming_enc22 | opentitan | 4 | solved | 14 | 14 | True | True | 66,886 |
+| serv_rf_if | serv | 2 | cap | 20 | - | True | False | 184,421 |
+
+**reached_attempt_9:** 6 runs; tasks ['c906_plic_arb4', 'cvw_comparator16', 'jt12_pg_detune', 'jt12_pg_inc', 'ot_hamming_enc22', 'serv_rf_if']; families ['cvw', 'family:jotego', 'family:thead', 'opentitan', 'serv']
+
+**late_successes:** 2 runs; tasks ['jt12_pg_inc', 'ot_hamming_enc22']; families ['family:jotego', 'opentitan']
+
+**early_successes:** 3 runs; tasks ['c906_booth_code33', 'cvw_clmul', 'uhd_float_to_fixed']; families ['cvw', 'family:ettus', 'family:thead']
+
+Late successes / runs reaching attempt 9: **2/6**
+Prior results: {'files_before': 2604, 'changed_or_missing': [], 'added_outside_wave_c': [], 'unchanged': True}
+
+Interim stage count. The expansion decision is made once for the wave (C1+C2 if C2 runs): verified late successes from >=2 distinct tasks with a clean audit -> propose a larger collection; late successes from exactly 1 task -> audit, at most one replication wave; 0 -> record the exact denominator of runs that reached attempt 9 (with tasks and families) and end this repeat campaign.
+
+=================== END OF JOB ===================
+git HEAD:   c6678f8ae8465851364a312c7220dc5ca8101b8b (reviewed: c6678f8ae8465851364a312c7220dc5ca8101b8b)
+model digest pinned: dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364
+stage root: /home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1
+logs:       /home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/_logs/late-recovery-c2-r1
+sub_batch	seed	exit	seconds	started
+late_recovery_c2_s2	2	0	1046	2026-12-09T15:05:22+08:00
+late_recovery_c2_s4	4	0	279	2026-12-09T15:22:48+08:00
+C2 report exit: 0   overall: 0
+No further submission from this job; the C1+C2 wave report is built locally after the results are copied back.
+=== job end: Wed Dec  9 15:27:40 +08 2026 ===
+=== stopping ollama (pid 1570745) ===

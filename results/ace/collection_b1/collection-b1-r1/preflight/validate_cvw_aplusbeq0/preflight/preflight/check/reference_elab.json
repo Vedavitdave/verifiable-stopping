@@ -1,0 +1,180 @@
+{
+  "creator": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+  "modules": {
+    "TopModule": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:45.1-47.10"
+      },
+      "ports": {
+        "a": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9 ]
+        },
+        "b": {
+          "direction": "input",
+          "bits": [ 10, 11, 12, 13, 14, 15, 16, 17 ]
+        },
+        "zero": {
+          "direction": "output",
+          "bits": [ 18 ]
+        }
+      },
+      "cells": {
+        "$flatten\\core.$eq$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:41$6": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:41.18-41.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 19, 20, 21, 22, 23, 24, 25, 26 ],
+            "B": [ "0", 27, 28, 29, 30, 31, 32, 33 ],
+            "Y": [ 18 ]
+          }
+        },
+        "$flatten\\core.$or$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:40$5": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000111",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000111",
+            "Y_WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:40.21-40.48"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7, 8 ],
+            "B": [ 10, 11, 12, 13, 14, 15, 16 ],
+            "Y": [ 27, 28, 29, 30, 31, 32, 33 ]
+          }
+        },
+        "$flatten\\core.$xor$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:39$4": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:39.14-39.19"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7, 8, 9 ],
+            "B": [ 10, 11, 12, 13, 14, 15, 16, 17 ],
+            "Y": [ 19, 20, 21, 22, 23, 24, 25, 26 ]
+          }
+        },
+        "core": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:46.39-46.71",
+            "module": "$paramod\\pkg_cvw_aplusbeq0_core\\WIDTH=s32'00000000000000000000000000001000",
+            "module_dynports": "00000000000000000000000000000001",
+            "module_hdlname": "pkg_cvw_aplusbeq0_core",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:28.1-42.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        }
+      },
+      "netnames": {
+        "a": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:45.30-45.31"
+          }
+        },
+        "b": {
+          "hide_name": 0,
+          "bits": [ 10, 11, 12, 13, 14, 15, 16, 17 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:45.45-45.46"
+          }
+        },
+        "core.a": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9 ],
+          "attributes": {
+            "hdlname": "core a",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:29.28-29.29"
+          }
+        },
+        "core.b": {
+          "hide_name": 0,
+          "bits": [ 10, 11, 12, 13, 14, 15, 16, 17 ],
+          "attributes": {
+            "hdlname": "core b",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:29.31-29.32"
+          }
+        },
+        "core.orshift": {
+          "hide_name": 0,
+          "bits": [ "0", 27, 28, 29, 30, 31, 32, 33 ],
+          "attributes": {
+            "hdlname": "core orshift",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:34.21-34.28"
+          }
+        },
+        "core.x": {
+          "hide_name": 0,
+          "bits": [ 19, 20, 21, 22, 23, 24, 25, 26 ],
+          "attributes": {
+            "hdlname": "core x",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:33.21-33.22"
+          }
+        },
+        "core.zero": {
+          "hide_name": 0,
+          "bits": [ 18 ],
+          "attributes": {
+            "hdlname": "core zero",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:30.28-30.32"
+          }
+        },
+        "zero": {
+          "hide_name": 0,
+          "bits": [ 18 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_cvw_aplusbeq0/preflight/preflight/ref/gate_reference.v:45.55-45.59"
+          }
+        }
+      }
+    }
+  }
+}

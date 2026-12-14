@@ -1,0 +1,105 @@
+{
+  "training_all_560": {
+    "counts": {
+      "decisions": 560,
+      "compile_output_missing": 0,
+      "reflection_missing": 4,
+      "compiler_text_nonempty": 293,
+      "repair_text_nonempty": 556,
+      "reflection_parse_ok_false": 3,
+      "reflection_contained_code_flag": 44
+    },
+    "reflection_fields_supplied": {
+      "specification": 559,
+      "required_interface": 559,
+      "latest_candidate": 559,
+      "bounded_verifier_output": 559,
+      "<not recorded>": 1
+    },
+    "leak_checks": {
+      "path_separator_after_cleaning": 0,
+      "own_id_after_cleaning": 0,
+      "digit_after_cleaning": 0
+    },
+    "median_tokens": {
+      "compiler": 8,
+      "repair": 54
+    }
+  },
+  "training_labelled_545": {
+    "counts": {
+      "decisions": 545,
+      "compile_output_missing": 0,
+      "reflection_missing": 3,
+      "compiler_text_nonempty": 288,
+      "repair_text_nonempty": 542,
+      "reflection_parse_ok_false": 3,
+      "reflection_contained_code_flag": 43
+    },
+    "reflection_fields_supplied": {
+      "specification": 545,
+      "required_interface": 545,
+      "latest_candidate": 545,
+      "bounded_verifier_output": 545
+    },
+    "leak_checks": {
+      "path_separator_after_cleaning": 0,
+      "own_id_after_cleaning": 0,
+      "digit_after_cleaning": 0
+    },
+    "median_tokens": {
+      "compiler": 8,
+      "repair": 54
+    }
+  },
+  "verilogeval_971": {
+    "counts": {
+      "decisions": 971,
+      "compile_output_missing": 0,
+      "reflection_missing": 0,
+      "compiler_text_nonempty": 305,
+      "repair_text_nonempty": 971,
+      "reflection_parse_ok_false": 0,
+      "reflection_contained_code_flag": 176
+    },
+    "reflection_fields_supplied": {
+      "specification": 971,
+      "required_interface": 971,
+      "latest_candidate": 971,
+      "bounded_verifier_output": 971
+    },
+    "leak_checks": {
+      "path_separator_after_cleaning": 0,
+      "own_id_after_cleaning": 0,
+      "digit_after_cleaning": 0
+    },
+    "median_tokens": {
+      "compiler": 0,
+      "repair": 60
+    }
+  },
+  "training_rows_without_parsed_reflection": [
+    {
+      "run_id": "seed_0/cvw_prioritythermometer",
+      "state_index": 15,
+      "label": null
+    },
+    {
+      "run_id": "seed_0/jt12_pg_detune",
+      "state_index": 11,
+      "label": 0
+    },
+    {
+      "run_id": "seed_0/jt12_pg_detune",
+      "state_index": 12,
+      "label": 0
+    },
+    {
+      "run_id": "seed_0/c910_pmp_comp_hit",
+      "state_index": 13,
+      "label": 0
+    }
+  ],
+  "source_of_reflection": "verilog_eval_demo/ace/reflector.py: prompt = build_reflect_prompt(spec, interface, latest_candidate, bounded_verifier_output); no reference code",
+  "both_fields_available_both_sides": true
+}

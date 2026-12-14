@@ -1,0 +1,16 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  in_i (32 bits)
+ - output first_one_o (5 bits)
+ - output no_ones_o
+
+This circuit finds the lowest-numbered 1 bit of a 32-bit word. It is purely combinational: the outputs depend only on the current input. no_ones_o is 1 exactly when every bit of in_i is 0. first_one_o is the position (0 to 31) of the lowest-numbered bit of in_i that is 1. When every bit of in_i is 0, first_one_o is 31. For example, in_i = 00000006 (hex) gives first_one_o = 1 and no_ones_o = 0; in_i = 80000000 gives 31 and 0; in_i = 00000000 gives 31 and 1.

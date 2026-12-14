@@ -1,0 +1,227 @@
+{
+  "by_task": {
+    "c906_booth_code33": {
+      "c1": {
+        "first_verified_success_at": null,
+        "late_success": false,
+        "reached_attempt_9": true,
+        "seed": 3,
+        "status": "cap"
+      },
+      "c2": {
+        "first_verified_success_at": 4,
+        "late_success": false,
+        "reached_attempt_9": false,
+        "seed": 4,
+        "status": "solved"
+      },
+      "family": "family:thead"
+    },
+    "c906_plic_arb4": {
+      "c1": {
+        "first_verified_success_at": 14,
+        "late_success": true,
+        "reached_attempt_9": true,
+        "seed": 1,
+        "status": "solved"
+      },
+      "c2": {
+        "first_verified_success_at": null,
+        "late_success": false,
+        "reached_attempt_9": true,
+        "seed": 2,
+        "status": "cap"
+      },
+      "family": "family:thead"
+    },
+    "cvw_clmul": {
+      "c1": {
+        "first_verified_success_at": 19,
+        "late_success": true,
+        "reached_attempt_9": true,
+        "seed": 1,
+        "status": "solved"
+      },
+      "c2": {
+        "first_verified_success_at": 7,
+        "late_success": false,
+        "reached_attempt_9": false,
+        "seed": 2,
+        "status": "solved"
+      },
+      "family": "cvw"
+    },
+    "cvw_comparator16": {
+      "c1": {
+        "first_verified_success_at": null,
+        "late_success": false,
+        "reached_attempt_9": true,
+        "seed": 3,
+        "status": "cap"
+      },
+      "c2": {
+        "first_verified_success_at": null,
+        "late_success": false,
+        "reached_attempt_9": true,
+        "seed": 4,
+        "status": "cap"
+      },
+      "family": "cvw"
+    },
+    "jt12_pg_detune": {
+      "c1": {
+        "first_verified_success_at": null,
+        "late_success": false,
+        "reached_attempt_9": true,
+        "seed": 1,
+        "status": "cap"
+      },
+      "c2": {
+        "first_verified_success_at": null,
+        "late_success": false,
+        "reached_attempt_9": true,
+        "seed": 2,
+        "status": "cap"
+      },
+      "family": "family:jotego"
+    },
+    "jt12_pg_inc": {
+      "c1": {
+        "first_verified_success_at": null,
+        "late_success": false,
+        "reached_attempt_9": true,
+        "seed": 1,
+        "status": "cap"
+      },
+      "c2": {
+        "first_verified_success_at": 9,
+        "late_success": true,
+        "reached_attempt_9": true,
+        "seed": 2,
+        "status": "solved"
+      },
+      "family": "family:jotego"
+    },
+    "ot_hamming_dec22": {
+      "c1": {
+        "first_verified_success_at": null,
+        "late_success": false,
+        "reached_attempt_9": true,
+        "seed": 1,
+        "status": "cap"
+      },
+      "c2": {
+        "first_verified_success_at": null,
+        "late_success": false,
+        "reached_attempt_9": false,
+        "seed": 2,
+        "status": "action_exhausted"
+      },
+      "family": "opentitan"
+    },
+    "ot_hamming_enc22": {
+      "c1": {
+        "first_verified_success_at": 18,
+        "late_success": true,
+        "reached_attempt_9": true,
+        "seed": 3,
+        "status": "solved"
+      },
+      "c2": {
+        "first_verified_success_at": 14,
+        "late_success": true,
+        "reached_attempt_9": true,
+        "seed": 4,
+        "status": "solved"
+      },
+      "family": "opentitan"
+    },
+    "serv_rf_if": {
+      "c1": {
+        "first_verified_success_at": null,
+        "late_success": false,
+        "reached_attempt_9": true,
+        "seed": 1,
+        "status": "unresolved"
+      },
+      "c2": {
+        "first_verified_success_at": null,
+        "late_success": false,
+        "reached_attempt_9": true,
+        "seed": 2,
+        "status": "cap"
+      },
+      "family": "serv"
+    },
+    "uhd_float_to_fixed": {
+      "c1": {
+        "first_verified_success_at": null,
+        "late_success": false,
+        "reached_attempt_9": true,
+        "seed": 3,
+        "status": "cap"
+      },
+      "c2": {
+        "first_verified_success_at": 4,
+        "late_success": false,
+        "reached_attempt_9": false,
+        "seed": 4,
+        "status": "solved"
+      },
+      "family": "family:ettus"
+    }
+  },
+  "c2_prior_results": null,
+  "censored_runs": [
+    "serv_rf_if/seed_1"
+  ],
+  "decision": "expand",
+  "decision_rule": "verified late successes from >=2 distinct tasks with a clean audit: propose a larger collection for review",
+  "families_reaching_attempt_9": [
+    "cvw",
+    "family:ettus",
+    "family:jotego",
+    "family:thead",
+    "opentitan",
+    "serv"
+  ],
+  "late_success_count_denominator_runs_reaching_9": "5/16",
+  "late_success_families": [
+    "cvw",
+    "family:jotego",
+    "family:thead",
+    "opentitan"
+  ],
+  "late_success_runs": 5,
+  "late_success_tasks": [
+    "c906_plic_arb4",
+    "cvw_clmul",
+    "jt12_pg_inc",
+    "ot_hamming_enc22"
+  ],
+  "note": "Descriptive counts for selected hard tasks; no population rate. Each (task, seed) once.",
+  "ok": true,
+  "problems": [],
+  "runs": 20,
+  "runs_reaching_attempt_9": 16,
+  "schema": "late_recovery_c_wave/v1",
+  "stage_reports_ok": {
+    "c1": true,
+    "c2": true
+  },
+  "tasks_late_in_both_stages": [
+    "ot_hamming_enc22"
+  ],
+  "tasks_reaching_attempt_9": [
+    "c906_booth_code33",
+    "c906_plic_arb4",
+    "cvw_clmul",
+    "cvw_comparator16",
+    "jt12_pg_detune",
+    "jt12_pg_inc",
+    "ot_hamming_dec22",
+    "ot_hamming_enc22",
+    "serv_rf_if",
+    "uhd_float_to_fixed"
+  ]
+}

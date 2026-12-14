@@ -1,0 +1,120 @@
+{
+ "counts": {
+  "censored": 28,
+  "labelled": 821,
+  "labelled_runs": 62,
+  "max_states_per_run": 19,
+  "rows": 849,
+  "runs": 64
+ },
+ "builder_checks": {
+  "duplicate_groups": {
+   "groups_mixing_original_and_wave_rows": 0,
+   "sub_batch_singletons_grouped_across_stages": 20,
+   "wave_membership_identical_pooled_vs_wave_only": true,
+   "wave_rows_with_renumbered_duplicate_ids": 20
+  },
+  "every_seed_of_a_task_in_one_fold": true,
+  "late_recovery_c1_s1_adapter_reproduced": 101,
+  "late_recovery_c1_s3_adapter_reproduced": 74,
+  "late_recovery_c2_s2_adapter_reproduced": 76,
+  "late_recovery_c2_s4_adapter_reproduced": 38,
+  "original_rebuilds_exactly": true,
+  "original_rows_identical_except_builder_weight": 560,
+  "original_rows_whose_builder_weight_changes": 301,
+  "original_weights_reproduced": 545
+ },
+ "late_evidence": {
+  "original": {
+   "censored": 15,
+   "censored_runs": [
+    "seed_0/cvw_prioritythermometer"
+   ],
+   "labelled": 545,
+   "labelled_after_attempt_8": 275,
+   "late_positive_by_run": {},
+   "late_positive_families": [],
+   "late_positive_runs": 0,
+   "late_positive_tasks": [],
+   "negative": 475,
+   "positive": 70,
+   "positive_after_attempt_8": 0,
+   "runs_with_states_after_attempt_8": 25
+  },
+  "pooled": {
+   "censored": 28,
+   "censored_runs": [
+    "seed_0/cvw_prioritythermometer",
+    "seed_1/serv_rf_if"
+   ],
+   "labelled": 821,
+   "labelled_after_attempt_8": 414,
+   "late_positive_by_run": {
+    "seed_1/c906_plic_arb4": 5,
+    "seed_1/cvw_clmul": 10,
+    "seed_3/ot_hamming_enc22": 9,
+    "seed_4/ot_hamming_enc22": 5
+   },
+   "late_positive_families": [
+    "cvw",
+    "family:thead",
+    "opentitan"
+   ],
+   "late_positive_runs": 4,
+   "late_positive_tasks": [
+    "c906_plic_arb4",
+    "cvw_clmul",
+    "ot_hamming_enc22"
+   ],
+   "negative": 670,
+   "positive": 151,
+   "positive_after_attempt_8": 29,
+   "runs_with_states_after_attempt_8": 39
+  },
+  "wave_c": {
+   "censored": 13,
+   "censored_runs": [
+    "seed_1/serv_rf_if"
+   ],
+   "labelled": 276,
+   "labelled_after_attempt_8": 139,
+   "late_positive_by_run": {
+    "seed_1/c906_plic_arb4": 5,
+    "seed_1/cvw_clmul": 10,
+    "seed_3/ot_hamming_enc22": 9,
+    "seed_4/ot_hamming_enc22": 5
+   },
+   "late_positive_families": [
+    "cvw",
+    "family:thead",
+    "opentitan"
+   ],
+   "late_positive_runs": 4,
+   "late_positive_tasks": [
+    "c906_plic_arb4",
+    "cvw_clmul",
+    "ot_hamming_enc22"
+   ],
+   "negative": 195,
+   "positive": 81,
+   "positive_after_attempt_8": 29,
+   "runs_with_states_after_attempt_8": 14
+  }
+ },
+ "independent_late_recoveries": {
+  "runs": 4,
+  "tasks": [
+   "c906_plic_arb4",
+   "cvw_clmul",
+   "ot_hamming_enc22"
+  ],
+  "families": [
+   "cvw",
+   "family:thead",
+   "opentitan"
+  ],
+  "warning": "late positive decisions come from very few runs and tasks; per-decision counts overstate the independent evidence"
+ },
+ "inputs_sha256": "e1ac318fa68276b645da1231a1d7634496f625050950e69a9248a7adf6047189",
+ "mechanics_random_labels": false
+}

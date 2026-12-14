@@ -1,0 +1,75 @@
+$ yosys -s /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc02_bitscan/iter_011/formal_v3/check/candidate_elab.ys
+--- exit 0
+--- stdout
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)
+
+-- Executing script file `/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc02_bitscan/iter_011/formal_v3/check/candidate_elab.ys' --
+
+1. Executing Verilog-2005 frontend: /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc02_bitscan/candidates/iter_011.v
+Parsing SystemVerilog input from `/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc02_bitscan/candidates/iter_011.v' to AST representation.
+Generating RTLIL representation for module `\TopModule'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \TopModule
+
+2.2. Analyzing design hierarchy..
+Top module:  \TopModule
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module TopModule.
+<suppressed ~3 debug messages>
+
+4. Executing FLATTEN pass (flatten design).
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \TopModule..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+6. Executing JSON backend.
+
+End of script. Logfile hash: 7eee7149a6, time: 0.00s, user: 0.01s, system: 0.00s, MEM: 12.14 MB peak
+Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)
+Time spent: 31% 2x read_verilog (0 sec), 23% 2x write_json (0 sec), ...
+
+--- stderr

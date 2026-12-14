@@ -1,0 +1,166 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "draft_model_check": {
+        "candidates": {
+          "P1": [
+            "correct",
+            0
+          ],
+          "W1": [
+            "wrong",
+            1024
+          ],
+          "W2": [
+            "wrong",
+            32768
+          ],
+          "W3": [
+            "wrong",
+            65535
+          ]
+        },
+        "description_vs_reference": 0,
+        "universe": 65536
+      },
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "binary inputs only",
+      "scope_check": [
+        "run counted from lin[14] towards lin[9], stop rule and n = 6 case",
+        "exp and man as functions of n",
+        "negative and positive samples both covered by 'equal to s'"
+      ]
+    }
+  },
+  "files": {
+    "jt51_lin2exp_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "jt51_lin2exp_prompt.txt": "2a9155bdc430536bf22cbe6fe5217639191efbd282dd5d51b04142c67f74562a",
+    "jt51_lin2exp_ref.sv": "f9fd087232ed2a4c99754d78687afdc4a2ec361f0ab26448f5c3a3f2f06a8996",
+    "jt51_lin2exp_test.sv": "281223d263f4b64a79452ec3d55f8c5127c1654c2d78b266e029829cc26541fa"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "lin",
+        "width": 16
+      },
+      {
+        "direction": "output",
+        "name": "man",
+        "width": 10
+      },
+      {
+        "direction": "output",
+        "name": "exp",
+        "width": 3
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "jt51_lin2exp",
+  "provenance": {
+    "audit_id": "JT51-LIN2EXP",
+    "commit": "2ca6601e6e69e1a3a529920506ee0657ccd30513",
+    "license": "GPL-3.0-or-later",
+    "license_evidence": "LICENSE + per-file GPL header",
+    "local_file": "external_sources/source_audit/jt51/2ca6601e6e69/hdl/jt51_lin2exp.v",
+    "project": "jt51",
+    "project_url": "https://github.com/jotego/jt51",
+    "relationship_group": "jotego",
+    "relationship_note": "author group jotego (jt12, jt51)",
+    "screening_record": "verilog_eval_demo/task_specs/source_audit/r4_offline.json",
+    "source": "GitHub",
+    "source_sha256": "c4351ea7711364ab394ab510326111dc5047f4e57830bddef15163cbc4dcb98e",
+    "upstream_file": "hdl/jt51_lin2exp.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_jt51_lin2exp_core",
+    "parameters": {},
+    "top": "jt51_lin2exp",
+    "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "jt51_lin2exp.json",
+    "sha256": "105a254c9b09346a389d7c662a4e30c09e748d08bedc7e0eca9c51feb76fd7c1"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "jt51_lin2exp",
+  "test": {
+    "directed_vectors": 46,
+    "input_bits": 16,
+    "mode": "directed+uniform_random",
+    "random_vectors": 512,
+    "seed": 939117651,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 0.008514404296875,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 558,
+    "vectors_sha256": "581ea8fe75737f234a4e2915db2b10704563f8c5b8f2956dfd7e6be0d4949139"
+  }
+}

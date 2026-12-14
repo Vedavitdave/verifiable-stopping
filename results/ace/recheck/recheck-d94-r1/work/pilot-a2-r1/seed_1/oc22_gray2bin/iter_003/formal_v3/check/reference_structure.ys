@@ -1,0 +1,8 @@
+read_verilog -sv /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc22_gray2bin/iter_003/formal_v3/ref/gate_reference.v
+hierarchy -check -top TopModule
+proc
+log STRUCTURE_PLACEMENT after_proc
+check
+flatten
+log STRUCTURE_PLACEMENT after_flatten
+check

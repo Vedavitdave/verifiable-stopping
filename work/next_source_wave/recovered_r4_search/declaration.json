@@ -1,0 +1,25 @@
+{
+ "schema": "source_search_declaration/v1",
+ "audit_id": "r4",
+ "declared": "2026-10-23, before any file in the search scope was screened",
+ "purpose": "rolling pool: 20-30 additional usable combinational problems; a target, not a reason to relax any check",
+ "scope": "every .v/.sv file in the listed pinned clones (shallow clones at the recorded commits)",
+ "path_exclusions": "any path segment in {tb, tbs, test, tests, testbench, sim, sims, bench, verif, dv, formal, fv, lint, examples, example, doc, docs, scripts, vendor, third_party} or a file name containing _tb/tb_/_test/test_",
+ "automatic_rules": {
+  "A1": "exactly one module in the file (code, not comments)",
+  "A2": "combinational: no posedge/negedge/always_ff/always_latch/initial in code",
+  "A3": "R6 size: 10-150 logic lines",
+  "A4": "R5 inputs: total input bits at shipped parameter defaults <= 64; unknown widths are sent to a hand read, never assumed",
+  "A5": "R1 licence: a per-file licence statement",
+  "A6": "benchmark separation: no VerilogEval normalised-hash match, token similarity < 0.8, no benchmark keyword in path/project/module",
+  "A7": "R3 dependencies recorded: `include, import/pkg::, other-module instantiation (heuristic). Single-file now; dependency-blocked rows are kept and counted for the multi-file proposal"
+ },
+ "hand_rules_after_automatic": {
+  "H1": "not trivial: the output is not a single gate, wire copy or one operator",
+  "H2": "not a near-identical copy or parameter variant of a selected task (vendored copies resolved to the upstream file)",
+  "H3": "describable in plain language within the language contract for candidates",
+  "H4": "variety: prefer a function family not yet selected",
+  "H5": "the project cap of 4 is a balancing choice; extra good candidates are listed as overflow, not discarded"
+ },
+ "selection_never_uses": "any model run, solve rate or evaluation result"
+}

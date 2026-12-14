@@ -1,0 +1,17 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  input_unencoded (4 bits)
+ - output output_valid
+ - output output_encoded (2 bits)
+ - output output_unencoded (4 bits)
+
+This circuit is a 4-input priority encoder in which the highest-numbered input has priority. It is purely combinational: the outputs depend only on the current input. output_valid is 1 when at least one bit of input_unencoded is 1. output_encoded is the position (0 to 3) of the highest-numbered bit of input_unencoded that is 1; when no bit is 1 it is 0. output_unencoded has exactly one bit set, at position output_encoded, so it is 0001 when no input bit is 1. For example, input_unencoded = 0110 gives output_valid = 1, output_encoded = 10 and output_unencoded = 0100; input_unencoded = 0000 gives 0, 00 and 0001.

@@ -1,0 +1,199 @@
+start Thu Dec 10 02:14:58 IST 2026
+{"rows": 849, "labelled": 821, "censored": 28, "runs": 64, "labelled_runs": 62, "max_states_per_run": 19} e1ac318fa68276b645da1231a1d7634496f625050950e69a9248a7adf6047189
+INPUTS_OK
+fold core_usb_host done
+fold cvw done
+fold family:ettus done
+fold family:gisselquist done
+fold family:jamieiles done
+fold family:jotego done
+fold family:muehlbachler-jku done
+fold family:or_encoder_overlap done
+fold family:pulp-platform done
+fold family:thead done
+fold opentitan done
+fold present_encryptor done
+fold secworks done
+fold serv done
+fold verilog-axis done
+fold verilog_fixed_point_math_library done
+{
+ "mechanics": false,
+ "brier_pooled": {
+  "gbt": 0.1747,
+  "mlp": 0.1745,
+  "mlp_s1": 0.175,
+  "mlp_s2": 0.1737,
+  "mlp_s3": 0.1731,
+  "mlp_s4": 0.1744,
+  "lstm_sequence_s0": 0.2398,
+  "lstm_sequence_s1": 0.2339,
+  "lstm_sequence_s2": 0.2413,
+  "lstm_sequence_s3": 0.2326,
+  "lstm_sequence_s4": 0.2359,
+  "lstm_current_s0": 0.1738,
+  "lstm_current_s1": 0.1738,
+  "lstm_current_s2": 0.1738,
+  "lstm_current_s3": 0.1739,
+  "lstm_current_s4": 0.1738
+ },
+ "matched": {
+  "gbt": {
+   "80": [
+    23.830189081280956,
+    0.05,
+    80
+   ],
+   "76": [
+    53.27871307751718,
+    0.2,
+    76
+   ]
+  },
+  "mlp": {
+   "80": [
+    20.987253249221723,
+    0.05,
+    80
+   ],
+   "76": [
+    47.83819096625726,
+    0.2,
+    76
+   ]
+  },
+  "lstm_sequence_s0": {
+   "80": [
+    0.0,
+    0,
+    80
+   ],
+   "76": [
+    0.0,
+    0,
+    80
+   ]
+  },
+  "lstm_sequence_s1": {
+   "80": [
+    0.0,
+    0,
+    80
+   ],
+   "76": [
+    31.219703807967115,
+    0.03,
+    77
+   ]
+  },
+  "lstm_sequence_s2": {
+   "80": [
+    0.0,
+    0,
+    80
+   ],
+   "76": [
+    24.245600306586578,
+    0.1,
+    76
+   ]
+  },
+  "lstm_sequence_s3": {
+   "80": [
+    0.0,
+    0,
+    80
+   ],
+   "76": [
+    24.39058660623049,
+    0.1,
+    76
+   ]
+  },
+  "lstm_sequence_s4": {
+   "80": [
+    0.0,
+    0,
+    80
+   ],
+   "76": [
+    24.245600306586578,
+    0.1,
+    76
+   ]
+  },
+  "lstm_current_s0": {
+   "80": [
+    17.750183201538366,
+    0.075,
+    80
+   ],
+   "76": [
+    48.62176548535515,
+    0.2,
+    76
+   ]
+  },
+  "lstm_current_s1": {
+   "80": [
+    18.438705999591754,
+    0.075,
+    80
+   ],
+   "76": [
+    48.62176548535515,
+    0.2,
+    76
+   ]
+  },
+  "lstm_current_s2": {
+   "80": [
+    18.852264364838028,
+    0.075,
+    80
+   ],
+   "76": [
+    48.62176548535515,
+    0.2,
+    76
+   ]
+  },
+  "lstm_current_s3": {
+   "80": [
+    18.852264364838028,
+    0.075,
+    80
+   ],
+   "76": [
+    48.62176548535515,
+    0.2,
+    76
+   ]
+  },
+  "lstm_current_s4": {
+   "80": [
+    18.852264364838028,
+    0.075,
+    80
+   ],
+   "76": [
+    48.62176548535515,
+    0.2,
+    76
+   ]
+  }
+ },
+ "outcome": "no_evidence_order_helps",
+ "causality": {
+  "train": {
+   "decisions_checked": 821,
+   "max_abs_diff": 2.7200464103316335e-15,
+   "final_decisions_checked": 821
+  },
+  "replay_max_abs_diff": 2.220446049250313e-16
+ }
+}
+EXPERIMENT_OK
+{"replay_probabilities_reproduced": 971, "models": 10, "scores_and_decision_reproduced": true, "refit_fold": "core_usb_host"}
+VERIFY_OK
+end Thu Dec 10 02:19:37 IST 2026

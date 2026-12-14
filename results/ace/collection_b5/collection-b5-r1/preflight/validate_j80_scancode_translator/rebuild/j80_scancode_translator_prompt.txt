@@ -1,0 +1,15 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  scancode_in (8 bits)
+ - output scancode_out (8 bits)
+
+This circuit translates a PS/2 keyboard scan code from scan-code set 2 to the matching code in set 1. It is purely combinational: the outputs depend only on the current inputs. The output is given by this table, written as scancode_in -> scancode_out in hex. Use exactly these values. 01 -> 43, 03 -> 3F, 04 -> 3D, 05 -> 3B, 06 -> 3C, 07 -> 86, 09 -> 44, 0A -> 42, 0B -> 40, 0C -> 3E, 0D -> 0F, 0E -> 29, 11 -> 38, 12 -> 2A, 14 -> 1D, 15 -> 10, 16 -> 02, 1A -> 2C, 1B -> 1F, 1C -> 1E, 1D -> 11, 1E -> 03, 21 -> 2E, 22 -> 2D, 23 -> 20, 24 -> 12, 25 -> 05, 26 -> 04, 29 -> 39, 2A -> 2F, 2B -> 21, 2C -> 14, 2D -> 13, 2E -> 06, 31 -> 31, 32 -> 30, 33 -> 23, 34 -> 22, 35 -> 15, 36 -> 07, 3A -> 32, 3B -> 24, 3C -> 16, 3D -> 08, 3E -> 09, 41 -> 33, 42 -> 25, 43 -> 17, 44 -> 18, 45 -> 0B, 46 -> 0A, 49 -> 34, 4A -> 35, 4B -> 26, 4C -> 27, 4D -> 19, 4E -> 0C, 52 -> 28, 54 -> 1A, 55 -> 0D, 5A -> 1C, 5B -> 1B, 5D -> 2B, 66 -> 0E, 69 -> 4F, 6B -> 4B, 6C -> 47, 70 -> 52, 71 -> 53, 72 -> 50, 74 -> 4D, 75 -> 48, 76 -> 01, 78 -> 85, 7A -> 51, 7D -> 49, 83 -> 41. Every input value not listed gives scancode_out = 00.

@@ -1,29 +1,52 @@
-## B7 prepared (D-113)
+## State as of 14 December 2026 (D-114 to D-119)
 
-B1–B6 have collected 41 problems; the current GBTs use 410 labelled decisions from 33 problems. B7 adds two
-Mac-validated tasks, c910_pmp_comp_hit (T-Head) and jku_alu16_flags (new JKU author family), one seed-0 run
-each under the unchanged collection policy. The lock pins 13 inputs, including cpu_cfig.h. Deploy into a fresh
-verifiable-stopping-b7 checkout; NSCC preflight revalidates before generation. No B7 histories yet.
-See docs/collection_b7.md.
+Development evidence only: VerilogEval stays evaluation-only, and its four replay references have been inspected many times. Nothing below is a claim of better stopping. No model training, NSCC submission or new collection is authorized beyond what is listed.
 
-## B6 NSCC outcome and recovery
+**Data.**
+- **Runs:** B1-B7 at seed 0; late-recovery stages A (seed 1) and B (seed 2) on four capped tasks; Wave C stages C1 (seeds 1 and 3) and C2 (seeds 2 and 4) on ten hard tasks. C1 and C2 were both audited clean (`work/late_recovery_c1_review`, `work/late_recovery_c2_review`).
+- **Pooled dataset:** 821 labelled decisions (545 original + 276 Wave C) in 62 labelled runs (2 censored), 36 tasks and 16 related-source families. Built by `work/wave_c_refit/pooled.py` and frozen in `work/lstm_sequence_2026_12_10/inputs/pooled_inputs.json`.
+- **Late evidence is thin.** Wave C gave 5 late successes in the 16 runs that reached attempt 9, across 4 tasks and 4 families. After attempt 8 there are 29 positive decisions, from only 4 runs, 3 tasks and 3 families; jt12_pg_inc's success at attempt 9 adds no decision after attempt 8.
 
-B6 job 26083531.pbs101 stopped in preflight: the known-correct Barrett control
-timed out under the fixed proof budget. No live repair histories or training
-rows were collected. Existing training remains B1–B5: 34 tasks and 328 labelled
-states. A seven-task retry excludes Barrett before any live outcome is seen,
-keeps every checker/model/repair setting, and uses a new checkout and run ID.
-See docs/collection_b6.md and D-112. Earlier launch notes below are historical.
+**Models compared**, all on the same 16 family-held-out folds and per-task weights:
+- history GBT;
+- 1x16 history MLP, with text and next-attempt (hazard) variants;
+- the same GBT and MLP refitted with Wave C;
+- an LSTM over the run's attempts, plus a current-only LSTM control.
 
-## 1 November 2026 continuation
+**Replay, tokens saved at matched retention** (4 fixed-20 references, 80 reference solves, frozen 14-cutoff grid, no cutoff selected; `results/neural/*/replay.json`):
 
-B1–B5 repair histories have been collected: 34 tasks, 328 labelled decision states
-from 28 tasks. Initial GBTs and saved-history VerilogEval development replay exist
-as local research artifacts; independent benchmark validation remains pending.
-B6 adds eight Mac-validated tasks under the unchanged collection policy. Its
-51-file input bundle includes every dependency. Deployment is prepared separately
-from main; no B6 live histories exist yet. See docs/collection_b6.md and D-111.
-The older dated notes below are historical and include superseded next steps.
+| Model | 80/80 | 76/80 |
+|---|---|---|
+| GBT, original data | 2.15% | 57.86% |
+| GBT, pooled with Wave C | 23.83% | 53.28% |
+| MLP, original data | 10.91% | 46.94% |
+| MLP, pooled with Wave C | 20.99% | 47.84% |
+| LSTM-current (control), seed 0 | 17.75% | 48.62% |
+| LSTM-sequence, seed 0 | 0.00% (no stopping cutoff qualifies) | 0.00% |
+| LSTM-sequence, seeds 1-4 | 0.00% | 24.25-31.22% |
+
+Every loss at 76/80 is a Prob079 repeat.
+
+**Frozen outcomes.**
+- **Wave C refit** (`results/neural/wave-c-refit-r1/decision.json`): `prediction_only_no_stopping_gain`. Both models fail the no-harm rule: original-row Brier rises by +0.0079 for GBT and +0.0254 for MLP, against a limit of 0.005. The collection rule ("expand") conflicts with this, which is a decision for the user and supervisor (D-117).
+- **LSTM sequence experiment** (`results/neural/lstm-sequence-2026-12-10-r1/decision.json`): `no_evidence_order_helps`. Pooled held-out Brier: GBT 0.1747, MLP 0.1745, LSTM-current 0.1738, LSTM-sequence 0.2398.
+
+**Diagnostics** (D-119, `work/failure_diagnostics_2026_12_14/REPORT.md`). The pipeline is correct. The sequence LSTM collapsed into an unforgetting integrator in all 5 seeds:
+- its input, forget and output gates are always open;
+- the cell saturates in 35 of 39 runs that reach attempt 9;
+- its late scores ignore all inputs;
+- it memorises runs: Brier at attempts 9-19 is 0.004 in-sample against 0.261 held-out.
+
+Two findings cover all models: no model ranks late recoveries above late failures, and GBT is driven by budget proxies (`cumulative_tokens`, `candidate_lines`). The planned next rung and action are knowable from `context_after` before each stop decision, but the plan changes the rung in only about 7% of decisions and never after attempt 8, and 33% of next actions are rerouted by duplicates.
+
+**Decisions requiring user input.**
+- (a) Resolve the collection-versus-refit rule conflict (D-117).
+- (b) Choose the next step: local bounded-state and incremental-input LSTM ablations (no new data), a larger late-recovery collection, a fresh evaluation, or a write-up.
+- (c) Have Codex review the D-119 diagnostics.
+
+**Exact recommended next step.** Codex reviews `work/failure_diagnostics_2026_12_14/REPORT.md`. The user and supervisor then choose from (b). If they choose ablations, freeze a plan for the D-119 ranked LSTM experiments (bounded state, incremental vs cumulative inputs, history window) on the same 821 decisions, folds, weights and replay grid before any fit.
+
+Older dated notes below are historical and include superseded next steps.
 
 # Current state
 
@@ -745,6 +768,8 @@ contamination risk. Not mitigated.
   checkout and leaves the partial folder intact. Same 42-file inputs and collection policy.
 
 ## Exact recommended next step
+
+**Superseded (14 December 2026): see "State as of 14 December 2026" at the top. The list below is the October record.**
 
 1. ~~Tag `baseline-v1` and push it.~~ **Done** — `baseline-v1` and `legacy-fixed-ladder` are both
    tagged and present on `origin`. Unaffected by D-46.

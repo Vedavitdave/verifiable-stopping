@@ -1,0 +1,27 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  addr_match_mode_x (2 bits)
+ - input  mmu_addr_ge_bottom_x
+ - input  mmu_pmp_pa_y (28 bits)
+ - input  pmpaddr_x_value (29 bits)
+ - output mmu_addr_ge_upaddr_x
+ - output pmp_mmu_hit_x
+
+This circuit is the address-matching check for one entry of a memory protection unit. It is purely combinational: the outputs depend only on the current inputs. Inputs: addr_match_mode_x (2 bits) selects the matching mode; mmu_addr_ge_bottom_x (1 bit) is a flag computed elsewhere that says the address is at or above the bottom of the range; mmu_pmp_pa_y (28 bits) is the address A being checked; pmpaddr_x_value (29 bits) is the entry's configuration value V. Let U be the upper 28 bits of V, that is V[28:1] (V[0] is not part of U). All comparisons below are unsigned.
+
+Output mmu_addr_ge_upaddr_x is 1 exactly when A >= U. It does not depend on addr_match_mode_x or on mmu_addr_ge_bottom_x: it is produced the same way in every mode.
+
+Output pmp_mmu_hit_x depends on addr_match_mode_x:
+- 00 (off): 0.
+- 01 (top of range): 1 exactly when mmu_addr_ge_bottom_x is 1 AND A < U (strictly less; when A equals U the result is 0).
+- 10: 0 in every case. This implementation does not support the four-byte region mode, so this setting never matches, whatever the address and configuration value.
+- 11 (naturally aligned power-of-two region): let t be the number of consecutive 1 bits at the bottom of V, counted upward from V[0] (t = 0 when V[0] is 0; t = 29 when all 29 bits of V are 1). Form a 28-bit pattern M whose lowest t bits are 0 and whose other bits are 1; when t is 28 or 29, M is all zeros. pmp_mmu_hit_x is 1 exactly when (A AND M) equals (U AND M). In particular, when V is all ones (or when V[27:0] are all ones), M is zero and the result is 1 for every address A.

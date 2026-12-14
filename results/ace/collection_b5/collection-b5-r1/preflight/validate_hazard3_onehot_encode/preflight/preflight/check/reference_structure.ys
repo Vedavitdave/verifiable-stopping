@@ -1,0 +1,8 @@
+read_verilog -sv /home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_hazard3_onehot_encode/preflight/preflight/ref/gate_reference.v
+hierarchy -check -top TopModule
+proc -norom
+log STRUCTURE_PLACEMENT after_proc
+check
+flatten
+log STRUCTURE_PLACEMENT after_flatten
+check

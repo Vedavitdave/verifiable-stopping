@@ -1,0 +1,148 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "behaviour specified for binary (0/1) inputs only",
+      "scope_check": [
+        "flags[1]: unconditional (sgnd stated to have no effect)",
+        "flags[0]: both readings (sgnd 0 unsigned, sgnd 1 signed) named, plus explicit otherwise and the a == b case"
+      ]
+    }
+  },
+  "files": {
+    "cvw_comparator16_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "cvw_comparator16_prompt.txt": "f3d0a9686840ab081f1baf38f1a016455e0fcdefbd69abbf66d6608ccfa9789a",
+    "cvw_comparator16_ref.sv": "473673d7a8bff93bb56876027339dce4314a6d35861fb0cc415510fd2c23a0b2",
+    "cvw_comparator16_test.sv": "cdf1a2ed3acddac5ee1c943cd2326269c4c6bfb108a5c8a00a789876d44b3f8a"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "a",
+        "width": 16
+      },
+      {
+        "direction": "input",
+        "name": "b",
+        "width": 16
+      },
+      {
+        "direction": "input",
+        "name": "sgnd",
+        "width": 1
+      },
+      {
+        "direction": "output",
+        "name": "flags",
+        "width": 2
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "cvw_comparator16",
+  "provenance": {
+    "audit_id": "CVW-CMP16",
+    "commit": "9f672c914c37f81e03c99b00cdd442d690485f9f",
+    "license": "Apache-2.0 WITH SHL-2.1",
+    "license_evidence": "LICENSE + per-file SPDX header",
+    "local_file": "external_sources/source_audit/cvw/9f672c914c37/src/ieu/comparator.sv",
+    "project": "cvw",
+    "project_url": "https://github.com/openhwgroup/cvw",
+    "screening_record": "docs/collection_b2_plan.md; verilog_eval_demo/task_specs/source_audit/r2_offline.json",
+    "source": "GitHub",
+    "source_sha256": "afabf71d155ec7442f4741c55d966cbf0211d94bd19c479e99b1a2e21f2c1464",
+    "upstream_file": "src/ieu/comparator.sv"
+  },
+  "reference": {
+    "core_module_name": "pkg_cvw_comparator16_core",
+    "parameters": {
+      "WIDTH": 16
+    },
+    "top": "comparator",
+    "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the parameters explicitly (declared non-default configuration; see parameter_configuration)"
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "cvw_comparator16.json",
+    "sha256": "1b4bf350b24b31a93cda491bf375f9d0ad12f1180b4937d551f291b0adb4e7d4"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "cvw_comparator16",
+  "test": {
+    "directed_vectors": 184,
+    "input_bits": 33,
+    "mode": "directed+uniform_random",
+    "random_vectors": 512,
+    "seed": 1099322404,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 8.102506399154663e-08,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 696,
+    "vectors_sha256": "62232f36c6dcac8541bd7abd7d691fb49cf42d8bbaa98ede0e4f3780c9112728"
+  }
+}

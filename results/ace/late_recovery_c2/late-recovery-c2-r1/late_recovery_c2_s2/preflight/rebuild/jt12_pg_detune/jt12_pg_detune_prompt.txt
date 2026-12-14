@@ -1,0 +1,25 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  block (3 bits)
+ - input  fnum (11 bits)
+ - input  detune (3 bits)
+ - output keycode (5 bits)
+ - output detune_signed (6 bits)
+
+This circuit computes the key code and the signed detune amount of an FM-synthesis operator. It is purely combinational: the outputs depend only on the current inputs. All values below are unsigned unless stated, and bit 0 is the least significant bit.
+ - keycode (5 bits) = block * 4 + fnum[10] * 2 + k, where k is: when fnum[10] is 1, k = 1 if any of fnum[9], fnum[8], fnum[7] is 1 and 0 otherwise; when fnum[10] is 0, k = 1 only if fnum[9], fnum[8] and fnum[7] are all 1, and 0 otherwise.
+ - Let d = detune[1:0]. Let kf = keycode + a, taken modulo 64, where a = 0 when d = 0, a = -4 when d = 1, a = +4 when d = 2, and a = +8 when d = 3.
+ - Let p be chosen by kf mod 8 from this list (index 0 to 7): 16, 17, 19, 20, 22, 24, 26, 29.
+ - Let g = kf / 8 rounded down (0 to 7). The unlimited amount u is: p / 16 when g = 0, p / 8 when g = 1, p / 4 when g = 2, p / 2 when g = 3 (each division rounded down), p when g = 4, 2 * p when g = 5, and 0 when g is 6 or 7.
+ - The limit L is 0 when d = 0, 8 when d = 1, 16 when d = 2 and 22 when d = 3. The magnitude m is the smaller of u and L.
+ - detune_signed (6 bits) is m when detune[2] is 0, and -m in 6-bit two's complement (that is, (64 - m) mod 64) when detune[2] is 1.
+For example, block = 4, fnum = 400 (hex), detune = 3 (all values here in hex) give keycode = 12 and detune_signed = 9; block = 7, fnum = 7FF, detune = 7 give keycode = 1F and detune_signed = 2A.

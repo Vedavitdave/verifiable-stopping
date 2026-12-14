@@ -1,0 +1,20 @@
+read_verilog -sv /home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/pilot_batch_a2/pilot-a2-r1/preflight/validate_oc26_mux4to1/preflight/preflight/ref/gate_reference.v
+hierarchy -check -top TopModule
+proc
+flatten
+opt_clean
+rename TopModule gold
+design -stash gold
+read_verilog -sv /home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/pilot_batch_a2/pilot-a2-r1/preflight/validate_oc26_mux4to1/preflight/preflight_src/gate_reference.v
+hierarchy -check -top TopModule
+proc
+flatten
+opt_clean
+rename TopModule gate
+design -stash gate
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_outputs -make_assert gold gate miter
+hierarchy -top miter
+write_json /home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/pilot_batch_a2/pilot-a2-r1/preflight/validate_oc26_mux4to1/preflight/preflight/check/miter.json
+sat -prove-asserts -show-inputs -show-outputs -timeout 60 miter

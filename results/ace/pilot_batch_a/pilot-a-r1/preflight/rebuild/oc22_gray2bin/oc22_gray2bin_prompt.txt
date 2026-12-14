@@ -1,0 +1,10 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+ - input  gray (4 bits)
+ - output bin (4 bits)
+
+This is a Gray-code-to-binary converter. It is purely combinational: the output depends only on the current input. gray is a 4-bit value in standard reflected binary Gray code, and bin is the 4-bit binary number that this Gray code represents. Equivalently, bit k of bin is the XOR of gray bits k through 3: bit 3 of bin equals bit 3 of gray, and each lower bit of bin equals the next higher bit of bin XOR the bit of gray at the same position. For example, gray 0110 gives bin 0100, and gray 1000 gives bin 1111.

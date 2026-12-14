@@ -1,0 +1,128 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "j80_scancode_translator",
+ "provenance": {
+  "source": "GitHub",
+  "project": "80x86",
+  "project_url": "https://github.com/jamieiles/80x86",
+  "commit": "a12778b40ae905f82eb2c23ea4ac037f98099fae",
+  "audit_id": "J80-SCANCODE-TRANSLATOR",
+  "upstream_file": "fpga/ps2/ScancodeTranslator.sv",
+  "local_file": "external_sources/source_audit/80x86/a12778b40ae9/fpga/ps2/ScancodeTranslator.sv",
+  "source_sha256": "348a6feec08a0a2ddc75c7f31ba4efd4cc83adfa56d0a548648e441d077e5209",
+  "license": "GPL-3.0-or-later",
+  "license_evidence": "per-file GPL-3.0-or-later header; repository COPYING",
+  "screening_record": "work/next_source_wave/r5_offline.json",
+  "relationship_group": "jamieiles",
+  "relationship_note": "new author"
+ },
+ "reference": {
+  "top": "ScancodeTranslator",
+  "parameters": {},
+  "core_module_name": "pkg_j80_scancode_translator_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "scancode_in",
+   "direction": "input",
+   "width": 8
+  },
+  {
+   "name": "scancode_out",
+   "direction": "output",
+   "width": 8
+  }
+ ],
+ "description": "This circuit translates a PS/2 keyboard scan code from scan-code set 2 to the matching code in set 1. It is purely combinational: the outputs depend only on the current inputs. The output is given by this table, written as scancode_in -> scancode_out in hex. Use exactly these values. 01 -> 43, 03 -> 3F, 04 -> 3D, 05 -> 3B, 06 -> 3C, 07 -> 86, 09 -> 44, 0A -> 42, 0B -> 40, 0C -> 3E, 0D -> 0F, 0E -> 29, 11 -> 38, 12 -> 2A, 14 -> 1D, 15 -> 10, 16 -> 02, 1A -> 2C, 1B -> 1F, 1C -> 1E, 1D -> 11, 1E -> 03, 21 -> 2E, 22 -> 2D, 23 -> 20, 24 -> 12, 25 -> 05, 26 -> 04, 29 -> 39, 2A -> 2F, 2B -> 21, 2C -> 14, 2D -> 13, 2E -> 06, 31 -> 31, 32 -> 30, 33 -> 23, 34 -> 22, 35 -> 15, 36 -> 07, 3A -> 32, 3B -> 24, 3C -> 16, 3D -> 08, 3E -> 09, 41 -> 33, 42 -> 25, 43 -> 17, 44 -> 18, 45 -> 0B, 46 -> 0A, 49 -> 34, 4A -> 35, 4B -> 26, 4C -> 27, 4D -> 19, 4E -> 0C, 52 -> 28, 54 -> 1A, 55 -> 0D, 5A -> 1C, 5B -> 1B, 5D -> 2B, 66 -> 0E, 69 -> 4F, 6B -> 4B, 6C -> 47, 70 -> 52, 71 -> 53, 72 -> 50, 74 -> 4D, 75 -> 48, 76 -> 01, 78 -> 85, 7A -> 51, 7D -> 49, 83 -> 41. Every input value not listed gives scancode_out = 00.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "the table as a case statement",
+   "code": "module TopModule(input [7:0] scancode_in, output reg [7:0] scancode_out);\n  always @(*) begin\n    case (scancode_in)\n      8'h01: scancode_out = 8'h43;\n      8'h03: scancode_out = 8'h3F;\n      8'h04: scancode_out = 8'h3D;\n      8'h05: scancode_out = 8'h3B;\n      8'h06: scancode_out = 8'h3C;\n      8'h07: scancode_out = 8'h86;\n      8'h09: scancode_out = 8'h44;\n      8'h0A: scancode_out = 8'h42;\n      8'h0B: scancode_out = 8'h40;\n      8'h0C: scancode_out = 8'h3E;\n      8'h0D: scancode_out = 8'h0F;\n      8'h0E: scancode_out = 8'h29;\n      8'h11: scancode_out = 8'h38;\n      8'h12: scancode_out = 8'h2A;\n      8'h14: scancode_out = 8'h1D;\n      8'h15: scancode_out = 8'h10;\n      8'h16: scancode_out = 8'h02;\n      8'h1A: scancode_out = 8'h2C;\n      8'h1B: scancode_out = 8'h1F;\n      8'h1C: scancode_out = 8'h1E;\n      8'h1D: scancode_out = 8'h11;\n      8'h1E: scancode_out = 8'h03;\n      8'h21: scancode_out = 8'h2E;\n      8'h22: scancode_out = 8'h2D;\n      8'h23: scancode_out = 8'h20;\n      8'h24: scancode_out = 8'h12;\n      8'h25: scancode_out = 8'h05;\n      8'h26: scancode_out = 8'h04;\n      8'h29: scancode_out = 8'h39;\n      8'h2A: scancode_out = 8'h2F;\n      8'h2B: scancode_out = 8'h21;\n      8'h2C: scancode_out = 8'h14;\n      8'h2D: scancode_out = 8'h13;\n      8'h2E: scancode_out = 8'h06;\n      8'h31: scancode_out = 8'h31;\n      8'h32: scancode_out = 8'h30;\n      8'h33: scancode_out = 8'h23;\n      8'h34: scancode_out = 8'h22;\n      8'h35: scancode_out = 8'h15;\n      8'h36: scancode_out = 8'h07;\n      8'h3A: scancode_out = 8'h32;\n      8'h3B: scancode_out = 8'h24;\n      8'h3C: scancode_out = 8'h16;\n      8'h3D: scancode_out = 8'h08;\n      8'h3E: scancode_out = 8'h09;\n      8'h41: scancode_out = 8'h33;\n      8'h42: scancode_out = 8'h25;\n      8'h43: scancode_out = 8'h17;\n      8'h44: scancode_out = 8'h18;\n      8'h45: scancode_out = 8'h0B;\n      8'h46: scancode_out = 8'h0A;\n      8'h49: scancode_out = 8'h34;\n      8'h4A: scancode_out = 8'h35;\n      8'h4B: scancode_out = 8'h26;\n      8'h4C: scancode_out = 8'h27;\n      8'h4D: scancode_out = 8'h19;\n      8'h4E: scancode_out = 8'h0C;\n      8'h52: scancode_out = 8'h28;\n      8'h54: scancode_out = 8'h1A;\n      8'h55: scancode_out = 8'h0D;\n      8'h5A: scancode_out = 8'h1C;\n      8'h5B: scancode_out = 8'h1B;\n      8'h5D: scancode_out = 8'h2B;\n      8'h66: scancode_out = 8'h0E;\n      8'h69: scancode_out = 8'h4F;\n      8'h6B: scancode_out = 8'h4B;\n      8'h6C: scancode_out = 8'h47;\n      8'h70: scancode_out = 8'h52;\n      8'h71: scancode_out = 8'h53;\n      8'h72: scancode_out = 8'h50;\n      8'h74: scancode_out = 8'h4D;\n      8'h75: scancode_out = 8'h48;\n      8'h76: scancode_out = 8'h01;\n      8'h78: scancode_out = 8'h85;\n      8'h7A: scancode_out = 8'h51;\n      8'h7D: scancode_out = 8'h49;\n      8'h83: scancode_out = 8'h41;\n      default: scancode_out = 8'h00;\n    endcase\n  end\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "two_entries_swapped",
+   "description": "entries 1C and 32 swapped",
+   "code": "module TopModule(input [7:0] scancode_in, output reg [7:0] scancode_out);\n  always @(*) begin\n    case (scancode_in)\n      8'h01: scancode_out = 8'h43;\n      8'h03: scancode_out = 8'h3F;\n      8'h04: scancode_out = 8'h3D;\n      8'h05: scancode_out = 8'h3B;\n      8'h06: scancode_out = 8'h3C;\n      8'h07: scancode_out = 8'h86;\n      8'h09: scancode_out = 8'h44;\n      8'h0A: scancode_out = 8'h42;\n      8'h0B: scancode_out = 8'h40;\n      8'h0C: scancode_out = 8'h3E;\n      8'h0D: scancode_out = 8'h0F;\n      8'h0E: scancode_out = 8'h29;\n      8'h11: scancode_out = 8'h38;\n      8'h12: scancode_out = 8'h2A;\n      8'h14: scancode_out = 8'h1D;\n      8'h15: scancode_out = 8'h10;\n      8'h16: scancode_out = 8'h02;\n      8'h1A: scancode_out = 8'h2C;\n      8'h1B: scancode_out = 8'h1F;\n      8'h1C: scancode_out = 8'h30;\n      8'h1D: scancode_out = 8'h11;\n      8'h1E: scancode_out = 8'h03;\n      8'h21: scancode_out = 8'h2E;\n      8'h22: scancode_out = 8'h2D;\n      8'h23: scancode_out = 8'h20;\n      8'h24: scancode_out = 8'h12;\n      8'h25: scancode_out = 8'h05;\n      8'h26: scancode_out = 8'h04;\n      8'h29: scancode_out = 8'h39;\n      8'h2A: scancode_out = 8'h2F;\n      8'h2B: scancode_out = 8'h21;\n      8'h2C: scancode_out = 8'h14;\n      8'h2D: scancode_out = 8'h13;\n      8'h2E: scancode_out = 8'h06;\n      8'h31: scancode_out = 8'h31;\n      8'h32: scancode_out = 8'h1E;\n      8'h33: scancode_out = 8'h23;\n      8'h34: scancode_out = 8'h22;\n      8'h35: scancode_out = 8'h15;\n      8'h36: scancode_out = 8'h07;\n      8'h3A: scancode_out = 8'h32;\n      8'h3B: scancode_out = 8'h24;\n      8'h3C: scancode_out = 8'h16;\n      8'h3D: scancode_out = 8'h08;\n      8'h3E: scancode_out = 8'h09;\n      8'h41: scancode_out = 8'h33;\n      8'h42: scancode_out = 8'h25;\n      8'h43: scancode_out = 8'h17;\n      8'h44: scancode_out = 8'h18;\n      8'h45: scancode_out = 8'h0B;\n      8'h46: scancode_out = 8'h0A;\n      8'h49: scancode_out = 8'h34;\n      8'h4A: scancode_out = 8'h35;\n      8'h4B: scancode_out = 8'h26;\n      8'h4C: scancode_out = 8'h27;\n      8'h4D: scancode_out = 8'h19;\n      8'h4E: scancode_out = 8'h0C;\n      8'h52: scancode_out = 8'h28;\n      8'h54: scancode_out = 8'h1A;\n      8'h55: scancode_out = 8'h0D;\n      8'h5A: scancode_out = 8'h1C;\n      8'h5B: scancode_out = 8'h1B;\n      8'h5D: scancode_out = 8'h2B;\n      8'h66: scancode_out = 8'h0E;\n      8'h69: scancode_out = 8'h4F;\n      8'h6B: scancode_out = 8'h4B;\n      8'h6C: scancode_out = 8'h47;\n      8'h70: scancode_out = 8'h52;\n      8'h71: scancode_out = 8'h53;\n      8'h72: scancode_out = 8'h50;\n      8'h74: scancode_out = 8'h4D;\n      8'h75: scancode_out = 8'h48;\n      8'h76: scancode_out = 8'h01;\n      8'h78: scancode_out = 8'h85;\n      8'h7A: scancode_out = 8'h51;\n      8'h7D: scancode_out = 8'h49;\n      8'h83: scancode_out = 8'h41;\n      default: scancode_out = 8'h00;\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 2,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "default_value",
+   "description": "unlisted inputs give FF instead of 00",
+   "code": "module TopModule(input [7:0] scancode_in, output reg [7:0] scancode_out);\n  always @(*) begin\n    case (scancode_in)\n      8'h01: scancode_out = 8'h43;\n      8'h03: scancode_out = 8'h3F;\n      8'h04: scancode_out = 8'h3D;\n      8'h05: scancode_out = 8'h3B;\n      8'h06: scancode_out = 8'h3C;\n      8'h07: scancode_out = 8'h86;\n      8'h09: scancode_out = 8'h44;\n      8'h0A: scancode_out = 8'h42;\n      8'h0B: scancode_out = 8'h40;\n      8'h0C: scancode_out = 8'h3E;\n      8'h0D: scancode_out = 8'h0F;\n      8'h0E: scancode_out = 8'h29;\n      8'h11: scancode_out = 8'h38;\n      8'h12: scancode_out = 8'h2A;\n      8'h14: scancode_out = 8'h1D;\n      8'h15: scancode_out = 8'h10;\n      8'h16: scancode_out = 8'h02;\n      8'h1A: scancode_out = 8'h2C;\n      8'h1B: scancode_out = 8'h1F;\n      8'h1C: scancode_out = 8'h1E;\n      8'h1D: scancode_out = 8'h11;\n      8'h1E: scancode_out = 8'h03;\n      8'h21: scancode_out = 8'h2E;\n      8'h22: scancode_out = 8'h2D;\n      8'h23: scancode_out = 8'h20;\n      8'h24: scancode_out = 8'h12;\n      8'h25: scancode_out = 8'h05;\n      8'h26: scancode_out = 8'h04;\n      8'h29: scancode_out = 8'h39;\n      8'h2A: scancode_out = 8'h2F;\n      8'h2B: scancode_out = 8'h21;\n      8'h2C: scancode_out = 8'h14;\n      8'h2D: scancode_out = 8'h13;\n      8'h2E: scancode_out = 8'h06;\n      8'h31: scancode_out = 8'h31;\n      8'h32: scancode_out = 8'h30;\n      8'h33: scancode_out = 8'h23;\n      8'h34: scancode_out = 8'h22;\n      8'h35: scancode_out = 8'h15;\n      8'h36: scancode_out = 8'h07;\n      8'h3A: scancode_out = 8'h32;\n      8'h3B: scancode_out = 8'h24;\n      8'h3C: scancode_out = 8'h16;\n      8'h3D: scancode_out = 8'h08;\n      8'h3E: scancode_out = 8'h09;\n      8'h41: scancode_out = 8'h33;\n      8'h42: scancode_out = 8'h25;\n      8'h43: scancode_out = 8'h17;\n      8'h44: scancode_out = 8'h18;\n      8'h45: scancode_out = 8'h0B;\n      8'h46: scancode_out = 8'h0A;\n      8'h49: scancode_out = 8'h34;\n      8'h4A: scancode_out = 8'h35;\n      8'h4B: scancode_out = 8'h26;\n      8'h4C: scancode_out = 8'h27;\n      8'h4D: scancode_out = 8'h19;\n      8'h4E: scancode_out = 8'h0C;\n      8'h52: scancode_out = 8'h28;\n      8'h54: scancode_out = 8'h1A;\n      8'h55: scancode_out = 8'h0D;\n      8'h5A: scancode_out = 8'h1C;\n      8'h5B: scancode_out = 8'h1B;\n      8'h5D: scancode_out = 8'h2B;\n      8'h66: scancode_out = 8'h0E;\n      8'h69: scancode_out = 8'h4F;\n      8'h6B: scancode_out = 8'h4B;\n      8'h6C: scancode_out = 8'h47;\n      8'h70: scancode_out = 8'h52;\n      8'h71: scancode_out = 8'h53;\n      8'h72: scancode_out = 8'h50;\n      8'h74: scancode_out = 8'h4D;\n      8'h75: scancode_out = 8'h48;\n      8'h76: scancode_out = 8'h01;\n      8'h78: scancode_out = 8'h85;\n      8'h7A: scancode_out = 8'h51;\n      8'h7D: scancode_out = 8'h49;\n      8'h83: scancode_out = 8'h41;\n      default: scancode_out = 8'hFF;\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 179,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "one_entry_wrong",
+   "description": "entry 12 gives 36 instead of 2A",
+   "code": "module TopModule(input [7:0] scancode_in, output reg [7:0] scancode_out);\n  always @(*) begin\n    case (scancode_in)\n      8'h01: scancode_out = 8'h43;\n      8'h03: scancode_out = 8'h3F;\n      8'h04: scancode_out = 8'h3D;\n      8'h05: scancode_out = 8'h3B;\n      8'h06: scancode_out = 8'h3C;\n      8'h07: scancode_out = 8'h86;\n      8'h09: scancode_out = 8'h44;\n      8'h0A: scancode_out = 8'h42;\n      8'h0B: scancode_out = 8'h40;\n      8'h0C: scancode_out = 8'h3E;\n      8'h0D: scancode_out = 8'h0F;\n      8'h0E: scancode_out = 8'h29;\n      8'h11: scancode_out = 8'h38;\n      8'h12: scancode_out = 8'h36;\n      8'h14: scancode_out = 8'h1D;\n      8'h15: scancode_out = 8'h10;\n      8'h16: scancode_out = 8'h02;\n      8'h1A: scancode_out = 8'h2C;\n      8'h1B: scancode_out = 8'h1F;\n      8'h1C: scancode_out = 8'h1E;\n      8'h1D: scancode_out = 8'h11;\n      8'h1E: scancode_out = 8'h03;\n      8'h21: scancode_out = 8'h2E;\n      8'h22: scancode_out = 8'h2D;\n      8'h23: scancode_out = 8'h20;\n      8'h24: scancode_out = 8'h12;\n      8'h25: scancode_out = 8'h05;\n      8'h26: scancode_out = 8'h04;\n      8'h29: scancode_out = 8'h39;\n      8'h2A: scancode_out = 8'h2F;\n      8'h2B: scancode_out = 8'h21;\n      8'h2C: scancode_out = 8'h14;\n      8'h2D: scancode_out = 8'h13;\n      8'h2E: scancode_out = 8'h06;\n      8'h31: scancode_out = 8'h31;\n      8'h32: scancode_out = 8'h30;\n      8'h33: scancode_out = 8'h23;\n      8'h34: scancode_out = 8'h22;\n      8'h35: scancode_out = 8'h15;\n      8'h36: scancode_out = 8'h07;\n      8'h3A: scancode_out = 8'h32;\n      8'h3B: scancode_out = 8'h24;\n      8'h3C: scancode_out = 8'h16;\n      8'h3D: scancode_out = 8'h08;\n      8'h3E: scancode_out = 8'h09;\n      8'h41: scancode_out = 8'h33;\n      8'h42: scancode_out = 8'h25;\n      8'h43: scancode_out = 8'h17;\n      8'h44: scancode_out = 8'h18;\n      8'h45: scancode_out = 8'h0B;\n      8'h46: scancode_out = 8'h0A;\n      8'h49: scancode_out = 8'h34;\n      8'h4A: scancode_out = 8'h35;\n      8'h4B: scancode_out = 8'h26;\n      8'h4C: scancode_out = 8'h27;\n      8'h4D: scancode_out = 8'h19;\n      8'h4E: scancode_out = 8'h0C;\n      8'h52: scancode_out = 8'h28;\n      8'h54: scancode_out = 8'h1A;\n      8'h55: scancode_out = 8'h0D;\n      8'h5A: scancode_out = 8'h1C;\n      8'h5B: scancode_out = 8'h1B;\n      8'h5D: scancode_out = 8'h2B;\n      8'h66: scancode_out = 8'h0E;\n      8'h69: scancode_out = 8'h4F;\n      8'h6B: scancode_out = 8'h4B;\n      8'h6C: scancode_out = 8'h47;\n      8'h70: scancode_out = 8'h52;\n      8'h71: scancode_out = 8'h53;\n      8'h72: scancode_out = 8'h50;\n      8'h74: scancode_out = 8'h4D;\n      8'h75: scancode_out = 8'h48;\n      8'h76: scancode_out = 8'h01;\n      8'h78: scancode_out = 8'h85;\n      8'h7A: scancode_out = 8'h51;\n      8'h7D: scancode_out = 8'h49;\n      8'h83: scancode_out = 8'h41;\n      default: scancode_out = 8'h00;\n    endcase\n  end\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 1,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "complete table in hex",
+   "explicit otherwise (00)"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 256,
+   "exhaustive": true,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 2
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 179
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 1
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r5). Injected bugs are validation controls only; live collection starts from descriptions."
+}

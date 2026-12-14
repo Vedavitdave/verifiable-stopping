@@ -1,0 +1,15 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  significand (6 bits)
+ - output reciprocal_estimate (6 bits)
+
+This circuit is a fixed lookup table from a 6-bit input to a 6-bit output. It is purely combinational: the output depends only on the current input. Reading significand and reciprocal_estimate as unsigned numbers (bit 0 is the least significant), reciprocal_estimate is given by this table, written as significand -> reciprocal_estimate in hex. Use exactly these values; they are not produced by a simple formula. 0 -> 0, 1 -> 3E, 2 -> 3C, 3 -> 3A, 4 -> 38, 5 -> 36, 6 -> 35, 7 -> 33, 8 -> 31, 9 -> 30, A -> 2E, B -> 2D, C -> 2B, D -> 2A, E -> 29, F -> 27, 10 -> 26, 11 -> 25, 12 -> 23, 13 -> 22, 14 -> 21, 15 -> 20, 16 -> 1F, 17 -> 1E, 18 -> 1D, 19 -> 1C, 1A -> 1B, 1B -> 1A, 1C -> 19, 1D -> 18, 1E -> 17, 1F -> 16, 20 -> 15, 21 -> 14, 22 -> 13, 23 -> 12, 24 -> 11, 25 -> 11, 26 -> 10, 27 -> F, 28 -> E, 29 -> E, 2A -> D, 2B -> C, 2C -> B, 2D -> B, 2E -> A, 2F -> 9, 30 -> 9, 31 -> 8, 32 -> 7, 33 -> 7, 34 -> 6, 35 -> 6, 36 -> 5, 37 -> 4, 38 -> 4, 39 -> 3, 3A -> 3, 3B -> 2, 3C -> 2, 3D -> 1, 3E -> 1, 3F -> 0.

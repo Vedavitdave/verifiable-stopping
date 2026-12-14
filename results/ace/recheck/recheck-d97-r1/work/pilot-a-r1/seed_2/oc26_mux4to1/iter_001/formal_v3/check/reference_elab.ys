@@ -1,0 +1,6 @@
+read_verilog -sv /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d97-r1/work/pilot-a-r1/seed_2/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v
+hierarchy -check -top TopModule
+proc -norom
+flatten
+opt_clean
+write_json /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d97-r1/work/pilot-a-r1/seed_2/oc26_mux4to1/iter_001/formal_v3/check/reference_elab.json

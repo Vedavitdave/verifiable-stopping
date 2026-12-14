@@ -1,0 +1,15 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  one_hot (4 bits)
+ - output index (2 bits)
+
+This circuit encodes a 4-bit one-hot word as a 2-bit position. It is purely combinational: the output depends only on the current input. index is the bitwise OR of the positions (0 to 3, as 2-bit numbers) of all bits of one_hot that are 1, and 0 when no bit is 1. For a word with exactly one bit set this is that bit's position. For example, one_hot = 0100 gives index = 10, one_hot = 0110 gives 1 OR 2 = 11, one_hot = 0011 gives 0 OR 1 = 01, and one_hot = 0000 gives 00.

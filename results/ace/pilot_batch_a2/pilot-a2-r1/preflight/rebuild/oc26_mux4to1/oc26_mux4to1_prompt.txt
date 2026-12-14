@@ -1,0 +1,20 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  e
+ - input  s (2 bits)
+ - input  i0 (4 bits)
+ - input  i1 (4 bits)
+ - input  i2 (4 bits)
+ - input  i3 (4 bits)
+ - output z (4 bits)
+
+This is a 4-to-1 multiplexer with an enable input. It is purely combinational: the output depends only on the current inputs. When e is 0, every bit of z is 0, whatever s and the data inputs are. When e is 1, z equals the data input selected by s: i0 when s is 0, i1 when s is 1, i2 when s is 2 and i3 when s is 3. Bit k of z comes from bit k of the selected input.

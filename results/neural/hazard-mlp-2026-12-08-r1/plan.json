@@ -1,0 +1,113 @@
+{
+  "written_utc": "2026-12-07T19:11Z (after building next-attempt labels; before any hazard model was fitted or scored)",
+  "question": "Does training the same small MLP to predict whether the immediately following candidate is verified (a next-attempt / discrete-time hazard target) improve replayed stopping over the eventual-success MLP and GBT?",
+  "input_sha256": {
+    "results/neural/mlp-history-2026-12-07-r1/plan.json": "ade43f48f534591adc83136182948aa70a3310b6d7a4b8fc25c99abc350274a1",
+    "results/neural/mlp-history-2026-12-07-r1/predictions.json": "ed30a135b6afa39df8b9a154586a81a8f68a84ebe57f2ee0694bda12c28e8ebf",
+    "results/neural/mlp-history-2026-12-07-r1/history.joblib": "dd61e61dbf6503d78fc7fc984293a6c01d451e3b8083ee030d870497baeb7ded",
+    "results/neural/mlp-history-2026-12-07-r1/replay.json": "535fd9fd16df998653d05e359ec79ebc37e956e36d4c41275aa9216e5030f133",
+    "results/neural/mlp-history-2026-12-07-r1/replay_predictions.json": "9b46ffa34cd206fa6634c416f099ba134551aecefcbec9f13550df22bc7aeb5f",
+    "results/gbt/late-recovery-refit-mac-2026-11-02-r1/dataset_with_text.json": "98ed0ee9019faa3a1d770a610e90b6ce8a81f280e5ce5695c2f2671d29e24b0e",
+    "results/gbt/late-recovery-refit-mac-2026-11-02-r1/history.joblib": "be926cba51b0b0340d6bb01a0fb3cdf499bf1598421f0dae278df81cc708c09e",
+    "results/gbt/checker-information-b1-b7-2026-11-02-r2/manifest.json": "b7854ab91eed29d26b1db5a8338b5207deba450841480009d95f60c16a7d8cb2",
+    "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json": "51a626084e6590ed60f74834f6c6fab8e4d3493c4e0247f5ae3da31cc8903129",
+    "verilog_eval_demo/stopping_dataset.py": "5ba095842852cbc1225af5f5ee1d010ad9dd7eb2f8bdf313397e73ee4979efea",
+    "work/neural_hazard_2026_12_08/next_labels.py": "d9b02e1edd34dc6f7837c84a48e8f5f220ec530a1331f41f1bc14d2bc8fd29b6",
+    "results/neural/hazard-mlp-2026-12-08-r1/next_labels.json": "9bda33327858781ff6f04bf3d19c3d459bf383ee5a6ef1251169ddfe7715e2eb"
+  },
+  "label": {
+    "definition": "next_label(i) = 1 if candidate i+1 is a success under the training contract (icarus_and_formal: Icarus PASS and formal-gate accept on the same candidate), 0 if candidate i+1 is a definite non-success",
+    "built_by": "work/neural_hazard_2026_12_08/next_labels.py using stopping_dataset._candidate and _could_still_succeed (unchanged)",
+    "excluded": "no candidate i+1; candidate i+1 ended the run on an unresolved gate; candidate i+1 could still have succeeded",
+    "result_before_fitting": {
+      "eligible": 545,
+      "excluded": {},
+      "next_positive": 18,
+      "tasks_with_next_positive": 17,
+      "families_with_next_positive": 12,
+      "last_attempt_with_next_positive": 7
+    },
+    "warning": "Only 18 positive next-attempt labels (one per successful history); none after attempt 7. This is a much thinner target than the 70 eventual-success rows."
+  },
+  "data": {
+    "rows": "the same 545 decisions as 7 Dec (15 censored stay excluded for comparability)",
+    "features": "the same 15 history inputs, prefix-only",
+    "weights": "7 Dec per-row weights, renormalised so each task totals 1 over eligible rows (all 545 are eligible, so identical)",
+    "folds": "the same 16 source-family groups"
+  },
+  "arms": {
+    "gbt_history": "control, eventual target (saved predictions and replay)",
+    "mlp_eventual": "control, the 7 Dec eventual-success MLP (saved predictions and replay)",
+    "mlp_next": "NEW: identical pipeline and settings, trained on next_label"
+  },
+  "mlp": {
+    "pipeline": "SimpleImputer(constant 0, add_indicator, keep_empty_features) -> StandardScaler (training rows of the fold only) -> MLPClassifier",
+    "settings": {
+      "hidden_layer_sizes": [
+        16
+      ],
+      "activation": "relu",
+      "solver": "lbfgs",
+      "alpha": 1.0,
+      "max_iter": 5000,
+      "max_fun": 50000,
+      "tol": 0.0001
+    },
+    "primary_seed": 0,
+    "sensitivity_seeds": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "next_attempt_baselines": {
+    "constant": "weighted next-success rate of the training fold",
+    "by_attempt": "weighted next-success rate of the training fold in attempt buckets {1},{2},{3},{4-5},{6-8},{9+}, shrunk toward the fold constant with pseudo-weight 1.0: (sum w*y + 1.0*constant)/(sum w + 1.0)"
+  },
+  "metrics": {
+    "primary": "held-out task-weighted Brier on NEXT labels (545 rows): mlp_next vs constant and vs by_attempt; paired family bootstrap, 2000 resamples of the 16 families, default_rng(0)",
+    "separate": "eventual-success Brier of the controls is quoted from 7 Dec only and never compared with next-label Brier",
+    "also": [
+      "per-family next-label Brier",
+      "seeds 1-4",
+      "fit time",
+      "mean predicted next-success after attempt 8",
+      "convergence"
+    ]
+  },
+  "stopping_rules": {
+    "primary_R1": "after a failed attempt (reflection already paid), stop if p_next < cutoff",
+    "secondary_R2": "stop if 1-(1-p_next)^remaining_budget < cutoff (constant-hazard chance of any success in the remaining budget; remaining_budget = the existing prefix feature cap - attempt)",
+    "grid": [
+      0,
+      0.005,
+      0.01,
+      0.02,
+      0.03,
+      0.05,
+      0.075,
+      0.1,
+      0.15,
+      0.2,
+      0.3,
+      0.5,
+      0.75,
+      1
+    ],
+    "verifier_pass": "accepted before any score",
+    "cutoff_selected": false
+  },
+  "replay": {
+    "histories": "same four fixed-20 VerilogEval development runs; 971 failed decisions; unchanged adapter (history inputs)",
+    "report": "per cutoff tokens saved, runs kept, lost tasks; matched retention (best grid point keeping >= k runs, k=80..36; headline 80 and 76) for GBT, eventual MLP, R1, R2 and the simple rules saturation(5), saturation(8), stop_on_duplicate, fixed_budget(5); Prob079 stop attempt per repeat and cutoff",
+    "checks": "GBT and eventual MLP reproduce their saved replay exactly; future-change check on every scored decision; histories hashed before/after"
+  },
+  "cost": "warm per-decision medians on the same 971 decisions, 3 passes: history inputs + prediction per model (R2 conversion included)",
+  "rules": [
+    "No VerilogEval data in any fit",
+    "No cutoff selected",
+    "No model calls, GPU jobs, installs, commits or pushes",
+    "Source files never written"
+  ]
+}

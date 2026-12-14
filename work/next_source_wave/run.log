@@ -1,0 +1,334 @@
+{
+ "j80_scancode_translator": {
+  "inputs_checked": 256,
+  "exhaustive": true,
+  "description_vs_reference_disagreements": 0,
+  "candidates": {
+   "P1": {
+    "expect": "correct",
+    "distinguishing_inputs": 0
+   },
+   "W1": {
+    "expect": "wrong",
+    "distinguishing_inputs": 2
+   },
+   "W2": {
+    "expect": "wrong",
+    "distinguishing_inputs": 179
+   },
+   "W3": {
+    "expect": "wrong",
+    "distinguishing_inputs": 1
+   }
+  }
+ },
+ "hazard3_onehot_encode": {
+  "inputs_checked": 65536,
+  "exhaustive": true,
+  "description_vs_reference_disagreements": 0,
+  "candidates": {
+   "P1": {
+    "expect": "correct",
+    "distinguishing_inputs": 0
+   },
+   "W1": {
+    "expect": "wrong",
+    "distinguishing_inputs": 65519
+   },
+   "W2": {
+    "expect": "wrong",
+    "distinguishing_inputs": 32198
+   },
+   "W3": {
+    "expect": "wrong",
+    "distinguishing_inputs": 61278
+   }
+  }
+ },
+ "pulp_divsqrt_iteration": {
+  "inputs_checked": 132000,
+  "exhaustive": false,
+  "description_vs_reference_disagreements": 0,
+  "candidates": {
+   "P1": {
+    "expect": "correct",
+    "distinguishing_inputs": 0
+   },
+   "W1": {
+    "expect": "wrong",
+    "distinguishing_inputs": 24689
+   },
+   "W2": {
+    "expect": "wrong",
+    "distinguishing_inputs": 132000
+   },
+   "W3": {
+    "expect": "wrong",
+    "distinguishing_inputs": 24801
+   }
+  }
+ },
+ "c906_ifu_pre_decd": {
+  "inputs_checked": 120000,
+  "exhaustive": false,
+  "description_vs_reference_disagreements": 0,
+  "candidates": {
+   "P1": {
+    "expect": "correct",
+    "distinguishing_inputs": 0
+   },
+   "W1": {
+    "expect": "wrong",
+    "distinguishing_inputs": 1678
+   },
+   "W2": {
+    "expect": "wrong",
+    "distinguishing_inputs": 5371
+   },
+   "W3": {
+    "expect": "wrong",
+    "distinguishing_inputs": 6702
+   }
+  }
+ },
+ "c906_fcnvt_xtoh_sh": {
+  "inputs_checked": 112000,
+  "exhaustive": false,
+  "description_vs_reference_disagreements": 0,
+  "candidates": {
+   "P1": {
+    "expect": "correct",
+    "distinguishing_inputs": 0
+   },
+   "W1": {
+    "expect": "wrong",
+    "distinguishing_inputs": 5234
+   },
+   "W2": {
+    "expect": "wrong",
+    "distinguishing_inputs": 105718
+   },
+   "W3": {
+    "expect": "wrong",
+    "distinguishing_inputs": 5234
+   }
+  }
+ },
+ "jt51_pm": {
+  "inputs_checked": 117920,
+  "exhaustive": false,
+  "description_vs_reference_disagreements": 0,
+  "candidates": {
+   "P1": {
+    "expect": "correct",
+    "distinguishing_inputs": 0
+   },
+   "W1": {
+    "expect": "wrong",
+    "distinguishing_inputs": 22141
+   },
+   "W2": {
+    "expect": "wrong",
+    "distinguishing_inputs": 3158
+   },
+   "W3": {
+    "expect": "wrong",
+    "distinguishing_inputs": 16803
+   }
+  }
+ },
+ "jt12_eg_step": {
+  "inputs_checked": 108192,
+  "exhaustive": false,
+  "description_vs_reference_disagreements": 0,
+  "candidates": {
+   "P1": {
+    "expect": "correct",
+    "distinguishing_inputs": 0
+   },
+   "W1": {
+    "expect": "wrong",
+    "distinguishing_inputs": 94740
+   },
+   "W2": {
+    "expect": "wrong",
+    "distinguishing_inputs": 19438
+   },
+   "W3": {
+    "expect": "wrong",
+    "distinguishing_inputs": 2350
+   }
+  }
+ }
+}
+{
+ "offline": {
+  "J80-SCANCODE-TRANSLATOR": [
+   "eligible_pending_tools",
+   [],
+   []
+  ],
+  "HAZARD3-ONEHOT-ENCODE": [
+   "eligible_pending_tools",
+   [],
+   [
+    "$clog2"
+   ]
+  ],
+  "PULP-DIVSQRT-ITERATION": [
+   "eligible_pending_tools",
+   [],
+   []
+  ],
+  "C906-IFU-PRE-DECD": [
+   "eligible_pending_tools",
+   [],
+   []
+  ],
+  "C906-FCNVT-XTOH-SH": [
+   "eligible_pending_tools",
+   [],
+   []
+  ],
+  "JT51-PM": [
+   "eligible_pending_tools",
+   [],
+   []
+  ],
+  "JT12-EG-STEP": [
+   "eligible_pending_tools",
+   [],
+   []
+  ]
+ },
+ "specs": {
+  "j80_scancode_translator": [
+   true,
+   {
+    "P1": null,
+    "W1": 2,
+    "W2": 179,
+    "W3": 1
+   }
+  ],
+  "hazard3_onehot_encode": [
+   true,
+   {
+    "P1": null,
+    "W1": 541,
+    "W2": 255,
+    "W3": 493
+   }
+  ],
+  "pulp_divsqrt_iteration": [
+   true,
+   {
+    "P1": null,
+    "W1": 261,
+    "W2": 814,
+    "W3": 74
+   }
+  ],
+  "c906_ifu_pre_decd": [
+   true,
+   {
+    "P1": null,
+    "W1": 2,
+    "W2": 15,
+    "W3": 18
+   }
+  ],
+  "c906_fcnvt_xtoh_sh": [
+   true,
+   {
+    "P1": null,
+    "W1": 3,
+    "W2": 881,
+    "W3": 2
+   }
+  ],
+  "jt51_pm": [
+   true,
+   {
+    "P1": null,
+    "W1": 108,
+    "W2": 58,
+    "W3": 72
+   }
+  ],
+  "jt12_eg_step": [
+   true,
+   {
+    "P1": null,
+    "W1": 469,
+    "W2": 93,
+    "W3": 28
+   }
+  ]
+ },
+ "packages": {
+  "j80_scancode_translator": {
+   "files": [
+    "j80_scancode_translator_gate.json",
+    "j80_scancode_translator_prompt.txt",
+    "j80_scancode_translator_ref.sv",
+    "j80_scancode_translator_test.sv"
+   ],
+   "wrapper_rule": "nettype_restore/v1"
+  },
+  "hazard3_onehot_encode": {
+   "files": [
+    "hazard3_onehot_encode_gate.json",
+    "hazard3_onehot_encode_prompt.txt",
+    "hazard3_onehot_encode_ref.sv",
+    "hazard3_onehot_encode_test.sv"
+   ],
+   "wrapper_rule": null
+  },
+  "pulp_divsqrt_iteration": {
+   "files": [
+    "pulp_divsqrt_iteration_gate.json",
+    "pulp_divsqrt_iteration_prompt.txt",
+    "pulp_divsqrt_iteration_ref.sv",
+    "pulp_divsqrt_iteration_test.sv"
+   ],
+   "wrapper_rule": null
+  },
+  "c906_ifu_pre_decd": {
+   "files": [
+    "c906_ifu_pre_decd_gate.json",
+    "c906_ifu_pre_decd_prompt.txt",
+    "c906_ifu_pre_decd_ref.sv",
+    "c906_ifu_pre_decd_test.sv"
+   ],
+   "wrapper_rule": null
+  },
+  "c906_fcnvt_xtoh_sh": {
+   "files": [
+    "c906_fcnvt_xtoh_sh_gate.json",
+    "c906_fcnvt_xtoh_sh_prompt.txt",
+    "c906_fcnvt_xtoh_sh_ref.sv",
+    "c906_fcnvt_xtoh_sh_test.sv"
+   ],
+   "wrapper_rule": null
+  },
+  "jt51_pm": {
+   "files": [
+    "jt51_pm_gate.json",
+    "jt51_pm_prompt.txt",
+    "jt51_pm_ref.sv",
+    "jt51_pm_test.sv"
+   ],
+   "wrapper_rule": null
+  },
+  "jt12_eg_step": {
+   "files": [
+    "jt12_eg_step_gate.json",
+    "jt12_eg_step_prompt.txt",
+    "jt12_eg_step_ref.sv",
+    "jt12_eg_step_test.sv"
+   ],
+   "wrapper_rule": null
+  }
+ }
+}

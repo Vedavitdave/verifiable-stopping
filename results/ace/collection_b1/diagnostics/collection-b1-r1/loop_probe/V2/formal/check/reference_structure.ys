@@ -1,0 +1,8 @@
+read_verilog -sv /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V2/formal/ref/gate_reference.v
+hierarchy -check -top TopModule
+proc -norom
+log STRUCTURE_PLACEMENT after_proc
+check
+flatten
+log STRUCTURE_PLACEMENT after_flatten
+check

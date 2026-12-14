@@ -1,0 +1,826 @@
+{
+  "creator": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)",
+  "modules": {
+    "miter": {
+      "attributes": {
+        "keep": "00000000000000000000000000000001",
+        "top": "00000000000000000000000000000001"
+      },
+      "ports": {
+        "trigger": {
+          "direction": "output",
+          "bits": [ 2 ]
+        },
+        "in_e": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "in_s": {
+          "direction": "input",
+          "bits": [ 4, 5 ]
+        },
+        "in_i0": {
+          "direction": "input",
+          "bits": [ 6, 7, 8, 9 ]
+        },
+        "in_i1": {
+          "direction": "input",
+          "bits": [ 10, 11, 12, 13 ]
+        },
+        "in_i2": {
+          "direction": "input",
+          "bits": [ 14, 15, 16, 17 ]
+        },
+        "in_i3": {
+          "direction": "input",
+          "bits": [ 18, 19, 20, 21 ]
+        },
+        "gate_z": {
+          "direction": "output",
+          "bits": [ 22, 23, 24, 25 ]
+        },
+        "gold_z": {
+          "direction": "output",
+          "bits": [ 26, 27, 28, 29 ]
+        }
+      },
+      "cells": {
+        "$auto$miter.cc:233:create_miter_equiv$23": {
+          "hide_name": 1,
+          "type": "$eqx",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 26, 27, 28, 29 ],
+            "B": [ 22, 23, 24, 25 ],
+            "Y": [ 30 ]
+          }
+        },
+        "$auto$miter.cc:273:create_miter_equiv$25": {
+          "hide_name": 1,
+          "type": "$assert",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "EN": "input"
+          },
+          "connections": {
+            "A": [ 30 ],
+            "EN": [ "1" ]
+          }
+        },
+        "$auto$miter.cc:281:create_miter_equiv$26": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 30 ],
+            "Y": [ 2 ]
+          }
+        },
+        "$flatten\\gate.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:11$14": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:11.21-11.31"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4, 5 ],
+            "Y": [ 31 ]
+          }
+        },
+        "$flatten\\gate.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:12$15": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:12.21-12.31"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4, 5 ],
+            "B": [ "1", "0" ],
+            "Y": [ 32 ]
+          }
+        },
+        "$flatten\\gate.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:13$16": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:13.21-13.31"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4, 5 ],
+            "B": [ "0", "1" ],
+            "Y": [ 33 ]
+          }
+        },
+        "$flatten\\gate.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:14$17": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:14.21-14.31"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4, 5 ],
+            "B": [ "1", "1" ],
+            "Y": [ 34 ]
+          }
+        },
+        "$flatten\\gate.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:11$21": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:11.21-14.46"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 35, 36, 37, 38 ],
+            "B": [ 6, 7, 8, 9 ],
+            "S": [ 31 ],
+            "Y": [ 39, 40, 41, 42 ]
+          }
+        },
+        "$flatten\\gate.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:11$22": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:11.16-14.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0" ],
+            "B": [ 39, 40, 41, 42 ],
+            "S": [ 3 ],
+            "Y": [ 22, 23, 24, 25 ]
+          }
+        },
+        "$flatten\\gate.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:12$20": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:12.21-14.46"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 43, 44, 45, 46 ],
+            "B": [ 10, 11, 12, 13 ],
+            "S": [ 32 ],
+            "Y": [ 35, 36, 37, 38 ]
+          }
+        },
+        "$flatten\\gate.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:13$19": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:13.21-14.46"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 47, 48, 49, 50 ],
+            "B": [ 14, 15, 16, 17 ],
+            "S": [ 33 ],
+            "Y": [ 43, 44, 45, 46 ]
+          }
+        },
+        "$flatten\\gate.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:14$18": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:14.21-14.46"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0" ],
+            "B": [ 18, 19, 20, 21 ],
+            "S": [ 34 ],
+            "Y": [ 47, 48, 49, 50 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$11": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:35.6-35.8|/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:35.2-44.5"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0" ],
+            "B": [ 51, 52, 53, 54 ],
+            "S": [ 3 ],
+            "Y": [ 26, 27, 28, 29 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$5": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000100",
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:41.18-41.18|/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:38.3-43.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x" ],
+            "B": [ 18, 19, 20, 21, 14, 15, 16, 17, 10, 11, 12, 13, 6, 7, 8, 9 ],
+            "S": [ 55, 56, 57, 58 ],
+            "Y": [ 51, 52, 53, 54 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$6_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:41.18-41.18|/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:38.3-43.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4, 5 ],
+            "B": [ "1", "1" ],
+            "Y": [ 55 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$7_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:40.18-40.18|/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:38.3-43.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4, 5 ],
+            "B": [ "0", "1" ],
+            "Y": [ 56 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$8_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:39.18-39.18|/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:38.3-43.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4, 5 ],
+            "B": [ "1", "0" ],
+            "Y": [ 57 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$9_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:38.10-38.10|/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:38.3-43.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4, 5 ],
+            "Y": [ 58 ]
+          }
+        },
+        "gate": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "module": "gate",
+            "module_src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:1.1-16.10",
+            "module_top": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        },
+        "gold": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "module": "gold",
+            "module_src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:49.1-51.10",
+            "module_top": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        },
+        "gold.core": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:50.36-50.98",
+            "hdlname": "gold core",
+            "module": "$paramod\\pkg_oc26_mux4to1_core\\WID=s32'00000000000000000000000000000100",
+            "module_dynports": "00000000000000000000000000000001",
+            "module_hdlname": "pkg_oc26_mux4to1_core",
+            "module_src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:23.1-46.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        }
+      },
+      "netnames": {
+        "$auto$miter.cc:241:create_miter_equiv$24": {
+          "hide_name": 1,
+          "bits": [ 30 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:11$14_Y": {
+          "hide_name": 1,
+          "bits": [ 31 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:11.21-11.31"
+          }
+        },
+        "$flatten\\gate.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:12$15_Y": {
+          "hide_name": 1,
+          "bits": [ 32 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:12.21-12.31"
+          }
+        },
+        "$flatten\\gate.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:13$16_Y": {
+          "hide_name": 1,
+          "bits": [ 33 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:13.21-13.31"
+          }
+        },
+        "$flatten\\gate.$eq$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:14$17_Y": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:14.21-14.31"
+          }
+        },
+        "$flatten\\gate.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:11$21_Y": {
+          "hide_name": 1,
+          "bits": [ 39, 40, 41, 42 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:11.21-14.46"
+          }
+        },
+        "$flatten\\gate.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:12$20_Y": {
+          "hide_name": 1,
+          "bits": [ 35, 36, 37, 38 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:12.21-14.46"
+          }
+        },
+        "$flatten\\gate.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:13$19_Y": {
+          "hide_name": 1,
+          "bits": [ 43, 44, 45, 46 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:13.21-14.46"
+          }
+        },
+        "$flatten\\gate.$ternary$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:14$18_Y": {
+          "hide_name": 1,
+          "bits": [ 47, 48, 49, 50 ],
+          "attributes": {
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:14.21-14.46"
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$5_Y": {
+          "hide_name": 1,
+          "bits": [ 51, 52, 53, 54 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$6_CMP": {
+          "hide_name": 1,
+          "bits": [ 55 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$7_CMP": {
+          "hide_name": 1,
+          "bits": [ 56 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$8_CMP": {
+          "hide_name": 1,
+          "bits": [ 57 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$9_CMP": {
+          "hide_name": 1,
+          "bits": [ 58 ],
+          "attributes": {
+          }
+        },
+        "gate.e": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "hdlname": "gate e",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:2.11-2.12"
+          }
+        },
+        "gate.i0": {
+          "hide_name": 0,
+          "bits": [ 6, 7, 8, 9 ],
+          "attributes": {
+            "hdlname": "gate i0",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:4.17-4.19"
+          }
+        },
+        "gate.i1": {
+          "hide_name": 0,
+          "bits": [ 10, 11, 12, 13 ],
+          "attributes": {
+            "hdlname": "gate i1",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:5.17-5.19"
+          }
+        },
+        "gate.i2": {
+          "hide_name": 0,
+          "bits": [ 14, 15, 16, 17 ],
+          "attributes": {
+            "hdlname": "gate i2",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:6.17-6.19"
+          }
+        },
+        "gate.i3": {
+          "hide_name": 0,
+          "bits": [ 18, 19, 20, 21 ],
+          "attributes": {
+            "hdlname": "gate i3",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:7.17-7.19"
+          }
+        },
+        "gate.s": {
+          "hide_name": 0,
+          "bits": [ 4, 5 ],
+          "attributes": {
+            "hdlname": "gate s",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:3.17-3.18"
+          }
+        },
+        "gate.z": {
+          "hide_name": 0,
+          "bits": [ 22, 23, 24, 25 ],
+          "attributes": {
+            "hdlname": "gate z",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1/oc26_mux4to1/candidates/iter_001.v:8.18-8.19"
+          }
+        },
+        "gate_z": {
+          "hide_name": 0,
+          "bits": [ 22, 23, 24, 25 ],
+          "attributes": {
+          }
+        },
+        "gold.core.e": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "hdlname": "gold core e",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:25.7-25.8"
+          }
+        },
+        "gold.core.i0": {
+          "hide_name": 0,
+          "bits": [ 6, 7, 8, 9 ],
+          "offset": 1,
+          "attributes": {
+            "hdlname": "gold core i0",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:27.15-27.17"
+          }
+        },
+        "gold.core.i1": {
+          "hide_name": 0,
+          "bits": [ 10, 11, 12, 13 ],
+          "offset": 1,
+          "attributes": {
+            "hdlname": "gold core i1",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:28.15-28.17"
+          }
+        },
+        "gold.core.i2": {
+          "hide_name": 0,
+          "bits": [ 14, 15, 16, 17 ],
+          "offset": 1,
+          "attributes": {
+            "hdlname": "gold core i2",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:29.15-29.17"
+          }
+        },
+        "gold.core.i3": {
+          "hide_name": 0,
+          "bits": [ 18, 19, 20, 21 ],
+          "offset": 1,
+          "attributes": {
+            "hdlname": "gold core i3",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:30.15-30.17"
+          }
+        },
+        "gold.core.s": {
+          "hide_name": 0,
+          "bits": [ 4, 5 ],
+          "attributes": {
+            "hdlname": "gold core s",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:26.13-26.14"
+          }
+        },
+        "gold.core.z": {
+          "hide_name": 0,
+          "bits": [ 26, 27, 28, 29 ],
+          "offset": 1,
+          "attributes": {
+            "hdlname": "gold core z",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:31.16-31.17"
+          }
+        },
+        "gold.e": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "hdlname": "gold e",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:49.24-49.25"
+          }
+        },
+        "gold.i0": {
+          "hide_name": 0,
+          "bits": [ 6, 7, 8, 9 ],
+          "attributes": {
+            "hdlname": "gold i0",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:49.54-49.56"
+          }
+        },
+        "gold.i1": {
+          "hide_name": 0,
+          "bits": [ 10, 11, 12, 13 ],
+          "attributes": {
+            "hdlname": "gold i1",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:49.70-49.72"
+          }
+        },
+        "gold.i2": {
+          "hide_name": 0,
+          "bits": [ 14, 15, 16, 17 ],
+          "attributes": {
+            "hdlname": "gold i2",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:49.86-49.88"
+          }
+        },
+        "gold.i3": {
+          "hide_name": 0,
+          "bits": [ 18, 19, 20, 21 ],
+          "attributes": {
+            "hdlname": "gold i3",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:49.102-49.104"
+          }
+        },
+        "gold.s": {
+          "hide_name": 0,
+          "bits": [ 4, 5 ],
+          "attributes": {
+            "hdlname": "gold s",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:49.39-49.40"
+          }
+        },
+        "gold.z": {
+          "hide_name": 0,
+          "bits": [ 26, 27, 28, 29 ],
+          "attributes": {
+            "hdlname": "gold z",
+            "src": "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_1/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:49.119-49.120"
+          }
+        },
+        "gold_z": {
+          "hide_name": 0,
+          "bits": [ 26, 27, 28, 29 ],
+          "attributes": {
+          }
+        },
+        "in_e": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+          }
+        },
+        "in_i0": {
+          "hide_name": 0,
+          "bits": [ 6, 7, 8, 9 ],
+          "attributes": {
+          }
+        },
+        "in_i1": {
+          "hide_name": 0,
+          "bits": [ 10, 11, 12, 13 ],
+          "attributes": {
+          }
+        },
+        "in_i2": {
+          "hide_name": 0,
+          "bits": [ 14, 15, 16, 17 ],
+          "attributes": {
+          }
+        },
+        "in_i3": {
+          "hide_name": 0,
+          "bits": [ 18, 19, 20, 21 ],
+          "attributes": {
+          }
+        },
+        "in_s": {
+          "hide_name": 0,
+          "bits": [ 4, 5 ],
+          "attributes": {
+          }
+        },
+        "trigger": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+          }
+        }
+      }
+    }
+  }
+}

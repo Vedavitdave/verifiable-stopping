@@ -1,0 +1,149 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "behaviour specified for binary (0/1) inputs only",
+      "scope_check": [
+        "a complete 64-entry table; index base (decimal) and value base (hex) stated"
+      ]
+    }
+  },
+  "files": {
+    "secworks_sha256_k_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "secworks_sha256_k_prompt.txt": "84d483bfcbadd2e9e5a9311e793adad2890e3eeec40e471f3905a50ad0434f33",
+    "secworks_sha256_k_ref.sv": "5f4893cfd31f31557079b0e77934a55746a943a0b57d3e6545a28369f12bb696",
+    "secworks_sha256_k_test.sv": "d64657b452f2849a644c5b9ccf0f0aee15f45b52c3615b7027fd1190010a6f54"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "round",
+        "width": 6
+      },
+      {
+        "direction": "output",
+        "name": "K_val",
+        "width": 32
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "secworks_sha256_k",
+  "provenance": {
+    "audit_id": "SECWORKS-SHA256K",
+    "commit": "837c5cc396f001d18f2c765721c585716eb439ae",
+    "license": "BSD-2-Clause",
+    "license_evidence": "LICENSE + per-file BSD text",
+    "local_file": "external_sources/source_audit/secworks-sha256/837c5cc396f0/src/rtl/sha256_k_constants.v",
+    "project": "secworks",
+    "project_url": "https://github.com/secworks/sha256",
+    "screening_record": "docs/collection_b3_plan.md; verilog_eval_demo/task_specs/source_audit/r3_offline.json",
+    "source": "GitHub",
+    "source_sha256": "78a9600a6968eb0dc04a3a9fdc6329d3b503044b5a2561263b1cdab18f657007",
+    "upstream_file": "src/rtl/sha256_k_constants.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_secworks_sha256_k_core",
+    "parameters": {},
+    "port_map": {
+      "K_val": "K"
+    },
+    "top": "sha256_k_constants",
+    "wrapper_note": "RefModule keeps public port K_val and explicitly connects it to source port K; round maps unchanged. The source is unmodified."
+  },
+  "schema": "task_package/v1",
+  "source_port_mapping": {
+    "ports": {
+      "K_val": "K",
+      "round": "round"
+    },
+    "rule": "source_port_map/v1"
+  },
+  "spec": {
+    "file": "secworks_sha256_k.json",
+    "sha256": "c757fecf0b3f7635829e8e071c7bdefdab48d199b0f94e4966e29c30a3ace8fc"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "secworks_sha256_k",
+  "test": {
+    "directed_vectors": 0,
+    "input_bits": 6,
+    "mode": "every_input",
+    "random_vectors": 0,
+    "seed": 5104225,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 1.0,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 64,
+    "vectors_sha256": "0ac983a46dce55575ad7b3676535336fcc1e8a7a74b845c52ce351900737bd68"
+  },
+  "wrapper_rule": {
+    "note": "source leaves `default_nettype none; wrapper ports are `wire` and `default_nettype wire is restored after the wrapper",
+    "rule": "nettype_restore/v1"
+  }
+}

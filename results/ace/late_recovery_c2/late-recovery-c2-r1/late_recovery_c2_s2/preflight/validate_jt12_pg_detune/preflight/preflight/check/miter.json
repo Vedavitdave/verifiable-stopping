@@ -1,0 +1,2599 @@
+{
+  "creator": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+  "modules": {
+    "miter": {
+      "attributes": {
+        "keep": "00000000000000000000000000000001",
+        "top": "00000000000000000000000000000001"
+      },
+      "ports": {
+        "trigger": {
+          "direction": "output",
+          "bits": [ 2 ]
+        },
+        "in_block": {
+          "direction": "input",
+          "bits": [ 3, 4, 5 ]
+        },
+        "in_fnum": {
+          "direction": "input",
+          "bits": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 ]
+        },
+        "in_detune": {
+          "direction": "input",
+          "bits": [ 17, 18, 19 ]
+        },
+        "gate_keycode": {
+          "direction": "output",
+          "bits": [ 20, 16, 3, 4, 5 ]
+        },
+        "gold_keycode": {
+          "direction": "output",
+          "bits": [ 21, 16, 3, 4, 5 ]
+        },
+        "gate_detune_signed": {
+          "direction": "output",
+          "bits": [ 22, 23, 24, 25, 26, 27 ]
+        },
+        "gold_detune_signed": {
+          "direction": "output",
+          "bits": [ 28, 29, 30, 31, 32, 33 ]
+        }
+      },
+      "cells": {
+        "$auto$miter.cc:233:create_miter_equiv$83": {
+          "hide_name": 1,
+          "type": "$eqx",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 28, 29, 30, 31, 32, 33 ],
+            "B": [ 22, 23, 24, 25, 26, 27 ],
+            "Y": [ 34 ]
+          }
+        },
+        "$auto$miter.cc:233:create_miter_equiv$85": {
+          "hide_name": 1,
+          "type": "$eqx",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000101",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000101",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21, 16, 3, 4, 5 ],
+            "B": [ 20, 16, 3, 4, 5 ],
+            "Y": [ 35 ]
+          }
+        },
+        "$auto$miter.cc:263:create_miter_equiv$87": {
+          "hide_name": 1,
+          "type": "$reduce_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35 ],
+            "Y": [ 36 ]
+          }
+        },
+        "$auto$miter.cc:273:create_miter_equiv$89": {
+          "hide_name": 1,
+          "type": "$assert",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "EN": "input"
+          },
+          "connections": {
+            "A": [ 36 ],
+            "EN": [ "1" ]
+          }
+        },
+        "$auto$miter.cc:281:create_miter_equiv$90": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36 ],
+            "Y": [ 2 ]
+          }
+        },
+        "$flatten\\gate.\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:48$47": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:48.33-48.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 20, 16, 3, 4, 5, "0" ],
+            "B": [ "0", "0", "1", "0", "0", "0" ],
+            "Y": [ 37, 38, 39, 40, 41, 42 ]
+          }
+        },
+        "$flatten\\gate.\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:49$48": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:49.33-49.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 20, 16, 3, 4, 5, "0" ],
+            "B": [ "0", "0", "0", "1", "0", "0" ],
+            "Y": [ 43, 44, 45, 46, 47, 48 ]
+          }
+        },
+        "$flatten\\gate.\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:79$53": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:79.59-79.86"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 49, 50, 51, 52, 53, 54 ],
+            "B": [ "1", "0", "0", "0", "0", "0" ],
+            "Y": [ 55, 56, 57, 58, 59, 60 ]
+          }
+        },
+        "$flatten\\gate.\\core.$gt$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:77$49": {
+          "hide_name": 1,
+          "type": "$gt",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:77.22-77.61"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 61, 62, 63, 64, 65, 66 ],
+            "B": [ 67, 68, 69, 70, 71, "0" ],
+            "Y": [ 72 ]
+          }
+        },
+        "$flatten\\gate.\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:79$52": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:79.59-79.81"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 73, 74, 75, 76, 77, "0" ],
+            "Y": [ 49, 50, 51, 52, 53, 54 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$56": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000110",
+            "WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:73.56-73.56|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:68.5-76.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0" ],
+            "B": [ "0", 78, 79, 80, 81, 82, 78, 79, 80, 81, 82, "0", 79, 80, 81, 82, "0", "0", 80, 81, 82, "0", "0", "0", 81, 82, "0", "0", "0", "0", 82, "0", "0", "0", "0", "0" ],
+            "S": [ 83, 84, 85, 86, 87, 88 ],
+            "Y": [ 61, 62, 63, 64, 65, 66 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$57_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:73.56-73.56|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:68.5-76.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 89, 90, 91 ],
+            "B": [ "1", "0", "1" ],
+            "Y": [ 83 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$58_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:72.56-72.56|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:68.5-76.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 89, 90, 91 ],
+            "B": [ "0", "0", "1" ],
+            "Y": [ 84 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$59_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:71.56-71.56|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:68.5-76.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 89, 90, 91 ],
+            "B": [ "1", "1", "0" ],
+            "Y": [ 85 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$60_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:70.56-70.56|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:68.5-76.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 89, 90, 91 ],
+            "B": [ "0", "1", "0" ],
+            "Y": [ 86 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$61_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:69.56-69.56|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:68.5-76.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 89, 90, 91 ],
+            "B": [ "1", "0", "0" ],
+            "Y": [ 87 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$62_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:68.27-68.27|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:68.5-76.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 89, 90, 91 ],
+            "Y": [ 88 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$63": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000100",
+            "WIDTH": "00000000000000000000000000000101"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:65.36-65.36|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:62.5-67.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x" ],
+            "B": [ "0", "1", "1", "0", "1", "0", "0", "0", "0", "1", "0", "0", "0", "1", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 92, 93, 94, 95 ],
+            "Y": [ 67, 68, 69, 70, 71 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$64_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:65.36-65.36|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:62.5-67.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18 ],
+            "B": [ "1", "1" ],
+            "Y": [ 92 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$65_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:64.35-64.35|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:62.5-67.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18 ],
+            "B": [ "0", "1" ],
+            "Y": [ 93 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$66_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:63.35-63.35|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:62.5-67.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18 ],
+            "B": [ "1", "0" ],
+            "Y": [ 94 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$67_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:62.24-62.24|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:62.5-67.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18 ],
+            "Y": [ 95 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$68": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000001000",
+            "WIDTH": "00000000000000000000000000000101"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:59.28-59.28|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x" ],
+            "B": [ "1", "0", "1", "1", "1", "0", "1", "0", "1", "1", "0", "0", "0", "1", "1", "0", "1", "1", "0", "1", "0", "0", "1", "0", "1", "1", "1", "0", "0", "1", "1", "0", "0", "0", "1", "0", "0", "0", "0", "1" ],
+            "S": [ 96, 97, 98, 99, 100, 101, 102, 103 ],
+            "Y": [ 78, 79, 80, 81, 82 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$69_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:59.28-59.28|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 104, 105, 106 ],
+            "B": [ "1", "1", "1" ],
+            "Y": [ 96 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$70_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:58.28-58.28|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 104, 105, 106 ],
+            "B": [ "0", "1", "1" ],
+            "Y": [ 97 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$71_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:57.28-57.28|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 104, 105, 106 ],
+            "B": [ "1", "0", "1" ],
+            "Y": [ 98 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$72_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:56.28-56.28|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 104, 105, 106 ],
+            "B": [ "0", "0", "1" ],
+            "Y": [ 99 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$73_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:55.28-55.28|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 104, 105, 106 ],
+            "B": [ "1", "1", "0" ],
+            "Y": [ 100 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$74_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:54.28-54.28|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 104, 105, 106 ],
+            "B": [ "0", "1", "0" ],
+            "Y": [ 101 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$75_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:53.28-53.28|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 104, 105, 106 ],
+            "B": [ "1", "0", "0" ],
+            "Y": [ 102 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$76_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:52.27-52.27|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 104, 105, 106 ],
+            "Y": [ 103 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$78": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000011",
+            "WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:48.58-48.58|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:46.5-51.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 20, 16, 3, 4, 5, "0" ],
+            "B": [ 43, 44, 45, 46, 47, 48, 37, 38, 39, 40, 41, 42, 107, 108, 109, 110, 111, 112 ],
+            "S": [ 113, 114, 115 ],
+            "Y": [ 104, 105, 106, 89, 90, 91 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$79_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:48.58-48.58|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:46.5-51.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18 ],
+            "B": [ "1", "1" ],
+            "Y": [ 113 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$80_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:47.58-47.58|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:46.5-51.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18 ],
+            "B": [ "0", "1" ],
+            "Y": [ 114 ]
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$81_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:46.24-46.24|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:46.5-51.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18 ],
+            "B": [ "1", "0" ],
+            "Y": [ 115 ]
+          }
+        },
+        "$flatten\\gate.\\core.$reduce_and$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:45$44": {
+          "hide_name": 1,
+          "type": "$reduce_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:45.61-45.71"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13, 14, 15 ],
+            "Y": [ 116 ]
+          }
+        },
+        "$flatten\\gate.\\core.$reduce_or$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:45$43": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:45.46-45.56"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13, 14, 15 ],
+            "Y": [ 117 ]
+          }
+        },
+        "$flatten\\gate.\\core.$sub$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:47$46": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:47.33-47.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 20, 16, 3, 4, 5, "0" ],
+            "B": [ "0", "0", "1", "0", "0", "0" ],
+            "Y": [ 107, 108, 109, 110, 111, 112 ]
+          }
+        },
+        "$flatten\\gate.\\core.$ternary$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:45$45": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:45.34-45.72"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 116 ],
+            "B": [ 117 ],
+            "S": [ 16 ],
+            "Y": [ 20 ]
+          }
+        },
+        "$flatten\\gate.\\core.$ternary$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:77$50": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000101"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:77.22-78.65"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 61, 62, 63, 64, 65 ],
+            "B": [ 67, 68, 69, 70, 71 ],
+            "S": [ 72 ],
+            "Y": [ 73, 74, 75, 76, 77 ]
+          }
+        },
+        "$flatten\\gate.\\core.$ternary$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:79$54": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:79.21-79.87"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 73, 74, 75, 76, 77, "0" ],
+            "B": [ 55, 56, 57, 58, 59, 60 ],
+            "S": [ 19 ],
+            "Y": [ 22, 23, 24, 25, 26, 27 ]
+          }
+        },
+        "$flatten\\gold.\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:48$6": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:48.33-48.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21, 16, 3, 4, 5, "0" ],
+            "B": [ "0", "0", "1", "0", "0", "0" ],
+            "Y": [ 118, 119, 120, 121, 122, 123 ]
+          }
+        },
+        "$flatten\\gold.\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:49$7": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:49.33-49.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21, 16, 3, 4, 5, "0" ],
+            "B": [ "0", "0", "0", "1", "0", "0" ],
+            "Y": [ 124, 125, 126, 127, 128, 129 ]
+          }
+        },
+        "$flatten\\gold.\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:79$12": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:79.59-79.86"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 130, 131, 132, 133, 134, 135 ],
+            "B": [ "1", "0", "0", "0", "0", "0" ],
+            "Y": [ 136, 137, 138, 139, 140, 141 ]
+          }
+        },
+        "$flatten\\gold.\\core.$gt$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:77$8": {
+          "hide_name": 1,
+          "type": "$gt",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:77.22-77.61"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 142, 143, 144, 145, 146, 147 ],
+            "B": [ 148, 149, 150, 151, 152, "0" ],
+            "Y": [ 153 ]
+          }
+        },
+        "$flatten\\gold.\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:79$11": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:79.59-79.81"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 154, 155, 156, 157, 158, "0" ],
+            "Y": [ 130, 131, 132, 133, 134, 135 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$15": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000110",
+            "WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:73.56-73.56|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:68.5-76.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0" ],
+            "B": [ "0", 159, 160, 161, 162, 163, 159, 160, 161, 162, 163, "0", 160, 161, 162, 163, "0", "0", 161, 162, 163, "0", "0", "0", 162, 163, "0", "0", "0", "0", 163, "0", "0", "0", "0", "0" ],
+            "S": [ 164, 165, 166, 167, 168, 169 ],
+            "Y": [ 142, 143, 144, 145, 146, 147 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$16_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:73.56-73.56|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:68.5-76.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 170, 171, 172 ],
+            "B": [ "1", "0", "1" ],
+            "Y": [ 164 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$17_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:72.56-72.56|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:68.5-76.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 170, 171, 172 ],
+            "B": [ "0", "0", "1" ],
+            "Y": [ 165 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$18_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:71.56-71.56|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:68.5-76.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 170, 171, 172 ],
+            "B": [ "1", "1", "0" ],
+            "Y": [ 166 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$19_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:70.56-70.56|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:68.5-76.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 170, 171, 172 ],
+            "B": [ "0", "1", "0" ],
+            "Y": [ 167 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$20_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:69.56-69.56|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:68.5-76.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 170, 171, 172 ],
+            "B": [ "1", "0", "0" ],
+            "Y": [ 168 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$21_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:68.27-68.27|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:68.5-76.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 170, 171, 172 ],
+            "Y": [ 169 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$22": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000100",
+            "WIDTH": "00000000000000000000000000000101"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:65.36-65.36|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:62.5-67.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x" ],
+            "B": [ "0", "1", "1", "0", "1", "0", "0", "0", "0", "1", "0", "0", "0", "1", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 173, 174, 175, 176 ],
+            "Y": [ 148, 149, 150, 151, 152 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$23_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:65.36-65.36|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:62.5-67.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18 ],
+            "B": [ "1", "1" ],
+            "Y": [ 173 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$24_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:64.35-64.35|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:62.5-67.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18 ],
+            "B": [ "0", "1" ],
+            "Y": [ 174 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$25_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:63.35-63.35|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:62.5-67.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18 ],
+            "B": [ "1", "0" ],
+            "Y": [ 175 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$26_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:62.24-62.24|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:62.5-67.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18 ],
+            "Y": [ 176 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$27": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000001000",
+            "WIDTH": "00000000000000000000000000000101"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:59.28-59.28|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x" ],
+            "B": [ "1", "0", "1", "1", "1", "0", "1", "0", "1", "1", "0", "0", "0", "1", "1", "0", "1", "1", "0", "1", "0", "0", "1", "0", "1", "1", "1", "0", "0", "1", "1", "0", "0", "0", "1", "0", "0", "0", "0", "1" ],
+            "S": [ 177, 178, 179, 180, 181, 182, 183, 184 ],
+            "Y": [ 159, 160, 161, 162, 163 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$28_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:59.28-59.28|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 185, 186, 187 ],
+            "B": [ "1", "1", "1" ],
+            "Y": [ 177 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$29_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:58.28-58.28|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 185, 186, 187 ],
+            "B": [ "0", "1", "1" ],
+            "Y": [ 178 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$30_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:57.28-57.28|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 185, 186, 187 ],
+            "B": [ "1", "0", "1" ],
+            "Y": [ 179 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$31_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:56.28-56.28|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 185, 186, 187 ],
+            "B": [ "0", "0", "1" ],
+            "Y": [ 180 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$32_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:55.28-55.28|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 185, 186, 187 ],
+            "B": [ "1", "1", "0" ],
+            "Y": [ 181 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$33_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:54.28-54.28|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 185, 186, 187 ],
+            "B": [ "0", "1", "0" ],
+            "Y": [ 182 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$34_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:53.28-53.28|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 185, 186, 187 ],
+            "B": [ "1", "0", "0" ],
+            "Y": [ 183 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$35_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:52.27-52.27|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:52.5-61.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 185, 186, 187 ],
+            "Y": [ 184 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$37": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000011",
+            "WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:48.58-48.58|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:46.5-51.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21, 16, 3, 4, 5, "0" ],
+            "B": [ 124, 125, 126, 127, 128, 129, 118, 119, 120, 121, 122, 123, 188, 189, 190, 191, 192, 193 ],
+            "S": [ 194, 195, 196 ],
+            "Y": [ 185, 186, 187, 170, 171, 172 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$38_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:48.58-48.58|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:46.5-51.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18 ],
+            "B": [ "1", "1" ],
+            "Y": [ 194 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$39_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:47.58-47.58|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:46.5-51.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18 ],
+            "B": [ "0", "1" ],
+            "Y": [ 195 ]
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$40_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:46.24-46.24|/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:46.5-51.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18 ],
+            "B": [ "1", "0" ],
+            "Y": [ 196 ]
+          }
+        },
+        "$flatten\\gold.\\core.$reduce_and$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:45$3": {
+          "hide_name": 1,
+          "type": "$reduce_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:45.61-45.71"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13, 14, 15 ],
+            "Y": [ 197 ]
+          }
+        },
+        "$flatten\\gold.\\core.$reduce_or$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:45$2": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:45.46-45.56"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13, 14, 15 ],
+            "Y": [ 198 ]
+          }
+        },
+        "$flatten\\gold.\\core.$sub$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:47$5": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:47.33-47.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21, 16, 3, 4, 5, "0" ],
+            "B": [ "0", "0", "1", "0", "0", "0" ],
+            "Y": [ 188, 189, 190, 191, 192, 193 ]
+          }
+        },
+        "$flatten\\gold.\\core.$ternary$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:45$4": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:45.34-45.72"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 197 ],
+            "B": [ 198 ],
+            "S": [ 16 ],
+            "Y": [ 21 ]
+          }
+        },
+        "$flatten\\gold.\\core.$ternary$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:77$9": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000101"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:77.22-78.65"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 142, 143, 144, 145, 146 ],
+            "B": [ 148, 149, 150, 151, 152 ],
+            "S": [ 153 ],
+            "Y": [ 154, 155, 156, 157, 158 ]
+          }
+        },
+        "$flatten\\gold.\\core.$ternary$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:79$13": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000110"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:79.21-79.87"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 154, 155, 156, 157, 158, "0" ],
+            "B": [ 136, 137, 138, 139, 140, 141 ],
+            "S": [ 19 ],
+            "Y": [ 28, 29, 30, 31, 32, 33 ]
+          }
+        },
+        "gate": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "module": "gate",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:85.1-87.10",
+            "module_top": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        },
+        "gate.core": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_module_not_derived": "00000000000000000000000000000001",
+            "cell_src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:86.27-86.127",
+            "hdlname": "gate core",
+            "module": "pkg_jt12_pg_detune_core",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:29.1-82.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        },
+        "gold": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "module": "gold",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:85.1-87.10",
+            "module_top": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        },
+        "gold.core": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_module_not_derived": "00000000000000000000000000000001",
+            "cell_src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:86.27-86.127",
+            "hdlname": "gold core",
+            "module": "pkg_jt12_pg_detune_core",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:29.1-82.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        }
+      },
+      "netnames": {
+        "$auto$miter.cc:241:create_miter_equiv$84": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$auto$miter.cc:241:create_miter_equiv$86": {
+          "hide_name": 1,
+          "bits": [ 35 ],
+          "attributes": {
+          }
+        },
+        "$auto$miter.cc:268:create_miter_equiv$88": {
+          "hide_name": 1,
+          "bits": [ 36 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:48$47_Y": {
+          "hide_name": 1,
+          "bits": [ 37, 38, 39, 40, 41, 42 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:48.33-48.57"
+          }
+        },
+        "$flatten\\gate.\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:49$48_Y": {
+          "hide_name": 1,
+          "bits": [ 43, 44, 45, 46, 47, 48 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:49.33-49.57"
+          }
+        },
+        "$flatten\\gate.\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:79$53_Y": {
+          "hide_name": 1,
+          "bits": [ 55, 56, 57, 58, 59, 60 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:79.59-79.86"
+          }
+        },
+        "$flatten\\gate.\\core.$gt$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:77$49_Y": {
+          "hide_name": 1,
+          "bits": [ 72 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:77.22-77.61"
+          }
+        },
+        "$flatten\\gate.\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:79$52_Y": {
+          "hide_name": 1,
+          "bits": [ 49, 50, 51, 52, 53, 54 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:79.59-79.81"
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$57_CMP": {
+          "hide_name": 1,
+          "bits": [ 83 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$58_CMP": {
+          "hide_name": 1,
+          "bits": [ 84 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$59_CMP": {
+          "hide_name": 1,
+          "bits": [ 85 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$60_CMP": {
+          "hide_name": 1,
+          "bits": [ 86 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$61_CMP": {
+          "hide_name": 1,
+          "bits": [ 87 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$62_CMP": {
+          "hide_name": 1,
+          "bits": [ 88 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$64_CMP": {
+          "hide_name": 1,
+          "bits": [ 92 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$65_CMP": {
+          "hide_name": 1,
+          "bits": [ 93 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$66_CMP": {
+          "hide_name": 1,
+          "bits": [ 94 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$67_CMP": {
+          "hide_name": 1,
+          "bits": [ 95 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$69_CMP": {
+          "hide_name": 1,
+          "bits": [ 96 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$70_CMP": {
+          "hide_name": 1,
+          "bits": [ 97 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$71_CMP": {
+          "hide_name": 1,
+          "bits": [ 98 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$72_CMP": {
+          "hide_name": 1,
+          "bits": [ 99 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$73_CMP": {
+          "hide_name": 1,
+          "bits": [ 100 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$74_CMP": {
+          "hide_name": 1,
+          "bits": [ 101 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$75_CMP": {
+          "hide_name": 1,
+          "bits": [ 102 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$76_CMP": {
+          "hide_name": 1,
+          "bits": [ 103 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$79_CMP": {
+          "hide_name": 1,
+          "bits": [ 113 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$80_CMP": {
+          "hide_name": 1,
+          "bits": [ 114 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$procmux$81_CMP": {
+          "hide_name": 1,
+          "bits": [ 115 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$reduce_and$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:45$44_Y": {
+          "hide_name": 1,
+          "bits": [ 116 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:45.61-45.71"
+          }
+        },
+        "$flatten\\gate.\\core.$reduce_or$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:45$43_Y": {
+          "hide_name": 1,
+          "bits": [ 117 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:45.46-45.56"
+          }
+        },
+        "$flatten\\gate.\\core.$sub$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:47$46_Y": {
+          "hide_name": 1,
+          "bits": [ 107, 108, 109, 110, 111, 112 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:47.33-47.57"
+          }
+        },
+        "$flatten\\gold.\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:48$6_Y": {
+          "hide_name": 1,
+          "bits": [ 118, 119, 120, 121, 122, 123 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:48.33-48.57"
+          }
+        },
+        "$flatten\\gold.\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:49$7_Y": {
+          "hide_name": 1,
+          "bits": [ 124, 125, 126, 127, 128, 129 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:49.33-49.57"
+          }
+        },
+        "$flatten\\gold.\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:79$12_Y": {
+          "hide_name": 1,
+          "bits": [ 136, 137, 138, 139, 140, 141 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:79.59-79.86"
+          }
+        },
+        "$flatten\\gold.\\core.$gt$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:77$8_Y": {
+          "hide_name": 1,
+          "bits": [ 153 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:77.22-77.61"
+          }
+        },
+        "$flatten\\gold.\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:79$11_Y": {
+          "hide_name": 1,
+          "bits": [ 130, 131, 132, 133, 134, 135 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:79.59-79.81"
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$16_CMP": {
+          "hide_name": 1,
+          "bits": [ 164 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$17_CMP": {
+          "hide_name": 1,
+          "bits": [ 165 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$18_CMP": {
+          "hide_name": 1,
+          "bits": [ 166 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$19_CMP": {
+          "hide_name": 1,
+          "bits": [ 167 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$20_CMP": {
+          "hide_name": 1,
+          "bits": [ 168 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$21_CMP": {
+          "hide_name": 1,
+          "bits": [ 169 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$23_CMP": {
+          "hide_name": 1,
+          "bits": [ 173 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$24_CMP": {
+          "hide_name": 1,
+          "bits": [ 174 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$25_CMP": {
+          "hide_name": 1,
+          "bits": [ 175 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$26_CMP": {
+          "hide_name": 1,
+          "bits": [ 176 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$28_CMP": {
+          "hide_name": 1,
+          "bits": [ 177 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$29_CMP": {
+          "hide_name": 1,
+          "bits": [ 178 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$30_CMP": {
+          "hide_name": 1,
+          "bits": [ 179 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$31_CMP": {
+          "hide_name": 1,
+          "bits": [ 180 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$32_CMP": {
+          "hide_name": 1,
+          "bits": [ 181 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$33_CMP": {
+          "hide_name": 1,
+          "bits": [ 182 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$34_CMP": {
+          "hide_name": 1,
+          "bits": [ 183 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$35_CMP": {
+          "hide_name": 1,
+          "bits": [ 184 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$38_CMP": {
+          "hide_name": 1,
+          "bits": [ 194 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$39_CMP": {
+          "hide_name": 1,
+          "bits": [ 195 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$procmux$40_CMP": {
+          "hide_name": 1,
+          "bits": [ 196 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gold.\\core.$reduce_and$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:45$3_Y": {
+          "hide_name": 1,
+          "bits": [ 197 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:45.61-45.71"
+          }
+        },
+        "$flatten\\gold.\\core.$reduce_or$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:45$2_Y": {
+          "hide_name": 1,
+          "bits": [ 198 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:45.46-45.56"
+          }
+        },
+        "$flatten\\gold.\\core.$sub$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:47$5_Y": {
+          "hide_name": 1,
+          "bits": [ 188, 189, 190, 191, 192, 193 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:47.33-47.57"
+          }
+        },
+        "gate.block": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5 ],
+          "attributes": {
+            "hdlname": "gate block",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:85.30-85.35"
+          }
+        },
+        "gate.core.block": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5 ],
+          "attributes": {
+            "hdlname": "gate core block",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:30.25-30.30"
+          }
+        },
+        "gate.core.detune": {
+          "hide_name": 0,
+          "bits": [ 17, 18, 19 ],
+          "attributes": {
+            "hdlname": "gate core detune",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:32.25-32.31"
+          }
+        },
+        "gate.core.detune_kf": {
+          "hide_name": 0,
+          "bits": [ 104, 105, 106, 89, 90, 91 ],
+          "attributes": {
+            "hdlname": "gate core detune_kf",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:38.11-38.20"
+          }
+        },
+        "gate.core.detune_limit": {
+          "hide_name": 0,
+          "bits": [ 67, 68, 69, 70, 71 ],
+          "attributes": {
+            "hdlname": "gate core detune_limit",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:41.11-41.23"
+          }
+        },
+        "gate.core.detune_limited": {
+          "hide_name": 0,
+          "bits": [ 73, 74, 75, 76, 77 ],
+          "attributes": {
+            "hdlname": "gate core detune_limited",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:41.25-41.39"
+          }
+        },
+        "gate.core.detune_signed": {
+          "hide_name": 0,
+          "bits": [ 22, 23, 24, 25, 26, 27 ],
+          "signed": 1,
+          "attributes": {
+            "hdlname": "gate core detune_signed",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:35.29-35.42"
+          }
+        },
+        "gate.core.detune_unlimited": {
+          "hide_name": 0,
+          "bits": [ 61, 62, 63, 64, 65, 66 ],
+          "attributes": {
+            "hdlname": "gate core detune_unlimited",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:40.11-40.27"
+          }
+        },
+        "gate.core.fnum": {
+          "hide_name": 0,
+          "bits": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 ],
+          "attributes": {
+            "hdlname": "gate core fnum",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:31.25-31.29"
+          }
+        },
+        "gate.core.keycode": {
+          "hide_name": 0,
+          "bits": [ 20, 16, 3, 4, 5 ],
+          "attributes": {
+            "hdlname": "gate core keycode",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:34.25-34.32"
+          }
+        },
+        "gate.core.pow2": {
+          "hide_name": 0,
+          "bits": [ 78, 79, 80, 81, 82 ],
+          "attributes": {
+            "hdlname": "gate core pow2",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:39.11-39.15"
+          }
+        },
+        "gate.detune": {
+          "hide_name": 0,
+          "bits": [ 17, 18, 19 ],
+          "attributes": {
+            "hdlname": "gate detune",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:85.68-85.74"
+          }
+        },
+        "gate.detune_signed": {
+          "hide_name": 0,
+          "bits": [ 22, 23, 24, 25, 26, 27 ],
+          "attributes": {
+            "hdlname": "gate detune_signed",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:85.111-85.124"
+          }
+        },
+        "gate.fnum": {
+          "hide_name": 0,
+          "bits": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 ],
+          "attributes": {
+            "hdlname": "gate fnum",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:85.50-85.54"
+          }
+        },
+        "gate.keycode": {
+          "hide_name": 0,
+          "bits": [ 20, 16, 3, 4, 5 ],
+          "attributes": {
+            "hdlname": "gate keycode",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight_src/gate_reference.v:85.89-85.96"
+          }
+        },
+        "gate_detune_signed": {
+          "hide_name": 0,
+          "bits": [ 22, 23, 24, 25, 26, 27 ],
+          "attributes": {
+          }
+        },
+        "gate_keycode": {
+          "hide_name": 0,
+          "bits": [ 20, 16, 3, 4, 5 ],
+          "attributes": {
+          }
+        },
+        "gold.block": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5 ],
+          "attributes": {
+            "hdlname": "gold block",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:85.30-85.35"
+          }
+        },
+        "gold.core.block": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5 ],
+          "attributes": {
+            "hdlname": "gold core block",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:30.25-30.30"
+          }
+        },
+        "gold.core.detune": {
+          "hide_name": 0,
+          "bits": [ 17, 18, 19 ],
+          "attributes": {
+            "hdlname": "gold core detune",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:32.25-32.31"
+          }
+        },
+        "gold.core.detune_kf": {
+          "hide_name": 0,
+          "bits": [ 185, 186, 187, 170, 171, 172 ],
+          "attributes": {
+            "hdlname": "gold core detune_kf",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:38.11-38.20"
+          }
+        },
+        "gold.core.detune_limit": {
+          "hide_name": 0,
+          "bits": [ 148, 149, 150, 151, 152 ],
+          "attributes": {
+            "hdlname": "gold core detune_limit",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:41.11-41.23"
+          }
+        },
+        "gold.core.detune_limited": {
+          "hide_name": 0,
+          "bits": [ 154, 155, 156, 157, 158 ],
+          "attributes": {
+            "hdlname": "gold core detune_limited",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:41.25-41.39"
+          }
+        },
+        "gold.core.detune_signed": {
+          "hide_name": 0,
+          "bits": [ 28, 29, 30, 31, 32, 33 ],
+          "signed": 1,
+          "attributes": {
+            "hdlname": "gold core detune_signed",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:35.29-35.42"
+          }
+        },
+        "gold.core.detune_unlimited": {
+          "hide_name": 0,
+          "bits": [ 142, 143, 144, 145, 146, 147 ],
+          "attributes": {
+            "hdlname": "gold core detune_unlimited",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:40.11-40.27"
+          }
+        },
+        "gold.core.fnum": {
+          "hide_name": 0,
+          "bits": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 ],
+          "attributes": {
+            "hdlname": "gold core fnum",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:31.25-31.29"
+          }
+        },
+        "gold.core.keycode": {
+          "hide_name": 0,
+          "bits": [ 21, 16, 3, 4, 5 ],
+          "attributes": {
+            "hdlname": "gold core keycode",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:34.25-34.32"
+          }
+        },
+        "gold.core.pow2": {
+          "hide_name": 0,
+          "bits": [ 159, 160, 161, 162, 163 ],
+          "attributes": {
+            "hdlname": "gold core pow2",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:39.11-39.15"
+          }
+        },
+        "gold.detune": {
+          "hide_name": 0,
+          "bits": [ 17, 18, 19 ],
+          "attributes": {
+            "hdlname": "gold detune",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:85.68-85.74"
+          }
+        },
+        "gold.detune_signed": {
+          "hide_name": 0,
+          "bits": [ 28, 29, 30, 31, 32, 33 ],
+          "attributes": {
+            "hdlname": "gold detune_signed",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:85.111-85.124"
+          }
+        },
+        "gold.fnum": {
+          "hide_name": 0,
+          "bits": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 ],
+          "attributes": {
+            "hdlname": "gold fnum",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:85.50-85.54"
+          }
+        },
+        "gold.keycode": {
+          "hide_name": 0,
+          "bits": [ 21, 16, 3, 4, 5 ],
+          "attributes": {
+            "hdlname": "gold keycode",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_jt12_pg_detune/preflight/preflight/ref/gate_reference.v:85.89-85.96"
+          }
+        },
+        "gold_detune_signed": {
+          "hide_name": 0,
+          "bits": [ 28, 29, 30, 31, 32, 33 ],
+          "attributes": {
+          }
+        },
+        "gold_keycode": {
+          "hide_name": 0,
+          "bits": [ 21, 16, 3, 4, 5 ],
+          "attributes": {
+          }
+        },
+        "in_block": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5 ],
+          "attributes": {
+          }
+        },
+        "in_detune": {
+          "hide_name": 0,
+          "bits": [ 17, 18, 19 ],
+          "attributes": {
+          }
+        },
+        "in_fnum": {
+          "hide_name": 0,
+          "bits": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 ],
+          "attributes": {
+          }
+        },
+        "trigger": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+          }
+        }
+      }
+    }
+  }
+}

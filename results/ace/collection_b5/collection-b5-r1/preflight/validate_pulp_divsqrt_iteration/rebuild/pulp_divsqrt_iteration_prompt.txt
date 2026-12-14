@@ -1,0 +1,26 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  A_DI (25 bits)
+ - input  B_DI (25 bits)
+ - input  Div_enable_SI
+ - input  Div_start_dly_SI
+ - input  Sqrt_enable_SI
+ - input  D_DI (2 bits)
+ - output D_DO (2 bits)
+ - output Sum_DO (25 bits)
+ - output Carry_out_DO
+
+This circuit is one iteration step of a shared non-restoring divide / square-root unit. It is purely combinational: the outputs depend only on the current inputs. All values are unsigned; bit 0 is the least significant bit.
+ - D_DO[0] is the inverse of D_DI[0], and D_DO[1] is the inverse of (D_DI[1] XOR D_DI[0]).
+ - The carry-in c is 0 when Div_enable_SI is 1. When Div_enable_SI is 0, c = 1 only if Sqrt_enable_SI is 1 and at least one of D_DI[1], D_DI[0] is 1; otherwise c = 0.
+ - The 26-bit sum A_DI + B_DI + c is computed exactly; Sum_DO is its low 25 bits and Carry_out_DO is bit 25.
+ - Div_start_dly_SI has no effect on any output.

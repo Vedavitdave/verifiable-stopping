@@ -1,0 +1,595 @@
+{
+  "creator": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+  "modules": {
+    "miter": {
+      "attributes": {
+        "keep": "00000000000000000000000000000001",
+        "top": "00000000000000000000000000000001"
+      },
+      "ports": {
+        "trigger": {
+          "direction": "output",
+          "bits": [ 2 ]
+        },
+        "in_a": {
+          "direction": "input",
+          "bits": [ 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 ]
+        },
+        "in_b": {
+          "direction": "input",
+          "bits": [ 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34 ]
+        },
+        "in_sgnd": {
+          "direction": "input",
+          "bits": [ 35 ]
+        },
+        "gate_flags": {
+          "direction": "output",
+          "bits": [ 36, 37 ]
+        },
+        "gold_flags": {
+          "direction": "output",
+          "bits": [ 38, 39 ]
+        }
+      },
+      "cells": {
+        "$auto$miter.cc:233:create_miter_equiv$19": {
+          "hide_name": 1,
+          "type": "$eqx",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 38, 39 ],
+            "B": [ 36, 37 ],
+            "Y": [ 40 ]
+          }
+        },
+        "$auto$miter.cc:273:create_miter_equiv$21": {
+          "hide_name": 1,
+          "type": "$assert",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "EN": "input"
+          },
+          "connections": {
+            "A": [ 40 ],
+            "EN": [ "1" ]
+          }
+        },
+        "$auto$miter.cc:281:create_miter_equiv$22": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40 ],
+            "Y": [ 2 ]
+          }
+        },
+        "$flatten\\gate.\\core.$eq$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:45$16": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:45.16-45.22"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 ],
+            "B": [ 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34 ],
+            "Y": [ 37 ]
+          }
+        },
+        "$flatten\\gate.\\core.$lt$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:46$17": {
+          "hide_name": 1,
+          "type": "$lt",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:46.16-46.23"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 41 ],
+            "B": [ 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 42 ],
+            "Y": [ 36 ]
+          }
+        },
+        "$flatten\\gate.\\core.$xor$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:41$14": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:41.16-41.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 18 ],
+            "B": [ 35 ],
+            "Y": [ 41 ]
+          }
+        },
+        "$flatten\\gate.\\core.$xor$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:42$15": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:42.16-42.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34 ],
+            "B": [ 35 ],
+            "Y": [ 42 ]
+          }
+        },
+        "$flatten\\gold.\\core.$eq$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:45$7": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:45.16-45.22"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 ],
+            "B": [ 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34 ],
+            "Y": [ 39 ]
+          }
+        },
+        "$flatten\\gold.\\core.$lt$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:46$8": {
+          "hide_name": 1,
+          "type": "$lt",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:46.16-46.23"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 43 ],
+            "B": [ 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 44 ],
+            "Y": [ 38 ]
+          }
+        },
+        "$flatten\\gold.\\core.$xor$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:41$5": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:41.16-41.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 18 ],
+            "B": [ 35 ],
+            "Y": [ 43 ]
+          }
+        },
+        "$flatten\\gold.\\core.$xor$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:42$6": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:42.16-42.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34 ],
+            "B": [ 35 ],
+            "Y": [ 44 ]
+          }
+        },
+        "gate": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "module": "gate",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:51.1-53.10",
+            "module_top": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        },
+        "gate.core": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:52.43-52.90",
+            "hdlname": "gate core",
+            "module": "$paramod\\pkg_cvw_comparator16_core\\WIDTH=s32'00000000000000000000000000010000",
+            "module_dynports": "00000000000000000000000000000001",
+            "module_hdlname": "pkg_cvw_comparator16_core",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:32.1-48.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        },
+        "gold": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "module": "gold",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:51.1-53.10",
+            "module_top": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        },
+        "gold.core": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:52.43-52.90",
+            "hdlname": "gold core",
+            "module": "$paramod\\pkg_cvw_comparator16_core\\WIDTH=s32'00000000000000000000000000010000",
+            "module_dynports": "00000000000000000000000000000001",
+            "module_hdlname": "pkg_cvw_comparator16_core",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:32.1-48.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        }
+      },
+      "netnames": {
+        "$auto$miter.cc:241:create_miter_equiv$20": {
+          "hide_name": 1,
+          "bits": [ 40 ],
+          "attributes": {
+          }
+        },
+        "gate.a": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 ],
+          "attributes": {
+            "hdlname": "gate a",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:51.31-51.32"
+          }
+        },
+        "gate.b": {
+          "hide_name": 0,
+          "bits": [ 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34 ],
+          "attributes": {
+            "hdlname": "gate b",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:51.47-51.48"
+          }
+        },
+        "gate.core.a": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 ],
+          "attributes": {
+            "hdlname": "gate core a",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:33.28-33.29"
+          }
+        },
+        "gate.core.af": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 41 ],
+          "attributes": {
+            "hdlname": "gate core af",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:38.21-38.23"
+          }
+        },
+        "gate.core.b": {
+          "hide_name": 0,
+          "bits": [ 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34 ],
+          "attributes": {
+            "hdlname": "gate core b",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:33.31-33.32"
+          }
+        },
+        "gate.core.bf": {
+          "hide_name": 0,
+          "bits": [ 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 42 ],
+          "attributes": {
+            "hdlname": "gate core bf",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:38.25-38.27"
+          }
+        },
+        "gate.core.eq": {
+          "hide_name": 0,
+          "bits": [ 37 ],
+          "attributes": {
+            "hdlname": "gate core eq",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:37.21-37.23"
+          }
+        },
+        "gate.core.flags": {
+          "hide_name": 0,
+          "bits": [ 36, 37 ],
+          "attributes": {
+            "hdlname": "gate core flags",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:35.28-35.33"
+          }
+        },
+        "gate.core.lt": {
+          "hide_name": 0,
+          "bits": [ 36 ],
+          "attributes": {
+            "hdlname": "gate core lt",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:37.25-37.27"
+          }
+        },
+        "gate.core.sgnd": {
+          "hide_name": 0,
+          "bits": [ 35 ],
+          "attributes": {
+            "hdlname": "gate core sgnd",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:34.28-34.32"
+          }
+        },
+        "gate.flags": {
+          "hide_name": 0,
+          "bits": [ 36, 37 ],
+          "attributes": {
+            "hdlname": "gate flags",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:51.75-51.80"
+          }
+        },
+        "gate.sgnd": {
+          "hide_name": 0,
+          "bits": [ 35 ],
+          "attributes": {
+            "hdlname": "gate sgnd",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight_src/gate_reference.v:51.56-51.60"
+          }
+        },
+        "gate_flags": {
+          "hide_name": 0,
+          "bits": [ 36, 37 ],
+          "attributes": {
+          }
+        },
+        "gold.a": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 ],
+          "attributes": {
+            "hdlname": "gold a",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:51.31-51.32"
+          }
+        },
+        "gold.b": {
+          "hide_name": 0,
+          "bits": [ 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34 ],
+          "attributes": {
+            "hdlname": "gold b",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:51.47-51.48"
+          }
+        },
+        "gold.core.a": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 ],
+          "attributes": {
+            "hdlname": "gold core a",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:33.28-33.29"
+          }
+        },
+        "gold.core.af": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 43 ],
+          "attributes": {
+            "hdlname": "gold core af",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:38.21-38.23"
+          }
+        },
+        "gold.core.b": {
+          "hide_name": 0,
+          "bits": [ 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34 ],
+          "attributes": {
+            "hdlname": "gold core b",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:33.31-33.32"
+          }
+        },
+        "gold.core.bf": {
+          "hide_name": 0,
+          "bits": [ 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 44 ],
+          "attributes": {
+            "hdlname": "gold core bf",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:38.25-38.27"
+          }
+        },
+        "gold.core.eq": {
+          "hide_name": 0,
+          "bits": [ 39 ],
+          "attributes": {
+            "hdlname": "gold core eq",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:37.21-37.23"
+          }
+        },
+        "gold.core.flags": {
+          "hide_name": 0,
+          "bits": [ 38, 39 ],
+          "attributes": {
+            "hdlname": "gold core flags",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:35.28-35.33"
+          }
+        },
+        "gold.core.lt": {
+          "hide_name": 0,
+          "bits": [ 38 ],
+          "attributes": {
+            "hdlname": "gold core lt",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:37.25-37.27"
+          }
+        },
+        "gold.core.sgnd": {
+          "hide_name": 0,
+          "bits": [ 35 ],
+          "attributes": {
+            "hdlname": "gold core sgnd",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:34.28-34.32"
+          }
+        },
+        "gold.flags": {
+          "hide_name": 0,
+          "bits": [ 38, 39 ],
+          "attributes": {
+            "hdlname": "gold flags",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:51.75-51.80"
+          }
+        },
+        "gold.sgnd": {
+          "hide_name": 0,
+          "bits": [ 35 ],
+          "attributes": {
+            "hdlname": "gold sgnd",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_cvw_comparator16/preflight/preflight/ref/gate_reference.v:51.56-51.60"
+          }
+        },
+        "gold_flags": {
+          "hide_name": 0,
+          "bits": [ 38, 39 ],
+          "attributes": {
+          }
+        },
+        "in_a": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 ],
+          "attributes": {
+          }
+        },
+        "in_b": {
+          "hide_name": 0,
+          "bits": [ 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34 ],
+          "attributes": {
+          }
+        },
+        "in_sgnd": {
+          "hide_name": 0,
+          "bits": [ 35 ],
+          "attributes": {
+          }
+        },
+        "trigger": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+          }
+        }
+      }
+    }
+  }
+}

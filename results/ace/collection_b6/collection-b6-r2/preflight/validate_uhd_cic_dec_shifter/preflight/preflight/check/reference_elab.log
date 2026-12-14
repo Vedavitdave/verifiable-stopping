@@ -1,0 +1,102 @@
+$ yosys -s /home/users/ntu/dave0015/verifiable-stopping-b6-r2/results/ace/collection_b6/collection-b6-r2/preflight/validate_uhd_cic_dec_shifter/preflight/preflight/check/reference_elab.ys
+--- exit 0
+--- stdout
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]
+
+-- Executing script file `/home/users/ntu/dave0015/verifiable-stopping-b6-r2/results/ace/collection_b6/collection-b6-r2/preflight/validate_uhd_cic_dec_shifter/preflight/preflight/check/reference_elab.ys' --
+
+1. Executing Verilog-2005 frontend: /home/users/ntu/dave0015/verifiable-stopping-b6-r2/results/ace/collection_b6/collection-b6-r2/preflight/validate_uhd_cic_dec_shifter/preflight/preflight/ref/gate_reference.v
+Parsing SystemVerilog input from `/home/users/ntu/dave0015/verifiable-stopping-b6-r2/results/ace/collection_b6/collection-b6-r2/preflight/validate_uhd_cic_dec_shifter/preflight/preflight/ref/gate_reference.v' to AST representation.
+Generating RTLIL representation for module `\pkg_uhd_cic_dec_shifter_core'.
+Generating RTLIL representation for module `\TopModule'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     \pkg_uhd_cic_dec_shifter_core
+Parameter \bw = 16
+Parameter \maxbitgain = 28
+
+2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\pkg_uhd_cic_dec_shifter_core'.
+Parameter \bw = 16
+Parameter \maxbitgain = 28
+Generating RTLIL representation for module `$paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core'.
+
+2.3. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     $paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core
+
+2.4. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     $paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core
+Removing unused module `\pkg_uhd_cic_dec_shifter_core'.
+Removed 1 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/home/users/ntu/dave0015/verifiable-stopping-b6-r2/results/ace/collection_b6/collection-b6-r2/preflight/validate_uhd_cic_dec_shifter/preflight/preflight/ref/gate_reference.v:61$12 in module $paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core.
+Marked 1 switch rules as full_case in process $proc$/home/users/ntu/dave0015/verifiable-stopping-b6-r2/results/ace/collection_b6/collection-b6-r2/preflight/validate_uhd_cic_dec_shifter/preflight/preflight/ref/gate_reference.v:66$11 in module $paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 4 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b6-r2/results/ace/collection_b6/collection-b6-r2/preflight/validate_uhd_cic_dec_shifter/preflight/preflight/ref/gate_reference.v:61$12'.
+     1/1: $1\bitgain$func$/home/users/ntu/dave0015/verifiable-stopping-b6-r2/results/ace/collection_b6/collection-b6-r2/preflight/validate_uhd_cic_dec_shifter/preflight/preflight/ref/gate_reference.v:61$10.$result[4:0]$16
+Creating decoders for process `$paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b6-r2/results/ace/collection_b6/collection-b6-r2/preflight/validate_uhd_cic_dec_shifter/preflight/preflight/ref/gate_reference.v:66$11'.
+     1/1: $1\signal_out[15:0]
+
+3.7. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core.\bitgain$func$/home/users/ntu/dave0015/verifiable-stopping-b6-r2/results/ace/collection_b6/collection-b6-r2/preflight/validate_uhd_cic_dec_shifter/preflight/preflight/ref/gate_reference.v:61$9.$result' from process `$paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b6-r2/results/ace/collection_b6/collection-b6-r2/preflight/validate_uhd_cic_dec_shifter/preflight/preflight/ref/gate_reference.v:61$12'.
+No latch inferred for signal `$paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core.\signal_out' from process `$paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b6-r2/results/ace/collection_b6/collection-b6-r2/preflight/validate_uhd_cic_dec_shifter/preflight/preflight/ref/gate_reference.v:66$11'.
+
+3.8. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.9. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.10. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b6-r2/results/ace/collection_b6/collection-b6-r2/preflight/validate_uhd_cic_dec_shifter/preflight/preflight/ref/gate_reference.v:61$12'.
+Removing empty process `$paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b6-r2/results/ace/collection_b6/collection-b6-r2/preflight/validate_uhd_cic_dec_shifter/preflight/preflight/ref/gate_reference.v:61$12'.
+Found and cleaned up 1 empty switch in `$paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b6-r2/results/ace/collection_b6/collection-b6-r2/preflight/validate_uhd_cic_dec_shifter/preflight/preflight/ref/gate_reference.v:66$11'.
+Removing empty process `$paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b6-r2/results/ace/collection_b6/collection-b6-r2/preflight/validate_uhd_cic_dec_shifter/preflight/preflight/ref/gate_reference.v:66$11'.
+Cleaned up 2 empty switches.
+
+3.11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module TopModule.
+Optimizing module $paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core.
+<suppressed ~1 debug messages>
+
+4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$b9e3fbd5426ccfb996b86401533f6223fae243ad\pkg_uhd_cic_dec_shifter_core.
+<suppressed ~1 debug messages>
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \TopModule..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+6. Executing JSON backend.
+
+End of script. Logfile hash: 6945ceb89b, time: 0.01s, user: 0.01s, system: 0.01s, MEM: 34.11 MB peak
+Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]
+Time spent: 32% 2x read_verilog (0 sec), 17% 1x hierarchy (0 sec), ...
+
+--- stderr

@@ -1,0 +1,10 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+ - input  in (16 bits)
+ - output out (16 bits)
+
+This circuit finds the most significant 1 bit of its input. It is purely combinational: the output depends only on the current input. If in is not 0, out has exactly one bit set to 1, at the same position as the highest-numbered bit of in that is 1, and every other bit of out is 0. If in is 0, every bit of out is 0. For example, in 0000000000101100 gives out 0000000000100000, and in 1000000000000001 gives out 1000000000000000.

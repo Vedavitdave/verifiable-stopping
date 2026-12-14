@@ -1,0 +1,167 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "pulp_divsqrt_iteration",
+ "provenance": {
+  "source": "GitHub",
+  "project": "fpu_div_sqrt_mvp",
+  "project_url": "https://github.com/pulp-platform/fpu_div_sqrt_mvp",
+  "commit": "917dd79cb2dc1a8f43df1a84e0e4231508a980e9",
+  "audit_id": "PULP-DIVSQRT-ITERATION",
+  "upstream_file": "hdl/iteration_div_sqrt_mvp.sv",
+  "local_file": "external_sources/source_audit/fpu_div_sqrt_mvp/917dd79cb2dc/hdl/iteration_div_sqrt_mvp.sv",
+  "source_sha256": "3cbdd9c9cf821570611729691956c40a5e3307feca4004cd3aa5f757e034a742",
+  "license": "SHL-0.51",
+  "license_evidence": "per-file Solderpad 0.51 header; repository LICENSE",
+  "screening_record": "work/next_source_wave/r5_offline.json",
+  "relationship_group": "pulp-platform",
+  "relationship_note": "PULP/ETH group; related to common_cells, fpnew and cv32e40p (ex-RI5CY) -- keep together with cv32e40p tasks"
+ },
+ "reference": {
+  "top": "iteration_div_sqrt_mvp",
+  "parameters": {
+   "WIDTH": 25
+  },
+  "core_module_name": "pkg_pulp_divsqrt_iteration_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "A_DI",
+   "direction": "input",
+   "width": 25
+  },
+  {
+   "name": "B_DI",
+   "direction": "input",
+   "width": 25
+  },
+  {
+   "name": "Div_enable_SI",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "Div_start_dly_SI",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "Sqrt_enable_SI",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "D_DI",
+   "direction": "input",
+   "width": 2
+  },
+  {
+   "name": "D_DO",
+   "direction": "output",
+   "width": 2
+  },
+  {
+   "name": "Sum_DO",
+   "direction": "output",
+   "width": 25
+  },
+  {
+   "name": "Carry_out_DO",
+   "direction": "output",
+   "width": 1
+  }
+ ],
+ "description": "This circuit is one iteration step of a shared non-restoring divide / square-root unit. It is purely combinational: the outputs depend only on the current inputs. All values are unsigned; bit 0 is the least significant bit.\n - D_DO[0] is the inverse of D_DI[0], and D_DO[1] is the inverse of (D_DI[1] XOR D_DI[0]).\n - The carry-in c is 0 when Div_enable_SI is 1. When Div_enable_SI is 0, c = 1 only if Sqrt_enable_SI is 1 and at least one of D_DI[1], D_DI[0] is 1; otherwise c = 0.\n - The 26-bit sum A_DI + B_DI + c is computed exactly; Sum_DO is its low 25 bits and Carry_out_DO is bit 25.\n - Div_start_dly_SI has no effect on any output.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "a 26-bit sum and explicit digit logic",
+   "code": "module TopModule(input [24:0] A_DI, input [24:0] B_DI, input Div_enable_SI, input Div_start_dly_SI, input Sqrt_enable_SI, input [1:0] D_DI, output [1:0] D_DO, output [24:0] Sum_DO, output Carry_out_DO);\n  wire c = (Div_enable_SI ? 1'b0 : (Sqrt_enable_SI & (D_DI[1] | D_DI[0])));\n  assign D_DO[0] = ~D_DI[0];\n  assign D_DO[1] = ~(D_DI[1] ^ D_DI[0]);\n  wire [25:0] s = {1'b0, A_DI} + {1'b0, B_DI} + {25'd0, c};\n  assign Sum_DO = s[24:0];\n  assign Carry_out_DO = s[25];\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "divide_not_priority",
+   "description": "the carry-in ignores Div_enable_SI",
+   "code": "module TopModule(input [24:0] A_DI, input [24:0] B_DI, input Div_enable_SI, input Div_start_dly_SI, input Sqrt_enable_SI, input [1:0] D_DI, output [1:0] D_DO, output [24:0] Sum_DO, output Carry_out_DO);\n  wire c = (Sqrt_enable_SI & (D_DI[1] | D_DI[0]));\n  assign D_DO[0] = ~D_DI[0];\n  assign D_DO[1] = ~(D_DI[1] ^ D_DI[0]);\n  wire [25:0] s = {1'b0, A_DI} + {1'b0, B_DI} + {25'd0, c};\n  assign Sum_DO = s[24:0];\n  assign Carry_out_DO = s[25];\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 261,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "digit_not_inverted",
+   "description": "D_DO[1] = D_DI[1] XOR D_DI[0] (not inverted)",
+   "code": "module TopModule(input [24:0] A_DI, input [24:0] B_DI, input Div_enable_SI, input Div_start_dly_SI, input Sqrt_enable_SI, input [1:0] D_DI, output [1:0] D_DO, output [24:0] Sum_DO, output Carry_out_DO);\n  wire c = (Div_enable_SI ? 1'b0 : (Sqrt_enable_SI & (D_DI[1] | D_DI[0])));\n  assign D_DO[0] = ~D_DI[0];\n  assign D_DO[1] = (D_DI[1] ^ D_DI[0]);\n  wire [25:0] s = {1'b0, A_DI} + {1'b0, B_DI} + {25'd0, c};\n  assign Sum_DO = s[24:0];\n  assign Carry_out_DO = s[25];\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 814,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "sum_without_cin",
+   "description": "Sum_DO leaves out the carry-in",
+   "code": "module TopModule(input [24:0] A_DI, input [24:0] B_DI, input Div_enable_SI, input Div_start_dly_SI, input Sqrt_enable_SI, input [1:0] D_DI, output [1:0] D_DO, output [24:0] Sum_DO, output Carry_out_DO);\n  wire c = (Div_enable_SI ? 1'b0 : (Sqrt_enable_SI & (D_DI[1] | D_DI[0])));\n  assign D_DO[0] = ~D_DI[0];\n  assign D_DO[1] = ~(D_DI[1] ^ D_DI[0]);\n  wire [25:0] s = {1'b0, A_DI} + {1'b0, B_DI} + {25'd0, c};\n  wire [25:0] s0 = {1'b0, A_DI} + {1'b0, B_DI};\n  assign Sum_DO = s0[24:0];\n  assign Carry_out_DO = s[25];\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 74,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "both digit outputs",
+   "carry-in for all three enable cases",
+   "exact 26-bit sum",
+   "unused input named"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 132000,
+   "exhaustive": false,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 24689
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 132000
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 24801
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r5). Injected bugs are validation controls only; live collection starts from descriptions."
+}

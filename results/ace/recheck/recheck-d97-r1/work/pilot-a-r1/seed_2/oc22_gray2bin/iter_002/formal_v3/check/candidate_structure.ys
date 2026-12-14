@@ -1,0 +1,8 @@
+read_verilog -sv /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a/pilot-a-r1/seed_2/oc22_gray2bin/candidates/iter_002.v
+hierarchy -check -top TopModule
+proc -norom
+log STRUCTURE_PLACEMENT after_proc
+check
+flatten
+log STRUCTURE_PLACEMENT after_flatten
+check

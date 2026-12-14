@@ -1,0 +1,48 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  ipack_pred_inst0 (32 bits)
+ - input  ipack_pred_inst0_vld
+ - input  ipack_pred_inst1 (16 bits)
+ - input  ipack_pred_inst1_vld
+ - output pred_br_vld0
+ - output pred_br_vld1
+ - output pred_br_vld1_raw
+ - output pred_imm0 (40 bits)
+ - output pred_imm1 (40 bits)
+ - output pred_inst0_32
+ - output pred_jmp_vld0
+ - output pred_jmp_vld1
+ - output pred_link_vld0
+ - output pred_link_vld1
+ - output pred_ret_vld0
+ - output pred_ret_vld1
+
+This circuit pre-decodes RISC-V instructions for branch prediction: it spots branches, jumps, calls and returns and extracts their immediate offsets. It is purely combinational: the outputs depend only on the current inputs. Let A = ipack_pred_inst0 (a 32-bit instruction slot; it may also hold a 16-bit compressed instruction in its low half) and B = ipack_pred_inst1 (a 16-bit slot). Bit 0 is the least significant bit; field values below are binary. In the rules, X stands for A or for B as stated.
+Conditions on A (32-bit forms):
+ - Bt: A[6:0] = 1100011. Jt: A[6:0] = 1101111. Jl: Jt and A[11:7] = 00001.
+ - Jr: A[6:0] = 1100111 and A[19:15] = 00001 and A[11:7] is not 00001. Jlr: A[6:0] = 1100111 and A[11:7] = 00001.
+Conditions on a 16-bit form X (applied to A and, separately, to B):
+ - Cb(X): the 5-bit value {X[15:13], X[1:0]} is 11001 or 11101. Cj(X): {X[15:13], X[1:0]} = 10101.
+ - Cjr(X): X[6:0] = 0000010 and X[15:12] = 1000 and X[11:7] = 00001.
+ - Cjl(X): Cj(X) and X[15] = 0. Cjlr(X): X[6:0] = 0000010 and X[15:12] = 1001 and X[11:7] is not 00000.
+Immediates (40 bits; '{n of b}' means bit b repeated n times; the last bit listed is bit 0):
+ - Ib = {28 of A[31]}, A[7], A[30:25], A[11:8], 0. Ij = {20 of A[31]}, A[19:12], A[20], A[30:21], 0.
+ - Icb(X) = {32 of X[12]}, X[6:5], X[2], X[11:10], X[4:3], 0. Icj(X) = {29 of X[12]}, X[8], X[10:9], X[6], X[7], X[2], X[11], X[5:3], 0.
+Outputs for slot 0 (v0 = ipack_pred_inst0_vld):
+ - pred_br_vld0 = v0 AND (Bt OR Cb(A)). pred_jmp_vld0 = v0 AND (Jt OR Cj(A)).
+ - pred_link_vld0 = v0 AND (Jl OR Jlr OR Cjl(A) OR Cjlr(A)). pred_ret_vld0 = v0 AND (Jr OR Cjr(A)).
+ - pred_imm0 = bitwise OR of: Ib if Bt, Ij if Jt, Icb(A) if Cb(A), Icj(A) if Cj(A) (each term is 0 when its condition is false). pred_imm0 does not depend on v0.
+ - pred_inst0_32 = 1 when A[1:0] = 11, else 0.
+Outputs for slot 1 (v1 = ipack_pred_inst1_vld; Bt1 means B[6:0] = 1100011):
+ - pred_br_vld1_raw = Bt1 OR Cb(B) (not gated by v1). pred_br_vld1 = v1 AND pred_br_vld1_raw.
+ - pred_jmp_vld1 = v1 AND Cj(B). pred_link_vld1 = v1 AND (Cjl(B) OR Cjlr(B)). pred_ret_vld1 = v1 AND Cjr(B).
+ - pred_imm1 = bitwise OR of Icb(B) if Cb(B) and Icj(B) if Cj(B) (0 when neither holds); it does not depend on v1.

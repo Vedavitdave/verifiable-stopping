@@ -1,0 +1,21 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  din (32 bits)
+ - input  shamt (5 bits)
+ - input  right_nleft
+ - input  rotate
+ - input  arith
+ - output dout (32 bits)
+
+This circuit is a 32-bit shifter for left shifts, logical right shifts and arithmetic right shifts. It is purely combinational: the outputs depend only on the current inputs. din is the 32-bit value and shamt (0 to 31) the number of places; bit 0 is the least significant bit. The input rotate has no effect.
+ - right_nleft = 0 (shifting left): dout is din shifted left by shamt places, keeping 32 bits. The shamt vacated low bits are filled with 1 when arith = 1 and din[0] = 1, and with 0 otherwise.
+ - right_nleft = 1 (shifting right): dout is din shifted right by shamt places. The shamt vacated high bits are filled with 1 when arith = 1 and din[31] = 1, and with 0 otherwise.

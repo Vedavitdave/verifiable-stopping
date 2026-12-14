@@ -1,0 +1,161 @@
+{
+  "plan_sha256": "ade43f48f534591adc83136182948aa70a3310b6d7a4b8fc25c99abc350274a1",
+  "rows": 545,
+  "groups": 16,
+  "brier": {
+    "gbt_saved": 0.15423599476211425,
+    "mlp_seed0": 0.13811957177493334,
+    "constant_training_base_rate": 0.29056157854928155,
+    "mlp_seed1_sensitivity": 0.13777714128524893,
+    "mlp_seed2_sensitivity": 0.1375593576513215,
+    "mlp_seed3_sensitivity": 0.13786873719216242,
+    "mlp_seed4_sensitivity": 0.13779589095627612
+  },
+  "mlp_minus_gbt": -0.01611642298718091,
+  "group_bootstrap_mlp_minus_gbt": {
+    "resamples": 2000,
+    "mean": -0.017889876322428482,
+    "p2.5": -0.06832418744961911,
+    "p97.5": 0.015392936107201875,
+    "fraction_mlp_better": 0.8015
+  },
+  "groups_mlp_better": 9,
+  "groups_mlp_worse": 7,
+  "per_group": {
+    "core_usb_host": {
+      "rows": 7,
+      "tasks": 1,
+      "positives": 7,
+      "gbt": 0.3138811668500573,
+      "mlp": 0.26142645374538326,
+      "mlp_minus_gbt": -0.05245471310467403
+    },
+    "cvw": {
+      "rows": 76,
+      "tasks": 2,
+      "positives": 0,
+      "gbt": 0.2357962843779229,
+      "mlp": 0.18903978959594603,
+      "mlp_minus_gbt": -0.04675649478197688
+    },
+    "family:ettus": {
+      "rows": 61,
+      "tasks": 2,
+      "positives": 4,
+      "gbt": 0.12489412496371206,
+      "mlp": 0.15335355708068094,
+      "mlp_minus_gbt": 0.028459432116968872
+    },
+    "family:gisselquist": {
+      "rows": 4,
+      "tasks": 2,
+      "positives": 4,
+      "gbt": 0.3307171698525092,
+      "mlp": 0.06383341824926338,
+      "mlp_minus_gbt": -0.26688375160324584
+    },
+    "family:jamieiles": {
+      "rows": 1,
+      "tasks": 1,
+      "positives": 1,
+      "gbt": 0.04276070648890624,
+      "mlp": 0.03711298163888376,
+      "mlp_minus_gbt": -0.005647724850022476
+    },
+    "family:jotego": {
+      "rows": 96,
+      "tasks": 6,
+      "positives": 1,
+      "gbt": 0.09184377563578304,
+      "mlp": 0.11974031332651741,
+      "mlp_minus_gbt": 0.02789653769073437
+    },
+    "family:muehlbachler-jku": {
+      "rows": 5,
+      "tasks": 1,
+      "positives": 5,
+      "gbt": 0.49394748067535127,
+      "mlp": 0.3733870688868054,
+      "mlp_minus_gbt": -0.12056041178854587
+    },
+    "family:or_encoder_overlap": {
+      "rows": 14,
+      "tasks": 3,
+      "positives": 14,
+      "gbt": 0.14597513169186768,
+      "mlp": 0.18117283858715952,
+      "mlp_minus_gbt": 0.035197706895291836
+    },
+    "family:pulp-platform": {
+      "rows": 9,
+      "tasks": 2,
+      "positives": 9,
+      "gbt": 0.17215989562257314,
+      "mlp": 0.10693834024980012,
+      "mlp_minus_gbt": -0.06522155537277302
+    },
+    "family:thead": {
+      "rows": 171,
+      "tasks": 7,
+      "positives": 0,
+      "gbt": 0.11023219020912768,
+      "mlp": 0.1418204034481794,
+      "mlp_minus_gbt": 0.03158821323905171
+    },
+    "opentitan": {
+      "rows": 55,
+      "tasks": 3,
+      "positives": 17,
+      "gbt": 0.20639350398057904,
+      "mlp": 0.14832813283378105,
+      "mlp_minus_gbt": -0.058065371146797995
+    },
+    "present_encryptor": {
+      "rows": 2,
+      "tasks": 1,
+      "positives": 2,
+      "gbt": 0.05846808348423384,
+      "mlp": 0.05014558613451342,
+      "mlp_minus_gbt": -0.008322497349720417
+    },
+    "secworks": {
+      "rows": 1,
+      "tasks": 1,
+      "positives": 1,
+      "gbt": 0.029156012338090117,
+      "mlp": 0.03267598867026506,
+      "mlp_minus_gbt": 0.003519976332174945
+    },
+    "serv": {
+      "rows": 19,
+      "tasks": 1,
+      "positives": 0,
+      "gbt": 0.07465540659955554,
+      "mlp": 0.07846462352477349,
+      "mlp_minus_gbt": 0.003809216925217948
+    },
+    "verilog-axis": {
+      "rows": 5,
+      "tasks": 1,
+      "positives": 5,
+      "gbt": 0.11199411886173062,
+      "mlp": 0.1067647556093809,
+      "mlp_minus_gbt": -0.005229363252349725
+    },
+    "verilog_fixed_point_math_library": {
+      "rows": 19,
+      "tasks": 1,
+      "positives": 0,
+      "gbt": 0.1664679994467079,
+      "mlp": 0.16818972520209996,
+      "mlp_minus_gbt": 0.0017217257553920617
+    }
+  },
+  "gbt_refit_reproduces_saved_max_abs_diff": 0.0,
+  "late_states_after_attempt_8": {
+    "rows": 275,
+    "positives": 0,
+    "mean_prob_gbt": 0.031683341363283594,
+    "mean_prob_mlp": 0.039974391713105864
+  }
+}

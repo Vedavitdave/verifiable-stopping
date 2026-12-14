@@ -1,0 +1,186 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "draft_model_check": {
+        "candidates": {
+          "P1": [
+            "correct",
+            0
+          ],
+          "W1": [
+            "wrong",
+            7750
+          ],
+          "W2": [
+            "wrong",
+            10057
+          ],
+          "W3": [
+            "wrong",
+            9295
+          ]
+        },
+        "description_vs_reference": 0,
+        "universe": 148000
+      },
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "binary inputs only",
+      "scope_check": [
+        "field positions for k = 0..3",
+        "round-1 rule incl. neither requesting",
+        "round-2 rule incl. B inactive",
+        "outputs when nobody requests",
+        "tie direction"
+      ]
+    }
+  },
+  "files": {
+    "c906_plic_arb4_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "c906_plic_arb4_prompt.txt": "3a4f7a29de86e8f64e5bef3272e5cb25bb840d8cc9bca188c2d074e5d7acaef0",
+    "c906_plic_arb4_ref.sv": "fd4b5229adf6b46bec07134c96aa2197785a08d8f2dd2421e5f3e070954887e7",
+    "c906_plic_arb4_test.sv": "f8ab3ff2f669ad2e6831eec9edb38690b2a1e3f1f43a4eb1dec754cb4f3a1a7c"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "int_in_id",
+        "width": 28
+      },
+      {
+        "direction": "input",
+        "name": "int_in_prio",
+        "width": 24
+      },
+      {
+        "direction": "input",
+        "name": "int_in_req",
+        "width": 4
+      },
+      {
+        "direction": "output",
+        "name": "int_out_id",
+        "width": 7
+      },
+      {
+        "direction": "output",
+        "name": "int_out_prio",
+        "width": 6
+      },
+      {
+        "direction": "output",
+        "name": "int_out_req",
+        "width": 1
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "c906_plic_arb4",
+  "provenance": {
+    "audit_id": "C906-PLIC-ARB4",
+    "commit": "b0c06eb1f8b3bae663bd8b87eac89ff48e68a57f",
+    "license": "Apache-2.0",
+    "license_evidence": "LICENSE + per-file Apache header",
+    "local_file": "external_sources/source_audit/openc906/b0c06eb1f8b3/C906_RTL_FACTORY/gen_rtl/plic/rtl/plic_granu2_arb.v",
+    "project": "openc906",
+    "project_url": "https://github.com/T-head-Semi/openc906",
+    "relationship_group": "openc906",
+    "relationship_note": "none",
+    "screening_record": "verilog_eval_demo/task_specs/source_audit/r4_offline.json",
+    "source": "GitHub",
+    "source_sha256": "d9fd79f30d6a968aa1d63588540445eb50f576f09238bb913810829a17983dbd",
+    "upstream_file": "C906_RTL_FACTORY/gen_rtl/plic/rtl/plic_granu2_arb.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_c906_plic_arb4_core",
+    "parameters": {
+      "ID_NUM": 7,
+      "PRIO_BIT": 6
+    },
+    "top": "plic_granu2_arb",
+    "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "c906_plic_arb4.json",
+    "sha256": "3ced7b82b3dfb6353834aec00e039a1d9110bcbd5d1c968364ab0815214b096c"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "c906_plic_arb4",
+  "test": {
+    "directed_vectors": 320,
+    "input_bits": 56,
+    "mode": "directed+uniform_random",
+    "random_vectors": 512,
+    "seed": 1076805188,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 1.1546319456101628e-14,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 832,
+    "vectors_sha256": "e4f0afcf83d160990e20b17e5d15338f5e4be5891e9d93f836d23602bb8b827b"
+  }
+}

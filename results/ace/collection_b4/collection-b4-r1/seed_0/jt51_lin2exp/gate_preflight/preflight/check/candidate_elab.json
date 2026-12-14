@@ -1,0 +1,999 @@
+{
+  "creator": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+  "modules": {
+    "TopModule": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:99.1-101.10"
+      },
+      "ports": {
+        "lin": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 ]
+        },
+        "man": {
+          "direction": "output",
+          "bits": [ 18, 19, 20, 21, 22, 23, 24, 25, 26, 27 ]
+        },
+        "exp": {
+          "direction": "output",
+          "bits": [ 28, 29, 30 ]
+        }
+      },
+      "cells": {
+        "$flatten\\core.$procmux$10_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000111",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000111",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:54.10-54.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 11, 12, 13, 14, 15, 16, 17 ],
+            "B": [ "1", "1", "1", "1", "1", "1", "1" ],
+            "Y": [ 31 ]
+          }
+        },
+        "$flatten\\core.$procmux$11_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000111",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000111",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:50.10-50.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 11, 12, 13, 14, 15, 16, 17 ],
+            "B": [ "0", "1", "1", "1", "1", "1", "1" ],
+            "Y": [ 32 ]
+          }
+        },
+        "$flatten\\core.$procmux$12_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:46.10-46.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 12, 13, 14, 15, 16, 17 ],
+            "B": [ "0", "1", "1", "1", "1", "1" ],
+            "Y": [ 33 ]
+          }
+        },
+        "$flatten\\core.$procmux$13_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000101",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000101",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:42.10-42.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13, 14, 15, 16, 17 ],
+            "B": [ "0", "1", "1", "1", "1" ],
+            "Y": [ 34 ]
+          }
+        },
+        "$flatten\\core.$procmux$14_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:38.10-38.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 14, 15, 16, 17 ],
+            "B": [ "0", "1", "1", "1" ],
+            "Y": [ 35 ]
+          }
+        },
+        "$flatten\\core.$procmux$15_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:34.10-34.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 15, 16, 17 ],
+            "B": [ "0", "1", "1" ],
+            "Y": [ 36 ]
+          }
+        },
+        "$flatten\\core.$procmux$16_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.21-29.21|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 16, 17 ],
+            "B": [ "0", "1" ],
+            "Y": [ 37 ]
+          }
+        },
+        "$flatten\\core.$procmux$17": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000001110",
+            "WIDTH": "00000000000000000000000000001010"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:83.10-83.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 ],
+            "S": [ 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51 ],
+            "Y": [ 18, 19, 20, 21, 22, 23, 24, 25, 26, 27 ]
+          }
+        },
+        "$flatten\\core.$procmux$18_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000111",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:83.10-83.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 11, 12, 13, 14, 15, 16, 17 ],
+            "Y": [ 38 ]
+          }
+        },
+        "$flatten\\core.$procmux$19_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000111",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000111",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:79.10-79.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 11, 12, 13, 14, 15, 16, 17 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 39 ]
+          }
+        },
+        "$flatten\\core.$procmux$2": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000001110",
+            "WIDTH": "00000000000000000000000000000011"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:83.10-83.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x" ],
+            "B": [ "1", "0", "0", "0", "1", "0", "1", "1", "0", "0", "0", "1", "1", "0", "1", "0", "1", "1", "1", "1", "1", "1", "0", "0", "0", "1", "0", "1", "1", "0", "0", "0", "1", "1", "0", "1", "0", "1", "1", "1", "1", "1" ],
+            "S": [ 52, 53, 54, 55, 56, 57, 58, 31, 32, 33, 34, 35, 36, 37 ],
+            "Y": [ 28, 29, 30 ]
+          }
+        },
+        "$flatten\\core.$procmux$20_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:75.10-75.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 12, 13, 14, 15, 16, 17 ],
+            "B": [ "1", "0", "0", "0", "0", "0" ],
+            "Y": [ 40 ]
+          }
+        },
+        "$flatten\\core.$procmux$21_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000101",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000101",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:71.10-71.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13, 14, 15, 16, 17 ],
+            "B": [ "1", "0", "0", "0", "0" ],
+            "Y": [ 41 ]
+          }
+        },
+        "$flatten\\core.$procmux$22_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:67.10-67.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 14, 15, 16, 17 ],
+            "B": [ "1", "0", "0", "0" ],
+            "Y": [ 42 ]
+          }
+        },
+        "$flatten\\core.$procmux$23_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:63.10-63.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 15, 16, 17 ],
+            "B": [ "1", "0", "0" ],
+            "Y": [ 43 ]
+          }
+        },
+        "$flatten\\core.$procmux$24_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:58.10-58.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 16, 17 ],
+            "B": [ "1", "0" ],
+            "Y": [ 44 ]
+          }
+        },
+        "$flatten\\core.$procmux$25_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000111",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000111",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:54.10-54.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 11, 12, 13, 14, 15, 16, 17 ],
+            "B": [ "1", "1", "1", "1", "1", "1", "1" ],
+            "Y": [ 45 ]
+          }
+        },
+        "$flatten\\core.$procmux$26_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000111",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000111",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:50.10-50.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 11, 12, 13, 14, 15, 16, 17 ],
+            "B": [ "0", "1", "1", "1", "1", "1", "1" ],
+            "Y": [ 46 ]
+          }
+        },
+        "$flatten\\core.$procmux$27_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:46.10-46.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 12, 13, 14, 15, 16, 17 ],
+            "B": [ "0", "1", "1", "1", "1", "1" ],
+            "Y": [ 47 ]
+          }
+        },
+        "$flatten\\core.$procmux$28_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000101",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000101",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:42.10-42.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13, 14, 15, 16, 17 ],
+            "B": [ "0", "1", "1", "1", "1" ],
+            "Y": [ 48 ]
+          }
+        },
+        "$flatten\\core.$procmux$29_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:38.10-38.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 14, 15, 16, 17 ],
+            "B": [ "0", "1", "1", "1" ],
+            "Y": [ 49 ]
+          }
+        },
+        "$flatten\\core.$procmux$30_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:34.10-34.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 15, 16, 17 ],
+            "B": [ "0", "1", "1" ],
+            "Y": [ 50 ]
+          }
+        },
+        "$flatten\\core.$procmux$31_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.21-29.21|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 16, 17 ],
+            "B": [ "0", "1" ],
+            "Y": [ 51 ]
+          }
+        },
+        "$flatten\\core.$procmux$3_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000111",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:83.10-83.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 11, 12, 13, 14, 15, 16, 17 ],
+            "Y": [ 52 ]
+          }
+        },
+        "$flatten\\core.$procmux$4_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000111",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000111",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:79.10-79.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 11, 12, 13, 14, 15, 16, 17 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 53 ]
+          }
+        },
+        "$flatten\\core.$procmux$5_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000110",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000110",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:75.10-75.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 12, 13, 14, 15, 16, 17 ],
+            "B": [ "1", "0", "0", "0", "0", "0" ],
+            "Y": [ 54 ]
+          }
+        },
+        "$flatten\\core.$procmux$6_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000101",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000101",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:71.10-71.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13, 14, 15, 16, 17 ],
+            "B": [ "1", "0", "0", "0", "0" ],
+            "Y": [ 55 ]
+          }
+        },
+        "$flatten\\core.$procmux$7_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:67.10-67.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 14, 15, 16, 17 ],
+            "B": [ "1", "0", "0", "0" ],
+            "Y": [ 56 ]
+          }
+        },
+        "$flatten\\core.$procmux$8_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:63.10-63.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 15, 16, 17 ],
+            "B": [ "1", "0", "0" ],
+            "Y": [ 57 ]
+          }
+        },
+        "$flatten\\core.$procmux$9_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:58.10-58.10|/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:29.3-93.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 16, 17 ],
+            "B": [ "1", "0" ],
+            "Y": [ 58 ]
+          }
+        },
+        "core": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_module_not_derived": "00000000000000000000000000000001",
+            "cell_src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:100.25-100.63",
+            "module": "pkg_jt51_lin2exp_core",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:22.1-96.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        }
+      },
+      "netnames": {
+        "$flatten\\core.$procmux$10_CMP": {
+          "hide_name": 1,
+          "bits": [ 31 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$11_CMP": {
+          "hide_name": 1,
+          "bits": [ 32 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$12_CMP": {
+          "hide_name": 1,
+          "bits": [ 33 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$13_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$14_CMP": {
+          "hide_name": 1,
+          "bits": [ 35 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$15_CMP": {
+          "hide_name": 1,
+          "bits": [ 36 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$16_CMP": {
+          "hide_name": 1,
+          "bits": [ 37 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$18_CMP": {
+          "hide_name": 1,
+          "bits": [ 38 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$19_CMP": {
+          "hide_name": 1,
+          "bits": [ 39 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$20_CMP": {
+          "hide_name": 1,
+          "bits": [ 40 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$21_CMP": {
+          "hide_name": 1,
+          "bits": [ 41 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$22_CMP": {
+          "hide_name": 1,
+          "bits": [ 42 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$23_CMP": {
+          "hide_name": 1,
+          "bits": [ 43 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$24_CMP": {
+          "hide_name": 1,
+          "bits": [ 44 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$25_CMP": {
+          "hide_name": 1,
+          "bits": [ 45 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$26_CMP": {
+          "hide_name": 1,
+          "bits": [ 46 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$27_CMP": {
+          "hide_name": 1,
+          "bits": [ 47 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$28_CMP": {
+          "hide_name": 1,
+          "bits": [ 48 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$29_CMP": {
+          "hide_name": 1,
+          "bits": [ 49 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$30_CMP": {
+          "hide_name": 1,
+          "bits": [ 50 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$31_CMP": {
+          "hide_name": 1,
+          "bits": [ 51 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$3_CMP": {
+          "hide_name": 1,
+          "bits": [ 52 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$4_CMP": {
+          "hide_name": 1,
+          "bits": [ 53 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$5_CMP": {
+          "hide_name": 1,
+          "bits": [ 54 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$6_CMP": {
+          "hide_name": 1,
+          "bits": [ 55 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$7_CMP": {
+          "hide_name": 1,
+          "bits": [ 56 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$8_CMP": {
+          "hide_name": 1,
+          "bits": [ 57 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$9_CMP": {
+          "hide_name": 1,
+          "bits": [ 58 ],
+          "attributes": {
+          }
+        },
+        "core.exp": {
+          "hide_name": 0,
+          "bits": [ 28, 29, 30 ],
+          "attributes": {
+            "hdlname": "core exp",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:25.20-25.23"
+          }
+        },
+        "core.lin": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 ],
+          "attributes": {
+            "hdlname": "core lin",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:23.21-23.24"
+          }
+        },
+        "core.man": {
+          "hide_name": 0,
+          "bits": [ 18, 19, 20, 21, 22, 23, 24, 25, 26, 27 ],
+          "attributes": {
+            "hdlname": "core man",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:24.20-24.23"
+          }
+        },
+        "exp": {
+          "hide_name": 0,
+          "bits": [ 28, 29, 30 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:99.67-99.70"
+          }
+        },
+        "lin": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:99.31-99.34"
+          }
+        },
+        "man": {
+          "hide_name": 0,
+          "bits": [ 18, 19, 20, 21, 22, 23, 24, 25, 26, 27 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b4/results/ace/collection_b4/collection-b4-r1/seed_0/jt51_lin2exp/gate_preflight/preflight_src/gate_reference.v:99.49-99.52"
+          }
+        }
+      }
+    }
+  }
+}

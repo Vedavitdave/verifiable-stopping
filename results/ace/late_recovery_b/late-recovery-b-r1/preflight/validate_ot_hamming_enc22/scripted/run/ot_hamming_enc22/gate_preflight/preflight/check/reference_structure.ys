@@ -1,0 +1,8 @@
+read_verilog -sv /home/users/ntu/dave0015/verifiable-stopping-late-recovery-b/results/ace/late_recovery_b/late-recovery-b-r1/preflight/validate_ot_hamming_enc22/scripted/run/ot_hamming_enc22/gate_preflight/preflight/ref/gate_reference.v
+hierarchy -check -top TopModule
+proc -norom
+log STRUCTURE_PLACEMENT after_proc
+check
+flatten
+log STRUCTURE_PLACEMENT after_flatten
+check

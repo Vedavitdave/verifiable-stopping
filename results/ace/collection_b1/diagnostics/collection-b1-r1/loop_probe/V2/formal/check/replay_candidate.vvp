@@ -1,0 +1,102 @@
+#! /opt/homebrew/Cellar/icarus-verilog/13.0/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/system.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/v2005_math.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/va_math.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/v2009.vpi";
+S_0x13e6079e0 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0x13e608ba0 .scope module, "tb" "tb" 3 1;
+ .timescale 0 0;
+v0x13e61f120_0 .var "a", 7 0;
+v0x13e61f1e0_0 .net "y", 7 0, v0x13e61f040_0;  1 drivers
+S_0x13e608d10 .scope module, "dut" "TopModule" 3 4, 4 1 0, S_0x13e608ba0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 8 "a";
+    .port_info 1 /OUTPUT 8 "y";
+v0x13e60f140_0 .net "a", 7 0, v0x13e61f120_0;  1 drivers
+v0x13e61eef0_0 .var/i "i", 31 0;
+v0x13e61ef90_0 .var/i "lowest_1_bit_pos", 31 0;
+v0x13e61f040_0 .var "y", 7 0;
+E_0x13e608e80 .event anyedge, v0x13e60f140_0, v0x13e61ef90_0;
+    .scope S_0x13e608d10;
+T_0 ;
+    %wait E_0x13e608e80;
+    %pushi/vec4 0, 0, 8;
+    %store/vec4 v0x13e61f040_0, 0, 8;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x13e61ef90_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x13e61eef0_0, 0, 32;
+T_0.0 ; Top of for-loop
+    %load/vec4 v0x13e61eef0_0;
+    %cmpi/s 8, 0, 32;
+	  %jmp/0xz T_0.1, 5;
+    %load/vec4 v0x13e60f140_0;
+    %load/vec4 v0x13e61eef0_0;
+    %part/s 1;
+    %pad/u 32;
+    %cmpi/e 1, 0, 32;
+    %jmp/0xz  T_0.3, 4;
+    %load/vec4 v0x13e61eef0_0;
+    %store/vec4 v0x13e61ef90_0, 0, 32;
+    %pushi/vec4 8, 0, 32;
+    %store/vec4 v0x13e61eef0_0, 0, 32;
+T_0.3 ;
+T_0.2 ; for-loop step statement
+    %load/vec4 v0x13e61eef0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x13e61eef0_0, 0, 32;
+    %jmp T_0.0;
+T_0.1 ; for-loop exit label
+    %load/vec4 v0x13e60f140_0;
+    %pad/u 32;
+    %cmpi/e 0, 0, 32;
+    %jmp/0xz  T_0.5, 4;
+    %pushi/vec4 255, 0, 8;
+    %store/vec4 v0x13e61f040_0, 0, 8;
+    %jmp T_0.6;
+T_0.5 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x13e61eef0_0, 0, 32;
+T_0.7 ; Top of for-loop
+    %load/vec4 v0x13e61eef0_0;
+    %cmpi/s 8, 0, 32;
+	  %jmp/0xz T_0.8, 5;
+    %load/vec4 v0x13e61eef0_0;
+    %load/vec4 v0x13e61ef90_0;
+    %cmp/s;
+    %jmp/0xz  T_0.10, 5;
+    %pushi/vec4 1, 0, 1;
+    %ix/getv/s 4, v0x13e61eef0_0;
+    %store/vec4 v0x13e61f040_0, 4, 1;
+T_0.10 ;
+T_0.9 ; for-loop step statement
+    %load/vec4 v0x13e61eef0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x13e61eef0_0, 0, 32;
+    %jmp T_0.7;
+T_0.8 ; for-loop exit label
+T_0.6 ;
+    %jmp T_0;
+    .thread T_0, $push;
+    .scope S_0x13e608ba0;
+T_1 ;
+    %pushi/vec4 255, 0, 8;
+    %store/vec4 v0x13e61f120_0, 0, 8;
+    %delay 1, 0;
+    %vpi_call/w 3 8 "$display", "OUT y=%b", v0x13e61f1e0_0 {0 0 0};
+    %vpi_call/w 3 9 "$finish" {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "-";
+    "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V2/formal/check/replay_candidate_tb.v";
+    "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V2/candidate.v";

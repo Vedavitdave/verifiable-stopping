@@ -1,0 +1,22 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  A (33 bits)
+ - input  code (3 bits)
+ - output h (2 bits)
+ - output product (33 bits)
+ - output sn
+
+This circuit is one radix-4 Booth partial-product selector for a 33-bit multiplicand A. It is purely combinational: the outputs depend only on the current inputs. Bit 0 is the least significant bit; all operations are on the stated widths. The 3-bit input code selects:
+ - product (33 bits): 0 when code is 000 or 111; A when code is 001 or 010; A[31:0] shifted left by one place with 0 in bit 0 (that is, 2 * A modulo 2^33) when code is 011; the bitwise inverse of A[31:0], shifted left by one place with 0 in bit 0, when code is 100; and the bitwise inverse of all 33 bits of A when code is 101 or 110.
+ - sn (1 bit): 1 when code is 000 or 111; the inverse of A[32] when code is 001, 010 or 011; and A[32] itself when code is 100, 101 or 110.
+ - h (2 bits): 10 when code is 100; 01 when code is 101 or 110; and 00 for every other code.
+Codes are written in binary. For example, with A = 1_0000_0001 (hex) and code = 100, product = 1FFFFFFFC (hex), sn = 1 and h = 10.

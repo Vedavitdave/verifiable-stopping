@@ -1,0 +1,171 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "draft_model_check": {
+        "candidates": {
+          "P1": [
+            "correct",
+            0
+          ],
+          "W1": [
+            "wrong",
+            50011
+          ],
+          "W2": [
+            "wrong",
+            25259
+          ],
+          "W3": [
+            "wrong",
+            2700
+          ]
+        },
+        "description_vs_reference": 0,
+        "universe": 100000
+      },
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "binary inputs only",
+      "scope_check": [
+        "pm_offset signedness stated",
+        "modulo 4096 wrap stated",
+        "phinc for every block 0-7"
+      ]
+    }
+  },
+  "files": {
+    "jt12_pg_inc_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "jt12_pg_inc_prompt.txt": "bd8e22a8d2f01b21e1f16a149a1dab35edbd34be3556cdf139a801db8408a67b",
+    "jt12_pg_inc_ref.sv": "247869c4bf5f1213c825321b0b0f40c36502abde0def2abc1ef289212808194d",
+    "jt12_pg_inc_test.sv": "d4436fa0a3c015441d858e594f0b19ec958a0f6ca3c18f1ef22159e66fc9473c"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "block",
+        "width": 3
+      },
+      {
+        "direction": "input",
+        "name": "fnum",
+        "width": 11
+      },
+      {
+        "direction": "input",
+        "name": "pm_offset",
+        "width": 9
+      },
+      {
+        "direction": "output",
+        "name": "phinc_pure",
+        "width": 17
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "jt12_pg_inc",
+  "provenance": {
+    "audit_id": "JT12-PG-INC",
+    "commit": "efa4068a12c9771643fb98bcaaea58c860f5b000",
+    "license": "GPL-3.0-or-later",
+    "license_evidence": "LICENSE + per-file GPL header",
+    "local_file": "external_sources/source_audit/jt12/efa4068a12c9/hdl/jt12_pg_inc.v",
+    "project": "jt12",
+    "project_url": "https://github.com/jotego/jt12",
+    "relationship_group": "jotego",
+    "relationship_note": "author group jotego (jt12, jt51)",
+    "screening_record": "verilog_eval_demo/task_specs/source_audit/r4_offline.json",
+    "source": "GitHub",
+    "source_sha256": "5c766037c4138062ce2e2b5a6c9442d6fc9b4c9338739ac9e8ae2ee8be0ded9c",
+    "upstream_file": "hdl/jt12_pg_inc.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_jt12_pg_inc_core",
+    "parameters": {},
+    "top": "jt12_pg_inc",
+    "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "jt12_pg_inc.json",
+    "sha256": "dfc1ddc146a9c12cffa4156b1e6d66ad518a718c58cdfebc3d377714b61b7f41"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "jt12_pg_inc",
+  "test": {
+    "directed_vectors": 122,
+    "input_bits": 23,
+    "mode": "directed+uniform_random",
+    "random_vectors": 512,
+    "seed": 4159338383,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 7.557868957519531e-05,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 634,
+    "vectors_sha256": "ec58a96a55bcd47afa029c3c1a2d934fc8ac30b3841a855d7f00828c8c85d20a"
+  }
+}

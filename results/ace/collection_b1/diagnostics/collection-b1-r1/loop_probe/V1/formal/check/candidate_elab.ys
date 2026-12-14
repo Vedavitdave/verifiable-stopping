@@ -1,0 +1,6 @@
+read_verilog -sv /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V1/candidate.v
+hierarchy -check -top TopModule
+proc -norom
+flatten
+opt_clean
+write_json /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V1/formal/check/candidate_elab.json

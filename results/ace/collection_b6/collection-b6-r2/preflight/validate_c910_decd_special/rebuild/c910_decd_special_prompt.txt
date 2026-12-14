@@ -1,0 +1,38 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  cp0_idu_cskyee
+ - input  cp0_idu_frm (3 bits)
+ - input  cp0_idu_fs (2 bits)
+ - input  x_inst (32 bits)
+ - output x_fence
+ - output x_fence_type (3 bits)
+ - output x_split
+ - output x_split_long_type (10 bits)
+ - output x_split_potnt (3 bits)
+ - output x_split_short
+ - output x_split_short_potnt (3 bits)
+ - output x_split_short_type (7 bits)
+
+This circuit flags RISC-V and vendor-extension instructions that need special handling in a decoder: fences and instructions that must be split into micro-operations. It is purely combinational: the outputs depend only on the current inputs. Write I for x_inst (bit 0 least significant), I[h:l] for a bit field, and give field values in binary. E = cp0_idu_cskyee enables the vendor extension. A list of field values separated by commas means the concatenation, most significant field first.
+x_split_short_type (7 bits):
+ - bit 0 is 1 when any of these holds, each together with I[11:7] not equal to 00000: {I[15:12], I[6:0]} = 1001, 0000010; or I[6:0] = 1101111; or {I[14:12], I[6:0]} = 000, 1100111.
+ - bit 1 is 1 when {I[31:27], I[24:22], I[6:0]} is 11000, 000, 1010011 or 11010, 000, 1010011, and also cp0_idu_fs is not 00, and I[14:12] is neither 101 nor 110, and it is not the case that I[14:12] = 111 while cp0_idu_frm is 101, 110 or 111.
+ - bit 2 is 1 when E = 1, I[6:0] = 0001011, and either I[14:12] = 100 with I[31:27] equal to one of the odd values 1, 3, 5, ..., 27 (decimal), or I[14:12] = 101 with I[31:27] equal to one of the odd values 1, 3, 5, ..., 15.
+ - bit 3 is 1 when E = 1, I[6:0] = 0001011, and either I[14:12] = 100 with I[31:27] equal to 11100, 11110 or 11111, or I[14:12] = 101 with I[31:27] equal to 11100 or 11111.
+ - bits 6 to 4 are 0 for every input.
+x_split_short is the OR of all bits of x_split_short_type. x_split_short_potnt[0] is the OR of x_split_short_type bits 3 to 0; x_split_short_potnt bits 2 and 1 are 0 for every input.
+x_split_long_type (10 bits): bit 0 is 1 when {I[14:13], I[6:0]} = 01, 0101111 and either {I[31:27], I[24:20]} = 00010, 00000 or I[31:27] is one of 00011, 00000, 00001, 00100, 01000, 01100, 10000, 10100, 11000, 11100; bits 9 to 1 are 0 for every input. x_split equals x_split_long_type bit 0; x_split_potnt[0] equals it too, and x_split_potnt bits 2 and 1 are 0 for every input.
+x_fence_type (3 bits):
+ - bit 0 is 1 when E = 1 and I (written in hex) is 0180000B, 0190000B, 01A0000B, 01B0000B, 0010000B, 0020000B or 0030000B.
+ - bit 1 is 1 when I is 10200073, 30200073 or 10500073 (hex), or when I[6:0] = 1110011 and I[14:12] is 001, 010, 011, 101, 110 or 111.
+ - bit 2 is 1 when {I[14:12], I[6:0]} = 001, 0001111, or when I[31:25] = 0001001 and I[14:0] = 000000001110011.
+x_fence is the OR of the three bits of x_fence_type.

@@ -1,0 +1,71 @@
+{
+  "written_utc": "2026-12-07T08:02Z (before any neural model was fitted or scored)",
+  "question": "With identical inputs (the 15 history-only features), identical 545 labelled rows, identical source-family held-out folds and identical per-task weights, does a small feedforward neural network give lower held-out weighted Brier than the saved Mac-refit history GBT, and how does it change replayed stopping on the four saved VerilogEval development histories?",
+  "reference_run": "results/gbt/late-recovery-refit-mac-2026-11-02-r1",
+  "input_sha256": {
+    "results/gbt/late-recovery-refit-mac-2026-11-02-r1/dataset_with_text.json": "98ed0ee9019faa3a1d770a610e90b6ce8a81f280e5ce5695c2f2671d29e24b0e",
+    "results/gbt/late-recovery-refit-mac-2026-11-02-r1/predictions.json": "09c3c2774c7c61edd5e1f8a22ffdf305964ee1557241623293fc3b0489f58aae",
+    "results/gbt/late-recovery-refit-mac-2026-11-02-r1/history.joblib": "be926cba51b0b0340d6bb01a0fb3cdf499bf1598421f0dae278df81cc708c09e",
+    "results/gbt/late-recovery-refit-mac-2026-11-02-r1/folds.json": "7455c23d9b895110b39be043412ec1a97fec73179c319cca31c4c7ab571101b1",
+    "results/gbt/checker-information-b1-b7-2026-11-02-r2/grouping.json": "c102b6282be91a20f83732247b51ba22b6194198f15c1045714db0d98ae96558",
+    "results/gbt/late-recovery-dev-replay-mac-2026-11-02-r1/replay.json": "e89d0c202129cd65c855e83cea026a6f6618eec95f884cfae77d2409c8bacaa6",
+    "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json": "51a626084e6590ed60f74834f6c6fab8e4d3493c4e0247f5ae3da31cc8903129"
+  },
+  "data": {
+    "scope": "all_decisions",
+    "rows": "545 labelled states (70 positive, 475 negative), 43 histories, 35 tasks; the 15 censored states are excluded from fitting and scoring",
+    "features": ["candidate_index","remaining_budget","current_rung","highest_rung_so_far","distinct_actions_so_far","no_improvement_streak","compile_failures_so_far","last_compiled","duplicate_generations_so_far","truncated_generations_so_far","cumulative_tokens","last_step_tokens","last_edit_fraction","min_novelty","candidate_lines"],
+    "weights": "taken from the saved GBT predictions (scope all_decisions, variant history) and independently recomputed: 1/(unique feature vectors of the task x size of the duplicate group); each task totals 1",
+    "folds": "leave-one-related-source-group-out using grouping.json project_to_test_group (16 groups); each group held out once"
+  },
+  "model": {
+    "library": "scikit-learn 1.9.1 MLPClassifier in the existing .venv-gbt (no installs)",
+    "pipeline": [
+      "SimpleImputer(strategy='constant', fill_value=0, add_indicator=True, keep_empty_features=True)  [identical to the GBT]",
+      "StandardScaler()  [unweighted mean/sd, fitted on the training rows of each fold only]",
+      "MLPClassifier"
+    ],
+    "settings": {
+      "hidden_layer_sizes": [16],
+      "activation": "relu",
+      "solver": "lbfgs",
+      "alpha": 1.0,
+      "max_iter": 5000,
+      "max_fun": 50000,
+      "tol": 0.0001,
+      "random_state": 0
+    },
+    "loss": "sample-weighted binary log loss (same weights as GBT); sklearn adds 0.5*alpha*||W||^2 / sum(weights)",
+    "rationale_for_fixed_choice": "One hidden layer of 16 units (~273 parameters) because there are only 70 positives and 16 independent groups; full-batch L-BFGS because it is deterministic for a given seed and needs no learning-rate or epoch choice; alpha=1.0 as moderate L2; no early stopping (no validation split exists that would not leak families). Not tuned; no other setting will be tried for the primary result.",
+    "training_limit": "max_iter=5000 L-BFGS iterations, max_fun=50000; any ConvergenceWarning is recorded and reported, not fixed by retuning"
+  },
+  "primary_seed": 0,
+  "sensitivity_seeds": [1, 2, 3, 4],
+  "sensitivity_rule": "Seeds 1-4 are reported only to show initialisation variance; they are not used to pick a model.",
+  "metrics": {
+    "primary": "task-weighted Brier on held-out groups over all 545 rows, MLP (seed 0) vs saved GBT predictions on the exact same rows and weights",
+    "secondary": [
+      "per-group Brier (16 groups) for both, and count of groups better/worse",
+      "paired group bootstrap of the Brier difference (MLP minus GBT): 2000 resamples of the 16 groups, numpy default_rng(0), report mean and 2.5/97.5 percentiles",
+      "constant predictor at the weighted training-fold base rate, as a floor reference",
+      "fold training wall time and CPU time for MLP and for an in-process GBT refit (GBT refit must reproduce saved held-out predictions to 1e-12)",
+      "warm single-decision prediction time (TextPredictor.predict, same process, same machine) for the final MLP and the saved GBT history.joblib over all failed development states, 3 passes"
+    ]
+  },
+  "final_model": "MLP with the settings above, seed 0, fitted on all 545 rows with the same weights; saved as history.joblib with the text_input_comparison/v1 contract so the unchanged replay adapter can load it",
+  "replay": {
+    "histories": "the same four fixed-20 VerilogEval development runs (results/ace/longrun, subset30) via work/benchmark_bridge_text (unchanged)",
+    "grid": [0, 0.005, 0.01, 0.02, 0.03, 0.05, 0.075, 0.1, 0.15, 0.2, 0.3, 0.5, 0.75, 1],
+    "rule": "after each failed attempt (reflection already paid), stop if score < cutoff; verifier pass accepted first",
+    "compared": ["full budget (reference)", "saved Mac-refit history GBT (must reproduce saved replay.json new_history exactly)", "saturation(5)", "saturation(8)", "stop_on_duplicate", "fixed_budget(5)"],
+    "report": "per cutoff: tokens saved, successful runs kept of 80, lost runs by task; Prob079 per-repeat scores and first stop",
+    "cutoff_selected": false
+  },
+  "rules": [
+    "No VerilogEval data in any fit",
+    "Prefix-only inputs (future-change check reused for every scored state)",
+    "No task or source family crosses a fold; preprocessing fitted on the training part only",
+    "No cutoff selected",
+    "No model calls, NSCC jobs, installs, commits or pushes; source files never written"
+  ]
+}

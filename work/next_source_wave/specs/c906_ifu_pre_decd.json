@@ -1,0 +1,199 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "c906_ifu_pre_decd",
+ "provenance": {
+  "source": "GitHub",
+  "project": "openc906",
+  "project_url": "https://github.com/T-head-Semi/openc906",
+  "commit": "b0c06eb1f8b3bae663bd8b87eac89ff48e68a57f",
+  "audit_id": "C906-IFU-PRE-DECD",
+  "upstream_file": "C906_RTL_FACTORY/gen_rtl/ifu/rtl/aq_ifu_pre_decd.v",
+  "local_file": "external_sources/source_audit/openc906/b0c06eb1f8b3/C906_RTL_FACTORY/gen_rtl/ifu/rtl/aq_ifu_pre_decd.v",
+  "source_sha256": "8848d76e3bd5f1d0f06847d1275c3fba261656e7da1c2663a73ad3fa7f733928",
+  "license": "Apache-2.0",
+  "license_evidence": "LICENSE + per-file Apache header",
+  "screening_record": "work/next_source_wave/r5_offline.json",
+  "relationship_group": "openc906",
+  "relationship_note": "same project as b4 booth/plic"
+ },
+ "reference": {
+  "top": "aq_ifu_pre_decd",
+  "parameters": {},
+  "core_module_name": "pkg_c906_ifu_pre_decd_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "ipack_pred_inst0",
+   "direction": "input",
+   "width": 32
+  },
+  {
+   "name": "ipack_pred_inst0_vld",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "ipack_pred_inst1",
+   "direction": "input",
+   "width": 16
+  },
+  {
+   "name": "ipack_pred_inst1_vld",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "pred_br_vld0",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "pred_br_vld1",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "pred_br_vld1_raw",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "pred_imm0",
+   "direction": "output",
+   "width": 40
+  },
+  {
+   "name": "pred_imm1",
+   "direction": "output",
+   "width": 40
+  },
+  {
+   "name": "pred_inst0_32",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "pred_jmp_vld0",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "pred_jmp_vld1",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "pred_link_vld0",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "pred_link_vld1",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "pred_ret_vld0",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "pred_ret_vld1",
+   "direction": "output",
+   "width": 1
+  }
+ ],
+ "description": "This circuit pre-decodes RISC-V instructions for branch prediction: it spots branches, jumps, calls and returns and extracts their immediate offsets. It is purely combinational: the outputs depend only on the current inputs. Let A = ipack_pred_inst0 (a 32-bit instruction slot; it may also hold a 16-bit compressed instruction in its low half) and B = ipack_pred_inst1 (a 16-bit slot). Bit 0 is the least significant bit; field values below are binary. In the rules, X stands for A or for B as stated.\nConditions on A (32-bit forms):\n - Bt: A[6:0] = 1100011. Jt: A[6:0] = 1101111. Jl: Jt and A[11:7] = 00001.\n - Jr: A[6:0] = 1100111 and A[19:15] = 00001 and A[11:7] is not 00001. Jlr: A[6:0] = 1100111 and A[11:7] = 00001.\nConditions on a 16-bit form X (applied to A and, separately, to B):\n - Cb(X): the 5-bit value {X[15:13], X[1:0]} is 11001 or 11101. Cj(X): {X[15:13], X[1:0]} = 10101.\n - Cjr(X): X[6:0] = 0000010 and X[15:12] = 1000 and X[11:7] = 00001.\n - Cjl(X): Cj(X) and X[15] = 0. Cjlr(X): X[6:0] = 0000010 and X[15:12] = 1001 and X[11:7] is not 00000.\nImmediates (40 bits; '{n of b}' means bit b repeated n times; the last bit listed is bit 0):\n - Ib = {28 of A[31]}, A[7], A[30:25], A[11:8], 0. Ij = {20 of A[31]}, A[19:12], A[20], A[30:21], 0.\n - Icb(X) = {32 of X[12]}, X[6:5], X[2], X[11:10], X[4:3], 0. Icj(X) = {29 of X[12]}, X[8], X[10:9], X[6], X[7], X[2], X[11], X[5:3], 0.\nOutputs for slot 0 (v0 = ipack_pred_inst0_vld):\n - pred_br_vld0 = v0 AND (Bt OR Cb(A)). pred_jmp_vld0 = v0 AND (Jt OR Cj(A)).\n - pred_link_vld0 = v0 AND (Jl OR Jlr OR Cjl(A) OR Cjlr(A)). pred_ret_vld0 = v0 AND (Jr OR Cjr(A)).\n - pred_imm0 = bitwise OR of: Ib if Bt, Ij if Jt, Icb(A) if Cb(A), Icj(A) if Cj(A) (each term is 0 when its condition is false). pred_imm0 does not depend on v0.\n - pred_inst0_32 = 1 when A[1:0] = 11, else 0.\nOutputs for slot 1 (v1 = ipack_pred_inst1_vld; Bt1 means B[6:0] = 1100011):\n - pred_br_vld1_raw = Bt1 OR Cb(B) (not gated by v1). pred_br_vld1 = v1 AND pred_br_vld1_raw.\n - pred_jmp_vld1 = v1 AND Cj(B). pred_link_vld1 = v1 AND (Cjl(B) OR Cjlr(B)). pred_ret_vld1 = v1 AND Cjr(B).\n - pred_imm1 = bitwise OR of Icb(B) if Cb(B) and Icj(B) if Cj(B) (0 when neither holds); it does not depend on v1.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "named conditions and immediates",
+   "code": "module TopModule(input [31:0] ipack_pred_inst0, input ipack_pred_inst0_vld, input [15:0] ipack_pred_inst1, input ipack_pred_inst1_vld, output pred_br_vld0, output pred_br_vld1, output pred_br_vld1_raw, output [39:0] pred_imm0, output [39:0] pred_imm1, output pred_inst0_32, output pred_jmp_vld0, output pred_jmp_vld1, output pred_link_vld0, output pred_link_vld1, output pred_ret_vld0, output pred_ret_vld1);\n  wire [31:0] a = ipack_pred_inst0;\n  wire [15:0] b = ipack_pred_inst1;\n  wire bt = a[6:0] == 7'b1100011;\n  wire jt = a[6:0] == 7'b1101111;\n  wire jr = a[6:0] == 7'b1100111 && a[19:15] == 5'd1 && a[11:7] != 5'd1;\n  wire jl = jt && a[11:7] == 5'd1;\n  wire jlr = a[6:0] == 7'b1100111 && a[11:7] == 5'd1;\n  wire [39:0] ib = {{28{a[31]}}, a[7], a[30:25], a[11:8], 1'b0};\n  wire [39:0] ij = {{20{a[31]}}, a[19:12], a[20], a[30:21], 1'b0};\n  wire cb0 = ({a[15:13], a[1:0]} == 5'b11001) || ({a[15:13], a[1:0]} == 5'b11101);\n  wire cj0 = {a[15:13], a[1:0]} == 5'b10101;\n  wire cjr0 = a[6:0] == 7'b0000010 && a[15:12] == 4'b1000 && a[11:7] == 5'd1;\n  wire cjl0 = cj0 && !a[15];\n  wire cjlr0 = a[6:0] == 7'b0000010 && a[15:12] == 4'b1001 && a[11:7] != 5'd0;\n  wire [39:0] icb0 = {{32{a[12]}}, a[6:5], a[2], a[11:10], a[4:3], 1'b0};\n  wire [39:0] icj0 = {{29{a[12]}}, a[8], a[10:9], a[6], a[7], a[2], a[11], a[5:3], 1'b0};\n  wire bt1 = b[6:0] == 7'b1100011;\n  wire cb1 = ({b[15:13], b[1:0]} == 5'b11001) || ({b[15:13], b[1:0]} == 5'b11101);\n  wire cj1 = {b[15:13], b[1:0]} == 5'b10101;\n  wire cjr1 = b[6:0] == 7'b0000010 && b[15:12] == 4'b1000 && b[11:7] == 5'd1;\n  wire cjl1 = cj1 && !b[15];\n  wire cjlr1 = b[6:0] == 7'b0000010 && b[15:12] == 4'b1001 && b[11:7] != 5'd0;\n  wire [39:0] icb1 = {{32{b[12]}}, b[6:5], b[2], b[11:10], b[4:3], 1'b0};\n  wire [39:0] icj1 = {{29{b[12]}}, b[8], b[10:9], b[6], b[7], b[2], b[11], b[5:3], 1'b0};\n  wire v0 = ipack_pred_inst0_vld;\n  wire v1 = ipack_pred_inst1_vld;\n  assign pred_imm0 = (bt ? ib : 40'd0) | (jt ? ij : 40'd0) | (cb0 ? icb0 : 40'd0) | (cj0 ? icj0 : 40'd0);\n  assign pred_imm1 = (cb1 ? icb1 : 40'd0) | (cj1 ? icj1 : 40'd0);\n  assign pred_br_vld0 = v0 && (bt || cb0);\n  assign pred_jmp_vld0 = v0 && (jt || cj0);\n  assign pred_link_vld0 = v0 && (jl || jlr || cjl0 || cjlr0);\n  assign pred_ret_vld0 = v0 && (jr || cjr0);\n  assign pred_inst0_32 = a[1:0] == 2'b11;\n  assign pred_br_vld1_raw = bt1 || cb1;\n  assign pred_br_vld1 = v1 && (bt1 || cb1);\n  assign pred_jmp_vld1 = v1 && cj1;\n  assign pred_link_vld1 = v1 && (cjl1 || cjlr1);\n  assign pred_ret_vld1 = v1 && cjr1;\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "branch_imm_zero_extended",
+   "description": "the 32-bit branch immediate is zero-extended",
+   "code": "module TopModule(input [31:0] ipack_pred_inst0, input ipack_pred_inst0_vld, input [15:0] ipack_pred_inst1, input ipack_pred_inst1_vld, output pred_br_vld0, output pred_br_vld1, output pred_br_vld1_raw, output [39:0] pred_imm0, output [39:0] pred_imm1, output pred_inst0_32, output pred_jmp_vld0, output pred_jmp_vld1, output pred_link_vld0, output pred_link_vld1, output pred_ret_vld0, output pred_ret_vld1);\n  wire [31:0] a = ipack_pred_inst0;\n  wire [15:0] b = ipack_pred_inst1;\n  wire bt = a[6:0] == 7'b1100011;\n  wire jt = a[6:0] == 7'b1101111;\n  wire jr = a[6:0] == 7'b1100111 && a[19:15] == 5'd1 && a[11:7] != 5'd1;\n  wire jl = jt && a[11:7] == 5'd1;\n  wire jlr = a[6:0] == 7'b1100111 && a[11:7] == 5'd1;\n  wire [39:0] ib = {28'd0, a[7], a[30:25], a[11:8], 1'b0};\n  wire [39:0] ij = {{20{a[31]}}, a[19:12], a[20], a[30:21], 1'b0};\n  wire cb0 = ({a[15:13], a[1:0]} == 5'b11001) || ({a[15:13], a[1:0]} == 5'b11101);\n  wire cj0 = {a[15:13], a[1:0]} == 5'b10101;\n  wire cjr0 = a[6:0] == 7'b0000010 && a[15:12] == 4'b1000 && a[11:7] == 5'd1;\n  wire cjl0 = cj0 && !a[15];\n  wire cjlr0 = a[6:0] == 7'b0000010 && a[15:12] == 4'b1001 && a[11:7] != 5'd0;\n  wire [39:0] icb0 = {{32{a[12]}}, a[6:5], a[2], a[11:10], a[4:3], 1'b0};\n  wire [39:0] icj0 = {{29{a[12]}}, a[8], a[10:9], a[6], a[7], a[2], a[11], a[5:3], 1'b0};\n  wire bt1 = b[6:0] == 7'b1100011;\n  wire cb1 = ({b[15:13], b[1:0]} == 5'b11001) || ({b[15:13], b[1:0]} == 5'b11101);\n  wire cj1 = {b[15:13], b[1:0]} == 5'b10101;\n  wire cjr1 = b[6:0] == 7'b0000010 && b[15:12] == 4'b1000 && b[11:7] == 5'd1;\n  wire cjl1 = cj1 && !b[15];\n  wire cjlr1 = b[6:0] == 7'b0000010 && b[15:12] == 4'b1001 && b[11:7] != 5'd0;\n  wire [39:0] icb1 = {{32{b[12]}}, b[6:5], b[2], b[11:10], b[4:3], 1'b0};\n  wire [39:0] icj1 = {{29{b[12]}}, b[8], b[10:9], b[6], b[7], b[2], b[11], b[5:3], 1'b0};\n  wire v0 = ipack_pred_inst0_vld;\n  wire v1 = ipack_pred_inst1_vld;\n  assign pred_imm0 = (bt ? ib : 40'd0) | (jt ? ij : 40'd0) | (cb0 ? icb0 : 40'd0) | (cj0 ? icj0 : 40'd0);\n  assign pred_imm1 = (cb1 ? icb1 : 40'd0) | (cj1 ? icj1 : 40'd0);\n  assign pred_br_vld0 = v0 && (bt || cb0);\n  assign pred_jmp_vld0 = v0 && (jt || cj0);\n  assign pred_link_vld0 = v0 && (jl || jlr || cjl0 || cjlr0);\n  assign pred_ret_vld0 = v0 && (jr || cjr0);\n  assign pred_inst0_32 = a[1:0] == 2'b11;\n  assign pred_br_vld1_raw = bt1 || cb1;\n  assign pred_br_vld1 = v1 && (bt1 || cb1);\n  assign pred_jmp_vld1 = v1 && cj1;\n  assign pred_link_vld1 = v1 && (cjl1 || cjlr1);\n  assign pred_ret_vld1 = v1 && cjr1;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 2,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "cj_imm_bits_swapped",
+   "description": "the compressed-jump immediate takes X[7] and X[6] in swapped places",
+   "code": "module TopModule(input [31:0] ipack_pred_inst0, input ipack_pred_inst0_vld, input [15:0] ipack_pred_inst1, input ipack_pred_inst1_vld, output pred_br_vld0, output pred_br_vld1, output pred_br_vld1_raw, output [39:0] pred_imm0, output [39:0] pred_imm1, output pred_inst0_32, output pred_jmp_vld0, output pred_jmp_vld1, output pred_link_vld0, output pred_link_vld1, output pred_ret_vld0, output pred_ret_vld1);\n  wire [31:0] a = ipack_pred_inst0;\n  wire [15:0] b = ipack_pred_inst1;\n  wire bt = a[6:0] == 7'b1100011;\n  wire jt = a[6:0] == 7'b1101111;\n  wire jr = a[6:0] == 7'b1100111 && a[19:15] == 5'd1 && a[11:7] != 5'd1;\n  wire jl = jt && a[11:7] == 5'd1;\n  wire jlr = a[6:0] == 7'b1100111 && a[11:7] == 5'd1;\n  wire [39:0] ib = {{28{a[31]}}, a[7], a[30:25], a[11:8], 1'b0};\n  wire [39:0] ij = {{20{a[31]}}, a[19:12], a[20], a[30:21], 1'b0};\n  wire cb0 = ({a[15:13], a[1:0]} == 5'b11001) || ({a[15:13], a[1:0]} == 5'b11101);\n  wire cj0 = {a[15:13], a[1:0]} == 5'b10101;\n  wire cjr0 = a[6:0] == 7'b0000010 && a[15:12] == 4'b1000 && a[11:7] == 5'd1;\n  wire cjl0 = cj0 && !a[15];\n  wire cjlr0 = a[6:0] == 7'b0000010 && a[15:12] == 4'b1001 && a[11:7] != 5'd0;\n  wire [39:0] icb0 = {{32{a[12]}}, a[6:5], a[2], a[11:10], a[4:3], 1'b0};\n  wire [39:0] icj0 = {{29{a[12]}}, a[8], a[10:9], a[7], a[6], a[2], a[11], a[5:3], 1'b0};\n  wire bt1 = b[6:0] == 7'b1100011;\n  wire cb1 = ({b[15:13], b[1:0]} == 5'b11001) || ({b[15:13], b[1:0]} == 5'b11101);\n  wire cj1 = {b[15:13], b[1:0]} == 5'b10101;\n  wire cjr1 = b[6:0] == 7'b0000010 && b[15:12] == 4'b1000 && b[11:7] == 5'd1;\n  wire cjl1 = cj1 && !b[15];\n  wire cjlr1 = b[6:0] == 7'b0000010 && b[15:12] == 4'b1001 && b[11:7] != 5'd0;\n  wire [39:0] icb1 = {{32{b[12]}}, b[6:5], b[2], b[11:10], b[4:3], 1'b0};\n  wire [39:0] icj1 = {{29{b[12]}}, b[8], b[10:9], b[7], b[6], b[2], b[11], b[5:3], 1'b0};\n  wire v0 = ipack_pred_inst0_vld;\n  wire v1 = ipack_pred_inst1_vld;\n  assign pred_imm0 = (bt ? ib : 40'd0) | (jt ? ij : 40'd0) | (cb0 ? icb0 : 40'd0) | (cj0 ? icj0 : 40'd0);\n  assign pred_imm1 = (cb1 ? icb1 : 40'd0) | (cj1 ? icj1 : 40'd0);\n  assign pred_br_vld0 = v0 && (bt || cb0);\n  assign pred_jmp_vld0 = v0 && (jt || cj0);\n  assign pred_link_vld0 = v0 && (jl || jlr || cjl0 || cjlr0);\n  assign pred_ret_vld0 = v0 && (jr || cjr0);\n  assign pred_inst0_32 = a[1:0] == 2'b11;\n  assign pred_br_vld1_raw = bt1 || cb1;\n  assign pred_br_vld1 = v1 && (bt1 || cb1);\n  assign pred_jmp_vld1 = v1 && cj1;\n  assign pred_link_vld1 = v1 && (cjl1 || cjlr1);\n  assign pred_ret_vld1 = v1 && cjr1;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 15,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "raw_gated",
+   "description": "pred_br_vld1_raw is gated by the valid bit",
+   "code": "module TopModule(input [31:0] ipack_pred_inst0, input ipack_pred_inst0_vld, input [15:0] ipack_pred_inst1, input ipack_pred_inst1_vld, output pred_br_vld0, output pred_br_vld1, output pred_br_vld1_raw, output [39:0] pred_imm0, output [39:0] pred_imm1, output pred_inst0_32, output pred_jmp_vld0, output pred_jmp_vld1, output pred_link_vld0, output pred_link_vld1, output pred_ret_vld0, output pred_ret_vld1);\n  wire [31:0] a = ipack_pred_inst0;\n  wire [15:0] b = ipack_pred_inst1;\n  wire bt = a[6:0] == 7'b1100011;\n  wire jt = a[6:0] == 7'b1101111;\n  wire jr = a[6:0] == 7'b1100111 && a[19:15] == 5'd1 && a[11:7] != 5'd1;\n  wire jl = jt && a[11:7] == 5'd1;\n  wire jlr = a[6:0] == 7'b1100111 && a[11:7] == 5'd1;\n  wire [39:0] ib = {{28{a[31]}}, a[7], a[30:25], a[11:8], 1'b0};\n  wire [39:0] ij = {{20{a[31]}}, a[19:12], a[20], a[30:21], 1'b0};\n  wire cb0 = ({a[15:13], a[1:0]} == 5'b11001) || ({a[15:13], a[1:0]} == 5'b11101);\n  wire cj0 = {a[15:13], a[1:0]} == 5'b10101;\n  wire cjr0 = a[6:0] == 7'b0000010 && a[15:12] == 4'b1000 && a[11:7] == 5'd1;\n  wire cjl0 = cj0 && !a[15];\n  wire cjlr0 = a[6:0] == 7'b0000010 && a[15:12] == 4'b1001 && a[11:7] != 5'd0;\n  wire [39:0] icb0 = {{32{a[12]}}, a[6:5], a[2], a[11:10], a[4:3], 1'b0};\n  wire [39:0] icj0 = {{29{a[12]}}, a[8], a[10:9], a[6], a[7], a[2], a[11], a[5:3], 1'b0};\n  wire bt1 = b[6:0] == 7'b1100011;\n  wire cb1 = ({b[15:13], b[1:0]} == 5'b11001) || ({b[15:13], b[1:0]} == 5'b11101);\n  wire cj1 = {b[15:13], b[1:0]} == 5'b10101;\n  wire cjr1 = b[6:0] == 7'b0000010 && b[15:12] == 4'b1000 && b[11:7] == 5'd1;\n  wire cjl1 = cj1 && !b[15];\n  wire cjlr1 = b[6:0] == 7'b0000010 && b[15:12] == 4'b1001 && b[11:7] != 5'd0;\n  wire [39:0] icb1 = {{32{b[12]}}, b[6:5], b[2], b[11:10], b[4:3], 1'b0};\n  wire [39:0] icj1 = {{29{b[12]}}, b[8], b[10:9], b[6], b[7], b[2], b[11], b[5:3], 1'b0};\n  wire v0 = ipack_pred_inst0_vld;\n  wire v1 = ipack_pred_inst1_vld;\n  assign pred_imm0 = (bt ? ib : 40'd0) | (jt ? ij : 40'd0) | (cb0 ? icb0 : 40'd0) | (cj0 ? icj0 : 40'd0);\n  assign pred_imm1 = (cb1 ? icb1 : 40'd0) | (cj1 ? icj1 : 40'd0);\n  assign pred_br_vld0 = v0 && (bt || cb0);\n  assign pred_jmp_vld0 = v0 && (jt || cj0);\n  assign pred_link_vld0 = v0 && (jl || jlr || cjl0 || cjlr0);\n  assign pred_ret_vld0 = v0 && (jr || cjr0);\n  assign pred_inst0_32 = a[1:0] == 2'b11;\n  assign pred_br_vld1_raw = v1 && (bt1 || cb1);\n  assign pred_br_vld1 = v1 && (bt1 || cb1);\n  assign pred_jmp_vld1 = v1 && cj1;\n  assign pred_link_vld1 = v1 && (cjl1 || cjlr1);\n  assign pred_ret_vld1 = v1 && cjr1;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 18,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "every condition with all fields",
+   "four immediates bit-exact",
+   "every output incl. ungated ones"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 120000,
+   "exhaustive": false,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 1678
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 5371
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 6702
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r5). Injected bugs are validation controls only; live collection starts from descriptions."
+}

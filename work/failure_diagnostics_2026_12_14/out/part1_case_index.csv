@@ -1,0 +1,7 @@
+case,source,run,task,family,label,selected_because
+A_late_false_pessimistic_c906_plic_arb4_s1,heldout,seed_1/c906_plic_arb4,c906_plic_arb4,family:thead,1,late false pessimism: every model below 0.15 from attempt 8; GBT 0.021 at 10; verified success at 14 (Codex observation 4)
+B_late_false_pessimistic_cvw_clmul_s1,heldout,seed_1/cvw_clmul,cvw_clmul,cvw,1,late false pessimism in all four models; success at the last possible attempt (19)
+C_middle_false_pessimistic_jku_alu16_flags_s0,heldout,seed_0/jku_alu16_flags,jku_alu16_flags,family:muehlbachler-jku,1,middle false pessimism: GBT 0.059 at attempt 4; success at 6
+D_late_false_optimistic_c910_decd_special_s0,heldout,seed_0/c910_decd_special,c910_decd_special,family:thead,0,late false optimism: LSTM-sequence 0.976 and MLP ~0.93 while the run never compiles cleanly; eventual failure (Codex observation 3)
+E_early_false_optimistic_cvw_comparator16_s0,heldout,seed_0/cvw_comparator16,cvw_comparator16,cvw,0,early false optimism: GBT 0.94 at attempt 1 on a 9-line design; all 4 seeds of this task fail
+F_replay_false_pessimistic_Prob079_reference_3,replay,reference_3/Prob079_fsm3onehot,Prob079_fsm3onehot,verilogeval,1,binds every 80/80 cutoff

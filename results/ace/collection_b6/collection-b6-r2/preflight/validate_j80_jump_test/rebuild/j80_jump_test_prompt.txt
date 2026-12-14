@@ -1,0 +1,16 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  opcode (8 bits)
+ - input  flags (16 bits)
+ - output taken
+
+This circuit decides whether an x86 conditional jump (or a related flag test) is taken. It is purely combinational: the output depends only on the current inputs. The flag word holds the carry flag in flags[0], parity in flags[2], zero in flags[6], sign in flags[7] and overflow in flags[11]; call them C, P, Z, S and O. No other flag bit has any effect. With opcode written in hex, taken is: 62: C; 70: O; 71: NOT O; 72: C; 73: NOT C; 74: Z; 75: NOT Z; 76: C OR Z; 77: NOT (C OR Z); 78: S; 79: NOT S; 7A: P; 7B: NOT P; 7C: S XOR O; 7D: NOT (S XOR O); 7E: (S XOR O) OR Z; 7F: NOT ((S XOR O) OR Z); CE: O. For every other opcode taken is 0.

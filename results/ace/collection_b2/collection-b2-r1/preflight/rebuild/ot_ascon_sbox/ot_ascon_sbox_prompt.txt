@@ -1,0 +1,15 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - output state_o (5 bits)
+ - input  state_i (5 bits)
+
+This circuit is a fixed 5-bit substitution box. It is purely combinational: the output depends only on the current input. Reading state_i and state_o as unsigned numbers (bit 0 is the least significant), state_o is given by this table, written as state_i -> state_o in decimal: 0 -> 4, 1 -> 15, 2 -> 27, 3 -> 1, 4 -> 11, 5 -> 0, 6 -> 23, 7 -> 13, 8 -> 31, 9 -> 28, 10 -> 2, 11 -> 16, 12 -> 18, 13 -> 17, 14 -> 12, 15 -> 30, 16 -> 26, 17 -> 25, 18 -> 20, 19 -> 6, 20 -> 21, 21 -> 22, 22 -> 24, 23 -> 10, 24 -> 5, 25 -> 14, 26 -> 9, 27 -> 19, 28 -> 8, 29 -> 3, 30 -> 7, 31 -> 29.

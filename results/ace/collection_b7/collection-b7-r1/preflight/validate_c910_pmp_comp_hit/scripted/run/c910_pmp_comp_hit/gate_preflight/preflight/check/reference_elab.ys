@@ -1,0 +1,6 @@
+read_verilog -sv /home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_c910_pmp_comp_hit/scripted/run/c910_pmp_comp_hit/gate_preflight/preflight/ref/gate_reference.v
+hierarchy -check -top TopModule
+proc -norom
+flatten
+opt_clean
+write_json /home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_c910_pmp_comp_hit/scripted/run/c910_pmp_comp_hit/gate_preflight/preflight/check/reference_elab.json

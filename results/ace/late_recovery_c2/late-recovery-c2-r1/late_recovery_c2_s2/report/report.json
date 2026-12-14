@@ -1,0 +1,291 @@
+{
+  "adapter": {
+    "censor_reasons": {},
+    "censored": 0,
+    "disagreement_counts": {},
+    "duplicate_groups_with_conflicting_labels": 0,
+    "duplicate_state_groups": 0,
+    "independent": {
+      "projects": 5,
+      "runs_with_negative_states": 4,
+      "runs_with_states": 6,
+      "sources": 1,
+      "tasks_with_states": 6
+    },
+    "label_counts": {
+      "0": 62,
+      "1": 14
+    },
+    "labelled": 76,
+    "note": "pipeline validation only; no model was fitted",
+    "ok": true,
+    "phase_counts": {
+      "after_compile_failure/label=0": 31,
+      "after_compile_failure/label=1": 5,
+      "after_evaluated/label=0": 31,
+      "after_evaluated/label=1": 9
+    },
+    "problems": [],
+    "rows": 76,
+    "terminal_counts": {
+      "action_exhaustion": 1,
+      "cap": 3,
+      "success": 2
+    }
+  },
+  "batch": "late_recovery_c2_s2",
+  "batch_root": "/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2",
+  "config_problems": [],
+  "errors": [],
+  "expected_commit": "c6678f8ae8465851364a312c7220dc5ca8101b8b",
+  "gate_contract": "formal_gate/v4",
+  "git_head": "c6678f8ae8465851364a312c7220dc5ca8101b8b",
+  "identity_problems": [],
+  "language_contract": "rtl_language/v1",
+  "missing_runs": [],
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "ollama": {
+    "model": "qwen2.5-coder:7b",
+    "model_details": {
+      "context_length": 32768,
+      "embedding_length": 3584,
+      "families": [
+        "qwen2"
+      ],
+      "family": "qwen2",
+      "format": "gguf",
+      "parameter_size": "7.6B",
+      "parent_model": "",
+      "quantization_level": "Q4_K_M"
+    },
+    "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "model_present": true,
+    "ollama": "0.33.1"
+  },
+  "pipeline_ok": true,
+  "policy": {
+    "hard_cap": 20,
+    "model": "qwen2.5-coder:7b",
+    "num_predict": 2048,
+    "policy_id": "baseline-v1-ladder/give-up-off/formal-gate-v4+rtl_language-v1",
+    "reason_rung": true,
+    "reset_after_no_improvement": 2,
+    "success_gate": "formal",
+    "temperature": 0.0,
+    "termination": "fixed",
+    "termination_n": 20
+  },
+  "preflight_passed": true,
+  "runs": {
+    "seed_2/c906_plic_arb4": {
+      "candidates": 20,
+      "compile_failures": 3,
+      "first_icarus_pass_at": null,
+      "formal_rejections": 0,
+      "formal_results": {
+        "COUNTEREXAMPLE": 7,
+        "NOT_RUN": 3,
+        "UNKNOWN/TIMEOUT": 10
+      },
+      "formal_s": 2.763,
+      "gate_decisions": {
+        "continue_fail": 17,
+        "not_run": 3
+      },
+      "halt_reason": null,
+      "icarus_s": 2.06,
+      "input_tokens": 85675,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 52,
+      "model_wall_s": 217.864,
+      "notices": 0,
+      "output_tokens": 27606,
+      "solved_at": null,
+      "status": "cap",
+      "termination_reason": "hard_safety_cap(20)",
+      "tokens": 113281,
+      "truncated_calls": 0
+    },
+    "seed_2/cvw_clmul": {
+      "candidates": 7,
+      "compile_failures": 5,
+      "first_icarus_pass_at": 7,
+      "formal_rejections": 0,
+      "formal_results": {
+        "EQUIVALENT": 1,
+        "NOT_RUN": 5,
+        "UNKNOWN/TIMEOUT": 1
+      },
+      "formal_s": 1.632,
+      "gate_decisions": {
+        "accept": 1,
+        "continue_fail": 1,
+        "not_run": 5
+      },
+      "halt_reason": null,
+      "icarus_s": 3.191,
+      "input_tokens": 13058,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 14,
+      "model_wall_s": 31.772,
+      "notices": 0,
+      "output_tokens": 2361,
+      "solved_at": 7,
+      "status": "solved",
+      "termination_reason": "verifier_pass",
+      "tokens": 15419,
+      "truncated_calls": 0
+    },
+    "seed_2/jt12_pg_detune": {
+      "candidates": 20,
+      "compile_failures": 14,
+      "first_icarus_pass_at": null,
+      "formal_rejections": 0,
+      "formal_results": {
+        "COUNTEREXAMPLE": 4,
+        "NOT_RUN": 14,
+        "UNKNOWN/TIMEOUT": 2
+      },
+      "formal_s": 1.763,
+      "gate_decisions": {
+        "continue_fail": 6,
+        "not_run": 14
+      },
+      "halt_reason": null,
+      "icarus_s": 1.27,
+      "input_tokens": 107678,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 54,
+      "model_wall_s": 254.388,
+      "notices": 0,
+      "output_tokens": 31593,
+      "solved_at": null,
+      "status": "cap",
+      "termination_reason": "hard_safety_cap(20)",
+      "tokens": 139271,
+      "truncated_calls": 0
+    },
+    "seed_2/jt12_pg_inc": {
+      "candidates": 9,
+      "compile_failures": 0,
+      "first_icarus_pass_at": 9,
+      "formal_rejections": 0,
+      "formal_results": {
+        "COUNTEREXAMPLE": 8,
+        "EQUIVALENT": 1
+      },
+      "formal_s": 2.596,
+      "gate_decisions": {
+        "accept": 1,
+        "continue_fail": 8
+      },
+      "halt_reason": null,
+      "icarus_s": 0.839,
+      "input_tokens": 25074,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 23,
+      "model_wall_s": 63.1,
+      "notices": 0,
+      "output_tokens": 7913,
+      "solved_at": 9,
+      "status": "solved",
+      "termination_reason": "verifier_pass",
+      "tokens": 32987,
+      "truncated_calls": 0
+    },
+    "seed_2/ot_hamming_dec22": {
+      "candidates": 5,
+      "compile_failures": 3,
+      "first_icarus_pass_at": null,
+      "formal_rejections": 0,
+      "formal_results": {
+        "COUNTEREXAMPLE": 1,
+        "NOT_RUN": 3,
+        "UNKNOWN/TIMEOUT": 1
+      },
+      "formal_s": 0.202,
+      "gate_decisions": {
+        "continue_fail": 2,
+        "not_run": 3
+      },
+      "halt_reason": null,
+      "icarus_s": 0.367,
+      "input_tokens": 41489,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 20,
+      "model_wall_s": 142.099,
+      "notices": 0,
+      "output_tokens": 18044,
+      "solved_at": null,
+      "status": "action_exhausted",
+      "termination_reason": "top_action_exhausted_repeat",
+      "tokens": 59533,
+      "truncated_calls": 1
+    },
+    "seed_2/serv_rf_if": {
+      "candidates": 20,
+      "compile_failures": 13,
+      "first_icarus_pass_at": null,
+      "formal_rejections": 0,
+      "formal_results": {
+        "NOT_RUN": 13,
+        "UNKNOWN/TIMEOUT": 7
+      },
+      "formal_s": 0.288,
+      "gate_decisions": {
+        "continue_fail": 7,
+        "not_run": 13
+      },
+      "halt_reason": null,
+      "icarus_s": 1.559,
+      "input_tokens": 145851,
+      "language_constructs": [],
+      "language_rejections": 0,
+      "model_calls": 54,
+      "model_wall_s": 310.907,
+      "notices": 0,
+      "output_tokens": 38570,
+      "solved_at": null,
+      "status": "cap",
+      "termination_reason": "hard_safety_cap(20)",
+      "tokens": 184421,
+      "truncated_calls": 1
+    }
+  },
+  "schema": "pilot_batch/v1",
+  "scope": "Late-recovery wave C, stage C2 (seed-2 part): the six C1 seed-1 tasks, seed 2 only. Same packages, policy and checker as C1/B7; no learned stopping. Replication of selected hard tasks, not new independent tasks or benchmark evaluation.",
+  "tools": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "python": "3.11.15",
+    "vvp": "Icarus Verilog runtime version 13.0 (stable) (v13_0)",
+    "yosys": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]"
+  },
+  "totals": {
+    "candidates": 81,
+    "formal_rejections": 0,
+    "formal_s": 9.24,
+    "icarus_s": 9.29,
+    "language_rejections": 0,
+    "model_wall_s": 1020.1,
+    "runs_expected": 6,
+    "runs_recorded": 6,
+    "runs_with_formal_rejection": 0,
+    "runs_with_language_rejection": 0,
+    "status": {
+      "action_exhausted": 1,
+      "cap": 3,
+      "interrupted": 0,
+      "other": 0,
+      "solved": 2,
+      "unresolved": 0
+    },
+    "tokens": 544912,
+    "truncated_calls": 2
+  },
+  "unresolved_runs": {}
+}

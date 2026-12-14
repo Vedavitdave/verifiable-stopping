@@ -1,0 +1,113 @@
+{
+  "written_utc": "2026-12-07T08:27Z (after the availability audit, before any text-arm fit or score)",
+  "question": "Does the repair text recorded at each stopping decision improve held-out prediction and replayed stopping beyond the history-only MLP, when everything else is held fixed?",
+  "base": "results/neural/mlp-history-2026-12-07-r1 (rows, folds, weights, MLP architecture)",
+  "input_sha256": {
+    "results/neural/mlp-history-2026-12-07-r1/plan.json": "ade43f48f534591adc83136182948aa70a3310b6d7a4b8fc25c99abc350274a1",
+    "results/neural/mlp-history-2026-12-07-r1/predictions.json": "ed30a135b6afa39df8b9a154586a81a8f68a84ebe57f2ee0694bda12c28e8ebf",
+    "results/neural/mlp-history-2026-12-07-r1/history.joblib": "dd61e61dbf6503d78fc7fc984293a6c01d451e3b8083ee030d870497baeb7ded",
+    "results/neural/mlp-history-2026-12-07-r1/replay.json": "535fd9fd16df998653d05e359ec79ebc37e956e36d4c41275aa9216e5030f133",
+    "results/gbt/late-recovery-refit-mac-2026-11-02-r1/dataset_with_text.json": "98ed0ee9019faa3a1d770a610e90b6ce8a81f280e5ce5695c2f2671d29e24b0e",
+    "results/gbt/late-recovery-refit-mac-2026-11-02-r1/predictions.json": "09c3c2774c7c61edd5e1f8a22ffdf305964ee1557241623293fc3b0489f58aae",
+    "results/gbt/late-recovery-refit-mac-2026-11-02-r1/history.joblib": "be926cba51b0b0340d6bb01a0fb3cdf499bf1598421f0dae278df81cc708c09e",
+    "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json": "51a626084e6590ed60f74834f6c6fab8e4d3493c4e0247f5ae3da31cc8903129",
+    "work/neural_text_2026_12_07/textprep.py": "37f57b211ebe4f2bb91a625c844cb8a67de9347db39d2aa2f625d2c5266bcd66",
+    "results/neural/text-mlp-2026-12-07-r1/text_audit.json": "6822bac75f9f4dfbf23bc84c23a2dce5f3455e29a7e5d5a00ae7f38f1ae0e06d"
+  },
+  "data": {
+    "rows": "the same 545 labelled decisions; 15 censored excluded",
+    "weights": "the 7 Dec MLP weights (history-column duplicate groups; each task totals 1) for EVERY arm, so arms differ only in inputs",
+    "folds": "the same 16 leave-one-source-family-out groups"
+  },
+  "arms": {
+    "gbt_history": "control: saved Mac-refit history GBT held-out predictions (not refitted)",
+    "mlp_history": "control: 7 Dec MLP held-out predictions; refitted in-process and required to reproduce them exactly",
+    "mlp_history_text8": "same MLP on 15 history + the 8 existing frozen text features (text_input_comparison/v1) = 23 inputs",
+    "mlp_history_tfidf": "same MLP on 15 history + 8 TF-IDF/SVD components (4 from compiler text, 4 from repair text)"
+  },
+  "mlp": {
+    "pipeline_history_and_text8": "SimpleImputer(constant 0, add_indicator, keep_empty_features) -> StandardScaler -> MLP",
+    "settings": {
+      "hidden_layer_sizes": [
+        16
+      ],
+      "activation": "relu",
+      "solver": "lbfgs",
+      "alpha": 1.0,
+      "max_iter": 5000,
+      "max_fun": 50000,
+      "tol": 0.0001
+    },
+    "primary_seed": 0,
+    "sensitivity_seeds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "sample_weight": "same weights",
+    "unchanged_from": "results/neural/mlp-history-2026-12-07-r1/plan.json"
+  },
+  "tfidf": {
+    "text": "textprep.py (frozen, sha above): current failed attempt only; compiler text = compile_output; repair text = reflection failure_category + observed_problem + root_cause + recommended_change. Lowercase; remove file names with line numbers, any path-like token, the task id / problem id (and its part after ProbNNN_), all digits.",
+    "never_used": [
+      "reference code",
+      "candidate code",
+      "simulator/testbench/formal output",
+      "task or problem identifiers",
+      "labels, pass flags, termination records",
+      "later attempts",
+      "reflection confidence",
+      "reflection_raw"
+    ],
+    "missing": "a missing parsed reflection gives an empty repair text (3 labelled training rows; 0 VerilogEval); no indicator added",
+    "per_fold_fit_on_training_rows_only": [
+      "token pattern (?u)\\b[a-z_][a-z_]{2,}\\b, unigrams",
+      "vocabulary = tokens occurring in >= 3 distinct training TASKS spanning >= 2 training source FAMILIES (separately per field)",
+      "TfidfVectorizer(vocabulary=that list, sublinear_tf=True, norm='l2', smooth_idf=True), idf fitted on training rows (unweighted)",
+      "TruncatedSVD(n_components=min(4, vocabulary_size-1), algorithm='randomized', n_iter=7, random_state=0) per field; a field with vocabulary < 2 contributes zeros",
+      "history block: same SimpleImputer; then StandardScaler over [history block, 8 SVD components] fitted on training rows",
+      "MLP as above"
+    ]
+  },
+  "metrics": {
+    "primary": "held-out task-weighted Brier, 545 rows; each text arm vs mlp_history (paired family bootstrap: 2000 resamples of the 16 families, default_rng(0), mean and 2.5/97.5 percentiles)",
+    "also": [
+      "per-family Brier for all four arms",
+      "same bootstrap vs gbt_history",
+      "seeds 1-4 Brier (sensitivity only)",
+      "fit wall time per fold, including text preparation and TF-IDF/SVD fitting",
+      "convergence (iterations, warnings)"
+    ]
+  },
+  "replay": {
+    "histories": "same four fixed-20 VerilogEval development runs; 971 failed decisions; unchanged adapter work/benchmark_bridge_text for history + text8 inputs; textprep.py for TF-IDF text",
+    "grid": [
+      0,
+      0.005,
+      0.01,
+      0.02,
+      0.03,
+      0.05,
+      0.075,
+      0.1,
+      0.15,
+      0.2,
+      0.3,
+      0.5,
+      0.75,
+      1
+    ],
+    "rule": "stop after a failed attempt (reflection already paid) if score < cutoff; verifier pass accepted first",
+    "matched_retention": "for each model and each k from 80 down, the largest token saving among grid cutoffs keeping >= k successful runs; headline k = 80 and 76",
+    "report": "per cutoff tokens saved, runs kept, lost tasks; Prob079 per repeat; rules saturation(5), saturation(8), stop_on_duplicate, fixed_budget(5); GBT and MLP-history must reproduce their saved replay exactly; future-change check on every scored decision for all four models",
+    "cutoff_selected": false
+  },
+  "cost": "warm per-decision timings on the same 971 decisions, 3 passes: history inputs, 8-feature text extraction, TF-IDF text cleaning + transform, prediction per model; full cost per model = sum of the parts it needs per decision, then median/p95",
+  "rules": [
+    "No VerilogEval data in any fit",
+    "No cutoff or arm selected",
+    "No model calls, NSCC jobs, installs, commits or pushes",
+    "Source files never written"
+  ]
+}

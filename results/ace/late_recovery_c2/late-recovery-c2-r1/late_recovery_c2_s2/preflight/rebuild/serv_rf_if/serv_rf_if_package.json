@@ -1,0 +1,336 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "draft_model_check": {
+        "candidates": {
+          "P1": [
+            "correct",
+            0
+          ],
+          "W1": [
+            "wrong",
+            627
+          ],
+          "W2": [
+            "wrong",
+            51053
+          ],
+          "W3": [
+            "wrong",
+            38269
+          ]
+        },
+        "description_vs_reference": 0,
+        "universe": 102000
+      },
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "binary inputs only",
+      "scope_check": [
+        "wdata for both i_trap values",
+        "wreg for both i_trap values",
+        "wen conditions incl. waddr zero",
+        "q defined; every rreg1 bit given",
+        "every read-data output given"
+      ]
+    }
+  },
+  "files": {
+    "serv_rf_if_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "serv_rf_if_prompt.txt": "5034d8954e4139f227b052e1682ce114ac24836d7702c413b56bc737f5403346",
+    "serv_rf_if_ref.sv": "9b6d01db229acf1a4d1ca79a18f8254742a5fe14b1d5163532bf6dd89cb10255",
+    "serv_rf_if_test.sv": "be91a07df7e7230613745838a7154e6bf6b6c3c0d97d13204cd3c5c8e9276712"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "i_cnt_en",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_rdata0",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_rdata1",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_trap",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_mret",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_mepc",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_mtval_pc",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_bufreg_q",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_bad_pc",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_csr_en",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_csr_addr",
+        "width": 2
+      },
+      {
+        "direction": "input",
+        "name": "i_csr",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_rd_wen",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_rd_waddr",
+        "width": 5
+      },
+      {
+        "direction": "input",
+        "name": "i_ctrl_rd",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_alu_rd",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_rd_alu_en",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_csr_rd",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_rd_csr_en",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_mem_rd",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_rd_mem_en",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "i_rs1_raddr",
+        "width": 5
+      },
+      {
+        "direction": "input",
+        "name": "i_rs2_raddr",
+        "width": 5
+      },
+      {
+        "direction": "output",
+        "name": "o_wreg0",
+        "width": 6
+      },
+      {
+        "direction": "output",
+        "name": "o_wreg1",
+        "width": 6
+      },
+      {
+        "direction": "output",
+        "name": "o_wen0",
+        "width": 1
+      },
+      {
+        "direction": "output",
+        "name": "o_wen1",
+        "width": 1
+      },
+      {
+        "direction": "output",
+        "name": "o_wdata0",
+        "width": 1
+      },
+      {
+        "direction": "output",
+        "name": "o_wdata1",
+        "width": 1
+      },
+      {
+        "direction": "output",
+        "name": "o_rreg0",
+        "width": 6
+      },
+      {
+        "direction": "output",
+        "name": "o_rreg1",
+        "width": 6
+      },
+      {
+        "direction": "output",
+        "name": "o_csr_pc",
+        "width": 1
+      },
+      {
+        "direction": "output",
+        "name": "o_csr",
+        "width": 1
+      },
+      {
+        "direction": "output",
+        "name": "o_rs1",
+        "width": 1
+      },
+      {
+        "direction": "output",
+        "name": "o_rs2",
+        "width": 1
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "serv_rf_if",
+  "provenance": {
+    "audit_id": "SERV-RF-IF",
+    "commit": "f200eb2ed7b69ac1c6b8eddd47654522aeee5ce8",
+    "license": "ISC",
+    "license_evidence": "LICENSE + per-file SPDX ISC",
+    "local_file": "external_sources/source_audit/serv/f200eb2ed7b6/rtl/serv_rf_if.v",
+    "project": "serv",
+    "project_url": "https://github.com/olofk/serv",
+    "relationship_group": "serv",
+    "relationship_note": "none",
+    "screening_record": "verilog_eval_demo/task_specs/source_audit/r4_offline.json",
+    "source": "GitHub",
+    "source_sha256": "63fd0d2ec2f89201b20690c467ebbcae964a85b4570254a95154f832cf0dcb2e",
+    "upstream_file": "rtl/serv_rf_if.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_serv_rf_if_core",
+    "parameters": {
+      "B": 0,
+      "W": 1,
+      "WITH_CSR": 1
+    },
+    "top": "serv_rf_if",
+    "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "serv_rf_if.json",
+    "sha256": "b1d5bb662c499a59ec69fa2a7c7dad71ccf1a3541d3bbbb5dd04f57c7789c4fd"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "serv_rf_if",
+  "test": {
+    "directed_vectors": 118,
+    "input_bits": 36,
+    "mode": "directed+uniform_random",
+    "random_vectors": 512,
+    "seed": 1600049264,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 9.167706593871117e-09,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 630,
+    "vectors_sha256": "2fde52324dd8cf407f86d7de2962f1ec99dd314d8ffada38bd5ea14701ad6aaa"
+  },
+  "wrapper_rule": {
+    "note": "source leaves `default_nettype none; wrapper ports are `wire` and `default_nettype wire is restored after the wrapper",
+    "rule": "nettype_restore/v1"
+  }
+}

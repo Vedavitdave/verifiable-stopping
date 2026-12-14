@@ -1,0 +1,258 @@
+{
+  "censored_excluded": 15,
+  "folds": [
+    {
+      "group": "core_usb_host",
+      "train_rows": 538,
+      "test_rows": 7,
+      "test_tasks": [
+        "usbh_crc16"
+      ],
+      "test_projects": [
+        "core_usb_host"
+      ],
+      "train_test_task_overlap": 0,
+      "train_test_project_overlap": 0,
+      "scaler_fitted_on_train_only": true
+    },
+    {
+      "group": "cvw",
+      "train_rows": 469,
+      "test_rows": 76,
+      "test_tasks": [
+        "cvw_clmul",
+        "cvw_comparator16"
+      ],
+      "test_projects": [
+        "cvw"
+      ],
+      "train_test_task_overlap": 0,
+      "train_test_project_overlap": 0,
+      "scaler_fitted_on_train_only": true
+    },
+    {
+      "group": "family:ettus",
+      "train_rows": 484,
+      "test_rows": 61,
+      "test_tasks": [
+        "uhd_cic_dec_shifter",
+        "uhd_float_to_fixed"
+      ],
+      "test_projects": [
+        "uhd"
+      ],
+      "train_test_task_overlap": 0,
+      "train_test_project_overlap": 0,
+      "scaler_fitted_on_train_only": true
+    },
+    {
+      "group": "family:gisselquist",
+      "train_rows": 541,
+      "test_rows": 4,
+      "test_tasks": [
+        "caliptra_axi_addr",
+        "zipcpu_iscachable"
+      ],
+      "test_projects": [
+        "caliptra-rtl",
+        "zipcpu"
+      ],
+      "train_test_task_overlap": 0,
+      "train_test_project_overlap": 0,
+      "scaler_fitted_on_train_only": true
+    },
+    {
+      "group": "family:jamieiles",
+      "train_rows": 544,
+      "test_rows": 1,
+      "test_tasks": [
+        "j80_scancode_translator"
+      ],
+      "test_projects": [
+        "80x86"
+      ],
+      "train_test_task_overlap": 0,
+      "train_test_project_overlap": 0,
+      "scaler_fitted_on_train_only": true
+    },
+    {
+      "group": "family:jotego",
+      "train_rows": 449,
+      "test_rows": 96,
+      "test_tasks": [
+        "jt12_eg_final",
+        "jt12_eg_step",
+        "jt12_pg_detune",
+        "jt12_pg_inc",
+        "jt51_lin2exp",
+        "jt51_pm"
+      ],
+      "test_projects": [
+        "jt12",
+        "jt51"
+      ],
+      "train_test_task_overlap": 0,
+      "train_test_project_overlap": 0,
+      "scaler_fitted_on_train_only": true
+    },
+    {
+      "group": "family:muehlbachler-jku",
+      "train_rows": 540,
+      "test_rows": 5,
+      "test_tasks": [
+        "jku_alu16_flags"
+      ],
+      "test_projects": [
+        "jku-tt06-16bit-calculator-muehlb"
+      ],
+      "train_test_task_overlap": 0,
+      "train_test_project_overlap": 0,
+      "scaler_fitted_on_train_only": true
+    },
+    {
+      "group": "family:or_encoder_overlap",
+      "train_rows": 531,
+      "test_rows": 14,
+      "test_tasks": [
+        "hazard3_onehot_encode",
+        "hazard3_shift_barrel",
+        "nyuzi_reciprocal_rom"
+      ],
+      "test_projects": [
+        "Hazard3",
+        "NyuziProcessor"
+      ],
+      "train_test_task_overlap": 0,
+      "train_test_project_overlap": 0,
+      "scaler_fitted_on_train_only": true
+    },
+    {
+      "group": "family:pulp-platform",
+      "train_rows": 536,
+      "test_rows": 9,
+      "test_tasks": [
+        "cv32_ff_one",
+        "pulp_divsqrt_iteration"
+      ],
+      "test_projects": [
+        "cv32e40p",
+        "fpu_div_sqrt_mvp"
+      ],
+      "train_test_task_overlap": 0,
+      "train_test_project_overlap": 0,
+      "scaler_fitted_on_train_only": true
+    },
+    {
+      "group": "family:thead",
+      "train_rows": 374,
+      "test_rows": 171,
+      "test_tasks": [
+        "c906_booth_code33",
+        "c906_fcnvt_xtoh_sh",
+        "c906_ifu_pre_decd",
+        "c906_plic_arb4",
+        "c910_decd_special",
+        "c910_fadd_close_s0",
+        "c910_pmp_comp_hit"
+      ],
+      "test_projects": [
+        "openc906",
+        "openc910"
+      ],
+      "train_test_task_overlap": 0,
+      "train_test_project_overlap": 0,
+      "scaler_fitted_on_train_only": true
+    },
+    {
+      "group": "opentitan",
+      "train_rows": 490,
+      "test_rows": 55,
+      "test_tasks": [
+        "ot_ascon_sbox",
+        "ot_hamming_dec22",
+        "ot_hamming_enc22"
+      ],
+      "test_projects": [
+        "opentitan"
+      ],
+      "train_test_task_overlap": 0,
+      "train_test_project_overlap": 0,
+      "scaler_fitted_on_train_only": true
+    },
+    {
+      "group": "present_encryptor",
+      "train_rows": 543,
+      "test_rows": 2,
+      "test_tasks": [
+        "present_sbox"
+      ],
+      "test_projects": [
+        "present_encryptor"
+      ],
+      "train_test_task_overlap": 0,
+      "train_test_project_overlap": 0,
+      "scaler_fitted_on_train_only": true
+    },
+    {
+      "group": "secworks",
+      "train_rows": 544,
+      "test_rows": 1,
+      "test_tasks": [
+        "secworks_sha256_k"
+      ],
+      "test_projects": [
+        "secworks"
+      ],
+      "train_test_task_overlap": 0,
+      "train_test_project_overlap": 0,
+      "scaler_fitted_on_train_only": true
+    },
+    {
+      "group": "serv",
+      "train_rows": 526,
+      "test_rows": 19,
+      "test_tasks": [
+        "serv_rf_if"
+      ],
+      "test_projects": [
+        "serv"
+      ],
+      "train_test_task_overlap": 0,
+      "train_test_project_overlap": 0,
+      "scaler_fitted_on_train_only": true
+    },
+    {
+      "group": "verilog-axis",
+      "train_rows": 540,
+      "test_rows": 5,
+      "test_tasks": [
+        "axis_priority_encoder"
+      ],
+      "test_projects": [
+        "verilog-axis"
+      ],
+      "train_test_task_overlap": 0,
+      "train_test_project_overlap": 0,
+      "scaler_fitted_on_train_only": true
+    },
+    {
+      "group": "verilog_fixed_point_math_library",
+      "train_rows": 526,
+      "test_rows": 19,
+      "test_tasks": [
+        "oc13_qadd"
+      ],
+      "test_projects": [
+        "verilog_fixed_point_math_library"
+      ],
+      "train_test_task_overlap": 0,
+      "train_test_project_overlap": 0,
+      "scaler_fitted_on_train_only": true
+    }
+  ],
+  "weights_recomputed_match": true,
+  "each_task_weight_total_1": true,
+  "tasks_in_one_group": true,
+  "projects_in_one_group": true,
+  "folds_match_saved_folds_json": true
+}

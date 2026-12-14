@@ -1,0 +1,132 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "behaviour specified for binary (0/1) inputs only"
+    }
+  },
+  "files": {
+    "present_permutation_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "present_permutation_prompt.txt": "7deff0348ee99225040367ae893a36c3a6833852d9defc260f420e98bed2e4a0",
+    "present_permutation_ref.sv": "a037ad725ffcb5846fe121990fa2e881b0bfcf394d5b88f575bb9b6094ea91f4",
+    "present_permutation_test.sv": "af1e9b96e39b51c3820b9d67525a91bdf7882e3d08c11e0c52e0d2325b616326"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "output",
+        "name": "data_o",
+        "width": 64
+      },
+      {
+        "direction": "input",
+        "name": "data_i",
+        "width": 64
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "present_permutation",
+  "provenance": {
+    "audit_id": "PRESENT-PERM",
+    "commit": "953c39e01b29e73c39487dc8e14e4f3d62cd23a9",
+    "license": "LGPL-2.1-or-later",
+    "license_evidence": "per-file OpenCores header; no repository licence file",
+    "local_file": "external_sources/source_audit/present_encryptor/953c39e01b29/rtl/verilog/permutation.v",
+    "project": "present_encryptor",
+    "project_url": "https://github.com/freecores/present_encryptor",
+    "screening_record": "docs/source_audit_r1.md; verilog_eval_demo/task_specs/source_audit/r1_offline.json",
+    "source": "OpenCores (freecores GitHub mirror)",
+    "source_sha256": "2b986593df4e961fe696f91617543b8280a059315655f7a51d6318e83ba4dd41",
+    "upstream_file": "rtl/verilog/permutation.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_present_permutation_core",
+    "parameters": {},
+    "top": "permutation",
+    "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the shipped default parameters explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "present_permutation.json",
+    "sha256": "f9f84d25bed307113220b84a4a2ab2c5f61cc795f04e323b6c4fb92a570ef8a0"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "present_permutation",
+  "test": {
+    "directed_vectors": 190,
+    "input_bits": 64,
+    "mode": "directed+uniform_random",
+    "random_vectors": 512,
+    "seed": 2868923794,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 3.8055496254241206e-17,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 702,
+    "vectors_sha256": "a78fd00f380c23f409c1db61e5f345ecb49c82d5d52d05f8bd269ea7c8c58471"
+  }
+}

@@ -1,0 +1,23 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  i_last_addr (32 bits)
+ - input  i_size (3 bits)
+ - input  i_burst (2 bits)
+ - input  i_len (8 bits)
+ - output o_next_addr (32 bits)
+
+This circuit computes the next address of an AXI burst. It is purely combinational: the output depends only on the current inputs. All arithmetic below works on 12-bit unsigned values: results are taken modulo 4096 (bits above bit 11 are dropped). Let L be the 12-bit value i_last_addr[11:0].
+ - Step size: inc is 4 when i_size[1] is 1; otherwise inc is 2 when i_size[0] is 1; otherwise inc is 1. i_size[2] has no effect anywhere in this circuit.
+ - Wrap mask: M is 1 OR (i_len[3:0] shifted left by i_size[1:0] places), as a 12-bit value. i_len[7:4] has no effect.
+ - Aligned next address A: when i_burst is 00, A = L. When i_burst is not 00, start from U = L + inc, then clear low bits of U according to i_size[1:0]: when i_size[1:0] is 00 nothing is cleared, 01 clears bit 0, 10 clears bits 1 and 0, and 11 clears bits 2, 1 and 0; the result is A.
+ - Low part C: when i_burst[1] is 1 (i_burst = 10 or 11), C = (L AND NOT M) OR (A AND M), bit by bit; when i_burst[1] is 0 (i_burst = 00 or 01), C = A.
+o_next_addr[31:12] is equal to i_last_addr[31:12] (never changed, even when the low part wraps past FFF), and o_next_addr[11:0] is C. In the examples that follow, i_last_addr and the output are written in hex, i_size and i_burst in binary, and i_len in decimal. With i_last_addr = 00001000, i_size = 010, i_burst = 01 and i_len = 0 the output is 00001004; with i_last_addr = 0000100C, i_size = 010, i_burst = 10 and i_len = 3 it is 00001000; with i_last_addr = 12345FFF, i_size = 000, i_burst = 01 and i_len = 0 it is 12345000; whenever i_burst = 00 the output equals i_last_addr.

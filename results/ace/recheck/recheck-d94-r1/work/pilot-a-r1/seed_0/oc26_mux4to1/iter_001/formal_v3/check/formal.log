@@ -1,0 +1,221 @@
+$ yosys -s /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a-r1/seed_0/oc26_mux4to1/iter_001/formal_v3/check/formal.ys
+--- exit 0
+--- stdout
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)
+
+-- Executing script file `/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a-r1/seed_0/oc26_mux4to1/iter_001/formal_v3/check/formal.ys' --
+
+1. Executing Verilog-2005 frontend: /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a-r1/seed_0/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v
+Parsing SystemVerilog input from `/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a-r1/seed_0/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v' to AST representation.
+Generating RTLIL representation for module `\pkg_oc26_mux4to1_core'.
+Note: Assuming pure combinatorial block at /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a-r1/seed_0/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:34.1-44.5 in
+compliance with IEC 62142(E):2005 / IEEE Std. 1364.1(E):2002. Recommending
+use of @* instead of @(...) for better match of synthesis and simulation.
+Generating RTLIL representation for module `\TopModule'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     \pkg_oc26_mux4to1_core
+Parameter \WID = 4
+
+2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\pkg_oc26_mux4to1_core'.
+Parameter \WID = 4
+Generating RTLIL representation for module `$paramod\pkg_oc26_mux4to1_core\WID=s32'00000000000000000000000000000100'.
+Note: Assuming pure combinatorial block at /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a-r1/seed_0/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:34.1-44.5 in
+compliance with IEC 62142(E):2005 / IEEE Std. 1364.1(E):2002. Recommending
+use of @* instead of @(...) for better match of synthesis and simulation.
+
+2.3. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     $paramod\pkg_oc26_mux4to1_core\WID=s32'00000000000000000000000000000100
+
+2.4. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     $paramod\pkg_oc26_mux4to1_core\WID=s32'00000000000000000000000000000100
+Removing unused module `\pkg_oc26_mux4to1_core'.
+Removed 1 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a-r1/seed_0/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:34$3 in module $paramod\pkg_oc26_mux4to1_core\WID=s32'00000000000000000000000000000100.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\pkg_oc26_mux4to1_core\WID=s32'00000000000000000000000000000100.$proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a-r1/seed_0/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:34$3'.
+     1/1: $0\z[3:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\pkg_oc26_mux4to1_core\WID=s32'00000000000000000000000000000100.\z' from process `$paramod\pkg_oc26_mux4to1_core\WID=s32'00000000000000000000000000000100.$proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a-r1/seed_0/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:34$3'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `$paramod\pkg_oc26_mux4to1_core\WID=s32'00000000000000000000000000000100.$proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a-r1/seed_0/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:34$3'.
+Removing empty process `$paramod\pkg_oc26_mux4to1_core\WID=s32'00000000000000000000000000000100.$proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a-r1/seed_0/oc26_mux4to1/iter_001/formal_v3/ref/gate_reference.v:34$3'.
+Cleaned up 2 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module TopModule.
+Optimizing module $paramod\pkg_oc26_mux4to1_core\WID=s32'00000000000000000000000000000100.
+<suppressed ~2 debug messages>
+
+4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\pkg_oc26_mux4to1_core\WID=s32'00000000000000000000000000000100.
+<suppressed ~1 debug messages>
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \TopModule..
+Removed 1 unused cells and 4 unused wires.
+<suppressed ~2 debug messages>
+Renaming module \TopModule to \gold.
+
+6. Executing Verilog-2005 frontend: /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a/pilot-a-r1/seed_0/oc26_mux4to1/candidates/iter_001.v
+Parsing SystemVerilog input from `/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a/pilot-a-r1/seed_0/oc26_mux4to1/candidates/iter_001.v' to AST representation.
+Generating RTLIL representation for module `\TopModule'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \TopModule
+
+7.2. Analyzing design hierarchy..
+Top module:  \TopModule
+Removed 0 unused modules.
+
+8. Executing PROC pass (convert processes to netlists).
+
+8.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a/pilot-a-r1/seed_0/oc26_mux4to1/candidates/iter_001.v:11$14 in module TopModule.
+Marked 2 switch rules as full_case in process $proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a/pilot-a-r1/seed_0/oc26_mux4to1/candidates/iter_001.v:11$14 in module TopModule.
+Removed a total of 1 dead cases.
+
+8.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 1 assignment to connection.
+
+8.4. Executing PROC_INIT pass (extract init attributes).
+
+8.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+8.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\TopModule.$proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a/pilot-a-r1/seed_0/oc26_mux4to1/candidates/iter_001.v:11$14'.
+     1/2: $2\z[3:0]
+     2/2: $1\z[3:0]
+
+8.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\TopModule.\z' from process `\TopModule.$proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a/pilot-a-r1/seed_0/oc26_mux4to1/candidates/iter_001.v:11$14'.
+
+8.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+8.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\TopModule.$proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a/pilot-a-r1/seed_0/oc26_mux4to1/candidates/iter_001.v:11$14'.
+Removing empty process `TopModule.$proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a/pilot-a-r1/seed_0/oc26_mux4to1/candidates/iter_001.v:11$14'.
+Cleaned up 2 empty switches.
+
+8.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module TopModule.
+<suppressed ~4 debug messages>
+
+9. Executing FLATTEN pass (flatten design).
+
+10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \TopModule..
+Removed 1 unused cells and 7 unused wires.
+<suppressed ~2 debug messages>
+Renaming module \TopModule to \gate.
+
+11. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter" with gold cell "gold" and gate cell "gate".
+
+11.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+11.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+12. Executing HIERARCHY pass (managing design hierarchy).
+
+12.1. Analyzing design hierarchy..
+Top module:  \miter
+
+12.2. Analyzing design hierarchy..
+Top module:  \miter
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+Module miter directly or indirectly contains formal properties -> setting "keep" attribute.
+
+13. Executing JSON backend.
+
+14. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 19 cells to SAT database.
+Import proof for assert: $auto$miter.cc:241:create_miter_equiv$28 when 1'1.
+Import show expression: \in_e
+Import show expression: \in_i0
+Import show expression: \in_i1
+Import show expression: \in_i2
+Import show expression: \in_i3
+Import show expression: \in_s
+Import show expression: \gate_z
+Import show expression: \gold_z
+Import show expression: \trigger
+
+Solving problem with 281 variables and 726 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 91336a2ff6, time: 0.01s, user: 0.01s, system: 0.00s, MEM: 12.75 MB peak
+Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)
+Time spent: 30% 1x sat (0 sec), 22% 4x read_verilog (0 sec), ...
+
+--- stderr

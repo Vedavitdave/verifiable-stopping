@@ -1,0 +1,129 @@
+$ yosys -s /home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight/check/candidate_structure.ys
+--- exit 0
+--- stdout
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]
+
+-- Executing script file `/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight/check/candidate_structure.ys' --
+
+1. Executing Verilog-2005 frontend: /home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v
+Parsing SystemVerilog input from `/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v' to AST representation.
+Generating RTLIL representation for module `\pkg_cvw_clmul_core'.
+Generating RTLIL representation for module `\TopModule'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     \pkg_cvw_clmul_core
+Parameter \WIDTH = 32
+
+2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\pkg_cvw_clmul_core'.
+Parameter \WIDTH = 32
+Generating RTLIL representation for module `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000'.
+
+2.3. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     $paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000
+
+2.4. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     $paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000
+Removing unused module `\pkg_cvw_clmul_core'.
+Removed 1 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 562 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+
+3.7. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [0]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [33:32]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [66:64]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [99:96]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [132:128]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [165:160]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [198:192]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [231:224]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [264:256]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [297:288]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [330:320]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [363:352]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [396:384]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [429:416]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [462:448]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [495:480]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [528:512]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [561:544]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [594:576]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [627:608]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [660:640]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [693:672]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [726:704]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [759:736]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [792:768]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [825:800]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [858:832]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [891:864]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [924:896]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [957:928]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [990:960]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\S [1023:992]' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\i' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\ClmulResult' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+No latch inferred for signal `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.\j' from process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+
+3.8. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.9. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.10. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.$proc$/home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/preflight/validate_cvw_clmul/scripted/run/cvw_clmul/gate_preflight/preflight_src/gate_reference.v:39$1124'.
+Cleaned up 0 empty switches.
+
+3.11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module TopModule.
+Optimizing module $paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.
+<suppressed ~96 debug messages>
+STRUCTURE_PLACEMENT after_proc
+
+4. Executing CHECK pass (checking for obvious problems).
+Checking module TopModule...
+Checking module $paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000...
+Found and reported 0 problems.
+
+5. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\pkg_cvw_clmul_core\WIDTH=s32'00000000000000000000000000100000.
+<suppressed ~1 debug messages>
+STRUCTURE_PLACEMENT after_flatten
+
+6. Executing CHECK pass (checking for obvious problems).
+Checking module TopModule...
+Found and reported 0 problems.
+
+End of script. Logfile hash: 1b875400b0, time: 0.16s, user: 0.15s, system: 0.01s, MEM: 48.85 MB peak
+Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]
+Time spent: 44% 2x read_verilog (0 sec), 42% 1x hierarchy (0 sec), ...
+
+--- stderr

@@ -1,0 +1,59 @@
+#! /opt/homebrew/Cellar/icarus-verilog/13.0/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/system.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/v2005_math.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/va_math.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/v2009.vpi";
+S_0x11fe04170 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0x11fe042f0 .scope module, "tb" "tb" 3 1;
+ .timescale 0 0;
+v0x11fe14fa0_0 .net "bin", 3 0, L_0x11fe15730;  1 drivers
+v0x11fe15030_0 .var "gray", 3 0;
+S_0x11fe04470 .scope module, "dut" "TopModule" 3 4, 4 1 0, S_0x11fe042f0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 4 "gray";
+    .port_info 1 /OUTPUT 4 "bin";
+L_0x11fe153e0 .functor XOR 1, L_0x11fe151e0, L_0x11fe15280, C4<0>, C4<0>;
+L_0x11fe15640 .functor XOR 1, L_0x11fe154d0, L_0x11fe15570, C4<0>, C4<0>;
+L_0x11fe15b80 .functor XOR 1, L_0x11fe15900, L_0x11fe159e0, C4<0>, C4<0>;
+v0x11fe04690_0 .net *"_ivl_10", 0 0, L_0x11fe153e0;  1 drivers
+v0x11fe14750_0 .net *"_ivl_15", 0 0, L_0x11fe154d0;  1 drivers
+v0x11fe147f0_0 .net *"_ivl_17", 0 0, L_0x11fe15570;  1 drivers
+v0x11fe148a0_0 .net *"_ivl_18", 0 0, L_0x11fe15640;  1 drivers
+v0x11fe14950_0 .net *"_ivl_24", 0 0, L_0x11fe15900;  1 drivers
+v0x11fe14a40_0 .net *"_ivl_26", 0 0, L_0x11fe159e0;  1 drivers
+v0x11fe14af0_0 .net *"_ivl_27", 0 0, L_0x11fe15b80;  1 drivers
+v0x11fe14ba0_0 .net *"_ivl_3", 0 0, L_0x11fe150e0;  1 drivers
+v0x11fe14c50_0 .net *"_ivl_7", 0 0, L_0x11fe151e0;  1 drivers
+v0x11fe14d60_0 .net *"_ivl_9", 0 0, L_0x11fe15280;  1 drivers
+v0x11fe14e10_0 .net "bin", 3 0, L_0x11fe15730;  alias, 1 drivers
+v0x11fe14ec0_0 .net "gray", 3 0, v0x11fe15030_0;  1 drivers
+L_0x11fe150e0 .part v0x11fe15030_0, 0, 1;
+L_0x11fe151e0 .part v0x11fe15030_0, 1, 1;
+L_0x11fe15280 .part v0x11fe15030_0, 0, 1;
+L_0x11fe154d0 .part v0x11fe15030_0, 2, 1;
+L_0x11fe15570 .part v0x11fe15030_0, 1, 1;
+L_0x11fe15730 .concat8 [ 1 1 1 1], L_0x11fe150e0, L_0x11fe153e0, L_0x11fe15640, L_0x11fe15b80;
+L_0x11fe15900 .part v0x11fe15030_0, 3, 1;
+L_0x11fe159e0 .part v0x11fe15030_0, 2, 1;
+    .scope S_0x11fe042f0;
+T_0 ;
+    %pushi/vec4 3, 0, 4;
+    %store/vec4 v0x11fe15030_0, 0, 4;
+    %delay 1, 0;
+    %vpi_call/w 3 8 "$display", "OUT bin=%b", v0x11fe14fa0_0 {0 0 0};
+    %vpi_call/w 3 9 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "-";
+    "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/recheck/recheck-d94-r1/work/pilot-a2-r1/seed_2/oc22_gray2bin/iter_002/formal_v3/check/replay_candidate_tb.v";
+    "/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/pilot_batch_a2/pilot-a2-r1/seed_2/oc22_gray2bin/candidates/iter_002.v";

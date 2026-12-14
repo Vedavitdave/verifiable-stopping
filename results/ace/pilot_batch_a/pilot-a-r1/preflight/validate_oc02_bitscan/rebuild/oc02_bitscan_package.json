@@ -1,0 +1,93 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "behaviour specified for binary (0/1) inputs only"
+    }
+  },
+  "files": {
+    "oc02_bitscan_gate.json": "4c628759caed3cd029900b3fae65e7bc48bf9f446b0a5545971d2e6f4bdd16d9",
+    "oc02_bitscan_prompt.txt": "b8f11efa4ffab4bea78d6e69195518d728356b53ca4134e1ad40b0cac580c5d2",
+    "oc02_bitscan_ref.sv": "951b2cb34e05a3cfab9901ee6befcf1600293413902b940ec1cc625021ed9de9",
+    "oc02_bitscan_test.sv": "1817787ca904c7feea7632e6b39740f7bb3ddbc07490c68d98d517fb98c84af2"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "expected_parameters": {},
+    "reference_top": "RefModule",
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "in",
+        "width": 16
+      },
+      {
+        "direction": "output",
+        "name": "out",
+        "width": 16
+      }
+    ],
+    "top": "TopModule"
+  },
+  "package_version": "v2",
+  "packager": "task_packager/v2",
+  "problem_id": "oc02_bitscan",
+  "provenance": {
+    "checker_audit": "none: not in audit-r1; this package validation is its first checker check",
+    "license": "LGPL, declared on the project overview page; the file has no licence header",
+    "local_file": "external_sources/opencores_pilot/OC-02_bitscan/bitscan.v",
+    "oc_id": "OC-02",
+    "prior_use": "none known (screened only)",
+    "project": "priority_encoder",
+    "project_url": "https://opencores.org/projects/priority_encoder",
+    "screening_record": "docs/opencores_pilot_manifest.md (OC-02)",
+    "source": "OpenCores",
+    "source_sha256": "188f2b38821f52cc42af5680d4e2a7c0731eacd7974f1e1c8255f76bfef62c41",
+    "upstream_file": "bitscan.v, trunk Rev 2 (2015-09-10; subdirectory not recorded in the screening manifest)"
+  },
+  "reference": {
+    "core_module_name": "pkg_oc02_bitscan_core",
+    "parameters": {
+      "WIDTH": 16
+    },
+    "top": "bitscan",
+    "wrapper_note": "RefModule exposes the same zero-based ports as the source and fixes WIDTH=16 (the shipped default) explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "oc02_bitscan.json",
+    "sha256": "331fd12949e4ef83bb90c435544f1ca68333c92ace2e922a34e6cd87228cec36"
+  },
+  "success_contract": {
+    "gate_contract": "formal_gate/v1",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate"
+  },
+  "task_id": "oc02_bitscan",
+  "test": {
+    "input_bits": 16,
+    "mode": "uniform_random",
+    "seed": 588166233,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 0.0078125,
+    "vectors": 512,
+    "vectors_sha256": "a47b3b2ec72d0617c8f171a45c33020c2121a7237d41ef5fe425af0049026461"
+  }
+}

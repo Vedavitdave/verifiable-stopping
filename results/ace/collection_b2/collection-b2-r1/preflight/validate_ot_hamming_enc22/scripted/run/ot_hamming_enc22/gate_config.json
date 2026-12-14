@@ -1,0 +1,60 @@
+{
+  "contract": "formal_gate/v4",
+  "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
+  "formal_runs_on": "every compiled candidate",
+  "notice_policy": "formal-reject-notice/v1",
+  "notice_text": "FORMAL CHECK: FAILED. The simulation output above reports 0 mismatches on the sampled test vectors, but a formal equivalence check proved that your design's outputs differ from the required behaviour for at least one input that those sampled vectors did not include. The design is not correct yet.",
+  "notice_sha256": "53eaa553e3132869d1add81bc622966ca736196761fb8779fafd9ddbf5d55303",
+  "task": {
+    "reference_path": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/external_sources/task_packages/v5_collection_b2_r2/ot_hamming_enc22_ref.sv",
+    "reference_top": "RefModule",
+    "candidate_top": "TopModule",
+    "expected_parameters": {},
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120,
+    "reference_sha256": "11b1b2b5bce95ab213e61ac1c98282fd9ed66afd6b99a1d22d8ee3d22c4ba027",
+    "language_contract": "rtl_language/v1",
+    "checker_version": "formal_equivalence/v3",
+    "replay_timeout_s": 10.0
+  },
+  "preflight": {
+    "result": "EQUIVALENT",
+    "reason": null,
+    "class": "equivalent"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "system_names": "any $name",
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "permitted": "not prohibited by this contract; no guarantee of tool support"
+  },
+  "language_check_runs_on": "every evaluated candidate, before Icarus",
+  "checker": "formal_equivalence/v3",
+  "replay_timeout_s": 10.0,
+  "structural_check": "Yosys `check` after proc and after flatten; multiple/conflicting drivers or a logic loop -> UNKNOWN unsupported_structure (not a proven functional error); Icarus feedback to the agent unchanged",
+  "structural_notice": null,
+  "proc": "proc -norom"
+}

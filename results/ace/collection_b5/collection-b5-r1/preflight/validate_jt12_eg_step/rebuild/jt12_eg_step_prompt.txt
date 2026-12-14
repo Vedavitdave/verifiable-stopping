@@ -1,0 +1,29 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  attack
+ - input  base_rate (5 bits)
+ - input  keycode (5 bits)
+ - input  eg_cnt (15 bits)
+ - input  cnt_in
+ - input  ks (2 bits)
+ - output cnt_lsb
+ - output step
+ - output rate (6 bits)
+ - output sum_up
+
+This circuit computes the envelope rate of an FM-synthesis operator and decides whether the envelope advances on the current tick. It is purely combinational: the outputs depend only on the current inputs. All values are unsigned; bit 0 is the least significant bit.
+ - Rate: p = 0 when base_rate = 0. Otherwise p = 2*base_rate + (keycode divided by 2^(3 - ks), rounded down), i.e. keycode / 8 when ks = 0, keycode / 4 when ks = 1, keycode / 2 when ks = 2 and keycode itself when ks = 3. rate (6 bits) = 63 when p >= 64, and p otherwise.
+ - Selector: m = rate[5:2] + 1 when attack is 1, and m = rate[5:2] when attack is 0 (so m is 0 to 16).
+ - Tick field: c (3 bits) = eg_cnt[14-m : 12-m] when m is 0 to 11, and c = eg_cnt[2:0] when m is 12 or more.
+ - Pattern (8 bits, written with bit 7 first): when rate[5:4] = 11: the pattern is 11111111 if rate[5:2] = 1111 and attack = 1; otherwise it is chosen by rate[1:0]: 00 -> 00000000, 01 -> 10001000, 10 -> 10101010, 11 -> 11101110. When rate[5:4] is not 11: the pattern is 11111110 if rate[5:2] = 0000 and attack = 0; otherwise by rate[1:0]: 00 -> 10101010, 01 -> 11101010, 10 -> 11101110, 11 -> 11111110.
+ - step = 0 when rate[5:1] = 00000; otherwise step = bit number c of the pattern.
+ - cnt_lsb = c[0], and sum_up = 1 exactly when c[0] differs from cnt_in.

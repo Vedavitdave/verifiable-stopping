@@ -1,0 +1,6 @@
+read_verilog -sv /home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight/ref/gate_reference.v
+hierarchy -check -top TopModule
+proc -norom
+flatten
+opt_clean
+write_json /home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b3/collection-b3-r1/seed_0/zipcpu_iscachable/gate_preflight/preflight/check/reference_elab.json

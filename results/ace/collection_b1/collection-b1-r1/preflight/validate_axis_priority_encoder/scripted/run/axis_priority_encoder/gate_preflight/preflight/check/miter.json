@@ -1,0 +1,750 @@
+{
+  "creator": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+  "modules": {
+    "miter": {
+      "attributes": {
+        "keep": "00000000000000000000000000000001",
+        "top": "00000000000000000000000000000001"
+      },
+      "ports": {
+        "trigger": {
+          "direction": "output",
+          "bits": [ 2 ]
+        },
+        "in_input_unencoded": {
+          "direction": "input",
+          "bits": [ 3, 4, 5, 6 ]
+        },
+        "gate_output_valid": {
+          "direction": "output",
+          "bits": [ 7 ]
+        },
+        "gold_output_valid": {
+          "direction": "output",
+          "bits": [ 8 ]
+        },
+        "gate_output_encoded": {
+          "direction": "output",
+          "bits": [ 9, 10 ]
+        },
+        "gold_output_encoded": {
+          "direction": "output",
+          "bits": [ 11, 12 ]
+        },
+        "gate_output_unencoded": {
+          "direction": "output",
+          "bits": [ 13, 14, 15, 16 ]
+        },
+        "gold_output_unencoded": {
+          "direction": "output",
+          "bits": [ 17, 18, 19, 20 ]
+        }
+      },
+      "cells": {
+        "$auto$miter.cc:233:create_miter_equiv$47": {
+          "hide_name": 1,
+          "type": "$eqx",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18, 19, 20 ],
+            "B": [ 13, 14, 15, 16 ],
+            "Y": [ 21 ]
+          }
+        },
+        "$auto$miter.cc:233:create_miter_equiv$49": {
+          "hide_name": 1,
+          "type": "$eqx",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 11, 12 ],
+            "B": [ 9, 10 ],
+            "Y": [ 22 ]
+          }
+        },
+        "$auto$miter.cc:233:create_miter_equiv$51": {
+          "hide_name": 1,
+          "type": "$eqx",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 8 ],
+            "B": [ 7 ],
+            "Y": [ 23 ]
+          }
+        },
+        "$auto$miter.cc:263:create_miter_equiv$53": {
+          "hide_name": 1,
+          "type": "$reduce_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21, 22, 23 ],
+            "Y": [ 24 ]
+          }
+        },
+        "$auto$miter.cc:273:create_miter_equiv$55": {
+          "hide_name": 1,
+          "type": "$assert",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "EN": "input"
+          },
+          "connections": {
+            "A": [ 24 ],
+            "EN": [ "1" ]
+          }
+        },
+        "$auto$miter.cc:281:create_miter_equiv$56": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 24 ],
+            "Y": [ 2 ]
+          }
+        },
+        "$flatten\\gate.\\core.$reduce_or$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:63$37": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:63.36-63.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3, 4 ],
+            "Y": [ 25 ]
+          }
+        },
+        "$flatten\\gate.\\core.$reduce_or$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:63$40": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:63.36-63.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5, 6 ],
+            "Y": [ 26 ]
+          }
+        },
+        "$flatten\\gate.\\core.$reduce_or$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:76$43": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:76.40-76.68"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 25, 26 ],
+            "Y": [ 7 ]
+          }
+        },
+        "$flatten\\gate.\\core.$shl$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:90$35": {
+          "hide_name": 1,
+          "type": "$shl",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000001",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:90.27-90.46"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ 9, 10 ],
+            "Y": [ 13, 14, 15, 16, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54 ]
+          }
+        },
+        "$flatten\\gate.\\core.$ternary$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:82$45": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:82.62-82.181"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4, "0" ],
+            "B": [ 6, "1" ],
+            "S": [ 26 ],
+            "Y": [ 9, 10 ]
+          }
+        },
+        "$flatten\\gold.\\core.$reduce_or$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:63$14": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:63.36-63.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3, 4 ],
+            "Y": [ 55 ]
+          }
+        },
+        "$flatten\\gold.\\core.$reduce_or$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:63$17": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:63.36-63.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5, 6 ],
+            "Y": [ 56 ]
+          }
+        },
+        "$flatten\\gold.\\core.$reduce_or$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:76$20": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:76.40-76.68"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 55, 56 ],
+            "Y": [ 8 ]
+          }
+        },
+        "$flatten\\gold.\\core.$shl$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:90$12": {
+          "hide_name": 1,
+          "type": "$shl",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000001",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:90.27-90.46"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ 11, 12 ],
+            "Y": [ 17, 18, 19, 20, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84 ]
+          }
+        },
+        "$flatten\\gold.\\core.$ternary$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:82$22": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:82.62-82.181"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4, "0" ],
+            "B": [ 6, "1" ],
+            "S": [ 56 ],
+            "Y": [ 11, 12 ]
+          }
+        },
+        "gate": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "module": "gate",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:99.1-101.10",
+            "module_top": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        },
+        "gate.core": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:100.70-100.209",
+            "hdlname": "gate core",
+            "module": "$paramod$95efb9f064d3fdb304fabfd1cd672278f012a843\\pkg_axis_priority_encoder_core",
+            "module_dynports": "00000000000000000000000000000001",
+            "module_hdlname": "pkg_axis_priority_encoder_core",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:36.1-92.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        },
+        "gold": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "module": "gold",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:99.1-101.10",
+            "module_top": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        },
+        "gold.core": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:100.70-100.209",
+            "hdlname": "gold core",
+            "module": "$paramod$95efb9f064d3fdb304fabfd1cd672278f012a843\\pkg_axis_priority_encoder_core",
+            "module_dynports": "00000000000000000000000000000001",
+            "module_hdlname": "pkg_axis_priority_encoder_core",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:36.1-92.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        }
+      },
+      "netnames": {
+        "$auto$miter.cc:241:create_miter_equiv$48": {
+          "hide_name": 1,
+          "bits": [ 21 ],
+          "attributes": {
+          }
+        },
+        "$auto$miter.cc:241:create_miter_equiv$50": {
+          "hide_name": 1,
+          "bits": [ 22 ],
+          "attributes": {
+          }
+        },
+        "$auto$miter.cc:241:create_miter_equiv$52": {
+          "hide_name": 1,
+          "bits": [ 23 ],
+          "attributes": {
+          }
+        },
+        "$auto$miter.cc:268:create_miter_equiv$54": {
+          "hide_name": 1,
+          "bits": [ 24 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\gate.\\core.$shl$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:90$35_Y": {
+          "hide_name": 1,
+          "bits": [ 13, 14, 15, 16, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54 ],
+          "signed": 1,
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:90.27-90.46"
+          }
+        },
+        "$flatten\\gold.\\core.$shl$/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:90$12_Y": {
+          "hide_name": 1,
+          "bits": [ 17, 18, 19, 20, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84 ],
+          "signed": 1,
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:90.27-90.46"
+          }
+        },
+        "gate.core.input_padded": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6 ],
+          "attributes": {
+            "hdlname": "gate core input_padded",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:53.14-53.26"
+          }
+        },
+        "gate.core.input_unencoded": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6 ],
+          "attributes": {
+            "hdlname": "gate core input_unencoded",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:43.37-43.52"
+          }
+        },
+        "gate.core.output_encoded": {
+          "hide_name": 0,
+          "bits": [ 9, 10 ],
+          "attributes": {
+            "hdlname": "gate core output_encoded",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:45.37-45.51"
+          }
+        },
+        "gate.core.output_unencoded": {
+          "hide_name": 0,
+          "bits": [ 13, 14, 15, 16 ],
+          "attributes": {
+            "hdlname": "gate core output_unencoded",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:46.37-46.53"
+          }
+        },
+        "gate.core.output_valid": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "hdlname": "gate core output_valid",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:44.37-44.49"
+          }
+        },
+        "gate.core.stage_enc[0]": {
+          "hide_name": 0,
+          "bits": [ 4, 6 ],
+          "attributes": {
+            "hdlname": "gate core stage_enc[0]",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:56.16-56.25"
+          }
+        },
+        "gate.core.stage_enc[1]": {
+          "hide_name": 0,
+          "bits": [ 9, 10 ],
+          "attributes": {
+            "hdlname": "gate core stage_enc[1]",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:56.16-56.25"
+          }
+        },
+        "gate.core.stage_valid[0]": {
+          "hide_name": 0,
+          "bits": [ 25, 26 ],
+          "attributes": {
+            "hdlname": "gate core stage_valid[0]",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:55.16-55.27"
+          }
+        },
+        "gate.core.stage_valid[1]": {
+          "hide_name": 0,
+          "bits": [ 7, "x" ],
+          "attributes": {
+            "hdlname": "gate core stage_valid[1]",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:55.16-55.27"
+          }
+        },
+        "gate.input_unencoded": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6 ],
+          "attributes": {
+            "hdlname": "gate input_unencoded",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:99.30-99.45"
+          }
+        },
+        "gate.output_encoded": {
+          "hide_name": 0,
+          "bits": [ 9, 10 ],
+          "attributes": {
+            "hdlname": "gate output_encoded",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:99.81-99.95"
+          }
+        },
+        "gate.output_unencoded": {
+          "hide_name": 0,
+          "bits": [ 13, 14, 15, 16 ],
+          "attributes": {
+            "hdlname": "gate output_unencoded",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:99.110-99.126"
+          }
+        },
+        "gate.output_valid": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "hdlname": "gate output_valid",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight_src/gate_reference.v:99.54-99.66"
+          }
+        },
+        "gate_output_encoded": {
+          "hide_name": 0,
+          "bits": [ 9, 10 ],
+          "attributes": {
+          }
+        },
+        "gate_output_unencoded": {
+          "hide_name": 0,
+          "bits": [ 13, 14, 15, 16 ],
+          "attributes": {
+          }
+        },
+        "gate_output_valid": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+          }
+        },
+        "gold.core.input_padded": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6 ],
+          "attributes": {
+            "hdlname": "gold core input_padded",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:53.14-53.26"
+          }
+        },
+        "gold.core.input_unencoded": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6 ],
+          "attributes": {
+            "hdlname": "gold core input_unencoded",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:43.37-43.52"
+          }
+        },
+        "gold.core.output_encoded": {
+          "hide_name": 0,
+          "bits": [ 11, 12 ],
+          "attributes": {
+            "hdlname": "gold core output_encoded",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:45.37-45.51"
+          }
+        },
+        "gold.core.output_unencoded": {
+          "hide_name": 0,
+          "bits": [ 17, 18, 19, 20 ],
+          "attributes": {
+            "hdlname": "gold core output_unencoded",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:46.37-46.53"
+          }
+        },
+        "gold.core.output_valid": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+            "hdlname": "gold core output_valid",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:44.37-44.49"
+          }
+        },
+        "gold.core.stage_enc[0]": {
+          "hide_name": 0,
+          "bits": [ 4, 6 ],
+          "attributes": {
+            "hdlname": "gold core stage_enc[0]",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:56.16-56.25"
+          }
+        },
+        "gold.core.stage_enc[1]": {
+          "hide_name": 0,
+          "bits": [ 11, 12 ],
+          "attributes": {
+            "hdlname": "gold core stage_enc[1]",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:56.16-56.25"
+          }
+        },
+        "gold.core.stage_valid[0]": {
+          "hide_name": 0,
+          "bits": [ 55, 56 ],
+          "attributes": {
+            "hdlname": "gold core stage_valid[0]",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:55.16-55.27"
+          }
+        },
+        "gold.core.stage_valid[1]": {
+          "hide_name": 0,
+          "bits": [ 8, "x" ],
+          "attributes": {
+            "hdlname": "gold core stage_valid[1]",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:55.16-55.27"
+          }
+        },
+        "gold.input_unencoded": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6 ],
+          "attributes": {
+            "hdlname": "gold input_unencoded",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:99.30-99.45"
+          }
+        },
+        "gold.output_encoded": {
+          "hide_name": 0,
+          "bits": [ 11, 12 ],
+          "attributes": {
+            "hdlname": "gold output_encoded",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:99.81-99.95"
+          }
+        },
+        "gold.output_unencoded": {
+          "hide_name": 0,
+          "bits": [ 17, 18, 19, 20 ],
+          "attributes": {
+            "hdlname": "gold output_unencoded",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:99.110-99.126"
+          }
+        },
+        "gold.output_valid": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+            "hdlname": "gold output_valid",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/collection_b1/collection-b1-r1/preflight/validate_axis_priority_encoder/scripted/run/axis_priority_encoder/gate_preflight/preflight/ref/gate_reference.v:99.54-99.66"
+          }
+        },
+        "gold_output_encoded": {
+          "hide_name": 0,
+          "bits": [ 11, 12 ],
+          "attributes": {
+          }
+        },
+        "gold_output_unencoded": {
+          "hide_name": 0,
+          "bits": [ 17, 18, 19, 20 ],
+          "attributes": {
+          }
+        },
+        "gold_output_valid": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+          }
+        },
+        "in_input_unencoded": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6 ],
+          "attributes": {
+          }
+        },
+        "trigger": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+          }
+        }
+      }
+    }
+  }
+}

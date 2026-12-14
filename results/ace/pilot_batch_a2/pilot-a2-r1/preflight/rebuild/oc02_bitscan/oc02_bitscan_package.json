@@ -1,0 +1,125 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "behaviour specified for binary (0/1) inputs only"
+    }
+  },
+  "files": {
+    "oc02_bitscan_gate.json": "878d7aec1a170f7a6ebe67bddd0a73e38fb8088fd01d3a3d9f9de27a9573575c",
+    "oc02_bitscan_prompt.txt": "2ccd92e5b84b44abb1a416b8e2f829d72703d2997c086cbcf54f5a77069b4f68",
+    "oc02_bitscan_ref.sv": "eaa59456f78109e503e7acaa0e17d13ae265b594af8a158b316f972f45f7fc2c",
+    "oc02_bitscan_test.sv": "1048e4b783cd34d1a7549d1a127165d95316861c60f3007a82eb89864fc7f83f"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "in",
+        "width": 16
+      },
+      {
+        "direction": "output",
+        "name": "out",
+        "width": 16
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v3",
+  "packager": "task_packager/v3",
+  "problem_id": "oc02_bitscan",
+  "provenance": {
+    "checker_audit": "none: not in audit-r1; this package validation is its first checker check",
+    "license": "LGPL, declared on the project overview page; the file has no licence header",
+    "local_file": "external_sources/opencores_pilot/OC-02_bitscan/bitscan.v",
+    "oc_id": "OC-02",
+    "prior_use": "none known (screened only)",
+    "project": "priority_encoder",
+    "project_url": "https://opencores.org/projects/priority_encoder",
+    "screening_record": "docs/opencores_pilot_manifest.md (OC-02)",
+    "source": "OpenCores",
+    "source_sha256": "188f2b38821f52cc42af5680d4e2a7c0731eacd7974f1e1c8255f76bfef62c41",
+    "upstream_file": "bitscan.v, trunk Rev 2 (2015-09-10; subdirectory not recorded in the screening manifest)"
+  },
+  "reference": {
+    "core_module_name": "pkg_oc02_bitscan_core",
+    "parameters": {
+      "WIDTH": 16
+    },
+    "top": "bitscan",
+    "wrapper_note": "RefModule exposes the same zero-based ports as the source and fixes WIDTH=16 (the shipped default) explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "oc02_bitscan.json",
+    "sha256": "331fd12949e4ef83bb90c435544f1ca68333c92ace2e922a34e6cd87228cec36"
+  },
+  "success_contract": {
+    "gate_contract": "formal_gate/v2",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate"
+  },
+  "task_id": "oc02_bitscan",
+  "test": {
+    "input_bits": 16,
+    "mode": "uniform_random",
+    "seed": 588166233,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 0.0078125,
+    "vectors": 512,
+    "vectors_sha256": "a47b3b2ec72d0617c8f171a45c33020c2121a7237d41ef5fe425af0049026461"
+  }
+}

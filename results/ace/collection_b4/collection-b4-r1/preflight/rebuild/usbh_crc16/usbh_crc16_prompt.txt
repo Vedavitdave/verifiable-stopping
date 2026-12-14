@@ -1,0 +1,17 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  crc_i (16 bits)
+ - input  data_i (8 bits)
+ - output crc_o (16 bits)
+
+This circuit performs one byte of the CRC-16 calculation used by USB data packets. It is purely combinational: the outputs depend only on the current inputs. Bit 0 is the least significant bit. Start with c = crc_i XOR data_i, where data_i is placed in the low 8 bits (bits 15 to 8 of c are those of crc_i). Then repeat the following step exactly 8 times: if bit 0 of c is 1, c becomes (c shifted right by one place) XOR A001 (hex); otherwise c becomes c shifted right by one place (a 0 enters at bit 15). crc_o is the final c.
+For example (hex), crc_i = FFFF and data_i = 00 give crc_o = 40BF; crc_i = 0000 and data_i = 01 give C0C1; crc_i = 1234 and data_i = 56 give E993.

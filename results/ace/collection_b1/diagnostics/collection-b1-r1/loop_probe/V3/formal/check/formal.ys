@@ -1,0 +1,20 @@
+read_verilog -sv /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V3/formal/ref/gate_reference.v
+hierarchy -check -top TopModule
+proc -norom
+flatten
+opt_clean
+rename TopModule gold
+design -stash gold
+read_verilog -sv /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V3/candidate.v
+hierarchy -check -top TopModule
+proc -norom
+flatten
+opt_clean
+rename TopModule gate
+design -stash gate
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_outputs -make_assert gold gate miter
+hierarchy -top miter
+write_json /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V3/formal/check/miter.json
+sat -prove-asserts -show-inputs -show-outputs -timeout 60 miter

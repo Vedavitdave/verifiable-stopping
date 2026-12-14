@@ -1,0 +1,53 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  i_cnt_en
+ - input  i_rdata0
+ - input  i_rdata1
+ - input  i_trap
+ - input  i_mret
+ - input  i_mepc
+ - input  i_mtval_pc
+ - input  i_bufreg_q
+ - input  i_bad_pc
+ - input  i_csr_en
+ - input  i_csr_addr (2 bits)
+ - input  i_csr
+ - input  i_rd_wen
+ - input  i_rd_waddr (5 bits)
+ - input  i_ctrl_rd
+ - input  i_alu_rd
+ - input  i_rd_alu_en
+ - input  i_csr_rd
+ - input  i_rd_csr_en
+ - input  i_mem_rd
+ - input  i_rd_mem_en
+ - input  i_rs1_raddr (5 bits)
+ - input  i_rs2_raddr (5 bits)
+ - output o_wreg0 (6 bits)
+ - output o_wreg1 (6 bits)
+ - output o_wen0
+ - output o_wen1
+ - output o_wdata0
+ - output o_wdata1
+ - output o_rreg0 (6 bits)
+ - output o_rreg1 (6 bits)
+ - output o_csr_pc
+ - output o_csr
+ - output o_rs1
+ - output o_rs2
+
+This circuit routes register-file read and write ports for a bit-serial RISC-V core with four extra machine registers. It is purely combinational: the outputs depend only on the current inputs. Multi-bit values are unsigned with bit 0 least significant; values written as 6-digit patterns are binary.
+ - Write data: write_value = (i_rd_alu_en AND i_alu_rd) OR (i_rd_csr_en AND i_csr_rd) OR (i_rd_mem_en AND i_mem_rd) OR i_ctrl_rd. trap_value = i_bad_pc when i_mtval_pc is 1, and i_bufreg_q otherwise. When i_trap is 1: o_wdata0 = trap_value and o_wdata1 = i_mepc. When i_trap is 0: o_wdata0 = write_value and o_wdata1 = i_csr.
+ - Write addresses: when i_trap is 1, o_wreg0 = 100011 and o_wreg1 = 100010. When i_trap is 0, o_wreg0 is i_rd_waddr with a 0 added on top (bit 5 = 0), and o_wreg1 = 1000 followed by i_csr_addr (bits 5 to 2 are 1000, bits 1 to 0 are i_csr_addr).
+ - Write enables: o_wen0 = i_cnt_en AND (i_trap OR (i_rd_wen AND i_rd_waddr is not zero)). o_wen1 = i_cnt_en AND (i_trap OR i_csr_en).
+ - Read addresses: o_rreg0 is i_rs1_raddr with bit 5 = 0. Let q = 1 when i_trap, i_mret and i_csr_en are all 0, and q = 0 otherwise. o_rreg1 bit 5 = NOT q; o_rreg1 bits 4 to 2 = i_rs2_raddr[4:2] when q = 1 and 000 when q = 0; o_rreg1 bit 1 = i_mret OR (i_csr_en AND i_csr_addr[1]) OR (q AND i_rs2_raddr[1]); o_rreg1 bit 0 = i_trap OR (i_csr_en AND i_csr_addr[0]) OR (q AND i_rs2_raddr[0]).
+ - Read data: o_rs1 = i_rdata0; o_rs2 = i_rdata1; o_csr_pc = i_rdata1; o_csr = i_rdata1 AND i_csr_en.

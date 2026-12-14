@@ -1,0 +1,97 @@
+{
+  "per_fold": [
+    {
+      "group": "core_usb_host",
+      "wall_s": 0.059257583001453895,
+      "cpu_s": 0.057071000000000094
+    },
+    {
+      "group": "cvw",
+      "wall_s": 0.05781770899920957,
+      "cpu_s": 0.05781400000000003
+    },
+    {
+      "group": "family:ettus",
+      "wall_s": 0.04380320799828041,
+      "cpu_s": 0.04380000000000006
+    },
+    {
+      "group": "family:gisselquist",
+      "wall_s": 0.09261491700090119,
+      "cpu_s": 0.09260699999999988
+    },
+    {
+      "group": "family:jamieiles",
+      "wall_s": 0.017334957999992184,
+      "cpu_s": 0.017333000000000043
+    },
+    {
+      "group": "family:jotego",
+      "wall_s": 0.03815249999752268,
+      "cpu_s": 0.038149999999999906
+    },
+    {
+      "group": "family:muehlbachler-jku",
+      "wall_s": 0.10849520799820311,
+      "cpu_s": 0.10848100000000027
+    },
+    {
+      "group": "family:or_encoder_overlap",
+      "wall_s": 0.05997849999766913,
+      "cpu_s": 0.05997299999999983
+    },
+    {
+      "group": "family:pulp-platform",
+      "wall_s": 0.044324750000669155,
+      "cpu_s": 0.044319999999999915
+    },
+    {
+      "group": "family:thead",
+      "wall_s": 0.052269499999965774,
+      "cpu_s": 0.052265999999999924
+    },
+    {
+      "group": "opentitan",
+      "wall_s": 0.05850783300047624,
+      "cpu_s": 0.058499999999999996
+    },
+    {
+      "group": "present_encryptor",
+      "wall_s": 0.03177574999790522,
+      "cpu_s": 0.031774999999999665
+    },
+    {
+      "group": "secworks",
+      "wall_s": 0.06016387500130804,
+      "cpu_s": 0.060122999999999927
+    },
+    {
+      "group": "serv",
+      "wall_s": 0.049046167001506547,
+      "cpu_s": 0.0490049999999993
+    },
+    {
+      "group": "verilog-axis",
+      "wall_s": 0.06506862500100397,
+      "cpu_s": 0.0650649999999997
+    },
+    {
+      "group": "verilog_fixed_point_math_library",
+      "wall_s": 0.08340958400003728,
+      "cpu_s": 0.0833339999999998
+    },
+    {
+      "group": "FINAL",
+      "wall_s": 0.06671870900026988
+    }
+  ],
+  "fold_wall_s_median": 0.058162770999842905,
+  "fold_wall_s_total": 0.9220206669961044,
+  "reference": "same-machine 7 Dec: eventual MLP 0.052 s, GBT 0.044 s median per fold",
+  "environment": {
+    "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4"
+  }
+}

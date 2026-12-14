@@ -1,0 +1,15 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  i_addr (32 bits)
+ - output o_cachable
+
+This circuit decides whether a 32-bit address may be cached. It is purely combinational: the output depends only on the current input. Reading i_addr as an unsigned number, o_cachable is 1 exactly when i_addr lies in at least one of these three address ranges, each written in hex with both ends included: 01000000 to 01FFFFFF, 10000000 to 100FFFFF, and 40000000 to 7FFFFFFF. For every other address o_cachable is 0. For example, i_addr = 01000000 and i_addr = 100FFFFF give 1; i_addr = 00FFFFFF, 10100000, 80000000 and 00000000 give 0.

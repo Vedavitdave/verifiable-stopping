@@ -1,0 +1,16 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  X (32 bits)
+ - input  Y (32 bits)
+ - output ClmulResult (32 bits)
+
+This circuit computes the low 32 bits of the carry-less product of X and Y. It is purely combinational: the output depends only on the current inputs. Carry-less multiplication is long multiplication in which the partial products are combined with XOR instead of addition, so no carries are produced. Exactly: for each i from 0 to 31, ClmulResult[i] is the XOR, over every j from 0 to i, of (X[j] AND Y[i-j]). Bits of the full product above bit 31 are not output. For example, X = 00000003 and Y = 00000003 (hex) give ClmulResult = 00000005, X = 00000005 and Y = 00000003 give 0000000F, and X = 80000000 and Y = 00000002 give 00000000.

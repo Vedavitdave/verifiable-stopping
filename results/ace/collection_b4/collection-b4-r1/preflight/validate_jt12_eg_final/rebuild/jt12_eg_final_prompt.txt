@@ -1,0 +1,26 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  lfo_mod (7 bits)
+ - input  amsen
+ - input  ams (2 bits)
+ - input  tl (7 bits)
+ - input  eg_pure_in (10 bits)
+ - input  ssg_inv
+ - output eg_limited (10 bits)
+
+This circuit computes the final attenuation of an FM-synthesis envelope, including amplitude modulation and total level. It is purely combinational: the outputs depend only on the current inputs. All values are unsigned; bit 0 is the least significant bit.
+ - Let v = lfo_mod[5:0] when lfo_mod[6] is 0, and v = 63 - lfo_mod[5:0] when lfo_mod[6] is 1.
+ - The modulation amount a is 0 when amsen is 0. When amsen is 1: a = 0 when ams = 00, a = v / 4 rounded down when ams = 01, a = v when ams = 10, and a = 2 * v when ams = 11 (ams written in binary).
+ - Let e = eg_pure_in when ssg_inv is 0, and e = (512 - eg_pure_in) modulo 1024 when ssg_inv is 1.
+ - Let s = 8 * tl + e + a, computed exactly (no bits dropped).
+ - eg_limited = s when s is less than 1024, and 1023 otherwise.
+For example, lfo_mod = 70, amsen = 1, ams = 11 (binary), tl = 10, eg_pure_in = 100, ssg_inv = 0 (other values in hex) give eg_limited = 19E (hex); tl = 7F with the same other inputs gives 3FF; eg_pure_in = 300 and ssg_inv = 1 with tl = 0 and amsen = 0 give 300.

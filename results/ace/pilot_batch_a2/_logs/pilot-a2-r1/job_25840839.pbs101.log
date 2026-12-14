@@ -1,0 +1,360 @@
+=== job start: Fri Oct 16 17:06:50 +08 2026 ===
+host: x1000c1s5b0n1  job: 25840839.pbs101  batch: pilot-a2-r1
+git HEAD: 2d89ee8fb414c1a5cb7c098f3e8012ae7e2a87ed (= reviewed commit; tracked checkout clean)
+untracked/modified code is checked again by pilot_batch.py (loaded modules + stray code files)
+NVIDIA A100-SXM4-40GB, 40960 MiB, 570.124.06
+=== starting ollama serve (log: /home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/pilot_batch_a2/_logs/pilot-a2-r1/ollama_serve_25840839.pbs101.log) ===
+=== preflight (Fri Oct 16 17:07:12 +08 2026) ===
+{
+ "passed": true,
+ "problems": [],
+ "tools": {
+  "python": "3.11.15",
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "vvp": "Icarus Verilog runtime version 13.0 (stable) (v13_0)",
+  "yosys": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]"
+ },
+ "ollama": {
+  "ollama": "0.33.1",
+  "model": "qwen2.5-coder:7b",
+  "model_present": true,
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "model_details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "qwen2",
+   "families": [
+    "qwen2"
+   ],
+   "parameter_size": "7.6B",
+   "quantization_level": "Q4_K_M",
+   "context_length": 32768,
+   "embedding_length": 3584
+  }
+ }
+}
+=== seed 0 (Fri Oct 16 17:07:35 +08 2026) ===
+ACE harness | run seed_0 | 3 problem(s)
+{
+  "termination": {
+    "policy": "fixed",
+    "n": 20
+  },
+  "action_policy": {
+    "policy": "ladder",
+    "monotonic": true,
+    "max_rung": 2,
+    "reset_after_no_improvement": 2,
+    "allow_reason_rung": true,
+    "escalate_on_repeat": true
+  },
+  "hard_cap": 20,
+  "schema_version": 1,
+  "registered_actions": [
+    "initial_generation",
+    "reason_then_generate",
+    "repair_in_place",
+    "reset_resample",
+    "waveform_window"
+  ],
+  "implemented_actions": [
+    "initial_generation",
+    "repair_in_place",
+    "reset_resample",
+    "reason_then_generate"
+  ],
+  "run_id": "seed_0",
+  "seed": 0,
+  "temperature": 0.0,
+  "model": "qwen2.5-coder:7b",
+  "problems": [
+    "oc26_mux4to1",
+    "oc22_gray2bin",
+    "oc02_bitscan"
+  ],
+  "seed_scheme_version": 2,
+  "trajectory_schema_version": 3,
+  "problems_dir": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/external_sources/task_packages/v3",
+  "success_gate": {
+    "contract": "formal_gate/v2",
+    "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
+    "formal_runs_on": "every compiled candidate",
+    "notice_policy": "formal-reject-notice/v1",
+    "notice_text": "FORMAL CHECK: FAILED. The simulation output above reports 0 mismatches on the sampled test vectors, but a formal equivalence check proved that your design's outputs differ from the required behaviour for at least one input that those sampled vectors did not include. The design is not correct yet.",
+    "notice_sha256": "53eaa553e3132869d1add81bc622966ca736196761fb8779fafd9ddbf5d55303",
+    "per_task_settings": "<problem>/gate_config.json",
+    "language_contract": {
+      "contract": "rtl_language/v1",
+      "frontend_unsupported": [
+        "break",
+        "continue",
+        "return",
+        "while"
+      ],
+      "pilot_policy": [
+        "initial",
+        "fork",
+        "join",
+        "join_any",
+        "join_none",
+        "wait",
+        "force",
+        "release",
+        "# (delay)",
+        "## (cycle delay)"
+      ],
+      "system_names": "any $name",
+      "notice_policy": "language-contract-notice/v1",
+      "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+      "probe_reports": {
+        "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+        "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+      },
+      "permitted": "not prohibited by this contract; no guarantee of tool support"
+    },
+    "language_notice_template": "LANGUAGE CHECK (pilot restriction): this candidate was not simulated or formally checked, because it uses construct(s) that this pilot's checking setup does not accept:\n{items}\nThis is a restriction of this pilot, not a finding that the Verilog is invalid or that the design's behaviour is wrong. The candidate counts as one attempt."
+  }
+}
+  oc26_mux4to1: PASS after 1 iteration(s) -- verifier_pass
+  oc22_gray2bin: PASS after 3 iteration(s) -- verifier_pass
+  oc02_bitscan: PASS after 12 iteration(s) -- verifier_pass
+
+3/3 solved | /home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/pilot_batch_a2/pilot-a2-r1/seed_0
+=== seed 1 (Fri Oct 16 17:09:04 +08 2026) ===
+ACE harness | run seed_1 | 3 problem(s)
+{
+  "termination": {
+    "policy": "fixed",
+    "n": 20
+  },
+  "action_policy": {
+    "policy": "ladder",
+    "monotonic": true,
+    "max_rung": 2,
+    "reset_after_no_improvement": 2,
+    "allow_reason_rung": true,
+    "escalate_on_repeat": true
+  },
+  "hard_cap": 20,
+  "schema_version": 1,
+  "registered_actions": [
+    "initial_generation",
+    "reason_then_generate",
+    "repair_in_place",
+    "reset_resample",
+    "waveform_window"
+  ],
+  "implemented_actions": [
+    "initial_generation",
+    "repair_in_place",
+    "reset_resample",
+    "reason_then_generate"
+  ],
+  "run_id": "seed_1",
+  "seed": 1,
+  "temperature": 0.0,
+  "model": "qwen2.5-coder:7b",
+  "problems": [
+    "oc26_mux4to1",
+    "oc22_gray2bin",
+    "oc02_bitscan"
+  ],
+  "seed_scheme_version": 2,
+  "trajectory_schema_version": 3,
+  "problems_dir": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/external_sources/task_packages/v3",
+  "success_gate": {
+    "contract": "formal_gate/v2",
+    "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
+    "formal_runs_on": "every compiled candidate",
+    "notice_policy": "formal-reject-notice/v1",
+    "notice_text": "FORMAL CHECK: FAILED. The simulation output above reports 0 mismatches on the sampled test vectors, but a formal equivalence check proved that your design's outputs differ from the required behaviour for at least one input that those sampled vectors did not include. The design is not correct yet.",
+    "notice_sha256": "53eaa553e3132869d1add81bc622966ca736196761fb8779fafd9ddbf5d55303",
+    "per_task_settings": "<problem>/gate_config.json",
+    "language_contract": {
+      "contract": "rtl_language/v1",
+      "frontend_unsupported": [
+        "break",
+        "continue",
+        "return",
+        "while"
+      ],
+      "pilot_policy": [
+        "initial",
+        "fork",
+        "join",
+        "join_any",
+        "join_none",
+        "wait",
+        "force",
+        "release",
+        "# (delay)",
+        "## (cycle delay)"
+      ],
+      "system_names": "any $name",
+      "notice_policy": "language-contract-notice/v1",
+      "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+      "probe_reports": {
+        "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+        "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+      },
+      "permitted": "not prohibited by this contract; no guarantee of tool support"
+    },
+    "language_notice_template": "LANGUAGE CHECK (pilot restriction): this candidate was not simulated or formally checked, because it uses construct(s) that this pilot's checking setup does not accept:\n{items}\nThis is a restriction of this pilot, not a finding that the Verilog is invalid or that the design's behaviour is wrong. The candidate counts as one attempt."
+  }
+}
+  oc26_mux4to1: PASS after 1 iteration(s) -- verifier_pass
+  oc22_gray2bin: PASS after 4 iteration(s) -- verifier_pass
+  oc02_bitscan: fail after 20 iteration(s) -- hard_safety_cap(20)
+
+2/3 solved | /home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/pilot_batch_a2/pilot-a2-r1/seed_1
+=== seed 2 (Fri Oct 16 17:15:11 +08 2026) ===
+ACE harness | run seed_2 | 3 problem(s)
+{
+  "termination": {
+    "policy": "fixed",
+    "n": 20
+  },
+  "action_policy": {
+    "policy": "ladder",
+    "monotonic": true,
+    "max_rung": 2,
+    "reset_after_no_improvement": 2,
+    "allow_reason_rung": true,
+    "escalate_on_repeat": true
+  },
+  "hard_cap": 20,
+  "schema_version": 1,
+  "registered_actions": [
+    "initial_generation",
+    "reason_then_generate",
+    "repair_in_place",
+    "reset_resample",
+    "waveform_window"
+  ],
+  "implemented_actions": [
+    "initial_generation",
+    "repair_in_place",
+    "reset_resample",
+    "reason_then_generate"
+  ],
+  "run_id": "seed_2",
+  "seed": 2,
+  "temperature": 0.0,
+  "model": "qwen2.5-coder:7b",
+  "problems": [
+    "oc26_mux4to1",
+    "oc22_gray2bin",
+    "oc02_bitscan"
+  ],
+  "seed_scheme_version": 2,
+  "trajectory_schema_version": 3,
+  "problems_dir": "/home/users/ntu/dave0015/verifiable-stopping-pilot-a/external_sources/task_packages/v3",
+  "success_gate": {
+    "contract": "formal_gate/v2",
+    "success_definition": "icarus_pass AND yosys_equivalent on the same candidate",
+    "formal_runs_on": "every compiled candidate",
+    "notice_policy": "formal-reject-notice/v1",
+    "notice_text": "FORMAL CHECK: FAILED. The simulation output above reports 0 mismatches on the sampled test vectors, but a formal equivalence check proved that your design's outputs differ from the required behaviour for at least one input that those sampled vectors did not include. The design is not correct yet.",
+    "notice_sha256": "53eaa553e3132869d1add81bc622966ca736196761fb8779fafd9ddbf5d55303",
+    "per_task_settings": "<problem>/gate_config.json",
+    "language_contract": {
+      "contract": "rtl_language/v1",
+      "frontend_unsupported": [
+        "break",
+        "continue",
+        "return",
+        "while"
+      ],
+      "pilot_policy": [
+        "initial",
+        "fork",
+        "join",
+        "join_any",
+        "join_none",
+        "wait",
+        "force",
+        "release",
+        "# (delay)",
+        "## (cycle delay)"
+      ],
+      "system_names": "any $name",
+      "notice_policy": "language-contract-notice/v1",
+      "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+      "probe_reports": {
+        "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+        "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+      },
+      "permitted": "not prohibited by this contract; no guarantee of tool support"
+    },
+    "language_notice_template": "LANGUAGE CHECK (pilot restriction): this candidate was not simulated or formally checked, because it uses construct(s) that this pilot's checking setup does not accept:\n{items}\nThis is a restriction of this pilot, not a finding that the Verilog is invalid or that the design's behaviour is wrong. The candidate counts as one attempt."
+  }
+}
+  oc26_mux4to1: PASS after 1 iteration(s) -- verifier_pass
+  oc22_gray2bin: PASS after 4 iteration(s) -- verifier_pass
+  oc02_bitscan: PASS after 12 iteration(s) -- verifier_pass
+
+3/3 solved | /home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/pilot_batch_a2/pilot-a2-r1/seed_2
+=== report (Fri Oct 16 17:16:39 +08 2026) ===
+# pilot_batch_a2 report
+
+`/home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/pilot_batch_a2/pilot-a2-r1` · git `2d89ee8fb414` · pipeline ok: **True**
+
+Pipeline validation of 3 small tasks x 3 seeds. Seeds share early candidates at temperature 0. Not a GBT dataset and not an evaluation result.
+
+| Run | Status | Cands | Solved at | 1st Icarus pass | Language rejects | Formal rejects | Tokens | Icarus s | Formal s | Model s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| seed_0/oc02_bitscan | solved | 12 | 12 | 12 | 9 $clog2,break,while | 0 | 28,654 | 0.149 | 0.098 | 48.649 |
+| seed_0/oc22_gray2bin | solved | 3 | 3 | 3 | 0 | 0 | 11,915 | 0.286 | 0.292 | 24.835 |
+| seed_0/oc26_mux4to1 | solved | 1 | 1 | 1 | 0 | 0 | 506 | 0.038 | 0.059 | 13.432 |
+| seed_1/oc02_bitscan | cap | 20 | - | 10 | 14 $clog2,$countones,break,return,while | 2 | 57,434 | 0.758 | 240.593 | 103.473 |
+| seed_1/oc22_gray2bin | solved | 4 | 4 | 4 | 0 | 0 | 10,180 | 0.284 | 0.63 | 18.383 |
+| seed_1/oc26_mux4to1 | solved | 1 | 1 | 1 | 0 | 0 | 505 | 0.107 | 0.058 | 1.128 |
+| seed_2/oc02_bitscan | solved | 12 | 12 | 12 | 8 $clog2,$countz,break,initial,while | 0 | 37,856 | 0.322 | 0.179 | 68.752 |
+| seed_2/oc22_gray2bin | solved | 4 | 4 | 4 | 0 | 0 | 8,895 | 0.265 | 0.591 | 15.022 |
+| seed_2/oc26_mux4to1 | solved | 1 | 1 | 1 | 0 | 0 | 505 | 0.158 | 0.058 | 1.055 |
+
+**Totals:** 9/9 runs; status {'solved': 8, 'cap': 1, 'action_exhausted': 0, 'unresolved': 0, 'interrupted': 0, 'other': 0}; 58 candidates; 31 language rejections (pilot restriction, not functional failures) in 3 runs; 2 formal rejections in 1 runs; 156,450 tokens; model 294.7 s; Icarus 2.37 s; Yosys 242.56 s; truncated calls 0.
+
+**Unresolved (gate halts):** none  
+**Missing runs:** none  
+**Errors:** none  
+**Task identity problems:** none  
+**Config problems:** none
+
+## Dataset adapter (no fitting)
+
+```
+{
+ "ok": true,
+ "problems": [],
+ "rows": 49,
+ "labelled": 49,
+ "censored": 0,
+ "label_counts": {
+  "0": 19,
+  "1": 30
+ },
+ "censor_reasons": {},
+ "terminal_counts": {
+  "success": 8,
+  "cap": 1
+ },
+ "disagreement_counts": {
+  "icarus_pass_formal_counterexample": 2
+ },
+ "note": "pipeline validation only; no model was fitted"
+}
+```
+
+=================== END OF JOB ===================
+git HEAD:   2d89ee8fb414c1a5cb7c098f3e8012ae7e2a87ed (reviewed: 2d89ee8fb414c1a5cb7c098f3e8012ae7e2a87ed)
+model digest pinned: dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364
+batch root: /home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/pilot_batch_a2/pilot-a2-r1
+logs:       /home/users/ntu/dave0015/verifiable-stopping-pilot-a/results/ace/pilot_batch_a2/_logs/pilot-a2-r1
+seed	exit	seconds	started
+0	0	89	2026-10-16T17:07:35+08:00
+1	0	367	2026-10-16T17:09:04+08:00
+2	0	88	2026-10-16T17:15:11+08:00
+report exit: 0   overall: 0
+=== job end: Fri Oct 16 17:16:39 +08 2026 ===
+=== stopping ollama (pid 2966354) ===

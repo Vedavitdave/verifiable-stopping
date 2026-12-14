@@ -1,0 +1,77 @@
+{
+  "parts": {
+    "history_inputs": {
+      "n": 2913,
+      "median_ms": 2.1152079989406047,
+      "p95_ms": 19.42041700021946,
+      "max_ms": 50.7536249988334
+    },
+    "text8_extraction": {
+      "n": 2913,
+      "median_ms": 0.44283400166023057,
+      "p95_ms": 1.2397089994919952,
+      "max_ms": 1.9838750013150275
+    },
+    "tfidf_text_clean": {
+      "n": 2913,
+      "median_ms": 0.049915999625227414,
+      "p95_ms": 0.15158399946813006,
+      "max_ms": 0.41895799949998036
+    },
+    "predict_gbt_history": {
+      "n": 2913,
+      "median_ms": 0.5091250004625181,
+      "p95_ms": 0.5232500006968621,
+      "max_ms": 0.7949580012791557
+    },
+    "predict_mlp_history": {
+      "n": 2913,
+      "median_ms": 0.4896670016023563,
+      "p95_ms": 0.5017090006731451,
+      "max_ms": 0.9536669986118795
+    },
+    "predict_mlp_history_text8": {
+      "n": 2913,
+      "median_ms": 0.49245799891650677,
+      "p95_ms": 0.5047499998909188,
+      "max_ms": 0.5780829997092951
+    },
+    "predict_mlp_history_tfidf": {
+      "n": 2913,
+      "median_ms": 0.7423329989251215,
+      "p95_ms": 0.7677089997741859,
+      "max_ms": 0.8778339997661533
+    }
+  },
+  "full_per_decision": {
+    "gbt_history": {
+      "n": 2913,
+      "median_ms": 2.625582998007303,
+      "p95_ms": 19.947083999795723,
+      "max_ms": 51.26741699859849
+    },
+    "mlp_history": {
+      "n": 2913,
+      "median_ms": 2.6057910017698305,
+      "p95_ms": 19.919292000849964,
+      "max_ms": 51.24362499918789
+    },
+    "mlp_history_text8": {
+      "n": 2913,
+      "median_ms": 3.523625002344488,
+      "p95_ms": 21.173417000682093,
+      "max_ms": 52.932332999262144
+    },
+    "mlp_history_tfidf": {
+      "n": 2913,
+      "median_ms": 2.922499999840511,
+      "p95_ms": 20.233916000506724,
+      "max_ms": 51.54312499871594
+    }
+  },
+  "environment": {
+    "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6"
+  },
+  "note": "Warm process, records already in memory; full = history inputs (+ text8 extraction or TF-IDF cleaning) + prediction (TF-IDF prediction includes vectorise+SVD+scale+MLP), summed per decision. Excludes process start-up, disk reads and all LLM calls (the reflection itself is already paid in every arm)."
+}

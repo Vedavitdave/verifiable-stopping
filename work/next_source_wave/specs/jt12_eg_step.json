@@ -1,0 +1,171 @@
+{
+ "schema": "task_spec/v1",
+ "task_id": "jt12_eg_step",
+ "provenance": {
+  "source": "GitHub",
+  "project": "jt12",
+  "project_url": "https://github.com/jotego/jt12",
+  "commit": "efa4068a12c9771643fb98bcaaea58c860f5b000",
+  "audit_id": "JT12-EG-STEP",
+  "upstream_file": "hdl/jt12_eg_step.v",
+  "local_file": "external_sources/source_audit/jt12/efa4068a12c9/hdl/jt12_eg_step.v",
+  "source_sha256": "621a9723cb9c73a85dce91f72ca7612c0108d00d99574362d2d5e52076867364",
+  "license": "GPL-3.0-or-later",
+  "license_evidence": "LICENSE + per-file GPL header",
+  "screening_record": "work/next_source_wave/r5_offline.json",
+  "relationship_group": "jotego",
+  "relationship_note": "fills jt12 to the cap of 4; jotego group"
+ },
+ "reference": {
+  "top": "jt12_eg_step",
+  "parameters": {},
+  "core_module_name": "pkg_jt12_eg_step_core",
+  "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+ },
+ "interface": [
+  {
+   "name": "attack",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "base_rate",
+   "direction": "input",
+   "width": 5
+  },
+  {
+   "name": "keycode",
+   "direction": "input",
+   "width": 5
+  },
+  {
+   "name": "eg_cnt",
+   "direction": "input",
+   "width": 15
+  },
+  {
+   "name": "cnt_in",
+   "direction": "input",
+   "width": 1
+  },
+  {
+   "name": "ks",
+   "direction": "input",
+   "width": 2
+  },
+  {
+   "name": "cnt_lsb",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "step",
+   "direction": "output",
+   "width": 1
+  },
+  {
+   "name": "rate",
+   "direction": "output",
+   "width": 6
+  },
+  {
+   "name": "sum_up",
+   "direction": "output",
+   "width": 1
+  }
+ ],
+ "description": "This circuit computes the envelope rate of an FM-synthesis operator and decides whether the envelope advances on the current tick. It is purely combinational: the outputs depend only on the current inputs. All values are unsigned; bit 0 is the least significant bit.\n - Rate: p = 0 when base_rate = 0. Otherwise p = 2*base_rate + (keycode divided by 2^(3 - ks), rounded down), i.e. keycode / 8 when ks = 0, keycode / 4 when ks = 1, keycode / 2 when ks = 2 and keycode itself when ks = 3. rate (6 bits) = 63 when p >= 64, and p otherwise.\n - Selector: m = rate[5:2] + 1 when attack is 1, and m = rate[5:2] when attack is 0 (so m is 0 to 16).\n - Tick field: c (3 bits) = eg_cnt[14-m : 12-m] when m is 0 to 11, and c = eg_cnt[2:0] when m is 12 or more.\n - Pattern (8 bits, written with bit 7 first): when rate[5:4] = 11: the pattern is 11111111 if rate[5:2] = 1111 and attack = 1; otherwise it is chosen by rate[1:0]: 00 -> 00000000, 01 -> 10001000, 10 -> 10101010, 11 -> 11101110. When rate[5:4] is not 11: the pattern is 11111110 if rate[5:2] = 0000 and attack = 0; otherwise by rate[1:0]: 00 -> 10101010, 01 -> 11101010, 10 -> 11101110, 11 -> 11111110.\n - step = 0 when rate[5:1] = 00000; otherwise step = bit number c of the pattern.\n - cnt_lsb = c[0], and sum_up = 1 exactly when c[0] differs from cnt_in.",
+ "test": {
+  "max_random_vectors": 512,
+  "rule": "vector_rule/v1 directed patterns then 512 seeded random inputs",
+  "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)"
+ },
+ "gate": {
+  "solver_timeout_s": 60,
+  "wall_timeout_s": 120,
+  "expected_parameters": {}
+ },
+ "formal_available_at_evaluation": true,
+ "validation_candidates": [
+  {
+   "id": "P1",
+   "expect": "correct",
+   "kind": "semantic_rewrite",
+   "description": "rate, selector, field and pattern written out",
+   "code": "module TopModule(input attack, input [4:0] base_rate, input [4:0] keycode, input [14:0] eg_cnt, input cnt_in, input [1:0] ks, output cnt_lsb, output step, output [5:0] rate, output sum_up);\n  wire [6:0] p = (base_rate == 5'd0) ? 7'd0 :\n                 (ks == 2'd3) ? {1'b0, base_rate, 1'b0} + {2'b0, keycode} :\n                 (ks == 2'd2) ? {1'b0, base_rate, 1'b0} + {3'b0, keycode[4:1]} :\n                 (ks == 2'd1) ? {1'b0, base_rate, 1'b0} + {4'b0, keycode[4:2]} :\n                                {1'b0, base_rate, 1'b0} + {5'b0, keycode[4:3]};\n  assign rate = p[6] ? 6'd63 : p[5:0];\n  wire [4:0] m = attack ? {1'b0, rate[5:2]} + 5'd1 : {1'b0, rate[5:2]};\n  reg [2:0] c;\n  always @(*) begin\n    case (m)\n      5'd0: c = eg_cnt[14:12];\n      5'd1: c = eg_cnt[13:11];\n      5'd2: c = eg_cnt[12:10];\n      5'd3: c = eg_cnt[11:9];\n      5'd4: c = eg_cnt[10:8];\n      5'd5: c = eg_cnt[9:7];\n      5'd6: c = eg_cnt[8:6];\n      5'd7: c = eg_cnt[7:5];\n      5'd8: c = eg_cnt[6:4];\n      5'd9: c = eg_cnt[5:3];\n      5'd10: c = eg_cnt[4:2];\n      5'd11: c = eg_cnt[3:1];\n      default: c = eg_cnt[2:0];\n    endcase\n  end\n  reg [7:0] pat;\n  always @(*) begin\n    if (rate[5:4] == 2'b11) begin\n      if (rate[5:2] == 4'hF && attack) pat = 8'b11111111;\n      else if (rate[1:0] == 2'd0) pat = 8'b00000000;\n      else if (rate[1:0] == 2'd1) pat = 8'b10001000;\n      else if (rate[1:0] == 2'd2) pat = 8'b10101010;\n      else pat = 8'b11101110;\n    end else begin\n      if (rate[5:2] == 4'd0 && !attack) pat = 8'b11111110;\n      else if (rate[1:0] == 2'd0) pat = 8'b10101010;\n      else if (rate[1:0] == 2'd1) pat = 8'b11101010;\n      else if (rate[1:0] == 2'd2) pat = 8'b11101110;\n      else pat = 8'b11111110;\n    end\n  end\n  assign step = (rate[5:1] == 5'd0) ? 1'b0 : pat[c];\n  assign cnt_lsb = c[0];\n  assign sum_up = c[0] != cnt_in;\nendmodule\n"
+  },
+  {
+   "id": "W1",
+   "expect": "wrong",
+   "kind": "ks_reversed",
+   "description": "the keycode scaling uses ks in reverse order",
+   "code": "module TopModule(input attack, input [4:0] base_rate, input [4:0] keycode, input [14:0] eg_cnt, input cnt_in, input [1:0] ks, output cnt_lsb, output step, output [5:0] rate, output sum_up);\n  wire [6:0] p = (base_rate == 5'd0) ? 7'd0 :\n                 (ks == 2'd3) ? {1'b0, base_rate, 1'b0} + {5'b0, keycode[4:3]} :\n                 (ks == 2'd2) ? {1'b0, base_rate, 1'b0} + {4'b0, keycode[4:2]} :\n                 (ks == 2'd1) ? {1'b0, base_rate, 1'b0} + {3'b0, keycode[4:1]} :\n                                {1'b0, base_rate, 1'b0} + {2'b0, keycode};\n  assign rate = p[6] ? 6'd63 : p[5:0];\n  wire [4:0] m = attack ? {1'b0, rate[5:2]} + 5'd1 : {1'b0, rate[5:2]};\n  reg [2:0] c;\n  always @(*) begin\n    case (m)\n      5'd0: c = eg_cnt[14:12];\n      5'd1: c = eg_cnt[13:11];\n      5'd2: c = eg_cnt[12:10];\n      5'd3: c = eg_cnt[11:9];\n      5'd4: c = eg_cnt[10:8];\n      5'd5: c = eg_cnt[9:7];\n      5'd6: c = eg_cnt[8:6];\n      5'd7: c = eg_cnt[7:5];\n      5'd8: c = eg_cnt[6:4];\n      5'd9: c = eg_cnt[5:3];\n      5'd10: c = eg_cnt[4:2];\n      5'd11: c = eg_cnt[3:1];\n      default: c = eg_cnt[2:0];\n    endcase\n  end\n  reg [7:0] pat;\n  always @(*) begin\n    if (rate[5:4] == 2'b11) begin\n      if (rate[5:2] == 4'hF && attack) pat = 8'b11111111;\n      else if (rate[1:0] == 2'd0) pat = 8'b00000000;\n      else if (rate[1:0] == 2'd1) pat = 8'b10001000;\n      else if (rate[1:0] == 2'd2) pat = 8'b10101010;\n      else pat = 8'b11101110;\n    end else begin\n      if (rate[5:2] == 4'd0 && !attack) pat = 8'b11111110;\n      else if (rate[1:0] == 2'd0) pat = 8'b10101010;\n      else if (rate[1:0] == 2'd1) pat = 8'b11101010;\n      else if (rate[1:0] == 2'd2) pat = 8'b11101110;\n      else pat = 8'b11111110;\n    end\n  end\n  assign step = (rate[5:1] == 5'd0) ? 1'b0 : pat[c];\n  assign cnt_lsb = c[0];\n  assign sum_up = c[0] != cnt_in;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 469,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W2",
+   "expect": "wrong",
+   "kind": "attack_no_increment",
+   "description": "attack does not add 1 to the selector",
+   "code": "module TopModule(input attack, input [4:0] base_rate, input [4:0] keycode, input [14:0] eg_cnt, input cnt_in, input [1:0] ks, output cnt_lsb, output step, output [5:0] rate, output sum_up);\n  wire [6:0] p = (base_rate == 5'd0) ? 7'd0 :\n                 (ks == 2'd3) ? {1'b0, base_rate, 1'b0} + {2'b0, keycode} :\n                 (ks == 2'd2) ? {1'b0, base_rate, 1'b0} + {3'b0, keycode[4:1]} :\n                 (ks == 2'd1) ? {1'b0, base_rate, 1'b0} + {4'b0, keycode[4:2]} :\n                                {1'b0, base_rate, 1'b0} + {5'b0, keycode[4:3]};\n  assign rate = p[6] ? 6'd63 : p[5:0];\n  wire [4:0] m = {1'b0, rate[5:2]};\n  reg [2:0] c;\n  always @(*) begin\n    case (m)\n      5'd0: c = eg_cnt[14:12];\n      5'd1: c = eg_cnt[13:11];\n      5'd2: c = eg_cnt[12:10];\n      5'd3: c = eg_cnt[11:9];\n      5'd4: c = eg_cnt[10:8];\n      5'd5: c = eg_cnt[9:7];\n      5'd6: c = eg_cnt[8:6];\n      5'd7: c = eg_cnt[7:5];\n      5'd8: c = eg_cnt[6:4];\n      5'd9: c = eg_cnt[5:3];\n      5'd10: c = eg_cnt[4:2];\n      5'd11: c = eg_cnt[3:1];\n      default: c = eg_cnt[2:0];\n    endcase\n  end\n  reg [7:0] pat;\n  always @(*) begin\n    if (rate[5:4] == 2'b11) begin\n      if (rate[5:2] == 4'hF && attack) pat = 8'b11111111;\n      else if (rate[1:0] == 2'd0) pat = 8'b00000000;\n      else if (rate[1:0] == 2'd1) pat = 8'b10001000;\n      else if (rate[1:0] == 2'd2) pat = 8'b10101010;\n      else pat = 8'b11101110;\n    end else begin\n      if (rate[5:2] == 4'd0 && !attack) pat = 8'b11111110;\n      else if (rate[1:0] == 2'd0) pat = 8'b10101010;\n      else if (rate[1:0] == 2'd1) pat = 8'b11101010;\n      else if (rate[1:0] == 2'd2) pat = 8'b11101110;\n      else pat = 8'b11111110;\n    end\n  end\n  assign step = (rate[5:1] == 5'd0) ? 1'b0 : pat[c];\n  assign cnt_lsb = c[0];\n  assign sum_up = c[0] != cnt_in;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 93,
+    "basis": "Python models, not tool evidence"
+   }
+  },
+  {
+   "id": "W3",
+   "expect": "wrong",
+   "kind": "step_not_gated",
+   "description": "step is not forced to 0 when rate[5:1] = 0",
+   "code": "module TopModule(input attack, input [4:0] base_rate, input [4:0] keycode, input [14:0] eg_cnt, input cnt_in, input [1:0] ks, output cnt_lsb, output step, output [5:0] rate, output sum_up);\n  wire [6:0] p = (base_rate == 5'd0) ? 7'd0 :\n                 (ks == 2'd3) ? {1'b0, base_rate, 1'b0} + {2'b0, keycode} :\n                 (ks == 2'd2) ? {1'b0, base_rate, 1'b0} + {3'b0, keycode[4:1]} :\n                 (ks == 2'd1) ? {1'b0, base_rate, 1'b0} + {4'b0, keycode[4:2]} :\n                                {1'b0, base_rate, 1'b0} + {5'b0, keycode[4:3]};\n  assign rate = p[6] ? 6'd63 : p[5:0];\n  wire [4:0] m = attack ? {1'b0, rate[5:2]} + 5'd1 : {1'b0, rate[5:2]};\n  reg [2:0] c;\n  always @(*) begin\n    case (m)\n      5'd0: c = eg_cnt[14:12];\n      5'd1: c = eg_cnt[13:11];\n      5'd2: c = eg_cnt[12:10];\n      5'd3: c = eg_cnt[11:9];\n      5'd4: c = eg_cnt[10:8];\n      5'd5: c = eg_cnt[9:7];\n      5'd6: c = eg_cnt[8:6];\n      5'd7: c = eg_cnt[7:5];\n      5'd8: c = eg_cnt[6:4];\n      5'd9: c = eg_cnt[5:3];\n      5'd10: c = eg_cnt[4:2];\n      5'd11: c = eg_cnt[3:1];\n      default: c = eg_cnt[2:0];\n    endcase\n  end\n  reg [7:0] pat;\n  always @(*) begin\n    if (rate[5:4] == 2'b11) begin\n      if (rate[5:2] == 4'hF && attack) pat = 8'b11111111;\n      else if (rate[1:0] == 2'd0) pat = 8'b00000000;\n      else if (rate[1:0] == 2'd1) pat = 8'b10001000;\n      else if (rate[1:0] == 2'd2) pat = 8'b10101010;\n      else pat = 8'b11101110;\n    end else begin\n      if (rate[5:2] == 4'd0 && !attack) pat = 8'b11111110;\n      else if (rate[1:0] == 2'd0) pat = 8'b10101010;\n      else if (rate[1:0] == 2'd1) pat = 8'b11101010;\n      else if (rate[1:0] == 2'd2) pat = 8'b11101110;\n      else pat = 8'b11111110;\n    end\n  end\n  assign step = pat[c];\n  assign cnt_lsb = c[0];\n  assign sum_up = c[0] != cnt_in;\nendmodule\n",
+   "predicted_exposure": {
+    "v5_vectors_distinguishing": 28,
+    "basis": "Python models, not tool evidence"
+   }
+  }
+ ],
+ "description_audit": {
+  "ai_reviews": [],
+  "human_review": {
+   "status": "pending",
+   "reviewer": null,
+   "date": null
+  },
+  "scope": "binary inputs only",
+  "scope_check": [
+   "rate for base_rate = 0 and every ks",
+   "selector incl. attack",
+   "field for m 0..11 and >= 12",
+   "both pattern tables incl. special cases",
+   "step gating; cnt_lsb; sum_up"
+  ],
+  "draft_model_check": {
+   "inputs_checked": 108192,
+   "exhaustive": false,
+   "description_vs_reference_disagreements": 0,
+   "candidates": {
+    "P1": {
+     "expect": "correct",
+     "distinguishing_inputs": 0
+    },
+    "W1": {
+     "expect": "wrong",
+     "distinguishing_inputs": 94740
+    },
+    "W2": {
+     "expect": "wrong",
+     "distinguishing_inputs": 19438
+    },
+    "W3": {
+     "expect": "wrong",
+     "distinguishing_inputs": 2350
+    }
+   }
+  }
+ },
+ "validation_note": "Candidates and Python-model predictions fixed before any tool run (r5). Injected bugs are validation controls only; live collection starts from descriptions."
+}

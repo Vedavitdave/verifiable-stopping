@@ -1,0 +1,5700 @@
+{
+  "reference": {
+    "tokens": 3238237,
+    "tokens_saved": 0,
+    "tokens_saved_percent": 0.0,
+    "candidates": 1051,
+    "successful_problem_runs": 80,
+    "lost_successful_problem_runs": 0,
+    "retained_percent": 100.0,
+    "distinct_tasks_harmed": 0,
+    "harmed_tasks": {},
+    "losses": []
+  },
+  "rules": {
+    "saturation(5)": {
+      "tokens": 1397652,
+      "tokens_saved": 1840585,
+      "tokens_saved_percent": 56.8391072055566,
+      "candidates": 525,
+      "successful_problem_runs": 71,
+      "lost_successful_problem_runs": 9,
+      "retained_percent": 88.75,
+      "distinct_tasks_harmed": 3,
+      "harmed_tasks": {
+        "Prob028_m2014_q4a": {
+          "repeats_lost": 1,
+          "references": [
+            "reference_3"
+          ]
+        },
+        "Prob075_counter_2bc": {
+          "repeats_lost": 4,
+          "references": [
+            "reference_1",
+            "reference_2",
+            "reference_3",
+            "reference_4"
+          ]
+        },
+        "Prob079_fsm3onehot": {
+          "repeats_lost": 4,
+          "references": [
+            "reference_1",
+            "reference_2",
+            "reference_3",
+            "reference_4"
+          ]
+        }
+      },
+      "losses": [
+        {
+          "reference": "reference_1",
+          "task": "Prob075_counter_2bc",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 6
+        },
+        {
+          "reference": "reference_1",
+          "task": "Prob079_fsm3onehot",
+          "reference_solve_iteration": 18,
+          "stop_iteration": 7
+        },
+        {
+          "reference": "reference_2",
+          "task": "Prob075_counter_2bc",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 6
+        },
+        {
+          "reference": "reference_2",
+          "task": "Prob079_fsm3onehot",
+          "reference_solve_iteration": 18,
+          "stop_iteration": 7
+        },
+        {
+          "reference": "reference_3",
+          "task": "Prob028_m2014_q4a",
+          "reference_solve_iteration": 12,
+          "stop_iteration": 6
+        },
+        {
+          "reference": "reference_3",
+          "task": "Prob075_counter_2bc",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 6
+        },
+        {
+          "reference": "reference_3",
+          "task": "Prob079_fsm3onehot",
+          "reference_solve_iteration": 19,
+          "stop_iteration": 7
+        },
+        {
+          "reference": "reference_4",
+          "task": "Prob075_counter_2bc",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 6
+        },
+        {
+          "reference": "reference_4",
+          "task": "Prob079_fsm3onehot",
+          "reference_solve_iteration": 18,
+          "stop_iteration": 7
+        }
+      ]
+    },
+    "saturation(8)": {
+      "tokens": 2228524,
+      "tokens_saved": 1009713,
+      "tokens_saved_percent": 31.18094815172577,
+      "candidates": 753,
+      "successful_problem_runs": 76,
+      "lost_successful_problem_runs": 4,
+      "retained_percent": 95.0,
+      "distinct_tasks_harmed": 1,
+      "harmed_tasks": {
+        "Prob079_fsm3onehot": {
+          "repeats_lost": 4,
+          "references": [
+            "reference_1",
+            "reference_2",
+            "reference_3",
+            "reference_4"
+          ]
+        }
+      },
+      "losses": [
+        {
+          "reference": "reference_1",
+          "task": "Prob079_fsm3onehot",
+          "reference_solve_iteration": 18,
+          "stop_iteration": 10
+        },
+        {
+          "reference": "reference_2",
+          "task": "Prob079_fsm3onehot",
+          "reference_solve_iteration": 18,
+          "stop_iteration": 10
+        },
+        {
+          "reference": "reference_3",
+          "task": "Prob079_fsm3onehot",
+          "reference_solve_iteration": 19,
+          "stop_iteration": 10
+        },
+        {
+          "reference": "reference_4",
+          "task": "Prob079_fsm3onehot",
+          "reference_solve_iteration": 18,
+          "stop_iteration": 10
+        }
+      ]
+    },
+    "stop_on_duplicate": {
+      "tokens": 741250,
+      "tokens_saved": 2496987,
+      "tokens_saved_percent": 77.10945801681594,
+      "candidates": 349,
+      "successful_problem_runs": 56,
+      "lost_successful_problem_runs": 24,
+      "retained_percent": 70.0,
+      "distinct_tasks_harmed": 6,
+      "harmed_tasks": {
+        "Prob023_vector100r": {
+          "repeats_lost": 4,
+          "references": [
+            "reference_1",
+            "reference_2",
+            "reference_3",
+            "reference_4"
+          ]
+        },
+        "Prob028_m2014_q4a": {
+          "repeats_lost": 4,
+          "references": [
+            "reference_1",
+            "reference_2",
+            "reference_3",
+            "reference_4"
+          ]
+        },
+        "Prob035_count1to10": {
+          "repeats_lost": 4,
+          "references": [
+            "reference_1",
+            "reference_2",
+            "reference_3",
+            "reference_4"
+          ]
+        },
+        "Prob079_fsm3onehot": {
+          "repeats_lost": 4,
+          "references": [
+            "reference_1",
+            "reference_2",
+            "reference_3",
+            "reference_4"
+          ]
+        },
+        "Prob083_mt2015_q4b": {
+          "repeats_lost": 4,
+          "references": [
+            "reference_1",
+            "reference_2",
+            "reference_3",
+            "reference_4"
+          ]
+        },
+        "Prob131_mt2015_q4": {
+          "repeats_lost": 4,
+          "references": [
+            "reference_1",
+            "reference_2",
+            "reference_3",
+            "reference_4"
+          ]
+        }
+      },
+      "losses": [
+        {
+          "reference": "reference_1",
+          "task": "Prob023_vector100r",
+          "reference_solve_iteration": 6,
+          "stop_iteration": 2
+        },
+        {
+          "reference": "reference_1",
+          "task": "Prob028_m2014_q4a",
+          "reference_solve_iteration": 8,
+          "stop_iteration": 4
+        },
+        {
+          "reference": "reference_1",
+          "task": "Prob035_count1to10",
+          "reference_solve_iteration": 5,
+          "stop_iteration": 3
+        },
+        {
+          "reference": "reference_1",
+          "task": "Prob079_fsm3onehot",
+          "reference_solve_iteration": 18,
+          "stop_iteration": 2
+        },
+        {
+          "reference": "reference_1",
+          "task": "Prob083_mt2015_q4b",
+          "reference_solve_iteration": 6,
+          "stop_iteration": 2
+        },
+        {
+          "reference": "reference_1",
+          "task": "Prob131_mt2015_q4",
+          "reference_solve_iteration": 3,
+          "stop_iteration": 2
+        },
+        {
+          "reference": "reference_2",
+          "task": "Prob023_vector100r",
+          "reference_solve_iteration": 6,
+          "stop_iteration": 2
+        },
+        {
+          "reference": "reference_2",
+          "task": "Prob028_m2014_q4a",
+          "reference_solve_iteration": 8,
+          "stop_iteration": 4
+        },
+        {
+          "reference": "reference_2",
+          "task": "Prob035_count1to10",
+          "reference_solve_iteration": 5,
+          "stop_iteration": 3
+        },
+        {
+          "reference": "reference_2",
+          "task": "Prob079_fsm3onehot",
+          "reference_solve_iteration": 18,
+          "stop_iteration": 4
+        },
+        {
+          "reference": "reference_2",
+          "task": "Prob083_mt2015_q4b",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 3
+        },
+        {
+          "reference": "reference_2",
+          "task": "Prob131_mt2015_q4",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 2
+        },
+        {
+          "reference": "reference_3",
+          "task": "Prob023_vector100r",
+          "reference_solve_iteration": 5,
+          "stop_iteration": 2
+        },
+        {
+          "reference": "reference_3",
+          "task": "Prob028_m2014_q4a",
+          "reference_solve_iteration": 12,
+          "stop_iteration": 4
+        },
+        {
+          "reference": "reference_3",
+          "task": "Prob035_count1to10",
+          "reference_solve_iteration": 5,
+          "stop_iteration": 3
+        },
+        {
+          "reference": "reference_3",
+          "task": "Prob079_fsm3onehot",
+          "reference_solve_iteration": 19,
+          "stop_iteration": 9
+        },
+        {
+          "reference": "reference_3",
+          "task": "Prob083_mt2015_q4b",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 3
+        },
+        {
+          "reference": "reference_3",
+          "task": "Prob131_mt2015_q4",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 2
+        },
+        {
+          "reference": "reference_4",
+          "task": "Prob023_vector100r",
+          "reference_solve_iteration": 5,
+          "stop_iteration": 2
+        },
+        {
+          "reference": "reference_4",
+          "task": "Prob028_m2014_q4a",
+          "reference_solve_iteration": 9,
+          "stop_iteration": 4
+        },
+        {
+          "reference": "reference_4",
+          "task": "Prob035_count1to10",
+          "reference_solve_iteration": 5,
+          "stop_iteration": 3
+        },
+        {
+          "reference": "reference_4",
+          "task": "Prob079_fsm3onehot",
+          "reference_solve_iteration": 18,
+          "stop_iteration": 4
+        },
+        {
+          "reference": "reference_4",
+          "task": "Prob083_mt2015_q4b",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 3
+        },
+        {
+          "reference": "reference_4",
+          "task": "Prob131_mt2015_q4",
+          "reference_solve_iteration": 6,
+          "stop_iteration": 2
+        }
+      ]
+    },
+    "fixed_budget(5)": {
+      "tokens": 949254,
+      "tokens_saved": 2288983,
+      "tokens_saved_percent": 70.68608628707534,
+      "candidates": 411,
+      "successful_problem_runs": 59,
+      "lost_successful_problem_runs": 21,
+      "retained_percent": 73.75,
+      "distinct_tasks_harmed": 6,
+      "harmed_tasks": {
+        "Prob023_vector100r": {
+          "repeats_lost": 2,
+          "references": [
+            "reference_1",
+            "reference_2"
+          ]
+        },
+        "Prob028_m2014_q4a": {
+          "repeats_lost": 4,
+          "references": [
+            "reference_1",
+            "reference_2",
+            "reference_3",
+            "reference_4"
+          ]
+        },
+        "Prob075_counter_2bc": {
+          "repeats_lost": 4,
+          "references": [
+            "reference_1",
+            "reference_2",
+            "reference_3",
+            "reference_4"
+          ]
+        },
+        "Prob079_fsm3onehot": {
+          "repeats_lost": 4,
+          "references": [
+            "reference_1",
+            "reference_2",
+            "reference_3",
+            "reference_4"
+          ]
+        },
+        "Prob083_mt2015_q4b": {
+          "repeats_lost": 4,
+          "references": [
+            "reference_1",
+            "reference_2",
+            "reference_3",
+            "reference_4"
+          ]
+        },
+        "Prob131_mt2015_q4": {
+          "repeats_lost": 3,
+          "references": [
+            "reference_2",
+            "reference_3",
+            "reference_4"
+          ]
+        }
+      },
+      "losses": [
+        {
+          "reference": "reference_1",
+          "task": "Prob023_vector100r",
+          "reference_solve_iteration": 6,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_1",
+          "task": "Prob028_m2014_q4a",
+          "reference_solve_iteration": 8,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_1",
+          "task": "Prob075_counter_2bc",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_1",
+          "task": "Prob079_fsm3onehot",
+          "reference_solve_iteration": 18,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_1",
+          "task": "Prob083_mt2015_q4b",
+          "reference_solve_iteration": 6,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_2",
+          "task": "Prob023_vector100r",
+          "reference_solve_iteration": 6,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_2",
+          "task": "Prob028_m2014_q4a",
+          "reference_solve_iteration": 8,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_2",
+          "task": "Prob075_counter_2bc",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_2",
+          "task": "Prob079_fsm3onehot",
+          "reference_solve_iteration": 18,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_2",
+          "task": "Prob083_mt2015_q4b",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_2",
+          "task": "Prob131_mt2015_q4",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_3",
+          "task": "Prob028_m2014_q4a",
+          "reference_solve_iteration": 12,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_3",
+          "task": "Prob075_counter_2bc",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_3",
+          "task": "Prob079_fsm3onehot",
+          "reference_solve_iteration": 19,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_3",
+          "task": "Prob083_mt2015_q4b",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_3",
+          "task": "Prob131_mt2015_q4",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_4",
+          "task": "Prob028_m2014_q4a",
+          "reference_solve_iteration": 9,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_4",
+          "task": "Prob075_counter_2bc",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_4",
+          "task": "Prob079_fsm3onehot",
+          "reference_solve_iteration": 18,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_4",
+          "task": "Prob083_mt2015_q4b",
+          "reference_solve_iteration": 7,
+          "stop_iteration": 5
+        },
+        {
+          "reference": "reference_4",
+          "task": "Prob131_mt2015_q4",
+          "reference_solve_iteration": 6,
+          "stop_iteration": 5
+        }
+      ]
+    }
+  },
+  "models": {
+    "gbt_history": [
+      {
+        "model": "gbt_history",
+        "cutoff": 0,
+        "tokens": 3238237,
+        "tokens_saved": 0,
+        "tokens_saved_percent": 0.0,
+        "candidates": 1051,
+        "successful_problem_runs": 80,
+        "lost_successful_problem_runs": 0,
+        "retained_percent": 100.0,
+        "distinct_tasks_harmed": 0,
+        "harmed_tasks": {},
+        "losses": []
+      },
+      {
+        "model": "gbt_history",
+        "cutoff": 0.005,
+        "tokens": 3238237,
+        "tokens_saved": 0,
+        "tokens_saved_percent": 0.0,
+        "candidates": 1051,
+        "successful_problem_runs": 80,
+        "lost_successful_problem_runs": 0,
+        "retained_percent": 100.0,
+        "distinct_tasks_harmed": 0,
+        "harmed_tasks": {},
+        "losses": []
+      },
+      {
+        "model": "gbt_history",
+        "cutoff": 0.01,
+        "tokens": 3168772,
+        "tokens_saved": 69465,
+        "tokens_saved_percent": 2.1451487337091137,
+        "candidates": 1035,
+        "successful_problem_runs": 80,
+        "lost_successful_problem_runs": 0,
+        "retained_percent": 100.0,
+        "distinct_tasks_harmed": 0,
+        "harmed_tasks": {},
+        "losses": []
+      },
+      {
+        "model": "gbt_history",
+        "cutoff": 0.02,
+        "tokens": 2092855,
+        "tokens_saved": 1145382,
+        "tokens_saved_percent": 35.37054267491848,
+        "candidates": 753,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 13
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 13
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 14
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 13
+          }
+        ]
+      },
+      {
+        "model": "gbt_history",
+        "cutoff": 0.03,
+        "tokens": 1819235,
+        "tokens_saved": 1419002,
+        "tokens_saved_percent": 43.82020216556108,
+        "candidates": 683,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 12
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          }
+        ]
+      },
+      {
+        "model": "gbt_history",
+        "cutoff": 0.05,
+        "tokens": 1710871,
+        "tokens_saved": 1527366,
+        "tokens_saved_percent": 47.16659095674591,
+        "candidates": 656,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 12
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          }
+        ]
+      },
+      {
+        "model": "gbt_history",
+        "cutoff": 0.075,
+        "tokens": 1551812,
+        "tokens_saved": 1686425,
+        "tokens_saved_percent": 52.078492093074104,
+        "candidates": 610,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          }
+        ]
+      },
+      {
+        "model": "gbt_history",
+        "cutoff": 0.1,
+        "tokens": 1445847,
+        "tokens_saved": 1792390,
+        "tokens_saved_percent": 55.35079736288604,
+        "candidates": 565,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          }
+        ]
+      },
+      {
+        "model": "gbt_history",
+        "cutoff": 0.15,
+        "tokens": 1383979,
+        "tokens_saved": 1854258,
+        "tokens_saved_percent": 57.26134313208082,
+        "candidates": 545,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          }
+        ]
+      },
+      {
+        "model": "gbt_history",
+        "cutoff": 0.2,
+        "tokens": 1364751,
+        "tokens_saved": 1873486,
+        "tokens_saved_percent": 57.855123019099594,
+        "candidates": 541,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          }
+        ]
+      },
+      {
+        "model": "gbt_history",
+        "cutoff": 0.3,
+        "tokens": 1322358,
+        "tokens_saved": 1915879,
+        "tokens_saved_percent": 59.16426129403129,
+        "candidates": 531,
+        "successful_problem_runs": 74,
+        "lost_successful_problem_runs": 6,
+        "retained_percent": 92.5,
+        "distinct_tasks_harmed": 2,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob131_mt2015_q4": {
+            "repeats_lost": 2,
+            "references": [
+              "reference_2",
+              "reference_3"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          }
+        ]
+      },
+      {
+        "model": "gbt_history",
+        "cutoff": 0.5,
+        "tokens": 1137603,
+        "tokens_saved": 2100634,
+        "tokens_saved_percent": 64.86968063177586,
+        "candidates": 472,
+        "successful_problem_runs": 67,
+        "lost_successful_problem_runs": 13,
+        "retained_percent": 83.75,
+        "distinct_tasks_harmed": 5,
+        "harmed_tasks": {
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 1,
+            "references": [
+              "reference_3"
+            ]
+          },
+          "Prob075_counter_2bc": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob100_fsm3comb": {
+            "repeats_lost": 1,
+            "references": [
+              "reference_1"
+            ]
+          },
+          "Prob131_mt2015_q4": {
+            "repeats_lost": 3,
+            "references": [
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 7
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 5
+          }
+        ]
+      },
+      {
+        "model": "gbt_history",
+        "cutoff": 0.75,
+        "tokens": 570573,
+        "tokens_saved": 2667664,
+        "tokens_saved_percent": 82.38013462263571,
+        "candidates": 291,
+        "successful_problem_runs": 55,
+        "lost_successful_problem_runs": 25,
+        "retained_percent": 68.75,
+        "distinct_tasks_harmed": 8,
+        "harmed_tasks": {
+          "Prob023_vector100r": {
+            "repeats_lost": 1,
+            "references": [
+              "reference_1"
+            ]
+          },
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob035_count1to10": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob075_counter_2bc": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob083_mt2015_q4b": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob100_fsm3comb": {
+            "repeats_lost": 1,
+            "references": [
+              "reference_1"
+            ]
+          },
+          "Prob131_mt2015_q4": {
+            "repeats_lost": 3,
+            "references": [
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 9,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 3
+          }
+        ]
+      },
+      {
+        "model": "gbt_history",
+        "cutoff": 1,
+        "tokens": 152033,
+        "tokens_saved": 3086204,
+        "tokens_saved_percent": 95.30506877662135,
+        "candidates": 120,
+        "successful_problem_runs": 36,
+        "lost_successful_problem_runs": 44,
+        "retained_percent": 45.0,
+        "distinct_tasks_harmed": 11,
+        "harmed_tasks": {
+          "Prob023_vector100r": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob035_count1to10": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob042_vector4": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob049_m2014_q4b": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob075_counter_2bc": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob083_mt2015_q4b": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob100_fsm3comb": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob106_always_nolatches": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob131_mt2015_q4": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob106_always_nolatches",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob106_always_nolatches",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob106_always_nolatches",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 9,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob106_always_nolatches",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          }
+        ]
+      }
+    ],
+    "mlp_history": [
+      {
+        "model": "mlp_history",
+        "cutoff": 0,
+        "tokens": 3238237,
+        "tokens_saved": 0,
+        "tokens_saved_percent": 0.0,
+        "candidates": 1051,
+        "successful_problem_runs": 80,
+        "lost_successful_problem_runs": 0,
+        "retained_percent": 100.0,
+        "distinct_tasks_harmed": 0,
+        "harmed_tasks": {},
+        "losses": []
+      },
+      {
+        "model": "mlp_history",
+        "cutoff": 0.005,
+        "tokens": 2884844,
+        "tokens_saved": 353393,
+        "tokens_saved_percent": 10.91312958254754,
+        "candidates": 965,
+        "successful_problem_runs": 80,
+        "lost_successful_problem_runs": 0,
+        "retained_percent": 100.0,
+        "distinct_tasks_harmed": 0,
+        "harmed_tasks": {},
+        "losses": []
+      },
+      {
+        "model": "mlp_history",
+        "cutoff": 0.01,
+        "tokens": 2590898,
+        "tokens_saved": 647339,
+        "tokens_saved_percent": 19.990476299294954,
+        "candidates": 876,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 16
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 16
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 17
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 16
+          }
+        ]
+      },
+      {
+        "model": "mlp_history",
+        "cutoff": 0.02,
+        "tokens": 2336691,
+        "tokens_saved": 901546,
+        "tokens_saved_percent": 27.840642917735792,
+        "candidates": 808,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 15
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 15
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 16
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 15
+          }
+        ]
+      },
+      {
+        "model": "mlp_history",
+        "cutoff": 0.03,
+        "tokens": 2177064,
+        "tokens_saved": 1061173,
+        "tokens_saved_percent": 32.7700844626258,
+        "candidates": 766,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 13
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 14
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 15
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 14
+          }
+        ]
+      },
+      {
+        "model": "mlp_history",
+        "cutoff": 0.05,
+        "tokens": 2006150,
+        "tokens_saved": 1232087,
+        "tokens_saved_percent": 38.048079865679995,
+        "candidates": 712,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 12
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 11
+          }
+        ]
+      },
+      {
+        "model": "mlp_history",
+        "cutoff": 0.075,
+        "tokens": 1873604,
+        "tokens_saved": 1364633,
+        "tokens_saved_percent": 42.141233022783695,
+        "candidates": 674,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 12
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          }
+        ]
+      },
+      {
+        "model": "mlp_history",
+        "cutoff": 0.1,
+        "tokens": 1718132,
+        "tokens_saved": 1520105,
+        "tokens_saved_percent": 46.94236400856392,
+        "candidates": 637,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          }
+        ]
+      },
+      {
+        "model": "mlp_history",
+        "cutoff": 0.15,
+        "tokens": 1554154,
+        "tokens_saved": 1684083,
+        "tokens_saved_percent": 52.006168788757584,
+        "candidates": 591,
+        "successful_problem_runs": 75,
+        "lost_successful_problem_runs": 5,
+        "retained_percent": 93.75,
+        "distinct_tasks_harmed": 2,
+        "harmed_tasks": {
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 1,
+            "references": [
+              "reference_3"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          }
+        ]
+      },
+      {
+        "model": "mlp_history",
+        "cutoff": 0.2,
+        "tokens": 1444944,
+        "tokens_saved": 1793293,
+        "tokens_saved_percent": 55.37868290677921,
+        "candidates": 564,
+        "successful_problem_runs": 75,
+        "lost_successful_problem_runs": 5,
+        "retained_percent": 93.75,
+        "distinct_tasks_harmed": 2,
+        "harmed_tasks": {
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 1,
+            "references": [
+              "reference_3"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          }
+        ]
+      },
+      {
+        "model": "mlp_history",
+        "cutoff": 0.3,
+        "tokens": 1201961,
+        "tokens_saved": 2036276,
+        "tokens_saved_percent": 62.882241170118185,
+        "candidates": 505,
+        "successful_problem_runs": 74,
+        "lost_successful_problem_runs": 6,
+        "retained_percent": 92.5,
+        "distinct_tasks_harmed": 2,
+        "harmed_tasks": {
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 2,
+            "references": [
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 9
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 9,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          }
+        ]
+      },
+      {
+        "model": "mlp_history",
+        "cutoff": 0.5,
+        "tokens": 999019,
+        "tokens_saved": 2239218,
+        "tokens_saved_percent": 69.14929327285186,
+        "candidates": 439,
+        "successful_problem_runs": 63,
+        "lost_successful_problem_runs": 17,
+        "retained_percent": 78.75,
+        "distinct_tasks_harmed": 5,
+        "harmed_tasks": {
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob075_counter_2bc": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob083_mt2015_q4b": {
+            "repeats_lost": 3,
+            "references": [
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob131_mt2015_q4": {
+            "repeats_lost": 2,
+            "references": [
+              "reference_2",
+              "reference_3"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 9,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 6
+          }
+        ]
+      },
+      {
+        "model": "mlp_history",
+        "cutoff": 0.75,
+        "tokens": 479099,
+        "tokens_saved": 2759138,
+        "tokens_saved_percent": 85.20494330711433,
+        "candidates": 271,
+        "successful_problem_runs": 52,
+        "lost_successful_problem_runs": 28,
+        "retained_percent": 65.0,
+        "distinct_tasks_harmed": 7,
+        "harmed_tasks": {
+          "Prob023_vector100r": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob035_count1to10": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob075_counter_2bc": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob083_mt2015_q4b": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob131_mt2015_q4": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 9,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 2
+          }
+        ]
+      },
+      {
+        "model": "mlp_history",
+        "cutoff": 1,
+        "tokens": 152033,
+        "tokens_saved": 3086204,
+        "tokens_saved_percent": 95.30506877662135,
+        "candidates": 120,
+        "successful_problem_runs": 36,
+        "lost_successful_problem_runs": 44,
+        "retained_percent": 45.0,
+        "distinct_tasks_harmed": 11,
+        "harmed_tasks": {
+          "Prob023_vector100r": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob035_count1to10": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob042_vector4": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob049_m2014_q4b": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob075_counter_2bc": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob083_mt2015_q4b": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob100_fsm3comb": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob106_always_nolatches": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob131_mt2015_q4": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob106_always_nolatches",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob106_always_nolatches",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob106_always_nolatches",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 9,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob106_always_nolatches",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          }
+        ]
+      }
+    ],
+    "mlp_history_text8": [
+      {
+        "model": "mlp_history_text8",
+        "cutoff": 0,
+        "tokens": 3238237,
+        "tokens_saved": 0,
+        "tokens_saved_percent": 0.0,
+        "candidates": 1051,
+        "successful_problem_runs": 80,
+        "lost_successful_problem_runs": 0,
+        "retained_percent": 100.0,
+        "distinct_tasks_harmed": 0,
+        "harmed_tasks": {},
+        "losses": []
+      },
+      {
+        "model": "mlp_history_text8",
+        "cutoff": 0.005,
+        "tokens": 2757907,
+        "tokens_saved": 480330,
+        "tokens_saved_percent": 14.83307120510327,
+        "candidates": 919,
+        "successful_problem_runs": 77,
+        "lost_successful_problem_runs": 3,
+        "retained_percent": 96.25,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 3,
+            "references": [
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 12
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 13
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 12
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_text8",
+        "cutoff": 0.01,
+        "tokens": 2506081,
+        "tokens_saved": 732156,
+        "tokens_saved_percent": 22.609710160189017,
+        "candidates": 853,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 16
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 12
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 13
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 12
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_text8",
+        "cutoff": 0.02,
+        "tokens": 2272935,
+        "tokens_saved": 965302,
+        "tokens_saved_percent": 29.80949201679803,
+        "candidates": 791,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 15
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 12
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 13
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 12
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_text8",
+        "cutoff": 0.03,
+        "tokens": 2155592,
+        "tokens_saved": 1082645,
+        "tokens_saved_percent": 33.433161315864155,
+        "candidates": 756,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 13
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 12
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 12
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 12
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_text8",
+        "cutoff": 0.05,
+        "tokens": 1963449,
+        "tokens_saved": 1274788,
+        "tokens_saved_percent": 39.36672948891635,
+        "candidates": 704,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 12
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 11
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_text8",
+        "cutoff": 0.075,
+        "tokens": 1814447,
+        "tokens_saved": 1423790,
+        "tokens_saved_percent": 43.96806039829698,
+        "candidates": 662,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 12
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_text8",
+        "cutoff": 0.1,
+        "tokens": 1729800,
+        "tokens_saved": 1508437,
+        "tokens_saved_percent": 46.582044489022884,
+        "candidates": 638,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_text8",
+        "cutoff": 0.15,
+        "tokens": 1603818,
+        "tokens_saved": 1634419,
+        "tokens_saved_percent": 50.47249475563401,
+        "candidates": 602,
+        "successful_problem_runs": 74,
+        "lost_successful_problem_runs": 6,
+        "retained_percent": 92.5,
+        "distinct_tasks_harmed": 2,
+        "harmed_tasks": {
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 2,
+            "references": [
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 9,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_text8",
+        "cutoff": 0.2,
+        "tokens": 1375905,
+        "tokens_saved": 1862332,
+        "tokens_saved_percent": 57.510676334066964,
+        "candidates": 550,
+        "successful_problem_runs": 74,
+        "lost_successful_problem_runs": 6,
+        "retained_percent": 92.5,
+        "distinct_tasks_harmed": 2,
+        "harmed_tasks": {
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 2,
+            "references": [
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 9,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_text8",
+        "cutoff": 0.3,
+        "tokens": 1150897,
+        "tokens_saved": 2087340,
+        "tokens_saved_percent": 64.45914860462653,
+        "candidates": 490,
+        "successful_problem_runs": 74,
+        "lost_successful_problem_runs": 6,
+        "retained_percent": 92.5,
+        "distinct_tasks_harmed": 2,
+        "harmed_tasks": {
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 2,
+            "references": [
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 9,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_text8",
+        "cutoff": 0.5,
+        "tokens": 846754,
+        "tokens_saved": 2391483,
+        "tokens_saved_percent": 73.85138888845998,
+        "candidates": 405,
+        "successful_problem_runs": 62,
+        "lost_successful_problem_runs": 18,
+        "retained_percent": 77.5,
+        "distinct_tasks_harmed": 5,
+        "harmed_tasks": {
+          "Prob023_vector100r": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob075_counter_2bc": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob131_mt2015_q4": {
+            "repeats_lost": 2,
+            "references": [
+              "reference_2",
+              "reference_3"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 9,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_text8",
+        "cutoff": 0.75,
+        "tokens": 495761,
+        "tokens_saved": 2742476,
+        "tokens_saved_percent": 84.69040406863364,
+        "candidates": 288,
+        "successful_problem_runs": 51,
+        "lost_successful_problem_runs": 29,
+        "retained_percent": 63.75,
+        "distinct_tasks_harmed": 8,
+        "harmed_tasks": {
+          "Prob023_vector100r": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob035_count1to10": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob049_m2014_q4b": {
+            "repeats_lost": 1,
+            "references": [
+              "reference_4"
+            ]
+          },
+          "Prob075_counter_2bc": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob083_mt2015_q4b": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob131_mt2015_q4": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 9,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_text8",
+        "cutoff": 1,
+        "tokens": 152033,
+        "tokens_saved": 3086204,
+        "tokens_saved_percent": 95.30506877662135,
+        "candidates": 120,
+        "successful_problem_runs": 36,
+        "lost_successful_problem_runs": 44,
+        "retained_percent": 45.0,
+        "distinct_tasks_harmed": 11,
+        "harmed_tasks": {
+          "Prob023_vector100r": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob035_count1to10": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob042_vector4": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob049_m2014_q4b": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob075_counter_2bc": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob083_mt2015_q4b": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob100_fsm3comb": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob106_always_nolatches": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob131_mt2015_q4": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob106_always_nolatches",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob106_always_nolatches",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob106_always_nolatches",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 9,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob106_always_nolatches",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          }
+        ]
+      }
+    ],
+    "mlp_history_tfidf": [
+      {
+        "model": "mlp_history_tfidf",
+        "cutoff": 0,
+        "tokens": 3238237,
+        "tokens_saved": 0,
+        "tokens_saved_percent": 0.0,
+        "candidates": 1051,
+        "successful_problem_runs": 80,
+        "lost_successful_problem_runs": 0,
+        "retained_percent": 100.0,
+        "distinct_tasks_harmed": 0,
+        "harmed_tasks": {},
+        "losses": []
+      },
+      {
+        "model": "mlp_history_tfidf",
+        "cutoff": 0.005,
+        "tokens": 2872155,
+        "tokens_saved": 366082,
+        "tokens_saved_percent": 11.304978604098464,
+        "candidates": 964,
+        "successful_problem_runs": 80,
+        "lost_successful_problem_runs": 0,
+        "retained_percent": 100.0,
+        "distinct_tasks_harmed": 0,
+        "harmed_tasks": {},
+        "losses": []
+      },
+      {
+        "model": "mlp_history_tfidf",
+        "cutoff": 0.01,
+        "tokens": 2647055,
+        "tokens_saved": 591182,
+        "tokens_saved_percent": 18.25629192674903,
+        "candidates": 901,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 15
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 17
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 18
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 17
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_tfidf",
+        "cutoff": 0.02,
+        "tokens": 2375784,
+        "tokens_saved": 862453,
+        "tokens_saved_percent": 26.633411946068186,
+        "candidates": 830,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 15
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 13
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 14
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 13
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_tfidf",
+        "cutoff": 0.03,
+        "tokens": 2256319,
+        "tokens_saved": 981918,
+        "tokens_saved_percent": 30.322610729233222,
+        "candidates": 794,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 14
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 13
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 14
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 13
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_tfidf",
+        "cutoff": 0.05,
+        "tokens": 2135882,
+        "tokens_saved": 1102355,
+        "tokens_saved_percent": 34.04182584535968,
+        "candidates": 757,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 13
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 13
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 12
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 13
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_tfidf",
+        "cutoff": 0.075,
+        "tokens": 2004667,
+        "tokens_saved": 1233570,
+        "tokens_saved_percent": 38.09387639014686,
+        "candidates": 718,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 12
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 12
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 11
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_tfidf",
+        "cutoff": 0.1,
+        "tokens": 1834775,
+        "tokens_saved": 1403462,
+        "tokens_saved_percent": 43.340311410190175,
+        "candidates": 671,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 11
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_tfidf",
+        "cutoff": 0.15,
+        "tokens": 1674319,
+        "tokens_saved": 1563918,
+        "tokens_saved_percent": 48.29535330490017,
+        "candidates": 623,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 10
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_tfidf",
+        "cutoff": 0.2,
+        "tokens": 1573058,
+        "tokens_saved": 1665179,
+        "tokens_saved_percent": 51.42239434605929,
+        "candidates": 599,
+        "successful_problem_runs": 76,
+        "lost_successful_problem_runs": 4,
+        "retained_percent": 95.0,
+        "distinct_tasks_harmed": 1,
+        "harmed_tasks": {
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 10
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_tfidf",
+        "cutoff": 0.3,
+        "tokens": 1296186,
+        "tokens_saved": 1942051,
+        "tokens_saved_percent": 59.972478851918495,
+        "candidates": 534,
+        "successful_problem_runs": 74,
+        "lost_successful_problem_runs": 6,
+        "retained_percent": 92.5,
+        "distinct_tasks_harmed": 2,
+        "harmed_tasks": {
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 2,
+            "references": [
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 9
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 11
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 9,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_tfidf",
+        "cutoff": 0.5,
+        "tokens": 953969,
+        "tokens_saved": 2284268,
+        "tokens_saved_percent": 70.54048236741166,
+        "candidates": 438,
+        "successful_problem_runs": 66,
+        "lost_successful_problem_runs": 14,
+        "retained_percent": 82.5,
+        "distinct_tasks_harmed": 5,
+        "harmed_tasks": {
+          "Prob023_vector100r": {
+            "repeats_lost": 1,
+            "references": [
+              "reference_2"
+            ]
+          },
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 2,
+            "references": [
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob075_counter_2bc": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob131_mt2015_q4": {
+            "repeats_lost": 3,
+            "references": [
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 9,
+            "stop_iteration": 8
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 6
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 7
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 3
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_tfidf",
+        "cutoff": 0.75,
+        "tokens": 534101,
+        "tokens_saved": 2704136,
+        "tokens_saved_percent": 83.50642649071084,
+        "candidates": 301,
+        "successful_problem_runs": 49,
+        "lost_successful_problem_runs": 31,
+        "retained_percent": 61.25,
+        "distinct_tasks_harmed": 8,
+        "harmed_tasks": {
+          "Prob023_vector100r": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob035_count1to10": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob042_vector4": {
+            "repeats_lost": 3,
+            "references": [
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob075_counter_2bc": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob083_mt2015_q4b": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob131_mt2015_q4": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 3
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 9,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 2
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 4
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 5
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 2
+          }
+        ]
+      },
+      {
+        "model": "mlp_history_tfidf",
+        "cutoff": 1,
+        "tokens": 152033,
+        "tokens_saved": 3086204,
+        "tokens_saved_percent": 95.30506877662135,
+        "candidates": 120,
+        "successful_problem_runs": 36,
+        "lost_successful_problem_runs": 44,
+        "retained_percent": 45.0,
+        "distinct_tasks_harmed": 11,
+        "harmed_tasks": {
+          "Prob023_vector100r": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob028_m2014_q4a": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob035_count1to10": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob042_vector4": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob049_m2014_q4b": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob075_counter_2bc": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob079_fsm3onehot": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob083_mt2015_q4b": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob100_fsm3comb": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob106_always_nolatches": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          },
+          "Prob131_mt2015_q4": {
+            "repeats_lost": 4,
+            "references": [
+              "reference_1",
+              "reference_2",
+              "reference_3",
+              "reference_4"
+            ]
+          }
+        },
+        "losses": [
+          {
+            "reference": "reference_1",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob106_always_nolatches",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_1",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 8,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob106_always_nolatches",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_2",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 12,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 19,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob106_always_nolatches",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_3",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob023_vector100r",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob028_m2014_q4a",
+            "reference_solve_iteration": 9,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob035_count1to10",
+            "reference_solve_iteration": 5,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob042_vector4",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob049_m2014_q4b",
+            "reference_solve_iteration": 3,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob075_counter_2bc",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob079_fsm3onehot",
+            "reference_solve_iteration": 18,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob083_mt2015_q4b",
+            "reference_solve_iteration": 7,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob100_fsm3comb",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob106_always_nolatches",
+            "reference_solve_iteration": 2,
+            "stop_iteration": 1
+          },
+          {
+            "reference": "reference_4",
+            "task": "Prob131_mt2015_q4",
+            "reference_solve_iteration": 6,
+            "stop_iteration": 1
+          }
+        ]
+      }
+    ]
+  },
+  "cutoff_selected": false
+}

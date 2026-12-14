@@ -1,0 +1,166 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "draft_model_check": {
+        "candidates": {
+          "P1": [
+            "correct",
+            0
+          ],
+          "W1": [
+            "wrong",
+            99642
+          ],
+          "W2": [
+            "wrong",
+            99997
+          ],
+          "W3": [
+            "wrong",
+            99611
+          ]
+        },
+        "description_vs_reference": 0,
+        "universe": 100000
+      },
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "binary inputs only",
+      "scope_check": [
+        "initial XOR with data in the low byte",
+        "8 steps, both branches of the step",
+        "0 shifted in at bit 15"
+      ]
+    }
+  },
+  "files": {
+    "usbh_crc16_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "usbh_crc16_prompt.txt": "3b03e783a89b37b82e66e9db2dc0a9cf1bf2ac027681ba4cc56a310c7d194150",
+    "usbh_crc16_ref.sv": "3e05594b555549bf0640e9d05a8f388b5ab397dfbefea4bbf593bbcd20e9e70d",
+    "usbh_crc16_test.sv": "001a6ea46401d7d612c885741ad9f8f0daa5461ec52d81621d8fe75aa1f52a05"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "crc_i",
+        "width": 16
+      },
+      {
+        "direction": "input",
+        "name": "data_i",
+        "width": 8
+      },
+      {
+        "direction": "output",
+        "name": "crc_o",
+        "width": 16
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "usbh_crc16",
+  "provenance": {
+    "audit_id": "USBH-CRC16",
+    "commit": "81eb9f131dbb434a9047ae074fea5c31ef46ce5d",
+    "license": "GPL-2.0-or-later",
+    "license_evidence": "per-file GPL-2.0-or-later header; repository LICENSE is GPL-3.0",
+    "local_file": "external_sources/source_audit/core_usb_host/81eb9f131dbb/src_v/usbh_crc16.v",
+    "project": "core_usb_host",
+    "project_url": "https://github.com/ultraembedded/core_usb_host",
+    "relationship_group": "core_usb_host",
+    "relationship_note": "author group ultraembedded (riscv, biriscv screened earlier)",
+    "screening_record": "verilog_eval_demo/task_specs/source_audit/r4_offline.json",
+    "source": "GitHub",
+    "source_sha256": "1497ee5ddb0f3ab36ca822e004125bfcfa803b481fcd6aeb069930f238949c19",
+    "upstream_file": "src_v/usbh_crc16.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_usbh_crc16_core",
+    "parameters": {},
+    "top": "usbh_crc16",
+    "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "usbh_crc16.json",
+    "sha256": "2abc58ae785647540b9a1d40ae27b03deb45f2f589804f2c12f69b3d1beaff5b"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "usbh_crc16",
+  "test": {
+    "directed_vectors": 132,
+    "input_bits": 24,
+    "mode": "directed+uniform_random",
+    "random_vectors": 512,
+    "seed": 3055415320,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 3.832578659057617e-05,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 644,
+    "vectors_sha256": "9a036937fe6cbb7993dc3d6547a5e790fd95f80cfe51f158526c5f3b32e91b35"
+  }
+}

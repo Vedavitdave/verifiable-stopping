@@ -1,0 +1,16 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  x (24 bits)
+ - output inv (12 bits)
+ - output r (12 bits)
+
+This circuit divides a 24-bit unsigned number by the constant 3329 (the ML-KEM modulus). It is purely combinational: the outputs depend only on the current inputs. x is an unsigned 24-bit number. r is the remainder of x divided by 3329, so r is between 0 and 3328 inclusive (12 bits). inv is the quotient floor(x / 3329) reduced modulo 4096, that is, its low 12 bits (the full quotient can be as large as 5039, in which case the most significant bit is dropped).

@@ -1,0 +1,134 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "behaviour specified for binary (0/1) inputs only"
+    }
+  },
+  "files": {
+    "nyuzi_oh_to_idx_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "nyuzi_oh_to_idx_prompt.txt": "9b0dfa253e97f4adbbd0c91a3c986bd886dc814d3ab7e9963c7d417a69ae1f25",
+    "nyuzi_oh_to_idx_ref.sv": "71690e42fbac08843b8d4281bcbdb620de3cc159844441c216c1afe0bd5063fe",
+    "nyuzi_oh_to_idx_test.sv": "1f4735aef93f51adbb256ed9828d3ed4f1e77ccd2af2b9ccb6dc42cf510f66e5"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "one_hot",
+        "width": 4
+      },
+      {
+        "direction": "output",
+        "name": "index",
+        "width": 2
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "nyuzi_oh_to_idx",
+  "provenance": {
+    "audit_id": "NYUZI-OH2IDX",
+    "commit": "ed5c1a50b77af80e54800e21bd8b62822c3f496a",
+    "license": "Apache-2.0",
+    "license_evidence": "LICENSE + per-file Apache header",
+    "local_file": "external_sources/source_audit/NyuziProcessor/ed5c1a50b77a/hardware/core/oh_to_idx.sv",
+    "project": "NyuziProcessor",
+    "project_url": "https://github.com/jbush001/NyuziProcessor",
+    "screening_record": "docs/source_audit_r1.md; verilog_eval_demo/task_specs/source_audit/r1_offline.json",
+    "source": "GitHub",
+    "source_sha256": "8ba7d1b8fb3bdf5e5a323a67d2089c9910d5922896265a908d99a29dd14f2cba",
+    "upstream_file": "hardware/core/oh_to_idx.sv"
+  },
+  "reference": {
+    "core_module_name": "pkg_nyuzi_oh_to_idx_core",
+    "parameters": {
+      "NUM_SIGNALS": 4
+    },
+    "top": "oh_to_idx",
+    "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the shipped default parameters explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "nyuzi_oh_to_idx.json",
+    "sha256": "06e8eb0aef97787d4dbbb1b019e6944f64bc7e9a5196e1ca1e50969ee4344d37"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "nyuzi_oh_to_idx",
+  "test": {
+    "directed_vectors": 0,
+    "input_bits": 4,
+    "mode": "every_input",
+    "random_vectors": 0,
+    "seed": 2660882465,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 1.0,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 16,
+    "vectors_sha256": "c9e33bc2186d0ffa09e3cb6fcbe20a3a21eb8d56d88d7a6eef6570bf29959b69"
+  }
+}

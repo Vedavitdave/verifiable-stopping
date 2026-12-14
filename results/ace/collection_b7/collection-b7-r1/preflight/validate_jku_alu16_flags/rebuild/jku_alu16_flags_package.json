@@ -1,0 +1,170 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "draft_model_check": {
+        "candidates_distinguishing_inputs": {
+          "P1": 0,
+          "W1": 19522,
+          "W2": 38991,
+          "W3": 12705,
+          "W4": 78146,
+          "W5": 78255
+        },
+        "description_vs_reference_disagreements": 0,
+        "exhaustive": false,
+        "exhaustive_parts": "every a for sel 0-7 (b has no effect there)",
+        "inputs_checked": 727304
+      },
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "binary inputs only",
+      "scope_check": [
+        "all 16 sel values incl. no-op 0 and unused 13-15",
+        "all five status bits for every sel",
+        "literal increment/decrement flag formulas with worked examples",
+        "modulo-65536 wrap; one-bit logical shifts and rotates",
+        "zero/sign from y; invalid flag only for 13-15"
+      ]
+    }
+  },
+  "files": {
+    "jku_alu16_flags_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "jku_alu16_flags_prompt.txt": "76e8ce2b44cca35b8fc534bd3a9cad937cecfe4b9e2c87b467b9a19d5f3682dc",
+    "jku_alu16_flags_ref.sv": "8287199959b4079cc066a23434263b22ffc920f99fb4b61fac73862864c7530a",
+    "jku_alu16_flags_test.sv": "07d2082781f684a19c9542207e54ce6aa2843bf133d2523fa94b7e28b61d5ea6"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "sel",
+        "width": 4
+      },
+      {
+        "direction": "input",
+        "name": "a",
+        "width": 16
+      },
+      {
+        "direction": "input",
+        "name": "b",
+        "width": 16
+      },
+      {
+        "direction": "output",
+        "name": "y",
+        "width": 16
+      },
+      {
+        "direction": "output",
+        "name": "status",
+        "width": 5
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "jku_alu16_flags",
+  "provenance": {
+    "audit_id": "JKU-ALU16-FLAGS",
+    "commit": "4dccd9997c2671cc903a5778a8613520a09f1810",
+    "license": "Apache-2.0",
+    "license_evidence": "per-file Apache-2.0 header (Copyright 2023 Benedikt Muehlbachler JKU); repository LICENSE (Apache-2.0)",
+    "local_file": "external_sources/source_audit/jku-tt06-16bit-calculator-muehlb/4dccd9997c26/src/alu.v",
+    "project": "jku-tt06-16bit-calculator-muehlb",
+    "project_url": "https://github.com/muehlbachler-b/jku-tt06-16bit-calculator-muehlb",
+    "relationship_group": "family:muehlbachler-jku",
+    "relationship_note": "new author (Benedikt Muehlbachler, Johannes Kepler University). Conservative course-level group 'jku-tt' proposed for future fits (JKU TinyTapeout course template); the user decides. project 1/4",
+    "screening_record": "vs-source-r8/work/source_wave_r8/probe_results_r8.json (Mac real-tool probe PASS, 2026-11-02)",
+    "source": "GitHub (TinyTapeout tt06 project tt_um_calculator_muehlbb)",
+    "source_sha256": "b35d72dd2ff5231ffbb34267c8fae645b54056a37b0d730ef4297f014fbe56a2",
+    "upstream_file": "src/alu.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_jku_alu16_flags_core",
+    "parameters": {},
+    "top": "alu",
+    "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "jku_alu16_flags.json",
+    "sha256": "bfe7a56adea044a49aad556470105608759ca96e131d63826769085281dc512f"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "jku_alu16_flags",
+  "test": {
+    "directed_vectors": 200,
+    "input_bits": 36,
+    "mode": "directed+uniform_random",
+    "random_vectors": 512,
+    "seed": 1372159108,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 1.0360963642597198e-08,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 712,
+    "vectors_sha256": "80db51d30be84914e57ca12b770339d7cfc14a3b592c9eb14b5432ccb6727205"
+  }
+}

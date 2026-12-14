@@ -1,0 +1,145 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "behaviour specified for binary (0/1) inputs only"
+    }
+  },
+  "files": {
+    "axis_priority_encoder_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "axis_priority_encoder_prompt.txt": "02058b936490f5ecd7b2db4da203db011a4313ba70d7e696c13374bea0412ac7",
+    "axis_priority_encoder_ref.sv": "afc6ab4b0044bf468e3c77ed43e5fd72b245291e282f487349edc24d19673576",
+    "axis_priority_encoder_test.sv": "fea1f5cea241fc9822e2fd0702c78f76a85f8be84351f23e5d64eaeedb8dadea"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "input_unencoded",
+        "width": 4
+      },
+      {
+        "direction": "output",
+        "name": "output_valid",
+        "width": 1
+      },
+      {
+        "direction": "output",
+        "name": "output_encoded",
+        "width": 2
+      },
+      {
+        "direction": "output",
+        "name": "output_unencoded",
+        "width": 4
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "axis_priority_encoder",
+  "provenance": {
+    "audit_id": "AXIS-PRIENC",
+    "commit": "48ff7a7e2ef782cf778d47910cf85835c64b1bce",
+    "license": "MIT",
+    "license_evidence": "COPYING (MIT) + per-file header",
+    "local_file": "external_sources/source_audit/verilog-axis/48ff7a7e2ef7/rtl/priority_encoder.v",
+    "project": "verilog-axis",
+    "project_url": "https://github.com/alexforencich/verilog-axis",
+    "screening_record": "docs/source_audit_r1.md; verilog_eval_demo/task_specs/source_audit/r1_offline.json",
+    "source": "GitHub",
+    "source_sha256": "df28220d95b47df349a72803a9751aad331eb8e1435416e8686d00572a974dd5",
+    "upstream_file": "rtl/priority_encoder.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_axis_priority_encoder_core",
+    "parameters": {
+      "LSB_HIGH_PRIORITY": 0,
+      "WIDTH": 4
+    },
+    "top": "priority_encoder",
+    "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the shipped default parameters explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "axis_priority_encoder.json",
+    "sha256": "fd4bcad68bf6cf9b1de7fb27c1df4a211dc0f8dc83f5a1f21eeb944e59c11edf"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "axis_priority_encoder",
+  "test": {
+    "directed_vectors": 0,
+    "input_bits": 4,
+    "mode": "every_input",
+    "random_vectors": 0,
+    "seed": 3627056084,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 1.0,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 16,
+    "vectors_sha256": "c9e33bc2186d0ffa09e3cb6fcbe20a3a21eb8d56d88d7a6eef6570bf29959b69"
+  }
+}

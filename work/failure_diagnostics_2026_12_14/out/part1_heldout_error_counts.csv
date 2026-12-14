@@ -1,0 +1,17 @@
+model,error,threshold,decisions,eligible_decisions,runs,tasks,families,attempt 1,attempts 2-3,attempts 4-8,attempts 9-19
+GBT,false_pessimistic,0.1,25,151,5,4,4,0,0,5,20
+GBT,false_pessimistic,0.05,10,151,3,3,3,0,0,1,9
+GBT,false_optimistic,0.5,155,670,36,20,7,36,57,50,12
+GBT,false_optimistic,0.8,77,670,29,17,7,28,32,17,0
+MLP,false_pessimistic,0.1,20,151,4,3,3,0,0,0,20
+MLP,false_pessimistic,0.05,13,151,4,3,3,0,0,0,13
+MLP,false_optimistic,0.5,177,670,36,20,7,36,68,62,11
+MLP,false_optimistic,0.8,94,670,36,20,7,36,37,10,11
+LSTM-sequence,false_pessimistic,0.1,37,151,8,5,5,0,0,9,28
+LSTM-sequence,false_pessimistic,0.05,28,151,4,3,3,0,0,3,25
+LSTM-sequence,false_optimistic,0.5,300,670,36,20,7,36,68,86,110
+LSTM-sequence,false_optimistic,0.8,242,670,35,19,7,35,44,53,110
+LSTM-current,false_pessimistic,0.1,17,151,5,4,4,0,0,1,16
+LSTM-current,false_pessimistic,0.05,0,151,0,0,0,0,0,0,0
+LSTM-current,false_optimistic,0.5,184,670,36,20,7,36,68,67,13
+LSTM-current,false_optimistic,0.8,84,670,36,20,7,36,29,8,11

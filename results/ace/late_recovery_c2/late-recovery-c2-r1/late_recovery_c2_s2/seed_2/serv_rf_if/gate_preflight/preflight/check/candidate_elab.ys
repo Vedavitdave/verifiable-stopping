@@ -1,0 +1,6 @@
+read_verilog -sv /home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/seed_2/serv_rf_if/gate_preflight/preflight_src/gate_reference.v
+hierarchy -check -top TopModule
+proc -norom
+flatten
+opt_clean
+write_json /home/users/ntu/dave0015/verifiable-stopping-late-recovery-c2/results/ace/late_recovery_c2/late-recovery-c2-r1/late_recovery_c2_s2/seed_2/serv_rf_if/gate_preflight/preflight/check/candidate_elab.json

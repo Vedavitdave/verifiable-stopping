@@ -1,0 +1,22 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  int_in_id (28 bits)
+ - input  int_in_prio (24 bits)
+ - input  int_in_req (4 bits)
+ - output int_out_id (7 bits)
+ - output int_out_prio (6 bits)
+ - output int_out_req
+
+This circuit picks the highest-priority request among four interrupt requesters. It is purely combinational: the outputs depend only on the current inputs. Requester k (k = 0 to 3) has a 7-bit id id_k = int_in_id[7k+6 : 7k], a 6-bit unsigned priority p_k = int_in_prio[6k+5 : 6k] and a request bit r_k = int_in_req[k]. The choice is made in two rounds.
+ - Round 1, pair A (requesters 0 and 1): requester 0 wins if r_0 = 1 and either r_1 = 0 or p_0 >= p_1; otherwise requester 1 wins (this includes the situation where neither requests). Pair A is active if r_0 or r_1 is 1. Pair B (requesters 2 and 3) is decided the same way: requester 2 wins if r_2 = 1 and either r_3 = 0 or p_2 >= p_3; otherwise requester 3 wins; pair B is active if r_2 or r_3 is 1.
+ - Round 2: the winner of pair A is chosen if pair A is active and either pair B is not active or (priority of pair A's winner) >= (priority of pair B's winner); otherwise the winner of pair B is chosen.
+int_out_id and int_out_prio are the id and priority of the chosen requester, even when nobody requests (then the chosen requester is 3). int_out_req is 1 when at least one r_k is 1, and 0 otherwise. Ties go to the lower-numbered side.

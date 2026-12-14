@@ -1,0 +1,27 @@
+{
+  "per_failed_decision_ms_predict_only": {
+    "gbt_history": {
+      "n": 2913,
+      "median_ms": 0.47400000039488077,
+      "p95_ms": 0.487375000375323,
+      "max_ms": 0.7393750001938315
+    },
+    "mlp_history": {
+      "n": 2913,
+      "median_ms": 0.46320799992827233,
+      "p95_ms": 0.47654199988755863,
+      "max_ms": 1.0085829999297857
+    }
+  },
+  "model_load_s": {
+    "mlp_history": 0.0007096669996826677,
+    "gbt_history": 0.0035658750002767192
+  },
+  "environment": {
+    "machine": "arm64",
+    "system": "Darwin",
+    "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6"
+  },
+  "note": "Warm process; TextPredictor.predict (row build + predict_proba) on the same 971 feature dicts, interleaved, 3 passes. Feature preparation (shared by both models) and all LLM calls excluded."
+}

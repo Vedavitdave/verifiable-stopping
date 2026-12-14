@@ -1,0 +1,170 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "draft_model_check": {
+        "candidates": {
+          "P1": {
+            "distinguishing_inputs": 0,
+            "expect": "correct"
+          },
+          "W1": {
+            "distinguishing_inputs": 71002,
+            "expect": "wrong"
+          },
+          "W2": {
+            "distinguishing_inputs": 604,
+            "expect": "wrong"
+          },
+          "W3": {
+            "distinguishing_inputs": 151197,
+            "expect": "wrong"
+          }
+        },
+        "description_vs_reference_disagreements": 0,
+        "exhaustive": false,
+        "inputs_checked": 151200
+      },
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "binary inputs only",
+      "scope_check": [
+        "every rate 0-255",
+        "gain cap at 28",
+        "slice position"
+      ]
+    }
+  },
+  "files": {
+    "uhd_cic_dec_shifter_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "uhd_cic_dec_shifter_prompt.txt": "06ca8a76eaaea4105451b98dae120f6ccd84740c0cae1fc322a6f7c529a201bc",
+    "uhd_cic_dec_shifter_ref.sv": "44c528e1d2d7478e6a60b17492d93af0a9b631bac305d6ab623c189a4c7db05f",
+    "uhd_cic_dec_shifter_test.sv": "520eb0e8a60294f0156177e87cf3c41a04332d17ab659936bb0c4814855a5ebf"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "rate",
+        "width": 8
+      },
+      {
+        "direction": "input",
+        "name": "signal_in",
+        "width": 44
+      },
+      {
+        "direction": "output",
+        "name": "signal_out",
+        "width": 16
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "uhd_cic_dec_shifter",
+  "provenance": {
+    "audit_id": "UHD-CIC-DEC-SHIFTER",
+    "commit": "d1be63490e3f3df22ff2f4ea1315f9aada468562",
+    "license": "LGPL-3.0-or-later",
+    "license_evidence": "per-file SPDX LGPL-3.0-or-later header (Ettus Research); fpga/usrp3/LICENSE.md: Ettus code under usrp3 is LGPLv3 (repository LICENSE.md defers to per-file statements)",
+    "local_file": "external_sources/source_audit/uhd/d1be63490e3f/fpga/usrp3/lib/dsp/cic_dec_shifter.v",
+    "project": "uhd",
+    "project_url": "https://github.com/EttusResearch/uhd",
+    "relationship_group": "family:ettus",
+    "relationship_note": "new source family; lead from an OpenRTLSet row whose repository is the fork ua1zdc/uhd-owl; the pinned file is the byte-identical upstream EttusResearch/uhd file",
+    "screening_record": "work/source_wave_r6/r6_offline.json",
+    "source": "GitHub",
+    "source_sha256": "76247ce61bb6e14f287df77a4722297ef9d99676dc9682690028390be761966b",
+    "upstream_file": "fpga/usrp3/lib/dsp/cic_dec_shifter.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_uhd_cic_dec_shifter_core",
+    "parameters": {
+      "bw": 16,
+      "maxbitgain": 28
+    },
+    "top": "cic_dec_shifter",
+    "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "uhd_cic_dec_shifter.json",
+    "sha256": "2bfa9d4ea47b4c904b2678c7141ffeb72d113e659a84712ada776e2e6fff8cc4"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "uhd_cic_dec_shifter",
+  "test": {
+    "directed_vectors": 300,
+    "input_bits": 52,
+    "mode": "directed+uniform_random",
+    "random_vectors": 512,
+    "seed": 3894252165,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 1.8030021919912542e-13,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 812,
+    "vectors_sha256": "05ab4a4603539a424a43e40e1fd48a74ad715cad7d3a9d079972bab956b54f5d"
+  }
+}

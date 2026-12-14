@@ -1,0 +1,17 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  lin (16 bits)
+ - output man (10 bits)
+ - output exp (3 bits)
+
+This circuit converts a 16-bit two's-complement sample into a 10-bit mantissa and a 3-bit exponent. It is purely combinational: the outputs depend only on the current inputs. Bit 0 is the least significant bit. Let s = lin[15]. Starting at lin[14] and moving down towards lin[9], count how many bits in a row are equal to s, stopping at the first bit that differs from s; call the count n (0 to 6; n = 6 when lin[14] down to lin[9] all equal s). Then exp = 7 - n, and man is the 10-bit field lin[15 - n] down to lin[6 - n] (so man = lin[15:6] when n = 0 and man = lin[9:0] when n = 6).
+For example (hex), lin = 4000 gives man = 100, exp = 7; lin = FF80 gives man = 380, exp = 1; lin = 0005 gives man = 5, exp = 1; lin = 8000 gives man = 200, exp = 7.

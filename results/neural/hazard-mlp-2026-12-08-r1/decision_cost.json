@@ -1,0 +1,65 @@
+{
+  "parts": {
+    "history_inputs": {
+      "n": 2913,
+      "median_ms": 2.0256660027371254,
+      "p95_ms": 18.800624999130378,
+      "max_ms": 49.73450000034063
+    },
+    "predict_gbt_history": {
+      "n": 2913,
+      "median_ms": 0.5670000027748756,
+      "p95_ms": 0.6522920011775568,
+      "max_ms": 1.125208000303246
+    },
+    "predict_mlp_eventual": {
+      "n": 2913,
+      "median_ms": 0.5472090015246067,
+      "p95_ms": 0.5820000005769543,
+      "max_ms": 1.2123339984100312
+    },
+    "predict_mlp_next": {
+      "n": 2913,
+      "median_ms": 0.5462499975692481,
+      "p95_ms": 0.5759999985457398,
+      "max_ms": 0.835999999253545
+    },
+    "r2_conversion": {
+      "n": 2913,
+      "median_ms": 0.00029200236895121634,
+      "p95_ms": 0.0005840010999236256,
+      "max_ms": 0.004916997568216175
+    }
+  },
+  "full_per_decision": {
+    "gbt_history": {
+      "n": 2913,
+      "median_ms": 2.6051249988086056,
+      "p95_ms": 19.406583000090905,
+      "max_ms": 50.39366700293613
+    },
+    "mlp_eventual": {
+      "n": 2913,
+      "median_ms": 2.5808760001382325,
+      "p95_ms": 19.357666998985223,
+      "max_ms": 50.31049999888637
+    },
+    "next_R1": {
+      "n": 2913,
+      "median_ms": 2.5863330010906793,
+      "p95_ms": 19.335041997692315,
+      "max_ms": 50.31383299865411
+    },
+    "next_R2": {
+      "n": 2913,
+      "median_ms": 2.5866659998428077,
+      "p95_ms": 19.33529199959594,
+      "max_ms": 50.31424999833689
+    }
+  },
+  "environment": {
+    "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6"
+  },
+  "note": "Warm process; history inputs + prediction (+ R2 conversion), summed per decision; text keys passed as None (unused by these history-only models). Excludes start-up, disk reads and all LLM calls."
+}

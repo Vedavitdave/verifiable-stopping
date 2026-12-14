@@ -1,0 +1,357 @@
+{
+  "creator": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+  "modules": {
+    "TopModule": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:60.1-62.10"
+      },
+      "ports": {
+        "x": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25 ]
+        },
+        "inv": {
+          "direction": "output",
+          "bits": [ 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ]
+        },
+        "r": {
+          "direction": "output",
+          "bits": [ 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49 ]
+        }
+      },
+      "cells": {
+        "$flatten\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:48$15": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001101",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:48.25-48.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94 ]
+          }
+        },
+        "$flatten\\core.$ge$/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:51$16": {
+          "hide_name": 1,
+          "type": "$ge",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000011001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:51.36-51.50"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "1", "0", "1", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 120 ]
+          }
+        },
+        "$flatten\\core.$mul$/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:40$10": {
+          "hide_name": 1,
+          "type": "$mul",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000011000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001101",
+            "Y_WIDTH": "00000000000000000000000000100101"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:40.24-40.29"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25 ],
+            "B": [ "1", "1", "1", "1", "0", "1", "0", "1", "1", "1", "0", "0", "1" ],
+            "Y": [ 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62 ]
+          }
+        },
+        "$flatten\\core.$mul$/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:43$12": {
+          "hide_name": 1,
+          "type": "$mul",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001101",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:43.22-43.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "1", "0", "1", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176 ]
+          }
+        },
+        "$flatten\\core.$sub$/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:44$13": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000011001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000011001",
+            "Y_WIDTH": "00000000000000000000000000011001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:44.20-44.39"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, "0" ],
+            "B": [ 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169 ],
+            "Y": [ 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119 ]
+          }
+        },
+        "$flatten\\core.$sub$/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:47$14": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000011001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:47.26-47.39"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "1", "0", "1", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208 ]
+          }
+        },
+        "$flatten\\core.$ternary$/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:54$17": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001100"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:54.18-54.91"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106 ],
+            "B": [ 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188 ],
+            "S": [ 120 ],
+            "Y": [ 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49 ]
+          }
+        },
+        "$flatten\\core.$ternary$/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:55$18": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001100"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:55.18-55.90"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61 ],
+            "B": [ 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74 ],
+            "S": [ 120 ],
+            "Y": [ 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ]
+          }
+        },
+        "core": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:61.55-61.85",
+            "module": "$paramod$52d8f44b2a935c43a14615fbc02c941cf9848908\\pkg_abr_barrett_core",
+            "module_dynports": "00000000000000000000000000000001",
+            "module_hdlname": "pkg_abr_barrett_core",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:19.1-57.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        }
+      },
+      "netnames": {
+        "$flatten\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:48$15_Y": {
+          "hide_name": 1,
+          "bits": [ 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:48.25-48.34"
+          }
+        },
+        "$flatten\\core.$mul$/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:43$12_Y": {
+          "hide_name": 1,
+          "bits": [ 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:43.22-43.35"
+          }
+        },
+        "$flatten\\core.$sub$/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:47$14_Y": {
+          "hide_name": 1,
+          "bits": [ 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:47.26-47.39"
+          }
+        },
+        "core.additional_reduction": {
+          "hide_name": 0,
+          "bits": [ 120 ],
+          "attributes": {
+            "hdlname": "core additional_reduction",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:38.11-38.31"
+          }
+        },
+        "core.inv": {
+          "hide_name": 0,
+          "bits": [ 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+          "attributes": {
+            "hdlname": "core inv",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:24.37-24.40"
+          }
+        },
+        "core.mult_full": {
+          "hide_name": 0,
+          "bits": [ 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62 ],
+          "attributes": {
+            "hdlname": "core mult_full",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:35.28-35.37"
+          }
+        },
+        "core.r": {
+          "hide_name": 0,
+          "bits": [ 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49 ],
+          "attributes": {
+            "hdlname": "core r",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:25.37-25.38"
+          }
+        },
+        "core.r_est": {
+          "hide_name": 0,
+          "bits": [ 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119 ],
+          "attributes": {
+            "hdlname": "core r_est",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:37.37-37.42"
+          }
+        },
+        "core.r_sub_prime": {
+          "hide_name": 0,
+          "bits": [ 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201 ],
+          "attributes": {
+            "hdlname": "core r_sub_prime",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:37.44-37.55"
+          }
+        },
+        "core.u_est": {
+          "hide_name": 0,
+          "bits": [ 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62 ],
+          "attributes": {
+            "hdlname": "core u_est",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:36.28-36.33"
+          }
+        },
+        "core.u_plus_one": {
+          "hide_name": 0,
+          "bits": [ 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75 ],
+          "attributes": {
+            "hdlname": "core u_plus_one",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:36.35-36.45"
+          }
+        },
+        "core.u_prime": {
+          "hide_name": 0,
+          "bits": [ 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169 ],
+          "attributes": {
+            "hdlname": "core u_prime",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:37.28-37.35"
+          }
+        },
+        "core.x": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25 ],
+          "attributes": {
+            "hdlname": "core x",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:23.37-23.38"
+          }
+        },
+        "inv": {
+          "hide_name": 0,
+          "bits": [ 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:60.48-60.51"
+          }
+        },
+        "r": {
+          "hide_name": 0,
+          "bits": [ 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:60.67-60.68"
+          }
+        },
+        "x": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b6/results/ace/collection_b6/collection-b6-r1/preflight/validate_abr_barrett/scripted/run/abr_barrett/gate_preflight/preflight_src/gate_reference.v:60.31-60.32"
+          }
+        }
+      }
+    }
+  }
+}

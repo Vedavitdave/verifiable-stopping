@@ -1962,3 +1962,55 @@ Prepare collection-b6-r2 in a fresh checkout from the original B6 launch commit.
 *Grouping:* openc910 → family:thead (3/4 project tasks, 7 family tasks); new family:muehlbachler-jku. The JKU-course link is metadata only, because it cannot change any current split.
 *Excluded:* cva5_fp_sticky and uhd_fixed_to_float (Icarus failures on unchanged sources); no patching.
 *Overturn if:* NSCC preflight fails for either task. Then drop that task without changing budgets or controls.
+
+**D-114 — Late-recovery stages A and B, pooled 545-decision dataset (recorded retrospectively).** 2026-11-02
+*What:* B7 and late-recovery stages A (seed 1) and B (seed 2) on four capped tasks were collected and pooled with B1-B7 at seed 0. The pool has 545 labelled states (70 positive, 475 negative) and 15 censored, from 43 histories of 35 tasks in 16 families (`work/late_recovery_b_review/pooled_dataset_unfitted.json`). The Mac-refit history GBT (`results/gbt/late-recovery-refit-mac-2026-11-02-r1`) became the comparator.
+*Finding:* every training success came by attempt 8, so there were no late positives to learn from. On the replay, GBTs saved about 55-58% of tokens while losing the four Prob079 repeats.
+*Note:* reconstructed from the 2 Nov and 7 Dec session handoffs; the stage folders and `docs/late_recovery_probe.md` and `docs/late_recovery_stage_b.md` hold the primary record.
+
+**D-115 — Neural stopping comparisons (MLP, text inputs, next-attempt target): no fix for late recovery.** 2026-12-08
+*Setup:* all offline on the Mac, on the same 545 decisions, folds and weights as the GBT, with VerilogEval evaluation-only and settings frozen before scoring. Folders: `work/neural_mlp_history_2026_12_07`, `work/neural_text_2026_12_07` and `work/neural_hazard_2026_12_08`; results in `results/neural/*`.
+*Results:*
+- 1x16 MLP: Brier 0.1381 vs GBT 0.1542; 80/80 saves 10.91% vs 2.15%; 76/80 saves 46.94% vs 57.86%.
+- Text inputs (8 features vs TF-IDF): Brier 0.1351 vs 0.1454. TF-IDF saves 11.30% at 80/80 and 51.42% at 76/80. Text shifts between training and VerilogEval reflections.
+- Next-attempt target: Brier 0.151 vs an attempt-bucket baseline at 0.144.
+
+Every model still lost Prob079 at 76/80.
+*Decision:* the bottleneck is data (no late positives), not architecture, so a bounded late-recovery collection followed (D-116).
+
+**D-116 — Wave C late-recovery collection (C1, C2) and audits.** 2026-12-09
+*Design:* `work/late_recovery_wave_c/PLAN.md` (v2; v1 superseded). Ten hard capped tasks under the unchanged collection contract (package v5, formal_gate/v4, checker v3, rtl_language/v1, fixed 20). New seeds only: C1 used seeds 1 and 3 (launch commit 2cfc364), C2 seeds 2 and 4 (c6678f8, C2 job 26440784.pbs101). The C2 divergence gate, the expansion rule and the end-on-zero rule (record the denominator and end the campaign) were fixed in PLAN.md before outcomes. Launch reviews are in `work/late_recovery_wave_c/launch_reviews/`.
+*Audits:* both clean. C1: 472 seed checks, 184 candidate hashes, 7 truncations; serv_rf_if stays censored. C2: 324 seed checks, 123 candidate hashes, 2 truncations, 114 labelled decisions.
+*Result:* 5 late successes in the 16 runs that reached attempt 9, across 4 tasks and 4 families: c906_plic_arb4 s1@14, cvw_clmul s1@19, jt12_pg_inc s2@9, ot_hamming_enc22 s3@18 and s4@14. Late training examples come from only 3 tasks, and late successes did not reliably repeat across seeds.
+
+**D-117 — Frozen Wave C refit: prediction only, no stopping gain; rule conflict open.** 2026-12-09
+*Plan:* frozen before C2 outcomes (`work/wave_c_refit/plan.json`). GBT and MLP were each trained on original vs original+Wave C data, scored on the same rows with the same weights, and replayed on the frozen grid. An implementation correction made before fitting (`diagnostics.duplicate_group` IDs renumbered per build scope) was recorded in `plan.json`; it involved strict membership checks and a C1+C2 regression check. Design and thresholds were unchanged.
+*Result:* `prediction_only_no_stopping_gain`. The GBT's 80/80 savings rose 2.15% → 23.83% and the MLP's 10.91% → 20.99%, but both failed the no-harm rule: original-row Brier +0.0079 (GBT) and +0.0254 (MLP), against a limit of 0.005. The models became less pessimistic about every late attempt instead of identifying recoveries; GBT's mean late-negative score rose 0.033 → 0.070.
+*Open:* the wave-level collection rule says "expand". The user and supervisor must choose between expanding the collection, a fresh evaluation, or a write-up.
+
+**D-118 — LSTM sequence experiment: no evidence that attempt order helps.** 2026-12-10
+*Plan:* frozen before any fit on real labels (`work/lstm_sequence_2026_12_10/plan.json`).
+- One-layer numpy LSTM, hidden size 4, fitted with L-BFGS.
+- Each decision sees states 1..k of its own run, with memory reset per run.
+- Control: the same architecture on the current vector only.
+- Comparators: the pooled GBT and MLP, on the same 821 decisions, folds and weights.
+- Prefix-invariance checks on training and replay.
+*Result:* `no_evidence_order_helps`. At 80/80, LSTM-sequence saves 0.00% in all 5 seeds, against GBT 23.83%, MLP 20.99% and the control 17.75%. Pooled Brier: sequence 0.2398, control 0.1738. Mac run and reload verification passed.
+
+**D-119 — Failure diagnostics of the stopping controllers (diagnostic only).** 2026-12-14
+*Scope:* from saved predictions, models and trajectories only. No new variant was trained; seed-0 fold refits were used only as checked reconstructions. Folder: `work/failure_diagnostics_2026_12_14/` (REPORT.md, scripts, `out/`); `run_all.py` regenerates it (it needs pandas, tabulate and matplotlib, which `.venv-gbt` lacks).
+*Verified:*
+- All five of Codex's observations reproduce.
+- The pipeline is correct: preprocessing, state resets, masking, weights and output extraction.
+- **LSTM-sequence collapse.** In all 5 seeds the input, forget and output gates are always open (|w| ≤ 0.011, biases 4-15), so the cell is an unforgetting integrator. It saturates in 35 of 39 runs that reach attempt 9, after which late scores ignore all inputs. 60% of late predictions are frozen. It memorises runs: Brier at attempts 9-19 is 0.004 in-sample against 0.261 held-out.
+- **All models.** No model ranks late recoveries above late failures. GBT is dominated by `cumulative_tokens` and `candidate_lines` (exact TreeSHAP by enumeration). The replay's late positives are 37 of 40 from Prob079.
+- **Next action.** The planned next rung and action are fixed in `context_after` before the stop decision, so they are leakage-free, but they differ from the current rung in about 7% of decisions and in none after attempt 8. 33% of next actions are rerouted by duplicates, and 6 of 9 late successes came from a rerouted `reason_then_generate`.
+*Recommended, not run:*
+1. Bounded state (GRU, or a clipped or normalised LSTM with a gate-bias penalty).
+2. Incremental vs cumulative inputs.
+3. A history-window ablation.
+4. Inner-fold capacity and regularisation selection.
+5. An Adam optimiser with early stopping.
+
+A Transformer only if these show a sequence signal; GBT plus a small language model needs new model calls.
+*Overturn if:* the diagnostics fail to reproduce on the Mac's saved artifacts, or bounded-state models also saturate.

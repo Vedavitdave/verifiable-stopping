@@ -1,0 +1,165 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "draft_model_check": {
+        "candidates": {
+          "P1": {
+            "distinguishing_inputs": 0,
+            "expect": "correct"
+          },
+          "W1": {
+            "distinguishing_inputs": 2,
+            "expect": "wrong"
+          },
+          "W2": {
+            "distinguishing_inputs": 179,
+            "expect": "wrong"
+          },
+          "W3": {
+            "distinguishing_inputs": 1,
+            "expect": "wrong"
+          }
+        },
+        "description_vs_reference_disagreements": 0,
+        "exhaustive": true,
+        "inputs_checked": 256
+      },
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "binary inputs only",
+      "scope_check": [
+        "complete table in hex",
+        "explicit otherwise (00)"
+      ]
+    }
+  },
+  "files": {
+    "j80_scancode_translator_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "j80_scancode_translator_prompt.txt": "3ff1f48841244f8fc0b76078edd3107da0b64d0dcb708853f77d4fce47eeecf2",
+    "j80_scancode_translator_ref.sv": "5b33d6cd3611a26c164275bc84361cde77a937962e1f37efdd2abcd87547378e",
+    "j80_scancode_translator_test.sv": "ff6ab9740abbff2751d8da377a810928541d7d4e9595422cb45206eb41fd0e37"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "scancode_in",
+        "width": 8
+      },
+      {
+        "direction": "output",
+        "name": "scancode_out",
+        "width": 8
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "j80_scancode_translator",
+  "provenance": {
+    "audit_id": "J80-SCANCODE-TRANSLATOR",
+    "commit": "a12778b40ae905f82eb2c23ea4ac037f98099fae",
+    "license": "GPL-3.0-or-later",
+    "license_evidence": "per-file GPL-3.0-or-later header; repository COPYING",
+    "local_file": "external_sources/source_audit/80x86/a12778b40ae9/fpga/ps2/ScancodeTranslator.sv",
+    "project": "80x86",
+    "project_url": "https://github.com/jamieiles/80x86",
+    "relationship_group": "jamieiles",
+    "relationship_note": "new author",
+    "screening_record": "verilog_eval_demo/task_specs/source_audit/r5_offline.json",
+    "source": "GitHub",
+    "source_sha256": "348a6feec08a0a2ddc75c7f31ba4efd4cc83adfa56d0a548648e441d077e5209",
+    "upstream_file": "fpga/ps2/ScancodeTranslator.sv"
+  },
+  "reference": {
+    "core_module_name": "pkg_j80_scancode_translator_core",
+    "parameters": {},
+    "top": "ScancodeTranslator",
+    "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "j80_scancode_translator.json",
+    "sha256": "0249de9c52a17344c3838ef5188ddc0406ff9a3939046596394e7251c3477386"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "j80_scancode_translator",
+  "test": {
+    "directed_vectors": 0,
+    "input_bits": 8,
+    "mode": "every_input",
+    "random_vectors": 0,
+    "seed": 529484558,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 1.0,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 256,
+    "vectors_sha256": "716331801951d54b18d0b9052f958516c1031a59ca6b86163b7d3241f092b491"
+  },
+  "wrapper_rule": {
+    "note": "source leaves `default_nettype none; wrapper ports are `wire` and `default_nettype wire is restored after the wrapper",
+    "rule": "nettype_restore/v1"
+  }
+}

@@ -1,0 +1,21 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  kc_I (7 bits)
+ - input  kf_I (6 bits)
+ - input  mod_I (9 bits)
+ - input  add
+ - output kcex (13 bits)
+
+This circuit applies pitch modulation to an FM-synthesis key code. It is purely combinational: the outputs depend only on the current inputs. All values are unsigned unless stated; bit 0 is the least significant bit; the result kcex is 13 bits.
+ - First adjust the key code: when kc_I[1:0] = 11, let t = kc_I + 1 as an 8-bit number, K = t[6:0] and o = t[7]; otherwise K = kc_I and o = 0. Let g = K[3:0]. The value Z = 1FBF (hex) is used as the saturated result.
+ - Adding (add = 1): let L = mod_I + kf_I. A correction e is chosen: if g is 1, 5, 9 or 13: e = 2 when L >= 384, else 1 when L >= 192, else 0. If g is 2, 6, 10 or 14: e = 3 when L >= 512, else 2 when L >= 320, else 1 when L >= 128, else 0. For every other g: e = 2 when L >= 448, else 1 when L >= 256, else 0. Let P = 64*K + kf_I + 64*e + mod_I, and let Q = P + 64 when bits 7 and 6 of P are both 1, otherwise Q = P. kcex = Z when Q >= 8192 or o = 1; otherwise kcex = Q.
+ - Subtracting (add = 0): let M = mod_I - kf_I as a signed number (it lies between -63 and 511). A correction f is chosen: if g is 1, 5, 9 or 13: f = 2 when M >= 321, else 1 when M >= 129, else 0. If g is 2, 6, 10 or 14: f = 2 when M >= 385, else 1 when M >= 193, else 0. For every other g: f = 3 when M >= 449, else 2 when M >= 257, else 1 when M >= 65, else 0. Let R = 64*K + kf_I - 64*f - mod_I, taken modulo 16384 (a 14-bit value, so a negative difference wraps around), and let T = (R - 64) modulo 16384 when bits 7 and 6 of R are both 1, otherwise T = R. kcex = Z when o = 1; otherwise kcex = 0 when bit 13 of T is 1, and kcex = T otherwise.

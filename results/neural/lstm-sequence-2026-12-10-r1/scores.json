@@ -1,0 +1,529 @@
+{
+ "models": {
+  "gbt": {
+   "brier_pooled": 0.1747484178430587,
+   "brier_original_rows": 0.16218282217249416,
+   "brier_wave_c_rows": 0.23761402592121553,
+   "per_family": {
+    "core_usb_host": 0.24221826329422141,
+    "cvw": 0.3010874327798756,
+    "family:ettus": 0.26747634715247104,
+    "family:gisselquist": 0.23278479402952656,
+    "family:jamieiles": 0.2084133428235812,
+    "family:jotego": 0.10772101684475155,
+    "family:muehlbachler-jku": 0.4660109646207186,
+    "family:or_encoder_overlap": 0.15870412599854172,
+    "family:pulp-platform": 0.09161762481586189,
+    "family:thead": 0.14670681479446146,
+    "opentitan": 0.2789265067223781,
+    "present_encryptor": 0.04941435992089314,
+    "secworks": 0.032415605060526445,
+    "serv": 0.09002820277591282,
+    "verilog-axis": 0.07035772542486386,
+    "verilog_fixed_point_math_library": 0.1852380602383679
+   },
+   "late_positive_mean_p": 0.09839373506107071,
+   "late_negative_mean_p": 0.11687643473874858,
+   "late_rows": {
+    "positive": 29,
+    "negative": 385
+   }
+  },
+  "mlp": {
+   "brier_pooled": 0.17448799172680754,
+   "brier_original_rows": 0.16352019133001297,
+   "brier_wave_c_rows": 0.23886432590861925,
+   "per_family": {
+    "core_usb_host": 0.20795605439819814,
+    "cvw": 0.26730504394452825,
+    "family:ettus": 0.19381481472295617,
+    "family:gisselquist": 0.04487614801123954,
+    "family:jamieiles": 0.03147846219144571,
+    "family:jotego": 0.13159955218224095,
+    "family:muehlbachler-jku": 0.3428256899799165,
+    "family:or_encoder_overlap": 0.15900264764884192,
+    "family:pulp-platform": 0.07292907121794433,
+    "family:thead": 0.2902924954823083,
+    "opentitan": 0.20199006640408462,
+    "present_encryptor": 0.047288507135685026,
+    "secworks": 0.030045128164702103,
+    "serv": 0.09312618174938592,
+    "verilog-axis": 0.07769494471461832,
+    "verilog_fixed_point_math_library": 0.21419166268259174
+   },
+   "late_positive_mean_p": 0.07925276781418562,
+   "late_negative_mean_p": 0.1451051995060998,
+   "late_rows": {
+    "positive": 29,
+    "negative": 385
+   }
+  },
+  "mlp_s1": {
+   "brier_pooled": 0.17495264855541534,
+   "brier_original_rows": 0.16395642804556754,
+   "brier_wave_c_rows": 0.23899251668494276,
+   "per_family": {
+    "core_usb_host": 0.21020614969927887,
+    "cvw": 0.26854670131510616,
+    "family:ettus": 0.193327122421285,
+    "family:gisselquist": 0.04418128685047128,
+    "family:jamieiles": 0.0334994979855578,
+    "family:jotego": 0.13126778166130768,
+    "family:muehlbachler-jku": 0.3434671117548669,
+    "family:or_encoder_overlap": 0.1563137012012235,
+    "family:pulp-platform": 0.07454596462924759,
+    "family:thead": 0.29282912005078904,
+    "opentitan": 0.2018052881948949,
+    "present_encryptor": 0.047374431062253496,
+    "secworks": 0.03032599529458004,
+    "serv": 0.09246216251950942,
+    "verilog-axis": 0.07868150013994543,
+    "verilog_fixed_point_math_library": 0.21435620203960065
+   },
+   "late_positive_mean_p": 0.07892231116296047,
+   "late_negative_mean_p": 0.14590909714758502,
+   "late_rows": {
+    "positive": 29,
+    "negative": 385
+   }
+  },
+  "mlp_s2": {
+   "brier_pooled": 0.1737414110951121,
+   "brier_original_rows": 0.16269744415199608,
+   "brier_wave_c_rows": 0.23942663469219277,
+   "per_family": {
+    "core_usb_host": 0.20596341770061738,
+    "cvw": 0.2675744571978684,
+    "family:ettus": 0.19374914997402756,
+    "family:gisselquist": 0.04639329460101433,
+    "family:jamieiles": 0.03244068934084583,
+    "family:jotego": 0.131528327803389,
+    "family:muehlbachler-jku": 0.3419442281437308,
+    "family:or_encoder_overlap": 0.15477847531873398,
+    "family:pulp-platform": 0.07130462603891319,
+    "family:thead": 0.28885567494560926,
+    "opentitan": 0.20215431150918506,
+    "present_encryptor": 0.046328797695280394,
+    "secworks": 0.028657120325892335,
+    "serv": 0.09239229180297462,
+    "verilog-axis": 0.07698573701192753,
+    "verilog_fixed_point_math_library": 0.2162359987606514
+   },
+   "late_positive_mean_p": 0.07792966189790027,
+   "late_negative_mean_p": 0.14431334215611466,
+   "late_rows": {
+    "positive": 29,
+    "negative": 385
+   }
+  },
+  "mlp_s3": {
+   "brier_pooled": 0.17314059894607695,
+   "brier_original_rows": 0.1621069585688811,
+   "brier_wave_c_rows": 0.23932320110018565,
+   "per_family": {
+    "core_usb_host": 0.2066642926283747,
+    "cvw": 0.2676995643345233,
+    "family:ettus": 0.19292472421661847,
+    "family:gisselquist": 0.04534978652885465,
+    "family:jamieiles": 0.0318181829518452,
+    "family:jotego": 0.1313720548388645,
+    "family:muehlbachler-jku": 0.3423243523253692,
+    "family:or_encoder_overlap": 0.15386429544283403,
+    "family:pulp-platform": 0.07228842988910818,
+    "family:thead": 0.28612798057227823,
+    "opentitan": 0.20186175693840697,
+    "present_encryptor": 0.04626670195005201,
+    "secworks": 0.030274381118152744,
+    "serv": 0.09409853438245634,
+    "verilog-axis": 0.07919538823205848,
+    "verilog_fixed_point_math_library": 0.2144477694033177
+   },
+   "late_positive_mean_p": 0.0786555024244268,
+   "late_negative_mean_p": 0.143554024594522,
+   "late_rows": {
+    "positive": 29,
+    "negative": 385
+   }
+  },
+  "mlp_s4": {
+   "brier_pooled": 0.174435222138534,
+   "brier_original_rows": 0.16346844094847926,
+   "brier_wave_c_rows": 0.23871699925774995,
+   "per_family": {
+    "core_usb_host": 0.2073031965872962,
+    "cvw": 0.266881348271637,
+    "family:ettus": 0.19351718798053877,
+    "family:gisselquist": 0.04555004300186432,
+    "family:jamieiles": 0.0312748896494346,
+    "family:jotego": 0.13173038243651844,
+    "family:muehlbachler-jku": 0.34375475132094385,
+    "family:or_encoder_overlap": 0.15635423661664477,
+    "family:pulp-platform": 0.07232175034016693,
+    "family:thead": 0.29117036510709066,
+    "opentitan": 0.20105462105438937,
+    "present_encryptor": 0.04710835027983105,
+    "secworks": 0.02913038607952788,
+    "serv": 0.0935868220897624,
+    "verilog-axis": 0.0791539010531879,
+    "verilog_fixed_point_math_library": 0.216578395218444
+   },
+   "late_positive_mean_p": 0.079365527365132,
+   "late_negative_mean_p": 0.14515576230038887,
+   "late_rows": {
+    "positive": 29,
+    "negative": 385
+   }
+  },
+  "lstm_sequence_s0": {
+   "brier_pooled": 0.23979546503168972,
+   "brier_original_rows": 0.22900726150094763,
+   "brier_wave_c_rows": 0.31638940127456044,
+   "per_family": {
+    "core_usb_host": 0.05489589692118792,
+    "cvw": 0.5442156614334988,
+    "family:ettus": 0.24817438987592247,
+    "family:gisselquist": 0.0935732106897111,
+    "family:jamieiles": 0.05811333564243208,
+    "family:jotego": 0.1097516641487118,
+    "family:muehlbachler-jku": 0.39453331382824275,
+    "family:or_encoder_overlap": 0.0889635170017929,
+    "family:pulp-platform": 0.22836339281199639,
+    "family:thead": 0.4299256174000792,
+    "opentitan": 0.2439528256210419,
+    "present_encryptor": 0.038211732606700285,
+    "secworks": 0.04354894990913934,
+    "serv": 0.07448274165507318,
+    "verilog-axis": 0.040068648341507675,
+    "verilog_fixed_point_math_library": 0.7935950130212704
+   },
+   "late_positive_mean_p": 0.04486530137965378,
+   "late_negative_mean_p": 0.2700321566870839,
+   "late_rows": {
+    "positive": 29,
+    "negative": 385
+   }
+  },
+  "lstm_sequence_s1": {
+   "brier_pooled": 0.23393204542950516,
+   "brier_original_rows": 0.22307608181769314,
+   "brier_wave_c_rows": 0.3155729775514906,
+   "per_family": {
+    "core_usb_host": 0.05584338021253984,
+    "cvw": 0.5448994951852729,
+    "family:ettus": 0.24803012635249272,
+    "family:gisselquist": 0.07434380862378955,
+    "family:jamieiles": 0.05427736490372221,
+    "family:jotego": 0.10978422351146115,
+    "family:muehlbachler-jku": 0.4773779184526601,
+    "family:or_encoder_overlap": 0.0889804395208312,
+    "family:pulp-platform": 0.22838767188757642,
+    "family:thead": 0.42975818510860175,
+    "opentitan": 0.23449477233815255,
+    "present_encryptor": 0.0407698233542771,
+    "secworks": 0.042540816590290804,
+    "serv": 0.07597208966157984,
+    "verilog-axis": 0.03826457808185768,
+    "verilog_fixed_point_math_library": 0.5738151422715582
+   },
+   "late_positive_mean_p": 0.04799757584533784,
+   "late_negative_mean_p": 0.2580948809517192,
+   "late_rows": {
+    "positive": 29,
+    "negative": 385
+   }
+  },
+  "lstm_sequence_s2": {
+   "brier_pooled": 0.2413330401842368,
+   "brier_original_rows": 0.22916973464873383,
+   "brier_wave_c_rows": 0.3173865767023054,
+   "per_family": {
+    "core_usb_host": 0.05512073435693368,
+    "cvw": 0.5443854184806729,
+    "family:ettus": 0.24798327560579336,
+    "family:gisselquist": 0.07642066293040689,
+    "family:jamieiles": 0.05813890015125116,
+    "family:jotego": 0.10977927709613193,
+    "family:muehlbachler-jku": 0.4049860651059805,
+    "family:or_encoder_overlap": 0.12193672669667592,
+    "family:pulp-platform": 0.22829799003127832,
+    "family:thead": 0.4342478899455699,
+    "opentitan": 0.24363728165023255,
+    "present_encryptor": 0.0326821916240138,
+    "secworks": 0.04564781447400203,
+    "serv": 0.0764318245643704,
+    "verilog-axis": 0.03821511324093701,
+    "verilog_fixed_point_math_library": 0.7461261515979906
+   },
+   "late_positive_mean_p": 0.04319550051388766,
+   "late_negative_mean_p": 0.2841834523868278,
+   "late_rows": {
+    "positive": 29,
+    "negative": 385
+   }
+  },
+  "lstm_sequence_s3": {
+   "brier_pooled": 0.23264639413411362,
+   "brier_original_rows": 0.21893921778927633,
+   "brier_wave_c_rows": 0.3206153355912238,
+   "per_family": {
+    "core_usb_host": 0.05531275752206949,
+    "cvw": 0.5453715066341336,
+    "family:ettus": 0.1710323496114308,
+    "family:gisselquist": 0.0933832167679794,
+    "family:jamieiles": 0.05421803481396848,
+    "family:jotego": 0.10973625486135248,
+    "family:muehlbachler-jku": 0.41366408811731253,
+    "family:or_encoder_overlap": 0.12150042439330193,
+    "family:pulp-platform": 0.22841714584813627,
+    "family:thead": 0.4302231717868501,
+    "opentitan": 0.2439975052238702,
+    "present_encryptor": 0.040853134578980065,
+    "secworks": 0.041361587350329646,
+    "serv": 0.08465940631415143,
+    "verilog-axis": 0.04022860880446762,
+    "verilog_fixed_point_math_library": 0.5694442189417569
+   },
+   "late_positive_mean_p": 0.04433566788701923,
+   "late_negative_mean_p": 0.24260169491509156,
+   "late_rows": {
+    "positive": 29,
+    "negative": 385
+   }
+  },
+  "lstm_sequence_s4": {
+   "brier_pooled": 0.2358548716840511,
+   "brier_original_rows": 0.22402109887257793,
+   "brier_wave_c_rows": 0.31604760761842887,
+   "per_family": {
+    "core_usb_host": 0.0765700233584749,
+    "cvw": 0.5448408211092315,
+    "family:ettus": 0.24792288850045885,
+    "family:gisselquist": 0.07646094631464304,
+    "family:jamieiles": 0.05924418105282952,
+    "family:jotego": 0.10978672708758541,
+    "family:muehlbachler-jku": 0.3552736266097932,
+    "family:or_encoder_overlap": 0.12190282402258483,
+    "family:pulp-platform": 0.22839043551475094,
+    "family:thead": 0.4344767668219718,
+    "opentitan": 0.24406731910306667,
+    "present_encryptor": 0.03514474973679643,
+    "secworks": 0.04559905670454148,
+    "serv": 0.07580409680706063,
+    "verilog-axis": 0.04570432518309247,
+    "verilog_fixed_point_math_library": 0.5683821069547611
+   },
+   "late_positive_mean_p": 0.04480993622219289,
+   "late_negative_mean_p": 0.2723470063549474,
+   "late_rows": {
+    "positive": 29,
+    "negative": 385
+   }
+  },
+  "lstm_current_s0": {
+   "brier_pooled": 0.1737870435686243,
+   "brier_original_rows": 0.1630453173716039,
+   "brier_wave_c_rows": 0.23290382599767137,
+   "per_family": {
+    "core_usb_host": 0.20747546876647888,
+    "cvw": 0.2593764184364225,
+    "family:ettus": 0.18642408982105285,
+    "family:gisselquist": 0.055139232805281296,
+    "family:jamieiles": 0.03997810586024972,
+    "family:jotego": 0.13195405432400084,
+    "family:muehlbachler-jku": 0.35571636120241446,
+    "family:or_encoder_overlap": 0.1594653599712353,
+    "family:pulp-platform": 0.0740846138190664,
+    "family:thead": 0.2842705563359166,
+    "opentitan": 0.19992602789633468,
+    "present_encryptor": 0.05034768407693086,
+    "secworks": 0.036614472383646166,
+    "serv": 0.0886768699568262,
+    "verilog-axis": 0.0783873696936242,
+    "verilog_fixed_point_math_library": 0.21550909929990267
+   },
+   "late_positive_mean_p": 0.10162533381805423,
+   "late_negative_mean_p": 0.17159580525935608,
+   "late_rows": {
+    "positive": 29,
+    "negative": 385
+   }
+  },
+  "lstm_current_s1": {
+   "brier_pooled": 0.17384541201374748,
+   "brier_original_rows": 0.16311094941232226,
+   "brier_wave_c_rows": 0.23290998402925542,
+   "per_family": {
+    "core_usb_host": 0.20769846268731135,
+    "cvw": 0.25941205551763835,
+    "family:ettus": 0.1863421973235972,
+    "family:gisselquist": 0.055155121292498964,
+    "family:jamieiles": 0.03989852255240627,
+    "family:jotego": 0.13206417029940695,
+    "family:muehlbachler-jku": 0.355492491387039,
+    "family:or_encoder_overlap": 0.15929176042528082,
+    "family:pulp-platform": 0.0742959181784795,
+    "family:thead": 0.2844813092326099,
+    "opentitan": 0.19992651356344435,
+    "present_encryptor": 0.0503548599972907,
+    "secworks": 0.03667141506511402,
+    "serv": 0.08877031428567861,
+    "verilog-axis": 0.0783776543455475,
+    "verilog_fixed_point_math_library": 0.21550610714546103
+   },
+   "late_positive_mean_p": 0.10172169304994277,
+   "late_negative_mean_p": 0.17165045571926663,
+   "late_rows": {
+    "positive": 29,
+    "negative": 385
+   }
+  },
+  "lstm_current_s2": {
+   "brier_pooled": 0.17380056567308735,
+   "brier_original_rows": 0.16306185830727998,
+   "brier_wave_c_rows": 0.23289361446132784,
+   "per_family": {
+    "core_usb_host": 0.20755644085151426,
+    "cvw": 0.25940454302528704,
+    "family:ettus": 0.18640574306926913,
+    "family:gisselquist": 0.05518385121797179,
+    "family:jamieiles": 0.03985402452700029,
+    "family:jotego": 0.1318895820278094,
+    "family:muehlbachler-jku": 0.35545891058741275,
+    "family:or_encoder_overlap": 0.15943169818284475,
+    "family:pulp-platform": 0.07413040565320075,
+    "family:thead": 0.284407987465026,
+    "opentitan": 0.1999161655667382,
+    "present_encryptor": 0.05038141808255792,
+    "secworks": 0.03666465567390343,
+    "serv": 0.08872275487589257,
+    "verilog-axis": 0.07846260479965689,
+    "verilog_fixed_point_math_library": 0.21543290755787628
+   },
+   "late_positive_mean_p": 0.10163760452731803,
+   "late_negative_mean_p": 0.1715539872180185,
+   "late_rows": {
+    "positive": 29,
+    "negative": 385
+   }
+  },
+  "lstm_current_s3": {
+   "brier_pooled": 0.17386496150277994,
+   "brier_original_rows": 0.16311782591049756,
+   "brier_wave_c_rows": 0.23298950915141395,
+   "per_family": {
+    "core_usb_host": 0.20751902551867213,
+    "cvw": 0.25938180495753543,
+    "family:ettus": 0.18648906889038466,
+    "family:gisselquist": 0.05526662972441868,
+    "family:jamieiles": 0.039992686544221445,
+    "family:jotego": 0.13234698490789296,
+    "family:muehlbachler-jku": 0.3554897189479982,
+    "family:or_encoder_overlap": 0.15932132098249768,
+    "family:pulp-platform": 0.0740292043873927,
+    "family:thead": 0.28436836706704993,
+    "opentitan": 0.19991459852107774,
+    "present_encryptor": 0.050309745859256294,
+    "secworks": 0.03655678349402617,
+    "serv": 0.0888067978930567,
+    "verilog-axis": 0.07840008636752979,
+    "verilog_fixed_point_math_library": 0.21549715462564115
+   },
+   "late_positive_mean_p": 0.10175000375026873,
+   "late_negative_mean_p": 0.17169033453537588,
+   "late_rows": {
+    "positive": 29,
+    "negative": 385
+   }
+  },
+  "lstm_current_s4": {
+   "brier_pooled": 0.17381900615084903,
+   "brier_original_rows": 0.16308523267711128,
+   "brier_wave_c_rows": 0.23289366171724843,
+   "per_family": {
+    "core_usb_host": 0.20765947327840595,
+    "cvw": 0.2594056650703526,
+    "family:ettus": 0.18638273416220721,
+    "family:gisselquist": 0.055238712147593384,
+    "family:jamieiles": 0.0399464447401896,
+    "family:jotego": 0.13202232664070848,
+    "family:muehlbachler-jku": 0.3557189412418629,
+    "family:or_encoder_overlap": 0.15953168746384316,
+    "family:pulp-platform": 0.0741676826540678,
+    "family:thead": 0.2842226165754384,
+    "opentitan": 0.1999490630321818,
+    "present_encryptor": 0.05035239373534053,
+    "secworks": 0.03666292362924834,
+    "serv": 0.08890535807150417,
+    "verilog-axis": 0.07841218401524946,
+    "verilog_fixed_point_math_library": 0.21548338113907883
+   },
+   "late_positive_mean_p": 0.10163466763743996,
+   "late_negative_mean_p": 0.1714378938897033,
+   "late_rows": {
+    "positive": 29,
+    "negative": 385
+   }
+  }
+ },
+ "paired_bootstrap": {
+  "lstm_sequence_s0_minus_gbt": {
+   "point": 0.06504704718863104,
+   "p2.5": -0.03146527947838382,
+   "p97.5": 0.16232889013685184,
+   "fraction_lstm_sequence_better": 0.148,
+   "families": 16
+  },
+  "lstm_sequence_s0_minus_mlp": {
+   "point": 0.0653074733048822,
+   "p2.5": 0.004672354004091667,
+   "p97.5": 0.1295892176575968,
+   "fraction_lstm_sequence_better": 0.014,
+   "families": 16
+  },
+  "lstm_sequence_s0_minus_lstm_current_s0": {
+   "point": 0.06600842146306544,
+   "p2.5": 0.0035613286439303213,
+   "p97.5": 0.1312893543052537,
+   "fraction_lstm_sequence_better": 0.0155,
+   "families": 16
+  }
+ },
+ "seed_variation_brier_pooled": {
+  "lstm_sequence": {
+   "min": 0.23264639413411362,
+   "max": 0.2413330401842368,
+   "mean": 0.23671236329271927,
+   "by_seed": [
+    0.23979546503168972,
+    0.23393204542950516,
+    0.2413330401842368,
+    0.23264639413411362,
+    0.2358548716840511
+   ]
+  },
+  "lstm_current": {
+   "min": 0.1737870435686243,
+   "max": 0.17386496150277994,
+   "mean": 0.17382339778181763,
+   "by_seed": [
+    0.1737870435686243,
+    0.17384541201374748,
+    0.17380056567308735,
+    0.17386496150277994,
+    0.17381900615084903
+   ]
+  },
+  "mlp": {
+   "min": 0.17314059894607695,
+   "max": 0.17495264855541534,
+   "mean": 0.1741515744923892,
+   "by_seed": [
+    0.17448799172680754,
+    0.17495264855541534,
+    0.1737414110951121,
+    0.17314059894607695,
+    0.174435222138534
+   ]
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "per_model": {
+  "gbt": {
+   "gain_80_pp": 21.685040347571842,
+   "gain_76_pp": -4.576409941582412,
+   "original_rows_brier_change": 0.00794682741037989,
+   "wave_c_rows_brier_change": -0.0033920453707387854,
+   "stopping_gain": true,
+   "no_harm_on_original_rows": false,
+   "wave_c_prediction_improves": true,
+   "stopping_loss": true
+  },
+  "mlp": {
+   "gain_80_pp": 10.074123666674183,
+   "gain_76_pp": 0.8958269576933375,
+   "original_rows_brier_change": 0.02540061955507964,
+   "wave_c_rows_brier_change": 0.007443167550677943,
+   "stopping_gain": true,
+   "no_harm_on_original_rows": false,
+   "wave_c_prediction_improves": false,
+   "stopping_loss": false
+  }
+ },
+ "outcome": "prediction_only_no_stopping_gain",
+ "harm_flags": {
+  "gbt": true,
+  "mlp": true
+ },
+ "meaning": "Wave C-row prediction improves for some model but no model gains >= 2 pp at matched retention without harm: the late examples change predictions but not stopping on the development replay; a larger collection is not justified on stopping grounds alone."
+}

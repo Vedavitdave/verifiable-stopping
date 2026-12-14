@@ -1,0 +1,36 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  sel (4 bits)
+ - input  a (16 bits)
+ - input  b (16 bits)
+ - output y (16 bits)
+ - output status (5 bits)
+
+This circuit is a 16-bit arithmetic logic unit with a 5-bit status word. It is purely combinational: the outputs depend only on the current inputs. Inputs: sel (4 bits) selects the operation; a and b are 16-bit operands. Outputs: y is the 16-bit result and status holds five flags. All arithmetic is unsigned modulo 65536 (results wrap to 16 bits) unless a flag definition below says otherwise; bit 15 is the most significant bit.
+
+Result y and the two upper flags status[3] (called C below) and status[4] (called V below), by value of sel:
+- 0: y = 0; C = 0, V = 0.
+- 1: y = bitwise NOT of a; C = 0, V = 0.
+- 2: y = a shifted left by one position, a 0 entering bit 0 (bit 15 of a is dropped); C = a[15]; V = 0.
+- 3: y = a shifted right by one position, a 0 entering bit 15 (logical shift); C = a[0]; V = 0.
+- 4: y = a rotated left by one position (bit 15 of a moves to bit 0); C = 0, V = 0.
+- 5: y = a rotated right by one position (bit 0 of a moves to bit 15); C = 0, V = 0.
+- 6: y = a + 1 (wrapping); C = a[15] AND NOT y[15]; V = NOT a[15] AND y[15].
+- 7: y = a - 1 (wrapping); C = NOT a[0] AND y[15]; V = a[15] AND NOT y[15]. Note that C here uses bit 0 of a, not bit 15: for example a = 0 gives y = 65535 and C = 1, a = 2 gives C = 0, a = 32770 gives C = 1, and a = 32769 gives C = 0. These flag definitions for 6 and 7 are part of the specification even where they differ from usual carry or borrow conventions.
+- 8: y = a AND b (bitwise); C = 0, V = 0.
+- 9: y = a OR b (bitwise); C = 0, V = 0.
+- 10: y = a XOR b (bitwise); C = 0, V = 0.
+- 11: y = a + b (wrapping); C = 1 exactly when the true sum a + b is greater than 65535; V = 1 exactly when a and b have the same bit 15 and y's bit 15 differs from it (two's-complement overflow).
+- 12: y = a - b (wrapping); C = 1 exactly when a < b as unsigned numbers; V = 1 exactly when a[15] and b[15] differ and y[15] differs from a[15] (two's-complement overflow).
+- 13, 14, 15: y = 0; C = 0, V = 0.
+
+The three lower flags are set the same way for every sel value: status[0] = 1 exactly when sel is 13, 14 or 15 (an unused operation code) and 0 for sel 0 to 12; status[1] = 1 exactly when y is 0 (this includes sel 0 and sel 13 to 15, whose result is 0); status[2] = y[15].

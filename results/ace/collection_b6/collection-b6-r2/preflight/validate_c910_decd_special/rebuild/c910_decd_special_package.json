@@ -1,0 +1,213 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "draft_model_check": {
+        "candidates": {
+          "P1": {
+            "distinguishing_inputs": 0,
+            "expect": "correct"
+          },
+          "W1": {
+            "distinguishing_inputs": 3,
+            "expect": "wrong"
+          },
+          "W2": {
+            "distinguishing_inputs": 63,
+            "expect": "wrong"
+          },
+          "W3": {
+            "distinguishing_inputs": 490,
+            "expect": "wrong"
+          }
+        },
+        "description_vs_reference_disagreements": 0,
+        "exhaustive": false,
+        "inputs_checked": 107320
+      },
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "binary inputs only",
+      "scope_check": [
+        "every short-type, long-type and fence pattern",
+        "E gating",
+        "fs and frm conditions",
+        "constant-zero bits"
+      ]
+    }
+  },
+  "files": {
+    "c910_decd_special_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "c910_decd_special_prompt.txt": "cf9cc6570e3eb9f89a4f291f8e98830232af3189ae63d507157367ae868b72e5",
+    "c910_decd_special_ref.sv": "f2b14da0355c340f7dff5cacfb77595656c3b4c4a02852ec185c2dbaa6f5ff0d",
+    "c910_decd_special_test.sv": "b1b7db0d133141e2dba484989b7d580df8647bf017f381ece90427d967d57a5a"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "cp0_idu_cskyee",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "cp0_idu_frm",
+        "width": 3
+      },
+      {
+        "direction": "input",
+        "name": "cp0_idu_fs",
+        "width": 2
+      },
+      {
+        "direction": "input",
+        "name": "x_inst",
+        "width": 32
+      },
+      {
+        "direction": "output",
+        "name": "x_fence",
+        "width": 1
+      },
+      {
+        "direction": "output",
+        "name": "x_fence_type",
+        "width": 3
+      },
+      {
+        "direction": "output",
+        "name": "x_split",
+        "width": 1
+      },
+      {
+        "direction": "output",
+        "name": "x_split_long_type",
+        "width": 10
+      },
+      {
+        "direction": "output",
+        "name": "x_split_potnt",
+        "width": 3
+      },
+      {
+        "direction": "output",
+        "name": "x_split_short",
+        "width": 1
+      },
+      {
+        "direction": "output",
+        "name": "x_split_short_potnt",
+        "width": 3
+      },
+      {
+        "direction": "output",
+        "name": "x_split_short_type",
+        "width": 7
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "c910_decd_special",
+  "provenance": {
+    "audit_id": "C910-DECD-SPECIAL",
+    "commit": "b91c90914c19f114d35c8f6b73408eb241ed847c",
+    "license": "Apache-2.0",
+    "license_evidence": "per-file Apache-2.0 header (T-Head Semiconductor); repository LICENSE",
+    "local_file": "external_sources/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/idu/rtl/ct_idu_id_decd_special.v",
+    "project": "openc910",
+    "project_url": "https://github.com/T-head-Semi/openc910",
+    "relationship_group": "family:thead",
+    "relationship_note": "same vendor as openc906 (b4/b5, at its cap); openc910 is a separate project",
+    "screening_record": "work/source_wave_r6/r6_offline.json",
+    "source": "GitHub",
+    "source_sha256": "27f371a2fa49d25c1a69355ba58e9b4059ad37d560b9fddf7ebb00c85c575cb8",
+    "upstream_file": "C910_RTL_FACTORY/gen_rtl/idu/rtl/ct_idu_id_decd_special.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_c910_decd_special_core",
+    "parameters": {},
+    "top": "ct_idu_id_decd_special",
+    "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "c910_decd_special.json",
+    "sha256": "14f387c539cd4c3b073fbf66aee8e4735ca2b05a53b58c0d5be7fa1589e81b41"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "c910_decd_special",
+  "test": {
+    "directed_vectors": 208,
+    "input_bits": 38,
+    "mode": "directed+uniform_random",
+    "random_vectors": 512,
+    "seed": 4053898492,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 2.6193447411060333e-09,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 720,
+    "vectors_sha256": "4e445bce2c3d0d1a50c1d4f7db04268e961bc0b58ce957818531cac555f0100e"
+  }
+}

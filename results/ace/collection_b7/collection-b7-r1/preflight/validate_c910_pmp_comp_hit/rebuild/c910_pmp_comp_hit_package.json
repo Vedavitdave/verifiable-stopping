@@ -1,0 +1,208 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "draft_model_check": {
+        "candidates_distinguishing_inputs": {
+          "P1": 0,
+          "W1": 59194,
+          "W2": 180,
+          "W3": 90,
+          "W4": 184,
+          "W5": 24
+        },
+        "description_vs_reference_disagreements": 0,
+        "exhaustive": false,
+        "inputs_checked": 156332
+      },
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "binary inputs only",
+      "scope_check": [
+        "all four modes incl. 10 never matching",
+        "upper-endpoint output in every mode",
+        "strict A < U for top of range",
+        "trailing-ones mask incl. t = 28 and t = 29",
+        "U = V[28:1]; widths 28 vs 29 stated"
+      ]
+    }
+  },
+  "files": {
+    "c910_pmp_comp_hit_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "c910_pmp_comp_hit_prompt.txt": "40959745610bd0d0b7db51b86781eaf256ca90caa95c2e42be6fc972a3e9d343",
+    "c910_pmp_comp_hit_ref.sv": "46d52515f47c8cc778ebf8b86c179dae2f0eaae4097d01a566dfc961ec367bd9",
+    "c910_pmp_comp_hit_test.sv": "b969f9691c53c7d5221f3d9ec774c91a693c65739d7db53c8461049ee8c67af3"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "addr_match_mode_x",
+        "width": 2
+      },
+      {
+        "direction": "input",
+        "name": "mmu_addr_ge_bottom_x",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "mmu_pmp_pa_y",
+        "width": 28
+      },
+      {
+        "direction": "input",
+        "name": "pmpaddr_x_value",
+        "width": 29
+      },
+      {
+        "direction": "output",
+        "name": "mmu_addr_ge_upaddr_x",
+        "width": 1
+      },
+      {
+        "direction": "output",
+        "name": "pmp_mmu_hit_x",
+        "width": 1
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "c910_pmp_comp_hit",
+  "provenance": {
+    "audit_id": "C910-PMP-COMP-HIT",
+    "commit": "b91c90914c19f114d35c8f6b73408eb241ed847c",
+    "license": "Apache-2.0",
+    "license_evidence": "per-file Apache-2.0 header (T-Head Semiconductor); repository LICENSE",
+    "local_file": "external_sources/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/pmp/rtl/ct_pmp_comp_hit.v",
+    "project": "openc910",
+    "project_url": "https://github.com/T-head-Semi/openc910",
+    "relationship_group": "family:thead",
+    "relationship_note": "same vendor as openc906 (at its cap) and the two collected openc910 tasks; openc910 becomes 3/4 if admitted",
+    "screening_record": "vs-source-r7/work/source_wave_r7/probe_results_r7.json (Mac real-tool probe PASS, 2026-11-02)",
+    "source": "GitHub",
+    "source_sha256": "624bdeb9496abb864f58bd9fea9df41dc2b13f760fb0203e6f83a801c47e85c9",
+    "upstream_file": "C910_RTL_FACTORY/gen_rtl/pmp/rtl/ct_pmp_comp_hit.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_c910_pmp_comp_hit_core",
+    "parameters": {},
+    "support_files": [
+      {
+        "license_evidence": "per-file Apache-2.0 header (T-Head Semiconductor); repository LICENSE",
+        "local_file": "external_sources/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/cpu/rtl/cpu_cfig.h",
+        "path": "C910_RTL_FACTORY/gen_rtl/cpu/rtl/cpu_cfig.h",
+        "role": "unit_prelude",
+        "sha256": "f95edd68a9a93f0214ec0f2d1c09e03c4c6efbb2d43c5997a4c99ef14dcc097e"
+      }
+    ],
+    "top": "ct_pmp_comp_hit",
+    "wrapper_note": "Unmodified upstream file plus its define-only configuration header (support_files/v1 unit_prelude), renamed top, zero-based wrapper."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "c910_pmp_comp_hit.json",
+    "sha256": "11eb146f12b36a7c2c857358eeafbe0e2423cf6068285822e209ef72b745a448"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "support_files": {
+    "files": [
+      {
+        "license_evidence": "per-file Apache-2.0 header (T-Head Semiconductor); repository LICENSE",
+        "license_header": [
+          "Apache License"
+        ],
+        "local_file": "external_sources/source_audit/openc910/b91c90914c19/C910_RTL_FACTORY/gen_rtl/cpu/rtl/cpu_cfig.h",
+        "path": "C910_RTL_FACTORY/gen_rtl/cpu/rtl/cpu_cfig.h",
+        "role": "unit_prelude",
+        "sha256": "f95edd68a9a93f0214ec0f2d1c09e03c4c6efbb2d43c5997a4c99ef14dcc097e"
+      }
+    ],
+    "note": "supporting code is in the reference only, never in the prompt",
+    "order": [
+      "unit_prelude",
+      "package",
+      "submodule",
+      "top",
+      "wrapper"
+    ],
+    "prelude_names": [],
+    "renames": {},
+    "rule": "support_files/v1"
+  },
+  "task_id": "c910_pmp_comp_hit",
+  "test": {
+    "directed_vectors": 340,
+    "input_bits": 60,
+    "mode": "directed+uniform_random",
+    "random_vectors": 512,
+    "seed": 2412497909,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 7.389922007661198e-16,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 852,
+    "vectors_sha256": "53fc7a3e84871134c50a66503e5ba304400af070237603f1072e92eb0c7b5669"
+  }
+}

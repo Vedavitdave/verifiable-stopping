@@ -1,0 +1,20 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  i_float (32 bits)
+ - output o_fixed (16 bits)
+
+This circuit converts an IEEE single-precision floating-point number to a 16-bit two's-complement fixed-point number with 15 fraction bits (one unit is 2^15, so 0.5 gives 16384; 1.0 and above saturate as described below). It is purely combinational: the outputs depend only on the current inputs. Write S = i_float[31] (the sign), E = i_float[30:23] (the biased power-of-two field, 0 to 255) and M = i_float[22:0] (the 23-bit fraction field).
+ - If E = 255 and M = 0 (infinity): o_fixed = 8000 (hex) when S = 1 and 7FFF (hex) when S = 0.
+ - Otherwise, if E = 0 (zero or subnormal): o_fixed = 0.
+ - Otherwise compute an unsigned magnitude V: when E is at most 135, V = floor((2^23 + M) / 2^(135 - E)); when E is at least 136 (this includes E = 255 with M not 0), V = 0. Note that large values with E from 136 to 254 therefore give 0; they do not saturate.
+ - When S = 0: o_fixed = 7FFF (hex) if V > 32767, else o_fixed = V.
+ - When S = 1: o_fixed = 8000 (hex) if V > 32768, else o_fixed = the 16-bit two's complement of V, that is (65536 - V) modulo 65536.

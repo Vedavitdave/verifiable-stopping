@@ -1,0 +1,482 @@
+{
+  "comparable_tasks": 10,
+  "diverging_tasks": 10,
+  "note": "Divergence is about whether the new seed explored different candidates; it never uses outcomes.",
+  "operational_ok": true,
+  "rule": "A task is comparable if its C1 run shares at least 3 attempts with EVERY earlier run of the task (shared = attempts 1..min(len C1, len earlier)). A comparable task diverges if, for every earlier run, at least one shared attempt has different normalized candidate content (actual candidate files, comments/whitespace removed; file bytes must match the recorded exact hash). Gate passes if the operational audit passes, at least 5 tasks are comparable, and at least half of the comparable tasks diverge. Fewer than 5 comparable tasks: gate not evaluable, report and stop for review.",
+  "tasks": {
+    "c906_booth_code33": {
+      "c1_attempts": 20,
+      "comparable": true,
+      "diverges": true,
+      "seed": 3,
+      "vs_prior_seed": {
+        "0": {
+          "differing_shared_attempts": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 20
+        },
+        "1": {
+          "differing_shared_attempts": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 20
+        },
+        "2": {
+          "differing_shared_attempts": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 20
+        }
+      }
+    },
+    "c906_plic_arb4": {
+      "c1_attempts": 14,
+      "comparable": true,
+      "diverges": true,
+      "seed": 1,
+      "vs_prior_seed": {
+        "0": {
+          "differing_shared_attempts": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 14
+        }
+      }
+    },
+    "cvw_clmul": {
+      "c1_attempts": 19,
+      "comparable": true,
+      "diverges": true,
+      "seed": 1,
+      "vs_prior_seed": {
+        "0": {
+          "differing_shared_attempts": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 19
+        }
+      }
+    },
+    "cvw_comparator16": {
+      "c1_attempts": 20,
+      "comparable": true,
+      "diverges": true,
+      "seed": 3,
+      "vs_prior_seed": {
+        "0": {
+          "differing_shared_attempts": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 20
+        },
+        "1": {
+          "differing_shared_attempts": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 20
+        },
+        "2": {
+          "differing_shared_attempts": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 20
+        }
+      }
+    },
+    "jt12_pg_detune": {
+      "c1_attempts": 20,
+      "comparable": true,
+      "diverges": true,
+      "seed": 1,
+      "vs_prior_seed": {
+        "0": {
+          "differing_shared_attempts": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 20
+        }
+      }
+    },
+    "jt12_pg_inc": {
+      "c1_attempts": 20,
+      "comparable": true,
+      "diverges": true,
+      "seed": 1,
+      "vs_prior_seed": {
+        "0": {
+          "differing_shared_attempts": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 20
+        }
+      }
+    },
+    "ot_hamming_dec22": {
+      "c1_attempts": 20,
+      "comparable": true,
+      "diverges": true,
+      "seed": 1,
+      "vs_prior_seed": {
+        "0": {
+          "differing_shared_attempts": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 20
+        }
+      }
+    },
+    "ot_hamming_enc22": {
+      "c1_attempts": 18,
+      "comparable": true,
+      "diverges": true,
+      "seed": 3,
+      "vs_prior_seed": {
+        "0": {
+          "differing_shared_attempts": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 18
+        },
+        "1": {
+          "differing_shared_attempts": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 7
+        },
+        "2": {
+          "differing_shared_attempts": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 7
+        }
+      }
+    },
+    "serv_rf_if": {
+      "c1_attempts": 13,
+      "comparable": true,
+      "diverges": true,
+      "seed": 1,
+      "vs_prior_seed": {
+        "0": {
+          "differing_shared_attempts": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 13
+        }
+      }
+    },
+    "uhd_float_to_fixed": {
+      "c1_attempts": 20,
+      "comparable": true,
+      "diverges": true,
+      "seed": 3,
+      "vs_prior_seed": {
+        "0": {
+          "differing_shared_attempts": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 20
+        },
+        "1": {
+          "differing_shared_attempts": [
+            4,
+            5
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 5
+        },
+        "2": {
+          "differing_shared_attempts": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "identical_shared_prefix": false,
+          "shared_attempts": 20
+        }
+      }
+    }
+  },
+  "verdict": "pass"
+}

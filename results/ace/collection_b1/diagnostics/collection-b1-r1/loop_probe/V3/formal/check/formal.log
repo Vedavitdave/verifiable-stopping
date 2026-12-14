@@ -1,0 +1,219 @@
+$ yosys -s /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V3/formal/check/formal.ys
+--- exit 0
+--- stdout
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)
+
+-- Executing script file `/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V3/formal/check/formal.ys' --
+
+1. Executing Verilog-2005 frontend: /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V3/formal/ref/gate_reference.v
+Parsing SystemVerilog input from `/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V3/formal/ref/gate_reference.v' to AST representation.
+Generating RTLIL representation for module `\pkg_cvw_prioritythermometer_core'.
+Generating RTLIL representation for module `\TopModule'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     \pkg_cvw_prioritythermometer_core
+Parameter \N = 8
+
+2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\pkg_cvw_prioritythermometer_core'.
+Parameter \N = 8
+Generating RTLIL representation for module `$paramod\pkg_cvw_prioritythermometer_core\N=s32'00000000000000000000000000001000'.
+
+2.3. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     $paramod\pkg_cvw_prioritythermometer_core\N=s32'00000000000000000000000000001000
+
+2.4. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     $paramod\pkg_cvw_prioritythermometer_core\N=s32'00000000000000000000000000001000
+Removing unused module `\pkg_cvw_prioritythermometer_core'.
+Removed 1 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+3.7. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.8. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.9. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.10. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module TopModule.
+Optimizing module $paramod\pkg_cvw_prioritythermometer_core\N=s32'00000000000000000000000000001000.
+
+4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\pkg_cvw_prioritythermometer_core\N=s32'00000000000000000000000000001000.
+<suppressed ~1 debug messages>
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \TopModule..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+Renaming module \TopModule to \gold.
+
+6. Executing Verilog-2005 frontend: /Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V3/candidate.v
+Parsing SystemVerilog input from `/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V3/candidate.v' to AST representation.
+Generating RTLIL representation for module `\TopModule'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \TopModule
+
+7.2. Analyzing design hierarchy..
+Top module:  \TopModule
+Removed 0 unused modules.
+
+8. Executing PROC pass (convert processes to netlists).
+
+8.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 17 switch rules as full_case in process $proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V3/candidate.v:10$34 in module TopModule.
+Removed a total of 0 dead cases.
+
+8.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 3 assignments to connections.
+
+8.4. Executing PROC_INIT pass (extract init attributes).
+
+8.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\TopModule.$proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V3/candidate.v:10$34'.
+     1/25: $9\y[7:7]
+     2/25: $8\y[6:6]
+     3/25: $7\y[5:5]
+     4/25: $6\y[4:4]
+     5/25: $5\y[3:3]
+     6/25: $4\y[2:2]
+     7/25: $3\y[1:1]
+     8/25: $2\y[0:0]
+     9/25: $1\y[7:0] [7]
+    10/25: $1\y[7:0] [6]
+    11/25: $1\y[7:0] [5]
+    12/25: $1\y[7:0] [4]
+    13/25: $1\y[7:0] [3]
+    14/25: $1\y[7:0] [2]
+    15/25: $1\y[7:0] [1]
+    16/25: $1\y[7:0] [0]
+    17/25: $1\i[31:0]
+    18/25: $8\lowest_1_bit_pos[31:0]
+    19/25: $7\lowest_1_bit_pos[31:0]
+    20/25: $6\lowest_1_bit_pos[31:0]
+    21/25: $5\lowest_1_bit_pos[31:0]
+    22/25: $4\lowest_1_bit_pos[31:0]
+    23/25: $3\lowest_1_bit_pos[31:0]
+    24/25: $2\lowest_1_bit_pos[31:0]
+    25/25: $1\lowest_1_bit_pos[31:0]
+
+8.7. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\TopModule.\i' from process `\TopModule.$proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V3/candidate.v:10$34'.
+No latch inferred for signal `\TopModule.\y' from process `\TopModule.$proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V3/candidate.v:10$34'.
+No latch inferred for signal `\TopModule.\lowest_1_bit_pos' from process `\TopModule.$proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V3/candidate.v:10$34'.
+
+8.8. Executing PROC_DFF pass (convert process syncs to FFs).
+
+8.9. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.10. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 17 empty switches in `\TopModule.$proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V3/candidate.v:10$34'.
+Removing empty process `TopModule.$proc$/Users/vedavitdaveicloud.com/Documents/URECA/verifiable-stopping/results/ace/collection_b1/diagnostics/collection-b1-r1/loop_probe/V3/candidate.v:10$34'.
+Cleaned up 17 empty switches.
+
+8.11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module TopModule.
+<suppressed ~9 debug messages>
+
+9. Executing FLATTEN pass (flatten design).
+
+10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \TopModule..
+Removed 1 unused cells and 73 unused wires.
+<suppressed ~3 debug messages>
+Renaming module \TopModule to \gate.
+
+11. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter" with gold cell "gold" and gate cell "gate".
+
+11.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+11.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+12. Executing HIERARCHY pass (managing design hierarchy).
+
+12.1. Analyzing design hierarchy..
+Top module:  \miter
+
+12.2. Analyzing design hierarchy..
+Top module:  \miter
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+Module miter directly or indirectly contains formal properties -> setting "keep" attribute.
+
+13. Executing JSON backend.
+
+14. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 62 cells to SAT database.
+Import proof for assert: $auto$miter.cc:241:create_miter_equiv$152 when 1'1.
+Import show expression: \in_a
+Import show expression: \gate_y
+Import show expression: \gold_y
+Import show expression: \trigger
+
+Solving problem with 2369 variables and 6481 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 84e31283b4, time: 0.01s, user: 0.01s, system: 0.00s, MEM: 14.80 MB peak
+Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 17.0.0.17000604)
+Time spent: 49% 1x sat (0 sec), 16% 4x read_verilog (0 sec), ...
+
+--- stderr

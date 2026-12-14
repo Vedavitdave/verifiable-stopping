@@ -1,0 +1,207 @@
+$ yosys -s /home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight/check/formal.ys
+--- exit 0
+--- stdout
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]
+
+-- Executing script file `/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight/check/formal.ys' --
+
+1. Executing Verilog-2005 frontend: /home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight/ref/gate_reference.v
+Parsing SystemVerilog input from `/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight/ref/gate_reference.v' to AST representation.
+Generating RTLIL representation for module `\pkg_c906_fcnvt_xtoh_sh_core'.
+Note: Assuming pure combinatorial block at /home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight/ref/gate_reference.v:41.1-99.4 in
+compliance with IEC 62142(E):2005 / IEEE Std. 1364.1(E):2002. Recommending
+use of @* instead of @(...) for better match of synthesis and simulation.
+Generating RTLIL representation for module `\TopModule'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     \pkg_c906_fcnvt_xtoh_sh_core
+
+2.2. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     \pkg_c906_fcnvt_xtoh_sh_core
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight/ref/gate_reference.v:41$1 in module pkg_c906_fcnvt_xtoh_sh_core.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 2 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\pkg_c906_fcnvt_xtoh_sh_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight/ref/gate_reference.v:41$1'.
+     1/2: $1\xtoh_sh_f_x[53:0]
+     2/2: $1\xtoh_sh_f_v[10:0]
+
+3.7. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\pkg_c906_fcnvt_xtoh_sh_core.\xtoh_sh_f_v' from process `\pkg_c906_fcnvt_xtoh_sh_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight/ref/gate_reference.v:41$1'.
+No latch inferred for signal `\pkg_c906_fcnvt_xtoh_sh_core.\xtoh_sh_f_x' from process `\pkg_c906_fcnvt_xtoh_sh_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight/ref/gate_reference.v:41$1'.
+
+3.8. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.9. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.10. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\pkg_c906_fcnvt_xtoh_sh_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight/ref/gate_reference.v:41$1'.
+Removing empty process `pkg_c906_fcnvt_xtoh_sh_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight/ref/gate_reference.v:41$1'.
+Cleaned up 1 empty switch.
+
+3.11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module TopModule.
+Optimizing module pkg_c906_fcnvt_xtoh_sh_core.
+
+4. Executing FLATTEN pass (flatten design).
+Deleting now unused module pkg_c906_fcnvt_xtoh_sh_core.
+<suppressed ~1 debug messages>
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \TopModule..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+Renaming module \TopModule to \gold.
+
+6. Executing Verilog-2005 frontend: /home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight_src/gate_reference.v
+Parsing SystemVerilog input from `/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight_src/gate_reference.v' to AST representation.
+Generating RTLIL representation for module `\pkg_c906_fcnvt_xtoh_sh_core'.
+Note: Assuming pure combinatorial block at /home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight_src/gate_reference.v:41.1-99.4 in
+compliance with IEC 62142(E):2005 / IEEE Std. 1364.1(E):2002. Recommending
+use of @* instead of @(...) for better match of synthesis and simulation.
+Generating RTLIL representation for module `\TopModule'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     \pkg_c906_fcnvt_xtoh_sh_core
+
+7.2. Analyzing design hierarchy..
+Top module:  \TopModule
+Used module:     \pkg_c906_fcnvt_xtoh_sh_core
+Removed 0 unused modules.
+
+8. Executing PROC pass (convert processes to netlists).
+
+8.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight_src/gate_reference.v:41$31 in module pkg_c906_fcnvt_xtoh_sh_core.
+Removed a total of 0 dead cases.
+
+8.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 2 assignments to connections.
+
+8.4. Executing PROC_INIT pass (extract init attributes).
+
+8.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\pkg_c906_fcnvt_xtoh_sh_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight_src/gate_reference.v:41$31'.
+     1/2: $1\xtoh_sh_f_x[53:0]
+     2/2: $1\xtoh_sh_f_v[10:0]
+
+8.7. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\pkg_c906_fcnvt_xtoh_sh_core.\xtoh_sh_f_v' from process `\pkg_c906_fcnvt_xtoh_sh_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight_src/gate_reference.v:41$31'.
+No latch inferred for signal `\pkg_c906_fcnvt_xtoh_sh_core.\xtoh_sh_f_x' from process `\pkg_c906_fcnvt_xtoh_sh_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight_src/gate_reference.v:41$31'.
+
+8.8. Executing PROC_DFF pass (convert process syncs to FFs).
+
+8.9. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.10. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\pkg_c906_fcnvt_xtoh_sh_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight_src/gate_reference.v:41$31'.
+Removing empty process `pkg_c906_fcnvt_xtoh_sh_core.$proc$/home/users/ntu/dave0015/verifiable-stopping-b5-r2/results/ace/collection_b5/collection-b5-r1/preflight/validate_c906_fcnvt_xtoh_sh/scripted/run/c906_fcnvt_xtoh_sh/gate_preflight/preflight_src/gate_reference.v:41$31'.
+Cleaned up 1 empty switch.
+
+8.11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module TopModule.
+Optimizing module pkg_c906_fcnvt_xtoh_sh_core.
+
+9. Executing FLATTEN pass (flatten design).
+Deleting now unused module pkg_c906_fcnvt_xtoh_sh_core.
+<suppressed ~1 debug messages>
+
+10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \TopModule..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+Renaming module \TopModule to \gate.
+
+11. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter" with gold cell "gold" and gate cell "gate".
+
+11.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+11.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+12. Executing HIERARCHY pass (managing design hierarchy).
+
+12.1. Analyzing design hierarchy..
+Top module:  \miter
+
+12.2. Analyzing design hierarchy..
+Top module:  \miter
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+Module miter directly or indirectly contains formal properties -> setting "keep" attribute.
+
+13. Executing JSON backend.
+
+14. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 57 cells to SAT database.
+Import proof for assert: $auto$miter.cc:268:create_miter_equiv$66 when 1'1.
+Import show expression: \in_xtoh_sh_cnt
+Import show expression: \in_xtoh_sh_src
+Import show expression: \gate_xtoh_sh_f_v
+Import show expression: \gate_xtoh_sh_f_x
+Import show expression: \gold_xtoh_sh_f_v
+Import show expression: \gold_xtoh_sh_f_x
+Import show expression: \trigger
+
+Solving problem with 5040 variables and 14751 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 6fd6fe7288, time: 0.07s, user: 0.07s, system: 0.01s, MEM: 38.30 MB peak
+Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]
+Time spent: 84% 1x sat (0 sec), 6% 4x read_verilog (0 sec), ...
+
+--- stderr

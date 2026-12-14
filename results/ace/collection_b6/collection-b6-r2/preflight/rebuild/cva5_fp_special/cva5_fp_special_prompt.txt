@@ -1,0 +1,25 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified. Multi-bit ports are declared with zero-based ranges [N-1:0].
+Do not declare parameters. Every input is a binary value (0 or 1, never
+X or Z); the behaviour below is specified only for such inputs.
+
+For this pilot, use synthesizable Verilog without break, continue, return or while
+statements, initial blocks, delays, fork/join, wait, force/release, or any system task or
+function (any name beginning with $, such as $display or $clog2). These are restrictions
+of this pilot's checking setup.
+
+ - input  expo (11 bits)
+ - input  frac (52 bits)
+ - output is_inf
+ - output is_SNaN
+ - output is_QNaN
+ - output is_zero
+ - output hidden
+
+This circuit classifies a double-precision floating-point value given as its exponent and fraction fields. It is purely combinational: the outputs depend only on the current inputs. expo is the 11-bit biased exponent and frac the 52-bit fraction (frac[51] is its most significant bit); there is no sign input.
+ - hidden is 1 exactly when expo is not 0.
+ - is_inf is 1 exactly when expo is all ones and frac is 0.
+ - is_QNaN is 1 exactly when expo is all ones and frac[51] = 1.
+ - is_SNaN is 1 exactly when expo is all ones, frac[51] = 0 and frac[50:0] is not 0.
+ - is_zero is 1 exactly when expo is 0 and frac is 0 (a subnormal value, with expo 0 and frac not 0, is not zero).

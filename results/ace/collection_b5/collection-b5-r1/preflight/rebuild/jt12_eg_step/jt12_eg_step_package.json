@@ -1,0 +1,204 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "draft_model_check": {
+        "candidates": {
+          "P1": {
+            "distinguishing_inputs": 0,
+            "expect": "correct"
+          },
+          "W1": {
+            "distinguishing_inputs": 94740,
+            "expect": "wrong"
+          },
+          "W2": {
+            "distinguishing_inputs": 19438,
+            "expect": "wrong"
+          },
+          "W3": {
+            "distinguishing_inputs": 2350,
+            "expect": "wrong"
+          }
+        },
+        "description_vs_reference_disagreements": 0,
+        "exhaustive": false,
+        "inputs_checked": 108192
+      },
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "binary inputs only",
+      "scope_check": [
+        "rate for base_rate = 0 and every ks",
+        "selector incl. attack",
+        "field for m 0..11 and >= 12",
+        "both pattern tables incl. special cases",
+        "step gating; cnt_lsb; sum_up"
+      ]
+    }
+  },
+  "files": {
+    "jt12_eg_step_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "jt12_eg_step_prompt.txt": "3c0069029cdb3a204884b6c788805f26ebc88a35dd5c692791ba19b8e0692571",
+    "jt12_eg_step_ref.sv": "24ae94e7dadd9d3fdcb756af0e76d71f957c66783ae694f7cac7146143571b4c",
+    "jt12_eg_step_test.sv": "115a55e691c1070bdada8220358d0a43b4d51c96a1fa144b247ba9b6ddfd2ac8"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "attack",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "base_rate",
+        "width": 5
+      },
+      {
+        "direction": "input",
+        "name": "keycode",
+        "width": 5
+      },
+      {
+        "direction": "input",
+        "name": "eg_cnt",
+        "width": 15
+      },
+      {
+        "direction": "input",
+        "name": "cnt_in",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "ks",
+        "width": 2
+      },
+      {
+        "direction": "output",
+        "name": "cnt_lsb",
+        "width": 1
+      },
+      {
+        "direction": "output",
+        "name": "step",
+        "width": 1
+      },
+      {
+        "direction": "output",
+        "name": "rate",
+        "width": 6
+      },
+      {
+        "direction": "output",
+        "name": "sum_up",
+        "width": 1
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "jt12_eg_step",
+  "provenance": {
+    "audit_id": "JT12-EG-STEP",
+    "commit": "efa4068a12c9771643fb98bcaaea58c860f5b000",
+    "license": "GPL-3.0-or-later",
+    "license_evidence": "LICENSE + per-file GPL header",
+    "local_file": "external_sources/source_audit/jt12/efa4068a12c9/hdl/jt12_eg_step.v",
+    "project": "jt12",
+    "project_url": "https://github.com/jotego/jt12",
+    "relationship_group": "jotego",
+    "relationship_note": "fills jt12 to the cap of 4; jotego group",
+    "screening_record": "verilog_eval_demo/task_specs/source_audit/r5_offline.json",
+    "source": "GitHub",
+    "source_sha256": "621a9723cb9c73a85dce91f72ca7612c0108d00d99574362d2d5e52076867364",
+    "upstream_file": "hdl/jt12_eg_step.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_jt12_eg_step_core",
+    "parameters": {},
+    "top": "jt12_eg_step",
+    "wrapper_note": "Unmodified upstream source, renamed top, zero-based wrapper; shipped parameter defaults fixed explicitly."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "jt12_eg_step.json",
+    "sha256": "ac5913cda953654c1e68285db651937c51a7285aff37c80cedc962af38500f8b"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "jt12_eg_step",
+  "test": {
+    "directed_vectors": 144,
+    "input_bits": 29,
+    "mode": "directed+uniform_random",
+    "random_vectors": 512,
+    "seed": 524327716,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 1.2218952178955078e-06,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 656,
+    "vectors_sha256": "982132c991c17b6d1d10be1480d90b20fead34c5e46c8d075f414287ab7ba3b9"
+  }
+}

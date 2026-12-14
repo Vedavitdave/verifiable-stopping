@@ -1,0 +1,50 @@
+{
+ "outcome": "no_evidence_order_helps",
+ "meaning": "neither: no evidence on this data that the order of attempts adds to the current-state inputs.",
+ "criteria": {
+  "beats_gbt_80": false,
+  "beats_mlp_80": false,
+  "beats_control_80": false,
+  "seeds_beating_control_80": 0,
+  "brier_within_margin_of_best_comparator": false,
+  "brier_sequence_minus_control": 0.06600842146306543
+ },
+ "architecture_without_order": {
+  "lstm_current_s0_minus_gbt_80_pp": -6.08000587974259,
+  "lstm_current_s0_minus_mlp_80_pp": -3.237070047683357,
+  "lstm_current_s0_minus_gbt_brier": -0.0009613742744344067,
+  "lstm_current_s0_minus_mlp_brier": -0.0007009481581832511
+ },
+ "headline_80_of_80": {
+  "gbt": {
+   "met": true,
+   "tokens_saved_percent": 23.830189081280956,
+   "cutoff": 0.05,
+   "kept": 80,
+   "lost": {}
+  },
+  "mlp": {
+   "met": true,
+   "tokens_saved_percent": 20.987253249221723,
+   "cutoff": 0.05,
+   "kept": 80,
+   "lost": {}
+  },
+  "lstm_sequence_s0": {
+   "met": true,
+   "tokens_saved_percent": 0.0,
+   "cutoff": 0,
+   "kept": 80,
+   "lost": {},
+   "note": "no tested stopping cutoff saves tokens while keeping 80/80 (best is never stopping)"
+  },
+  "lstm_current_s0": {
+   "met": true,
+   "tokens_saved_percent": 17.750183201538366,
+   "cutoff": 0.075,
+   "kept": 80,
+   "lost": {}
+  }
+ },
+ "note": "development replay, inspected before; any gain needs a frozen policy tested on fresh tasks"
+}

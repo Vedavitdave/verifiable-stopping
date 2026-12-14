@@ -1,0 +1,2090 @@
+{
+  "creator": "Yosys 0.69+ (git sha1 9f09efcdb-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_1788957625/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+  "modules": {
+    "TopModule": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:117.1-119.10"
+      },
+      "ports": {
+        "sel": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5 ]
+        },
+        "a": {
+          "direction": "input",
+          "bits": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ]
+        },
+        "b": {
+          "direction": "input",
+          "bits": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ]
+        },
+        "y": {
+          "direction": "output",
+          "bits": [ 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 ]
+        },
+        "status": {
+          "direction": "output",
+          "bits": [ 54, 55, 53, 56, 57 ]
+        }
+      },
+      "cells": {
+        "$flatten\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:60$5": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:60.10-60.15"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89 ]
+          }
+        },
+        "$flatten\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:82$18": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:82.10-82.15"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+            "Y": [ 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:61$7": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:61.18-61.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "B": [ 106 ],
+            "Y": [ 107 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:62$9": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:62.18-62.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 108 ],
+            "B": [ 73 ],
+            "Y": [ 109 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:66$12": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:66.18-66.29"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 110 ],
+            "B": [ 111 ],
+            "Y": [ 112 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:67$14": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:67.18-67.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "B": [ 113 ],
+            "Y": [ 114 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:70$15": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:70.10-70.15"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+            "Y": [ 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84$21": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84.18-84.29"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "B": [ 37 ],
+            "Y": [ 131 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84$23": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84.18-84.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 131 ],
+            "B": [ 132 ],
+            "Y": [ 133 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84$26": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84.39-84.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 134 ],
+            "B": [ 135 ],
+            "Y": [ 136 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84$27": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84.39-84.58"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 136 ],
+            "B": [ 105 ],
+            "Y": [ 137 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89$32": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89.18-89.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "B": [ 138 ],
+            "Y": [ 139 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89$34": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89.18-89.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 139 ],
+            "B": [ 140 ],
+            "Y": [ 141 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89$36": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89.40-89.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 142 ],
+            "B": [ 37 ],
+            "Y": [ 143 ]
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89$37": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89.40-89.58"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 143 ],
+            "B": [ 144 ],
+            "Y": [ 145 ]
+          }
+        },
+        "$flatten\\core.$eq$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:105$42": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:105.6-105.17"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 ],
+            "Y": [ 146 ]
+          }
+        },
+        "$flatten\\core.$ge$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:98$39": {
+          "hide_name": 1,
+          "type": "$ge",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:98.6-98.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 147 ]
+          }
+        },
+        "$flatten\\core.$gt$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:83$20": {
+          "hide_name": 1,
+          "type": "$gt",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:83.18-83.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163 ],
+            "Y": [ 164 ]
+          }
+        },
+        "$flatten\\core.$le$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:98$40": {
+          "hide_name": 1,
+          "type": "$le",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:98.16-98.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "0", "1", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 165 ]
+          }
+        },
+        "$flatten\\core.$logic_and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:98$41": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:98.6-98.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 147 ],
+            "B": [ 165 ],
+            "Y": [ 166 ]
+          }
+        },
+        "$flatten\\core.$lt$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:88$30": {
+          "hide_name": 1,
+          "type": "$lt",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:88.18-88.21"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+            "Y": [ 167 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:38$2": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:38.10-38.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "Y": [ 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:61$6": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:61.24-61.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 73 ],
+            "Y": [ 106 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:62$8": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:62.18-62.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "Y": [ 108 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:66$11": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:66.18-66.23"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6 ],
+            "Y": [ 110 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:67$13": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:67.24-67.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 111 ],
+            "Y": [ 113 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84$22": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84.30-84.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 105 ],
+            "Y": [ 132 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84$24": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84.39-84.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "Y": [ 134 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84$25": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84.46-84.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 37 ],
+            "Y": [ 135 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89$31": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89.24-89.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 37 ],
+            "Y": [ 138 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89$33": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89.31-89.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 144 ],
+            "Y": [ 140 ]
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89$35": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89.40-89.46"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "Y": [ 142 ]
+          }
+        },
+        "$flatten\\core.$or$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:74$16": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:74.10-74.15"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+            "Y": [ 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199 ]
+          }
+        },
+        "$flatten\\core.$or$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84$28": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84.18-84.58"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 133 ],
+            "B": [ 137 ],
+            "Y": [ 200 ]
+          }
+        },
+        "$flatten\\core.$or$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89$38": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89.18-89.58"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 141 ],
+            "B": [ 145 ],
+            "Y": [ 201 ]
+          }
+        },
+        "$flatten\\core.$procmux$44": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:105.6-105.17|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:105.3-109.6"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ "1" ],
+            "S": [ 146 ],
+            "Y": [ 55 ]
+          }
+        },
+        "$flatten\\core.$procmux$47": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:98.6-98.24|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:98.3-102.6"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1" ],
+            "B": [ "0" ],
+            "S": [ 166 ],
+            "Y": [ 54 ]
+          }
+        },
+        "$flatten\\core.$procmux$50": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000100",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:85.9-85.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ 201, 200, 114, 109 ],
+            "S": [ 202, 203, 204, 205 ],
+            "Y": [ 57 ]
+          }
+        },
+        "$flatten\\core.$procmux$51_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:85.9-85.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "0", "1", "1" ],
+            "Y": [ 202 ]
+          }
+        },
+        "$flatten\\core.$procmux$52_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:80.9-80.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "1", "0", "1" ],
+            "Y": [ 203 ]
+          }
+        },
+        "$flatten\\core.$procmux$53_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:63.9-63.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "1", "1", "0" ],
+            "Y": [ 204 ]
+          }
+        },
+        "$flatten\\core.$procmux$54_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:58.9-58.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "1", "1", "0" ],
+            "Y": [ 205 ]
+          }
+        },
+        "$flatten\\core.$procmux$56": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000110",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:85.9-85.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ 167, 164, 112, 107, 6, 21 ],
+            "S": [ 206, 207, 208, 209, 210, 211 ],
+            "Y": [ 56 ]
+          }
+        },
+        "$flatten\\core.$procmux$57_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:85.9-85.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "0", "1", "1" ],
+            "Y": [ 206 ]
+          }
+        },
+        "$flatten\\core.$procmux$58_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:80.9-80.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "1", "0", "1" ],
+            "Y": [ 207 ]
+          }
+        },
+        "$flatten\\core.$procmux$59_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:63.9-63.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "1", "1", "0" ],
+            "Y": [ 208 ]
+          }
+        },
+        "$flatten\\core.$procmux$60_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:58.9-58.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "1", "1", "0" ],
+            "Y": [ 209 ]
+          }
+        },
+        "$flatten\\core.$procmux$61_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:45.9-45.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "1", "0", "0" ],
+            "Y": [ 210 ]
+          }
+        },
+        "$flatten\\core.$procmux$62_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:40.9-40.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "1", "0", "0" ],
+            "Y": [ 211 ]
+          }
+        },
+        "$flatten\\core.$procmux$64": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000001100",
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:85.9-85.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 144, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 111, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 6, 21, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, "0", "0", 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183 ],
+            "S": [ 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269 ],
+            "Y": [ 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 ]
+          }
+        },
+        "$flatten\\core.$procmux$65_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:85.9-85.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "0", "1", "1" ],
+            "Y": [ 258 ]
+          }
+        },
+        "$flatten\\core.$procmux$66_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:80.9-80.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "1", "0", "1" ],
+            "Y": [ 259 ]
+          }
+        },
+        "$flatten\\core.$procmux$67_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:76.9-76.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "1", "0", "1" ],
+            "Y": [ 260 ]
+          }
+        },
+        "$flatten\\core.$procmux$68_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:72.9-72.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "0", "0", "1" ],
+            "Y": [ 261 ]
+          }
+        },
+        "$flatten\\core.$procmux$69_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:68.9-68.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "0", "0", "1" ],
+            "Y": [ 262 ]
+          }
+        },
+        "$flatten\\core.$procmux$70_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:63.9-63.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "1", "1", "0" ],
+            "Y": [ 263 ]
+          }
+        },
+        "$flatten\\core.$procmux$71_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:58.9-58.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "1", "1", "0" ],
+            "Y": [ 264 ]
+          }
+        },
+        "$flatten\\core.$procmux$72_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:54.9-54.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "0", "1", "0" ],
+            "Y": [ 265 ]
+          }
+        },
+        "$flatten\\core.$procmux$73_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:50.9-50.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "0", "1", "0" ],
+            "Y": [ 266 ]
+          }
+        },
+        "$flatten\\core.$procmux$74_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:45.9-45.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "1", "0", "0" ],
+            "Y": [ 267 ]
+          }
+        },
+        "$flatten\\core.$procmux$75_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:40.9-40.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "0", "1", "0", "0" ],
+            "Y": [ 268 ]
+          }
+        },
+        "$flatten\\core.$procmux$76_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:36.9-36.9|/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:32.3-95.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5 ],
+            "B": [ "1", "0", "0", "0" ],
+            "Y": [ 269 ]
+          }
+        },
+        "$flatten\\core.$sub$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:65$10": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:65.10-65.15"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 111, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285 ]
+          }
+        },
+        "$flatten\\core.$sub$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:83$19": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:83.20-83.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1" ],
+            "B": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+            "Y": [ 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163 ]
+          }
+        },
+        "$flatten\\core.$sub$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:87$29": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:87.10-87.15"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+            "Y": [ 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 144 ]
+          }
+        },
+        "$flatten\\core.$xor$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:78$17": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:78.10-78.15"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+            "B": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+            "Y": [ 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242 ]
+          }
+        },
+        "core": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_module_not_derived": "00000000000000000000000000000001",
+            "cell_src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:118.28-118.82",
+            "module": "pkg_jku_alu16_flags_core",
+            "module_src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:23.1-113.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        }
+      },
+      "netnames": {
+        "$flatten\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:60$5_Y": {
+          "hide_name": 1,
+          "bits": [ 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:60.10-60.15"
+          }
+        },
+        "$flatten\\core.$add$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:82$18_Y": {
+          "hide_name": 1,
+          "bits": [ 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:82.10-82.15"
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:61$7_Y": {
+          "hide_name": 1,
+          "bits": [ 107 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:61.18-61.30"
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:62$9_Y": {
+          "hide_name": 1,
+          "bits": [ 109 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:62.18-62.30"
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:66$12_Y": {
+          "hide_name": 1,
+          "bits": [ 112 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:66.18-66.29"
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:67$14_Y": {
+          "hide_name": 1,
+          "bits": [ 114 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:67.18-67.30"
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:70$15_Y": {
+          "hide_name": 1,
+          "bits": [ 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:70.10-70.15"
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84$21_Y": {
+          "hide_name": 1,
+          "bits": [ 131 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84.18-84.29"
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84$23_Y": {
+          "hide_name": 1,
+          "bits": [ 133 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84.18-84.36"
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84$26_Y": {
+          "hide_name": 1,
+          "bits": [ 136 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84.39-84.52"
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84$27_Y": {
+          "hide_name": 1,
+          "bits": [ 137 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84.39-84.58"
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89$32_Y": {
+          "hide_name": 1,
+          "bits": [ 139 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89.18-89.30"
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89$34_Y": {
+          "hide_name": 1,
+          "bits": [ 141 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89.18-89.37"
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89$36_Y": {
+          "hide_name": 1,
+          "bits": [ 143 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89.40-89.52"
+          }
+        },
+        "$flatten\\core.$and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89$37_Y": {
+          "hide_name": 1,
+          "bits": [ 145 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89.40-89.58"
+          }
+        },
+        "$flatten\\core.$eq$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:105$42_Y": {
+          "hide_name": 1,
+          "bits": [ 146 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:105.6-105.17"
+          }
+        },
+        "$flatten\\core.$ge$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:98$39_Y": {
+          "hide_name": 1,
+          "bits": [ 147 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:98.6-98.12"
+          }
+        },
+        "$flatten\\core.$gt$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:83$20_Y": {
+          "hide_name": 1,
+          "bits": [ 164 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:83.18-83.30"
+          }
+        },
+        "$flatten\\core.$le$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:98$40_Y": {
+          "hide_name": 1,
+          "bits": [ 165 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:98.16-98.24"
+          }
+        },
+        "$flatten\\core.$logic_and$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:98$41_Y": {
+          "hide_name": 1,
+          "bits": [ 166 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:98.6-98.24"
+          }
+        },
+        "$flatten\\core.$lt$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:88$30_Y": {
+          "hide_name": 1,
+          "bits": [ 167 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:88.18-88.21"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:38$2_Y": {
+          "hide_name": 1,
+          "bits": [ 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:38.10-38.12"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:61$6_Y": {
+          "hide_name": 1,
+          "bits": [ 106 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:61.24-61.30"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:62$8_Y": {
+          "hide_name": 1,
+          "bits": [ 108 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:62.18-62.24"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:66$11_Y": {
+          "hide_name": 1,
+          "bits": [ 110 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:66.18-66.23"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:67$13_Y": {
+          "hide_name": 1,
+          "bits": [ 113 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:67.24-67.30"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84$22_Y": {
+          "hide_name": 1,
+          "bits": [ 132 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84.30-84.36"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84$24_Y": {
+          "hide_name": 1,
+          "bits": [ 134 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84.39-84.45"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84$25_Y": {
+          "hide_name": 1,
+          "bits": [ 135 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84.46-84.52"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89$31_Y": {
+          "hide_name": 1,
+          "bits": [ 138 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89.24-89.30"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89$33_Y": {
+          "hide_name": 1,
+          "bits": [ 140 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89.31-89.37"
+          }
+        },
+        "$flatten\\core.$not$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89$35_Y": {
+          "hide_name": 1,
+          "bits": [ 142 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89.40-89.46"
+          }
+        },
+        "$flatten\\core.$or$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:74$16_Y": {
+          "hide_name": 1,
+          "bits": [ 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:74.10-74.15"
+          }
+        },
+        "$flatten\\core.$or$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84$28_Y": {
+          "hide_name": 1,
+          "bits": [ 200 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:84.18-84.58"
+          }
+        },
+        "$flatten\\core.$or$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89$38_Y": {
+          "hide_name": 1,
+          "bits": [ 201 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:89.18-89.58"
+          }
+        },
+        "$flatten\\core.$procmux$51_CMP": {
+          "hide_name": 1,
+          "bits": [ 202 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$52_CMP": {
+          "hide_name": 1,
+          "bits": [ 203 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$53_CMP": {
+          "hide_name": 1,
+          "bits": [ 204 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$54_CMP": {
+          "hide_name": 1,
+          "bits": [ 205 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$57_CMP": {
+          "hide_name": 1,
+          "bits": [ 206 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$58_CMP": {
+          "hide_name": 1,
+          "bits": [ 207 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$59_CMP": {
+          "hide_name": 1,
+          "bits": [ 208 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$60_CMP": {
+          "hide_name": 1,
+          "bits": [ 209 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$61_CMP": {
+          "hide_name": 1,
+          "bits": [ 210 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$62_CMP": {
+          "hide_name": 1,
+          "bits": [ 211 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$65_CMP": {
+          "hide_name": 1,
+          "bits": [ 258 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$66_CMP": {
+          "hide_name": 1,
+          "bits": [ 259 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$67_CMP": {
+          "hide_name": 1,
+          "bits": [ 260 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$68_CMP": {
+          "hide_name": 1,
+          "bits": [ 261 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$69_CMP": {
+          "hide_name": 1,
+          "bits": [ 262 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$70_CMP": {
+          "hide_name": 1,
+          "bits": [ 263 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$71_CMP": {
+          "hide_name": 1,
+          "bits": [ 264 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$72_CMP": {
+          "hide_name": 1,
+          "bits": [ 265 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$73_CMP": {
+          "hide_name": 1,
+          "bits": [ 266 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$74_CMP": {
+          "hide_name": 1,
+          "bits": [ 267 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$75_CMP": {
+          "hide_name": 1,
+          "bits": [ 268 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$procmux$76_CMP": {
+          "hide_name": 1,
+          "bits": [ 269 ],
+          "attributes": {
+          }
+        },
+        "$flatten\\core.$sub$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:65$10_Y": {
+          "hide_name": 1,
+          "bits": [ 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 111, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:65.10-65.15"
+          }
+        },
+        "$flatten\\core.$sub$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:83$19_Y": {
+          "hide_name": 1,
+          "bits": [ 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:83.20-83.30"
+          }
+        },
+        "$flatten\\core.$sub$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:87$29_Y": {
+          "hide_name": 1,
+          "bits": [ 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 144 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:87.10-87.15"
+          }
+        },
+        "$flatten\\core.$xor$/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:78$17_Y": {
+          "hide_name": 1,
+          "bits": [ 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:78.10-78.15"
+          }
+        },
+        "a": {
+          "hide_name": 0,
+          "bits": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:117.48-117.49"
+          }
+        },
+        "b": {
+          "hide_name": 0,
+          "bits": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:117.64-117.65"
+          }
+        },
+        "core.a": {
+          "hide_name": 0,
+          "bits": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 ],
+          "attributes": {
+            "hdlname": "core a",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:25.20-25.21"
+          }
+        },
+        "core.b": {
+          "hide_name": 0,
+          "bits": [ 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 ],
+          "attributes": {
+            "hdlname": "core b",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:26.20-26.21"
+          }
+        },
+        "core.sel": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5 ],
+          "attributes": {
+            "hdlname": "core sel",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:24.19-24.22"
+          }
+        },
+        "core.status": {
+          "hide_name": 0,
+          "bits": [ 54, 55, 53, 56, 57 ],
+          "attributes": {
+            "hdlname": "core status",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:28.19-28.25"
+          }
+        },
+        "core.y": {
+          "hide_name": 0,
+          "bits": [ 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 ],
+          "attributes": {
+            "hdlname": "core y",
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:27.20-27.21"
+          }
+        },
+        "sel": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:117.30-117.33"
+          }
+        },
+        "status": {
+          "hide_name": 0,
+          "bits": [ 54, 55, 53, 56, 57 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:117.97-117.103"
+          }
+        },
+        "y": {
+          "hide_name": 0,
+          "bits": [ 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 ],
+          "attributes": {
+            "src": "/home/users/ntu/dave0015/verifiable-stopping-b7/results/ace/collection_b7/collection-b7-r1/preflight/validate_jku_alu16_flags/preflight/preflight_src/gate_reference.v:117.81-117.82"
+          }
+        }
+      }
+    }
+  }
+}

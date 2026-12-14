@@ -1,0 +1,6 @@
+read_verilog -sv /home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_c906_booth_code33/scripted/run/c906_booth_code33/gate_preflight/preflight/ref/gate_reference.v
+hierarchy -check -top TopModule
+proc -norom
+flatten
+opt_clean
+write_json /home/users/ntu/dave0015/verifiable-stopping-late-recovery-a/results/ace/late_recovery_a/late-recovery-a-r1/preflight/validate_c906_booth_code33/scripted/run/c906_booth_code33/gate_preflight/preflight/check/reference_elab.json

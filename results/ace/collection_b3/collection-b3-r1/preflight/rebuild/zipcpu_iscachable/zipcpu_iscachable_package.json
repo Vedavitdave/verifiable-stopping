@@ -1,0 +1,149 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [],
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "behaviour specified for binary (0/1) inputs only",
+      "scope_check": [
+        "three ranges with both ends stated as included",
+        "explicit otherwise (every other address gives 0)",
+        "worked examples at range ends and just outside"
+      ]
+    }
+  },
+  "files": {
+    "zipcpu_iscachable_gate.json": "3f5a3b9a686f896e0c8384d2fa2de3ccfee7e922bfbcf5a8043195a42829aba9",
+    "zipcpu_iscachable_prompt.txt": "4576eae41e7bf0b8400bf47960a8698fff3e7304d24b1b8b561483b27bb34e0c",
+    "zipcpu_iscachable_ref.sv": "5cc5c1aaf1e5fe3ee2737708b896ddfe7d5158e238615a6e95e2885ba6ede1fa",
+    "zipcpu_iscachable_test.sv": "877d774a9faee639fc99f36c07e26998f72f5f77960c6f82f60385667dfbd4c1"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "checker_version": "formal_equivalence/v3",
+    "expected_parameters": {},
+    "language_contract": "rtl_language/v1",
+    "reference_top": "RefModule",
+    "replay_timeout_s": 10.0,
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "i_addr",
+        "width": 32
+      },
+      {
+        "direction": "output",
+        "name": "o_cachable",
+        "width": 1
+      }
+    ],
+    "top": "TopModule"
+  },
+  "language_contract": {
+    "contract": "rtl_language/v1",
+    "frontend_unsupported": [
+      "break",
+      "continue",
+      "return",
+      "while"
+    ],
+    "notice_policy": "language-contract-notice/v1",
+    "notice_sha256": "44bf54b1a6db183555feab5c0940c3813e68c7fcb1368f8a12cca190259c5e43",
+    "permitted": "not prohibited by this contract; no guarantee of tool support",
+    "pilot_policy": [
+      "initial",
+      "fork",
+      "join",
+      "join_any",
+      "join_none",
+      "wait",
+      "force",
+      "release",
+      "# (delay)",
+      "## (cycle delay)"
+    ],
+    "probe_reports": {
+      "probe_mac_r2.json": "8e076f8643a8ff7f8cb0f405de887975af8f1dc68ce59f4cfc77adfa43fab8c5",
+      "probe_nscc_r1.json": "04bb2acb31a4bfd86d045929744eec7ae4aa0772d0f013e4b5899f87b0478c76"
+    },
+    "system_names": "any $name"
+  },
+  "package_version": "v5",
+  "packager": "task_packager/v5",
+  "problem_id": "zipcpu_iscachable",
+  "provenance": {
+    "audit_id": "ZIP-ISCACHE",
+    "commit": "42606d2d6ef55df313772232977621b2d72f0159",
+    "license": "GPL-3.0-or-later",
+    "license_evidence": "per-file header",
+    "local_file": "external_sources/source_audit/zipcpu/42606d2d6ef5/rtl/core/iscachable.v",
+    "project": "zipcpu",
+    "project_url": "https://github.com/ZipCPU/zipcpu",
+    "screening_record": "docs/source_audit_r1.md; verilog_eval_demo/task_specs/source_audit/r1_offline.json",
+    "source": "GitHub",
+    "source_sha256": "4423b32aafd994418b211db91da4e1b9593dcd95144fd14a63299535e108a7eb",
+    "upstream_file": "rtl/core/iscachable.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_zipcpu_iscachable_core",
+    "parameters": {
+      "ADDRESS_WIDTH": 32,
+      "BKRAM_ADDR": "32'h10000000",
+      "BKRAM_MASK": "32'hFFF00000",
+      "FLASH_ADDR": "32'h01000000",
+      "FLASH_MASK": "32'hFF000000",
+      "SDRAM_ADDR": "32'h40000000",
+      "SDRAM_MASK": "32'hC0000000"
+    },
+    "top": "iscachable",
+    "wrapper_note": "RefModule exposes the source's zero-based ports and fixes the parameters explicitly (declared non-default configuration; see parameter_configuration)."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "zipcpu_iscachable.json",
+    "sha256": "9cc3d6efad7d72838fab59c8b523e54187adb37c1d77241fd7945f942e40bde3"
+  },
+  "success_contract": {
+    "checker": "formal_equivalence/v3",
+    "constant_table_rule": "Yosys elaborates with `proc -norom`, so a constant case table is checked as combinational logic, not refused as a ROM; genuine state (flops, latches, memories) is still refused as out of scope",
+    "gate_contract": "formal_gate/v4",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "language_contract": "rtl_language/v1",
+    "language_rule": "a candidate with a construct the pilot language contract prohibits is not simulated or proved; it consumes an attempt and is never success or progress",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "structural_rule": "a candidate whose netlist Yosys `check` reports with multiple/conflicting drivers or a logic loop gets formal result UNKNOWN (unsupported_structure): never success, never a proven functional failure",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate",
+    "test_vectors": "vector_rule/v1"
+  },
+  "task_id": "zipcpu_iscachable",
+  "test": {
+    "directed_vectors": 94,
+    "input_bits": 32,
+    "mode": "directed+uniform_random",
+    "random_vectors": 512,
+    "seed": 3467305263,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 1.41095370054245e-07,
+    "vector_rule": "vector_rule/v1",
+    "vectors": 606,
+    "vectors_sha256": "8df32e2746667adfba3a5a3e25862c9cc4d70215100a8a5f4aee7952e543166b"
+  },
+  "wrapper_rule": {
+    "note": "source leaves `default_nettype none; wrapper ports are `wire` and `default_nettype wire is restored after the wrapper",
+    "rule": "nettype_restore/v1"
+  }
+}

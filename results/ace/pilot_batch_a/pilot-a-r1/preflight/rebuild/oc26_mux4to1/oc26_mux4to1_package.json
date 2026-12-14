@@ -1,0 +1,126 @@
+{
+  "description_audit": {
+    "automated": {
+      "code_constructs_found": [],
+      "internal_identifiers_found": [],
+      "passed": true
+    },
+    "reviews": {
+      "ai_reviews": [
+        {
+          "date": "2026-10-13",
+          "finding": "behaviour unambiguous for binary inputs and matches the reference",
+          "note": "v2 prompt adds only the shared binary-input sentence in the packager header; the description text is unchanged",
+          "reviewed": "task_package v1 prompt (oc26_mux4to1_prompt.txt sha256 6620a350b7b531f887c6150f9d0963dc203c8ecda4e7dbc67f9b6ddcba2c7e5b) against the source",
+          "reviewer": "Codex (AI model), not a human"
+        }
+      ],
+      "human_review": {
+        "date": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": "behaviour specified for binary (0/1) inputs only"
+    }
+  },
+  "files": {
+    "oc26_mux4to1_gate.json": "4c628759caed3cd029900b3fae65e7bc48bf9f446b0a5545971d2e6f4bdd16d9",
+    "oc26_mux4to1_prompt.txt": "70b5bf71b16ecbc237a586ba35760f1fd1c39b4051ca2265579a14109a761033",
+    "oc26_mux4to1_ref.sv": "ccc2dd62dc150e9d41b204e22f2da19d3ed2266397e7303f6c8ae2643b2b220a",
+    "oc26_mux4to1_test.sv": "5d630486d1ca9e266d255a6cd6a5acdc51283c040a52319a9d20063d162f7e95"
+  },
+  "formal_available_at_evaluation": true,
+  "gate": {
+    "candidate_top": "TopModule",
+    "expected_parameters": {},
+    "reference_top": "RefModule",
+    "solver_timeout_s": 60,
+    "wall_timeout_s": 120
+  },
+  "interface": {
+    "combinational": true,
+    "ports": [
+      {
+        "direction": "input",
+        "name": "e",
+        "width": 1
+      },
+      {
+        "direction": "input",
+        "name": "s",
+        "width": 2
+      },
+      {
+        "direction": "input",
+        "name": "i0",
+        "width": 4
+      },
+      {
+        "direction": "input",
+        "name": "i1",
+        "width": 4
+      },
+      {
+        "direction": "input",
+        "name": "i2",
+        "width": 4
+      },
+      {
+        "direction": "input",
+        "name": "i3",
+        "width": 4
+      },
+      {
+        "direction": "output",
+        "name": "z",
+        "width": 4
+      }
+    ],
+    "top": "TopModule"
+  },
+  "package_version": "v2",
+  "packager": "task_packager/v2",
+  "problem_id": "oc26_mux4to1",
+  "provenance": {
+    "checker_audit": "results/checker_audit/audit-r1 (formal + exhaustive Icarus agreed on this module's controls and mutants)",
+    "license": "LGPL v3, in the file's own header (Robert T Finch)",
+    "local_file": "external_sources/opencores_pilot/OC-26_mux4to1/mux4to1.v",
+    "oc_id": "OC-26",
+    "prior_use": "used to tune the formal-repair prompt in r1-r3 (D-62..D-67); its checker-audit fixtures and mutants are NOT part of this task",
+    "project": "psg16",
+    "project_url": "https://opencores.org/projects/psg16",
+    "screening_record": "docs/opencores_pilot_manifest.md (OC-26)",
+    "source": "OpenCores",
+    "source_sha256": "43130abcca24607a3a063bcb96cb1bfe21c2acffc3ac187afdb31a3d8e965af5",
+    "upstream_file": "rtl/verilog/mux4to1.v"
+  },
+  "reference": {
+    "core_module_name": "pkg_oc26_mux4to1_core",
+    "parameters": {
+      "WID": 4
+    },
+    "top": "mux4to1",
+    "wrapper_note": "RefModule exposes zero-based [N-1:0] ports, like VerilogEval, and instantiates the unmodified source module (renamed) with WID=4. Port bits map by position: RefModule i0[3:0] -> source i0[4:1]. The source keeps its LGPL header."
+  },
+  "schema": "task_package/v1",
+  "spec": {
+    "file": "oc26_mux4to1.json",
+    "sha256": "b9b08ad1e8a8835db282b8a35950a3a1d4f90dc12501f3bbbd39fff3789c5ea8"
+  },
+  "success_contract": {
+    "gate_contract": "formal_gate/v1",
+    "input_scope": "binary inputs only (0/1): the prompt says so, the testbench drives only 0/1, and the formal check uses 2-valued semantics; X/Z behaviour is unspecified",
+    "simulation_pass_alone": "a diagnostic, never success",
+    "success": "Icarus PASS (0 mismatches on this package's pinned vectors) AND Yosys EQUIVALENT to this package's reference, on the same candidate"
+  },
+  "task_id": "oc26_mux4to1",
+  "test": {
+    "input_bits": 19,
+    "mode": "uniform_random",
+    "seed": 1731749186,
+    "seed_rule": "int(sha256(task_id).hexdigest()[:8], 16)",
+    "share_of_input_space": 0.0009765625,
+    "vectors": 512,
+    "vectors_sha256": "630dcb559103db5e7877ed455d8143f7f9908ee8258eae1d00067aa109be4c4b"
+  }
+}

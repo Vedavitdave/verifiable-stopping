@@ -1,0 +1,45 @@
+start Mon Dec  7 08:17:39 UTC 2026
+macOS-15.5-arm64-arm-64bit-Mach-O 1.9.1
+{
+ "brier": {
+  "gbt_saved": 0.15423599476211425,
+  "mlp_seed0": 0.13811957177493334,
+  "constant_training_base_rate": 0.29056157854928155,
+  "mlp_seed1_sensitivity": 0.13777714128524893,
+  "mlp_seed2_sensitivity": 0.1375593576513215,
+  "mlp_seed3_sensitivity": 0.13786873719216242,
+  "mlp_seed4_sensitivity": 0.13779589095627612
+ },
+ "mlp_minus_gbt": -0.01611642298718091,
+ "group_bootstrap_mlp_minus_gbt": {
+  "resamples": 2000,
+  "mean": -0.017889876322428482,
+  "p2.5": -0.06832418744961911,
+  "p97.5": 0.015392936107201875,
+  "fraction_mlp_better": 0.8015
+ },
+ "groups_mlp_better": 9,
+ "groups_mlp_worse": 7
+}
+converged_all True max_iter_used 560 fit {"gbt": {"fold_wall_s_median": 0.04424456250126241, "fold_wall_s_total": 0.6878192500007572, "final_fit_wall_s": 0.04538283299916657}, "mlp": {"fold_wall_s_median": 0.05215445849989919, "fold_wall_s_total": 0.7943092519981292, "final_fit_wall_s": 0.021317083001122228}}
+EXPERIMENT_OK
+ok 971 971 0.0
+gbt_history [(0, 0.0, 80), (0.005, 0.0, 80), (0.01, 2.15, 80), (0.02, 35.37, 76), (0.03, 43.82, 76), (0.05, 47.17, 76), (0.075, 52.08, 76), (0.1, 55.35, 76), (0.15, 57.26, 76), (0.2, 57.86, 76), (0.3, 59.16, 74), (0.5, 64.87, 67), (0.75, 82.38, 55), (1, 95.31, 36)]
+mlp_history [(0, 0.0, 80), (0.005, 10.91, 80), (0.01, 19.99, 76), (0.02, 27.84, 76), (0.03, 32.77, 76), (0.05, 38.05, 76), (0.075, 42.14, 76), (0.1, 46.94, 76), (0.15, 52.01, 75), (0.2, 55.38, 75), (0.3, 62.88, 74), (0.5, 69.15, 63), (0.75, 85.2, 52), (1, 95.31, 36)]
+saturation(5) 56.84 71
+saturation(8) 31.18 76
+stop_on_duplicate 77.11 56
+fixed_budget(5) 70.69 59
+REPLAY_OK
+{
+ "final_in_sample_max_abs_diff": 0.0,
+ "heldout_refit_max_abs_diff": 0.0,
+ "replay_prob_max_abs_diff": 0.0,
+ "brier_mlp_recomputed": 0.13811957177493334,
+ "brier_mlp_reported": 0.13811957177493334,
+ "brier_gbt_recomputed": 0.15423599476211425,
+ "brier_gbt_reported": 0.15423599476211425,
+ "pass": true
+}
+VERIFY_OK
+end Mon Dec  7 08:18:05 UTC 2026 rc=0
