@@ -1,0 +1,136 @@
+{
+ "written_utc": "2026-12-09T20:29:02+00:00",
+ "status": "frozen before any LSTM fit on real labels; experiment.py implements this plan; any later implementation correction is appended under implementation_corrections without changing design or thresholds",
+ "question": "Does the ORDER of earlier repair attempts in a run help predict eventual verified success (Icarus pass AND formal-gate accept) and improve stopping, beyond the current state's 15 history inputs?",
+ "already_known_before_freezing": [
+  "pooled GBT and MLP held-out predictions and replay results (results/neural/wave-c-refit-r1): 80/80 tokens saved GBT 23.83% (cutoff 0.05), MLP 20.99% (0.05); 76/80 GBT 53.28%, MLP 47.84%",
+  "replay histories have been inspected many times; Prob079 is solved at attempts 18/18/19/18",
+  "pooled late evidence: 29 positive decisions after attempt 8, from 4 runs, 3 tasks, 3 families (c906_plic_arb4 s1, cvw_clmul s1, ot_hamming_enc22 s3 and s4); 414 labelled decisions after attempt 8 in 39 runs",
+  "62 labelled runs (2 censored runs excluded); states contiguous 1..n; one label per run; at most 19 decisions per run",
+  "only last_edit_fraction and min_novelty are ever missing (state 1 of each run)"
+ ],
+ "data": {
+  "source": "work/lstm_sequence_2026_12_10/inputs/pooled_inputs.json written by prepare.py from work/wave_c_refit/pooled.py build() (unchanged builder, C2 audit required clean)",
+  "labelled_decisions": 821,
+  "original": 545,
+  "wave_c": 276,
+  "censoring": "existing builder labels; censored runs (label null) excluded from fitting and scoring",
+  "verilog_eval": "evaluation only; never in fitting, preprocessing, early stopping or settings"
+ },
+ "sequences": {
+  "input_per_step": "the 15 history inputs of work/wave_c_refit/pooled.py H, in that order",
+  "decision_input": "states 1..k of the same run for the decision at state k (from the start of the run through the current failed attempt)",
+  "memory": "h and c start at zero for every run; runs never share or carry memory; one run = one sequence; prediction read at step k",
+  "padding": "right-padding with zeros and zero loss weight; the model is causal so padding and later steps cannot affect step k (checked)"
+ },
+ "folds": "16 source-family leave-one-group-out folds (field group); every seed of a task in one fold (builder check)",
+ "weights": {
+  "training": "variant_weights over all 821 pooled labelled decisions (the pooled arm's training weights in the Wave C refit), restricted to the training fold",
+  "scoring_primary": "the same pooled weights over all 821 held-out decisions",
+  "scoring_split": "original rows with original-only weights and Wave C rows with Wave C-only weights, as in the Wave C refit"
+ },
+ "preprocessing": "per training fold: SimpleImputer(constant 0, add_indicator, keep_empty_features) then StandardScaler, fitted unweighted on that fold's labelled training decisions (the 1x16 MLP's exact preprocessing) and applied to every step vector; final models fit it on all 821",
+ "model": {
+  "lstm_sequence": "1 LSTM layer, hidden size 4: 357 parameters with 17 inputs (15 + 2 missing indicators), the closest small size to the 1x16 MLP's 305 (hidden 8 would be 841); gates i,f,g,o; readout v.h_t + c then sigmoid, read at every step",
+  "lstm_current": "CONTROL: identical architecture, objective, optimiser and seeds, but each decision is its own length-1 sequence (current 15-input vector only, zero memory)",
+  "init": "Glorot-uniform input, recurrent and readout weights from numpy default_rng(seed); zero biases except forget gate bias 1.0",
+  "objective": "weighted mean log loss + 0.5*alpha*||non-bias weights||^2 / sum(weights), alpha 1.0 (sklearn MLP convention)",
+  "optimiser": "scipy L-BFGS-B, analytic gradients, maxiter 5000, maxfun 50000, gtol 1e-4 (the MLP's max_iter, max_fun, tol), float64",
+  "code": "work/lstm_sequence_2026_12_10/lstm.py (gradient check against finite differences must give max relative error < 1e-6)"
+ },
+ "seeds": {
+  "primary": 0,
+  "sensitivity": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "applies_to": "both LSTM arms, held-out folds and final models; MLP seed variation is the saved held-out mlp_s1..s4_pooled predictions (no new MLP fits)"
+ },
+ "comparators": {
+  "gbt": "saved pooled GBT: held-out gbt_pooled and final gbt_pooled/history.joblib",
+  "mlp": "saved pooled 1x16 MLP seed 0: held-out mlp_s0_pooled and final mlp_pooled/history.joblib",
+  "check": "comparator replay is recomputed with the unchanged text adapter and must equal the saved wave-c-refit-r1 replay (grid results, matched results and Prob079)"
+ },
+ "causality_checks": [
+  "training side: every held-out and final-model prediction equals the prediction from that decision's prefix alone, and is unchanged when later states are replaced by noise or removed (max abs difference < 1e-12)",
+  "replay side: for every scored VerilogEval state, rewrite later attempts (pass flag, compiler output, reflection, tokens, code) and truncate them; the current input sequence must be identical and every LSTM score unchanged (< 1e-12); the unchanged future_change_check runs for GBT and MLP"
+ ],
+ "replay": {
+  "histories": "the four completed fixed-20 VerilogEval development references (results/ace/longrun, FB.RUNS); evaluation only",
+  "reference": "full-budget reference: 3238237 tokens, 80 successful problem runs",
+  "grid": [
+   0,
+   0.005,
+   0.01,
+   0.02,
+   0.03,
+   0.05,
+   0.075,
+   0.1,
+   0.15,
+   0.2,
+   0.3,
+   0.5,
+   0.75,
+   1
+  ],
+  "rule": "stop after a failed attempt when score < cutoff; whole grid reported; no cutoff selected",
+  "primary_metric": "tokens saved at matched 80/80: the grid cutoff with the most tokens saved among those keeping all 80 reference solves (ties -> lower cutoff)",
+  "secondary": "matched 76/80; tasks losing solves; Prob079 stop attempt per repeat at every cutoff and at the matched cutoffs",
+  "no_cutoff_flag": "if only cutoff 0 (never stop) meets a target, or none does, report 'no tested stopping cutoff meets k/80' explicitly"
+ },
+ "held_out_error": "task-weighted Brier on all 821 held-out decisions (pooled weights); also the original/Wave C split, by family, late positives' and late negatives' mean scores, and paired family bootstrap (2000 resamples, default_rng(0)) for LSTM-sequence minus each of GBT, MLP and LSTM-current",
+ "timing": "fit wall time per fold and arm; warm model time per replay decision",
+ "decision_rule": {
+  "order_helps_on_replay": "ALL of: lstm_sequence seed 0 saves >= 2.0 pp more than BOTH GBT and MLP at matched 80/80; >= 2.0 pp more than lstm_current seed 0 at 80/80; lstm_sequence beats lstm_current at 80/80 for at least 4 of seeds 0-4 (same seed paired); pooled held-out Brier of lstm_sequence <= min(GBT, MLP) + 0.005. Meaning: the order of attempts is a candidate signal; because the replay is exposed development data and late positives come from 3 tasks, the next step is a FROZEN policy (cutoff fixed in advance) tested on fresh tasks, not a claim of better stopping.",
+  "order_helps_prediction_only": "not the above, but pooled held-out Brier of lstm_sequence is lower than lstm_current by >= 0.005 (point estimate): sequence information changes predictions but not stopping on this replay.",
+  "no_evidence_order_helps": "neither: no evidence on this data that the order of attempts adds to the current-state inputs.",
+  "always_reported": "LSTM-current vs GBT/MLP (architecture effect without order), seed ranges, number of independent late recoveries, and that any replay gain needs a fresh-task test"
+ },
+ "not_done": [
+  "no new model generations, GPU or NSCC jobs, installs, commits or pushes",
+  "no cutoff selection",
+  "no VerilogEval data in fitting",
+  "no tuning of hidden size, alpha or optimiser after seeing results"
+ ],
+ "frozen_sha256": {
+  "work/wave_c_refit/pooled.py": "2c6bb67c8e56ec8bd20d3ac4573ff94535029ed54a61ec2d419e4d42459defa4",
+  "work/lstm_sequence_2026_12_10/prepare.py": "44105cf74f03c8b9d93b8d4e2612e8da3d28cb6957ec88ca8d0db5fd477a1722",
+  "work/lstm_sequence_2026_12_10/inputs/pooled_inputs.json": "e1ac318fa68276b645da1231a1d7634496f625050950e69a9248a7adf6047189",
+  "work/lstm_sequence_2026_12_10/lstm.py": "b9f1cf8b48e4fe43d1159dc221c574af938db6b121f519cc784d7defc1d33ef0",
+  "results/neural/wave-c-refit-r1/predictions.json": "1d7283daa74b09bad98940f5ef5bdf032be17379d502a22f9e9ecb7466940279",
+  "results/neural/wave-c-refit-r1/replay.json": "8f0687a505118991b679b47ccb3e8d270cad42b54e7eaadfefd67e7880f2fe2c",
+  "results/neural/wave-c-refit-r1/gbt_pooled/history.joblib": "3999c085b7d8acc393113a07f4989169b9d00f1afa2a16f37d80460e1f754024",
+  "results/neural/wave-c-refit-r1/mlp_pooled/history.joblib": "2ec1055b6d68d3e82bb013082f2cdcd73c945290c4135ad3a2bd4bfe85b035bc",
+  "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json": "51a626084e6590ed60f74834f6c6fab8e4d3493c4e0247f5ae3da31cc8903129"
+ },
+ "settings": {
+  "hidden": 4,
+  "alpha": 1.0,
+  "maxiter": 5000,
+  "maxfun": 50000,
+  "gtol": 0.0001,
+  "forget_bias": 1.0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "stopping_gain_pp": 2.0,
+  "brier_margin": 0.005,
+  "min_seeds_beating_control": 4,
+  "bootstrap": 2000
+ },
+ "implementation_corrections": [
+  {
+   "date": "2026-12-10",
+   "before_any_real_fit": true,
+   "change": "comparator Prob079 check: stop attempts and solve attempts compared exactly; min_score compared within 1e-12 (gap recorded in replay.json) instead of exact equality",
+   "why": "in the mechanics check on a different machine the saved MLP min_score differed by 1e-17 (BLAS rounding); exact on the Mac in the Wave C refit. Grid results and matched results remain exact-equality checks. Design, settings and thresholds unchanged."
+  }
+ ]
+}

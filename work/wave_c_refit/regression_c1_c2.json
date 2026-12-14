@@ -1,0 +1,75 @@
+{
+  "stage_roots": {
+    "c1": "results/ace/late_recovery_c1/late-recovery-c1-r1",
+    "c2": "results/ace/late_recovery_c2/late-recovery-c2-r1"
+  },
+  "checks": {
+    "original_rebuilds_exactly": true,
+    "original_rows_identical_except_builder_weight": 560,
+    "original_rows_whose_builder_weight_changes": 301,
+    "late_recovery_c1_s1_adapter_reproduced": 101,
+    "late_recovery_c1_s3_adapter_reproduced": 74,
+    "late_recovery_c2_s2_adapter_reproduced": 76,
+    "late_recovery_c2_s4_adapter_reproduced": 38,
+    "duplicate_groups": {
+      "wave_rows_with_renumbered_duplicate_ids": 20,
+      "sub_batch_singletons_grouped_across_stages": 20,
+      "groups_mixing_original_and_wave_rows": 0,
+      "wave_membership_identical_pooled_vs_wave_only": true
+    },
+    "every_seed_of_a_task_in_one_fold": true,
+    "original_weights_reproduced": 545
+  },
+  "c1_only_checks": {
+    "original_rebuilds_exactly": true,
+    "original_rows_identical_except_builder_weight": 560,
+    "original_rows_whose_builder_weight_changes": 282,
+    "late_recovery_c1_s1_adapter_reproduced": 101,
+    "late_recovery_c1_s3_adapter_reproduced": 74,
+    "duplicate_groups": {
+      "wave_rows_with_renumbered_duplicate_ids": 0,
+      "sub_batch_singletons_grouped_across_stages": 0,
+      "groups_mixing_original_and_wave_rows": 0,
+      "wave_membership_identical_pooled_vs_wave_only": true
+    },
+    "every_seed_of_a_task_in_one_fold": true,
+    "original_weights_reproduced": 545
+  },
+  "wave_c": {
+    "labelled": 276,
+    "censored": 13,
+    "positive": 81,
+    "negative": 195,
+    "labelled_after_attempt_8": 139,
+    "positive_after_attempt_8": 29,
+    "late_positive_by_run": {
+      "seed_1/c906_plic_arb4": 5,
+      "seed_1/cvw_clmul": 10,
+      "seed_3/ot_hamming_enc22": 9,
+      "seed_4/ot_hamming_enc22": 5
+    },
+    "late_positive_runs": 4,
+    "late_positive_tasks": [
+      "c906_plic_arb4",
+      "cvw_clmul",
+      "ot_hamming_enc22"
+    ],
+    "late_positive_families": [
+      "cvw",
+      "family:thead",
+      "opentitan"
+    ],
+    "runs_with_states_after_attempt_8": 14,
+    "censored_runs": [
+      "seed_1/serv_rf_if"
+    ]
+  },
+  "negative_cases": {
+    "group mixing original and Wave C rows": "caught: duplicate groups mix original and Wave C rows: ['dup-001']",
+    "changed Wave C group membership": "caught: Wave C duplicate-group membership differs when pooled",
+    "changed feature in a saved adapter row": "caught: feature change detected",
+    "changed label in a saved adapter row": "caught: label change detected",
+    "changed duplicate ID on an original row": "caught: original ID change detected"
+  },
+  "fitting": false
+}

@@ -1,0 +1,353 @@
+[
+ {
+  "task": "oc13_qadd",
+  "family": "verilog_fixed_point_math_library",
+  "runs": 1,
+  "seeds": [
+   0
+  ],
+  "solved_at": [],
+  "seed0_tokens": 80700,
+  "mean_tok": 80700,
+  "maxlang": 0,
+  "maxtrunc": 0,
+  "best_mm": 0.21380090497737556,
+  "excluded": [
+   "description ambiguity (earlier decision)"
+  ],
+  "order": "1cc99eb5"
+ },
+ {
+  "task": "cvw_clmul",
+  "family": "cvw",
+  "runs": 1,
+  "seeds": [
+   0
+  ],
+  "solved_at": [],
+  "seed0_tokens": 56538,
+  "mean_tok": 56538,
+  "maxlang": 0,
+  "maxtrunc": 0,
+  "best_mm": 0.7861990950226244,
+  "excluded": [],
+  "order": "6598c9a7"
+ },
+ {
+  "task": "cvw_comparator16",
+  "family": "cvw",
+  "runs": 3,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "solved_at": [],
+  "seed0_tokens": 65476,
+  "mean_tok": 64200,
+  "maxlang": 2,
+  "maxtrunc": 0,
+  "best_mm": 0.19540229885057472,
+  "excluded": [],
+  "order": "01e6ec65"
+ },
+ {
+  "task": "ot_hamming_dec22",
+  "family": "opentitan",
+  "runs": 1,
+  "seeds": [
+   0
+  ],
+  "solved_at": [],
+  "seed0_tokens": 161710,
+  "mean_tok": 161710,
+  "maxlang": 0,
+  "maxtrunc": 1,
+  "best_mm": 0.2795138888888889,
+  "excluded": [],
+  "order": "a85d7006"
+ },
+ {
+  "task": "ot_hamming_enc22",
+  "family": "opentitan",
+  "runs": 3,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "solved_at": [
+   7,
+   7
+  ],
+  "seed0_tokens": 106936,
+  "mean_tok": 57496,
+  "maxlang": 0,
+  "maxtrunc": 0,
+  "best_mm": 0.0,
+  "excluded": [],
+  "order": "cc7e252e"
+ },
+ {
+  "task": "c906_booth_code33",
+  "family": "family:thead",
+  "runs": 3,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "solved_at": [],
+  "seed0_tokens": 82661,
+  "mean_tok": 87846,
+  "maxlang": 0,
+  "maxtrunc": 0,
+  "best_mm": 0.0782122905027933,
+  "excluded": [],
+  "order": "b31378c0"
+ },
+ {
+  "task": "c906_plic_arb4",
+  "family": "family:thead",
+  "runs": 1,
+  "seeds": [
+   0
+  ],
+  "solved_at": [],
+  "seed0_tokens": 115512,
+  "mean_tok": 115512,
+  "maxlang": 0,
+  "maxtrunc": 0,
+  "best_mm": 0.4951923076923077,
+  "excluded": [],
+  "order": "43bb125e"
+ },
+ {
+  "task": "jt12_pg_detune",
+  "family": "family:jotego",
+  "runs": 1,
+  "seeds": [
+   0
+  ],
+  "solved_at": [],
+  "seed0_tokens": 148038,
+  "mean_tok": 148038,
+  "maxlang": 1,
+  "maxtrunc": 1,
+  "best_mm": 0.705685618729097,
+  "excluded": [],
+  "order": "bc073b18"
+ },
+ {
+  "task": "jt12_pg_inc",
+  "family": "family:jotego",
+  "runs": 1,
+  "seeds": [
+   0
+  ],
+  "solved_at": [],
+  "seed0_tokens": 79302,
+  "mean_tok": 79302,
+  "maxlang": 0,
+  "maxtrunc": 0,
+  "best_mm": 0.4889589905362776,
+  "excluded": [],
+  "order": "a6f8631f"
+ },
+ {
+  "task": "jt51_lin2exp",
+  "family": "family:jotego",
+  "runs": 1,
+  "seeds": [
+   0
+  ],
+  "solved_at": [],
+  "seed0_tokens": 68161,
+  "mean_tok": 68161,
+  "maxlang": 15,
+  "maxtrunc": 0,
+  "best_mm": null,
+  "excluded": [
+   "language-dominated (15 rejects)"
+  ],
+  "order": "7793d7bf"
+ },
+ {
+  "task": "serv_rf_if",
+  "family": "serv",
+  "runs": 1,
+  "seeds": [
+   0
+  ],
+  "solved_at": [],
+  "seed0_tokens": 152797,
+  "mean_tok": 152797,
+  "maxlang": 0,
+  "maxtrunc": 1,
+  "best_mm": 0.707936507936508,
+  "excluded": [],
+  "order": "164cd2a6"
+ },
+ {
+  "task": "c906_fcnvt_xtoh_sh",
+  "family": "family:thead",
+  "runs": 1,
+  "seeds": [
+   0
+  ],
+  "solved_at": [],
+  "seed0_tokens": 128730,
+  "mean_tok": 128730,
+  "maxlang": 0,
+  "maxtrunc": 4,
+  "best_mm": 1.0,
+  "excluded": [
+   "output truncation (4)"
+  ],
+  "order": "e03945ac"
+ },
+ {
+  "task": "c906_ifu_pre_decd",
+  "family": "family:thead",
+  "runs": 1,
+  "seeds": [
+   0
+  ],
+  "solved_at": [],
+  "seed0_tokens": 245628,
+  "mean_tok": 245628,
+  "maxlang": 1,
+  "maxtrunc": 7,
+  "best_mm": 0.15113350125944586,
+  "excluded": [
+   "output truncation (7)"
+  ],
+  "order": "fe9f3673"
+ },
+ {
+  "task": "jt12_eg_step",
+  "family": "family:jotego",
+  "runs": 1,
+  "seeds": [
+   0
+  ],
+  "solved_at": [],
+  "seed0_tokens": 162623,
+  "mean_tok": 162623,
+  "maxlang": 0,
+  "maxtrunc": 1,
+  "best_mm": null,
+  "excluded": [],
+  "order": "d44bdd12"
+ },
+ {
+  "task": "jt51_pm",
+  "family": "family:jotego",
+  "runs": 1,
+  "seeds": [
+   0
+  ],
+  "solved_at": [],
+  "seed0_tokens": 155999,
+  "mean_tok": 155999,
+  "maxlang": 0,
+  "maxtrunc": 3,
+  "best_mm": 0.5126984126984127,
+  "excluded": [
+   "output truncation (3)"
+  ],
+  "order": "b5c48e85"
+ },
+ {
+  "task": "c910_decd_special",
+  "family": "family:thead",
+  "runs": 1,
+  "seeds": [
+   0
+  ],
+  "solved_at": [],
+  "seed0_tokens": 259390,
+  "mean_tok": 259390,
+  "maxlang": 0,
+  "maxtrunc": 20,
+  "best_mm": 0.7291666666666666,
+  "excluded": [
+   "output truncation (20)"
+  ],
+  "order": "bc4ca20a"
+ },
+ {
+  "task": "c910_fadd_close_s0",
+  "family": "family:thead",
+  "runs": 1,
+  "seeds": [
+   0
+  ],
+  "solved_at": [],
+  "seed0_tokens": 113845,
+  "mean_tok": 113845,
+  "maxlang": 8,
+  "maxtrunc": 0,
+  "best_mm": 0.9825949367088608,
+  "excluded": [
+   "language-dominated (8 rejects)"
+  ],
+  "order": "7310807b"
+ },
+ {
+  "task": "uhd_cic_dec_shifter",
+  "family": "family:ettus",
+  "runs": 1,
+  "seeds": [
+   0
+  ],
+  "solved_at": [],
+  "seed0_tokens": 53534,
+  "mean_tok": 53534,
+  "maxlang": 14,
+  "maxtrunc": 0,
+  "best_mm": 0.45320197044334976,
+  "excluded": [
+   "language-dominated (14 rejects)"
+  ],
+  "order": "a875030f"
+ },
+ {
+  "task": "uhd_float_to_fixed",
+  "family": "family:ettus",
+  "runs": 3,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "solved_at": [
+   5
+  ],
+  "seed0_tokens": 85632,
+  "mean_tok": 55077,
+  "maxlang": 0,
+  "maxtrunc": 0,
+  "best_mm": 0.0,
+  "excluded": [],
+  "order": "bcd9b2dc"
+ },
+ {
+  "task": "c910_pmp_comp_hit",
+  "family": "family:thead",
+  "runs": 1,
+  "seeds": [
+   0
+  ],
+  "solved_at": [],
+  "seed0_tokens": 89204,
+  "mean_tok": 89204,
+  "maxlang": 8,
+  "maxtrunc": 0,
+  "best_mm": 0.15845070422535212,
+  "excluded": [
+   "language-dominated (8 rejects)"
+  ],
+  "order": "0b108178"
+ }
+]

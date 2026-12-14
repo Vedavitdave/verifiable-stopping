@@ -1,0 +1,239 @@
+{
+ "throughput_tokens_per_model_s": 569.286432160804,
+ "wave1": [
+  {
+   "task": "cvw_clmul",
+   "family": "cvw",
+   "prior_runs": 1,
+   "prior_solves_at": [],
+   "new_seeds": [
+    1,
+    2
+   ],
+   "proj_tokens_mean": 113076,
+   "proj_tokens_all_cap": 113076,
+   "best_prior_mismatch": 0.7861990950226244,
+   "max_lang": 0,
+   "max_trunc": 0
+  },
+  {
+   "task": "cvw_comparator16",
+   "family": "cvw",
+   "prior_runs": 3,
+   "prior_solves_at": [],
+   "new_seeds": [
+    3,
+    4
+   ],
+   "proj_tokens_mean": 128400,
+   "proj_tokens_all_cap": 130952,
+   "best_prior_mismatch": 0.19540229885057472,
+   "max_lang": 2,
+   "max_trunc": 0
+  },
+  {
+   "task": "uhd_float_to_fixed",
+   "family": "family:ettus",
+   "prior_runs": 3,
+   "prior_solves_at": [
+    5
+   ],
+   "new_seeds": [
+    3,
+    4
+   ],
+   "proj_tokens_mean": 110154,
+   "proj_tokens_all_cap": 171264,
+   "best_prior_mismatch": 0.0,
+   "max_lang": 0,
+   "max_trunc": 0
+  },
+  {
+   "task": "jt12_pg_detune",
+   "family": "family:jotego",
+   "prior_runs": 1,
+   "prior_solves_at": [],
+   "new_seeds": [
+    1,
+    2
+   ],
+   "proj_tokens_mean": 296076,
+   "proj_tokens_all_cap": 296076,
+   "best_prior_mismatch": 0.705685618729097,
+   "max_lang": 1,
+   "max_trunc": 1
+  },
+  {
+   "task": "jt12_pg_inc",
+   "family": "family:jotego",
+   "prior_runs": 1,
+   "prior_solves_at": [],
+   "new_seeds": [
+    1,
+    2
+   ],
+   "proj_tokens_mean": 158604,
+   "proj_tokens_all_cap": 158604,
+   "best_prior_mismatch": 0.4889589905362776,
+   "max_lang": 0,
+   "max_trunc": 0
+  },
+  {
+   "task": "c906_booth_code33",
+   "family": "family:thead",
+   "prior_runs": 3,
+   "prior_solves_at": [],
+   "new_seeds": [
+    3,
+    4
+   ],
+   "proj_tokens_mean": 175692,
+   "proj_tokens_all_cap": 188050,
+   "best_prior_mismatch": 0.0782122905027933,
+   "max_lang": 0,
+   "max_trunc": 0
+  },
+  {
+   "task": "c906_plic_arb4",
+   "family": "family:thead",
+   "prior_runs": 1,
+   "prior_solves_at": [],
+   "new_seeds": [
+    1,
+    2
+   ],
+   "proj_tokens_mean": 231024,
+   "proj_tokens_all_cap": 231024,
+   "best_prior_mismatch": 0.4951923076923077,
+   "max_lang": 0,
+   "max_trunc": 0
+  },
+  {
+   "task": "ot_hamming_dec22",
+   "family": "opentitan",
+   "prior_runs": 1,
+   "prior_solves_at": [],
+   "new_seeds": [
+    1,
+    2
+   ],
+   "proj_tokens_mean": 323420,
+   "proj_tokens_all_cap": 323420,
+   "best_prior_mismatch": 0.2795138888888889,
+   "max_lang": 0,
+   "max_trunc": 1
+  },
+  {
+   "task": "ot_hamming_enc22",
+   "family": "opentitan",
+   "prior_runs": 3,
+   "prior_solves_at": [
+    7,
+    7
+   ],
+   "new_seeds": [
+    3,
+    4
+   ],
+   "proj_tokens_mean": 114992,
+   "proj_tokens_all_cap": 213872,
+   "best_prior_mismatch": 0.0,
+   "max_lang": 0,
+   "max_trunc": 0
+  },
+  {
+   "task": "serv_rf_if",
+   "family": "serv",
+   "prior_runs": 1,
+   "prior_solves_at": [],
+   "new_seeds": [
+    1,
+    2
+   ],
+   "proj_tokens_mean": 305594,
+   "proj_tokens_all_cap": 305594,
+   "best_prior_mismatch": 0.707936507936508,
+   "max_lang": 0,
+   "max_trunc": 1
+  }
+ ],
+ "reserve": [
+  {
+   "task": "jt12_eg_step",
+   "family": "family:jotego",
+   "why": "family cap of 2 in wave 1"
+  }
+ ],
+ "excluded": [
+  {
+   "task": "oc13_qadd",
+   "family": "verilog_fixed_point_math_library",
+   "why": [
+    "description ambiguity (earlier decision)"
+   ]
+  },
+  {
+   "task": "jt51_lin2exp",
+   "family": "family:jotego",
+   "why": [
+    "language-dominated (15 rejects)"
+   ]
+  },
+  {
+   "task": "c906_fcnvt_xtoh_sh",
+   "family": "family:thead",
+   "why": [
+    "output truncation (4)"
+   ]
+  },
+  {
+   "task": "c906_ifu_pre_decd",
+   "family": "family:thead",
+   "why": [
+    "output truncation (7)"
+   ]
+  },
+  {
+   "task": "jt51_pm",
+   "family": "family:jotego",
+   "why": [
+    "output truncation (3)"
+   ]
+  },
+  {
+   "task": "c910_decd_special",
+   "family": "family:thead",
+   "why": [
+    "output truncation (20)"
+   ]
+  },
+  {
+   "task": "c910_fadd_close_s0",
+   "family": "family:thead",
+   "why": [
+    "language-dominated (8 rejects)"
+   ]
+  },
+  {
+   "task": "uhd_cic_dec_shifter",
+   "family": "family:ettus",
+   "why": [
+    "language-dominated (14 rejects)"
+   ]
+  },
+  {
+   "task": "c910_pmp_comp_hit",
+   "family": "family:thead",
+   "why": [
+    "language-dominated (8 rejects)"
+   ]
+  }
+ ],
+ "totals": {
+  "runs": 20,
+  "tokens_mean_projection": 1957032,
+  "tokens_all_cap": 2131932,
+  "model_hours_mean": 0.9549147305981216,
+  "model_hours_all_cap": 1.04025548454676
+ }
+}

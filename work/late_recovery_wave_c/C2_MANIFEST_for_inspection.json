@@ -1,0 +1,145 @@
+{
+  "schema": "late_recovery_c2_manifest/draft",
+  "status": "FOR INSPECTION ONLY. Not registered in pilot_batch.BATCHES, not locked, not bundled. Prepared only if the C1 operational audit passes and the diversity gate passes; needs its own review and launch commit.",
+  "batch_id": "late-recovery-c2-r1",
+  "sub_batches": {
+    "late_recovery_c2_s2": 2,
+    "late_recovery_c2_s4": 4
+  },
+  "runs": [
+    {
+      "task": "c906_booth_code33",
+      "family": "family:thead",
+      "seed": 4,
+      "sub_batch": "late_recovery_c2_s4",
+      "prior_seeds_after_c1": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "package_manifest_sha256": "6dee390161caf9b529868ac0183b66d1056fc0bb865d9a0a4d34dc245bda6d23",
+      "prompt_sha256": "802f1500a3969cd6163e03f07654679f36e2ac59f6daadf2f92293fabafdf253"
+    },
+    {
+      "task": "c906_plic_arb4",
+      "family": "family:thead",
+      "seed": 2,
+      "sub_batch": "late_recovery_c2_s2",
+      "prior_seeds_after_c1": [
+        0,
+        1
+      ],
+      "package_manifest_sha256": "0368017fc522b6e594a9ebf16d6320a8a74ec52307a587dffccbe7ee7a1cb7ff",
+      "prompt_sha256": "3a4f7a29de86e8f64e5bef3272e5cb25bb840d8cc9bca188c2d074e5d7acaef0"
+    },
+    {
+      "task": "cvw_clmul",
+      "family": "cvw",
+      "seed": 2,
+      "sub_batch": "late_recovery_c2_s2",
+      "prior_seeds_after_c1": [
+        0,
+        1
+      ],
+      "package_manifest_sha256": "c4fb4f8d604e9c1f533318b100764427f7e66a621d7b825be744091104cd5af1",
+      "prompt_sha256": "adc1afd45e61d583e67c1a49fbe1573ebaa1033205b02f1eb96479065f4802f3"
+    },
+    {
+      "task": "cvw_comparator16",
+      "family": "cvw",
+      "seed": 4,
+      "sub_batch": "late_recovery_c2_s4",
+      "prior_seeds_after_c1": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "package_manifest_sha256": "a63f605cfbc950d7b657b03c8f5ddaffa6fec025d8584f09626119aa2e362093",
+      "prompt_sha256": "f3d0a9686840ab081f1baf38f1a016455e0fcdefbd69abbf66d6608ccfa9789a"
+    },
+    {
+      "task": "jt12_pg_detune",
+      "family": "family:jotego",
+      "seed": 2,
+      "sub_batch": "late_recovery_c2_s2",
+      "prior_seeds_after_c1": [
+        0,
+        1
+      ],
+      "package_manifest_sha256": "9901e5894cfb766e3906121d1d4069278ee4793e6aceaec1dc397b9373f86262",
+      "prompt_sha256": "ebec0c2c5c8453d22b2d3576eb1b9fba21ca9eb466b173105fd48663356d98bd"
+    },
+    {
+      "task": "jt12_pg_inc",
+      "family": "family:jotego",
+      "seed": 2,
+      "sub_batch": "late_recovery_c2_s2",
+      "prior_seeds_after_c1": [
+        0,
+        1
+      ],
+      "package_manifest_sha256": "787384361153d7144dcd13fd98d839d260cf404028ddf95824d5b6ba607f034a",
+      "prompt_sha256": "bd8e22a8d2f01b21e1f16a149a1dab35edbd34be3556cdf139a801db8408a67b"
+    },
+    {
+      "task": "ot_hamming_dec22",
+      "family": "opentitan",
+      "seed": 2,
+      "sub_batch": "late_recovery_c2_s2",
+      "prior_seeds_after_c1": [
+        0,
+        1
+      ],
+      "package_manifest_sha256": "e80a07603407233841c2b829a58ea00248e8bc47732959bde98eda0912d366f0",
+      "prompt_sha256": "63b751b26e894e5b610a39f405c0c260ade1546c37449016695620b3044cba49"
+    },
+    {
+      "task": "ot_hamming_enc22",
+      "family": "opentitan",
+      "seed": 4,
+      "sub_batch": "late_recovery_c2_s4",
+      "prior_seeds_after_c1": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "package_manifest_sha256": "f0b6b934500ab14071e4f6ebb9703cb05744c35b7c6ed6a3461f9a96cd7741ce",
+      "prompt_sha256": "b6ef9c1d89fecd8619883b46ae80eea836dd80138bbc7b2e94be0afbf903320c"
+    },
+    {
+      "task": "serv_rf_if",
+      "family": "serv",
+      "seed": 2,
+      "sub_batch": "late_recovery_c2_s2",
+      "prior_seeds_after_c1": [
+        0,
+        1
+      ],
+      "package_manifest_sha256": "285d5d6a26c3d537600c8c860483df7f000a4a81892db195bba95313909e62c4",
+      "prompt_sha256": "5034d8954e4139f227b052e1682ce114ac24836d7702c413b56bc737f5403346"
+    },
+    {
+      "task": "uhd_float_to_fixed",
+      "family": "family:ettus",
+      "seed": 4,
+      "sub_batch": "late_recovery_c2_s4",
+      "prior_seeds_after_c1": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "package_manifest_sha256": "f1061edcc0e00ee18b6bb63ea1cc069408aa6f73c07647e6ba0a13f637673c37",
+      "prompt_sha256": "81926d2a02830380c1aae03b839beff7dc689f18b89ccb80fb0a6b9613e88e4d"
+    }
+  ],
+  "unchanged": "same packages (manifest hashes above), checker, repair policy, model digest and 20-attempt budget as C1",
+  "gate": {
+    "min_comparable_tasks": 5,
+    "min_shared_attempts": 3,
+    "rule": "A task is comparable if its C1 run shares at least 3 attempts with EVERY earlier run of the task (shared = attempts 1..min(len C1, len earlier)). A comparable task diverges if, for every earlier run, at least one shared attempt has different normalized candidate content (actual candidate files, comments/whitespace removed; file bytes must match the recorded exact hash). Gate passes if the operational audit passes, at least 5 tasks are comparable, and at least half of the comparable tasks diverge. Fewer than 5 comparable tasks: gate not evaluable, report and stop for review."
+  }
+}

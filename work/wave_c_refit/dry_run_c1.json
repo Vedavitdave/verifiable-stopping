@@ -1,0 +1,121 @@
+{
+  "stage_roots": {
+    "c1": "results/ace/late_recovery_c1/late-recovery-c1-r1"
+  },
+  "c2_read": false,
+  "checks": {
+    "original_rebuilds_exactly": true,
+    "original_rows_identical_except_builder_weight": 560,
+    "original_rows_whose_builder_weight_changes": 282,
+    "late_recovery_c1_s1_adapter_reproduced": 101,
+    "late_recovery_c1_s3_adapter_reproduced": 74,
+    "duplicate_groups": {
+      "wave_rows_with_renumbered_duplicate_ids": 0,
+      "sub_batch_singletons_grouped_across_stages": 0,
+      "groups_mixing_original_and_wave_rows": 0,
+      "wave_membership_identical_pooled_vs_wave_only": true
+    },
+    "every_seed_of_a_task_in_one_fold": true,
+    "original_weights_reproduced": 545
+  },
+  "original": {
+    "labelled": 545,
+    "censored": 15,
+    "positive": 70,
+    "negative": 475,
+    "labelled_after_attempt_8": 275,
+    "positive_after_attempt_8": 0,
+    "late_positive_by_run": {},
+    "late_positive_runs": 0,
+    "late_positive_tasks": [],
+    "late_positive_families": [],
+    "runs_with_states_after_attempt_8": 25,
+    "censored_runs": [
+      "seed_0/cvw_prioritythermometer"
+    ]
+  },
+  "wave_c1": {
+    "labelled": 162,
+    "censored": 13,
+    "positive": 48,
+    "negative": 114,
+    "labelled_after_attempt_8": 90,
+    "positive_after_attempt_8": 24,
+    "late_positive_by_run": {
+      "seed_1/c906_plic_arb4": 5,
+      "seed_1/cvw_clmul": 10,
+      "seed_3/ot_hamming_enc22": 9
+    },
+    "late_positive_runs": 3,
+    "late_positive_tasks": [
+      "c906_plic_arb4",
+      "cvw_clmul",
+      "ot_hamming_enc22"
+    ],
+    "late_positive_families": [
+      "cvw",
+      "family:thead",
+      "opentitan"
+    ],
+    "runs_with_states_after_attempt_8": 9,
+    "censored_runs": [
+      "seed_1/serv_rf_if"
+    ]
+  },
+  "pooled": {
+    "labelled": 707,
+    "positive": 118,
+    "tasks": 35,
+    "families": 16,
+    "runs": 52,
+    "training_weight_per_task": 1.0
+  },
+  "wave_c1_scoring_set_by_family": {
+    "cvw": {
+      "rows": 37,
+      "positive": 18,
+      "late_positive": 10,
+      "tasks": [
+        "cvw_clmul",
+        "cvw_comparator16"
+      ]
+    },
+    "family:ettus": {
+      "rows": 19,
+      "positive": 0,
+      "late_positive": 0,
+      "tasks": [
+        "uhd_float_to_fixed"
+      ]
+    },
+    "family:jotego": {
+      "rows": 38,
+      "positive": 0,
+      "late_positive": 0,
+      "tasks": [
+        "jt12_pg_detune",
+        "jt12_pg_inc"
+      ]
+    },
+    "family:thead": {
+      "rows": 32,
+      "positive": 13,
+      "late_positive": 5,
+      "tasks": [
+        "c906_booth_code33",
+        "c906_plic_arb4"
+      ]
+    },
+    "opentitan": {
+      "rows": 36,
+      "positive": 17,
+      "late_positive": 9,
+      "tasks": [
+        "ot_hamming_dec22",
+        "ot_hamming_enc22"
+      ]
+    }
+  },
+  "wave_c1_scoring_weight_total": 9.0,
+  "independence_note": "Wave C adds runs of 10 EXISTING tasks; it adds no task or family. Late positives come from the runs, tasks and families listed; every state of one run shares one outcome."
+}

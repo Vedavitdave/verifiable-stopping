@@ -1,0 +1,234 @@
+{
+  "verified": true,
+  "issues": [],
+  "commit": "2cfc364663880d835d832057442e280c18c16531",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "runs": 10,
+  "candidate_files_hash_checked": 184,
+  "derived_seed_checks": 472,
+  "truncated_calls": [
+    {
+      "task": "cvw_clmul",
+      "seed": 1,
+      "attempt": 6,
+      "action": "reason_then_generate",
+      "call_type": "l2_regenerate",
+      "output_tokens": 2048,
+      "compile_ok": false,
+      "gate_decision": "not_run"
+    },
+    {
+      "task": "cvw_clmul",
+      "seed": 1,
+      "attempt": 7,
+      "action": "repair_in_place",
+      "call_type": "repair_in_place",
+      "output_tokens": 2048,
+      "compile_ok": false,
+      "gate_decision": "not_run"
+    },
+    {
+      "task": "cvw_clmul",
+      "seed": 1,
+      "attempt": 8,
+      "action": "repair_in_place",
+      "call_type": "repair_in_place",
+      "output_tokens": 2048,
+      "compile_ok": false,
+      "gate_decision": "not_run"
+    },
+    {
+      "task": "ot_hamming_dec22",
+      "seed": 1,
+      "attempt": 5,
+      "action": "reason_then_generate",
+      "call_type": "l2_reasoning",
+      "output_tokens": 2048,
+      "compile_ok": true,
+      "gate_decision": "continue_fail"
+    },
+    {
+      "task": "ot_hamming_dec22",
+      "seed": 1,
+      "attempt": 10,
+      "action": "reason_then_generate",
+      "call_type": "l2_reasoning",
+      "output_tokens": 2048,
+      "compile_ok": false,
+      "gate_decision": "not_run"
+    },
+    {
+      "task": "ot_hamming_dec22",
+      "seed": 1,
+      "attempt": 13,
+      "action": "reason_then_generate",
+      "call_type": "l2_reasoning",
+      "output_tokens": 2048,
+      "compile_ok": false,
+      "gate_decision": "not_run"
+    },
+    {
+      "task": "ot_hamming_dec22",
+      "seed": 1,
+      "attempt": 20,
+      "action": "reason_then_generate",
+      "call_type": "l2_reasoning",
+      "output_tokens": 2048,
+      "compile_ok": false,
+      "gate_decision": "not_run"
+    }
+  ],
+  "truncated_call_count": 7,
+  "adapter": {
+    "states": 175,
+    "labelled": 162,
+    "positive": 48,
+    "negative": 114,
+    "censored": 13,
+    "censored_runs": [
+      "seed_1/serv_rf_if"
+    ],
+    "positive_states_at_attempt_9_or_later": 24,
+    "labelled_states_after_attempt_8": 90
+  },
+  "runs_detail": {
+    "late_recovery_c1_s1/seed_1/cvw_clmul": {
+      "task": "cvw_clmul",
+      "seed": 1,
+      "termination_reason": "verifier_pass",
+      "attempts": 19,
+      "first_verified_success": 19,
+      "success_action": "reason_then_generate",
+      "success_temperature": 0.8,
+      "success_rung": 2,
+      "compile_failures": 16,
+      "formal_rejects": 0,
+      "language_rejects": 0
+    },
+    "late_recovery_c1_s1/seed_1/jt12_pg_detune": {
+      "task": "jt12_pg_detune",
+      "seed": 1,
+      "termination_reason": "hard_safety_cap(20)",
+      "attempts": 20,
+      "first_verified_success": null,
+      "success_action": null,
+      "success_temperature": null,
+      "success_rung": null,
+      "compile_failures": 8,
+      "formal_rejects": 0,
+      "language_rejects": 0
+    },
+    "late_recovery_c1_s1/seed_1/jt12_pg_inc": {
+      "task": "jt12_pg_inc",
+      "seed": 1,
+      "termination_reason": "hard_safety_cap(20)",
+      "attempts": 20,
+      "first_verified_success": null,
+      "success_action": null,
+      "success_temperature": null,
+      "success_rung": null,
+      "compile_failures": 9,
+      "formal_rejects": 0,
+      "language_rejects": 2
+    },
+    "late_recovery_c1_s1/seed_1/c906_plic_arb4": {
+      "task": "c906_plic_arb4",
+      "seed": 1,
+      "termination_reason": "verifier_pass",
+      "attempts": 14,
+      "first_verified_success": 14,
+      "success_action": "repair_in_place",
+      "success_temperature": 0.0,
+      "success_rung": 2,
+      "compile_failures": 1,
+      "formal_rejects": 0,
+      "language_rejects": 0
+    },
+    "late_recovery_c1_s1/seed_1/ot_hamming_dec22": {
+      "task": "ot_hamming_dec22",
+      "seed": 1,
+      "termination_reason": "hard_safety_cap(20)",
+      "attempts": 20,
+      "first_verified_success": null,
+      "success_action": null,
+      "success_temperature": null,
+      "success_rung": null,
+      "compile_failures": 12,
+      "formal_rejects": 0,
+      "language_rejects": 0
+    },
+    "late_recovery_c1_s1/seed_1/serv_rf_if": {
+      "task": "serv_rf_if",
+      "seed": 1,
+      "termination_reason": "success_gate_unresolved",
+      "attempts": 13,
+      "first_verified_success": null,
+      "success_action": null,
+      "success_temperature": null,
+      "success_rung": null,
+      "compile_failures": 10,
+      "formal_rejects": 0,
+      "language_rejects": 0
+    },
+    "late_recovery_c1_s3/seed_3/cvw_comparator16": {
+      "task": "cvw_comparator16",
+      "seed": 3,
+      "termination_reason": "hard_safety_cap(20)",
+      "attempts": 20,
+      "first_verified_success": null,
+      "success_action": null,
+      "success_temperature": null,
+      "success_rung": null,
+      "compile_failures": 4,
+      "formal_rejects": 0,
+      "language_rejects": 1
+    },
+    "late_recovery_c1_s3/seed_3/uhd_float_to_fixed": {
+      "task": "uhd_float_to_fixed",
+      "seed": 3,
+      "termination_reason": "hard_safety_cap(20)",
+      "attempts": 20,
+      "first_verified_success": null,
+      "success_action": null,
+      "success_temperature": null,
+      "success_rung": null,
+      "compile_failures": 10,
+      "formal_rejects": 0,
+      "language_rejects": 0
+    },
+    "late_recovery_c1_s3/seed_3/c906_booth_code33": {
+      "task": "c906_booth_code33",
+      "seed": 3,
+      "termination_reason": "hard_safety_cap(20)",
+      "attempts": 20,
+      "first_verified_success": null,
+      "success_action": null,
+      "success_temperature": null,
+      "success_rung": null,
+      "compile_failures": 7,
+      "formal_rejects": 0,
+      "language_rejects": 0
+    },
+    "late_recovery_c1_s3/seed_3/ot_hamming_enc22": {
+      "task": "ot_hamming_enc22",
+      "seed": 3,
+      "termination_reason": "verifier_pass",
+      "attempts": 18,
+      "first_verified_success": 18,
+      "success_action": "reason_then_generate",
+      "success_temperature": 0.8,
+      "success_rung": 2,
+      "compile_failures": 0,
+      "formal_rejects": 0,
+      "language_rejects": 0
+    }
+  },
+  "c1_report_reproduced": true,
+  "c2_gate_reproduced_with_full_local_results": {
+    "comparable_tasks": 10,
+    "diverging_tasks": 10,
+    "verdict": "pass"
+  },
+  "raw_files_unchanged_during_review": 4616,
+  "models_retrained": false
+}

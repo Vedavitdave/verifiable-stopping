@@ -1,0 +1,183 @@
+{
+  "verified": true,
+  "issues": [],
+  "commit": "c6678f8ae8465851364a312c7220dc5ca8101b8b",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "runs": 10,
+  "schedule_check": {
+    "stage_checked": "c2",
+    "c2_pairs": 10
+  },
+  "candidate_files_hash_checked": 123,
+  "derived_seed_checks": 324,
+  "truncated_calls": [
+    {
+      "task": "ot_hamming_dec22",
+      "seed": 2,
+      "attempt": "failed_generation",
+      "action": "reason_then_generate",
+      "call_type": "l2_reasoning",
+      "output_tokens": 2048
+    },
+    {
+      "task": "serv_rf_if",
+      "seed": 2,
+      "attempt": 10,
+      "action": "reason_then_generate",
+      "call_type": "l2_reasoning",
+      "output_tokens": 2048
+    }
+  ],
+  "truncated_call_count": 2,
+  "adapter": {
+    "states": 114,
+    "labelled": 114,
+    "positive": 33,
+    "negative": 81,
+    "censored": 0,
+    "censored_runs": [],
+    "positive_states_at_attempt_9_or_later": 5,
+    "late_positive_by_run": {
+      "seed_4/ot_hamming_enc22": 5
+    },
+    "action_exhausted_run_labels": [
+      "0"
+    ]
+  },
+  "runs_detail": {
+    "c2/cvw_clmul": {
+      "task": "cvw_clmul",
+      "family": "cvw",
+      "seed": 2,
+      "termination_reason": "verifier_pass",
+      "attempts": 7,
+      "first_verified_success": 7,
+      "success_action": "repair_in_place",
+      "success_temperature": 0.0
+    },
+    "c2/jt12_pg_detune": {
+      "task": "jt12_pg_detune",
+      "family": "family:jotego",
+      "seed": 2,
+      "termination_reason": "hard_safety_cap(20)",
+      "attempts": 20,
+      "first_verified_success": null,
+      "success_action": null,
+      "success_temperature": null
+    },
+    "c2/jt12_pg_inc": {
+      "task": "jt12_pg_inc",
+      "family": "family:jotego",
+      "seed": 2,
+      "termination_reason": "verifier_pass",
+      "attempts": 9,
+      "first_verified_success": 9,
+      "success_action": "repair_in_place",
+      "success_temperature": 0.0
+    },
+    "c2/c906_plic_arb4": {
+      "task": "c906_plic_arb4",
+      "family": "family:thead",
+      "seed": 2,
+      "termination_reason": "hard_safety_cap(20)",
+      "attempts": 20,
+      "first_verified_success": null,
+      "success_action": null,
+      "success_temperature": null
+    },
+    "c2/ot_hamming_dec22": {
+      "task": "ot_hamming_dec22",
+      "family": "opentitan",
+      "seed": 2,
+      "termination_reason": "top_action_exhausted_repeat",
+      "attempts": 5,
+      "first_verified_success": null,
+      "success_action": null,
+      "success_temperature": null
+    },
+    "c2/serv_rf_if": {
+      "task": "serv_rf_if",
+      "family": "serv",
+      "seed": 2,
+      "termination_reason": "hard_safety_cap(20)",
+      "attempts": 20,
+      "first_verified_success": null,
+      "success_action": null,
+      "success_temperature": null
+    },
+    "c2/cvw_comparator16": {
+      "task": "cvw_comparator16",
+      "family": "cvw",
+      "seed": 4,
+      "termination_reason": "hard_safety_cap(20)",
+      "attempts": 20,
+      "first_verified_success": null,
+      "success_action": null,
+      "success_temperature": null
+    },
+    "c2/uhd_float_to_fixed": {
+      "task": "uhd_float_to_fixed",
+      "family": "family:ettus",
+      "seed": 4,
+      "termination_reason": "verifier_pass",
+      "attempts": 4,
+      "first_verified_success": 4,
+      "success_action": "reset_resample",
+      "success_temperature": 1.0
+    },
+    "c2/c906_booth_code33": {
+      "task": "c906_booth_code33",
+      "family": "family:thead",
+      "seed": 4,
+      "termination_reason": "verifier_pass",
+      "attempts": 4,
+      "first_verified_success": 4,
+      "success_action": "reason_then_generate",
+      "success_temperature": 0.5
+    },
+    "c2/ot_hamming_enc22": {
+      "task": "ot_hamming_enc22",
+      "family": "opentitan",
+      "seed": 4,
+      "termination_reason": "verifier_pass",
+      "attempts": 14,
+      "first_verified_success": 14,
+      "success_action": "reason_then_generate",
+      "success_temperature": 0.8
+    }
+  },
+  "c2_report_reproduced": true,
+  "wave_report_fields_checked": true,
+  "combined_independent_recount": {
+    "runs": 20,
+    "runs_reaching_attempt_9": 16,
+    "late_successes": 5,
+    "late_tasks": [
+      "c906_plic_arb4",
+      "cvw_clmul",
+      "jt12_pg_inc",
+      "ot_hamming_enc22"
+    ],
+    "late_families": [
+      "cvw",
+      "family:jotego",
+      "family:thead",
+      "opentitan"
+    ],
+    "late_runs": [
+      "c906_plic_arb4/seed_1@14",
+      "cvw_clmul/seed_1@19",
+      "jt12_pg_inc/seed_2@9",
+      "ot_hamming_enc22/seed_3@18",
+      "ot_hamming_enc22/seed_4@14"
+    ]
+  },
+  "prior_results": {
+    "nscc_inventory_unchanged": true,
+    "nscc_files_before": 2604,
+    "c1_files_vs_c1_audit_changed": [],
+    "c1_files_added_after_c1_audit": [],
+    "files_unchanged_during_this_audit": 8499
+  },
+  "models_retrained": false
+}

@@ -1,0 +1,126 @@
+{
+  "written_utc": "2026-12-09T07:11Z while C2 job 26440784.pbs101 is queued or running; no C2 outcome, file or log was read",
+  "question": "Does adding the Wave C late-recovery decisions to training improve stopping for the history GBT and the 1x16 history MLP enough to justify a larger collection or a fresh evaluation?",
+  "already_known_before_freezing": {
+    "c1": "C1 (late-recovery-c1-r1, audited clean in work/late_recovery_c1_review) gave 3 verified late recoveries: cvw_clmul at attempt 19 (cvw), c906_plic_arb4 at 14 (thead), ot_hamming_enc22 at 18 (opentitan); 6 caps; serv_rf_if censored (interface-mismatch gate halt).",
+    "c1_adapter": "162 labelled (48 positive, 114 negative), 13 censored; 24 positive decisions after attempt 8, from 3 runs / 3 tasks / 3 families (10, 5 and 9 states). The original 545 rows contain 0 late positives.",
+    "c1_dry_run": "work/wave_c_refit/dry_run_c1.json (data rebuild only, no fitting)",
+    "c2": "not read; job 26440784.pbs101 queued or running at freezing time"
+  },
+  "data": {
+    "original": "the 545 labelled decisions of results/gbt/late-recovery-refit-mac-2026-11-02-r1 (B1-B7 seed 0 + late-recovery A/B), rebuilt from saved trajectories; must equal work/late_recovery_b_review/pooled_dataset_unfitted.json",
+    "wave_c": "C1 + C2 runs rebuilt with the same builder (stopping_dataset.build, unchanged) and manifest; each sub-batch must reproduce its saved report/adapter_dataset.json; censored decisions (e.g. serv_rf_if C1) are never fitted or scored",
+    "builder_weight_note": "The builder's per-row base weight depends on the pooled row set (1/labelled states of the task across ALL seeds); it changes on the 282 original rows of the 10 Wave C tasks. It is not used: all weights are recomputed by the existing rule below.",
+    "features": "the same 15 history inputs, prefix-only",
+    "verilogeval": "never fitted; replay only"
+  },
+  "folds": "the same 16 leave-one-source-family-out groups (grouping.json); every seed of a task is in its task family group; Wave C adds no task or family",
+  "weights": {
+    "rule": "existing variant_weights (late_recovery_refit/experiment.py): base 1/(labelled decisions of the task across all seeds in the set); identical history vectors within a task share one weight; each task totals 1",
+    "original_arm_training": "computed on the 545 original rows (= the saved weights)",
+    "pooled_arm_training": "computed on original + Wave C labelled rows (each task still totals 1)",
+    "scoring_original_rows": "the saved original weights, identical for both arms",
+    "scoring_wave_c_rows": "computed on the Wave C labelled rows only, identical for both arms"
+  },
+  "models": {
+    "gbt": "history GBT, gbt_stopping.PARAMS (100 trees, lr 0.05, depth 2, min leaf 10, random_state 0), via text_input_comparison/run.py model()",
+    "mlp": "1x16 ReLU L-BFGS MLP, alpha 1.0, max_iter 5000, imputer + scaler, settings read from results/neural/mlp-history-2026-12-07-r1/plan.json; seed 0 primary"
+  },
+  "mlp_sensitivity_seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "reproduction_checks": "original-arm held-out predictions on the 545 rows must equal the saved GBT (refit-mac) and saved MLP (7 Dec) predictions to 1e-12; original-arm replay probabilities must equal saved replay probabilities",
+  "scoring": {
+    "comparison_1": "original held-out rows (545): Brier original-arm vs pooled-arm, same rows and weights; per family; paired family bootstrap (2000, default_rng(0))",
+    "comparison_2": "Wave C held-out rows (C1+C2 labelled): same, separately; plus weighted mean predicted probability on held-out late positives and late negatives (decisions after attempt 8)",
+    "not_compared": "Brier across the two row sets"
+  },
+  "replay": {
+    "histories": "the same four fixed-20 VerilogEval development runs (unchanged adapter); exposed development evidence, not a fresh evaluation",
+    "grid": [
+      0,
+      0.005,
+      0.01,
+      0.02,
+      0.03,
+      0.05,
+      0.075,
+      0.1,
+      0.15,
+      0.2,
+      0.3,
+      0.5,
+      0.75,
+      1
+    ],
+    "models": [
+      "gbt_orig (saved artifact)",
+      "gbt_pooled",
+      "mlp_orig (saved artifact)",
+      "mlp_pooled"
+    ],
+    "report": "matched retention (best grid point keeping >= k of 80; headline 80/80 and 76/80) with tokens saved and lost tasks; Prob079 stop attempt per repeat per cutoff; every other success lost",
+    "cutoff_selected": false
+  },
+  "decision_rule": {
+    "stopping_gain_pp": 2.0,
+    "max_original_brier_increase": 0.005,
+    "applied_per_model": "gain = pooled minus original tokens-saved percentage points at matched 80/80 and 76/80; stopping_gain if either is >= 2.0 pp; no_harm if original-row Brier increase <= 0.005 (point estimate); wave_c_prediction_improves if Wave C-row Brier change < 0 (point estimate)",
+    "outcomes": {
+      "supports_fresh_evaluation_and_larger_collection": "For at least one model: stopping gain >= 2 pp at 80/80 or 76/80, no harm on original rows, and better Wave C-row prediction. Because the replay is exposed development data and late positives come from few tasks, this justifies a FRESH evaluation on untouched histories and a larger collection to add late positives from more tasks and families; it is not itself a claim of better stopping.",
+      "prediction_only_no_stopping_gain": "Wave C-row prediction improves for some model but no model gains >= 2 pp at matched retention without harm: the late examples change predictions but not stopping on the development replay; a larger collection is not justified on stopping grounds alone.",
+      "no_improvement": "Neither prediction on Wave C rows nor stopping improves: do not expand on stopping grounds; report."
+    },
+    "always_reported": "harm flags (original-row Brier increase > 0.005 or a >= 2 pp loss at either level), bootstrap intervals, and the independent late evidence at run, task and family level",
+    "caveat": "16 families; late positives from few tasks; thresholds are fixed screening rules, not significance tests"
+  },
+  "not_done": [
+    "no final refit before C2 is audited",
+    "no cutoff selection",
+    "no NSCC submission",
+    "no VerilogEval data in fitting"
+  ],
+  "frozen_sha256": {
+    "work/wave_c_refit/pooled.py": "2c6bb67c8e56ec8bd20d3ac4573ff94535029ed54a61ec2d419e4d42459defa4",
+    "work/wave_c_refit/experiment.py": "b35240e1ad7b239faa45f24e33a2baca80f8ab13de2f9a9e9d8e0dc1fa177f84",
+    "verilog_eval_demo/stopping_dataset.py": "5ba095842852cbc1225af5f5ee1d010ad9dd7eb2f8bdf313397e73ee4979efea",
+    "work/text_input_comparison/run.py": "a82c6f28f53bed609a9b893d8fdd41fd4c53b025d9e433e962a4608d4c6c7dd5",
+    "work/late_recovery_b_review/pooled_dataset_unfitted.json": "9a1985289f3e7f0240c051898ec4213fec1d841765e22997490b9e759311af39",
+    "results/gbt/checker-information-b1-b7-2026-11-02-r2/manifest.json": "b7854ab91eed29d26b1db5a8338b5207deba450841480009d95f60c16a7d8cb2",
+    "results/gbt/checker-information-b1-b7-2026-11-02-r2/grouping.json": "c102b6282be91a20f83732247b51ba22b6194198f15c1045714db0d98ae96558",
+    "results/gbt/late-recovery-refit-mac-2026-11-02-r1/predictions.json": "09c3c2774c7c61edd5e1f8a22ffdf305964ee1557241623293fc3b0489f58aae",
+    "results/gbt/late-recovery-refit-mac-2026-11-02-r1/history.joblib": "be926cba51b0b0340d6bb01a0fb3cdf499bf1598421f0dae278df81cc708c09e",
+    "results/neural/mlp-history-2026-12-07-r1/plan.json": "ade43f48f534591adc83136182948aa70a3310b6d7a4b8fc25c99abc350274a1",
+    "results/neural/mlp-history-2026-12-07-r1/predictions.json": "ed30a135b6afa39df8b9a154586a81a8f68a84ebe57f2ee0694bda12c28e8ebf",
+    "results/neural/mlp-history-2026-12-07-r1/history.joblib": "dd61e61dbf6503d78fc7fc984293a6c01d451e3b8083ee030d870497baeb7ded",
+    "results/neural/mlp-history-2026-12-07-r1/replay_predictions.json": "9b46ffa34cd206fa6634c416f099ba134551aecefcbec9f13550df22bc7aeb5f",
+    "results/gbt/development-threshold-tradeoff-2026-10-28-r1/tradeoff.json": "51a626084e6590ed60f74834f6c6fab8e4d3493c4e0247f5ae3da31cc8903129",
+    "work/benchmark_bridge_text/text_adapter.py": "8db04314600a52112bbdd4b7f2eb467543704939d087a841302fa0f8bc9b71b6",
+    "work/benchmark_bridge_text/replay_text.py": "c798b7f8220b7095250354836adcd09801f91e066f2512a7be03eb6c8535744e",
+    "results/ace/late_recovery_c1/late-recovery-c1-r1/c1_report/report.json": "88abc5b9c1981973d3221cc336cbafc0af4fb4c771b37d7da968e8a70f4e28c6",
+    "work/late_recovery_c1_review/audit.json": "865a13e2fed9bff301a53f13fdf03303625ba617592e211b37f8e2b9e87764bf",
+    "results/ace/late_recovery_c2/late-recovery-c2-r1/wave_report/wave_report.json": "a25e7dd3f83a948dcc50b44ddee5996b9df412a9dbbdb16bc054109a3a306b01",
+    "work/late_recovery_c2_review/audit.json": "b87a285ab481301632a33c3189e18f19e114eda5139b82daf3e29fcbcda6ef88"
+  },
+  "implementation_corrections": [
+    {
+      "date_utc": "2026-12-09T12:45Z",
+      "trigger": "First final run stopped before any fitting at pooled.py (\"wave rows differ when pooled\"); no output folder was created and no score was computed.",
+      "cause": "stopping_dataset.duplicate_groups names groups 'dup-NNN' in order of first appearance over the whole row set of a build, so the ID strings depend on the build's scope: (a) pooled vs Wave C-only build: identical membership, IDs offset by the original pool's 3 groups (20 Wave C rows); (b) per-sub-batch saved adapter output: 5 rows per sub-batch are ungrouped in their own sub-batch but grouped when pooled with the identical state (attempts 1-2) of the same task's run in the other stage. No group mixes original and Wave C rows.",
+      "use_in_refit": "diagnostics.duplicate_group is not read by pooled.py fitting paths or experiment.py; fitting uses the 15 history features, labels and families, and all weights are recomputed by variant_weights from history features.",
+      "change": "pooled.py: Wave C row comparisons ignore only the duplicate_group ID string (strip_wd) and instead check membership strictly (check_dup_groups: original rows keep exact IDs; no original/Wave C mixing; pooled membership == Wave C-only membership; within each sub-batch membership == its own build; rows grouped only when pooled are linked solely to the same task in other Wave C sub-batches); saved-adapter row keys and order are also checked. All other fields remain compared exactly. Launch scripts now return the Python exit status.",
+      "regression": "work/wave_c_refit/regression_c1_c2.py -> regression_c1_c2.json: C1+C2 passes (20 renumbered IDs, 20 cross-stage singletons, 0 mixing); C1-only path passes; 5 negative cases (mixing, membership change, feature change, label change, original-ID change) are all caught.",
+      "unchanged": "question, data, folds, weights, models, scoring, replay grid, decision_rule thresholds and outcomes, experiment.py",
+      "pooled_py_sha256_before": "73cd6f43d1d59317f52b26c0701cce1de557d7206b5de99c997d4c6ce5c8f7ae",
+      "pooled_py_sha256_after": "2c6bb67c8e56ec8bd20d3ac4573ff94535029ed54a61ec2d419e4d42459defa4",
+      "plan_sha256_before": "aa855e2bf7539eb607e8354c303c9edae00b87ca30211f7cbbe66e21bf8b63e5",
+      "also_pinned_now": [
+        "C2 wave_report.json",
+        "C2 audit.json"
+      ]
+    }
+  ]
+}
