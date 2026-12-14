@@ -1,0 +1,161 @@
+{
+  "c2_divergence_gate": {
+    "min_comparable_tasks": 5,
+    "min_shared_attempts": 3,
+    "rule": "A task is comparable if its C1 run shares at least 3 attempts with EVERY earlier run of the task (shared = attempts 1..min(len C1, len earlier)). A comparable task diverges if, for every earlier run, at least one shared attempt has different normalized candidate content (actual candidate files, comments/whitespace removed; file bytes must match the recorded exact hash). Gate passes if the operational audit passes, at least 5 tasks are comparable, and at least half of the comparable tasks diverge. Fewer than 5 comparable tasks: gate not evaluable, report and stop for review."
+  },
+  "campaign": "late-recovery wave C (docs/late_recovery_wave_c.md)",
+  "cap": 20,
+  "evidence_for_expansion": "After C1+C2: verified late successes (first verified success at attempts 9-20) from >= 2 distinct tasks, with a clean audit -> propose a larger collection for review. Exactly 1 task with late successes -> audit, at most one replication wave. 0 -> record the exact denominator that reached attempt 9 and end this repeat campaign.",
+  "late_window": [
+    9,
+    20
+  ],
+  "rule": "C1 = first new seed per task (1 if only seed 0 exists, 3 if seeds 0-2 exist); C2 = the next seed (2 or 4). Each (task, seed) runs once; no seed repeats a prior run of the same task.",
+  "schema": "late_recovery_c_schedule/v1",
+  "stages": {
+    "c1": {
+      "batch_id": "late-recovery-c1-r1",
+      "sub_batches": {
+        "late_recovery_c1_s1": 1,
+        "late_recovery_c1_s3": 3
+      }
+    },
+    "c2": {
+      "batch_id": "late-recovery-c2-r1",
+      "status": "Prepared after the C1 audit (work/late_recovery_c1_review) and the C1 diversity gate (pass: 10 comparable, 10 diverging). Registered as late_recovery_c2_s2 / late_recovery_c2_s4; submission is reviewed separately.",
+      "sub_batches": {
+        "late_recovery_c2_s2": 2,
+        "late_recovery_c2_s4": 4
+      }
+    }
+  },
+  "tasks": {
+    "c906_booth_code33": {
+      "c1_seed": 3,
+      "c2_seed": 4,
+      "family": "family:thead",
+      "prior_runs": {
+        "0": "collection_b4/collection-b4-r1/seed_0",
+        "1": "late_recovery_a/late-recovery-a-r1/seed_1",
+        "2": "late_recovery_b/late-recovery-b-r1/seed_2"
+      },
+      "prior_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "c906_plic_arb4": {
+      "c1_seed": 1,
+      "c2_seed": 2,
+      "family": "family:thead",
+      "prior_runs": {
+        "0": "collection_b4/collection-b4-r1/seed_0"
+      },
+      "prior_seeds": [
+        0
+      ]
+    },
+    "cvw_clmul": {
+      "c1_seed": 1,
+      "c2_seed": 2,
+      "family": "cvw",
+      "prior_runs": {
+        "0": "collection_b2/collection-b2-r1/seed_0"
+      },
+      "prior_seeds": [
+        0
+      ]
+    },
+    "cvw_comparator16": {
+      "c1_seed": 3,
+      "c2_seed": 4,
+      "family": "cvw",
+      "prior_runs": {
+        "0": "collection_b2/collection-b2-r1/seed_0",
+        "1": "late_recovery_a/late-recovery-a-r1/seed_1",
+        "2": "late_recovery_b/late-recovery-b-r1/seed_2"
+      },
+      "prior_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "jt12_pg_detune": {
+      "c1_seed": 1,
+      "c2_seed": 2,
+      "family": "family:jotego",
+      "prior_runs": {
+        "0": "collection_b4/collection-b4-r1/seed_0"
+      },
+      "prior_seeds": [
+        0
+      ]
+    },
+    "jt12_pg_inc": {
+      "c1_seed": 1,
+      "c2_seed": 2,
+      "family": "family:jotego",
+      "prior_runs": {
+        "0": "collection_b4/collection-b4-r1/seed_0"
+      },
+      "prior_seeds": [
+        0
+      ]
+    },
+    "ot_hamming_dec22": {
+      "c1_seed": 1,
+      "c2_seed": 2,
+      "family": "opentitan",
+      "prior_runs": {
+        "0": "collection_b2/collection-b2-r1/seed_0"
+      },
+      "prior_seeds": [
+        0
+      ]
+    },
+    "ot_hamming_enc22": {
+      "c1_seed": 3,
+      "c2_seed": 4,
+      "family": "opentitan",
+      "prior_runs": {
+        "0": "collection_b2/collection-b2-r1/seed_0",
+        "1": "late_recovery_a/late-recovery-a-r1/seed_1",
+        "2": "late_recovery_b/late-recovery-b-r1/seed_2"
+      },
+      "prior_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "serv_rf_if": {
+      "c1_seed": 1,
+      "c2_seed": 2,
+      "family": "serv",
+      "prior_runs": {
+        "0": "collection_b4/collection-b4-r1/seed_0"
+      },
+      "prior_seeds": [
+        0
+      ]
+    },
+    "uhd_float_to_fixed": {
+      "c1_seed": 3,
+      "c2_seed": 4,
+      "family": "family:ettus",
+      "prior_runs": {
+        "0": "collection_b6/collection-b6-r2/seed_0",
+        "1": "late_recovery_a/late-recovery-a-r1/seed_1",
+        "2": "late_recovery_b/late-recovery-b-r1/seed_2"
+      },
+      "prior_seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  }
+}

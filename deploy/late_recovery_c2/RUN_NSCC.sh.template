@@ -1,0 +1,37 @@
+#!/bin/bash
+# Wave C stage C2 on NSCC: fresh checkout verifiable-stopping-late-recovery-c2 from the C1 checkout (read only); older
+# checkouts and run records stay untouched. ONE qsub (both sub-batches run inside the job); nothing further is submitted here.
+set -eo pipefail
+TRANSFER="$HOME/late-recovery-c2-transfer"
+CHECKOUT="$HOME/verifiable-stopping-late-recovery-c2"
+SOURCE="$HOME/verifiable-stopping-late-recovery-c1"
+BASE=2cfc364663880d835d832057442e280c18c16531
+EXPECTED=@EXPECTED@
+cd "$TRANSFER"
+sha256sum -c SHA256SUMS
+if [ -e submitted_job_id.txt ]; then
+  echo "Already submitted: $(cat submitted_job_id.txt)"; exit 0
+fi
+module load git/2.39.2
+if [ ! -e prepared_commit.txt ]; then
+  bash prepare_collection_checkout.sh "$SOURCE" "$CHECKOUT" \
+    "$TRANSFER/ureca-late-recovery-c2.bundle" late-recovery-c2-launch "$EXPECTED" "$BASE"
+  printf '%s\n' "$EXPECTED" > prepared_commit.txt
+fi
+[ "$(cat prepared_commit.txt)" = "$EXPECTED" ] || { echo "Wrong saved prepared commit"; exit 2; }
+cd "$CHECKOUT"
+[ "$(git rev-parse HEAD)" = "$EXPECTED" ] || { echo "Checkout commit changed"; exit 2; }
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "Tracked checkout is dirty"; exit 2; }
+mkdir -p external_sources/transfer
+cp -n "$TRANSFER/late_recovery_c2_s2_inputs.tar" "$TRANSFER/late_recovery_c2_s4_inputs.tar" external_sources/transfer/
+module load miniforge3/25.3.1
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate vlsi
+python3 verilog_eval_demo/pilot_batch.py --batch late_recovery_c2_s2 unbundle
+python3 verilog_eval_demo/pilot_batch.py --batch late_recovery_c2_s4 unbundle
+python3 verilog_eval_demo/late_recovery_c.py schedule-check --stage c2 > /dev/null
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "Tracked checkout became dirty"; exit 2; }
+# Atomic claim: a lost SSH response must not cause a duplicate job submission.
+mkdir "$TRANSFER/submission_claim" || { echo "Submission was already attempted; inspect qstat and this folder before retrying." >&2; exit 2; }
+job_id=$(qsub -v BATCH_ID=late-recovery-c2-r1,EXPECTED_COMMIT=$EXPECTED,EXPECT_MODEL_DIGEST=dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364 nscc/run_late_recovery_c2.pbs)
+printf '%s\n' "$job_id" | tee "$TRANSFER/submitted_job_id.txt"

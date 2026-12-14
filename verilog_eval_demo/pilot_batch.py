@@ -204,6 +204,35 @@ BATCHES["late_recovery_b"] = BatchConfig(
     tasks=BATCHES["late_recovery_a"].tasks, seeds=(2,), package_dir=BATCHES["late_recovery_a"].package_dir,
     checker="formal_equivalence/v3",
     scope="Late-recovery probe stage B: same four previously capped external tasks, seed 2 only. Stage A operational/diversity audit passed. No task substitution, policy changes or learned stopping; not benchmark evaluation.")
+# Late-recovery wave C, stage C1 (docs/late_recovery_wave_c.md). Ten previously capped external tasks, the FIRST
+# new seed of each: seed 1 where only seed 0 exists, seed 3 where seeds 0-2 exist. One BatchConfig has one seed,
+# so C1 is two sub-batches run by ONE job (nscc/run_late_recovery_c1.pbs); late_recovery_c.py pins the schedule.
+# Same packages (byte-identical to the collected runs), checker, repair policy and 20-attempt budget as B7.
+_LRC_PKG = ROOT / "external_sources/task_packages/v5_late_recovery_c"
+BATCHES["late_recovery_c1_s1"] = BatchConfig(
+    "late_recovery_c1_s1", "v5", "formal_gate/v4", "rtl_language/v1", BATCHES["collection_b7"].policy["policy_id"],
+    "nscc/run_late_recovery_c1.pbs", "late-recovery-c1-r",
+    tasks=('cvw_clmul', 'jt12_pg_detune', 'jt12_pg_inc', 'c906_plic_arb4', 'ot_hamming_dec22', 'serv_rf_if'),
+    seeds=(1,), package_dir=_LRC_PKG, checker="formal_equivalence/v3",
+    scope="Late-recovery wave C, stage C1 (seed-1 part): six previously capped external tasks with only seed 0 so far, seed 1 only. Same policy and checker as B7; no learned stopping. Selected diagnostic sample of hard tasks, not new independent tasks or benchmark evaluation.")
+BATCHES["late_recovery_c1_s3"] = BatchConfig(
+    "late_recovery_c1_s3", "v5", "formal_gate/v4", "rtl_language/v1", BATCHES["collection_b7"].policy["policy_id"],
+    "nscc/run_late_recovery_c1.pbs", "late-recovery-c1-r",
+    tasks=('cvw_comparator16', 'uhd_float_to_fixed', 'c906_booth_code33', 'ot_hamming_enc22'),
+    seeds=(3,), package_dir=_LRC_PKG, checker="formal_equivalence/v3",
+    scope="Late-recovery wave C, stage C1 (seed-3 part): four previously capped external tasks already run at seeds 0-2, seed 3 only. Same policy and checker as B7; no learned stopping. Selected diagnostic sample of hard tasks, not new independent tasks or benchmark evaluation.")
+# Wave C, stage C2 (after the C1 audit and diversity gate passed): the SAME ten tasks, packages and policy, the
+# NEXT new seed of each (seed 2 where C1 used seed 1, seed 4 where C1 used seed 3). Run by nscc/run_late_recovery_c2.pbs.
+BATCHES["late_recovery_c2_s2"] = BatchConfig(
+    "late_recovery_c2_s2", "v5", "formal_gate/v4", "rtl_language/v1", BATCHES["collection_b7"].policy["policy_id"],
+    "nscc/run_late_recovery_c2.pbs", "late-recovery-c2-r",
+    tasks=BATCHES["late_recovery_c1_s1"].tasks, seeds=(2,), package_dir=_LRC_PKG, checker="formal_equivalence/v3",
+    scope="Late-recovery wave C, stage C2 (seed-2 part): the six C1 seed-1 tasks, seed 2 only. Same packages, policy and checker as C1/B7; no learned stopping. Replication of selected hard tasks, not new independent tasks or benchmark evaluation.")
+BATCHES["late_recovery_c2_s4"] = BatchConfig(
+    "late_recovery_c2_s4", "v5", "formal_gate/v4", "rtl_language/v1", BATCHES["collection_b7"].policy["policy_id"],
+    "nscc/run_late_recovery_c2.pbs", "late-recovery-c2-r",
+    tasks=BATCHES["late_recovery_c1_s3"].tasks, seeds=(4,), package_dir=_LRC_PKG, checker="formal_equivalence/v3",
+    scope="Late-recovery wave C, stage C2 (seed-4 part): the four C1 seed-3 tasks, seed 4 only. Same packages, policy and checker as C1/B7; no learned stopping. Replication of selected hard tasks, not new independent tasks or benchmark evaluation.")
 CFG = BATCHES["pilot_batch_a"]
 
 
